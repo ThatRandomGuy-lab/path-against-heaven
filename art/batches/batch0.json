@@ -1,20 +1,76 @@
 {
-  "batch": "batch0",
-  "buzz_cap": 50,
-  "jobs": [
-    {"id": "C-BAI-canon", "size": "portrait", "mature": false, "quantity": 2,
-     "prompt": "1woman, solo, adult woman, 28 years old, {BAI}, standing on a snowy cliff, faint frost aura, frost particles, serious calm expression, upper body, looking at viewer, ink wash painting background"},
-    {"id": "C-TUOBA-canon", "size": "portrait", "mature": false, "quantity": 2,
-     "prompt": "1man, solo, adult man, 33 years old, {TUOBA}, windswept grassland plains, campfire smoke, confident grin, upper body, looking at viewer"},
-    {"id": "BG-QH-QINGXU-GATE", "size": "landscape", "mature": false, "quantity": 1,
-     "prompt": "no humans, scenery, wide shot, highly detailed background, modest chinese mountain sect outer gate, weathered wooden paifang archway, long worn stone steps climbing into mist, small old gatehouse with a lit lantern beside the gate, pine trees, dusk light, distant green mountains, humble and quiet"},
-    {"id": "RIG-M-base", "size": "portrait", "mature": false, "quantity": 1,
-     "prompt": "1man, solo, adult man, plain grey cultivation disciple robe, cloth belt, cloth shoes, short black hair tied back, full body, from side, profile, standing straight, arms slightly away from body, legs slightly apart, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
-     "neg_extra": ", weapon, holding, cape, scenery, cropped feet, cropped head"},
-    {"id": "RIG-F-base", "size": "portrait", "mature": false, "quantity": 1,
-     "prompt": "1woman, solo, adult woman, plain grey cultivation disciple robe, cloth belt, cloth shoes, long black hair tied in a low ponytail, full body, from side, profile, standing straight, arms slightly away from body, legs slightly apart, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
-     "neg_extra": ", weapon, holding, cape, scenery, cropped feet, cropped head"},
-    {"id": "PC-M-adult-base-test", "size": "portrait", "mature": false, "quantity": 1,
-     "prompt": "1man, solo, adult man, 20 years old, plain face, short black hair, brown eyes, plain undyed linen robe, upper body, facing viewer, straight-on view, neutral expression, simple light parchment background, flat even lighting"}
-  ]
+ "batch": "batch0",
+ "buzz_cap": 50,
+ "jobs": [
+  {
+   "id": "C-BAI-canon",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 2,
+   "prompt": "1woman, solo, adult woman, 28 years old, {BAI}, standing on a snowy cliff, faint frost aura, frost particles, serious calm expression, upper body, looking at viewer, ink wash painting background"
+  },
+  {
+   "id": "C-TUOBA-canon",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 2,
+   "prompt": "1man, solo, adult man, 33 years old, {TUOBA}, windswept grassland plains, campfire smoke, confident grin, upper body, looking at viewer"
+  },
+  {
+   "id": "BG-QH-QINGXU-GATE",
+   "size": "landscape",
+   "mature": false,
+   "quantity": 1,
+   "prompt": "no humans, scenery, wide shot, highly detailed background, modest chinese mountain sect outer gate, weathered wooden paifang archway, long worn stone steps climbing into mist, small old gatehouse with a lit lantern beside the gate, pine trees, dusk light, distant green mountains, humble and quiet"
+  },
+  {
+   "id": "RIG-M-base",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 1,
+   "prompt": "1man, solo, adult man, plain grey cultivation disciple robe, cloth belt, cloth shoes, short black hair tied back, full body, from side, profile, standing straight, arms slightly away from body, legs slightly apart, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "neg_extra": ", weapon, holding, cape, scenery, cropped feet, cropped head"
+  },
+  {
+   "id": "RIG-F-base",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 1,
+   "prompt": "1woman, solo, adult woman, plain grey cultivation disciple robe, cloth belt, cloth shoes, long black hair tied in a low ponytail, full body, from side, profile, standing straight, arms slightly away from body, legs slightly apart, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "neg_extra": ", weapon, holding, cape, scenery, cropped feet, cropped head"
+  },
+  {
+   "id": "PC-M-adult-base-test",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 1,
+   "prompt": "1man, solo, adult man, 20 years old, plain face, short black hair, brown eyes, plain undyed linen robe, upper body, facing viewer, straight-on view, neutral expression, simple light parchment background, flat even lighting"
+  },
+  {
+   "id": "C-TUOBA-canon-r2",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 2,
+   "prompt": "1man, solo, adult man, 33 years old, (dark red hair:1.3), (crimson braided hair:1.2), {TUOBA}, windswept grassland plains, campfire smoke, confident grin, upper body, looking at viewer",
+   "neg_extra": ", black hair, brown hair"
+  },
+  {
+   "id": "RIG-M-inner",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 1,
+   "seed": 424242,
+   "prompt": "1man, solo, adult man, short black hair tied back, fitted dark grey trousers tucked into cloth boots, fitted sleeveless grey inner tunic, bare muscular arms, cloth belt, full body, from side, profile, standing, legs apart in a wide stance, arms slightly away from body, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "neg_extra": ", robe, cape, long skirt, weapon, holding, scenery, cropped feet, cropped head, multiple views, text"
+  },
+  {
+   "id": "RIG-M-robe",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 1,
+   "seed": 424242,
+   "prompt": "1man, solo, adult man, short black hair tied back, open long grey cultivation disciple outer robe over fitted dark grey trousers and cloth boots, robe split open at the front showing legs, wide sleeves, cloth belt, full body, from side, profile, standing, legs apart in a wide stance, arms slightly away from body, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "neg_extra": ", cape, weapon, holding, scenery, cropped feet, cropped head, multiple views, text"
+  }
+ ]
 }

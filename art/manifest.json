@@ -84,5 +84,51 @@
     "seed": null
    }
   ]
+ },
+ "C-TUOBA-canon-r2": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219153007887-fnty",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 345395154,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1man, solo, adult man, 33 years old, (dark red hair:1.3), (crimson braided hair:1.2), tall broad muscular tanned man, messy dark red braided long hair with bone beads, golden eyes, red war paint stripe across the nose, fur-trimmed crimson and black clan coat over leather armour, huge curved saber on his back, windswept grassland plains, campfire smoke, confident grin, upper body, looking at viewer",
+  "images": [
+   {
+    "path": "art/raw/batch0/C-TUOBA-canon-r2_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0/C-TUOBA-canon-r2_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RIG-M-inner": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219153023936-y3ev",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 424242,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1man, solo, adult man, short black hair tied back, fitted dark grey trousers tucked into cloth boots, fitted sleeveless grey inner tunic, bare muscular arms, cloth belt, full body, from side, profile, standing, legs apart in a wide stance, arms slightly away from body, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch0/RIG-M-inner_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RIG-M-robe": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219153044798-ktqb",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 424242,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1man, solo, adult man, short black hair tied back, open long grey cultivation disciple outer robe over fitted dark grey trousers and cloth boots, robe split open at the front showing legs, wide sleeves, cloth belt, full body, from side, profile, standing, legs apart in a wide stance, arms slightly away from body, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch0/RIG-M-robe_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

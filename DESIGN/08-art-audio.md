@@ -52,6 +52,8 @@ Any change to the recipe needs approval, because it would break consistency.
 - Animations: idle, run, dash, 3 attacks, cast, hit, death and fly. Authored once per body template and shared.
 - **This must be proven in the combat prototype before rig art is mass-produced.** The fallback is the ink-silhouette style.
 
+> **Update 2026-12-19 (Batch 0):** the real rate is ≈3.5 Buzz per portrait and 4 per single image (Phase 8 assumed 1.5). You chose to keep the scope and **raise the beta cap to about 6,500 Buzz**, so the shares below stay the same and the Buzz amounts scale ×2.17.
+
 ## 3. Budget split (Q4–Q5): 3,000 Buzz for the beta (balanced)
 
 - **Planning rate:** about 1.5 Buzz per image including mature surcharges. The real rate is calibrated in Batch 0 (§6).
