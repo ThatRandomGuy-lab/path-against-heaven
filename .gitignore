@@ -1,0 +1,7 @@
+project/.godot/
+builds/
+*.apk
+*.aab
+*.keystore
+__pycache__/
+art/raw/
