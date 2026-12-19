@@ -101,6 +101,27 @@
    "height": 200,
    "radius": 80,
    "tol": 45
+  },
+  "ink_broad": {
+   "source": "art/raw/batch1c_trees/TREE15-broad_0.jpg",
+   "height": 520,
+   "radius": 40,
+   "tol": 35,
+   "clear_all_light": true
+  },
+  "ink_pine2": {
+   "source": "art/raw/batch1c_trees/TREE15-pine_0.jpg",
+   "height": 560,
+   "radius": 40,
+   "tol": 38,
+   "clear_all_light": true
+  },
+  "ink_vine": {
+   "source": "art/raw/batch1c_trees/TREE15-willow_0.jpg",
+   "height": 540,
+   "radius": 40,
+   "tol": 35,
+   "clear_all_light": true
   }
  }
 }

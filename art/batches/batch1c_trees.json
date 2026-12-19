@@ -1,0 +1,33 @@
+{
+ "batch": "batch1c_trees",
+ "buzz_cap": 6,
+ "jobs": [
+  {
+   "id": "TREE15-broad",
+   "size": "por15",
+   "recipe": "tree15",
+   "quantity": 1,
+   "seed": 84000,
+   "prompt": "a single complete tree, broadleaf tree with a round lush green canopy and a thick trunk, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+   "mature": false
+  },
+  {
+   "id": "TREE15-pine",
+   "size": "por15",
+   "recipe": "tree15",
+   "quantity": 1,
+   "seed": 84001,
+   "prompt": "a single complete tree, old chinese pine with flat layered needle clouds and a twisted trunk, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+   "mature": false
+  },
+  {
+   "id": "TREE15-willow",
+   "size": "por15",
+   "recipe": "tree15",
+   "quantity": 1,
+   "seed": 84002,
+   "prompt": "a single complete tree, weeping willow with long hanging green branches, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+   "mature": false
+  }
+ ]
+}

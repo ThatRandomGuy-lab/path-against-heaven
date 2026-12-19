@@ -1,0 +1,220 @@
+{
+ "out": "project/art/fx/gen",
+ "sprites": {
+  "combo_sword_fire": {
+   "source": "art/raw/batch1h_fxC_pilot2/FXC2-combo_sword_fire_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_sword_none": {
+   "source": "art/raw/batch1g_fxC_pilot/FXC-combo_sword_none_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320,
+   "crop": [
+    100,
+    0,
+    680,
+    512
+   ]
+  },
+  "combo_spell_fire": {
+   "source": "art/raw/batch1g_fxC_pilot/FXC-combo_spell_fire_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
+  },
+  "combo_fist_water": {
+   "source": "art/raw/batch1h_fxC_pilot2/FXC2-combo_fist_water_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    210,
+    170,
+    768,
+    360
+   ],
+   "flip": true
+  },
+  "combo_saber_blood": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_blood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_saber_earth": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_earth_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_saber_fire": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_fire_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_saber_ice": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_ice_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_saber_lightning": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_lightning_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_saber_metal": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_metal_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_saber_none": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_none_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_saber_water": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_water_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_saber_wind": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_wind_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_saber_wood": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_wood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_spear_blood": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_blood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340,
+   "flip": true
+  },
+  "combo_spear_earth": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_earth_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_spear_fire": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_fire_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340,
+   "flip": true
+  },
+  "combo_spear_ice": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_ice_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340,
+   "flip": true
+  },
+  "combo_spear_lightning": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_lightning_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_spear_metal": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_metal_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_spear_none": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_none_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_spear_water": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_water_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_spear_wind": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_wind_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_spear_wood": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_wood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340,
+   "flip": true
+  },
+  "combo_sword_blood": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_blood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320,
+   "flip": true
+  },
+  "combo_sword_earth": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_earth_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_sword_ice": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_ice_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_sword_lightning": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_lightning_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_sword_metal": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_metal_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_sword_water": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_water_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_sword_wind": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_wind_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_sword_wood": {
+   "source": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_wood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  }
+ }
+}

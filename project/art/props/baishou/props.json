@@ -258,5 +258,44 @@
   "radius": 44,
   "solid": true,
   "decal": false
+ },
+ "ink_broad": {
+  "size": [
+   314,
+   520
+  ],
+  "anchor": [
+   157.0,
+   520
+  ],
+  "radius": 40,
+  "solid": true,
+  "decal": false
+ },
+ "ink_pine2": {
+  "size": [
+   323,
+   560
+  ],
+  "anchor": [
+   161.5,
+   560
+  ],
+  "radius": 40,
+  "solid": true,
+  "decal": false
+ },
+ "ink_vine": {
+  "size": [
+   315,
+   540
+  ],
+  "anchor": [
+   157.5,
+   540
+  ],
+  "radius": 40,
+  "solid": true,
+  "decal": false
  }
 }

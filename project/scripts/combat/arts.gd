@@ -27,6 +27,8 @@ const ELEMENTS := {
 	"ice":       {"name": "Ice",       "col": Color(0.7, 0.95, 1.0),  "chill": 1},
 	"wind":      {"name": "Wind",      "col": Color(0.7, 1.0, 0.85),  "speed_mult": 1.3, "knock_mult": 1.4},
 	"blood":     {"name": "Blood",     "col": Color(0.85, 0.1, 0.2),  "lifesteal": 0.15, "hp_cost": 1.0},
+	# no spiritual-root element: a pure martial path (sword only, fist only...) fighting with raw qi
+	"none":      {"name": "Pure Qi",   "col": Color(0.82, 0.9, 1.0)},
 }
 
 const SPELL_EXTRA := {"fire": {"explode": 80.0}, "earth": {"radius_mult": 1.4}, "water": {"pierce": 2}}
@@ -96,6 +98,40 @@ const TRAILS := {
 	"moon": ["mist", true, Color(0.55, 0.6, 1.0)],
 }
 
+## Painted effect sprites (res://art/fx/gen): weapon per form, streak per element, projectile per spell element.
+const FORM_SPRITE := {"sword": "fx_sword", "spear": "fx_spear", "saber": "fx_saber", "fist": "fx_fist", "palm": "fx_palm", "finger": "fx_finger"}
+const ELEMENT_STREAK := {"fire": "streak_fire", "water": "streak_water", "lightning": "streak_lightning", "ice": "streak_ice",
+	"wind": "streak_wind", "earth": "streak_earth", "wood": "streak_wood", "blood": "streak_blood", "metal": "streak_metal"}
+const SPELL_SPRITE := {"fire": "spell_fire", "water": "spell_water", "lightning": "spell_lightning", "ice": "spell_ice",
+	"wind": "spell_wind", "earth": "spell_earth", "wood": "spell_wood", "blood": "spell_blood", "metal": "spell_metal"}
+static var _have := {}
+
+static func have_sprite(name: String) -> bool:
+	if not _have.has(name):
+		_have[name] = ResourceLoader.exists("res://art/fx/gen/%s.png" % name)
+	return _have[name]
+
+## Meta for a painted projectile of this form × element ({} if not painted yet → procedural fallback).
+## Every path has its own painted sprite "combo_<form>_<element>": form "spell" = element-only path
+## (fire only...), element "none" = form-only path (sword only...). Layered weapon + streak is the fallback.
+## drawn length = radius x this (≈190–240 px for weapons, ≈110–130 px for fists/palms/spells at base size)
+const SPRITE_LEN := {"sword": 7.3, "spear": 13.0, "finger": 16.0, "saber": 3.0, "fist": 3.8, "palm": 5.0, "spell": 5.0}
+static func sprite_meta(form: String, element: String) -> Dictionary:
+	var combo := "combo_%s_%s" % [form, element]
+	if have_sprite(combo):
+		return {"sprite": combo, "len": SPRITE_LEN.get(form, 6.0)}
+	if form == "spell" or not FORM_SPRITE.has(form):
+		var sp: String = SPELL_SPRITE.get(element, "")
+		return {"sprite": sp, "len": 4.0} if have_sprite(sp) else {}
+	var fs: String = FORM_SPRITE[form]
+	if not have_sprite(fs):
+		return {}
+	var m := {"sprite": fs, "len": 7.0 if form in ["sword", "spear", "finger"] else 4.0}
+	var st: String = ELEMENT_STREAK.get(element, "")
+	if have_sprite(st):
+		m["aura"] = st
+	return m
+
 static func shape_for(form: String, element: String) -> int:
 	if form == "spell" or not FORM_SHAPE.has(form):
 		return SPELL_SHAPE.get(element, Shape.ORB)
@@ -126,6 +162,7 @@ static func basic_spec(form: String, element: String, art: Dictionary, power: fl
 		s.radius *= x.get("radius_mult", 1.0)
 		if x.has("pierce"): s.pierce = x.pierce
 	s["shape"] = shape_for(form, element)
+	s["sprite_meta"] = sprite_meta(form, element)
 	Affixes.apply(s, art.get("affixes", []), int(art.get("mastery", 5)))
 	return s
 

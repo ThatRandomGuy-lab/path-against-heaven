@@ -1,0 +1,26 @@
+{
+ "batch": "batch1h_fxC_pilot2",
+ "buzz_cap": 20.0,
+ "jobs": [
+  {
+   "id": "FXC2-combo_sword_fire",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86201,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC2-combo_fist_water",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86232,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  }
+ ]
+}

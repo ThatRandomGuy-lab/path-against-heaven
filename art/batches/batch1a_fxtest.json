@@ -1,0 +1,46 @@
+{
+ "batch": "batch1a_fxtest",
+ "buzz_cap": 6,
+ "jobs": [
+  {
+   "id": "FXT-xl-flamesword",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 81000,
+   "prompt": "game skill effect sprite, a flying chinese jian sword wreathed in roaring flames, horizontal, pointing right, fire trail streaming behind it, glowing, centered, isolated on a pure black background, no ground, no scenery",
+   "neg_extra": ", landscape, sky, people, creature, text, frame, cropped",
+   "mature": false
+  },
+  {
+   "id": "FXT-xl-lightning",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 81001,
+   "prompt": "game skill effect sprite, a horizontal bolt of crackling white-violet lightning energy flying to the right with branching arcs, glowing, centered, isolated on a pure black background, no ground, no scenery",
+   "neg_extra": ", landscape, sky, people, creature, text, frame, cropped",
+   "mature": false
+  },
+  {
+   "id": "FXT-ink-flamesword",
+   "size": "sq15",
+   "recipe": "ink15",
+   "quantity": 1,
+   "seed": 82003,
+   "prompt": "game skill effect, a flying chinese jian sword wreathed in roaring flames, horizontal, pointing right, fire trail streaming behind it, isolated on plain white rice paper, no scenery",
+   "neg_extra": ", landscape, mountains, river, cropped",
+   "mature": false
+  },
+  {
+   "id": "FXT-ink-lightning",
+   "size": "sq15",
+   "recipe": "ink15",
+   "quantity": 1,
+   "seed": 82004,
+   "prompt": "game skill effect, a horizontal bolt of crackling white-violet lightning energy flying to the right with branching arcs, isolated on plain white rice paper, no scenery",
+   "neg_extra": ", landscape, mountains, river, cropped",
+   "mature": false
+  }
+ ]
+}

@@ -188,6 +188,10 @@ func _initialize() -> void:
 			["spell", "water", Arts.Shape.DROP], ["spell", "lightning", Arts.Shape.BOLT], ["spell", "ice", Arts.Shape.SHARD]]:
 		var spec := Arts.basic_spec(combo[0], combo[1], {"affixes": [], "mastery": 5}, 1.0)
 		check(spec.shape == combo[2], "%s + %s shoots its own shape" % [combo[1], combo[0]])
+	# form-only path (no element): pure qi, no elemental on-hit effects, still fights
+	var pure := Arts.basic_spec("sword", "none", {"affixes": [], "mastery": 5}, 1.0)
+	check(pure.fx.is_empty() and pure.dmg > 0.0, "sword-only (pure qi) path has a working basic attack")
+	check(Arts.manual_name("sword", "mortal", "none").contains("Pure Qi"), "pure qi manuals are named")
 	var wt := world("duel_rival", 25)
 	wt.hero.aim = wt.actors[1].hit_center()
 	wt.fire_basic(wt.hero, wt.hero.aim)

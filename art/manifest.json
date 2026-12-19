@@ -780,5 +780,765 @@
     "seed": null
    }
   ]
+ },
+ "FXT-xl-flamesword": {
+  "batch": "batch1a_fxtest",
+  "workflow": "1744820-20261219185515365-0tp1",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 81000,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game skill effect sprite, a flying chinese jian sword wreathed in roaring flames, horizontal, pointing right, fire trail streaming behind it, glowing, centered, isolated on a pure black background, no ground, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch1a_fxtest/FXT-xl-flamesword_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXT-xl-lightning": {
+  "batch": "batch1a_fxtest",
+  "workflow": "1744820-20261219185525921-ws9e",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 81001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game skill effect sprite, a horizontal bolt of crackling white-violet lightning energy flying to the right with branching arcs, glowing, centered, isolated on a pure black background, no ground, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch1a_fxtest/FXT-xl-lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXT-ink-flamesword": {
+  "batch": "batch1a_fxtest",
+  "workflow": "1744820-20261219185547632-022d",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 82003,
+  "prompt": "masterpiece, best quality, traditional chinese ink painting, game skill effect, a flying chinese jian sword wreathed in roaring flames, horizontal, pointing right, fire trail streaming behind it, isolated on plain white rice paper, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch1a_fxtest/FXT-ink-flamesword_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXT-ink-lightning": {
+  "batch": "batch1a_fxtest",
+  "workflow": "1744820-20261219185729482-3885",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 82004,
+  "prompt": "masterpiece, best quality, traditional chinese ink painting, game skill effect, a horizontal bolt of crackling white-violet lightning energy flying to the right with branching arcs, isolated on plain white rice paper, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch1a_fxtest/FXT-ink-lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TREE15-broad": {
+  "batch": "batch1c_trees",
+  "workflow": "1744820-20261219185733081-ynn4",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 84000,
+  "prompt": "masterpiece, best quality, game asset, a single complete tree, broadleaf tree with a round lush green canopy and a thick trunk, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch1c_trees/TREE15-broad_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TREE15-pine": {
+  "batch": "batch1c_trees",
+  "workflow": "1744820-20261219185759663-u87y",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 84001,
+  "prompt": "masterpiece, best quality, game asset, a single complete tree, old chinese pine with flat layered needle clouds and a twisted trunk, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch1c_trees/TREE15-pine_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TREE15-willow": {
+  "batch": "batch1c_trees",
+  "workflow": "1744820-20261219185807239-dvao",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 84002,
+  "prompt": "masterpiece, best quality, game asset, a single complete tree, weeping willow with long hanging green branches, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch1c_trees/TREE15-willow_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICON-manual_mortal": {
+  "batch": "batch1b_icons",
+  "workflow": "1744820-20261219185812236-8rqj",
+  "status": "cancelled",
+  "buzz": 2.0,
+  "seed": 83000,
+  "prompt": "gmic_\\(2dguofeng\\), game item icon, single item, centered, an old bamboo slip scroll tied with hemp string, martial arts manual, plain light background",
+  "images": []
+ },
+ "ICON-manual_spirit": {
+  "batch": "batch1b_icons",
+  "workflow": "1744820-20261219190715760-6coc",
+  "status": "cancelled",
+  "buzz": 2.0,
+  "seed": 83001,
+  "prompt": "gmic_\\(2dguofeng\\), game item icon, single item, centered, a rolled silk scroll with jade rollers and a red ribbon, cultivation manual, plain light background",
+  "images": []
+ },
+ "FXA-sword_fire_retry": {
+  "batch": "batch1d_fxA",
+  "workflow": "1744820-20261219192714434-q9hk",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 85001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game skill effect sprite sheet item, a single straight chinese jian sword flying horizontally to the right, the blade wrapped in bright orange flames, flames streaming behind it to the left, no person, no hands, no character, object only, centered, horizontal composition, isolated on a pure black background, no clouds, no ground, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch1d_fxA/FXA-sword_fire_retry_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXA-lightning_retry": {
+  "batch": "batch1d_fxA",
+  "workflow": "1744820-20261219192726272-130y",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 85002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game skill effect sprite sheet item, a single short horizontal spear-shaped bolt of crackling white-violet lightning energy flying to the right, small electric arcs around it, no person, no hands, no character, object only, centered, horizontal composition, isolated on a pure black background, no clouds, no ground, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch1d_fxA/FXA-lightning_retry_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ANI-sword_fire": {
+  "batch": "batch1e_anima_test",
+  "workflow": "1744820-20261219192946074-ccjy",
+  "status": "succeeded",
+  "buzz": 11.0,
+  "seed": 86001,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, elemental attacks, a single flying chinese jian sword wrapped in roaring orange flames, fire streaming behind it. A single game skill effect sprite, the object alone and centered on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1e_anima_test/ANI-sword_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-manual_mortal": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87000,
+  "prompt": "game item icon, a single old bamboo slip scroll tied with hemp string, a martial arts manual, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-manual_mortal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-manual_spirit": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87001,
+  "prompt": "game item icon, a single rolled silk scroll with jade rollers and a red ribbon, a cultivation manual, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-manual_spirit_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-manual_earth": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87002,
+  "prompt": "game item icon, a single carved green jade slip tablet with faintly glowing inscriptions, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-manual_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-manual_heaven": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87003,
+  "prompt": "game item icon, a single ornate book bound in gold with cloud patterns, glowing softly golden, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-manual_heaven_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-manual_jiuchong": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87004,
+  "prompt": "game item icon, a single ancient cracked black jade slip with nine golden rings and a violet glow, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-manual_jiuchong_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-spirit_stone": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87005,
+  "prompt": "game item icon, a single glowing pale blue spirit stone crystal, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-spirit_stone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-beast_core": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87006,
+  "prompt": "game item icon, a single glowing spirit beast core, a round orb with a silver-blue swirl inside, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-beast_core_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-vitality_pill": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87007,
+  "prompt": "game item icon, a single glowing red elixir pill with a faint golden aura, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-vitality_pill_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-spirit_herb": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87008,
+  "prompt": "game item icon, a single rare spirit herb with glowing pale cyan leaves and roots, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-spirit_herb_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONX-talisman": {
+  "batch": "batch1f_icons_xl",
+  "workflow": "(lost: manifest overwritten by a parallel run; see BUZZ_LOG)",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 87009,
+  "prompt": "game item icon, a single yellow paper talisman covered in red calligraphy runes, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch1f_icons_xl/ICONX-talisman_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_fire": {
+  "batch": "batch1g_fxC_pilot",
+  "workflow": "1744820-20261219195247926-ofjt",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86101,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single flying chinese jian sword, the steel blade glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the sword shape clearly visible. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1g_fxC_pilot/FXC-combo_sword_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_none": {
+  "batch": "batch1g_fxC_pilot",
+  "workflow": "1744820-20261219195313457-974n",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86102,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single flying chinese jian sword of polished steel, the blade edge shining with a thin pale blue-white sword qi glow, a thin faint white light trail behind it, the sword shape clearly visible. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1g_fxC_pilot/FXC-combo_sword_none_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_fire": {
+  "batch": "batch1g_fxC_pilot",
+  "workflow": "1744820-20261219195334032-5v7w",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86103,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, fire magic, a single compact fireball projectile, a bright orange-yellow sphere of fire with a hot white core, a short flame tail streaming behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1g_fxC_pilot/FXC-combo_spell_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC2-combo_sword_fire": {
+  "batch": "batch1h_fxC_pilot2",
+  "workflow": "1744820-20261219195517403-98sa",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86201,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1h_fxC_pilot2/FXC2-combo_sword_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC2-combo_fist_water": {
+  "batch": "batch1h_fxC_pilot2",
+  "workflow": "1744820-20261219195550123-e1vn",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86232,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1h_fxC_pilot2/FXC2-combo_fist_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_water": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219195921976-e6e8",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86202,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_metal": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219195946414-ai1k",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86203,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_metal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_wood": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200003996-i0qj",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86204,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_earth": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200023224-exc4",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86205,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_lightning": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200041694-usmh",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86206,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_ice": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200048671-9hlp",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86207,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_ice_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_wind": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200106763-bar8",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86208,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_wind_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_sword_blood": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200132628-qlyx",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86209,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_sword_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_fire": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200158743-x6wj",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86211,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_water": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200204652-eq4x",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86212,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_metal": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200223875-3e1b",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86213,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_metal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_wood": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200239158-4jje",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86214,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_earth": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200255764-qaty",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86215,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_lightning": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200323567-86i4",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86216,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_ice": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200331464-79jh",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86217,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_ice_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_wind": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200338750-xg0f",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86218,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_wind_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_blood": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200345572-l8ty",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86219,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_saber_none": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200402569-2tq4",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86220,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_saber_none_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_fire": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200419063-zm89",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86221,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_water": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200437768-vs6o",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86222,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_metal": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200502216-042v",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86223,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_metal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_wood": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200525716-sme6",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86224,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_earth": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200545022-bv4g",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86225,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_lightning": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200616597-ubx4",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86226,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_ice": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200641817-3vut",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86227,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_ice_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_wind": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200649722-25td",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86228,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_wind_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_blood": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200656397-gq5j",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86229,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spear_none": {
+  "batch": "batch1i_fxC_weapons",
+  "workflow": "1744820-20261219200703550-5evh",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86230,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1i_fxC_weapons/FXC-combo_spear_none_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

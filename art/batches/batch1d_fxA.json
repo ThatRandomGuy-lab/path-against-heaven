@@ -1,0 +1,26 @@
+{
+ "batch": "batch1d_fxA",
+ "buzz_cap": 50,
+ "jobs": [
+  {
+   "id": "FXA-sword_fire_retry",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 85001,
+   "prompt": "game skill effect sprite sheet item, a single straight chinese jian sword flying horizontally to the right, the blade wrapped in bright orange flames, flames streaming behind it to the left, no person, no hands, no character, object only, centered, horizontal composition, isolated on a pure black background, no clouds, no ground, no scenery",
+   "mature": false,
+   "neg_extra": ", person, man, woman, warrior, hands, holding, character, face, body, clouds, sky, storm, landscape, ground, mountains, text, frame, cropped"
+  },
+  {
+   "id": "FXA-lightning_retry",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 85002,
+   "prompt": "game skill effect sprite sheet item, a single short horizontal spear-shaped bolt of crackling white-violet lightning energy flying to the right, small electric arcs around it, no person, no hands, no character, object only, centered, horizontal composition, isolated on a pure black background, no clouds, no ground, no scenery",
+   "mature": false,
+   "neg_extra": ", person, man, woman, warrior, hands, holding, character, face, body, clouds, sky, storm, landscape, ground, mountains, text, frame, cropped"
+  }
+ ]
+}

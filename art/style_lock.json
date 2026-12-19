@@ -19,6 +19,26 @@
   "square": [
    1024,
    1024
+  ],
+  "sq15": [
+   576,
+   576
+  ],
+  "por15": [
+   512,
+   768
+  ],
+  "sq768": [
+   768,
+   768
+  ],
+  "anima_l": [
+   960,
+   640
+  ],
+  "anima_m": [
+   768,
+   512
   ]
  },
  "prefix_texture": "masterpiece, best quality, highly detailed, hand-painted game texture, donghua style, ",
@@ -31,5 +51,61 @@
   "prefix": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, ",
   "neg": "photo, photorealistic, 3d render, text, watermark, signature, frame, border, people, person, human, character, animal"
  },
- "_note3": "2026-12-19: environment assets (ground textures, trees, rocks, props) use the 'env' recipe (DreamShaper XL Lightning, ~1 Buzz/image). Characters/CGs unchanged on WAI-illustrious."
+ "_note3": "2026-12-19: environment assets (ground textures, trees, rocks, props) use the 'env' recipe (DreamShaper XL Lightning, ~1 Buzz/image). Characters/CGs unchanged on WAI-illustrious.",
+ "recipes": {
+  "ink15": {
+   "model": "urn:air:sd1:checkpoint:civitai:4384@128713",
+   "ecosystem": "sd1",
+   "steps": 20,
+   "cfgScale": 7,
+   "loras": {
+    "urn:air:sd1:lora:civitai:56243@60653": 0.8
+   },
+   "prefix": "masterpiece, best quality, traditional chinese ink painting, ",
+   "neg": "photo, 3d render, text, watermark, signature, frame, border, people, person, animal, lowres, blurry"
+  },
+  "tree15": {
+   "model": "urn:air:sd1:checkpoint:civitai:4384@128713",
+   "ecosystem": "sd1",
+   "steps": 20,
+   "cfgScale": 7,
+   "loras": {
+    "urn:air:sd1:lora:civitai:39400@45314": 0.8,
+    "urn:air:sd1:lora:civitai:56243@60653": 0.35
+   },
+   "prefix": "masterpiece, best quality, game asset, ",
+   "neg": "ground plane, landscape, horizon, sky, mountains, cropped, cut off, text, watermark, frame, border, people, person, animal, lowres, blurry"
+  },
+  "icon": {
+   "model": "urn:air:sdxl:checkpoint:civitai:47800@505488",
+   "ecosystem": "sdxl",
+   "steps": 25,
+   "cfgScale": 6,
+   "prefix": "gmic_\\(2dguofeng\\), game item icon, single item, centered, ",
+   "neg": "text, watermark, signature, frame, border, multiple items, people, person, animal, lowres, blurry, cropped"
+  },
+  "anima_xx": {
+   "model": "urn:air:anima:checkpoint:civitai:2458426@3499121",
+   "ecosystem": "anima",
+   "steps": 22,
+   "cfgScale": 4.5,
+   "loras": {
+    "urn:air:anima:lora:civitai:3086336@3521208": 0.8
+   },
+   "prefix": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, ",
+   "neg": "worst quality, low quality, blurry, bad anatomy, watermark, text, signature, frame, border, person, people, character, man, woman, hands, face, landscape, scenery, clouds, sky, ground"
+  },
+  "anima_fx": {
+   "model": "urn:air:anima:checkpoint:civitai:2458426@3499121",
+   "ecosystem": "anima",
+   "steps": 22,
+   "cfgScale": 4.5,
+   "loras": {
+    "urn:air:anima:lora:civitai:3086336@3521208": 0.8
+   },
+   "prefix": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, ",
+   "neg": "worst quality, low quality, blurry, bad anatomy, watermark, text, signature, frame, border, person, people, character, man, woman, hands, face, landscape, scenery, clouds, sky, ground"
+  }
+ },
+ "_note4": "2026-12-19: recipes added for user-supplied models: ink15 (SD1.5 DreamShaper 8 + Chinese Ink Painting LoRA), tree15 (+ Game tree LoRA), icon (Game icon Institute XL, 2dguofeng style)."
 }

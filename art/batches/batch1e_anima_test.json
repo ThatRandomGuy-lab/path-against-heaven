@@ -1,0 +1,15 @@
+{
+ "batch": "batch1e_anima_test",
+ "buzz_cap": 16,
+ "jobs": [
+  {
+   "id": "ANI-sword_fire",
+   "size": "anima_l",
+   "recipe": "anima_xx",
+   "quantity": 1,
+   "seed": 86001,
+   "prompt": "flying swords, elemental attacks, a single flying chinese jian sword wrapped in roaring orange flames, fire streaming behind it. A single game skill effect sprite, the object alone and centered on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false
+  }
+ ]
+}

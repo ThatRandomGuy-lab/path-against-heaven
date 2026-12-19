@@ -1,0 +1,286 @@
+{
+ "batch": "batch1i_fxC_weapons",
+ "buzz_cap": 280.0,
+ "jobs": [
+  {
+   "id": "FXC-combo_sword_water",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86202,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_sword_metal",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86203,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_sword_wood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86204,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_sword_earth",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86205,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_sword_lightning",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86206,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_sword_ice",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86207,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_sword_wind",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86208,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_sword_blood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86209,
+   "prompt": "flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_fire",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86211,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_water",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86212,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_metal",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86213,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_wood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86214,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_earth",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86215,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_lightning",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86216,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_ice",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86217,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_wind",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86218,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_blood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86219,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_saber_none",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86220,
+   "prompt": "flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_fire",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86221,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_water",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86222,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_metal",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86223,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_wood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86224,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_earth",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86225,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_lightning",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86226,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_ice",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86227,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_wind",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86228,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_blood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86229,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_spear_none",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86230,
+   "prompt": "flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "out": "project/art/items",
+ "size": 128,
+ "icons": {
+  "beast_core": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-beast_core_0.jpg"
+  },
+  "manual_earth": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-manual_earth_0.jpg",
+   "keep_poly": [
+    [
+     150,
+     90
+    ],
+    [
+     884,
+     90
+    ],
+    [
+     874,
+     500
+    ],
+    [
+     862,
+     700
+    ],
+    [
+     858,
+     900
+    ],
+    [
+     838,
+     952
+    ],
+    [
+     180,
+     968
+    ],
+    [
+     150,
+     940
+    ]
+   ]
+  },
+  "manual_heaven": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-manual_heaven_0.jpg",
+   "tol": 125,
+   "step": 8,
+   "white_pass": false,
+   "keep_poly": [
+    [
+     120,
+     180
+    ],
+    [
+     900,
+     180
+    ],
+    [
+     900,
+     640
+    ],
+    [
+     780,
+     680
+    ],
+    [
+     530,
+     830
+    ],
+    [
+     420,
+     780
+    ],
+    [
+     410,
+     815
+    ],
+    [
+     345,
+     815
+    ],
+    [
+     335,
+     735
+    ],
+    [
+     270,
+     700
+    ],
+    [
+     120,
+     660
+    ]
+   ]
+  },
+  "manual_jiuchong": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-manual_jiuchong_0.jpg",
+   "tol": 210,
+   "step": 24
+  },
+  "manual_mortal": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-manual_mortal_0.jpg",
+   "tol": 200,
+   "step": 7
+  },
+  "manual_spirit": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-manual_spirit_0.jpg",
+   "tol": 200,
+   "step": 20,
+   "key": [
+    [
+     236,
+     226,
+     206,
+     40
+    ],
+    [
+     240,
+     232,
+     214,
+     40
+    ]
+   ]
+  },
+  "spirit_herb": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-spirit_herb_0.jpg",
+   "tol": 200,
+   "step": 7,
+   "grow": [
+    [
+     178,
+     205,
+     198,
+     40
+    ],
+    [
+     195,
+     219,
+     206,
+     40
+    ],
+    [
+     199,
+     226,
+     211,
+     40
+    ],
+    [
+     186,
+     209,
+     199,
+     40
+    ],
+    [
+     167,
+     192,
+     188,
+     40
+    ]
+   ],
+   "key": [
+    [
+     253,
+     254,
+     251,
+     18
+    ]
+   ]
+  },
+  "spirit_stone": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-spirit_stone_0.jpg",
+   "tol": 130,
+   "step": 9,
+   "keep_poly": [
+    [
+     170,
+     80
+    ],
+    [
+     860,
+     80
+    ],
+    [
+     860,
+     520
+    ],
+    [
+     815,
+     600
+    ],
+    [
+     790,
+     700
+    ],
+    [
+     730,
+     795
+    ],
+    [
+     610,
+     868
+    ],
+    [
+     520,
+     888
+    ],
+    [
+     440,
+     862
+    ],
+    [
+     360,
+     805
+    ],
+    [
+     262,
+     705
+    ],
+    [
+     212,
+     600
+    ],
+    [
+     170,
+     520
+    ]
+   ]
+  },
+  "talisman": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-talisman_0.jpg",
+   "tol": 45,
+   "step": 8,
+   "crop": [
+    140,
+    140,
+    890,
+    870
+   ],
+   "erase": [
+    [
+     0,
+     0,
+     310,
+     150
+    ]
+   ]
+  },
+  "vitality_pill": {
+   "source": "art/raw/batch1f_icons_xl/ICONX-vitality_pill_0.jpg",
+   "tol": 120,
+   "step": 10,
+   "keep_poly": [
+    [
+     330,
+     160
+    ],
+    [
+     698,
+     160
+    ],
+    [
+     698,
+     790
+    ],
+    [
+     680,
+     840
+    ],
+    [
+     640,
+     866
+    ],
+    [
+     400,
+     872
+    ],
+    [
+     345,
+     850
+    ],
+    [
+     330,
+     800
+    ]
+   ]
+  }
+ }
+}

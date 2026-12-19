@@ -320,7 +320,7 @@ func _scatter_decals(n_tufts: int, n_pebbles: int, keep_clear: Array) -> void:
 		placed += 1
 
 func _tree() -> String:
-	return "ink_pine"   # the one tree with a complete canopy (M0e); more variety in a later art batch
+	return ["ink_pine", "ink_broad", "ink_pine2", "ink_vine"][rng.randi_range(0, 3)]
 
 func _rock() -> String:
 	return ["rock1", "rock2", "ink_rock"][rng.randi_range(0, 2)]
@@ -760,6 +760,9 @@ func fire_basic(a: Actor, aim: Vector2) -> void:
 		var ang := 0.0 if n == 1 else -spread / 2.0 + spread * i / (n - 1)
 		var d := dir.rotated(ang)
 		var m := {"fx": s.fx, "owner": a, "knock": knock, "angle": d.angle(), "basic": true, "trail": a.element}
+		m.merge(s.get("sprite_meta", {}))
+		if m.has("aura"):
+			m.erase("trail")   # the painted streak replaces the procedural puffs
 		bullets.spawn(origin + d * (float(s.offset) + 10.0), d * float(s.speed), float(s.radius), float(s.dmg) * _buff(a),
 			a.team, int(s.shape), _col(a.team, s.col), float(s.life), int(s.pierce), m)
 
@@ -778,11 +781,14 @@ func pattern_ring(at: Vector2, n: int, speed: float, team: int, c: Color, dmg: f
 		var d := Vector2.RIGHT.rotated(offset + TAU * i / n)
 		bullets.spawn(at, d * speed, r, dmg, team, Arts.Shape.ORB, _col(team, c), 4.0, 1, {"fx": {}, "owner": owner, "knock": 40.0})
 
-func _fan(a: Actor, dir: Vector2, n: int, spread_deg: float, speed: float, r: float, dmg: float, shp: int, c: Color, lf: float, fx := {}, prc := 1, trail := "") -> void:
+func _fan(a: Actor, dir: Vector2, n: int, spread_deg: float, speed: float, r: float, dmg: float, shp: int, c: Color, lf: float, fx := {}, prc := 1, trail := "", painted := {}) -> void:
 	var spread := deg_to_rad(spread_deg)
+	var extra: Dictionary = {"trail": trail} if trail != "" else {}
+	if not painted.is_empty():
+		extra = painted.duplicate()
 	for i in n:
 		var ang := 0.0 if n == 1 else -spread / 2.0 + spread * i / (n - 1)
-		shoot(a, a.hit_center(), dir.rotated(ang), speed, r, dmg, shp, c, lf, prc, fx, 50.0, 0.0, 0.0, {"trail": trail} if trail != "" else {})
+		shoot(a, a.hit_center(), dir.rotated(ang), speed, r, dmg, shp, c, lf, prc, fx, 50.0, 0.0, 0.0, extra)
 
 func _sh(a: Actor) -> int:
 	return int(a.basic_spec.get("shape", Arts.Shape.ORB))
@@ -823,7 +829,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			add_domain(a, a.position, 450.0, 10.0)
 		# ---- skills ----
 		"fan":
-			_fan(a, dir, 7, 60.0, 900.0, 20.0, 11.0 * a.power, _sh(a), ec, 0.6, efx, 1, el)
+			_fan(a, dir, 7, 60.0, 900.0, 20.0, 11.0 * a.power, _sh(a), ec, 0.6, efx, 1, el, a.basic_spec.get("sprite_meta", {}))
 		"sword_rain":
 			for i in 10:
 				var p := aim + Vector2(rng.randf_range(-150, 150), rng.randf_range(-100, 100))
@@ -868,7 +874,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 					if brains.has(b): brains[b].aggro_all()
 		# ---- cultivators ----
 		"fan3":
-			_fan(a, dir, 3, 30.0, 520.0, 18.0, 10.0 * L, _sh(a), ec, 1.3, efx, 1, el)
+			_fan(a, dir, 3, 30.0, 520.0, 18.0, 10.0 * L, _sh(a), ec, 1.3, efx, 1, el, a.basic_spec.get("sprite_meta", {}))
 		"ring8":
 			for i in 3:
 				shoot(a, o, dir.rotated((i - 1) * 0.12), 330.0 + i * 50.0, 18.0, 9.0 * L, _sh(a), ec, 2.2, 1, efx, 60.0, i * 0.12, 0.0, _tr(el))
@@ -1106,12 +1112,26 @@ func on_death(a: Actor) -> void:
 	if type != "cub":
 		message.emit("%s defeated." % a.fname, Color(1, 0.85, 0.6))
 	var chance: float = {"wolf": 0.3, "wolf_alpha": 1.0, "rogue": 1.0, "caster": 1.0, "elder": 1.0, "rival": 1.0, "wolf_king": 1.0}.get(type, 0.0)
+	var at := a.position
 	if rng.randf() < chance:
 		var grade: String = {"wolf": "mortal", "wolf_alpha": "spirit", "rogue": "spirit", "caster": "earth", "elder": "heaven", "rival": "earth", "wolf_king": "heaven"}.get(type, "mortal")
 		var forms := ["sword", "saber", "spear", "fist", "palm", "finger"]
 		var art := {"form": forms[rng.randi_range(0, forms.size() - 1)], "grade": grade, "affixes": Affixes.roll(grade, rng), "mastery": 5}
 		art["name"] = Arts.manual_name(art.form, grade, hero.element)
-		loot.append({"pos": a.position + Vector2(rng.randf_range(-30, 30), rng.randf_range(-20, 20)), "art": art, "t": 0.0})
+		_drop(at, {"kind": "manual", "icon": "manual_" + grade, "grade": grade, "art": art})
+	if type != "cub":
+		var stones: int = {"wolf": 3, "wolf_alpha": 12, "rogue": 20, "caster": 30, "elder": 200, "rival": 50, "wolf_king": 300}.get(type, 2)
+		_drop(at, {"kind": "stones", "icon": "spirit_stone", "grade": "spirit", "count": stones})
+	if a.kind in ["beast", "boss"] and type != "elder" and (rng.randf() < 0.4 or type in ["wolf_alpha", "wolf_king"]):
+		_drop(at, {"kind": "core", "icon": "beast_core", "grade": "earth" if type == "wolf_king" else "spirit",
+			"name": "Silvermane Beast Core" if type == "wolf_king" else "%s Core" % a.fname})
+	if a.kind in ["human", "boss"] and type != "wolf_king":
+		if rng.randf() < 0.25:
+			_drop(at, {"kind": "item", "icon": "vitality_pill", "grade": "spirit", "item": "pill_vitality"})
+		if rng.randf() < 0.2:
+			_drop(at, {"kind": "herb", "icon": "spirit_herb", "grade": "spirit", "count": rng.randi_range(1, 3)})
+		if rng.randf() < 0.2:
+			_drop(at, {"kind": "item", "icon": "talisman", "grade": "spirit", "item": ["tal_edge", "tal_bind", "tal_meteor"][rng.randi_range(0, 2)]})
 	if a == boss:
 		bullets.clear_team(1)
 		emitters.clear()
@@ -1119,6 +1139,20 @@ func on_death(a: Actor) -> void:
 			if x.kind == "swarm" and x.alive():
 				x.hp = 0.0
 				x._enter("dead")
+
+func _drop(at: Vector2, l: Dictionary) -> void:
+	var pos := at + Vector2(rng.randf_range(-45, 45), rng.randf_range(-25, 25))
+	# never leave loot on top of a rock or under a tree: slide it out past the prop's base
+	for k in 3:
+		var idx := prop_at(pos, 60.0)
+		if idx < 0:
+			break
+		var pr: Dictionary = props[idx]
+		var away: Vector2 = (pos - pr.pos).normalized() if pos != pr.pos else Vector2.DOWN
+		pos = pr.pos + away * (pr.r + 75.0)
+	l["pos"] = pos
+	l["t"] = 0.0
+	loot.append(l)
 
 ## Party member fell. The hero falling ends the fight: companions try to flee with you (design rule).
 func _on_party_fall(a: Actor) -> void:
@@ -1144,18 +1178,42 @@ func _on_party_fall(a: Actor) -> void:
 		message.emit("You fall — your companions fail to escape (%d%%).\nThe enemy will decide your fate: death, capture or robbery." % roundi(best * 100), Color(1, 0.45, 0.4))
 		_finish("captured")
 
+var spirit_stones := 0
+var beast_cores: Array = []
+var spirit_herbs := 0
+
 func _step_loot(dt: float) -> void:
 	var keep: Array = []
 	for l in loot:
 		l.t += dt
 		if l.pos.distance_to(player.position) < 70.0 and player.alive():
-			hero.manuals.append(l.art)
-			var txt := "Obtained: %s\n%s" % [l.art.name, Affixes.describe(l.art.affixes, l.art.mastery)]
-			message.emit(txt, Affixes.GRADE_COL[l.art.grade])
-			add_text(player.hit_center() + Vector2(0, -120), l.art.name, Affixes.GRADE_COL[l.art.grade], 22)
+			_pick(l)
 		else:
 			keep.append(l)
 	loot = keep
+
+func _pick(l: Dictionary) -> void:
+	var col: Color = Affixes.GRADE_COL.get(l.grade, Color.WHITE)
+	match l.kind:
+		"manual":
+			hero.manuals.append(l.art)
+			message.emit("Obtained: %s\n%s" % [l.art.name, Affixes.describe(l.art.affixes, l.art.mastery)], col)
+			add_text(player.hit_center() + Vector2(0, -120), l.art.name, col, 22)
+		"stones":
+			spirit_stones += int(l.count)
+			message.emit("+%d spirit stones (total %d)" % [l.count, spirit_stones], Color(0.55, 0.75, 1.0))
+		"herb":
+			spirit_herbs += int(l.count)
+			message.emit("+%d Spirit Herb (alchemy material, total %d)" % [l.count, spirit_herbs], col)
+		"core":
+			beast_cores.append(l.name)
+			message.emit("Obtained: %s" % l.name, col)
+		"item":
+			for it in hero.items:
+				if it.id == l.item:
+					it.count += 1
+					message.emit("Obtained: %s (quick slot)" % it.name, col)
+					break
 
 # ------------------------------------------------------------------ fx
 func add_text(pos: Vector2, text: String, col: Color, size := 22) -> void:
@@ -1198,6 +1256,7 @@ class FxLayer extends Node2D:
 	var brush: Font
 
 	var tex := {}
+	var icons := {}
 
 	func _ready() -> void:
 		brush = load("res://fonts/MaShanZheng-Regular.ttf")
@@ -1246,11 +1305,22 @@ class FxLayer extends Node2D:
 		var font := ThemeDB.fallback_font
 		var w = world
 		for l in w.loot:
-			var c: Color = Affixes.GRADE_COL[l.art.grade]
+			var c: Color = Affixes.GRADE_COL.get(l.get("grade", "mortal"), Color.WHITE)
 			var bob := sin(l.t * 3.0) * 6.0
-			draw_circle(l.pos + Vector2(0, -20 + bob), 22.0, Color(c, 0.25))
-			draw_rect(Rect2(l.pos + Vector2(-12, -34 + bob), Vector2(24, 28)), Color(0.9, 0.85, 0.7))
-			draw_rect(Rect2(l.pos + Vector2(-12, -34 + bob), Vector2(24, 28)), c, false, 3.0)
+			var ico: String = l.get("icon", "")
+			# ground glow by grade, then the item's painted icon bobbing above it
+			draw_set_transform(l.pos, 0, Vector2(1, 0.4))
+			draw_circle(Vector2.ZERO, 30.0, Color(c, 0.35 + 0.1 * sin(l.t * 4.0)))
+			draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+			if not icons.has(ico):
+				icons[ico] = load("res://art/items/%s.png" % ico) if ResourceLoader.exists("res://art/items/%s.png" % ico) else null
+			var it: Texture2D = icons[ico]
+			if it:
+				var sz := 64.0
+				draw_texture_rect(it, Rect2(l.pos + Vector2(-sz / 2, -sz - 8 + bob), Vector2(sz, sz)), false)
+			else:
+				draw_rect(Rect2(l.pos + Vector2(-12, -34 + bob), Vector2(24, 28)), Color(0.9, 0.85, 0.7))
+				draw_rect(Rect2(l.pos + Vector2(-12, -34 + bob), Vector2(24, 28)), c, false, 3.0)
 		var b: BulletSystem = w.bullets
 		for i in b.count:
 			if b.delay[i] > 0.0 and b.meta[i].get("telegraph", false):

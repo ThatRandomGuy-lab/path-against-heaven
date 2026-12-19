@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~46% (M0e polish pass complete; awaiting your playtest)
+**Last updated:** 2026-12-19 · **Overall:** ~48% (M0f in progress: loot icons done; painted projectiles stage 1/3 (weapons) done, stage 2 awaiting your review)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -63,6 +63,9 @@
 
 - 2026-12-19: M0e done: bodies dissolve, readable dark-ink HUD text, projectile art per form × element (+ element trails, painted showpieces), props solid + block projectiles + always behind, depth-sort root cause fixed. Tree regeneration failed twice; one complete ink pine salvaged. `DESIGN/M0e-report.md`.
 
+- 2026-12-19: M0e playtest feedback: drops need real item art (not squares); spell/martial projectiles must be Civitai-painted, not code-drawn. Model availability tested via cost-only requests (see `DESIGN/06c` notes in M0f report): usable on-site = Xianxia map icon (SD1.5), Chinese Dragon, Chinese Ink, Game tree, Cultivation World (Anima). Not served: Taoist, Chinese illustration, Chinese weapons, Game Item UI, Chinese architecture; Game icon Institute XL accepted but jobs hung in "preparing" (cancelled, 4 Buzz refund expected).
+- 2026-12-19: M0f decisions: loot icons = DreamShaper XL (10 icons, approved, cut-outs cleaned per review); effects = Anima + Cultivation World LoRA for everything (~9 Buzz/sprite floor); option C = one sprite per path, in the "glowing weapon" style (the blade glows with its element, small wisps, faint trail; no huge flame mass); every path gets a sprite incl. form-only (new element "none" = pure qi) and element-only (spell). Enemy attack sprites deferred to the monster-art round.
+
 ## Open questions
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
@@ -82,7 +85,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 153 Buzz (Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10).
+- Art budget: beta cap raised to ~6,500 Buzz at M0 (from 3,000), staged in batches. Spent so far on this project: 485 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252.
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.
@@ -92,3 +95,17 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 - Always: no minors in any romantic or sexual content, no incest, no bestiality. All such characters are clearly adults (18+).
 - Protagonist is 15–16 at start: no romance, flirting, sexual content or dual cultivation until 18; both participants must be 18+ (enforced by an age check in code).
 - User-specified: non-consensual / coercive content only on optional dark paths, behind an off-by-default toggle. Sex scenes stay sensual (fade at peak) until you switch to explicit.
+
+## M0f status (painted loot + painted projectiles)
+| Task | Status | Result |
+|---|---|---|
+| f.1 Loot system: real drops (manuals by grade, spirit stones, beast cores, pills, talismans, spirit herbs) + pickup | ✅ | `combat_world.gd` `_drop/_pick`; drops slide off props |
+| f.2 Loot icons (DreamShaper XL, 10 Buzz) cut + cleaned | ✅ | `project/art/items/*.png`, `tools/icon_cut.py` + `tools/icons/loot.json` |
+| f.3 Effect model comparison (DreamShaper vs Anima) | ✅ | Anima chosen |
+| f.4 Painted sprite render path (`sprite_fx.gdshader`, per-path `combo_<form>_<element>`) | ✅ | `bullets.gd`, `arts.gd` |
+| f.5 Form-only path (element "none" = pure qi) | ✅ | menu + tests |
+| f.6 Option C pilot (4 sprites in game: fire sword, pure sword, fire spell, water fist) | ✅ | 45 Buzz |
+| f.7a Stage 1: weapons (sword/saber/spear × 10 paths, 28 sprites) | ✅ | 252 Buzz, 28/28 usable; auto flip/level in `tools/fx_cut.py`; tip-anchored, per-form sizes |
+| f.7b Stage 2: body arts (fist/palm/finger × 10, 29 sprites, cap 290) | ⏸ awaiting review of stage 1 | |
+| f.7c Stage 3: spells (9 sprites, cap 90) | ⬜ | |
+| f.8 Cut + verify all sprites in game, builds, `DESIGN/M0f-report.md`, commit | ⬜ | |

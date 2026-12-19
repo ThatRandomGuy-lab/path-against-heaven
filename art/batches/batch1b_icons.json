@@ -1,0 +1,96 @@
+{
+ "batch": "batch1b_icons",
+ "buzz_cap": 30,
+ "jobs": [
+  {
+   "id": "ICON-manual_mortal",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83000,
+   "prompt": "an old bamboo slip scroll tied with hemp string, martial arts manual, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-manual_spirit",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83001,
+   "prompt": "a rolled silk scroll with jade rollers and a red ribbon, cultivation manual, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-manual_earth",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83002,
+   "prompt": "a carved green jade slip tablet with faint glowing inscriptions, secret technique record, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-manual_heaven",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83003,
+   "prompt": "an ornate book bound in gold with cloud patterns and a golden glow, heavenly scripture, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-manual_jiuchong",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83004,
+   "prompt": "an ancient cracked black jade slip with nine golden rings and a violet glow, legendary relic scripture, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-spirit_stone",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83005,
+   "prompt": "a glowing pale blue spirit stone crystal, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-beast_core",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83006,
+   "prompt": "a glowing spirit beast core, a round orb with a silver-blue swirl inside, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-vitality_pill",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83007,
+   "prompt": "a glowing red elixir pill with a faint golden aura, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-spirit_herb",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83008,
+   "prompt": "a rare spirit herb with glowing pale cyan leaves and roots, plain light background",
+   "mature": false
+  },
+  {
+   "id": "ICON-talisman",
+   "size": "sq768",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 83009,
+   "prompt": "a yellow paper talisman covered in red calligraphy runes, plain light background",
+   "mature": false
+  }
+ ]
+}

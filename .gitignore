@@ -5,3 +5,4 @@ builds/
 *.keystore
 __pycache__/
 art/raw/
+art/manifest.json.lock

@@ -9,7 +9,7 @@ Batches live in art/batches/<batch>.json, style in art/style_lock.json,
 tag blocks ({KEY}) in art/CHARACTER_SHEETS.md. Spend is logged to art/BUZZ_LOG.md.
 The API key is injected by the session's network proxy; it is never stored here.
 """
-import json, os, random, re, subprocess, sys, time
+import fcntl, json, os, random, re, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ART = os.path.join(ROOT, "art")
@@ -35,6 +35,9 @@ def build_prompt(job, blocks):
             sys.exit(f"unknown tag block {{{k}}} in {job['id']}")
         p = p.replace("{" + k + "}", blocks[k])
     neg = STYLE["neg_base"] + ("" if job.get("mature") else STYLE["neg_sfw_extra"]) + job.get("neg_extra", "")
+    if job.get("recipe"):
+        e = STYLE["recipes"][job["recipe"]]
+        return e["prefix"] + p, e["neg"] + job.get("neg_extra", "")
     if job.get("env"):
         e = STYLE["env"]
         return e["prefix"] + p, e["neg"] + job.get("neg_extra", "")
@@ -56,12 +59,26 @@ def call(method, url, body=None):
 
 def body(job, prompt, neg):
     w, h = STYLE["sizes"][job["size"]]
-    e = STYLE["env"] if job.get("env") else STYLE
-    inp = {"engine": "sdcpp", "ecosystem": "sdxl", "operation": "createImage", "model": e["model"],
+    e = STYLE["recipes"][job["recipe"]] if job.get("recipe") else (STYLE["env"] if job.get("env") else STYLE)
+    inp = {"engine": "sdcpp", "ecosystem": e.get("ecosystem", "sdxl"), "operation": "createImage", "model": e["model"],
            "prompt": prompt, "negativePrompt": neg, "width": w, "height": h,
            "cfgScale": e["cfgScale"], "steps": e["steps"], "quantity": job.get("quantity", 1)}
+    if e.get("loras"):
+        inp["loras"] = dict(e["loras"])
     inp["seed"] = job["seed"]  # always explicit: the API does not report seeds back
     return {"allowMatureContent": bool(job.get("mature")), "steps": [{"$type": "imageGen", "input": inp}]}
+
+
+def save_manifest(man, keys):
+    """Merge this run's entries into the manifest on disk under a lock (parallel batches are safe)."""
+    with open(MANIFEST + ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        disk = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
+        for k in keys:
+            if k in man:
+                disk[k] = man[k]
+        json.dump(disk, open(MANIFEST, "w"), indent=1)
+        fcntl.flock(lk, fcntl.LOCK_UN)
 
 
 def cost_of(r):
@@ -111,6 +128,7 @@ def main():
     cap = float(spec["buzz_cap"])
     spent = sum(v.get("buzz", 0) for v in man.values() if v.get("batch") == batch)
     total_est = 0.0
+    touched = []
     for job in spec["jobs"]:
         jid = job["id"]
         if only and jid not in only:
@@ -119,6 +137,7 @@ def main():
         if "seed" not in job:
             job["seed"] = man.get(jid, {}).get("seed") or random.randint(1, 2**31 - 2)
         b = body(job, prompt, neg)
+        touched.append(jid)
         if mode == "fetch":
             if jid in man:
                 r = call("GET", f"{API}/{man[jid]['workflow']}")
@@ -148,8 +167,8 @@ def main():
             man[jid] = {"batch": batch, "workflow": wid, "status": status, "buzz": buzz, "seed": job["seed"],
                         "prompt": prompt, "images": saved}
             log(batch, jid, buzz, status)
-        json.dump(man, open(MANIFEST, "w"), indent=1)
-    json.dump(man, open(MANIFEST, "w"), indent=1)
+        save_manifest(man, touched)
+    save_manifest(man, touched)
     if mode == "dry":
         print(f"TOTAL ≈ {total_est:.1f} Buzz (cap {cap})")
     elif mode == "run":

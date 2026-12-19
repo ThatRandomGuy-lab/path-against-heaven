@@ -1,0 +1,36 @@
+{
+ "batch": "batch1g_fxC_pilot",
+ "buzz_cap": 30,
+ "jobs": [
+  {
+   "id": "FXC-combo_sword_fire",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86101,
+   "prompt": "flying swords, a single flying chinese jian sword, the steel blade glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the sword shape clearly visible. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding"
+  },
+  {
+   "id": "FXC-combo_sword_none",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86102,
+   "prompt": "flying swords, a single flying chinese jian sword of polished steel, the blade edge shining with a thin pale blue-white sword qi glow, a thin faint white light trail behind it, the sword shape clearly visible. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding"
+  },
+  {
+   "id": "FXC-combo_spell_fire",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86103,
+   "prompt": "fire magic, a single compact fireball projectile, a bright orange-yellow sphere of fire with a hot white core, a short flame tail streaming behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding"
+  }
+ ]
+}

@@ -26,6 +26,9 @@ var _mm: Array = []                  # [team][shape] -> MultiMeshInstance2D
 var _textures: Array = []
 var _trail_mm := {}                 # "flame"/"spark"/"mist" additive, "mist_mix"/"leaf_mix" normal blend
 var _sid := 0
+var _sprite_mm := {}                # painted sprite name -> MultiMeshInstance2D (created on first use)
+var _sprite_aspect := {}            # name -> width / height
+var _sprite_count := {}
 ## render size per shape = (length, width) × radius, and a minimum length
 const SHAPE_SIZE := [[2.6, 2.6, 0.0], [1.6, 3.0, 0.0], [6.0, 2.2, 40.0], [7.0, 1.35, 70.0], [9.0, 1.4, 90.0],
 	[5.0, 1.9, 0.0], [3.2, 2.6, 0.0], [3.4, 2.8, 0.0], [3.4, 2.3, 0.0], [4.2, 1.4, 0.0], [6.0, 1.9, 0.0],
@@ -183,7 +186,26 @@ func step(dt: float) -> void:
 		queue_redraw()
 		_update_render()
 
+func _sprite_mmi(name: String, z: int) -> MultiMeshInstance2D:
+	var key := "%s@%d" % [name, z]
+	if not _sprite_mm.has(key):
+		var tex: Texture2D = load("res://art/fx/gen/%s.png" % name)
+		_sprite_aspect[name] = float(tex.get_width()) / float(tex.get_height())
+		_sprite_mm[key] = _mmi(tex, "res://shaders/sprite_fx.gdshader", z)
+	return _sprite_mm[key]
+
+func _put_sprite(name: String, z: int, xf: Transform2D, c: Color) -> void:
+	var mmi := _sprite_mmi(name, z)
+	var key := "%s@%d" % [name, z]
+	var n: int = _sprite_count.get(key, 0)
+	if n >= MAX:
+		return
+	mmi.multimesh.set_instance_transform_2d(n, xf)
+	mmi.multimesh.set_instance_color(n, c)
+	_sprite_count[key] = n + 1
+
 func _update_render() -> void:
+	_sprite_count.clear()
 	var counts := []
 	for t in 2:
 		var row := []
@@ -211,6 +233,23 @@ func _update_render() -> void:
 			c.a = 0.92
 		if held:
 			c.a *= 0.55   # summoned weapons hang in the air before they fly
+		var spr: String = m.get("sprite", "")
+		if spr != "":
+			# painted projectile: weapon/spell sprite, with the element streak painted behind it
+			_sprite_mmi(spr, 2 if t == 1 else 1)
+			var asp: float = _sprite_aspect[spr]
+			var ln: float = maxf(r * float(m.get("len", 6.0)), 40.0)
+			var dirv := Vector2.RIGHT.rotated(ang)
+			var aura: String = m.get("aura", "")
+			if aura != "" and not held:
+				_sprite_mmi(aura, 0)
+				var aasp: float = _sprite_aspect[aura]
+				var al := ln * 1.5
+				_put_sprite(aura, 0, Transform2D(ang, Vector2(al, al / aasp), 0.0, pos[i] - dirv * al * 0.3), Color(1, 1, 1, 0.85))
+			# the tip (sprite's right end) sits at the hit point, the rest trails behind it
+			var ctr: Vector2 = pos[i] - dirv * maxf(ln * 0.5 - r, 0.0)
+			_put_sprite(spr, 2 if t == 1 else 1, Transform2D(ang, Vector2(ln, ln / asp), 0.0, ctr), Color(1, 1, 1, c.a))
+			continue
 		var mmi: MultiMeshInstance2D = _mm[t][sh]
 		var n: int = counts[t][sh]
 		mmi.multimesh.set_instance_transform_2d(n, Transform2D(ang, size, 0.0, pos[i]))
@@ -253,6 +292,8 @@ func _update_render() -> void:
 			_mm[t][sh].multimesh.visible_instance_count = counts[t][sh]
 	for k in tc:
 		_trail_mm[k].multimesh.visible_instance_count = tc[k]
+	for key in _sprite_mm:
+		_sprite_mm[key].multimesh.visible_instance_count = _sprite_count.get(key, 0)
 
 func _draw() -> void:
 	# ground telegraphs for delayed strikes (few at a time, so plain draw calls are fine)

@@ -1,0 +1,106 @@
+{
+ "batch": "batch1f_icons_xl",
+ "buzz_cap": 15,
+ "jobs": [
+  {
+   "id": "ICONX-manual_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87000,
+   "prompt": "game item icon, a single old bamboo slip scroll tied with hemp string, a martial arts manual, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-manual_spirit",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87001,
+   "prompt": "game item icon, a single rolled silk scroll with jade rollers and a red ribbon, a cultivation manual, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-manual_earth",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87002,
+   "prompt": "game item icon, a single carved green jade slip tablet with faintly glowing inscriptions, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-manual_heaven",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87003,
+   "prompt": "game item icon, a single ornate book bound in gold with cloud patterns, glowing softly golden, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-manual_jiuchong",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87004,
+   "prompt": "game item icon, a single ancient cracked black jade slip with nine golden rings and a violet glow, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-spirit_stone",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87005,
+   "prompt": "game item icon, a single glowing pale blue spirit stone crystal, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-beast_core",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87006,
+   "prompt": "game item icon, a single glowing spirit beast core, a round orb with a silver-blue swirl inside, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-vitality_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87007,
+   "prompt": "game item icon, a single glowing red elixir pill with a faint golden aura, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-spirit_herb",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87008,
+   "prompt": "game item icon, a single rare spirit herb with glowing pale cyan leaves and roots, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  },
+  {
+   "id": "ICONX-talisman",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 87009,
+   "prompt": "game item icon, a single yellow paper talisman covered in red calligraphy runes, centered, isolated on a plain white background, soft painterly shading, no text",
+   "mature": false,
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped"
+  }
+ ]
+}
