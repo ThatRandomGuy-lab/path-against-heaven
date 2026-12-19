@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~34% (design complete; M0 7/10 tasks done)
+**Last updated:** 2026-12-19 · **Overall:** ~38% (design complete; M0 complete, awaiting your gate review)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -30,15 +30,15 @@
 | 0.3 Ink runtime | ✅ | inkgd (godot4 branch) works on 4.8: tags, vars, gates, externals, 18+ guard; inkjs compiler via npm |
 | 0.4 Art Batch 0 (≤50 Buzz) | ✅ | 45 Buzz: Bai Ruxue canon #1, Tuoba Lie (red-hair reroll), Qingxu gate bg, protagonist test, rig bodies; real rate ≈3.5–4 Buzz/image → beta cap raised to ~6,500 |
 | 0.5 Rig pipeline | ✅ | bg removal + polygon slicing + patching → 9-part cut-out rig; procedural idle/run/attack/cast/hit/dash/death verified by rendered frames |
-| 0.6 Combat slice | ⬜ | needs combat-feel answers |
-| 0.7 Auto-battle | ⬜ | after 0.6 |
+| 0.6 Combat slice | ✅ | weighty duel + ToI layer (barrages, flying swords, auto-cast, categories), 12 techniques, 3 loadouts, jump/flight, rival + spirit wolf + both; touch/keyboard/gamepad |
+| 0.7 Auto-battle | ✅ | toggle, 4 presets, gambit rules editor, priority, auto-resolve; bot: all fights resolve, deterministic |
 | 0.8 Sim benchmark | ✅ | 300 T1 + 3,000 T2 + 12×150 market: tick p95 2.1 ms desktop; on-device bench button in APK |
 | 0.9 Save/load | ✅ | versioned JSON + migration, 233 KB, 11 ms save / 9 ms load |
-| 0.10 Prototype report | ⬜ | at end of M0 |
+| 0.10 Prototype report | ✅ | `DESIGN/M0-report.md` |
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 0.
+- Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 49 Buzz (Batch 0, cap 60).
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.

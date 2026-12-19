@@ -1,6 +1,6 @@
 {
  "batch": "batch0",
- "buzz_cap": 50,
+ "buzz_cap": 60,
  "jobs": [
   {
    "id": "C-BAI-canon",
@@ -71,6 +71,15 @@
    "seed": 424242,
    "prompt": "1man, solo, adult man, short black hair tied back, open long grey cultivation disciple outer robe over fitted dark grey trousers and cloth boots, robe split open at the front showing legs, wide sleeves, cloth belt, full body, from side, profile, standing, legs apart in a wide stance, arms slightly away from body, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
    "neg_extra": ", cape, weapon, holding, scenery, cropped feet, cropped head, multiple views, text"
+  },
+  {
+   "id": "RIG-WOLF-base",
+   "size": "landscape",
+   "mature": false,
+   "quantity": 1,
+   "seed": 777001,
+   "prompt": "no humans, solo, giant spirit wolf, feral beast, grey-blue fur with faint glowing cyan qi markings along its spine, glowing pale eyes, bared fangs, full body, from side, profile facing left, standing on all fours, legs clearly separated, tail extended, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "neg_extra": ", human, rider, saddle, scenery, cropped legs, cropped tail, multiple views, text, sitting, lying"
   }
  ]
 }

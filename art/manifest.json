@@ -130,5 +130,19 @@
     "seed": null
    }
   ]
+ },
+ "RIG-WOLF-base": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219153659503-ojzc",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 777001,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant spirit wolf, feral beast, grey-blue fur with faint glowing cyan qi markings along its spine, glowing pale eyes, bared fangs, full body, from side, profile facing left, standing on all fours, legs clearly separated, tail extended, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch0/RIG-WOLF-base_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

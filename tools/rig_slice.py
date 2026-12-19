@@ -48,6 +48,11 @@ def remove_bg(im, tol):
 def main(spec_path):
     spec = json.load(open(spec_path))
     src = Image.open(os.path.join(ROOT, spec["source"])).convert("RGBA")
+    # erase (before the flood fill): paint regions with the background colour so the fill reaches
+    # pockets that inset sketches, calligraphy or a painted ground line would otherwise seal off
+    bgc = src.getpixel((2, 2))
+    for poly in spec.get("erase", []):
+        ImageDraw.Draw(src).polygon([tuple(v) for v in poly], fill=bgc)
     src = remove_bg(src, spec.get("bg_tolerance", 30))
     # enclosed background pockets the flood fill cannot reach: clear light pixels inside these polygons
     for poly in spec.get("clear", []):

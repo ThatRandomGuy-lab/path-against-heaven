@@ -13,6 +13,15 @@ func _ready() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 64)
 	box.add_child(title)
+	for spec in [["Duel: Rival Disciple", "rival"], ["Hunt: Spirit Wolf", "wolf"], ["Both at once", "both"]]:
+		var fb := Button.new()
+		fb.text = spec[0]
+		fb.custom_minimum_size = Vector2(600, 110)
+		fb.add_theme_font_size_override("font_size", 38)
+		fb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		var m: String = spec[1]
+		fb.pressed.connect(func(): get_tree().root.set_meta("battle_mode", m); get_tree().change_scene_to_file("res://scenes/battle_screen.tscn"))
+		box.add_child(fb)
 	var b := Button.new()
 	b.text = "Run device benchmark"
 	b.custom_minimum_size = Vector2(600, 120)

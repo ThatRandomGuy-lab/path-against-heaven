@@ -1,0 +1,118 @@
+{
+ "name": "wolf",
+ "facing": "left",
+ "parts": {
+  "body": {
+   "parent": null,
+   "z": 0,
+   "pivot": [
+    640,
+    450
+   ],
+   "origin": [
+    279,
+    131
+   ],
+   "size": [
+    707,
+    435
+   ]
+  },
+  "head": {
+   "parent": "body",
+   "z": 2,
+   "pivot": [
+    305,
+    330
+   ],
+   "origin": [
+    89,
+    192
+   ],
+   "size": [
+    280,
+    246
+   ]
+  },
+  "leg_f_far": {
+   "parent": "body",
+   "z": -1,
+   "pivot": [
+    430,
+    462
+   ],
+   "origin": [
+    341,
+    425
+   ],
+   "size": [
+    145,
+    298
+   ]
+  },
+  "leg_f_near": {
+   "parent": "body",
+   "z": 1,
+   "pivot": [
+    372,
+    452
+   ],
+   "origin": [
+    161,
+    415
+   ],
+   "size": [
+    285,
+    308
+   ]
+  },
+  "leg_b_far": {
+   "parent": "body",
+   "z": -1,
+   "pivot": [
+    902,
+    462
+   ],
+   "origin": [
+    845,
+    415
+   ],
+   "size": [
+    168,
+    304
+   ]
+  },
+  "leg_b_near": {
+   "parent": "body",
+   "z": 1,
+   "pivot": [
+    762,
+    452
+   ],
+   "origin": [
+    645,
+    415
+   ],
+   "size": [
+    241,
+    308
+   ]
+  },
+  "tail": {
+   "parent": "body",
+   "z": -2,
+   "pivot": [
+    962,
+    332
+   ],
+   "origin": [
+    925,
+    250
+   ],
+   "size": [
+    247,
+    296
+   ]
+  }
+ }
+}

@@ -6,7 +6,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 |---|---|---|
 | 1 | Foundation | ✅ approved (`DESIGN/01-foundation.md`) |
 | 2 | Identity: title, tone, premise, art style, 18+ scope | ✅ approved (`DESIGN/02-identity.md`) |
-| 2b | **Combat prototype** (one rigged fighter vs one enemy; de-risks the art pipeline) | ⬜ deferred; schedule when you choose |
+| 2b | **Combat prototype** (one rigged fighter vs one enemy; de-risks the art pipeline) | ✅ delivered as part of M0 (`DESIGN/M0-report.md`) |
 | 3 | World: map, regions, sects, realms, cosmology | ✅ approved (`DESIGN/03-world.md`) |
 | 4 | Characters | ✅ approved (`DESIGN/04-characters.md`) |
 | 5 | Plotline: acts, routes, endings | ✅ approved |
