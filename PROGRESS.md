@@ -1,0 +1,33 @@
+# Progress
+
+**Last updated:** 2026-12-19 · **Overall:** ~28% (design phase nearly done)
+
+## Decisions log
+- 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
+- 2026-12-19: Phase 1 approved (see `DESIGN/01-foundation.md`), plus an early combat prototype.
+- 2026-12-19: Phase 2 approved: *Path Against Heaven* (see `DESIGN/02-identity.md`). Folder renamed. No age gate. Combat prototype moved to after Phase 3.
+- 2026-12-19: Phase 3 approved: Liufang Continent, 12 regions (all full depth), 9-realm ladder (release cap Peak Nascent Soul), factions, own-sect founding (see `DESIGN/03-world.md`). Prototype deferred again; going straight to Phase 4.
+- 2026-12-19: Phase 4 approved: everyone simulated, ages follow realms, protagonist starts at 15–16 with hard 18+ locks on all romance and sexual content, 3 origin casts, rival Jin Tianyu/Tianyao, the Heaven-Envoy, 8 companions with full agency (see `DESIGN/04-characters.md`).
+
+- 2026-12-19: Phase 5 drafted (`DESIGN/05-plot.md`): layered truth (Heaven is someone → a parasite world), Jiuchong fell to war plus betrayal, the traitor became the Envoy, mortal = the seed's formation master, Old Liu a loyal servant, Gatewardens keepers of the formation, karma + Dao heart paths, attention meter, open-ended companions, consent-based harem, a double solitary reward, choice of legacy or restart at death, the Envoy unmasks as the cliffhanger.
+
+- 2026-12-19: Phase 6 drafted: action-based time, seclusion plus active cultivation, origin roots, tribulation fights, free art collection with 3 quick-swap loadouts, 5 combat resources, graded/refined/bonded treasures, 4 crafts, bond-scaled dual cultivation (18+ locked), spirit stones + contribution + barter plus a full dynamic market, tiered NPC sim (300/3,000), medium sect management, 3 difficulty modes, slots + autosave.
+
+- 2026-12-19: Phase 7 drafted: Ink-authored events, weighted pools + director, hidden fortune + seed, destiny threads, 4 world-event types, faction boards + NPC quests, subtle consequences + Chronicle, 4 adult scene categories under strict 18+/consent/toggle rules, ~870 events, vertical-slice-first writing order.
+
+- 2026-12-19: Phase 8 drafted: WAI-illustrious + style lock, tag/seed consistency, script-sliced Skeleton2D rigs, 3,000 Buzz beta (balanced split, 5 batches), layered protagonist kit (youth SFW / adult stages), CC0 audio, procedural ink UI.
+
+- 2026-12-19: Phase 9 drafted: M0 tech prototype (Godot+APK, Ink, rig combat, sim bench, saves, Batch 0 art) → M1 core systems → M2 vertical slice → M3 Beta 1 → M4–M6 act betas → M7 release; milestone gates with builds and reports; local git now.
+
+## Open questions
+- Phases 5–8 approved. Phase 9 draft (`DESIGN/09-production.md`) awaiting approval. Next: M0 tech prototype.
+- Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 0.
+- Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
+- Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
+- Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.
+- Risk: scope has grown (12 full regions, 8 companions, sect management, everyone-simulated NPCs); to be sized in Phase 9.
+
+## Forbidden list
+- Always: no minors in any romantic or sexual content, no incest, no bestiality. All such characters are clearly adults (18+).
+- Protagonist is 15–16 at start: no romance, flirting, sexual content or dual cultivation until 18; both participants must be 18+ (enforced by an age check in code).
+- User-specified: non-consensual / coercive content only on optional dark paths, behind an off-by-default toggle. Sex scenes stay sensual (fade at peak) until you switch to explicit.

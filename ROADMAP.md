@@ -1,0 +1,28 @@
+# Path Against Heaven: Roadmap
+
+Plan-first process: every phase is a question round, then a written design doc, then your approval, before anything is built.
+
+| Phase | Topic | Status |
+|---|---|---|
+| 1 | Foundation | ✅ approved (`DESIGN/01-foundation.md`) |
+| 2 | Identity: title, tone, premise, art style, 18+ scope | ✅ approved (`DESIGN/02-identity.md`) |
+| 2b | **Combat prototype** (one rigged fighter vs one enemy; de-risks the art pipeline) | ⬜ deferred; schedule when you choose |
+| 3 | World: map, regions, sects, realms, cosmology | ✅ approved (`DESIGN/03-world.md`) |
+| 4 | Characters | ✅ approved (`DESIGN/04-characters.md`) |
+| 5 | Plotline: acts, routes, endings | ✅ approved |
+| 6 | Systems: cultivation, combat, lifespan, Dao, economy, difficulty modes | ✅ approved |
+| 7 | Events: story beats, world events, encounters, quests, scenes | ✅ approved |
+| 8 | Art and audio asset plan | ✅ approved |
+| 9 | Production milestones, build, test, release | 🟡 draft written, awaiting approval |
+
+## Ideas / Backlog
+- Character LoRAs if tag consistency drifts; AI-generated music
+- Deep sect management (territory, diplomacy, wars)
+- Separate combat-difficulty slider; cloud save sync
+- 5-stage companion routes (Meet → Trust → Personal quest → Bond → Vow) layered over the open-ended event pools
+- Fate of the Jiuchong Sect Master; the full purpose of the seed (sequel)
+- 4 more origins after launch: massacre survivor, fallen genius, demonic-path orphan, Heaven-chosen Dao
+- Per-preset protagonist CG variants (after the art pipeline is proven)
+- Later realms 5–9 (Spirit Transformation → Dao Origin) and other worlds beyond Liufang
+- 4 more origins' casts (rival, villain, mentor) when those origins are added
+- Switch scenes from sensual-fade to fully explicit (your call, later)
