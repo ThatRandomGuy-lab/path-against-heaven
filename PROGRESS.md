@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~38% (design complete; M0 complete, awaiting your gate review)
+**Last updated:** 2026-12-19 · **Overall:** ~36% (M0 gate: redesign requested; combat v2 draft awaiting approval)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -18,6 +18,8 @@
 - 2026-12-19: Phase 8 drafted: WAI-illustrious + style lock, tag/seed consistency, script-sliced Skeleton2D rigs, 3,000 Buzz beta (balanced split, 5 batches), layered protagonist kit (youth SFW / adult stages), CC0 audio, procedural ink UI.
 
 - 2026-12-19: Phase 9 drafted: M0 tech prototype (Godot+APK, Ink, rig combat, sim bench, saves, Batch 0 art) → M1 core systems → M2 vertical slice → M3 Beta 1 → M4–M6 act betas → M7 release; milestone gates with builds and reports; local git now.
+
+- 2026-12-19: M0 gate feedback: Android set aside (PC only); combat to become a top-down 3/4 action RPG with bullet elements, like Tale of Immortal (left/right-flip figures, mouse-aimed element × form basic attack, random art affixes, bullets grow with realm); auto skills off by default (per-skill toggle); hybrid fighting locations (action maps + arenas); tiles + painted props; mouse + keyboard only. Draft `DESIGN/06b-combat-v2.md`; proposed milestone M0b.
 
 ## Open questions
 - All design phases 1–9 approved. M0 tech prototype in progress.
