@@ -137,6 +137,8 @@ You can learn any number of arts and save **3 loadouts**, swapped mid-fight with
 
 ## 6. Bullet element (Q7): grows with realm
 
+> **Superseded 2026-12-19** by `06c` §11.1: every attack is aimed. Enemies don't spray rings or spirals; each boss has one radial ultimate per fight.
+
 | Realm | Enemy attacks | Your arts |
 |---|---|---|
 | **Qi Condensation** | telegraphed single shots, short bursts, melee lunges | 1–2 projectiles |

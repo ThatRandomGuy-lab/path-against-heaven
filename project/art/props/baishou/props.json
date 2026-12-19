@@ -103,19 +103,6 @@
   "solid": false,
   "decal": true
  },
- "den": {
-  "size": [
-   455,
-   300
-  ],
-  "anchor": [
-   227.5,
-   300
-  ],
-  "radius": 120,
-  "solid": true,
-  "decal": false
- },
  "shrine": {
   "size": [
    195,
@@ -154,5 +141,109 @@
   "radius": 80,
   "solid": true,
   "decal": false
+ },
+ "peb_0": {
+  "size": [
+   52,
+   32
+  ],
+  "anchor": [
+   26.0,
+   32
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
+ },
+ "peb_1": {
+  "size": [
+   72,
+   51
+  ],
+  "anchor": [
+   36.0,
+   51
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
+ },
+ "peb_2": {
+  "size": [
+   72,
+   48
+  ],
+  "anchor": [
+   36.0,
+   48
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
+ },
+ "peb_3": {
+  "size": [
+   40,
+   24
+  ],
+  "anchor": [
+   20.0,
+   24
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
+ },
+ "peb_4": {
+  "size": [
+   178,
+   110
+  ],
+  "anchor": [
+   89.0,
+   110
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
+ },
+ "peb_5": {
+  "size": [
+   113,
+   66
+  ],
+  "anchor": [
+   56.5,
+   66
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
+ },
+ "peb_6": {
+  "size": [
+   172,
+   117
+  ],
+  "anchor": [
+   86.0,
+   117
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
+ },
+ "peb_7": {
+  "size": [
+   275,
+   180
+  ],
+  "anchor": [
+   137.5,
+   180
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
  }
 }

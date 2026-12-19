@@ -1,11 +1,12 @@
 extends Control
-## M0c menu: element × form, companions, realm, then a mode. Plus the world-sim benchmark.
+## M0d menu: dropdowns for every option (no click-cycling), window controls, then Start.
 
-var opts := {"element": "fire", "form": "sword", "companions": 2, "realm": "fe"}
+var opts := {"mode": "map", "element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"}
 var out: Label
-var btns := {}
 const ELEMS := ["fire", "water", "lightning", "metal", "wood", "earth", "ice", "wind", "blood"]
 const FORMS := ["sword", "saber", "spear", "fist", "palm", "finger", "spell"]
+const MODES := [["map", "Hunt: Baishou Forest (Silvermane Wolf King)"], ["duel_rival", "Duel: Rival Disciple"],
+	["duel_elder", "Life-and-Death Duel: Rogue Core Formation Elder"], ["stress", "Developer: bullet stress test"]]
 
 func _ready() -> void:
 	var bg := ColorRect.new()
@@ -15,66 +16,62 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 14)
+	box.add_theme_constant_override("separation", 16)
 	add_child(box)
 	var title := Label.new()
-	title.text = "Path Against Heaven\nM0c — combat prototype (reference style)"
+	title.text = "Path Against Heaven\nM0d — combat prototype"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 52)
 	box.add_child(title)
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	for k in ["element", "form", "companions", "realm"]:
-		var key: String = k
-		var b := _btn("", func(): _cycle(key), 360)
-		btns[key] = b
-		row.add_child(b)
-	box.add_child(row)
-	_labels()
-	for spec in [["Explore: Baishou Forest hunt (Wolf King boss)", "map"], ["Duel: Rival Disciple", "duel_rival"],
-			["Life-and-Death Duel: Rogue Core Formation Elder", "duel_elder"], ["Bullet stress test", "stress"]]:
-		var m: String = spec[1]
-		box.add_child(_btn(spec[0], func(): _start(m)))
-	box.add_child(_btn("World-sim benchmark", _bench))
-	box.add_child(_btn("Quit", func(): get_tree().quit()))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 16)
+	grid.add_theme_constant_override("v_separation", 10)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(grid)
+	_row(grid, "Battle", MODES.map(func(m): return m[1]), 0, func(i): opts.mode = MODES[i][0])
+	_row(grid, "Element (spiritual root)", ELEMS.map(func(e): return Arts.ELEMENTS[e].name), 0, func(i): opts.element = ELEMS[i])
+	_row(grid, "Form (martial art)", FORMS.map(func(f): return Arts.FORMS[f].name), 0, func(i): opts.form = FORMS[i])
+	_row(grid, "Companions travelling with you", ["None (alone)", "1 companion", "2 companions", "3 companions"], 0, func(i): opts.companions = i)
+	_row(grid, "Situational help", ["None", "A friend happens to be nearby"], 0, func(i): opts.situational = "none" if i == 0 else "friend")
+	_row(grid, "Your realm", ["Foundation Establishment 1", "Qi Condensation 12 (Mystical Ability locked)"], 0, func(i): opts.realm = "fe" if i == 0 else "qc")
+	var start := Button.new()
+	start.text = "Start battle"
+	start.custom_minimum_size = Vector2(420, 72)
+	start.add_theme_font_size_override("font_size", 30)
+	start.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	start.pressed.connect(_start)
+	box.add_child(start)
+	var bench := Button.new()
+	bench.text = "World-sim benchmark"
+	bench.custom_minimum_size = Vector2(420, 52)
+	bench.add_theme_font_size_override("font_size", 22)
+	bench.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bench.pressed.connect(_bench)
+	box.add_child(bench)
+	box.add_child(Ui.window_row(get_tree()))
 	out = Label.new()
 	out.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	out.add_theme_font_size_override("font_size", 26)
+	out.add_theme_font_size_override("font_size", 24)
 	box.add_child(out)
 	var help := Label.new()
-	help.text = "WASD move · mouse aim · LMB basic art · RMB/Q/E techniques · R divine art · F mystical ability · Space movement · Shift ward\n1-5 quick items · Tab swap loadout · T auto-battle · X (hold) run · F1/F2/F3 companion commands · G take over · L loadout · Esc AI settings"
+	help.text = "WASD move · mouse aim · LMB basic art · RMB/Q/E techniques · R divine art · F mystical ability · Space movement · Shift ward\n1-5 quick items · Tab swap loadout · T auto-battle · X (hold) run · F1/F2/F3 companion commands · G take over · L loadout · Esc pause menu"
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.add_theme_font_size_override("font_size", 19)
 	help.modulate = Color(1, 1, 1, 0.65)
 	box.add_child(help)
 
-func _btn(t: String, cb: Callable, w := 700) -> Button:
-	var b := Button.new()
-	b.text = t
-	b.custom_minimum_size = Vector2(w, 64)
-	b.add_theme_font_size_override("font_size", 26)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	b.pressed.connect(cb)
-	return b
+func _row(grid: GridContainer, label: String, items: Array, sel: int, cb: Callable) -> void:
+	var l := Label.new()
+	l.text = label
+	l.add_theme_font_size_override("font_size", 24)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.custom_minimum_size = Vector2(380, 0)
+	grid.add_child(l)
+	grid.add_child(Ui.dropdown(items, sel, cb, 560))
 
-func _cycle(k: String) -> void:
-	match k:
-		"element": opts.element = ELEMS[(ELEMS.find(opts.element) + 1) % ELEMS.size()]
-		"form": opts.form = FORMS[(FORMS.find(opts.form) + 1) % FORMS.size()]
-		"companions": opts.companions = (opts.companions + 1) % 4
-		"realm": opts.realm = "qc" if opts.realm == "fe" else "fe"
-	_labels()
-
-func _labels() -> void:
-	btns.element.text = "Element: %s ▸" % Arts.ELEMENTS[opts.element].name
-	btns.form.text = "Form: %s ▸" % Arts.FORMS[opts.form].name
-	btns.companions.text = "Companions: %d ▸" % opts.companions
-	btns.realm.text = "Realm: %s ▸" % ("Foundation 1" if opts.realm == "fe" else "Qi Condensation 12")
-
-func _start(mode: String) -> void:
-	var o := opts.duplicate()
-	o["mode"] = mode
-	get_tree().root.set_meta("combat_opts", o)
+func _start() -> void:
+	get_tree().root.set_meta("combat_opts", opts.duplicate())
 	get_tree().change_scene_to_file("res://scenes/combat.tscn")
 
 func _bench() -> void:

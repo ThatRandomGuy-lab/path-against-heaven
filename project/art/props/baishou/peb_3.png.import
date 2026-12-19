@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clbq6jq6s8ga2"
-path="res://.godot/imported/den.png-762fc9125ce93c39b74547c65aa1f199.ctex"
+uid="uid://u3ptjp4hrj3k"
+path="res://.godot/imported/peb_3.png-7b18a17ce351ad644cfb72a937e3f1fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/baishou/den.png"
-dest_files=["res://.godot/imported/den.png-762fc9125ce93c39b74547c65aa1f199.ctex"]
+source_file="res://art/props/baishou/peb_3.png"
+dest_files=["res://.godot/imported/peb_3.png-7b18a17ce351ad644cfb72a937e3f1fb.ctex"]
 
 [params]
 

@@ -42,3 +42,5 @@
 | 2026-12-19 16:51 | batch0d_ink | INK-tree | 2.0 | succeeded |
 | 2026-12-19 16:53 | batch0d_ink | INK-rock-solo | 2.0 | succeeded |
 | 2026-12-19 16:53 | batch0d_ink | INK-tree-solo | 2.0 | succeeded |
+| 2026-12-19 18:08 | batch0e_decals | DEC-tufts | 2.0 | succeeded |
+| 2026-12-19 18:08 | batch0e_decals | DEC-pebbles | 2.0 | succeeded |

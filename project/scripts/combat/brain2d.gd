@@ -128,7 +128,9 @@ func think(dt: float) -> void:
 	if mode == "player" and me.hp < me.max_hp * 0.3 and me.items.size() > 0 and me.items[0].count > 0 and me.heal_left <= 0.0:
 		me.want_item = 0
 	# 4. techniques
-	if mode == "enemy" or me.enemy_techs.size() > 0:
+	if me.want_enemy_tech != "":
+		pass
+	elif mode == "enemy" or me.enemy_techs.size() > 0:
 		for id in me.enemy_techs:
 			var d := Arts.tech(id)
 			if me.tech_ready(id) and dist <= d.range:
@@ -214,16 +216,23 @@ func _pack_aggro() -> void:
 func _boss_logic() -> void:
 	if me.kind != "boss":
 		return
+	var t: String = me.get_meta("type", "")
 	if _boss_phase == 1 and me.hp < me.max_hp * 0.5:
 		_boss_phase = 2
-		var t: String = me.get_meta("type", "")
 		if t == "elder":
-			me.enemy_techs = ["spiral", "ring16", "slam", "fan7"]
-			me.world.add_text(me.hit_center() + Vector2(0, -150), "Blood Lotus Domain!", Color(1, 0.3, 0.4), 34)
+			me.enemy_techs = ["slam", "ring16", "ring12", "fan7"]
+			me.world.add_text(me.hit_center() + Vector2(0, -150), "The elder's blood boils!", Color(1, 0.3, 0.4), 34)
 		elif t == "wolf_king":
-			me.enemy_techs = ["summon_cubs", "moon_spiral", "stomp", "howl_wave", "sweep"]
+			me.enemy_techs = ["summon_cubs", "stomp", "howl_wave", "sweep"]
 			me.world.add_text(me.hit_center() + Vector2(0, -220), "The Wolf King rages!", Color(0.8, 0.9, 1.0), 36)
 		me.cds.clear()
+	# one all-around ultimate per fight, below 30% HP (design rule 06c §11.1)
+	if me.hp < me.max_hp * 0.3 and not me.get_meta("ult_used", false):
+		var ult := "spiral" if t == "elder" else ("moon_spiral" if t == "wolf_king" else "")
+		if ult != "" and not me.busy():
+			me.set_meta("ult_used", true)
+			me.want_enemy_tech = ult
+			me.world.add_text(me.hit_center() + Vector2(0, -190), Arts.tech(ult).name + "!", Color(1, 0.85, 0.5), 40)
 
 func _stress_pattern() -> void:
 	for id in ["spiral", "ring16", "ring12"]:

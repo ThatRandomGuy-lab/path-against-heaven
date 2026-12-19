@@ -77,19 +77,6 @@
    "solid": false,
    "decal": true
   },
-  "den": {
-   "source": "art/raw/batch0b/PROP-BS-den_0.jpg",
-   "erase": [
-    [
-     1110,
-     780,
-     1216,
-     832
-    ]
-   ],
-   "height": 300,
-   "radius": 120
-  },
   "shrine": {
    "source": "art/raw/batch0b/PROP-BS-shrine_0.jpg",
    "height": 270,

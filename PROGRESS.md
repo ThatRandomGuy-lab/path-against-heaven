@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~44% (M0c reference-style combat prototype complete; awaiting your playtest gate)
+**Last updated:** 2026-12-19 · **Overall:** ~45% (M0d revision pass complete; awaiting your playtest)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -57,6 +57,10 @@
 
 - 2026-12-19: M0c built and tested. Biggest remaining gap: real character art (still the tinted M0 rig).
 
+- 2026-12-19: M0c playtest feedback: bullets = aimed skills only (bosses: one radial ultimate), no creatures in props, allies only invited + situational, cleaner ground (plain wash + sparse decals, 4 Buzz), maximized window + dropdown menu + window controls. Recorded in `06c` §11; M0d (revision pass) started.
+
+- 2026-12-19: M0d done: aimed attacks everywhere (bosses: one radial ultimate), den removed, allies invited-only + situational friend, clean ink-wash ground (decals + code-drawn tufts), maximized window, dropdown menu, pause menu with display/minimize/quit. `DESIGN/M0d-report.md`.
+
 ## Open questions
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
@@ -76,7 +80,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 139 Buzz (Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14).
+- Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 143 Buzz (Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4).
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.

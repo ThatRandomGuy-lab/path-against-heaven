@@ -127,3 +127,29 @@ The zoom blends smoothly when a boss engages.
 - Adds companions-in-battle and fleeing to Phase 6, and feeds grudge threads into the Phase 7 destiny system.
 - **Risk:** the effects (c.6) and companion AI (c.4) are the largest parts.
 - **Risk:** a busy screen with 3 companions, swarms and bullets. Mitigation: readability rules (§1) and the ink-muted ground.
+
+---
+
+## 11. Revisions after the M0c playtest (2026-12-19, your feedback and answers)
+
+1. **"Bullet element" means aimed skills.**
+   - **Everyone aims.** You, NPCs and beasts all aim and shoot spells and martial arts at a target: flying swords, fire bolts, lightning, palm waves, volleys, beams, cones, and telegraphed strikes at the target's position.
+   - **Enemies no longer spray rings or spirals.**
+   - **Exception:** each **boss has one all-around ultimate per fight**, its climax (used once, below 30% HP).
+   - **Your radial skills become aimed:**
+     - Frost Lotus Ring → **Frost Lotus Cone**;
+     - Sunburst Spear Array → the spears gather in a halo behind you, then **all fly at your target**.
+   - *This supersedes the "bullets grow with realm" table in `06b` §6.* Bosses grow by aiming harder: faster volleys, more projectiles per volley, more telegraphed strikes.
+2. **No creatures or people painted into props or backgrounds** (the wolf in the den). Environment art prompts exclude animals and people; the den prop is removed until it can be remade empty.
+3. **Allies join when invited or when the situation fits.**
+   - **Invited:** companions fight beside you only if you have asked them to travel with you. The default is none.
+   - **Situational:** other NPCs may join a fight on their own when it makes sense — a friend nearby, sect mates defending the sect, someone who owes you. The world simulation decides; the prototype demonstrates it with a "Friend nearby" option.
+4. **Clean battleground.**
+   - A mostly plain pale ink-wash ground with large open spaces.
+   - Sparse single grass tufts and pebbles as separate decals.
+   - A few trees, bamboo and rocks, kept to the edges and corners.
+5. **Window and menu.**
+   - The game starts **maximized** (with a title bar) and scales the 1920×1080 layout to fit.
+   - The menu uses **dropdowns** instead of click-to-cycle buttons: element, form, companions, situational help, realm, mode.
+   - **Display mode** dropdown (Fullscreen / Borderless / Windowed / Maximized), **Minimize** and **Quit** buttons.
+   - **Esc in battle** opens a pause menu: Resume, Loadout, AI settings, Display mode, Minimize, Return to menu, Quit.

@@ -27,18 +27,18 @@ func _initialize() -> void:
 	root.size = Vector2i(1920, 1080)
 	Controls.ensure()
 	var which := (OS.get_environment("SHOTS") if OS.has_environment("SHOTS") else "map_pack,map_king,duel_rival,duel_elder,panels").split(",")
-	var base := {"element": "fire", "form": "sword", "companions": 2, "realm": "fe"}
+	var base := {"element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"}
 	if "map_pack" in which:
 		var o := base.duplicate(); o["mode"] = "map"
 		await _run(o, func(w): 
 			for i in w.party.size(): w.party[i].position = Vector2(1150 - i * 70, 1150 + i * 60)
 			w.player_auto = true, [3.0], ["map_pack"])
 	if "map_king" in which:
-		var o2 := base.duplicate(); o2["mode"] = "map"; o2["companions"] = 3
+		var o2 := base.duplicate(); o2["mode"] = "map"; o2["companions"] = 2
 		await _run(o2, func(w):
 			for i in w.party.size(): w.party[i].position = w.boss.position + Vector2(-520 + i * 70, 280)
 			w.player_auto = true
-			w.boss.hp = w.boss.max_hp * 0.48
+			w.boss.hp = w.boss.max_hp * 0.29
 			w.hero.divine_charge = 100.0, [2.5, 5.5], ["map_king1", "map_king2"])
 	if "duel_rival" in which:
 		var o3 := base.duplicate(); o3["mode"] = "duel_rival"; o3["companions"] = 0

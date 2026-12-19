@@ -58,7 +58,8 @@ def main(spec_path):
     spec = json.load(open(spec_path))
     out = os.path.join(ROOT, "project", "art", "props", spec["set"])
     os.makedirs(out, exist_ok=True)
-    meta = {}
+    mp = os.path.join(out, "props.json")
+    meta = json.load(open(mp)) if os.path.exists(mp) else {}   # merge: keep decals from other tools
     previews = []
     for name, p in spec["props"].items():
         im = Image.open(os.path.join(ROOT, p["source"])).convert("RGBA")

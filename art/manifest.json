@@ -624,5 +624,41 @@
     "seed": null
    }
   ]
+ },
+ "DEC-tufts": {
+  "batch": "batch0e_decals",
+  "workflow": "1744820-20261219180823917-e8uw",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 61001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset sheet, three small separate wild grass tufts of different sizes in a row, traditional chinese ink wash painting style, grey-green ink brush strokes, seen from slightly above, each item separate with lots of empty white space between them, plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch0e_decals/DEC-tufts_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0e_decals/DEC-tufts_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "DEC-pebbles": {
+  "batch": "batch0e_decals",
+  "workflow": "1744820-20261219180835494-uejn",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 61002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset sheet, three small separate clusters of grey pebbles with a little moss, in a row, traditional chinese ink wash painting style, grey-green ink brush strokes, seen from slightly above, each item separate with lots of empty white space between them, plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch0e_decals/DEC-pebbles_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0e_decals/DEC-pebbles_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

@@ -36,7 +36,7 @@ const TECH := {
 	# --- skills (RMB / Q / E) ---
 	"fan":          {"name": "Sword Qi Fan",            "short": "Fan",     "slot": "skill",  "qi": 14, "ds": 0,  "cd": 3.5,  "range": 650.0, "cast": 0.2},
 	"sword_rain":   {"name": "Falling Sword Rain",      "short": "Rain",    "slot": "skill",  "qi": 22, "ds": 0,  "cd": 6.0,  "range": 650.0, "cast": 0.3},
-	"frost_ring":   {"name": "Frost Lotus Ring",        "short": "Frost",   "slot": "skill",  "qi": 20, "ds": 0,  "cd": 7.0,  "range": 320.0, "cast": 0.3},
+	"frost_ring":   {"name": "Frost Lotus Cone",        "short": "Frost",   "slot": "skill",  "qi": 20, "ds": 0,  "cd": 7.0,  "range": 320.0, "cast": 0.3},
 	"spike":        {"name": "Divine Sense Spike",      "short": "Spike",   "slot": "skill",  "qi": 8,  "ds": 10, "cd": 8.0,  "range": 900.0, "cast": 0.2},
 	"qi_barrier":   {"name": "Qi Barrier",              "short": "Barrier", "slot": "skill",  "qi": 28, "ds": 0,  "cd": 12.0, "range": 0.0,   "cast": 0.2},
 	"heal":         {"name": "Restore Vitality",        "short": "Heal",    "slot": "skill",  "qi": 32, "ds": 0,  "cd": 15.0, "range": 0.0,   "cast": 0.3},
@@ -46,7 +46,7 @@ const TECH := {
 	# --- divine arts (R): no cooldown, need a full charge ---
 	"thunder":      {"name": "Nine Heavens Thunder",    "short": "Thunder", "slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 900.0, "cast": 0.5},
 	"sword_storm":  {"name": "Ten Thousand Swords",     "short": "Storm",   "slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 700.0, "cast": 0.6},
-	"spear_halo":   {"name": "Sunburst Spear Array",    "short": "Sunburst","slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 800.0, "cast": 0.3},
+	"spear_halo":   {"name": "Sunburst Spear Array",    "short": "Sunburst","slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 900.0, "cast": 0.3},
 	# --- mystical abilities (F, Foundation Establishment+) ---
 	"ink_domain":   {"name": "Ink Mountain Domain",     "short": "Domain",  "slot": "mystic", "qi": 30, "ds": 0,  "cd": 30.0, "range": 0.0,   "cast": 0.5},
 	# --- movement arts (Space) ---
@@ -58,18 +58,18 @@ const TECH := {
 	"pounce":      {"name": "Pounce",      "slot": "enemy", "cd": 4.5, "range": 420.0, "cast": 0.35},
 	"howl":        {"name": "Moon Howl",   "slot": "enemy", "cd": 12.0, "range": 600.0, "cast": 0.5},
 	"fan3":        {"name": "Flame Fan",   "slot": "enemy", "cd": 3.0, "range": 600.0, "cast": 0.35},
-	"ring8":       {"name": "Water Ring",  "slot": "enemy", "cd": 4.0, "range": 700.0, "cast": 0.45},
+	"ring8":       {"name": "Tide Volley", "slot": "enemy", "cd": 3.5, "range": 700.0, "cast": 0.4},
 	"mines":       {"name": "Tide Mines",  "slot": "enemy", "cd": 7.0, "range": 700.0, "cast": 0.5},
 	"fan7":        {"name": "Blood Fan",   "slot": "enemy", "cd": 2.6, "range": 900.0, "cast": 0.4},
-	"ring12":      {"name": "Blood Ring",  "slot": "enemy", "cd": 3.6, "range": 900.0, "cast": 0.5},
-	"spiral":      {"name": "Blood Lotus Spiral", "slot": "enemy", "cd": 7.0, "range": 1100.0, "cast": 0.6},
-	"ring16":      {"name": "Crimson Bloom", "slot": "enemy", "cd": 2.2, "range": 1100.0, "cast": 0.3},
+	"ring12":      {"name": "Blood Palm Volley", "slot": "enemy", "cd": 3.2, "range": 900.0, "cast": 0.4},
+	"spiral":      {"name": "Blood Lotus Bloom", "slot": "enemy", "cd": 0.0, "range": 2000.0, "cast": 0.8, "boss_ultimate": true},
+	"ring16":      {"name": "Crimson Lance", "slot": "enemy", "cd": 2.0, "range": 1100.0, "cast": 0.3},
 	"slam":        {"name": "Corpse Palm", "slot": "enemy", "cd": 5.0, "range": 900.0, "cast": 0.3},
 	"stomp":       {"name": "Earthshaker Stomp", "slot": "enemy", "cd": 6.0, "range": 330.0, "cast": 0.9},
 	"sweep":       {"name": "Moon Claw Sweep",   "slot": "enemy", "cd": 3.5, "range": 300.0, "cast": 0.6},
-	"howl_wave":   {"name": "Silver Howl",       "slot": "enemy", "cd": 5.0, "range": 1000.0, "cast": 0.5},
+	"howl_wave":   {"name": "Silver Howl",       "slot": "enemy", "cd": 4.5, "range": 1000.0, "cast": 0.5},
 	"summon_cubs": {"name": "Call of the Pack",  "slot": "enemy", "cd": 14.0, "range": 1200.0, "cast": 0.8},
-	"moon_spiral": {"name": "Moonfall Spiral",   "slot": "enemy", "cd": 9.0, "range": 1200.0, "cast": 0.6},
+	"moon_spiral": {"name": "Moonfall",          "slot": "enemy", "cd": 0.0, "range": 2000.0, "cast": 0.8, "boss_ultimate": true},
 }
 
 ## Quick items (1-5). Prototype stock; the real inventory comes in M1.

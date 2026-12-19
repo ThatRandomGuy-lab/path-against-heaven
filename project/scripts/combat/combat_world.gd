@@ -44,6 +44,9 @@ var _hostile_cache := {}
 var _frame := 0
 var _prop_set := "baishou"
 var combo_glyphs := 0
+var situational := "none"         # "friend": a friend happens to be nearby (prototype stand-in for the world sim)
+var _friend_joined := false
+var boss_ultimates := 0
 
 const ENEMIES := {
 	"wolf":       {"name": "Spirit Wolf", "realm": "Qi Condensation 6", "tier": 1.5, "rig": "wolf", "scale": 0.15, "kind": "beast", "hp": 70.0, "speed": 300.0, "radius": 34.0, "techs": ["bite", "pounce"], "range": 70.0, "dodge": 0.0, "level": 1.0},
@@ -52,7 +55,7 @@ const ENEMIES := {
 	"wolf_king":  {"name": "Silvermane Wolf King", "realm": "Foundation Peak · Beast King", "tier": 2.75, "rig": "wolf", "scale": 0.55, "kind": "boss", "hp": 5200.0, "speed": 250.0, "radius": 110.0, "techs": ["sweep", "stomp", "howl_wave", "summon_cubs"], "range": 200.0, "dodge": 0.0, "level": 2.0},
 	"rogue":      {"name": "Rogue Disciple", "realm": "Qi Condensation 12", "tier": 1.75, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
 	"caster":     {"name": "Tide Adept", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 150.0, "speed": 270.0, "radius": 28.0, "element": "water", "form": "spell", "techs": ["mines", "ring8"], "range": 480.0, "dodge": 0.45, "level": 1.3, "tint": Color(0.7, 0.85, 1.1)},
-	"elder":      {"name": "Rogue Elder", "realm": "Core Formation 1", "tier": 3.0, "rig": "m_base", "scale": 0.25, "kind": "boss", "hp": 1500.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
+	"elder":      {"name": "Rogue Elder", "realm": "Core Formation 1", "tier": 3.0, "rig": "m_base", "scale": 0.25, "kind": "boss", "hp": 2600.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
 	"rival":      {"name": "Rival Disciple", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 420.0, "speed": 330.0, "radius": 28.0, "element": "lightning", "form": "finger", "techs": [], "range": 420.0, "dodge": 0.6, "level": 1.0, "tint": Color(0.85, 0.85, 1.15), "swords": 1},
 }
 
@@ -91,6 +94,7 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 		"duel_elder": _build_duel(opts, "elder")
 		"stress": _build_stress(opts)
 	_add_companions(int(opts.get("companions", 0)) if mode != "stress" else 0)
+	situational = opts.get("situational", "none")
 	if camera:
 		camera.limit_left = int(bounds.position.x)
 		camera.limit_top = int(bounds.position.y)
@@ -201,30 +205,31 @@ func _build_map(opts: Dictionary) -> void:
 	if not headless:
 		_make_ground()
 	_make_hero(Vector2(500, 1500), opts)
+	# clean battleground (06c §11.4): trees/bamboo only along the edges and a few corner groves,
+	# a handful of rocks, sparse tufts and pebbles; fight zones stay open; no creatures in props
 	var clear_zones := [Vector2(500, 1500), Vector2(1600, 1080), Vector2(2450, 1650), Vector2(2900, 1180), Vector2(3600, 850)]
-	var x := 120.0
+	var x := 140.0
 	while x < 4200.0:
-		for yy in [rng.randf_range(80, 220), rng.randf_range(2620, 2760)]:
-			add_prop(_tree(), Vector2(x + rng.randf_range(-60, 60), yy))
-		x += rng.randf_range(320, 460)
-	var y := 350.0
+		for yy in [rng.randf_range(70, 190), rng.randf_range(2640, 2760)]:
+			add_prop(_tree() if rng.randf() < 0.75 else "bamboo", Vector2(x + rng.randf_range(-80, 80), yy))
+		x += rng.randf_range(420, 600)
+	var y := 420.0
 	while y < 2500.0:
-		for xx in [rng.randf_range(60, 180), rng.randf_range(4020, 4140)]:
-			add_prop(_tree(), Vector2(xx, y + rng.randf_range(-60, 60)))
-		y += rng.randf_range(340, 460)
-	for c in [Vector2(900, 700), Vector2(2200, 600), Vector2(1900, 2250), Vector2(3300, 2150)]:
-		for k in rng.randi_range(2, 3):
-			add_prop(_tree(), c + Vector2(rng.randf_range(-170, 170), rng.randf_range(-90, 90)))
-		add_prop("bamboo", c + Vector2(rng.randf_range(-260, 260), rng.randf_range(80, 160)))
+		for xx in [rng.randf_range(60, 170), rng.randf_range(4030, 4140)]:
+			add_prop(_tree() if rng.randf() < 0.75 else "bamboo", Vector2(xx, y + rng.randf_range(-80, 80)))
+		y += rng.randf_range(440, 600)
+	for c in [Vector2(800, 600), Vector2(1900, 2300), Vector2(3300, 2250)]:
+		for k in 2:
+			add_prop(_tree(), c + Vector2(rng.randf_range(-150, 150), rng.randf_range(-70, 70)))
 	var placed := 0
-	while placed < 7:
+	while placed < 5:
 		var p := Vector2(rng.randf_range(400, 3800), rng.randf_range(400, 2400))
-		if _near_path(p, 120) or clear_zones.any(func(z): return z.distance_to(p) < 380):
+		if _near_path(p, 140) or clear_zones.any(func(z): return z.distance_to(p) < 420):
 			continue
 		add_prop(_rock(), p)
 		placed += 1
-	add_prop("den", Vector2(1650, 880))
 	add_prop("shrine", Vector2(3600, 520))
+	_scatter_decals(110, 34, [])
 	for p in [Vector2(1500, 1000), Vector2(1700, 1150), Vector2(1450, 1200)]:
 		spawn_enemy("wolf", p, 0)
 	spawn_enemy("wolf_alpha", Vector2(1750, 950), 0)
@@ -245,10 +250,11 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
 	arena_radius = 640.0
 	if not headless:
 		_make_ground()
-	for i in 8:
-		var a := TAU * i / 8.0 + 0.3
+	for i in 6:
+		var a := TAU * i / 6.0 + 0.5
 		var kind := ("bamboo" if i % 2 == 0 else _tree()) if foe == "rival" else _rock()
-		add_prop(kind, arena_center + Vector2(cos(a) * 920, sin(a) * 650))
+		add_prop(kind, arena_center + Vector2(cos(a) * 980, sin(a) * 690))
+	_scatter_decals(28, 12, [[arena_center, arena_radius * 0.45]])
 	_make_hero(arena_center + Vector2(-420, 0), opts)
 	if foe == "rival":
 		var r := spawn_enemy("rival", arena_center + Vector2(420, 0), 0)
@@ -276,6 +282,36 @@ func _build_stress(opts: Dictionary) -> void:
 	brains[boss].stress = true
 	brains[boss].aggro_all()
 
+## Sparse tufts (drawn in code) and pebble decals; `keep_clear` = [[center, radius], ...]
+func _scatter_decals(n_tufts: int, n_pebbles: int, keep_clear: Array) -> void:
+	var pts: Array = []
+	var tries := 0
+	while pts.size() < n_tufts and tries < n_tufts * 20:
+		tries += 1
+		var p := Vector2(rng.randf_range(bounds.position.x + 60, bounds.end.x - 60), rng.randf_range(bounds.position.y + 80, bounds.end.y - 40))
+		if keep_clear.any(func(z): return z[0].distance_to(p) < z[1]):
+			continue
+		pts.append(p)
+		if rng.randf() < 0.35:   # small clusters look more natural than an even sprinkle
+			pts.append(p + Vector2(rng.randf_range(-50, 50), rng.randf_range(-25, 25)))
+	if not headless:
+		var layer := TuftLayer.new()
+		layer.z_index = -19
+		add_child(layer)
+		layer.build(pts, rng)
+	var pebs: Array = _prop_meta().keys().filter(func(k): return k.begins_with("peb_"))
+	if pebs.is_empty():
+		return
+	var placed := 0
+	tries = 0
+	while placed < n_pebbles and tries < n_pebbles * 20:
+		tries += 1
+		var p2 := Vector2(rng.randf_range(bounds.position.x + 80, bounds.end.x - 80), rng.randf_range(bounds.position.y + 100, bounds.end.y - 60))
+		if keep_clear.any(func(z): return z[0].distance_to(p2) < z[1]):
+			continue
+		add_prop(pebs[rng.randi_range(0, pebs.size() - 1)], p2)
+		placed += 1
+
 func _tree() -> String:
 	return ["tree_broad", "tree_gnarl1", "tree_gnarl2", "tree_pine"][rng.randi_range(0, 3)]
 
@@ -297,8 +333,7 @@ func _make_ground() -> void:
 	rect.z_index = -50
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/ground.gdshader")
-	mat.set_shader_parameter("base_tex", load("res://art/ground/ink_grass.jpg"))
-	mat.set_shader_parameter("path_tex", load("res://art/ground/ink_earth.jpg"))
+	mat.set_shader_parameter("detail_tex", load("res://art/ground/ink_earth.jpg"))
 	mat.set_shader_parameter("map_size", bounds.size)
 	for k in [["noise_big", 0.004], ["noise_small", 0.03]]:
 		var nt := NoiseTexture2D.new()
@@ -392,6 +427,7 @@ func step(dt: float) -> void:
 		brains[a].think(dt)
 	for a in actors:
 		a.step(dt)
+	_check_situational()
 	_step_domains(dt)
 	_step_emitters(dt)
 	bullets.step(dt)
@@ -496,6 +532,37 @@ func _autocast() -> void:
 			"mystic": p.want_mystic = true
 			_: p.want_tech = int(k.substr(1))
 		return
+
+## Situational help (06c §11.3): an NPC who is near and has reason to help joins on their own.
+## The world sim will decide this later (relationship, debts, sect ties); here it is a menu option.
+func _check_situational() -> void:
+	if situational != "friend" or _friend_joined or mode == "stress":
+		return
+	var serious := (boss != null and boss.alive() and boss.aggro) or hero.hp < hero.max_hp * 0.5
+	if not serious:
+		return
+	_friend_joined = true
+	var a := Actor.new()
+	a.fname = "Han Ze (old friend)"
+	a.position = clamp_to_walkable(hero.position + Vector2(-520, 120), 26.0)
+	entities.add_child(a)
+	a.setup(self, "m_base", 0.16, 0)
+	a.radius = 26.0
+	a.max_hp = 360.0; a.hp = 360.0
+	a.realm_tier = hero.realm_tier
+	a.realm_name = hero.realm_name
+	a.element = "wind"
+	a.rig.tint = Color(0.85, 1.05, 0.95)
+	a.loadouts = [{"basic": {"form": "saber", "grade": "earth", "affixes": [], "mastery": 5}, "techs": ["fan", "qi_barrier", "sword_wall"], "divine": "", "mystic": "", "move": "cloud_step", "auto": {}}]
+	a.rebuild_basic()
+	actors.append(a)
+	party.append(a)
+	var b := Brain2D.new(a, "companion", "balanced", rng.randi())
+	b.pref_range = 160.0
+	b.priority = ["t0", "t1", "t2"]
+	brains[a] = b
+	message.emit("Han Ze happens to be nearby. He sees your plight and joins the fight!", Color(0.8, 1.0, 0.85))
+	add_text(a.hit_center() + Vector2(0, -110), "Han Ze joins!", Color(0.8, 1.0, 0.85), 26)
 
 func take_over() -> void:
 	var alive_party := party.filter(func(a): return a.alive())
@@ -694,12 +761,12 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			emitters.append({"owner": a, "type": "storm", "t": 0.0, "dur": 1.8, "rate": 0.045, "acc": 0.0, "aim": aim})
 			add_glyph(o + Vector2(0, -80), "剑", Color(0.8, 0.95, 1.0))
 		"spear_halo":
+			# spears gather in a halo behind you, then all fly at the target
 			for i in 16:
-				var d := Vector2.RIGHT.rotated(TAU * i / 16.0)
-				shoot(a, o + d * 110.0, d, 1150.0, 16.0, 22.0 * a.power, Arts.Shape.SWORD, Color(1.0, 0.82, 0.35), 0.9, 2, efx, 120.0, 0.55, 0.0, {"show": true})
-			for i in 8:
-				var d2 := Vector2.RIGHT.rotated(TAU * i / 8.0 + 0.2)
-				shoot(a, o + d2 * 70.0, d2, 900.0, 14.0, 14.0 * a.power, Arts.Shape.NEEDLE, Color(1.0, 0.9, 0.5), 1.6, 1, {"homing": 1.0}, 60.0, 0.85, 0.0, {"show": true})
+				var ang := dir.angle() + PI + (i - 7.5) / 7.5 * 1.25
+				var p0 := o + Vector2.RIGHT.rotated(ang) * 120.0 + Vector2(0, -30)
+				var to_t: Vector2 = (aim + Vector2(rng.randf_range(-40, 40), rng.randf_range(-30, 30)) - p0).normalized()
+				shoot(a, p0, to_t, 1250.0, 16.0, 24.0 * a.power, Arts.Shape.SWORD, Color(1.0, 0.82, 0.35), 1.0, 2, efx, 120.0, 0.45 + i * 0.025, 0.0, {"show": true})
 			add_glyph(o + Vector2(0, -90), "日", Color(1.0, 0.82, 0.35))
 		# ---- mystic ----
 		"ink_domain":
@@ -712,8 +779,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 				var p := aim + Vector2(rng.randf_range(-150, 150), rng.randf_range(-100, 100))
 				strike(a, p, 40.0, 16.0 * a.power, ec, 0.25 + i * 0.05, efx, 80.0)
 		"frost_ring":
-			for i in 16:
-				shoot(a, o, Vector2.RIGHT.rotated(TAU * i / 16.0), 420.0, 18.0, 8.0 * a.power, Arts.Shape.ORB, Color(0.7, 0.95, 1.0), 0.6, 1, {"chill": 2, "slow": 1.5})
+			_fan(a, dir, 9, 50.0, 560.0, 18.0, 9.0 * a.power, Arts.Shape.ORB, Color(0.7, 0.95, 1.0), 0.6, {"chill": 2, "slow": 1.5})
 		"spike":
 			shoot(a, o, dir, 650.0, 20.0, 15.0 * a.power, Arts.Shape.ORB, Color(0.85, 0.6, 1.0), 2.0, 1, {"stun": 1.0, "homing": 1.0}, 0.0)
 		"qi_barrier":
@@ -745,7 +811,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			shoot(a, o, dir, 1150.0, 48.0, 16.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.3, 1, {}, 200.0)
 		"howl":
 			a.buff_t = 6.0
-			pattern_ring(o, 6, 260.0, a.team, Color(0.35, 0.5, 1.0), 6.0 * L, 16.0, a)
+			_fan(a, dir, 3, 30.0, 320.0, 34.0, 6.0 * L, Arts.Shape.CRESCENT, Color(0.35, 0.5, 1.0), 1.4)
 			for b in actors:
 				if b.team == a.team and b.alive() and b.position.distance_to(a.position) < 600.0:
 					b.buff_t = 6.0
@@ -754,22 +820,26 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 		"fan3":
 			_fan(a, dir, 3, 30.0, 520.0, 20.0, 10.0 * L, Arts.Shape.CRESCENT, ec, 1.3, efx)
 		"ring8":
-			pattern_ring(o, 8, 300.0, a.team, ec, 9.0 * L, 16.0, a, rng.randf() * TAU)
+			for i in 3:
+				shoot(a, o, dir.rotated((i - 1) * 0.12), 330.0 + i * 50.0, 18.0, 9.0 * L, Arts.Shape.ORB, ec, 2.2, 1, efx, 60.0, i * 0.12)
 		"mines":
-			for i in 4:
-				var p := aim + Vector2.RIGHT.rotated(TAU * i / 4.0 + 0.4) * 170.0
-				bullets.spawn(p, Vector2.ZERO, 26.0, 0.0, a.team, Arts.Shape.ORB, ec, 1.2, 1,
-					{"owner": a, "telegraph": true, "delay0": 1.0, "burst": {"n": 6, "speed": 260.0, "col": ec, "dmg": 8.0 * L}}, 1.0)
+			for i in 3:
+				var p := aim + Vector2(rng.randf_range(-130, 130), rng.randf_range(-90, 90))
+				strike(a, p, 70.0, 11.0 * L, ec, 0.9 + i * 0.15, {"slow": 1.5}, 80.0)
 		# ---- bosses ----
 		"fan7":
-			_fan(a, dir, 7, 70.0, 380.0, 16.0, 12.0, Arts.Shape.ORB, ec, 3.5)
+			_fan(a, dir, 5, 40.0, 420.0, 16.0, 12.0, Arts.Shape.ORB, ec, 3.0)
 		"ring12":
-			pattern_ring(o, 12, 300.0, a.team, ec, 12.0, 16.0, a, rng.randf() * TAU)
+			for i in 5:
+				shoot(a, o, dir.rotated(rng.randf_range(-0.06, 0.06)), 460.0, 17.0, 12.0, Arts.Shape.ORB, ec, 2.6, 1, {}, 60.0, i * 0.1)
 		"ring16":
-			pattern_ring(o, 16, 340.0, a.team, Color(1, 0.3, 0.45), 11.0, 15.0, a, a.clock * 0.7)
+			for k in [-0.14, 0.0, 0.14]:
+				shoot(a, o, dir.rotated(k), 950.0 if k == 0.0 else 800.0, 14.0, 16.0 if k == 0.0 else 10.0, Arts.Shape.NEEDLE, Color(1, 0.3, 0.45), 1.4, 1, {}, 90.0)
 		"spiral":
-			emitters.append({"owner": a, "type": "spiral", "t": 0.0, "dur": 3.2, "rate": 0.08, "acc": 0.0,
-				"angle": rng.randf() * TAU, "arms": 3 if a.hp < a.max_hp * 0.5 else 2, "col": Color(0.95, 0.15, 0.3)})
+			boss_ultimates += 1
+			emitters.append({"owner": a, "type": "spiral", "t": 0.0, "dur": 3.6, "rate": 0.08, "acc": 0.0,
+				"angle": rng.randf() * TAU, "arms": 3, "col": Color(0.95, 0.15, 0.3)})
+			add_glyph(o + Vector2(0, -150), "血", Color(0.75, 0.05, 0.12))
 		"slam":
 			strike(a, aim, 150.0, 35.0, Color(0.9, 0.2, 0.35), 0.85, {}, 300.0)
 		"stomp":
@@ -778,8 +848,9 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			for i in 3:
 				shoot(a, o + dir * (80.0 + i * 60.0), dir, 300.0, 90.0, 22.0 * L * 0.5, Arts.Shape.CRESCENT, Color(0.9, 0.95, 1.0), 0.22, -1, {}, 260.0, 0.35, 0.0, {"show": true})
 		"howl_wave":
-			pattern_ring(o, 24, 280.0, a.team, Color(0.3, 0.45, 1.0), 9.0, 15.0, a, a.clock)
-			pattern_ring(o, 24, 200.0, a.team, Color(0.3, 0.45, 1.0), 9.0, 15.0, a, a.clock + PI / 24.0)
+			_fan(a, dir, 7, 60.0, 420.0, 30.0, 10.0, Arts.Shape.CRESCENT, Color(0.3, 0.45, 1.0), 1.8)
+			for i in 5:
+				shoot(a, o, dir.rotated((i - 2) * 0.15), 300.0, 30.0, 8.0, Arts.Shape.CRESCENT, Color(0.3, 0.45, 1.0), 2.0, 1, {}, 50.0, 0.3)
 		"summon_cubs":
 			var alive_swarm := actors.filter(func(x): return x.kind == "swarm" and x.alive()).size()
 			var n := mini(10 if a.hp > a.max_hp * 0.5 else 16, 50 - alive_swarm)
@@ -789,8 +860,10 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 				c.aggro = true
 			add_text(a.hit_center() + Vector2(0, -200), "The pack answers!", Color(0.85, 0.9, 1.0), 30)
 		"moon_spiral":
-			emitters.append({"owner": a, "type": "spiral", "t": 0.0, "dur": 3.6, "rate": 0.07, "acc": 0.0,
+			boss_ultimates += 1
+			emitters.append({"owner": a, "type": "spiral", "t": 0.0, "dur": 4.0, "rate": 0.07, "acc": 0.0,
 				"angle": rng.randf() * TAU, "arms": 4, "col": Color(0.5, 0.35, 1.0)})
+			add_glyph(o + Vector2(0, -260), "月", Color(0.35, 0.4, 0.9))
 
 func launch_sword(a: Actor, s: Dictionary, aim: Vector2) -> void:
 	s.out = 1.2

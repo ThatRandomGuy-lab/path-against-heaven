@@ -5,11 +5,12 @@ var world: CombatWorld
 var hud: CombatHud
 var loadout_panel: LoadoutPanel
 var ai_panel: AiPanel
+var pause_menu: PauseMenu
 var result_box: HBoxContainer
 
 func _ready() -> void:
 	Controls.ensure()
-	var opts: Dictionary = get_tree().root.get_meta("combat_opts", {"mode": "map", "element": "fire", "form": "sword", "companions": 2, "realm": "fe"}).duplicate()
+	var opts: Dictionary = get_tree().root.get_meta("combat_opts", {"mode": "map", "element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"}).duplicate()
 	opts["seed"] = int(Time.get_ticks_msec()) % 100000
 	world = CombatWorld.new()
 	add_child(world)
@@ -25,6 +26,11 @@ func _ready() -> void:
 	ui.add_child(loadout_panel)
 	ai_panel = AiPanel.new()
 	ui.add_child(ai_panel)
+	pause_menu = PauseMenu.new()
+	ui.add_child(pause_menu)
+	pause_menu.open_loadout.connect(func(): loadout_panel.open(world))
+	pause_menu.open_ai.connect(func(): ai_panel.open(world))
+	pause_menu.to_menu.connect(_menu)
 	result_box = HBoxContainer.new()
 	result_box.position = Vector2(760, 600)
 	result_box.add_theme_constant_override("separation", 30)
@@ -39,12 +45,14 @@ func _ready() -> void:
 	ui.add_child(result_box)
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e.is_action_pressed("loadout") and not ai_panel.visible:
+	if e.is_action_pressed("loadout") and not ai_panel.visible and not pause_menu.visible:
 		if loadout_panel.visible: loadout_panel.close()
 		else: loadout_panel.open(world)
-	elif e.is_action_pressed("pause") and not loadout_panel.visible:
-		if ai_panel.visible: ai_panel.close()
-		else: ai_panel.open(world)
+	elif e.is_action_pressed("pause"):
+		if loadout_panel.visible: loadout_panel.close()
+		elif ai_panel.visible: ai_panel.close()
+		elif pause_menu.visible: pause_menu.close()
+		else: pause_menu.open()
 
 func _menu() -> void:
 	get_tree().paused = false

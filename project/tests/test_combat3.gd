@@ -143,10 +143,28 @@ func _initialize() -> void:
 			peak_swarm = maxi(peak_swarm, wk.actors.filter(func(a): return a.kind == "swarm" and a.alive()).size())
 			if "moon_spiral" in wk.boss.enemy_techs: phase2 = true
 			if not wk.boss.alive(): break
-		print("wolf king seed %d: %s at %.0fs, boss hp %d, hero hp %d, peak swarm %d, phase2 %s" % [sd,
-			"boss down" if not wk.boss.alive() else wk.result, t, wk.boss.hp, wk.hero.hp, peak_swarm, phase2])
+		print("wolf king seed %d: %s at %.0fs, boss hp %d, hero hp %d, peak swarm %d, phase2 %s, radial ultimates %d" % [sd,
+			"boss down" if not wk.boss.alive() else wk.result, t, wk.boss.hp, wk.hero.hp, peak_swarm, phase2, wk.boss_ultimates])
+		check(wk.boss_ultimates <= 1, "boss uses its all-around ultimate at most once (seed %d)" % sd)
 		check(peak_swarm >= 10, "Wolf King summons a swarm (seed %d)" % sd)
 		wk.queue_free()
+	# 11b. elder: aimed attacks, one radial ultimate below 30%
+	var we := world("duel_elder", 21, {"companions": 1})
+	we.player_auto = true
+	we.simulate(200.0)
+	print("elder duel: %s at %.0fs, radial ultimates %d" % [we.result, we.elapsed, we.boss_ultimates])
+	check(we.boss_ultimates <= 1, "elder uses Blood Lotus Bloom at most once")
+	we.queue_free()
+	# 11c. allies: nobody joins by default; a friend nearby joins when things get serious
+	var wa := world("map", 22)
+	check(wa.party.size() == 1, "no companions unless invited")
+	wa.queue_free()
+	var wf := world("duel_rival", 23, {"situational": "friend"})
+	check(wf.party.size() == 1, "friend not there at the start")
+	wf.hero.hp = wf.hero.max_hp * 0.4
+	steps(wf, 0.1)
+	check(wf.party.size() == 2 and wf.party[1].fname.begins_with("Han Ze"), "situational help: a friend nearby joins when you are in trouble")
+	wf.queue_free()
 	# 12. determinism
 	var a1 := world("duel_rival", 42); a1.player_auto = true; var r1 := a1.simulate(150.0); var t1 := a1.elapsed; a1.queue_free()
 	var a2 := world("duel_rival", 42); a2.player_auto = true; var r2 := a2.simulate(150.0); var t2 := a2.elapsed; a2.queue_free()
