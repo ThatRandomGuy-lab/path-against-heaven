@@ -1,5 +1,7 @@
 # Phase 9: Production Plan (✅ approved 2026-12-19)
 
+> **Superseded in part by `06b-combat-v2.md` (approved 2026-12-19):** M0 gate not passed (redesign). New milestone **M0b: top-down combat prototype** (tasks in `06b-combat-v2.md` §11) comes before M1. Builds are Windows and Linux only; the APK is dropped.
+
 Decisions from Phase 9, Q1–Q4 (2026-12-19). This doc turns design Phases 1–8 into milestones.
 
 ## Working rules

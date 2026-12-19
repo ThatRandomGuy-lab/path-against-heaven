@@ -1,5 +1,7 @@
 # Phase 6: Systems (✅ approved 2026-12-19)
 
+> **Superseded in part by `06b-combat-v2.md` (approved 2026-12-19):** §5: the basic attack is now element × form (Martial Art or Spell), arts roll random affixes, and a loadout is Basic + Ultimate + Movement + 4 slots + flying swords. §6 Combat is replaced entirely. §10: the phone performance budget no longer applies (PC target).
+
 These are the decisions from Phase 6 questions Q1–Q16, answered on 2026-12-19. All numbers are first-pass targets; the balance bot tunes them in Phase 9.
 
 ---

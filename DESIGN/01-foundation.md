@@ -1,5 +1,7 @@
 # Phase 1: Foundation (✅ approved 2026-12-19)
 
+> **Superseded in part by `06b-combat-v2.md` (approved 2026-12-19):** Platforms are now **PC only** (Windows and Linux); Android is set aside in the backlog. Combat is a **top-down 3/4 action RPG with bullet elements** (Tale of Immortal-like), not a side-view arena. Locations are hybrid: explorable action maps for hunting grounds, dungeons and secret realms; arenas for event fights; illustrated scenes for towns and sects. Controls: mouse + keyboard only.
+
 Project folder: `games/path-against-heaven/` (title chosen in Phase 2).
 The previous game is archived at `games/xianxia-v1-archive/`. Only proven tech may be reused from it: the save system pattern, the Civitai art pipeline, the Android build know-how and the balance-bot approach. No design, story or names are carried over unless re-approved.
 

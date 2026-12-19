@@ -1,5 +1,7 @@
 # Phase 8: Art & Audio (✅ approved 2026-12-19)
 
+> **Superseded in part by `06b-combat-v2.md` (approved 2026-12-19):** Rig bodies are 3/4 figures facing one way (left/right flip in a top-down world). New asset types: tileable ground textures (about 4 per region), props (about 30–50 per region), arena floors, top-down enemy figures. Side-view battle backgrounds are no longer needed; part of the background budget moves to tiles and props.
+
 Decisions from Phase 8, Q1–Q8 (2026-12-19). Visual direction comes from `02-identity.md`: anime/donghua characters with an ink-and-parchment UI.
 
 ---

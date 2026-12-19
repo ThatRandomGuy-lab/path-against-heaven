@@ -1,4 +1,4 @@
-# Combat v2: Top-down Action RPG with Bullet Elements (🟡 awaiting approval)
+# Combat v2: Top-down Action RPG with Bullet Elements (✅ approved 2026-12-19)
 
 From your M0 gate feedback and redesign questions Q1–Q12 (2026-12-19). This doc **replaces §6 "Combat" of `06-systems.md`** and changes parts of Phases 1, 8 and 9 (see §10).
 

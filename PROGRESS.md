@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~36% (M0 gate: redesign requested; combat v2 draft awaiting approval)
+**Last updated:** 2026-12-19 · **Overall:** ~37% (combat v2 approved; M0b top-down prototype in progress)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -20,6 +20,21 @@
 - 2026-12-19: Phase 9 drafted: M0 tech prototype (Godot+APK, Ink, rig combat, sim bench, saves, Batch 0 art) → M1 core systems → M2 vertical slice → M3 Beta 1 → M4–M6 act betas → M7 release; milestone gates with builds and reports; local git now.
 
 - 2026-12-19: M0 gate feedback: Android set aside (PC only); combat to become a top-down 3/4 action RPG with bullet elements, like Tale of Immortal (left/right-flip figures, mouse-aimed element × form basic attack, random art affixes, bullets grow with realm); auto skills off by default (per-skill toggle); hybrid fighting locations (action maps + arenas); tiles + painted props; mouse + keyboard only. Draft `DESIGN/06b-combat-v2.md`; proposed milestone M0b.
+
+- 2026-12-19: Combat v2 approved; docs 01/06/08/09 annotated; M0b started.
+
+## M0b status
+| Task | Status |
+|---|---|
+| b.1 Top-down movement, Y-sort, camera | ⬜ |
+| b.2 Mouse aim + element × form basic arts | ⬜ |
+| b.3 Ultimate/movement/slots/flying swords, auto toggles off, loadout screen | ⬜ |
+| b.4 Affix system + loot | ⬜ |
+| b.5 Bullet engine + enemy patterns + 2,000-bullet benchmark | ⬜ |
+| b.6 Action map + 3 packs + boss with bullet phase | ⬜ |
+| b.7 Top-down arena duel + AI/auto-battle in 2D | ⬜ |
+| b.8 Art Batch 0b (ground + props) | ⬜ needs approval |
+| b.9 PC builds + report | ⬜ |
 
 ## Open questions
 - All design phases 1–9 approved. M0 tech prototype in progress.

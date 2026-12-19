@@ -13,9 +13,12 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | 6 | Systems: cultivation, combat, lifespan, Dao, economy, difficulty modes | ✅ approved |
 | 7 | Events: story beats, world events, encounters, quests, scenes | ✅ approved |
 | 8 | Art and audio asset plan | ✅ approved |
+| 6b | Combat v2: top-down ToI-style action RPG (`DESIGN/06b-combat-v2.md`) | ✅ approved |
 | 9 | Production milestones, build, test, release | ✅ approved (`DESIGN/09-production.md`) |
 
 ## Ideas / Backlog
+- Android port (set aside 2026-12-19; Godot export + touch pad from M0 kept in git history)
+- Gamepad support
 - Character LoRAs if tag consistency drifts; AI-generated music
 - Deep sect management (territory, diplomacy, wars)
 - Separate combat-difficulty slider; cloud save sync
