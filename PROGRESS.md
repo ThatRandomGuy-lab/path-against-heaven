@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~30% (design complete; production M0 started)
+**Last updated:** 2026-12-19 · **Overall:** ~32% (design complete; M0 5/10 tasks done)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -20,7 +20,23 @@
 - 2026-12-19: Phase 9 drafted: M0 tech prototype (Godot+APK, Ink, rig combat, sim bench, saves, Batch 0 art) → M1 core systems → M2 vertical slice → M3 Beta 1 → M4–M6 act betas → M7 release; milestone gates with builds and reports; local git now.
 
 ## Open questions
-- All design phases 1–9 approved. M0 tech prototype: in progress (task 0.1 Godot install).
+- All design phases 1–9 approved. M0 tech prototype in progress.
+
+## M0 status
+| Task | Status | Result |
+|---|---|---|
+| 0.1 Godot 4.8 + Android/PC export | ✅ | debug APK 28 MB (arm64, signed), Linux + Windows builds; build-tools 36.1.0 installed |
+| 0.2 Git + layout | ✅ | local repo, .gitignore/.gitattributes |
+| 0.3 Ink runtime | ✅ | inkgd (godot4 branch) works on 4.8: tags, vars, gates, externals, 18+ guard; inkjs compiler via npm |
+| 0.4 Art Batch 0 (≤50 Buzz) | ⬜ | needs your visual-design answers first |
+| 0.5 Rig pipeline | ⬜ | after 0.4 |
+| 0.6 Combat slice | ⬜ | needs combat-feel answers |
+| 0.7 Auto-battle | ⬜ | after 0.6 |
+| 0.8 Sim benchmark | ✅ | 300 T1 + 3,000 T2 + 12×150 market: tick p95 2.1 ms desktop; on-device bench button in APK |
+| 0.9 Save/load | ✅ | versioned JSON + migration, 233 KB, 11 ms save / 9 ms load |
+| 0.10 Prototype report | ⬜ | at end of M0 |
+
+Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 - Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 0.
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
