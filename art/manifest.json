@@ -1,0 +1,88 @@
+{
+ "C-BAI-canon": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219152447129-4sr4",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1woman, solo, adult woman, 28 years old, long straight silver-white hair, half-up hairstyle with a jade hairpin, pale blue eyes, cold elegant beautiful face, white and pale-blue layered hanfu with silver cloud embroidery, slender chinese jian sword at the hip, slim figure, standing on a snowy cliff, faint frost aura, frost particles, serious calm expression, upper body, looking at viewer, ink wash painting background",
+  "images": [
+   {
+    "path": "art/raw/batch0/C-BAI-canon_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0/C-BAI-canon_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "C-TUOBA-canon": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219152507247-p2ax",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1man, solo, adult man, 33 years old, tall broad muscular tanned man, messy dark red braided long hair with bone beads, golden eyes, red war paint stripe across the nose, fur-trimmed crimson and black clan coat over leather armour, huge curved saber on his back, windswept grassland plains, campfire smoke, confident grin, upper body, looking at viewer",
+  "images": [
+   {
+    "path": "art/raw/batch0/C-TUOBA-canon_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0/C-TUOBA-canon_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BG-QH-QINGXU-GATE": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219152526080-9y0o",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, scenery, wide shot, highly detailed background, modest chinese mountain sect outer gate, weathered wooden paifang archway, long worn stone steps climbing into mist, small old gatehouse with a lit lantern beside the gate, pine trees, dusk light, distant green mountains, humble and quiet",
+  "images": [
+   {
+    "path": "art/raw/batch0/BG-QH-QINGXU-GATE_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RIG-M-base": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219152537767-r26z",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1man, solo, adult man, plain grey cultivation disciple robe, cloth belt, cloth shoes, short black hair tied back, full body, from side, profile, standing straight, arms slightly away from body, legs slightly apart, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch0/RIG-M-base_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RIG-F-base": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219152549608-3he2",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1woman, solo, adult woman, plain grey cultivation disciple robe, cloth belt, cloth shoes, long black hair tied in a low ponytail, full body, from side, profile, standing straight, arms slightly away from body, legs slightly apart, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch0/RIG-F-base_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PC-M-adult-base-test": {
+  "batch": "batch0",
+  "workflow": "1744820-20261219152606820-zl3w",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1man, solo, adult man, 20 years old, plain face, short black hair, brown eyes, plain undyed linen robe, upper body, facing viewer, straight-on view, neutral expression, simple light parchment background, flat even lighting",
+  "images": [
+   {
+    "path": "art/raw/batch0/PC-M-adult-base-test_0.jpg",
+    "seed": null
+   }
+  ]
+ }
+}

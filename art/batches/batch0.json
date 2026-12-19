@@ -1,0 +1,20 @@
+{
+  "batch": "batch0",
+  "buzz_cap": 50,
+  "jobs": [
+    {"id": "C-BAI-canon", "size": "portrait", "mature": false, "quantity": 2,
+     "prompt": "1woman, solo, adult woman, 28 years old, {BAI}, standing on a snowy cliff, faint frost aura, frost particles, serious calm expression, upper body, looking at viewer, ink wash painting background"},
+    {"id": "C-TUOBA-canon", "size": "portrait", "mature": false, "quantity": 2,
+     "prompt": "1man, solo, adult man, 33 years old, {TUOBA}, windswept grassland plains, campfire smoke, confident grin, upper body, looking at viewer"},
+    {"id": "BG-QH-QINGXU-GATE", "size": "landscape", "mature": false, "quantity": 1,
+     "prompt": "no humans, scenery, wide shot, highly detailed background, modest chinese mountain sect outer gate, weathered wooden paifang archway, long worn stone steps climbing into mist, small old gatehouse with a lit lantern beside the gate, pine trees, dusk light, distant green mountains, humble and quiet"},
+    {"id": "RIG-M-base", "size": "portrait", "mature": false, "quantity": 1,
+     "prompt": "1man, solo, adult man, plain grey cultivation disciple robe, cloth belt, cloth shoes, short black hair tied back, full body, from side, profile, standing straight, arms slightly away from body, legs slightly apart, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+     "neg_extra": ", weapon, holding, cape, scenery, cropped feet, cropped head"},
+    {"id": "RIG-F-base", "size": "portrait", "mature": false, "quantity": 1,
+     "prompt": "1woman, solo, adult woman, plain grey cultivation disciple robe, cloth belt, cloth shoes, long black hair tied in a low ponytail, full body, from side, profile, standing straight, arms slightly away from body, legs slightly apart, neutral expression, simple white background, character reference sheet style, flat even lighting, no shadow",
+     "neg_extra": ", weapon, holding, cape, scenery, cropped feet, cropped head"},
+    {"id": "PC-M-adult-base-test", "size": "portrait", "mature": false, "quantity": 1,
+     "prompt": "1man, solo, adult man, 20 years old, plain face, short black hair, brown eyes, plain undyed linen robe, upper body, facing viewer, straight-on view, neutral expression, simple light parchment background, flat even lighting"}
+  ]
+}
