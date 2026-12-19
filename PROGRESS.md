@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~28% (design phase nearly done)
+**Last updated:** 2026-12-19 · **Overall:** ~30% (design complete; production M0 started)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -20,7 +20,7 @@
 - 2026-12-19: Phase 9 drafted: M0 tech prototype (Godot+APK, Ink, rig combat, sim bench, saves, Batch 0 art) → M1 core systems → M2 vertical slice → M3 Beta 1 → M4–M6 act betas → M7 release; milestone gates with builds and reports; local git now.
 
 ## Open questions
-- Phases 5–8 approved. Phase 9 draft (`DESIGN/09-production.md`) awaiting approval. Next: M0 tech prototype.
+- All design phases 1–9 approved. M0 tech prototype: in progress (task 0.1 Godot install).
 - Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 0.
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.

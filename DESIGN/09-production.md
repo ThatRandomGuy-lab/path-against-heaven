@@ -1,4 +1,4 @@
-# Phase 9: Production Plan (🟡 awaiting approval)
+# Phase 9: Production Plan (✅ approved 2026-12-19)
 
 Decisions from Phase 9, Q1–Q4 (2026-12-19). This doc turns design Phases 1–8 into milestones.
 

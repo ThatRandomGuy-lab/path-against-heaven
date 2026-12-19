@@ -13,7 +13,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | 6 | Systems: cultivation, combat, lifespan, Dao, economy, difficulty modes | ✅ approved |
 | 7 | Events: story beats, world events, encounters, quests, scenes | ✅ approved |
 | 8 | Art and audio asset plan | ✅ approved |
-| 9 | Production milestones, build, test, release | 🟡 draft written, awaiting approval |
+| 9 | Production milestones, build, test, release | ✅ approved (`DESIGN/09-production.md`) |
 
 ## Ideas / Backlog
 - Character LoRAs if tag consistency drifts; AI-generated music
