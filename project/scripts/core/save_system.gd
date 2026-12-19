@@ -1,0 +1,70 @@
+class_name SaveSystem
+extends RefCounted
+## M0.9: versioned JSON saves in user://saves/, with migrations.
+## Layout: { version, meta, world, characters[] }; world + character list supports legacy continuation.
+
+const VERSION := 2
+const DIR := "user://saves/"
+
+## Each migration takes a save dict at version N and returns it at N+1.
+static var MIGRATIONS := {
+	1: func(d: Dictionary) -> Dictionary:
+		# v1 stored a single "player"; v2 stores a "characters" list (legacy continuation).
+		d["characters"] = [d.get("player", {})]
+		d.erase("player")
+		d["version"] = 2
+		return d,
+}
+
+static func _encode(v):
+	# Packed arrays -> tagged dicts so JSON round-trips them exactly.
+	if v is PackedFloat32Array: return {"__pf32": Marshalls.raw_to_base64(v.to_byte_array())}
+	if v is PackedByteArray: return {"__pb": Marshalls.raw_to_base64(v)}
+	if v is Dictionary:
+		var o := {}
+		for k in v: o[str(k)] = _encode(v[k])
+		return o
+	if v is Array:
+		var a := []
+		for x in v: a.append(_encode(x))
+		return a
+	return v
+
+static func _decode(v):
+	if v is Dictionary:
+		if v.has("__pf32"): return Marshalls.base64_to_raw(v["__pf32"]).to_float32_array()
+		if v.has("__pb"): return Marshalls.base64_to_raw(v["__pb"])
+		var o := {}
+		for k in v: o[k] = _decode(v[k])
+		return o
+	if v is Array:
+		var a := []
+		for x in v: a.append(_decode(x))
+		return a
+	return v
+
+static func save(slot: String, data: Dictionary) -> Error:
+	DirAccess.make_dir_recursive_absolute(DIR)
+	data["version"] = VERSION
+	data["meta"] = {"saved_unix": Time.get_unix_time_from_system()}
+	var tmp := DIR + slot + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null: return FileAccess.get_open_error()
+	f.store_string(JSON.stringify(_encode(data)))
+	f.close()
+	# Atomic-ish replace so a crash mid-write never corrupts the slot.
+	return DirAccess.rename_absolute(tmp, DIR + slot + ".json")
+
+static func load_slot(slot: String) -> Dictionary:
+	var path := DIR + slot + ".json"
+	if not FileAccess.file_exists(path): return {}
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(parsed) != TYPE_DICTIONARY: return {}
+	return migrate(_decode(parsed))
+
+static func migrate(d: Dictionary) -> Dictionary:
+	var v := int(d.get("version", 1))
+	while v < VERSION:
+		d = MIGRATIONS[v].call(d)
+		v = int(d["version"])
+	return d
