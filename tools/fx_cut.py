@@ -44,6 +44,31 @@ def cut(im, lo, hi):
     return out
 
 
+def fill_holes(s, src):
+    """Dark interiors (a deep-crimson orb) read as backdrop: make enclosed see-through areas opaque again."""
+    from collections import deque
+    a = s.getchannel("A").load()
+    w, h = s.size
+    outside = bytearray(w * h)
+    q = deque([(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)])
+    while q:
+        x, y = q.popleft()
+        i = y * w + x
+        if outside[i] or a[x, y] > 60:
+            continue
+        outside[i] = 1
+        for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= nx < w and 0 <= ny < h and not outside[ny * w + nx]:
+                q.append((nx, ny))
+    px = s.load()
+    sp = src.load()
+    for y in range(h):
+        for x in range(w):
+            if not outside[y * w + x] and a[x, y] < 255:
+                px[x, y] = sp[x, y][:3] + (255,)
+    return s
+
+
 def principal_angle(s):
     """Angle (degrees, PIL rotate sign) that levels the sprite's main axis (diagonal weapons)."""
     a = s.getchannel("A").resize((s.width // 4 or 1, s.height // 4 or 1))
@@ -73,6 +98,8 @@ def main(spec_path, only):
         if "crop" in it:
             im = im.crop(tuple(it["crop"]))
         s = cut(im, it.get("lo", 16), it.get("hi", 80))
+        if it.get("solid"):
+            s = fill_holes(s, im)
         # bbox from clearly visible pixels only, so a faint trail line across the canvas does not set the size
         bb = s.getchannel("A").point(lambda v, t=it.get("bbox_alpha", 40): 255 if v > t else 0).getbbox()
         s = s.crop(bb)
@@ -84,6 +111,11 @@ def main(spec_path, only):
         if abs(rot) > 6.0:
             s = s.rotate(rot, expand=True, resample=Image.BICUBIC)
             s = s.crop(s.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
+        if it.get("min_aspect") and s.width < s.height * it["min_aspect"]:
+            # round projectiles (orbs): transparent room behind, so the drawn orb stays small at the front
+            pad = Image.new("RGBA", (int(s.height * it["min_aspect"]), s.height), (0, 0, 0, 0))
+            pad.paste(s, (pad.width - s.width, 0), s)
+            s = pad
         wdt = it.get("width", 256)
         s = s.resize((wdt, max(8, round(s.height * wdt / s.width))), Image.LANCZOS)
         s.save(os.path.join(out_dir, name + ".png"))

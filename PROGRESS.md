@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~49% (M0f in progress: loot icons done; painted projectiles stages 1–2 (weapons, body arts) done, stage 3 (spells) awaiting your review)
+**Last updated:** 2026-12-19 · **Overall:** ~50% (M0f complete: painted loot + all 70 painted projectile paths; awaiting your playtest)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -66,6 +66,8 @@
 - 2026-12-19: M0e playtest feedback: drops need real item art (not squares); spell/martial projectiles must be Civitai-painted, not code-drawn. Model availability tested via cost-only requests (see `DESIGN/06c` notes in M0f report): usable on-site = Xianxia map icon (SD1.5), Chinese Dragon, Chinese Ink, Game tree, Cultivation World (Anima). Not served: Taoist, Chinese illustration, Chinese weapons, Game Item UI, Chinese architecture; Game icon Institute XL accepted but jobs hung in "preparing" (cancelled, 4 Buzz refund expected).
 - 2026-12-19: M0f decisions: loot icons = DreamShaper XL (10 icons, approved, cut-outs cleaned per review); effects = Anima + Cultivation World LoRA for everything (~9 Buzz/sprite floor); option C = one sprite per path, in the "glowing weapon" style (the blade glows with its element, small wisps, faint trail; no huge flame mass); every path gets a sprite incl. form-only (new element "none" = pure qi) and element-only (spell). Enemy attack sprites deferred to the monster-art round.
 
+- 2026-12-19: M0f done: painted loot icons (10) and all 70 painted projectile paths (6 forms × 9 elements, 6 form-only, 10 spells) in the Anima glowing-weapon style; 710 Buzz this pass, 863 project total. `DESIGN/M0f-report.md`.
+
 ## Open questions
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
@@ -85,7 +87,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: beta cap raised to ~6,500 Buzz at M0 (from 3,000), staged in batches. Spent so far on this project: 773 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice).
+- Art budget: beta cap raised to ~6,500 Buzz at M0 (from 3,000), staged in batches. Spent so far on this project: 863 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb).
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.
@@ -107,5 +109,5 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | f.6 Option C pilot (4 sprites in game: fire sword, pure sword, fire spell, water fist) | ✅ | 45 Buzz |
 | f.7a Stage 1: weapons (sword/saber/spear × 10 paths, 28 sprites) | ✅ | 252 Buzz, 28/28 usable; auto flip/level in `tools/fx_cut.py`; tip-anchored, per-form sizes |
 | f.7b Stage 2: body arts (fist/palm/finger × 10, 29 sprites, cap 290) | ✅ | 288 Buzz incl. 3 rerolls; sprites keep 'up' up when flying left; needles get a minimum thickness |
-| f.7c Stage 3: spells (9 sprites, cap 90) | ⏸ awaiting review of stage 2 | |
-| f.8 Cut + verify all sprites in game, builds, `DESIGN/M0f-report.md`, commit | ⬜ | |
+| f.7c Stage 3: spells (9 sprites, cap 90) | ✅ | 90 Buzz incl. 1 reroll; orb spells padded + solid |
+| f.8 Verify all 70 paths in game, builds, `DESIGN/M0f-report.md`, commit | ✅ | `builds/path-against-heaven-m0f-*`; 6 suites pass |

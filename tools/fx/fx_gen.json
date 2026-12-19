@@ -523,6 +523,90 @@
     380
    ],
    "flip": true
+  },
+  "combo_spell_blood": {
+   "source": "art/raw/batch1k_fxC_spells/FXC2-combo_spell_blood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200,
+   "crop": [
+    140,
+    100,
+    545,
+    425
+   ],
+   "level": false,
+   "min_aspect": 2.0,
+   "solid": true
+  },
+  "combo_spell_earth": {
+   "source": "art/raw/batch1k_fxC_spells/FXC-combo_spell_earth_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
+  },
+  "combo_spell_ice": {
+   "source": "art/raw/batch1k_fxC_spells/FXC-combo_spell_ice_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200,
+   "flip": true
+  },
+  "combo_spell_lightning": {
+   "source": "art/raw/batch1k_fxC_spells/FXC-combo_spell_lightning_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200,
+   "flip": true
+  },
+  "combo_spell_metal": {
+   "source": "art/raw/batch1k_fxC_spells/FXC-combo_spell_metal_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200,
+   "flip": true
+  },
+  "combo_spell_none": {
+   "source": "art/raw/batch1k_fxC_spells/FXC-combo_spell_none_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200,
+   "crop": [
+    72,
+    188,
+    168,
+    288
+   ],
+   "level": false,
+   "min_aspect": 2.0
+  },
+  "combo_spell_water": {
+   "source": "art/raw/batch1k_fxC_spells/FXC-combo_spell_water_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200,
+   "crop": [
+    295,
+    195,
+    384,
+    300
+   ],
+   "level": false,
+   "min_aspect": 2.0,
+   "solid": true
+  },
+  "combo_spell_wind": {
+   "source": "art/raw/batch1k_fxC_spells/FXC-combo_spell_wind_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200,
+   "level": false
+  },
+  "combo_spell_wood": {
+   "source": "art/raw/batch1k_fxC_spells/FXC-combo_spell_wood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
   }
  }
 }

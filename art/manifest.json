@@ -1988,5 +1988,145 @@
     "seed": null
    }
   ]
+ },
+ "FXC-combo_spell_water": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203100412-k8io",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86262,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, water magic, a single water orb projectile, a swirling sphere of clear blue water with a short splashing tail behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_metal": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203126090-8c8o",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86263,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, metal magic, a single golden metal spike projectile, a sharp golden-white blade of condensed metal qi with tiny sparks. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_metal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_wood": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203133468-tgx7",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86264,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, wood magic, a single spinning cluster of sharp glowing green spirit leaves flying together as one projectile, a short green trail. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_earth": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203139525-jpay",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86265,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, earth magic, a single flying jagged boulder projectile wrapped in amber light, dust trailing behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_lightning": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203156372-pc9g",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86266,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, lightning magic, a single short spear-shaped bolt of violet-white lightning, small crackling arcs around it. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_ice": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203210995-ouuw",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86267,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, ice magic, a single long sharp icicle shard projectile of pale cyan crystal, a short frost mist tail. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_ice_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_wind": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203231425-txei",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86268,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, wind magic, a single crescent-shaped wind blade, a curved translucent pale jade arc of cutting wind. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_wind_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_blood": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203238823-l4t0",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86269,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, blood magic, a single dark crimson orb of swirling blood, a short dripping blood tail behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_spell_none": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203246556-s4ay",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86270,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, qi magic, a single orb of pure spirit qi, a glowing pale blue-white sphere with a short light tail behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC-combo_spell_none_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC2-combo_spell_blood": {
+  "batch": "batch1k_fxC_spells",
+  "workflow": "1744820-20261219203314251-lulj",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86601,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, blood magic, a single large glossy orb of swirling dark crimson blood, the orb large and filling the middle of the image, deep red glow around it, a short dripping blood tail streaming behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1k_fxC_spells/FXC2-combo_spell_blood_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

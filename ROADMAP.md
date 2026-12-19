@@ -17,6 +17,16 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | 6c | Combat v2.1: reference adoption (`DESIGN/06c-combat-v2.1-references.md`) | ✅ approved; M0c built |
 | 9 | Production milestones, build, test, release | ✅ approved (`DESIGN/09-production.md`) |
 
+## Combat prototype passes (from your playtests)
+| Pass | Focus | Status |
+|---|---|---|
+| M0b–M0c | Top-down ToI combat, duel layout, companions, auto-battle | ✅ |
+| M0d | Aimed attacks only, invited allies, clean ground, window/menu | ✅ |
+| M0e | Dissolving bodies, readable text, projectile per form × element, solid props | ✅ |
+| M0f | Painted loot icons + 70 painted projectile paths (Anima), pure-qi path | ✅ awaiting playtest (`DESIGN/M0f-report.md`) |
+| Next | Character art round (hero, rival, elder, wolves; enemy attack sprites) | ⬜ question round first |
+| Then | M1 core systems (after the combat prototype is approved) | ⬜ |
+
 ## Ideas / Backlog
 - Android port (set aside 2026-12-19; Godot export + touch pad from M0 kept in git history)
 - Gamepad support
@@ -27,6 +37,8 @@ Plan-first process: every phase is a question round, then a written design doc, 
 - Fate of the Jiuchong Sect Master; the full purpose of the seed (sequel)
 - 4 more origins after launch: massacre survivor, fallen genius, demonic-path orphan, Heaven-chosen Dao
 - Per-preset protagonist CG variants (after the art pipeline is proven)
+- Painted enemy attack sprites (wolf claws, Moonfall crescent, hit impacts): with the monster art round
+- Optional rerolls: earth spell (reads as a golden drill), palm fan clutter at the cast
 - Later realms 5–9 (Spirit Transformation → Dao Origin) and other worlds beyond Liufang
 - 4 more origins' casts (rival, villain, mentor) when those origins are added
 - Switch scenes from sensual-fade to fully explicit (your call, later)

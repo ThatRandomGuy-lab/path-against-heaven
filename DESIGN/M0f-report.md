@@ -1,6 +1,17 @@
 # M0f Painted Art Pass — Report (2026-12-19)
 
-**Status: in progress.** Loot, weapon and body-art projectiles are done. Spells (stage 3) follow after your review.
+**Status: complete. Awaiting your playtest.**
+
+## Builds (PC)
+
+| Build | File |
+|---|---|
+| Windows | `builds/path-against-heaven-m0f-windows.zip` |
+| Linux | `builds/path-against-heaven-m0f-linux.tar.gz` |
+
+**What to try:**
+- **Hunt mode:** kill wolves and the Wolf King to see the painted drops and walk over them to pick them up.
+- **Any element × form** from the menu, including **None (pure qi)** and **Spell**. Each shows its own painted projectile.
 
 ## Your 2 points, and what changed
 
@@ -47,7 +58,7 @@
   | Pilots | glowing fire sword, pure sword, fireball, water fist | 45 | ✅ in game |
   | 1 Weapons | sword / saber / spear × 10 paths (28 new) | 252 | ✅ approved |
   | 2 Body arts | fist / palm / finger × 10 paths (29 new) | 288 (incl. 3 rerolls) | ✅ |
-  | 3 Spells | 9 element spells + pure qi orb (9 new) | ~81 | after stage 2 review |
+  | 3 Spells | 9 element spells + pure qi orb (9 new) | 90 (incl. 1 reroll) | ✅ |
 
 - **In game:**
   - Sprites are drawn tip-first at the hit point, sized per form: swords about 190 px, spears about 240 px, fists, palms and spells about 110–130 px. Size still grows with realm and affixes.
@@ -58,15 +69,37 @@
   - `tools/fx/review.py` makes raw review sheets; `tools/fx/ingame_sheet.py` with `tests/render_paths.gd` makes in-game sheets.
 
 ## Fixes along the way
+- **Round spells.** Orb spells (water, blood, pure qi) are padded so they draw at about 55 px at the front of the shot. Their dark interiors stay solid.
 - **Upside-down sprites.** Sprites flying leftward used to draw upside-down. They are now mirrored so their "up" stays up (hands, tassels). Thin finger-qi needles get a minimum thickness.
 - **Parallel batches lost manifest entries.** Two batches that ran at once overwrote each other's manifest. The generator now merges entries under a file lock, and the 10 lost icon entries were rebuilt from the Buzz log.
 
 ## Buzz
-- This pass so far: about 343 charged (icons 10, model tests 19, pilots 45, stage 1 252, plus earlier style tests), with 4 refund expected.
-- Project total: 773 of the ~6,500 beta cap (before stage 3).
+- **This pass: 710 Buzz charged.** A 4 Buzz refund is expected for the hung icon jobs.
+
+  | Item | Buzz |
+  |---|---|
+  | Style and model tests | 25 |
+  | Tree retry | 6 |
+  | Loot icons | 10 |
+  | Pilots | 45 |
+  | Weapons | 252 |
+  | Body arts (incl. 3 rerolls) | 288 |
+  | Spells (incl. 1 reroll) | 90 |
+
+- **Project total: 863 Buzz** of the ~6,500 beta cap.
 
 ## Tests
 - 6 suites pass, with new checks:
   - the pure-qi path fights;
   - pure-qi manuals are named;
   - every form × element shoots its own shape.
+
+## Known weak spots (cheap rerolls if you want them, ~9 Buzz each)
+- Earth spell: a small rock with a long amber trail. It reads more as a golden drill than a boulder.
+- Palm form: 5 palms in a fan pile into a dense bouquet right at the cast, then separate.
+- Saber + earth amber sits close to fire orange (the rock chips tell them apart).
+
+## Next
+1. **Your playtest of M0f.**
+2. **Character art round (the biggest visual gap):** the hero, rival, elder and wolves are still the tinted M0 rig. Enemy attack sprites (claws, Moonfall) come with that round.
+3. **M1 core systems**, after you approve the combat prototype.

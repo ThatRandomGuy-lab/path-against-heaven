@@ -140,3 +140,13 @@
 | 2026-12-19 20:19 | batch1j_fxC_body_reroll | FXC2-combo_palm_metal | 9.0 | succeeded |
 | 2026-12-19 20:20 | batch1j_fxC_body_reroll | FXC2-combo_palm_earth | 9.0 | succeeded |
 | 2026-12-19 20:21 | batch1j_fxC_body_reroll2 | FXC2-combo_fist_ice | 9.0 | succeeded |
+| 2026-12-19 20:31 | batch1k_fxC_spells | FXC-combo_spell_water | 9.0 | succeeded |
+| 2026-12-19 20:31 | batch1k_fxC_spells | FXC-combo_spell_metal | 9.0 | succeeded |
+| 2026-12-19 20:31 | batch1k_fxC_spells | FXC-combo_spell_wood | 9.0 | succeeded |
+| 2026-12-19 20:31 | batch1k_fxC_spells | FXC-combo_spell_earth | 9.0 | succeeded |
+| 2026-12-19 20:32 | batch1k_fxC_spells | FXC-combo_spell_lightning | 9.0 | succeeded |
+| 2026-12-19 20:32 | batch1k_fxC_spells | FXC-combo_spell_ice | 9.0 | succeeded |
+| 2026-12-19 20:32 | batch1k_fxC_spells | FXC-combo_spell_wind | 9.0 | succeeded |
+| 2026-12-19 20:32 | batch1k_fxC_spells | FXC-combo_spell_blood | 9.0 | succeeded |
+| 2026-12-19 20:32 | batch1k_fxC_spells | FXC-combo_spell_none | 9.0 | succeeded |
+| 2026-12-19 20:33 | batch1k_fxC_spells | FXC2-combo_spell_blood | 9.0 | succeeded |
