@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~37% (combat v2 approved; M0b top-down prototype in progress)
+**Last updated:** 2026-12-19 · **Overall:** ~41% (M0b complete; awaiting your playtest gate)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -26,15 +26,17 @@
 ## M0b status
 | Task | Status |
 |---|---|
-| b.1 Top-down movement, Y-sort, camera | ⬜ |
-| b.2 Mouse aim + element × form basic arts | ⬜ |
-| b.3 Ultimate/movement/slots/flying swords, auto toggles off, loadout screen | ⬜ |
-| b.4 Affix system + loot | ⬜ |
-| b.5 Bullet engine + enemy patterns + 2,000-bullet benchmark | ⬜ |
-| b.6 Action map + 3 packs + boss with bullet phase | ⬜ |
-| b.7 Top-down arena duel + AI/auto-battle in 2D | ⬜ |
-| b.8 Art Batch 0b (ground + props) | ⬜ needs approval |
-| b.9 PC builds + report | ⬜ |
+| b.1 Top-down movement, Y-sort, camera | ✅ |
+| b.2 Mouse aim + element × form basic arts | ✅ 7 forms × 9 elements |
+| b.3 Ultimate/movement/slots/flying swords, auto toggles off, loadout screen | ✅ |
+| b.4 Affix system + loot | ✅ 15 affixes, drops |
+| b.5 Bullet engine + enemy patterns + 2,000-bullet benchmark | ✅ 3,092 bullets 6.2 ms |
+| b.6 Action map + 3 packs + boss with bullet phase | ✅ |
+| b.7 Top-down arena duel + AI/auto-battle in 2D | ✅ |
+| b.8 Art Batch 0b (ground + props) | ⚠️ 60/60 Buzz; ground/trees failed (character model), see report |
+| b.9 PC builds + report | ✅ `DESIGN/M0b-report.md` |
+
+- 2026-12-19: M0b built: top-down combat (element × form, affixes, bullet engine, Baishou map, CF boss, arena), all tests pass, PC builds. Art lesson: WAI-illustrious can't do ground textures/trees (adds people; needs 'no humans'; still poor for flat textures).
 
 ## Open questions
 - All design phases 1–9 approved. M0 tech prototype in progress.
@@ -55,7 +57,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 49 Buzz (Batch 0, cap 60).
+- Art budget: 3,000 Buzz beta cap, staged in batches (Batch 0 calibration = 50). Spent so far on this project: 109 Buzz (Batch 0: 49/60, Batch 0b: 60/60).
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.

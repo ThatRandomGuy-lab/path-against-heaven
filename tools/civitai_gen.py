@@ -35,7 +35,8 @@ def build_prompt(job, blocks):
             sys.exit(f"unknown tag block {{{k}}} in {job['id']}")
         p = p.replace("{" + k + "}", blocks[k])
     neg = STYLE["neg_base"] + ("" if job.get("mature") else STYLE["neg_sfw_extra"]) + job.get("neg_extra", "")
-    return STYLE["prefix"] + p, neg
+    prefix = STYLE.get("prefix_texture", STYLE["prefix"]) if job.get("texture") else STYLE["prefix"]
+    return prefix + p, neg
 
 
 def call(method, url, body=None):

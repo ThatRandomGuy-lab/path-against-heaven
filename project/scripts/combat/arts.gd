@@ -1,0 +1,92 @@
+class_name Arts
+extends RefCounted
+## Combat v2 data: element × form basic attacks, techniques (player + enemy), shot building.
+## Every attack — including melee slashes — is a short-lived bullet, so one bullet engine handles all.
+## Numbers are first-pass; the balance bot tunes them in M1.
+
+enum Shape { ORB, CRESCENT, NEEDLE }
+
+const FORMS := {
+	# interval: seconds between basic shots; melee forms have short life and pierce everything
+	"sword":  {"name": "Sword",  "interval": 0.42, "dmg": 14.0, "speed": 950.0,  "life": 0.55, "radius": 26.0, "count": 1, "spread": 0.0,  "pierce": 1,  "shape": Shape.CRESCENT, "knock": 60.0},
+	"saber":  {"name": "Saber",  "interval": 0.60, "dmg": 22.0, "speed": 260.0,  "life": 0.16, "radius": 78.0, "count": 1, "spread": 0.0,  "pierce": -1, "shape": Shape.CRESCENT, "knock": 140.0, "offset": 60.0},
+	"spear":  {"name": "Spear",  "interval": 0.55, "dmg": 17.0, "speed": 1700.0, "life": 0.26, "radius": 18.0, "count": 1, "spread": 0.0,  "pierce": -1, "shape": Shape.NEEDLE, "knock": 90.0},
+	"fist":   {"name": "Fist",   "interval": 0.20, "dmg": 7.0,  "speed": 500.0,  "life": 0.13, "radius": 34.0, "count": 1, "spread": 0.0,  "pierce": 1,  "shape": Shape.ORB, "knock": 30.0, "offset": 40.0, "combo_knock": 3},
+	"palm":   {"name": "Palm",   "interval": 0.60, "dmg": 9.0,  "speed": 700.0,  "life": 0.30, "radius": 24.0, "count": 5, "spread": 50.0, "pierce": 1,  "shape": Shape.ORB, "knock": 80.0},
+	"finger": {"name": "Finger", "interval": 0.28, "dmg": 8.0,  "speed": 1700.0, "life": 0.50, "radius": 12.0, "count": 1, "spread": 0.0,  "pierce": 1,  "shape": Shape.NEEDLE, "knock": 10.0},
+	"spell":  {"name": "Spell",  "interval": 0.50, "dmg": 12.0, "speed": 720.0,  "life": 0.90, "radius": 22.0, "count": 1, "spread": 0.0,  "pierce": 1,  "shape": Shape.ORB, "knock": 40.0},
+}
+
+const ELEMENTS := {
+	"fire":      {"name": "Fire",      "col": Color(1.0, 0.45, 0.15), "burn": 5.0},
+	"water":     {"name": "Water",     "col": Color(0.3, 0.6, 1.0),   "slow": 1.5},
+	"metal":     {"name": "Metal",     "col": Color(0.9, 0.9, 0.75),  "crit": 0.15, "armor_break": 3.0},
+	"wood":      {"name": "Wood",      "col": Color(0.4, 0.9, 0.35),  "poison": 3.0, "heal_on_hit": 1.0},
+	"earth":     {"name": "Earth",     "col": Color(0.8, 0.6, 0.3),   "knock_mult": 1.8, "stun_build": 0.2},
+	"lightning": {"name": "Lightning", "col": Color(0.75, 0.7, 1.0),  "chain": 2},
+	"ice":       {"name": "Ice",       "col": Color(0.7, 0.95, 1.0),  "chill": 1},
+	"wind":      {"name": "Wind",      "col": Color(0.7, 1.0, 0.85),  "speed_mult": 1.3, "knock_mult": 1.4},
+	"blood":     {"name": "Blood",     "col": Color(0.85, 0.1, 0.2),  "lifesteal": 0.15, "hp_cost": 1.0},
+}
+
+const SPELL_EXTRA := {"fire": {"explode": 80.0}, "earth": {"radius_mult": 1.4}, "water": {"pierce": 2}}
+
+## Techniques. slot = where it can be equipped (ult, move, skill, enemy). qi/ds cost, cd seconds.
+const TECH := {
+	"thunder":     {"name": "Nine Heavens Thunder", "short": "Thunder", "slot": "ult",   "qi": 60, "ds": 0,  "cd": 18.0, "range": 900.0, "cast": 0.5},
+	"sword_storm": {"name": "Ten Thousand Swords",  "short": "Storm",   "slot": "ult",   "qi": 60, "ds": 0,  "cd": 20.0, "range": 700.0, "cast": 0.6},
+	"cloud_step":  {"name": "Cloud Step",           "short": "Step",    "slot": "move",  "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
+	"blink":       {"name": "Shadow Blink",         "short": "Blink",   "slot": "move",  "qi": 6,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
+	"fan":         {"name": "Sword Qi Fan",         "short": "Fan",     "slot": "skill", "qi": 14, "ds": 0,  "cd": 3.5,  "range": 650.0, "cast": 0.2},
+	"sword_rain":  {"name": "Falling Sword Rain",   "short": "Rain",    "slot": "skill", "qi": 22, "ds": 0,  "cd": 6.0,  "range": 650.0, "cast": 0.3},
+	"frost_ring":  {"name": "Frost Lotus Ring",     "short": "Frost",   "slot": "skill", "qi": 20, "ds": 0,  "cd": 7.0,  "range": 320.0, "cast": 0.3},
+	"spike":       {"name": "Divine Sense Spike",   "short": "Spike",   "slot": "skill", "qi": 8,  "ds": 10, "cd": 8.0,  "range": 900.0, "cast": 0.2},
+	"qi_barrier":  {"name": "Qi Barrier",           "short": "Barrier", "slot": "skill", "qi": 28, "ds": 0,  "cd": 12.0, "range": 0.0,   "cast": 0.2},
+	"heal":        {"name": "Restore Vitality",     "short": "Heal",    "slot": "skill", "qi": 32, "ds": 0,  "cd": 15.0, "range": 0.0,   "cast": 0.3},
+	"swords":      {"name": "Flying Swords",        "short": "Swords",  "slot": "swords","qi": 0,  "ds": 5,  "cd": 4.0,  "range": 900.0, "cast": 0.0},
+	# enemy techniques
+	"bite":        {"name": "Bite",        "slot": "enemy", "cd": 1.1, "range": 110.0, "cast": 0.25},
+	"pounce":      {"name": "Pounce",      "slot": "enemy", "cd": 4.5, "range": 420.0, "cast": 0.35},
+	"howl":        {"name": "Moon Howl",   "slot": "enemy", "cd": 12.0, "range": 600.0, "cast": 0.5},
+	"fan3":        {"name": "Flame Fan",   "slot": "enemy", "cd": 3.0, "range": 600.0, "cast": 0.35},
+	"ring8":       {"name": "Water Ring",  "slot": "enemy", "cd": 4.0, "range": 700.0, "cast": 0.45},
+	"mines":       {"name": "Tide Mines",  "slot": "enemy", "cd": 7.0, "range": 700.0, "cast": 0.5},
+	"fan7":        {"name": "Blood Fan",   "slot": "enemy", "cd": 2.6, "range": 900.0, "cast": 0.4},
+	"ring12":      {"name": "Blood Ring",  "slot": "enemy", "cd": 3.6, "range": 900.0, "cast": 0.5},
+	"spiral":      {"name": "Blood Lotus Spiral", "slot": "enemy", "cd": 7.0, "range": 1100.0, "cast": 0.6},
+	"ring16":      {"name": "Crimson Bloom", "slot": "enemy", "cd": 2.2, "range": 1100.0, "cast": 0.3},
+	"slam":        {"name": "Corpse Palm", "slot": "enemy", "cd": 5.0, "range": 900.0, "cast": 0.3},
+}
+
+static func tech(id: String) -> Dictionary:
+	return TECH.get(id, {})
+
+## Build the basic-attack shot spec from form + element + affixes (+ mastery gating).
+static func basic_spec(form: String, element: String, art: Dictionary, power: float) -> Dictionary:
+	var f: Dictionary = FORMS[form]
+	var e: Dictionary = ELEMENTS[element]
+	var s := {
+		"form": form, "element": element, "interval": f.interval, "dmg": f.dmg * power, "speed": f.speed, "life": f.life,
+		"radius": f.radius, "count": f.count, "spread": f.spread, "pierce": f.pierce, "shape": f.shape,
+		"knock": f.knock, "offset": f.get("offset", 0.0), "col": e.col, "fx": {}, "combo_knock": f.get("combo_knock", 0),
+	}
+	# element on-hit behaviour
+	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal"]:
+		if e.has(k):
+			s.fx[k] = e[k]
+	s.knock *= e.get("knock_mult", 1.0)
+	s.speed *= e.get("speed_mult", 1.0)
+	s["hp_cost"] = e.get("hp_cost", 0.0)
+	if form == "spell":
+		var x: Dictionary = SPELL_EXTRA.get(element, {})
+		if x.has("explode"): s.fx["explode"] = x.explode
+		s.radius *= x.get("radius_mult", 1.0)
+		if x.has("pierce"): s.pierce = x.pierce
+	Affixes.apply(s, art.get("affixes", []), int(art.get("mastery", 5)))
+	return s
+
+## Manual (art instance) naming for loot.
+static func manual_name(form: String, grade: String, element: String) -> String:
+	var forms := {"sword": "Sword Canon", "saber": "Saber Codex", "spear": "Spear Scripture", "fist": "Fist Sutra",
+		"palm": "Palm Manual", "finger": "Finger Art", "spell": "Spell Record"}
+	return "%s %s (%s)" % [grade.capitalize(), forms.get(form, form), ELEMENTS[element].name]

@@ -1,11 +1,26 @@
 {
-  "_note": "Phase 8 style lock. Changing anything here needs approval (it breaks consistency).",
-  "model": "urn:air:sdxl:checkpoint:civitai:827184@2883731",
-  "model_name": "WAI-illustrious-SDXL",
-  "cfgScale": 6,
-  "steps": 28,
-  "prefix": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, ",
-  "neg_base": "worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, extra limbs, watermark, signature, text, artist name, logo, username, child, loli, shota, kid, teenager, underage, young child, chibi, aged down, school uniform",
-  "neg_sfw_extra": ", nsfw, nude, nipples",
-  "sizes": {"portrait": [832, 1216], "landscape": [1216, 832]}
+ "_note": "Phase 8 style lock. Changing anything here needs approval (it breaks consistency).",
+ "model": "urn:air:sdxl:checkpoint:civitai:827184@2883731",
+ "model_name": "WAI-illustrious-SDXL",
+ "cfgScale": 6,
+ "steps": 28,
+ "prefix": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, ",
+ "neg_base": "worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, extra limbs, watermark, signature, text, artist name, logo, username, child, loli, shota, kid, teenager, underage, young child, chibi, aged down, school uniform",
+ "neg_sfw_extra": ", nsfw, nude, nipples",
+ "sizes": {
+  "portrait": [
+   832,
+   1216
+  ],
+  "landscape": [
+   1216,
+   832
+  ],
+  "square": [
+   1024,
+   1024
+  ]
+ },
+ "prefix_texture": "masterpiece, best quality, highly detailed, hand-painted game texture, donghua style, ",
+ "_note2": "2026-12-19: added square size and prefix_texture for the new ground-texture asset type (combat v2). Character/scene recipe unchanged."
 }

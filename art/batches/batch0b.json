@@ -1,0 +1,145 @@
+{
+ "batch": "batch0b",
+ "buzz_cap": 60,
+ "jobs": [
+  {
+   "id": "TEX-BS-mossfloor",
+   "size": "square",
+   "texture": true,
+   "prompt": "seamless tileable texture, flat top-down orthographic view looking straight down at ancient forest floor, thick green moss, scattered fallen leaves, small roots and twigs, even lighting, uniform detail, no perspective",
+   "neg_extra": ", objects, characters, horizon, sky, perspective, shadows of objects, text, border, frame, vignette",
+   "seed": 31001,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "TEX-BS-dirtpath",
+   "size": "square",
+   "texture": true,
+   "prompt": "seamless tileable texture, flat top-down orthographic view looking straight down at packed brown dirt forest path, small pebbles, a few dry leaves, faint paw prints, even lighting, uniform detail, no perspective",
+   "neg_extra": ", objects, characters, horizon, sky, perspective, shadows of objects, text, border, frame, vignette",
+   "seed": 31002,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "TEX-BS-darkgrass",
+   "size": "square",
+   "texture": true,
+   "prompt": "seamless tileable texture, flat top-down orthographic view looking straight down at dark wild grass and ferns undergrowth, dense blades of grass, tiny white flowers, even lighting, uniform detail, no perspective",
+   "neg_extra": ", objects, characters, horizon, sky, perspective, shadows of objects, text, border, frame, vignette",
+   "seed": 31003,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-tree1",
+   "size": "portrait",
+   "prompt": "game asset, single huge ancient gnarled tree with a broad dark green canopy and thick twisted trunk with exposed roots, chinese ink painting feel, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32001,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-tree2",
+   "size": "portrait",
+   "prompt": "game asset, single tall old pine tree with layered dark needles and a mossy trunk, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32002,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-boulders",
+   "size": "landscape",
+   "prompt": "game asset, single cluster of mossy grey boulders with ferns, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32003,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-log",
+   "size": "landscape",
+   "prompt": "game asset, single fallen hollow log covered in moss with small glowing blue mushrooms, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32004,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-shrine",
+   "size": "portrait",
+   "prompt": "game asset, single small weathered chinese stone shrine altar overgrown with vines, faded red cloth, incense burner, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32005,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-bones",
+   "size": "landscape",
+   "prompt": "game asset, single pile of large beast bones and a horned beast skull, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32006,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-den",
+   "size": "landscape",
+   "prompt": "game asset, single rocky wolf den, dark cave mouth in a mossy rock outcrop, scattered bones at the entrance, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32007,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-bush",
+   "size": "landscape",
+   "prompt": "game asset, single dense clump of ferns and leafy bush, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32008,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-pillar",
+   "size": "portrait",
+   "prompt": "game asset, single broken ancient carved stone pillar with chinese patterns, cracked and mossy, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32009,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "PROP-BS-herb",
+   "size": "portrait",
+   "prompt": "game asset, single rare spirit herb plant with glowing pale cyan leaves and a luminous flower bud, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple objects, character, person, text, frame, border, cropped",
+   "seed": 32010,
+   "mature": false,
+   "quantity": 1
+  },
+  {
+   "id": "TEX-BS-mossfloor-r2",
+   "size": "square",
+   "texture": true,
+   "mature": false,
+   "quantity": 1,
+   "seed": 31101,
+   "prompt": "no humans, seamless tileable texture, flat top-down orthographic view looking straight down at an ancient forest floor, thick green moss, scattered fallen leaves, small roots and twigs, even lighting, uniform detail, no perspective, nature texture",
+   "neg_extra": ", objects, horizon, sky, perspective, trees, path, text, border, frame, vignette, 1girl, 1boy, solo, person, human, people, clothes, robe, jacket, face, body, lying"
+  },
+  {
+   "id": "PROP-BS-tree1-r2",
+   "size": "portrait",
+   "mature": false,
+   "quantity": 1,
+   "seed": 32101,
+   "prompt": "no humans, game asset, single huge ancient gnarled tree with a broad dark green leafy canopy and a thick twisted trunk with exposed roots, viewed from slightly above, three-quarter top-down view, centered, full tree visible, isolated on plain white background, soft painted shading",
+   "neg_extra": ", ground, floor, horizon, sky, scenery background, landscape, multiple trees, text, frame, border, cropped, dead tree, bare branches, ink splatter, 1girl, 1boy, solo, person, human, people, clothes, robe, jacket, face, body, lying"
+  }
+ ]
+}

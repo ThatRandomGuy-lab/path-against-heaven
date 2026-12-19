@@ -144,5 +144,215 @@
     "seed": null
    }
   ]
+ },
+ "TEX-BS-mossfloor": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161539769-rdkn",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 31001,
+  "prompt": "masterpiece, best quality, highly detailed, hand-painted game texture, donghua style, seamless tileable texture, flat top-down orthographic view looking straight down at ancient forest floor, thick green moss, scattered fallen leaves, small roots and twigs, even lighting, uniform detail, no perspective",
+  "images": [
+   {
+    "path": "art/raw/batch0b/TEX-BS-mossfloor_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TEX-BS-dirtpath": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161603595-0nnz",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 31002,
+  "prompt": "masterpiece, best quality, highly detailed, hand-painted game texture, donghua style, seamless tileable texture, flat top-down orthographic view looking straight down at packed brown dirt forest path, small pebbles, a few dry leaves, faint paw prints, even lighting, uniform detail, no perspective",
+  "images": [
+   {
+    "path": "art/raw/batch0b/TEX-BS-dirtpath_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TEX-BS-darkgrass": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161612642-5o9f",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 31003,
+  "prompt": "masterpiece, best quality, highly detailed, hand-painted game texture, donghua style, seamless tileable texture, flat top-down orthographic view looking straight down at dark wild grass and ferns undergrowth, dense blades of grass, tiny white flowers, even lighting, uniform detail, no perspective",
+  "images": [
+   {
+    "path": "art/raw/batch0b/TEX-BS-darkgrass_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-tree1": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161622208-ln11",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32001,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single huge ancient gnarled tree with a broad dark green canopy and thick twisted trunk with exposed roots, chinese ink painting feel, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-tree1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-tree2": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161634813-kf4l",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32002,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single tall old pine tree with layered dark needles and a mossy trunk, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-tree2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-boulders": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161645779-9e6d",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32003,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single cluster of mossy grey boulders with ferns, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-boulders_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-log": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161655729-fvxv",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32004,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single fallen hollow log covered in moss with small glowing blue mushrooms, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-log_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-shrine": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161706740-b1ec",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32005,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single small weathered chinese stone shrine altar overgrown with vines, faded red cloth, incense burner, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-shrine_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-bones": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161729188-a4gs",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32006,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single pile of large beast bones and a horned beast skull, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-bones_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-den": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161738125-7tar",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32007,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single rocky wolf den, dark cave mouth in a mossy rock outcrop, scattered bones at the entrance, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-den_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-bush": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161752606-atz8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32008,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single dense clump of ferns and leafy bush, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-bush_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-pillar": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161813615-ztdr",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32009,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single broken ancient carved stone pillar with chinese patterns, cracked and mossy, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-pillar_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-herb": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161828399-k06j",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32010,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, game asset, single rare spirit herb plant with glowing pale cyan leaves and a luminous flower bud, viewed from slightly above, three-quarter top-down view, centered, full object visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-herb_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TEX-BS-mossfloor-r2": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161921085-a2s4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 31101,
+  "prompt": "masterpiece, best quality, highly detailed, hand-painted game texture, donghua style, no humans, seamless tileable texture, flat top-down orthographic view looking straight down at an ancient forest floor, thick green moss, scattered fallen leaves, small roots and twigs, even lighting, uniform detail, no perspective, nature texture",
+  "images": [
+   {
+    "path": "art/raw/batch0b/TEX-BS-mossfloor-r2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROP-BS-tree1-r2": {
+  "batch": "batch0b",
+  "workflow": "1744820-20261219161936066-nvtm",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 32101,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, game asset, single huge ancient gnarled tree with a broad dark green leafy canopy and a thick twisted trunk with exposed roots, viewed from slightly above, three-quarter top-down view, centered, full tree visible, isolated on plain white background, soft painted shading",
+  "images": [
+   {
+    "path": "art/raw/batch0b/PROP-BS-tree1-r2_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

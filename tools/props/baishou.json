@@ -1,0 +1,58 @@
+{
+ "set": "baishou",
+ "props": {
+  "tree": {
+   "source": "art/raw/batch0b/PROP-BS-tree1-r2_0.jpg",
+   "erase": [
+    [
+     365,
+     1060,
+     450,
+     1170
+    ]
+   ],
+   "height": 520,
+   "radius": 38,
+   "clear_all_light": true,
+   "fade_top": 90,
+   "erode": 1,
+   "fade_left": 60
+  },
+  "den": {
+   "source": "art/raw/batch0b/PROP-BS-den_0.jpg",
+   "erase": [
+    [
+     1110,
+     780,
+     1216,
+     832
+    ]
+   ],
+   "height": 300,
+   "radius": 120
+  },
+  "shrine": {
+   "source": "art/raw/batch0b/PROP-BS-shrine_0.jpg",
+   "height": 270,
+   "radius": 75
+  },
+  "log": {
+   "source": "art/raw/batch0b/PROP-BS-log_0.jpg",
+   "height": 170,
+   "radius": 70
+  },
+  "pillar": {
+   "source": "art/raw/batch0b/PROP-BS-pillar_0.jpg",
+   "erase": [
+    [
+     560,
+     1120,
+     832,
+     1216
+    ]
+   ],
+   "height": 300,
+   "radius": 28
+  }
+ }
+}

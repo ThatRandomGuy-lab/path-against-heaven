@@ -1,0 +1,62 @@
+{
+ "tree": {
+  "size": [
+   408,
+   520
+  ],
+  "anchor": [
+   204.0,
+   520
+  ],
+  "radius": 38,
+  "solid": true
+ },
+ "den": {
+  "size": [
+   455,
+   300
+  ],
+  "anchor": [
+   227.5,
+   300
+  ],
+  "radius": 120,
+  "solid": true
+ },
+ "shrine": {
+  "size": [
+   195,
+   270
+  ],
+  "anchor": [
+   97.5,
+   270
+  ],
+  "radius": 75,
+  "solid": true
+ },
+ "log": {
+  "size": [
+   257,
+   170
+  ],
+  "anchor": [
+   128.5,
+   170
+  ],
+  "radius": 70,
+  "solid": true
+ },
+ "pillar": {
+  "size": [
+   67,
+   300
+  ],
+  "anchor": [
+   33.5,
+   300
+  ],
+  "radius": 28,
+  "solid": true
+ }
+}
