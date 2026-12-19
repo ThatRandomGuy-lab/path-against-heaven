@@ -38,6 +38,8 @@
 
 - 2026-12-19: M0b built: top-down combat (element × form, affixes, bullet engine, Baishou map, CF boss, arena), all tests pass, PC builds. Art lesson: WAI-illustrious can't do ground textures/trees (adds people; needs 'no humans'; still poor for flat textures).
 
+- 2026-12-19: You supplied 8 reference screenshots (a modern xianxia duel game + Tale of Immortal). Adopted: ink-wash field + bold VFX, reference skill bar (LMB/RMB/Q/E/R/F/Space/Shift + 1–5 items), duel-layout HUD everywhere, flee by chance, up to 3 companions + Take Over, swarms + giant bosses, domains/summons, zoom by fight type, ink shader + small ink test. Draft `DESIGN/06c-combat-v2.1-references.md`; proposed milestone M0c.
+
 ## Open questions
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
