@@ -245,5 +245,18 @@
   "radius": 0,
   "solid": false,
   "decal": true
+ },
+ "ink_pine": {
+  "size": [
+   384,
+   580
+  ],
+  "anchor": [
+   192.0,
+   580
+  ],
+  "radius": 44,
+  "solid": true,
+  "decal": false
  }
 }

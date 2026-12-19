@@ -660,5 +660,125 @@
     "seed": null
    }
   ]
+ },
+ "TREE2-broad": {
+  "batch": "batch0f_trees_vfx",
+  "workflow": "1744820-20261219182947754-86ti",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 71001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one ancient broadleaf tree with a rounded dark green canopy and a thick twisting trunk with roots, the entire tree including the whole canopy is small and fully inside the frame, wide empty white margin above and on both sides, three-quarter top-down view, isolated on a plain white background, soft painterly brushwork",
+  "images": [
+   {
+    "path": "art/raw/batch0f_trees_vfx/TREE2-broad_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0f_trees_vfx/TREE2-broad_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TREE2-pine": {
+  "batch": "batch0f_trees_vfx",
+  "workflow": "1744820-20261219182958932-jf84",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 71002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one old chinese pine tree with layered flat needle clouds and a leaning gnarled trunk, the entire tree including the whole canopy is small and fully inside the frame, wide empty white margin above and on both sides, three-quarter top-down view, isolated on a plain white background, soft painterly brushwork",
+  "images": [
+   {
+    "path": "art/raw/batch0f_trees_vfx/TREE2-pine_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TREE2-gnarled": {
+  "batch": "batch0f_trees_vfx",
+  "workflow": "1744820-20261219183003658-ith4",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 71003,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one small gnarled old tree with a twisted pale trunk and a light green leafy crown, the entire tree including the whole canopy is small and fully inside the frame, wide empty white margin above and on both sides, three-quarter top-down view, isolated on a plain white background, soft painterly brushwork",
+  "images": [
+   {
+    "path": "art/raw/batch0f_trees_vfx/TREE2-gnarled_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0f_trees_vfx/TREE2-gnarled_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TREE2-willow": {
+  "batch": "batch0f_trees_vfx",
+  "workflow": "1744820-20261219183012217-wt8g",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 71004,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one weeping willow tree with hanging green branches, the entire tree including the whole canopy is small and fully inside the frame, wide empty white margin above and on both sides, three-quarter top-down view, isolated on a plain white background, soft painterly brushwork",
+  "images": [
+   {
+    "path": "art/raw/batch0f_trees_vfx/TREE2-willow_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "VFX-lightning": {
+  "batch": "batch0f_trees_vfx",
+  "workflow": "1744820-20261219183020296-t6oz",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 72001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game visual effect sprite, a single vertical bolt of white-violet lightning striking straight down, jagged branches, bright core, glowing, centered, isolated on a pure black background, no ground, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch0f_trees_vfx/VFX-lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "VFX-fireball": {
+  "batch": "batch0f_trees_vfx",
+  "workflow": "1744820-20261219183034214-uj72",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 72002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game visual effect sprite, a single blazing fireball with a short flame tail streaming to the left, orange and yellow fire, bright white core, glowing, centered, isolated on a pure black background, no ground, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch0f_trees_vfx/VFX-fireball_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "VFX-giantsword": {
+  "batch": "batch0f_trees_vfx",
+  "workflow": "1744820-20261219183047443-yljf",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 72003,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game visual effect sprite, a single giant spectral chinese jian sword made of pale blue light, horizontal, pointing to the right, glowing edges, glowing, centered, isolated on a pure black background, no ground, no scenery",
+  "images": [
+   {
+    "path": "art/raw/batch0f_trees_vfx/VFX-giantsword_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TREE3-test": {
+  "batch": "batch0f_trees_vfx",
+  "workflow": "1744820-20261219183402109-sexy",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 73001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, sticker style game sprite on a pure white background, one small complete tree in the middle of the image, the whole tree from roots to the top of its rounded green canopy, generous white space all around it, broadleaf tree with a twisting trunk, painterly",
+  "images": [
+   {
+    "path": "art/raw/batch0f_trees_vfx/TREE3-test_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

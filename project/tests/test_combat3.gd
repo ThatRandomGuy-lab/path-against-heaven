@@ -165,6 +165,34 @@ func _initialize() -> void:
 	steps(wf, 0.1)
 	check(wf.party.size() == 2 and wf.party[1].fname.begins_with("Han Ze"), "situational help: a friend nearby joins when you are in trouble")
 	wf.queue_free()
+	# 11d. M0e: bodies vanish, props block projectiles and movement, projectile art follows form × element
+	var wd := world("map", 24)
+	var wolf: Actor = null
+	for a in wd.actors:
+		if a.get_meta("type", "") == "wolf": wolf = a; break
+	wolf.take_hit(1e6, wolf.position + Vector2(50, 0), 0.0, {}, null)
+	steps(wd, 1.5)
+	check(not wolf.visible, "defeated enemies dissolve and leave the field")
+	var pine := -1
+	for k in wd.props.size():
+		if wd.props[k].name == "ink_pine": pine = k; break
+	var pp: Vector2 = wd.props[pine].pos
+	var before := wd.bullets.count
+	wd.bullets.spawn(pp + Vector2(-300, -62), Vector2(900, 0), 12, 10, 0, Arts.Shape.SWORD, Color.WHITE, 2.0, 1, {"fx": {}, "owner": wd.hero, "knock": 0.0})
+	steps(wd, 0.5)
+	check(wd.bullets.count == before, "a tree trunk blocks a projectile")
+	var q := wd.clamp_to_walkable(pp + Vector2(5, 3), 26.0)
+	check(q.distance_to(pp) >= wd.props[pine].r + 25.0, "characters cannot stand inside a tree")
+	wd.queue_free()
+	for combo in [["sword", "fire", Arts.Shape.SWORD], ["spear", "metal", Arts.Shape.SPEAR], ["palm", "blood", Arts.Shape.PALM],
+			["spell", "water", Arts.Shape.DROP], ["spell", "lightning", Arts.Shape.BOLT], ["spell", "ice", Arts.Shape.SHARD]]:
+		var spec := Arts.basic_spec(combo[0], combo[1], {"affixes": [], "mastery": 5}, 1.0)
+		check(spec.shape == combo[2], "%s + %s shoots its own shape" % [combo[1], combo[0]])
+	var wt := world("duel_rival", 25)
+	wt.hero.aim = wt.actors[1].hit_center()
+	wt.fire_basic(wt.hero, wt.hero.aim)
+	check(wt.bullets.meta[wt.bullets.count - 1].get("trail", "") == "fire", "fire + sword projectiles carry a flame trail")
+	wt.queue_free()
 	# 12. determinism
 	var a1 := world("duel_rival", 42); a1.player_auto = true; var r1 := a1.simulate(150.0); var t1 := a1.elapsed; a1.queue_free()
 	var a2 := world("duel_rival", 42); a2.player_auto = true; var r2 := a2.simulate(150.0); var t2 := a2.elapsed; a2.queue_free()

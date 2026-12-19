@@ -31,19 +31,22 @@ func load_rig(rig_name: String, scale_px: float = 0.45) -> void:
 		bottom = maxf(bottom, p.origin[1] + p.size[1])
 		if p.parent == null:
 			root_pivot_y = p.pivot[1]
-	for pname in parts:
+	# Draw order without z_index (z would break Y-sorting against props and other actors):
+	# siblings are added in ascending part z; parts below their parent use show_behind_parent.
+	var order: Array = parts.keys()
+	order.sort_custom(func(a, b): return int(parts[a].z) < int(parts[b].z))
+	for pname in order:
 		var p: Dictionary = parts[pname]
 		var bone: Node2D = bones[pname]
-		bone.z_as_relative = true
+		bone.z_index = 0
 		if p.parent == null:
 			add_child(bone)
 			bone.position = Vector2.ZERO
-			bone.z_index = int(p.z)
 		else:
 			var par: Dictionary = parts[p.parent]
 			bones[p.parent].add_child(bone)
 			bone.position = Vector2(p.pivot[0] - par.pivot[0], p.pivot[1] - par.pivot[1])
-			bone.z_index = int(p.z) - int(par.z)  # nested z is cumulative
+			bone.show_behind_parent = int(p.z) < int(par.z)
 	kind = "quad" if bones.has("body") else "biped"
 	scale = Vector2(scale_px, scale_px)
 	foot_offset = (bottom - root_pivot_y) * scale_px

@@ -185,6 +185,12 @@ func step(dt: float) -> void:
 	_tick(dt)
 	if state == "dead":
 		rig.pose("dead", clock, state_t)
+		# dissolve: fall, then fade out and leave the field (no bodies left on screen)
+		var k := clampf((state_t - 0.55) / 0.5, 0.0, 1.0)
+		modulate.a = 1.0 - k
+		if k >= 1.0 and visible:
+			visible = false
+			world.add_death_puff(self)
 		queue_redraw()
 		return
 	if disabled():
@@ -301,7 +307,7 @@ func _use_item(i: int) -> void:
 			for a in world.hostile_actors(team):
 				if a.position.distance_to(position) < 320.0 and a.kind != "boss":
 					a.root_t = 2.5
-		"tal_meteor": world.strike(self, aim, 140.0, 60.0 * power, Color(1, 0.75, 0.3), 0.6, {"burn": 4.0}, 300.0)
+		"tal_meteor": world.strike(self, aim, 140.0, 60.0 * power, Color(1, 0.75, 0.3), 0.8, {"burn": 4.0}, 300.0, false, "fireball")
 	world.add_text(hit_center() + Vector2(0, -100), it.name, Color(0.9, 1, 0.8), 20)
 
 func _movement_art() -> void:
@@ -469,7 +475,7 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 	if amount >= 0.5:
 		var txt := ("Breach -%d" if breach else "-%d") % roundi(amount)
 		if crit: txt += "!"
-		var col := Color(1, 0.3, 0.28) if (team == 0 or crit or breach) else Color(1, 0.92, 0.85)
+		var col := Color(0.55, 0.12, 0.6) if team == 0 else (Color(0.9, 0.1, 0.05) if (crit or breach) else Color(0.78, 0.1, 0.08))
 		world.add_text(hit_center() + Vector2(world.rng.randf_range(-24, 24), -60), txt, col, 32 if crit else (24 if kind != "swarm" else 18))
 	if hp <= 0.0:
 		_die()

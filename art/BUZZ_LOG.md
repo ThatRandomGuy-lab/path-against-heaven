@@ -44,3 +44,11 @@
 | 2026-12-19 16:53 | batch0d_ink | INK-tree-solo | 2.0 | succeeded |
 | 2026-12-19 18:08 | batch0e_decals | DEC-tufts | 2.0 | succeeded |
 | 2026-12-19 18:08 | batch0e_decals | DEC-pebbles | 2.0 | succeeded |
+| 2026-12-19 18:29 | batch0f_trees_vfx | TREE2-broad | 2.0 | succeeded |
+| 2026-12-19 18:30 | batch0f_trees_vfx | TREE2-pine | 1.0 | succeeded |
+| 2026-12-19 18:30 | batch0f_trees_vfx | TREE2-gnarled | 2.0 | succeeded |
+| 2026-12-19 18:30 | batch0f_trees_vfx | TREE2-willow | 1.0 | succeeded |
+| 2026-12-19 18:30 | batch0f_trees_vfx | VFX-lightning | 1.0 | succeeded |
+| 2026-12-19 18:30 | batch0f_trees_vfx | VFX-fireball | 1.0 | succeeded |
+| 2026-12-19 18:30 | batch0f_trees_vfx | VFX-giantsword | 1.0 | succeeded |
+| 2026-12-19 18:34 | batch0f_trees_vfx | TREE3-test | 1.0 | succeeded |

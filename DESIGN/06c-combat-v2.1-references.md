@@ -153,3 +153,14 @@ The zoom blends smoothly when a boss engages.
    - The menu uses **dropdowns** instead of click-to-cycle buttons: element, form, companions, situational help, realm, mode.
    - **Display mode** dropdown (Fullscreen / Borderless / Windowed / Maximized), **Minimize** and **Quit** buttons.
    - **Esc in battle** opens a pause menu: Resume, Loadout, AI settings, Display mode, Minimize, Return to menu, Quit.
+
+## 12. Revisions after the M0d playtest (2026-12-19)
+
+1. **Defeated fighters dissolve and leave the field.** No bodies stay on screen.
+2. **Readable text:** HUD text over the battleground is dark ink with a light paper outline.
+3. **Projectile art follows the attack:**
+   - weapon forms shoot their weapon (sword, spear, saber, fist burst, palm print, needle);
+   - pure spells shoot their element (fireball, droplet, bolt, shard, wind blade, rock, leaf, blood drop);
+   - the element adds a trail (fire + sword = flaming swords);
+   - a few AI-painted showpieces for big moves.
+4. **Props are always drawn behind characters** and are **solid obstacles** that block movement and projectiles.

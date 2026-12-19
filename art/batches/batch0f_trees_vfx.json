@@ -1,0 +1,86 @@
+{
+ "batch": "batch0f_trees_vfx",
+ "buzz_cap": 10,
+ "jobs": [
+  {
+   "id": "TREE2-broad",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 71001,
+   "prompt": "game asset, one ancient broadleaf tree with a rounded dark green canopy and a thick twisting trunk with roots, the entire tree including the whole canopy is small and fully inside the frame, wide empty white margin above and on both sides, three-quarter top-down view, isolated on a plain white background, soft painterly brushwork",
+   "env": true,
+   "mature": false,
+   "neg_extra": ", cropped, cut off, canopy touching the edge, ground plane, landscape, horizon, sky, mountains, scenery, frame, border, text, animal, creature, person"
+  },
+  {
+   "id": "TREE2-pine",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 71002,
+   "prompt": "game asset, one old chinese pine tree with layered flat needle clouds and a leaning gnarled trunk, the entire tree including the whole canopy is small and fully inside the frame, wide empty white margin above and on both sides, three-quarter top-down view, isolated on a plain white background, soft painterly brushwork",
+   "env": true,
+   "mature": false,
+   "neg_extra": ", cropped, cut off, canopy touching the edge, ground plane, landscape, horizon, sky, mountains, scenery, frame, border, text, animal, creature, person"
+  },
+  {
+   "id": "TREE2-gnarled",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 71003,
+   "prompt": "game asset, one small gnarled old tree with a twisted pale trunk and a light green leafy crown, the entire tree including the whole canopy is small and fully inside the frame, wide empty white margin above and on both sides, three-quarter top-down view, isolated on a plain white background, soft painterly brushwork",
+   "env": true,
+   "mature": false,
+   "neg_extra": ", cropped, cut off, canopy touching the edge, ground plane, landscape, horizon, sky, mountains, scenery, frame, border, text, animal, creature, person"
+  },
+  {
+   "id": "TREE2-willow",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 71004,
+   "prompt": "game asset, one weeping willow tree with hanging green branches, the entire tree including the whole canopy is small and fully inside the frame, wide empty white margin above and on both sides, three-quarter top-down view, isolated on a plain white background, soft painterly brushwork",
+   "env": true,
+   "mature": false,
+   "neg_extra": ", cropped, cut off, canopy touching the edge, ground plane, landscape, horizon, sky, mountains, scenery, frame, border, text, animal, creature, person"
+  },
+  {
+   "id": "VFX-lightning",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 72001,
+   "prompt": "game visual effect sprite, a single vertical bolt of white-violet lightning striking straight down, jagged branches, bright core, glowing, centered, isolated on a pure black background, no ground, no scenery",
+   "env": true,
+   "mature": false,
+   "neg_extra": ", landscape, sky, clouds, ground, people, person, creature, text, frame, border, cropped"
+  },
+  {
+   "id": "VFX-fireball",
+   "size": "square",
+   "quantity": 1,
+   "seed": 72002,
+   "prompt": "game visual effect sprite, a single blazing fireball with a short flame tail streaming to the left, orange and yellow fire, bright white core, glowing, centered, isolated on a pure black background, no ground, no scenery",
+   "env": true,
+   "mature": false,
+   "neg_extra": ", landscape, sky, clouds, ground, people, person, creature, text, frame, border, cropped"
+  },
+  {
+   "id": "VFX-giantsword",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 72003,
+   "prompt": "game visual effect sprite, a single giant spectral chinese jian sword made of pale blue light, horizontal, pointing to the right, glowing edges, glowing, centered, isolated on a pure black background, no ground, no scenery",
+   "env": true,
+   "mature": false,
+   "neg_extra": ", landscape, sky, clouds, ground, people, person, creature, text, frame, border, cropped"
+  },
+  {
+   "id": "TREE3-test",
+   "size": "square",
+   "env": true,
+   "mature": false,
+   "quantity": 1,
+   "seed": 73001,
+   "prompt": "sticker style game sprite on a pure white background, one small complete tree in the middle of the image, the whole tree from roots to the top of its rounded green canopy, generous white space all around it, broadleaf tree with a twisting trunk, painterly",
+   "neg_extra": ", background scenery, forest, mountains, sky, clouds, grass field, horizon, cropped, cut off, touching the edge, large, close-up, frame, text, animal, person"
+  }
+ ]
+}

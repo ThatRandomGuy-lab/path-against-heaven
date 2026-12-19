@@ -16,6 +16,9 @@ var bounds := Rect2(0, 0, 4200, 2800)
 var arena_center := Vector2.ZERO
 var arena_radius := 0.0
 var entities: Node2D
+var props_layer: Node2D           # prop art: always drawn behind characters (06c §11, M0e)
+var _prop_grid := {}              # Vector2i cell -> [prop index] for movement/projectile blocking
+const PROP_CELL := 256.0
 var bullets: BulletSystem
 var fx_layer: Node2D
 var camera: Camera2D
@@ -71,6 +74,10 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 	mode = p_mode
 	headless = opts.get("headless", false)
 	rng.seed = int(opts.get("seed", 1))
+	props_layer = Node2D.new()
+	props_layer.y_sort_enabled = true
+	props_layer.z_index = -10
+	add_child(props_layer)
 	entities = Node2D.new()
 	entities.y_sort_enabled = true
 	add_child(entities)
@@ -313,7 +320,7 @@ func _scatter_decals(n_tufts: int, n_pebbles: int, keep_clear: Array) -> void:
 		placed += 1
 
 func _tree() -> String:
-	return ["tree_broad", "tree_gnarl1", "tree_gnarl2", "tree_pine"][rng.randi_range(0, 3)]
+	return "ink_pine"   # the one tree with a complete canopy (M0e); more variety in a later art batch
 
 func _rock() -> String:
 	return ["rock1", "rock2", "ink_rock"][rng.randi_range(0, 2)]
@@ -377,6 +384,15 @@ func add_prop(name: String, pos: Vector2) -> void:
 	if meta.is_empty():
 		return
 	props.append({"pos": pos, "r": meta.get("radius", 30.0), "solid": meta.get("solid", true), "name": name})
+	if meta.get("solid", true) and float(meta.get("radius", 0.0)) > 0.0:
+		var idx := props.size() - 1
+		var rr: float = props[idx].r
+		for cx in range(int(floor((pos.x - rr) / PROP_CELL)), int(floor((pos.x + rr) / PROP_CELL)) + 1):
+			for cy in range(int(floor((pos.y - rr) / PROP_CELL)), int(floor((pos.y + rr) / PROP_CELL)) + 1):
+				var key := Vector2i(cx, cy)
+				if not _prop_grid.has(key):
+					_prop_grid[key] = []
+				_prop_grid[key].append(idx)
 	if headless:
 		return
 	if _ink_mat == null:
@@ -396,7 +412,31 @@ func add_prop(name: String, pos: Vector2) -> void:
 		s.z_index = -20
 		add_child(s)
 	else:
-		entities.add_child(s)
+		props_layer.add_child(s)
+
+## Solid prop hit test on the ground plane (used by movement and projectiles).
+func prop_at(ground_pos: Vector2, extra := 0.0) -> int:
+	var key := Vector2i(int(floor(ground_pos.x / PROP_CELL)), int(floor(ground_pos.y / PROP_CELL)))
+	for idx in _prop_grid.get(key, []):
+		var pr: Dictionary = props[idx]
+		var rr: float = pr.r + extra
+		if ground_pos.distance_squared_to(pr.pos) < rr * rr:
+			return idx
+	return -1
+
+## Steering helper: if a solid prop blocks the straight line to `to`, return a sideways nudge.
+func avoid_props(from: Vector2, dir: Vector2, r: float) -> Vector2:
+	for k in [60.0, 120.0, 180.0]:
+		var idx := prop_at(from + dir * k, r)
+		if idx >= 0:
+			var off: Vector2 = from - props[idx].pos
+			var side := dir.orthogonal()
+			return side if side.dot(off) >= 0.0 else -side
+	return Vector2.ZERO
+
+func on_prop_block(i: int, idx: int) -> void:
+	if not headless:
+		fx.append({"type": "spark", "pos": bullets.pos[i], "t": 0.0, "life": 0.2, "col": Color(0.95, 0.9, 0.8)})
 
 var _pm := {}
 func _prop_meta() -> Dictionary:
@@ -687,13 +727,15 @@ func clamp_to_walkable(p: Vector2, r: float) -> Vector2:
 		if e.length() > arena_radius - r:
 			e = e.normalized() * (arena_radius - r)
 			p = arena_center + Vector2(e.x, e.y / 1.45)
-	for pr in props:
-		if not pr.solid:
-			continue
-		var d2: Vector2 = p - pr.pos
-		var min_d: float = pr.r + r
-		if d2.length_squared() < min_d * min_d and d2.length_squared() > 0.01:
-			p = pr.pos + d2.normalized() * min_d
+	var key := Vector2i(int(floor(p.x / PROP_CELL)), int(floor(p.y / PROP_CELL)))
+	for dx in [-1, 0, 1]:
+		for dy in [-1, 0, 1]:
+			for idx in _prop_grid.get(key + Vector2i(dx, dy), []):
+				var pr: Dictionary = props[idx]
+				var d2: Vector2 = p - pr.pos
+				var min_d: float = pr.r + r
+				if d2.length_squared() < min_d * min_d and d2.length_squared() > 0.01:
+					p = pr.pos + d2.normalized() * min_d
 	return p
 
 # ------------------------------------------------------------------ attacks
@@ -717,7 +759,7 @@ func fire_basic(a: Actor, aim: Vector2) -> void:
 	for i in n:
 		var ang := 0.0 if n == 1 else -spread / 2.0 + spread * i / (n - 1)
 		var d := dir.rotated(ang)
-		var m := {"fx": s.fx, "owner": a, "knock": knock, "angle": d.angle(), "basic": true}
+		var m := {"fx": s.fx, "owner": a, "knock": knock, "angle": d.angle(), "basic": true, "trail": a.element}
 		bullets.spawn(origin + d * (float(s.offset) + 10.0), d * float(s.speed), float(s.radius), float(s.dmg) * _buff(a),
 			a.team, int(s.shape), _col(a.team, s.col), float(s.life), int(s.pierce), m)
 
@@ -727,20 +769,26 @@ func shoot(a: Actor, from: Vector2, dir: Vector2, speed: float, r: float, dmg: f
 	m.merge(extra)
 	bullets.spawn(from, dir * speed, r, dmg * _buff(a), a.team, shp, _col(a.team, c), lf, prc, m, dl, trn)
 
-func strike(a: Actor, at: Vector2, r: float, dmg: float, c: Color, dl: float, fx := {}, knock := 120.0, bolt := false) -> void:
+func strike(a: Actor, at: Vector2, r: float, dmg: float, c: Color, dl: float, fx := {}, knock := 120.0, bolt := false, drop := "") -> void:
 	bullets.spawn(at, Vector2.ZERO, r, dmg * _buff(a), a.team, Arts.Shape.ORB, _col(a.team, c), dl + 0.14, -1,
-		{"fx": fx, "owner": a, "knock": knock, "telegraph": true, "delay0": dl, "bolt": bolt}, dl)
+		{"fx": fx, "owner": a, "knock": knock, "telegraph": true, "delay0": dl, "bolt": bolt, "drop": drop}, dl)
 
 func pattern_ring(at: Vector2, n: int, speed: float, team: int, c: Color, dmg: float, r := 14.0, owner = null, offset := 0.0) -> void:
 	for i in n:
 		var d := Vector2.RIGHT.rotated(offset + TAU * i / n)
 		bullets.spawn(at, d * speed, r, dmg, team, Arts.Shape.ORB, _col(team, c), 4.0, 1, {"fx": {}, "owner": owner, "knock": 40.0})
 
-func _fan(a: Actor, dir: Vector2, n: int, spread_deg: float, speed: float, r: float, dmg: float, shp: int, c: Color, lf: float, fx := {}, prc := 1) -> void:
+func _fan(a: Actor, dir: Vector2, n: int, spread_deg: float, speed: float, r: float, dmg: float, shp: int, c: Color, lf: float, fx := {}, prc := 1, trail := "") -> void:
 	var spread := deg_to_rad(spread_deg)
 	for i in n:
 		var ang := 0.0 if n == 1 else -spread / 2.0 + spread * i / (n - 1)
-		shoot(a, a.hit_center(), dir.rotated(ang), speed, r, dmg, shp, c, lf, prc, fx)
+		shoot(a, a.hit_center(), dir.rotated(ang), speed, r, dmg, shp, c, lf, prc, fx, 50.0, 0.0, 0.0, {"trail": trail} if trail != "" else {})
+
+func _sh(a: Actor) -> int:
+	return int(a.basic_spec.get("shape", Arts.Shape.ORB))
+
+func _tr(e: String) -> Dictionary:
+	return {"trail": e}
 
 func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 	var o := a.hit_center()
@@ -750,6 +798,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 	var ec: Color = Arts.ELEMENTS[a.element].col
 	var efx: Dictionary = a.basic_spec.get("fx", {})
 	var L := a.level
+	var el := a.element
 	match id:
 		# ---- divine arts ----
 		"thunder":
@@ -758,6 +807,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 				strike(a, pts[i], 95.0, 46.0 * a.power, Color(0.8, 0.85, 1.0), 0.35 + i * 0.09, {"stun": 0.4, "chain": 1}, 220.0, true)
 			add_glyph(aim + Vector2(0, -60), "雷", Color(0.85, 0.9, 1.0))
 		"sword_storm":
+			strike(a, aim, 130.0, 40.0 * a.power, Color(0.6, 0.9, 1.0), 0.55, efx, 260.0, false, "giant_sword")
 			emitters.append({"owner": a, "type": "storm", "t": 0.0, "dur": 1.8, "rate": 0.045, "acc": 0.0, "aim": aim})
 			add_glyph(o + Vector2(0, -80), "剑", Color(0.8, 0.95, 1.0))
 		"spear_halo":
@@ -766,22 +816,22 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 				var ang := dir.angle() + PI + (i - 7.5) / 7.5 * 1.25
 				var p0 := o + Vector2.RIGHT.rotated(ang) * 120.0 + Vector2(0, -30)
 				var to_t: Vector2 = (aim + Vector2(rng.randf_range(-40, 40), rng.randf_range(-30, 30)) - p0).normalized()
-				shoot(a, p0, to_t, 1250.0, 16.0, 24.0 * a.power, Arts.Shape.SWORD, Color(1.0, 0.82, 0.35), 1.0, 2, efx, 120.0, 0.45 + i * 0.025, 0.0, {"show": true})
+				shoot(a, p0, to_t, 1250.0, 16.0, 24.0 * a.power, Arts.Shape.SPEAR, Color(1.0, 0.82, 0.35), 1.0, 2, efx, 120.0, 0.45 + i * 0.025, 0.0, {"show": true, "trail": "metal"})
 			add_glyph(o + Vector2(0, -90), "日", Color(1.0, 0.82, 0.35))
 		# ---- mystic ----
 		"ink_domain":
 			add_domain(a, a.position, 450.0, 10.0)
 		# ---- skills ----
 		"fan":
-			_fan(a, dir, 7, 60.0, 900.0, 22.0, 11.0 * a.power, Arts.Shape.CRESCENT, ec, 0.6, efx)
+			_fan(a, dir, 7, 60.0, 900.0, 20.0, 11.0 * a.power, _sh(a), ec, 0.6, efx, 1, el)
 		"sword_rain":
 			for i in 10:
 				var p := aim + Vector2(rng.randf_range(-150, 150), rng.randf_range(-100, 100))
-				strike(a, p, 40.0, 16.0 * a.power, ec, 0.25 + i * 0.05, efx, 80.0)
+				strike(a, p, 40.0, 16.0 * a.power, ec, 0.25 + i * 0.05, efx, 80.0, false, "sword")
 		"frost_ring":
-			_fan(a, dir, 9, 50.0, 560.0, 18.0, 9.0 * a.power, Arts.Shape.ORB, Color(0.7, 0.95, 1.0), 0.6, {"chill": 2, "slow": 1.5})
+			_fan(a, dir, 9, 50.0, 560.0, 16.0, 9.0 * a.power, Arts.Shape.SHARD, Color(0.7, 0.95, 1.0), 0.6, {"chill": 2, "slow": 1.5}, 1, "ice")
 		"spike":
-			shoot(a, o, dir, 650.0, 20.0, 15.0 * a.power, Arts.Shape.ORB, Color(0.85, 0.6, 1.0), 2.0, 1, {"stun": 1.0, "homing": 1.0}, 0.0)
+			shoot(a, o, dir, 650.0, 18.0, 15.0 * a.power, Arts.Shape.NEEDLE, Color(0.85, 0.6, 1.0), 2.0, 1, {"stun": 1.0, "homing": 1.0}, 0.0, 0.0, 0.0, _tr("spirit"))
 		"qi_barrier":
 			a.shield = 90.0
 			a.shield_t = 6.0
@@ -799,42 +849,42 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			var side := dir.orthogonal()
 			for i in 7:
 				var p0 := o + dir * 170.0 + side * (i - 3) * 46.0
-				shoot(a, p0, dir, 1300.0, 18.0, 16.0 * a.power, Arts.Shape.SWORD, Color(0.75, 0.92, 1.0), 0.6, -1, efx, 90.0, 0.45 + absf(i - 3) * 0.04, 0.0, {"show": true})
+				shoot(a, p0, dir, 1300.0, 18.0, 16.0 * a.power, Arts.Shape.SWORD, Color(0.75, 0.92, 1.0).lerp(ec, 0.5), 0.6, -1, efx, 90.0, 0.45 + absf(i - 3) * 0.04, 0.0, {"show": true, "trail": el})
 		"summon_beast":
 			spawn_summon(a, a.position + dir * 80.0)
 		# ---- beasts ----
 		"bite", "nip":
 			var big := id == "bite"
-			shoot(a, o + dir * (40.0 if big else 25.0), dir, 200.0, 55.0 if big else 30.0, (12.0 if big else 5.0) * L, Arts.Shape.CRESCENT, Color(1, 0.9, 0.85), 0.12, -1, {}, 120.0 if big else 40.0)
+			shoot(a, o + dir * (40.0 if big else 25.0), dir, 200.0, 40.0 if big else 22.0, (12.0 if big else 5.0) * L, Arts.Shape.CLAW, Color(0.95, 0.95, 1.0), 0.14, -1, {}, 120.0 if big else 40.0)
 		"pounce":
 			a.vel = dir * 1150.0
 			shoot(a, o, dir, 1150.0, 48.0, 16.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.3, 1, {}, 200.0)
 		"howl":
 			a.buff_t = 6.0
-			_fan(a, dir, 3, 30.0, 320.0, 34.0, 6.0 * L, Arts.Shape.CRESCENT, Color(0.35, 0.5, 1.0), 1.4)
+			_fan(a, dir, 3, 30.0, 320.0, 34.0, 6.0 * L, Arts.Shape.CRESCENT, Color(0.35, 0.5, 1.0), 1.4, {}, 1, "moon")
 			for b in actors:
 				if b.team == a.team and b.alive() and b.position.distance_to(a.position) < 600.0:
 					b.buff_t = 6.0
 					if brains.has(b): brains[b].aggro_all()
 		# ---- cultivators ----
 		"fan3":
-			_fan(a, dir, 3, 30.0, 520.0, 20.0, 10.0 * L, Arts.Shape.CRESCENT, ec, 1.3, efx)
+			_fan(a, dir, 3, 30.0, 520.0, 18.0, 10.0 * L, _sh(a), ec, 1.3, efx, 1, el)
 		"ring8":
 			for i in 3:
-				shoot(a, o, dir.rotated((i - 1) * 0.12), 330.0 + i * 50.0, 18.0, 9.0 * L, Arts.Shape.ORB, ec, 2.2, 1, efx, 60.0, i * 0.12)
+				shoot(a, o, dir.rotated((i - 1) * 0.12), 330.0 + i * 50.0, 18.0, 9.0 * L, _sh(a), ec, 2.2, 1, efx, 60.0, i * 0.12, 0.0, _tr(el))
 		"mines":
 			for i in 3:
 				var p := aim + Vector2(rng.randf_range(-130, 130), rng.randf_range(-90, 90))
 				strike(a, p, 70.0, 11.0 * L, ec, 0.9 + i * 0.15, {"slow": 1.5}, 80.0)
 		# ---- bosses ----
 		"fan7":
-			_fan(a, dir, 5, 40.0, 420.0, 16.0, 12.0, Arts.Shape.ORB, ec, 3.0)
+			_fan(a, dir, 5, 40.0, 420.0, 18.0, 12.0, Arts.Shape.PALM, ec, 3.0, {}, 1, "blood")
 		"ring12":
 			for i in 5:
-				shoot(a, o, dir.rotated(rng.randf_range(-0.06, 0.06)), 460.0, 17.0, 12.0, Arts.Shape.ORB, ec, 2.6, 1, {}, 60.0, i * 0.1)
+				shoot(a, o, dir.rotated(rng.randf_range(-0.06, 0.06)), 460.0, 19.0, 12.0, Arts.Shape.PALM, ec, 2.6, 1, {}, 60.0, i * 0.1, 0.0, _tr("blood"))
 		"ring16":
 			for k in [-0.14, 0.0, 0.14]:
-				shoot(a, o, dir.rotated(k), 950.0 if k == 0.0 else 800.0, 14.0, 16.0 if k == 0.0 else 10.0, Arts.Shape.NEEDLE, Color(1, 0.3, 0.45), 1.4, 1, {}, 90.0)
+				shoot(a, o, dir.rotated(k), 950.0 if k == 0.0 else 800.0, 14.0, 16.0 if k == 0.0 else 10.0, Arts.Shape.SPEAR, Color(1, 0.3, 0.45), 1.4, 1, {}, 90.0, 0.0, 0.0, _tr("blood"))
 		"spiral":
 			boss_ultimates += 1
 			emitters.append({"owner": a, "type": "spiral", "t": 0.0, "dur": 3.6, "rate": 0.08, "acc": 0.0,
@@ -846,11 +896,11 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			strike(a, a.position, 300.0, 40.0 * L * 0.5, Color(0.85, 0.85, 1.0), 0.75, {"stun": 0.6}, 420.0)
 		"sweep":
 			for i in 3:
-				shoot(a, o + dir * (80.0 + i * 60.0), dir, 300.0, 90.0, 22.0 * L * 0.5, Arts.Shape.CRESCENT, Color(0.9, 0.95, 1.0), 0.22, -1, {}, 260.0, 0.35, 0.0, {"show": true})
+				shoot(a, o + dir * (80.0 + i * 60.0), dir, 300.0, 70.0, 22.0 * L * 0.5, Arts.Shape.CLAW, Color(0.9, 0.95, 1.0), 0.22, -1, {}, 260.0, 0.35, 0.0, {"show": true})
 		"howl_wave":
-			_fan(a, dir, 7, 60.0, 420.0, 30.0, 10.0, Arts.Shape.CRESCENT, Color(0.3, 0.45, 1.0), 1.8)
+			_fan(a, dir, 7, 60.0, 420.0, 30.0, 10.0, Arts.Shape.CRESCENT, Color(0.3, 0.45, 1.0), 1.8, {}, 1, "moon")
 			for i in 5:
-				shoot(a, o, dir.rotated((i - 2) * 0.15), 300.0, 30.0, 8.0, Arts.Shape.CRESCENT, Color(0.3, 0.45, 1.0), 2.0, 1, {}, 50.0, 0.3)
+				shoot(a, o, dir.rotated((i - 2) * 0.15), 300.0, 30.0, 8.0, Arts.Shape.CRESCENT, Color(0.3, 0.45, 1.0), 2.0, 1, {}, 50.0, 0.3, 0.0, _tr("moon"))
 		"summon_cubs":
 			var alive_swarm := actors.filter(func(x): return x.kind == "swarm" and x.alive()).size()
 			var n := mini(10 if a.hp > a.max_hp * 0.5 else 16, 50 - alive_swarm)
@@ -862,14 +912,14 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 		"moon_spiral":
 			boss_ultimates += 1
 			emitters.append({"owner": a, "type": "spiral", "t": 0.0, "dur": 4.0, "rate": 0.07, "acc": 0.0,
-				"angle": rng.randf() * TAU, "arms": 4, "col": Color(0.5, 0.35, 1.0)})
+				"angle": rng.randf() * TAU, "arms": 4, "col": Color(0.5, 0.35, 1.0), "shape": Arts.Shape.CRESCENT})
 			add_glyph(o + Vector2(0, -260), "月", Color(0.35, 0.4, 0.9))
 
 func launch_sword(a: Actor, s: Dictionary, aim: Vector2) -> void:
 	s.out = 1.2
 	var origin := a.hit_center() + Vector2(cos(s.angle), sin(s.angle) * 0.45) * 70.0
 	var dir := (aim - origin).normalized()
-	shoot(a, origin, dir, 1500.0, 16.0, 16.0 * a.power, Arts.Shape.SWORD, Color(0.75, 0.95, 1.0), 0.7, 2, a.basic_spec.get("fx", {}), 80.0)
+	shoot(a, origin, dir, 1500.0, 16.0, 16.0 * a.power, Arts.Shape.SWORD, Color(0.75, 0.95, 1.0).lerp(Arts.ELEMENTS[a.element].col, 0.45), 0.7, 2, a.basic_spec.get("fx", {}), 80.0, 0.0, 0.0, _tr(a.element))
 
 func spawn_summon(owner: Actor, pos: Vector2) -> void:
 	var s := Actor.new()
@@ -908,13 +958,13 @@ func _step_emitters(dt: float) -> void:
 					e.angle += 0.32
 					for k in e.arms:
 						var d := Vector2.RIGHT.rotated(e.angle + TAU * k / e.arms)
-						shoot(a, a.hit_center(), d, 280.0, 14.0, 10.0, Arts.Shape.ORB, e.get("col", Color(0.95, 0.15, 0.3)), 5.0, 1, {}, 40.0)
+						shoot(a, a.hit_center(), d, 280.0, 14.0, 10.0, e.get("shape", Arts.Shape.DROP), e.get("col", Color(0.95, 0.15, 0.3)), 5.0, 1, {}, 40.0)
 				"storm":
 					var start := a.hit_center() + Vector2(rng.randf_range(-160, 160), rng.randf_range(-140, 40))
 					var tgt: Vector2 = e.aim + Vector2(rng.randf_range(-90, 90), rng.randf_range(-60, 60))
 					var t = nearest_target(e.aim, a.team, 250.0)
 					if t: tgt = t.hit_center()
-					shoot(a, start, (tgt - start).normalized(), 1300.0, 14.0, 9.0 * a.power, Arts.Shape.SWORD, Color(0.8, 0.95, 1.0), 0.8, 1, {"homing": 1.0}, 30.0)
+					shoot(a, start, (tgt - start).normalized(), 1300.0, 14.0, 9.0 * a.power, Arts.Shape.SWORD, Color(0.8, 0.95, 1.0), 0.8, 1, {"homing": 1.0}, 30.0, 0.0, 0.0, _tr("metal"))
 		if e.t < e.dur:
 			keep.append(e)
 	emitters = keep
@@ -1118,6 +1168,11 @@ func add_glyph(pos: Vector2, ch: String, col: Color) -> void:
 		return
 	fx.append({"type": "glyph", "pos": pos, "ch": ch, "col": col, "t": 0.0, "life": 1.1})
 
+func add_death_puff(a: Actor) -> void:
+	if headless:
+		return
+	fx.append({"type": "puff", "pos": a.position + Vector2(0, -a.body_h * 0.3), "t": 0.0, "life": 0.6, "r": a.radius * 1.6})
+
 func add_afterimage(a: Actor) -> void:
 	if headless:
 		return
@@ -1142,8 +1197,50 @@ class FxLayer extends Node2D:
 	var world
 	var brush: Font
 
+	var tex := {}
+
 	func _ready() -> void:
 		brush = load("res://fonts/MaShanZheng-Regular.ttf")
+		for n in ["giant_sword", "lightning", "fireball"]:
+			tex[n] = load("res://art/fx/%s.png" % n)
+		tex["sword"] = load("res://art/fx/sword_rgba.png")
+
+	## Falling objects for delayed strikes: shown during the final part of the telegraph.
+	func _draw_drop(b: BulletSystem, i: int) -> void:
+		var drop: String = b.meta[i].get("drop", "")
+		if drop == "":
+			return
+		var d0: float = maxf(0.01, b.meta[i].get("delay0", 1.0))
+		var k: float = clampf(1.0 - b.delay[i] / d0, 0, 1)   # 0 → 1 as it lands
+		var p: Vector2 = b.pos[i]
+		match drop:
+			"sword":
+				if k < 0.55: return
+				var kk := (k - 0.55) / 0.45
+				var t: Texture2D = tex.sword
+				var ln := 120.0
+				var c := Color(b.col[i], 0.5 + 0.5 * kk)
+				draw_set_transform(p + Vector2(0, -260.0 * (1.0 - kk) - ln * 0.5), PI / 2, Vector2(ln / t.get_width(), 22.0 / t.get_height()))
+				draw_texture(t, -Vector2(t.get_width(), t.get_height()) * 0.5, c)
+				draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+			"fireball":
+				if k < 0.35: return
+				var kk2 := (k - 0.35) / 0.65
+				var t2: Texture2D = tex.fireball
+				var from := p + Vector2(-420, -560)
+				var at := from.lerp(p + Vector2(0, -40), kk2)
+				var sc := 0.7
+				draw_set_transform(at, (p - from).angle() + PI, Vector2(sc, sc))
+				draw_texture(t2, -Vector2(t2.get_width(), t2.get_height()) * 0.5)
+				draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+			"giant_sword":
+				var t3: Texture2D = tex.giant_sword
+				var kk3 := k
+				var at3 := p + Vector2(0, -620.0 * (1.0 - kk3 * kk3) - 230.0)
+				var sc3 := 520.0 / t3.get_width()
+				draw_set_transform(at3, PI / 2, Vector2(sc3, sc3))
+				draw_texture(t3, -Vector2(t3.get_width(), t3.get_height()) * 0.5, Color(1, 1, 1, 0.4 + 0.6 * kk3))
+				draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 	func _draw() -> void:
 		var font := ThemeDB.fallback_font
@@ -1156,6 +1253,9 @@ class FxLayer extends Node2D:
 			draw_rect(Rect2(l.pos + Vector2(-12, -34 + bob), Vector2(24, 28)), c, false, 3.0)
 		var b: BulletSystem = w.bullets
 		for i in b.count:
+			if b.delay[i] > 0.0 and b.meta[i].get("telegraph", false):
+				_draw_drop(b, i)
+				continue
 			if b.delay[i] <= 0.0 and b.meta[i].get("telegraph", false) and not b.meta[i].get("bolt", false):
 				var k: float = clampf(b.life[i] / 0.14, 0, 1)
 				draw_set_transform(b.pos[i], 0, Vector2(1, 0.7))
@@ -1174,19 +1274,31 @@ class FxLayer extends Node2D:
 					pts.append(Vector2(x + r2.randf_range(-22, 22), y))
 					y += 70.0
 				pts.append(b.pos[i])
-				draw_polyline(pts, Color(b.col[i], 0.9), 8.0)
-				draw_polyline(pts, Color(1, 1, 1), 3.0)
+				var lt: Texture2D = tex.lightning
+				var hgt := b.pos[i].y - top
+				draw_texture_rect(lt, Rect2(b.pos[i].x - hgt * 0.34, top, hgt * 0.68, hgt), false)
+				draw_polyline(pts, Color(1, 1, 1, 0.85), 3.0)
 				draw_circle(b.pos[i], b.radius[i], Color(b.col[i], 0.35))
 		for e in w.fx:
 			var a: float = 1.0 - e.t / e.life
 			match e.type:
 				"text":
-					draw_string(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, Color(e.col, a))
-					draw_string_outline(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, 3, Color(0, 0, 0, 0.35 * a))
+					# readable on the pale ground: light paper outline, light colours pushed darker
+					var c: Color = e.col
+					if c.get_luminance() > 0.55:
+						c = c.darkened(0.55)
+					draw_string_outline(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, 5, Color(0.97, 0.95, 0.9, 0.9 * a))
+					draw_string(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, Color(c, a))
 				"spark":
 					draw_circle(e.pos, 10.0 + 26.0 * (1.0 - a), Color(e.col, 0.5 * a))
 				"arc":
 					draw_line(e.a, e.b, Color(0.8, 0.8, 1.0, a), 4.0)
+				"puff":
+					# ink dissolving into the air
+					for k in 6:
+						var ang: float = TAU * k / 6.0 + e.t * 2.0
+						var off: Vector2 = Vector2(cos(ang), sin(ang) * 0.6) * e.r * (0.4 + e.t * 1.6)
+						draw_circle(e.pos + off, e.r * 0.35 * a, Color(0.15, 0.15, 0.17, 0.35 * a))
 				"after":
 					draw_rect(Rect2(e.pos.x - e.r, e.pos.y - e.h, e.r * 2, e.h), Color(0.6, 0.85, 1.0, 0.22 * a))
 				"glyph":

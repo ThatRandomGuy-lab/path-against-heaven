@@ -5,7 +5,7 @@ extends Node2D
 ## strikes (delay + telegraph), mines (delay + burst). Target: 2,000+ live bullets at 60 fps.
 
 const MAX := 6000
-const SHAPES := 4   # Arts.Shape: ORB, CRESCENT, NEEDLE, SWORD
+const SHAPES := 14  # Arts.Shape: ORB, CRESCENT, NEEDLE, SWORD, SPEAR, SABER, FIST, PALM, CLAW, SHARD, BOLT, LEAF, ROCK, DROP
 
 var world   # CombatWorld (untyped: avoids a cyclic class reference)
 var count := 0
@@ -24,6 +24,12 @@ var meta: Array = []                 # Dictionary per bullet: fx, owner, hit{}, 
 
 var _mm: Array = []                  # [team][shape] -> MultiMeshInstance2D
 var _textures: Array = []
+var _trail_mm := {}                 # "flame"/"spark"/"mist" additive, "mist_mix"/"leaf_mix" normal blend
+var _sid := 0
+## render size per shape = (length, width) × radius, and a minimum length
+const SHAPE_SIZE := [[2.6, 2.6, 0.0], [1.6, 3.0, 0.0], [6.0, 2.2, 40.0], [7.0, 1.35, 70.0], [9.0, 1.4, 90.0],
+	[5.0, 1.9, 0.0], [3.2, 2.6, 0.0], [3.4, 2.8, 0.0], [3.4, 2.3, 0.0], [4.2, 1.4, 0.0], [6.0, 1.9, 0.0],
+	[3.4, 1.7, 0.0], [2.4, 2.1, 0.0], [3.6, 1.8, 0.0]]
 
 func _init() -> void:
 	for arr in [pos, vel]:
@@ -36,29 +42,43 @@ func _init() -> void:
 	col.resize(MAX)
 	meta.resize(MAX)
 
+func _mmi(tex: Texture2D, shader_path: String, z: int) -> MultiMeshInstance2D:
+	var mmi := MultiMeshInstance2D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_2D
+	mm.use_colors = true
+	var q := QuadMesh.new()
+	q.size = Vector2(1, 1)
+	mm.mesh = q
+	mm.instance_count = MAX
+	mm.visible_instance_count = 0
+	mmi.multimesh = mm
+	mmi.texture = tex
+	var mat := ShaderMaterial.new()
+	mat.shader = load(shader_path)
+	mmi.material = mat
+	mmi.z_index = z
+	add_child(mmi)
+	return mmi
+
 func setup_render() -> void:
-	_textures = [_tex_orb(), _tex_crescent(), _tex_needle(), _tex_sword()]
+	var fxp := "res://art/fx/%s.png"
+	_textures = [_tex_orb(), _tex_crescent(), _tex_needle()]
+	for n in ["sword", "spear", "saber", "fist", "palm", "claw", "shard", "bolt", "leaf", "rock", "drop"]:
+		_textures.append(load(fxp % n))
+	# trails first (drawn under the projectiles)
+	# the battleground is pale paper: additive glow would wash everything to white, so trails blend normally
+	_trail_mm["flame"] = _mmi(load(fxp % "trail_flame"), "res://shaders/trail_mix.gdshader", 0)
+	_trail_mm["spark"] = _mmi(load(fxp % "trail_spark"), "res://shaders/trail_mix.gdshader", 0)
+	_trail_mm["mist"] = _mmi(load(fxp % "trail_mist"), "res://shaders/trail_mix.gdshader", 0)
+	_trail_mm["mist_mix"] = _mmi(load(fxp % "trail_mist"), "res://shaders/trail_mix.gdshader", 0)
+	_trail_mm["leaf_mix"] = _mmi(load(fxp % "leaf"), "res://shaders/trail_mix.gdshader", 0)
 	for t in 2:
 		var row: Array = []
-		for s in SHAPES:
-			var mmi := MultiMeshInstance2D.new()
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_2D
-			mm.use_colors = true
-			var q := QuadMesh.new()
-			q.size = Vector2(1, 1)
-			mm.mesh = q
-			mm.instance_count = MAX
-			mm.visible_instance_count = 0
-			mmi.multimesh = mm
-			mmi.texture = _textures[s]
-			var mat := ShaderMaterial.new()
-			# player bullets: additive and lighter; enemy bullets: white core + dark outline (readability)
-			mat.shader = load("res://shaders/bullet_add.gdshader" if t == 0 else "res://shaders/bullet.gdshader")
-			mmi.material = mat
-			mmi.z_index = 2 if t == 1 else 1
-			add_child(mmi)
-			row.append(mmi)
+		for sh in SHAPES:
+			# player/ally projectiles: additive glow; enemy projectiles: white core + dark outline (readability)
+			# both teams: coloured body, white-hot core, dark outline (readable on pale ground)
+			row.append(_mmi(_textures[sh], "res://shaders/bullet.gdshader", 2 if t == 1 else 1))
 		_mm.append(row)
 
 func spawn(p: Vector2, v: Vector2, r: float, d: float, tm: int, shp: int, c: Color, lf: float,
@@ -70,6 +90,8 @@ func spawn(p: Vector2, v: Vector2, r: float, d: float, tm: int, shp: int, c: Col
 	col[i] = c; life[i] = lf; pierce[i] = prc; delay[i] = dl; turn[i] = trn
 	if not m.has("hit"):
 		m["hit"] = {}
+	_sid += 1
+	m["sid"] = _sid
 	meta[i] = m
 	count += 1
 	return i
@@ -128,6 +150,13 @@ func step(dt: float) -> void:
 			_remove(i)
 			i -= 1
 			continue
+		if vel[i].length_squared() > 40000.0 and not m.get("telegraph", false):
+			var pidx: int = world.prop_at(pos[i] + Vector2(0, 62), radius[i] * 0.4)
+			if pidx >= 0:
+				world.on_prop_block(i, pidx)
+				_remove(i)
+				i -= 1
+				continue
 		# collisions
 		var removed := false
 		var targets: Array = world.targets_for(team[i])
@@ -155,37 +184,75 @@ func step(dt: float) -> void:
 		_update_render()
 
 func _update_render() -> void:
-	var counts := [[0, 0, 0, 0], [0, 0, 0, 0]]
+	var counts := []
+	for t in 2:
+		var row := []
+		row.resize(SHAPES)
+		row.fill(0)
+		counts.append(row)
+	var tc := {"flame": 0, "spark": 0, "mist": 0, "mist_mix": 0, "leaf_mix": 0}
+	var now := Time.get_ticks_msec() / 1000.0
 	for i in count:
 		var held := delay[i] > 0.0
-		if held and not meta[i].get("show", false):
+		var m: Dictionary = meta[i]
+		if held and not m.get("show", false):
 			continue
-		if not held and meta[i].get("telegraph", false):
+		if not held and m.get("telegraph", false):
 			continue   # area strikes are drawn as impact rings by the FX layer
 		var t := 0 if team[i] == 0 else 1
-		var s := int(shape[i])
-		var mmi: MultiMeshInstance2D = _mm[t][s]
-		var n: int = counts[t][s]
+		var sh := int(shape[i])
 		var r := radius[i]
-		var size := Vector2(r * 2.6, r * 2.6)
-		if s == Arts.Shape.NEEDLE:
-			size = Vector2(maxf(r * 6.0, 40.0), r * 2.2)
-		elif s == Arts.Shape.SWORD:
-			size = Vector2(maxf(r * 7.0, 70.0), maxf(r * 1.6, 16.0))
-		elif s == Arts.Shape.CRESCENT:
-			size = Vector2(r * 1.6, r * 3.0)
-		var ang: float = vel[i].angle() if vel[i].length_squared() > 1.0 else meta[i].get("angle", 0.0)
-		mmi.multimesh.set_instance_transform_2d(n, Transform2D(ang, size, 0.0, pos[i]))
+		var sz: Array = SHAPE_SIZE[sh]
+		var size := Vector2(maxf(r * sz[0], sz[2]), r * sz[1])
+		var v := vel[i]
+		var ang: float = v.angle() if v.length_squared() > 1.0 else m.get("angle", 0.0)
 		var c := col[i]
 		if t == 0:
-			c.a = 0.7
+			c.a = 0.92
 		if held:
 			c.a *= 0.55   # summoned weapons hang in the air before they fly
+		var mmi: MultiMeshInstance2D = _mm[t][sh]
+		var n: int = counts[t][sh]
+		mmi.multimesh.set_instance_transform_2d(n, Transform2D(ang, size, 0.0, pos[i]))
 		mmi.multimesh.set_instance_color(n, c)
-		counts[t][s] = n + 1
+		counts[t][sh] = n + 1
+		# element trail: puffs streaming behind the projectile (flaming swords, sparking bolts…)
+		var tr: String = m.get("trail", "")
+		if tr == "" or held or v.length_squared() < 10000.0 or not Arts.TRAILS.has(tr):
+			continue
+		var spec: Array = Arts.TRAILS[tr]
+		var key: String = spec[0] if spec[1] else spec[0] + "_mix"
+		if not _trail_mm.has(key):
+			key = "mist_mix"
+		var tmm: MultiMeshInstance2D = _trail_mm[key]
+		var back := -v.normalized()
+		var sid: int = m.get("sid", i)
+		var base_col: Color = spec[2]
+		var puffs := 4 if tr == "fire" else 3
+		if tc[key] + puffs + 1 >= MAX or tc["flame"] + 1 >= MAX:
+			continue
+		for k in puffs:
+			var kk := float(k + 1)
+			var jit := Vector2(sin(sid * 12.9 + now * 23.0 + kk * 3.1), cos(sid * 7.3 + now * 19.0 + kk * 1.7)) * r * 0.35
+			var pp := pos[i] + back * (size.x * 0.3 + kk * r * 1.1) + jit
+			var ps := r * (1.7 - kk * 0.3) * (1.0 + 0.15 * sin(now * 30.0 + sid + kk))
+			var cc := base_col
+			cc.a = (0.6 - kk * 0.13)
+			var nn: int = tc[key]
+			tmm.multimesh.set_instance_transform_2d(nn, Transform2D(ang + PI if tr == "fire" else ang + kk, Vector2(ps * (1.6 if tr == "fire" else 1.0), ps), 0.0, pp))
+			tmm.multimesh.set_instance_color(nn, cc)
+			tc[key] = nn + 1
+		if tr == "fire":
+			# flame aura wrapping the projectile itself
+			var nn2: int = tc["flame"]
+			_trail_mm["flame"].multimesh.set_instance_transform_2d(nn2, Transform2D(ang + PI, Vector2(size.x * 0.75, maxf(size.y * 1.15, r * 1.3)), 0.0, pos[i] + back * size.x * 0.12))
+			_trail_mm["flame"].multimesh.set_instance_color(nn2, Color(1.0, 0.45, 0.1, 0.42))
+			tc["flame"] = nn2 + 1
 	for t in 2:
-		for s in SHAPES:
-			_mm[t][s].multimesh.visible_instance_count = counts[t][s]
+		for sh in SHAPES:
+			_mm[t][sh].multimesh.visible_instance_count = counts[t][sh]
+	for k in tc:
+		_trail_mm[k].multimesh.visible_instance_count = tc[k]
 
 func _draw() -> void:
 	# ground telegraphs for delayed strikes (few at a time, so plain draw calls are fine)
@@ -198,28 +265,6 @@ func _draw() -> void:
 			draw_arc(pos[i], radius[i] * k, 0, TAU, 40, Color(c, 0.5), 2.0)
 
 # ------------------------------------------------------------------ procedural textures
-func _tex_sword() -> ImageTexture:
-	# a jian pointing +x: tapered blade, crossguard, short hilt. R = bright core, G = dark outline.
-	var im := Image.create(128, 24, false, Image.FORMAT_RGBA8)
-	for y in 24:
-		for x in 128:
-			var fy := absf(y - 11.5)
-			var a := 0.0
-			var core := 0.0
-			var rim := 0.0
-			if x >= 30 and x < 126:                     # blade
-				var half := lerpf(4.2, 0.6, pow((x - 30) / 96.0, 1.6))
-				if fy <= half + 1.0:
-					a = 1.0
-					core = clampf(1.0 - fy / maxf(half, 0.6), 0, 1)
-					rim = 1.0 if fy > half else 0.0
-			elif x >= 24 and x < 30:                    # crossguard
-				if fy <= 9.0: a = 1.0; rim = 0.5
-			elif x >= 4 and x < 24:                     # hilt
-				if fy <= 2.5: a = 1.0; rim = 0.7
-			im.set_pixel(x, y, Color(core, rim, 0, a))
-	return ImageTexture.create_from_image(im)
-
 func _tex_orb() -> ImageTexture:
 	var im := Image.create(64, 64, false, Image.FORMAT_RGBA8)
 	for y in 64:

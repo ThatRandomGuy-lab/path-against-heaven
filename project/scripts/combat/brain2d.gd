@@ -163,6 +163,9 @@ func think(dt: float) -> void:
 		if gd > 220.0:
 			mv = (w.player.position - me.position).normalized() + mv * 0.3
 	me.move = mv.normalized()
+	var nudge: Vector2 = me.world.avoid_props(me.position, me.move, me.radius)
+	if nudge != Vector2.ZERO:
+		me.move = (me.move + nudge * 1.2).normalized()
 	# 6. basic attack
 	var reach: float = float(me.basic_spec.get("speed", 0.0)) * float(me.basic_spec.get("life", 0.0)) + float(me.basic_spec.get("offset", 0.0)) + 40.0
 	if not me.basic_spec.is_empty() and dist <= maxf(reach, 120.0):
@@ -202,6 +205,9 @@ func _swarm(t: Actor, dist: float) -> void:
 				if n >= 4:
 					break
 	me.move = (to + sep * 0.6).normalized()
+	var nudge2: Vector2 = me.world.avoid_props(me.position, me.move, me.radius)
+	if nudge2 != Vector2.ZERO:
+		me.move = (me.move + nudge2 * 1.2).normalized()
 	for id in me.enemy_techs:
 		if me.tech_ready(id) and dist <= Arts.tech(id).range:
 			me.want_enemy_tech = id

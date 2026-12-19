@@ -4,7 +4,7 @@ extends RefCounted
 ## Every attack — including melee slashes — is a short-lived bullet, so one bullet engine handles all.
 ## Numbers are first-pass; the balance bot tunes them in M1.
 
-enum Shape { ORB, CRESCENT, NEEDLE, SWORD }
+enum Shape { ORB, CRESCENT, NEEDLE, SWORD, SPEAR, SABER, FIST, PALM, CLAW, SHARD, BOLT, LEAF, ROCK, DROP }
 
 const FORMS := {
 	# interval: seconds between basic shots; melee forms have short life and pierce everything
@@ -81,6 +81,26 @@ const ITEMS := [
 	{"id": "tal_meteor",    "name": "Meteor Talisman",     "short": "Meteor",   "count": 2},
 ]
 
+## Projectile art follows what is being cast: the form's weapon, or for pure spells the element.
+const FORM_SHAPE := {"sword": Shape.SWORD, "saber": Shape.SABER, "spear": Shape.SPEAR, "fist": Shape.FIST,
+	"palm": Shape.PALM, "finger": Shape.NEEDLE}
+const SPELL_SHAPE := {"fire": Shape.ORB, "water": Shape.DROP, "lightning": Shape.BOLT, "ice": Shape.SHARD,
+	"wind": Shape.CRESCENT, "earth": Shape.ROCK, "wood": Shape.LEAF, "metal": Shape.SHARD, "blood": Shape.DROP}
+## trail: texture (flame / spark / mist / leaf), additive?, colour
+const TRAILS := {
+	"fire": ["flame", true, Color(1.0, 0.5, 0.12)], "lightning": ["spark", true, Color(0.8, 0.75, 1.0)],
+	"metal": ["spark", true, Color(1.0, 0.92, 0.65)], "ice": ["mist", true, Color(0.7, 0.92, 1.0)],
+	"wind": ["mist", true, Color(0.75, 1.0, 0.88)], "spirit": ["spark", true, Color(0.8, 0.6, 1.0)],
+	"water": ["mist", false, Color(0.35, 0.6, 0.95)], "earth": ["mist", false, Color(0.5, 0.42, 0.3)],
+	"blood": ["mist", false, Color(0.55, 0.04, 0.1)], "wood": ["leaf", false, Color(0.35, 0.65, 0.25)],
+	"moon": ["mist", true, Color(0.55, 0.6, 1.0)],
+}
+
+static func shape_for(form: String, element: String) -> int:
+	if form == "spell" or not FORM_SHAPE.has(form):
+		return SPELL_SHAPE.get(element, Shape.ORB)
+	return FORM_SHAPE[form]
+
 static func tech(id: String) -> Dictionary:
 	return TECH.get(id, {})
 
@@ -105,6 +125,7 @@ static func basic_spec(form: String, element: String, art: Dictionary, power: fl
 		if x.has("explode"): s.fx["explode"] = x.explode
 		s.radius *= x.get("radius_mult", 1.0)
 		if x.has("pierce"): s.pierce = x.pierce
+	s["shape"] = shape_for(form, element)
 	Affixes.apply(s, art.get("affixes", []), int(art.get("mastery", 5)))
 	return s
 
