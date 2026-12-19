@@ -354,5 +354,149 @@
     "seed": null
    }
   ]
+ },
+ "ENV-BS-tex-moss": {
+  "batch": "batch0c_env",
+  "workflow": "1744820-20261219163605825-an1d",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 41001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture of a forest floor of dark green moss, small clover and scattered fallen leaves seen from directly above, top-down orthographic, flat even lighting, no shadows, uniform detail across the whole image",
+  "images": [
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tex-moss_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tex-moss_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ENV-BS-tex-dirt": {
+  "batch": "batch0c_env",
+  "workflow": "1744820-20261219163615668-s6ra",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 41002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture of packed brown earth with small pebbles and a few dry leaves seen from directly above, top-down orthographic, flat even lighting, no shadows, uniform detail across the whole image",
+  "images": [
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tex-dirt_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tex-dirt_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ENV-BS-tree-broad": {
+  "batch": "batch0c_env",
+  "workflow": "1744820-20261219163621685-e77q",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 42001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, a single ancient broadleaf tree with a broad round dark green canopy and a thick twisting trunk, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it, no ground",
+  "images": [
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tree-broad_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tree-broad_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ENV-BS-tree-pine": {
+  "batch": "batch0c_env",
+  "workflow": "1744820-20261219163628115-q3j5",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 42002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, a single tall chinese pine tree with layered flat needle clusters and a mossy trunk, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it, no ground",
+  "images": [
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tree-pine_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tree-pine_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ENV-BS-tree-gnarled": {
+  "batch": "batch0c_env",
+  "workflow": "1744820-20261219163638985-zh0m",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 42003,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, a single small gnarled old tree with a twisted trunk and a sparse leafy crown, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it, no ground",
+  "images": [
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tree-gnarled_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-tree-gnarled_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ENV-BS-rocks": {
+  "batch": "batch0c_env",
+  "workflow": "1744820-20261219163647263-tay0",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 43001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, a set of three separate mossy grey boulders of different sizes, evenly spaced and not touching, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it, no ground",
+  "images": [
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-rocks_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-rocks_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ENV-BS-rock-single": {
+  "batch": "batch0c_env",
+  "workflow": "1744820-20261219163713145-45hx",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 43101,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one single mossy grey boulder, small object, three-quarter top-down view, centered, isolated on a plain white background, lots of empty white space around it, no ground",
+  "images": [
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-rock-single_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-rock-single_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ENV-BS-rock-pair": {
+  "batch": "batch0c_env",
+  "workflow": "1744820-20261219163719726-92bz",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 43102,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one small pile of two mossy grey stones with a few ferns, small object, three-quarter top-down view, centered, isolated on a plain white background, lots of empty white space around it, no ground",
+  "images": [
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-rock-pair_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0c_env/ENV-BS-rock-pair_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

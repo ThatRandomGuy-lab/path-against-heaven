@@ -22,5 +22,14 @@
   ]
  },
  "prefix_texture": "masterpiece, best quality, highly detailed, hand-painted game texture, donghua style, ",
- "_note2": "2026-12-19: added square size and prefix_texture for the new ground-texture asset type (combat v2). Character/scene recipe unchanged."
+ "_note2": "2026-12-19: added square size and prefix_texture for the new ground-texture asset type (combat v2). Character/scene recipe unchanged.",
+ "env": {
+  "model": "urn:air:sdxl:checkpoint:civitai:112902@354657",
+  "model_name": "DreamShaper XL (Lightning)",
+  "steps": 6,
+  "cfgScale": 2,
+  "prefix": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, ",
+  "neg": "photo, photorealistic, 3d render, text, watermark, signature, frame, border, people, person, human, character, animal"
+ },
+ "_note3": "2026-12-19: environment assets (ground textures, trees, rocks, props) use the 'env' recipe (DreamShaper XL Lightning, ~1 Buzz/image). Characters/CGs unchanged on WAI-illustrious."
 }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bucxydm0bys2l"
-path="res://.godot/imported/baishou_moss_detail.jpg-bcbdc10c1cd987092204afc2d218da88.ctex"
+uid="uid://chbt67bmgyqah"
+path="res://.godot/imported/tree_pine.png-005fbbdf80da281cc665f6f836038455.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/ground/baishou_moss_detail.jpg"
-dest_files=["res://.godot/imported/baishou_moss_detail.jpg-bcbdc10c1cd987092204afc2d218da88.ctex"]
+source_file="res://art/props/baishou/tree_pine.png"
+dest_files=["res://.godot/imported/tree_pine.png-005fbbdf80da281cc665f6f836038455.ctex"]
 
 [params]
 

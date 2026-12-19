@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvnog3gw2fwwf"
-path="res://.godot/imported/log.png-6897e943d00be19746d6e32f5a463c3a.ctex"
+uid="uid://bos26040vovpq"
+path="res://.godot/imported/baishou_moss.jpg-6993013cbe02b35a9af244faa174bb68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/baishou/log.png"
-dest_files=["res://.godot/imported/log.png-6897e943d00be19746d6e32f5a463c3a.ctex"]
+source_file="res://art/ground/baishou_moss.jpg"
+dest_files=["res://.godot/imported/baishou_moss.jpg-6993013cbe02b35a9af244faa174bb68.ctex"]
 
 [params]
 

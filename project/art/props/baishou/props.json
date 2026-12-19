@@ -1,15 +1,107 @@
 {
- "tree": {
+ "tree_broad": {
   "size": [
-   408,
+   383,
+   560
+  ],
+  "anchor": [
+   191.5,
+   560
+  ],
+  "radius": 46,
+  "solid": true,
+  "decal": false
+ },
+ "tree_gnarl1": {
+  "size": [
+   356,
    520
   ],
   "anchor": [
-   204.0,
+   178.0,
    520
   ],
-  "radius": 38,
-  "solid": true
+  "radius": 46,
+  "solid": true,
+  "decal": false
+ },
+ "tree_gnarl2": {
+  "size": [
+   353,
+   500
+  ],
+  "anchor": [
+   176.5,
+   500
+  ],
+  "radius": 44,
+  "solid": true,
+  "decal": false
+ },
+ "tree_pine": {
+  "size": [
+   383,
+   600
+  ],
+  "anchor": [
+   191.5,
+   600
+  ],
+  "radius": 36,
+  "solid": true,
+  "decal": false
+ },
+ "rock1": {
+  "size": [
+   119,
+   120
+  ],
+  "anchor": [
+   59.5,
+   120
+  ],
+  "radius": 50,
+  "solid": true,
+  "decal": false
+ },
+ "rock2": {
+  "size": [
+   99,
+   110
+  ],
+  "anchor": [
+   49.5,
+   110
+  ],
+  "radius": 46,
+  "solid": true,
+  "decal": false
+ },
+ "patch1": {
+  "size": [
+   146,
+   150
+  ],
+  "anchor": [
+   73.0,
+   150
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
+ },
+ "patch2": {
+  "size": [
+   144,
+   150
+  ],
+  "anchor": [
+   72.0,
+   150
+  ],
+  "radius": 0,
+  "solid": false,
+  "decal": true
  },
  "den": {
   "size": [
@@ -21,7 +113,8 @@
    300
   ],
   "radius": 120,
-  "solid": true
+  "solid": true,
+  "decal": false
  },
  "shrine": {
   "size": [
@@ -33,30 +126,7 @@
    270
   ],
   "radius": 75,
-  "solid": true
- },
- "log": {
-  "size": [
-   257,
-   170
-  ],
-  "anchor": [
-   128.5,
-   170
-  ],
-  "radius": 70,
-  "solid": true
- },
- "pillar": {
-  "size": [
-   67,
-   300
-  ],
-  "anchor": [
-   33.5,
-   300
-  ],
-  "radius": 28,
-  "solid": true
+  "solid": true,
+  "decal": false
  }
 }

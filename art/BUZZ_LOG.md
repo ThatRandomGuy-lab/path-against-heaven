@@ -27,3 +27,11 @@
 | 2026-12-19 16:18 | batch0b | PROP-BS-herb | 4.0 | succeeded |
 | 2026-12-19 16:19 | batch0b | TEX-BS-mossfloor-r2 | 4.0 | succeeded |
 | 2026-12-19 16:19 | batch0b | PROP-BS-tree1-r2 | 4.0 | succeeded |
+| 2026-12-19 16:36 | batch0c_env | ENV-BS-tex-moss | 2.0 | succeeded |
+| 2026-12-19 16:36 | batch0c_env | ENV-BS-tex-dirt | 2.0 | succeeded |
+| 2026-12-19 16:36 | batch0c_env | ENV-BS-tree-broad | 2.0 | succeeded |
+| 2026-12-19 16:36 | batch0c_env | ENV-BS-tree-pine | 2.0 | succeeded |
+| 2026-12-19 16:36 | batch0c_env | ENV-BS-tree-gnarled | 2.0 | succeeded |
+| 2026-12-19 16:36 | batch0c_env | ENV-BS-rocks | 2.0 | succeeded |
+| 2026-12-19 16:37 | batch0c_env | ENV-BS-rock-single | 2.0 | succeeded |
+| 2026-12-19 16:37 | batch0c_env | ENV-BS-rock-pair | 2.0 | succeeded |

@@ -139,19 +139,33 @@ func _build_map(opts: Dictionary) -> void:
 	if not headless:
 		_make_ground()
 	_make_player(Vector2(500, 1500), opts)
-	# props: tree ring at the edges, scattered features, den, shrine clearing for the boss
-	var pr := {"tree": [], "den": [Vector2(1650, 900)], "shrine": [Vector2(3600, 650)],
-		"pillar": [Vector2(3380, 760), Vector2(3820, 760), Vector2(3300, 470), Vector2(3900, 470)],
-		"log": [Vector2(1100, 1900), Vector2(2500, 1250), Vector2(2900, 2150)]}
-	for i in 60:
-		var p := Vector2(rng.randf_range(0, 4200), rng.randf_range(0, 2800))
-		var edge := p.x < 250 or p.x > 3950 or p.y < 300 or p.y > 2550
-		if edge or rng.randf() < 0.25:
-			if p.distance_to(Vector2(500, 1500)) > 300 and p.distance_to(Vector2(3600, 650)) > 500 and not _near_path(p, 140):
-				pr.tree.append(p)
-	for k in pr:
-		for p in pr[k]:
-			add_prop(k, p)
+	# simple, readable layout: sparse tree ring at the edges, a few clusters, a few rocks + flat stone patches,
+	# den + shrine as landmarks; fight zones kept clear
+	var clear_zones := [Vector2(500, 1500), Vector2(1600, 1080), Vector2(2450, 1650), Vector2(2900, 1180), Vector2(3600, 800)]
+	var x := 120.0
+	while x < 4200.0:
+		for yy in [rng.randf_range(80, 220), rng.randf_range(2620, 2760)]:
+			add_prop(_tree(), Vector2(x + rng.randf_range(-60, 60), yy))
+		x += rng.randf_range(300, 420)
+	var y := 350.0
+	while y < 2500.0:
+		for xx in [rng.randf_range(60, 180), rng.randf_range(4020, 4140)]:
+			add_prop(_tree(), Vector2(xx, y + rng.randf_range(-60, 60)))
+		y += rng.randf_range(320, 440)
+	for c in [Vector2(900, 700), Vector2(2200, 600), Vector2(1900, 2250), Vector2(3300, 2150)]:
+		for k in rng.randi_range(2, 3):
+			add_prop(_tree(), c + Vector2(rng.randf_range(-170, 170), rng.randf_range(-90, 90)))
+	var placed := 0
+	while placed < 7:
+		var p := Vector2(rng.randf_range(400, 3800), rng.randf_range(400, 2400))
+		if _near_path(p, 120) or clear_zones.any(func(z): return z.distance_to(p) < 380):
+			continue
+		add_prop("rock1" if placed % 2 == 0 else "rock2", p)
+		placed += 1
+	for p in [Vector2(1150, 1250), Vector2(2050, 1150), Vector2(2650, 1850), Vector2(3350, 1350)]:
+		add_prop("patch1" if rng.randf() < 0.5 else "patch2", p)
+	add_prop("den", Vector2(1650, 880))
+	add_prop("shrine", Vector2(3600, 600))
 	# packs
 	for p in [Vector2(1500, 1000), Vector2(1700, 1150), Vector2(1450, 1200)]:
 		spawn_enemy("wolf", p, 0)
@@ -170,9 +184,10 @@ func _build_arena(opts: Dictionary) -> void:
 	arena_radius = 640.0
 	if not headless:
 		_make_ground()
-	for i in 12:
-		var a := TAU * i / 12.0
-		add_prop("pillar", arena_center + Vector2(cos(a) * 760, sin(a) * 520))
+	for i in 9:
+		var a := TAU * i / 9.0 + 0.2
+		var kind := _tree() if i % 3 != 0 else ("rock1" if i % 2 == 0 else "rock2")
+		add_prop(kind, arena_center + Vector2(cos(a) * 900, sin(a) * 640))
 	_make_player(arena_center + Vector2(-400, 0), opts)
 	var r := spawn_enemy("rival", arena_center + Vector2(400, 0), 0)
 	r.loadouts = [{"basic": {"form": "finger", "affixes": ["proj1"], "mastery": 5}, "ult": "", "move": "cloud_step", "slots": [], "auto": {}}]
@@ -193,6 +208,9 @@ func _build_stress(opts: Dictionary) -> void:
 	brains[boss].stress = true
 	brains[boss].aggro_all()
 
+func _tree() -> String:
+	return ["tree_broad", "tree_gnarl1", "tree_gnarl2", "tree_pine"][rng.randi_range(0, 3)]
+
 func _near_path(p: Vector2, d: float) -> bool:
 	for i in PATH.size() - 1:
 		if Geometry2D.get_closest_point_to_segment(p, PATH[i], PATH[i + 1]).distance_to(p) < d:
@@ -208,10 +226,9 @@ func _make_ground() -> void:
 	rect.z_index = -50
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/ground.gdshader")
-	mat.set_shader_parameter("detail", load("res://art/ground/baishou_moss_detail.jpg"))
+	mat.set_shader_parameter("moss", load("res://art/ground/baishou_moss.jpg"))
+	mat.set_shader_parameter("dirt_tex", load("res://art/ground/baishou_dirt.jpg"))
 	mat.set_shader_parameter("map_size", bounds.size)
-	if mode != "map":
-		mat.set_shader_parameter("dirt", Color(0.45, 0.36, 0.25))
 	for k in [["noise_big", 0.004], ["noise_small", 0.03]]:
 		var nt := NoiseTexture2D.new()
 		nt.seamless = true
@@ -259,10 +276,15 @@ func add_prop(name: String, pos: Vector2) -> void:
 	s.centered = false
 	s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1])
 	s.position = pos
-	if name == "tree":
-		s.scale = Vector2.ONE * rng.randf_range(0.8, 1.15)
+	if name.begins_with("tree") or name.begins_with("rock"):
+		s.scale = Vector2.ONE * rng.randf_range(0.85, 1.1)
 		s.flip_h = rng.randf() < 0.5
-	entities.add_child(s)
+	if meta.get("decal", false):
+		s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1] / 2.0)
+		s.z_index = -20
+		add_child(s)
+	else:
+		entities.add_child(s)
 
 var _pm := {}
 func _prop_meta() -> Dictionary:

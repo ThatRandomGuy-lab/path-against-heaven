@@ -35,6 +35,9 @@ def build_prompt(job, blocks):
             sys.exit(f"unknown tag block {{{k}}} in {job['id']}")
         p = p.replace("{" + k + "}", blocks[k])
     neg = STYLE["neg_base"] + ("" if job.get("mature") else STYLE["neg_sfw_extra"]) + job.get("neg_extra", "")
+    if job.get("env"):
+        e = STYLE["env"]
+        return e["prefix"] + p, e["neg"] + job.get("neg_extra", "")
     prefix = STYLE.get("prefix_texture", STYLE["prefix"]) if job.get("texture") else STYLE["prefix"]
     return prefix + p, neg
 
@@ -53,9 +56,10 @@ def call(method, url, body=None):
 
 def body(job, prompt, neg):
     w, h = STYLE["sizes"][job["size"]]
-    inp = {"engine": "sdcpp", "ecosystem": "sdxl", "operation": "createImage", "model": STYLE["model"],
+    e = STYLE["env"] if job.get("env") else STYLE
+    inp = {"engine": "sdcpp", "ecosystem": "sdxl", "operation": "createImage", "model": e["model"],
            "prompt": prompt, "negativePrompt": neg, "width": w, "height": h,
-           "cfgScale": STYLE["cfgScale"], "steps": STYLE["steps"], "quantity": job.get("quantity", 1)}
+           "cfgScale": e["cfgScale"], "steps": e["steps"], "quantity": job.get("quantity", 1)}
     inp["seed"] = job["seed"]  # always explicit: the API does not report seeds back
     return {"allowMatureContent": bool(job.get("mature")), "steps": [{"$type": "imageGen", "input": inp}]}
 

@@ -107,7 +107,7 @@ def main(spec_path):
             im.putalpha(ach)
         im.save(os.path.join(out, name + ".png"))
         meta[name] = {"size": [im.width, im.height], "anchor": [im.width / 2, im.height - p.get("base_lift", 0)],
-                      "radius": p.get("radius", im.width * 0.28), "solid": p.get("solid", True)}
+                      "radius": p.get("radius", im.width * 0.28), "solid": p.get("solid", True), "decal": p.get("decal", False)}
         previews.append(im)
     json.dump(meta, open(os.path.join(out, "props.json"), "w"), indent=1)
     W = sum(i.width for i in previews) + 20 * len(previews)

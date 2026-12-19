@@ -1,22 +1,81 @@
 {
  "set": "baishou",
  "props": {
-  "tree": {
-   "source": "art/raw/batch0b/PROP-BS-tree1-r2_0.jpg",
+  "tree_broad": {
+   "source": "art/raw/batch0c_env/ENV-BS-tree-broad_1_x.jpg",
+   "height": 560,
+   "radius": 46,
+   "clear_all_light": true,
+   "fade_top": 70,
+   "erode": 1
+  },
+  "tree_gnarl1": {
+   "source": "art/raw/batch0c_env/ENV-BS-tree-gnarled_0.jpg",
+   "height": 520,
+   "radius": 46,
+   "clear_all_light": true,
+   "fade_top": 70,
+   "erode": 1
+  },
+  "tree_gnarl2": {
+   "source": "art/raw/batch0c_env/ENV-BS-tree-gnarled_1.jpg",
+   "height": 500,
+   "radius": 44,
+   "clear_all_light": true,
+   "fade_top": 70,
+   "erode": 1
+  },
+  "tree_pine": {
+   "source": "art/raw/batch0c_env/ENV-BS-tree-pine_0.jpg",
    "erase": [
     [
-     365,
-     1060,
-     450,
-     1170
+     0,
+     1100,
+     260,
+     1216
     ]
    ],
-   "height": 520,
-   "radius": 38,
+   "height": 600,
+   "radius": 36,
    "clear_all_light": true,
-   "fade_top": 90,
-   "erode": 1,
-   "fade_left": 60
+   "fade_top": 70,
+   "erode": 1
+  },
+  "rock1": {
+   "source": "art/raw/batch0c_env/ENV-BS-rock-single_0.jpg",
+   "height": 120,
+   "radius": 50
+  },
+  "rock2": {
+   "source": "art/raw/batch0c_env/ENV-BS-rock-single_1.jpg",
+   "height": 110,
+   "radius": 46
+  },
+  "patch1": {
+   "source": "art/raw/batch0c_env/ENV-BS-rock-pair_0.jpg",
+   "crop": [
+    170,
+    150,
+    860,
+    860
+   ],
+   "height": 150,
+   "radius": 0,
+   "solid": false,
+   "decal": true
+  },
+  "patch2": {
+   "source": "art/raw/batch0c_env/ENV-BS-rock-pair_1.jpg",
+   "crop": [
+    180,
+    160,
+    850,
+    860
+   ],
+   "height": 150,
+   "radius": 0,
+   "solid": false,
+   "decal": true
   },
   "den": {
    "source": "art/raw/batch0b/PROP-BS-den_0.jpg",
@@ -35,24 +94,6 @@
    "source": "art/raw/batch0b/PROP-BS-shrine_0.jpg",
    "height": 270,
    "radius": 75
-  },
-  "log": {
-   "source": "art/raw/batch0b/PROP-BS-log_0.jpg",
-   "height": 170,
-   "radius": 70
-  },
-  "pillar": {
-   "source": "art/raw/batch0b/PROP-BS-pillar_0.jpg",
-   "erase": [
-    [
-     560,
-     1120,
-     832,
-     1216
-    ]
-   ],
-   "height": 300,
-   "radius": 28
   }
  }
 }

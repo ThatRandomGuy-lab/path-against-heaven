@@ -1,0 +1,86 @@
+{
+ "batch": "batch0c_env",
+ "buzz_cap": 20,
+ "jobs": [
+  {
+   "id": "ENV-BS-tex-moss",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 41001,
+   "prompt": "seamless tileable texture of a forest floor of dark green moss, small clover and scattered fallen leaves seen from directly above, top-down orthographic, flat even lighting, no shadows, uniform detail across the whole image",
+   "neg_extra": ", perspective, horizon, sky, trees, path edges, vignette, objects",
+   "mature": false
+  },
+  {
+   "id": "ENV-BS-tex-dirt",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 41002,
+   "prompt": "seamless tileable texture of packed brown earth with small pebbles and a few dry leaves seen from directly above, top-down orthographic, flat even lighting, no shadows, uniform detail across the whole image",
+   "neg_extra": ", perspective, horizon, sky, trees, path edges, vignette, objects",
+   "mature": false
+  },
+  {
+   "id": "ENV-BS-tree-broad",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 42001,
+   "prompt": "game asset, a single ancient broadleaf tree with a broad round dark green canopy and a thick twisting trunk, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it, no ground",
+   "neg_extra": ", cropped, cut off, background scenery, ground, grass field, multiple scenes",
+   "mature": false
+  },
+  {
+   "id": "ENV-BS-tree-pine",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 42002,
+   "prompt": "game asset, a single tall chinese pine tree with layered flat needle clusters and a mossy trunk, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it, no ground",
+   "neg_extra": ", cropped, cut off, background scenery, ground, grass field, multiple scenes",
+   "mature": false
+  },
+  {
+   "id": "ENV-BS-tree-gnarled",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 42003,
+   "prompt": "game asset, a single small gnarled old tree with a twisted trunk and a sparse leafy crown, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it, no ground",
+   "neg_extra": ", cropped, cut off, background scenery, ground, grass field, multiple scenes",
+   "mature": false
+  },
+  {
+   "id": "ENV-BS-rocks",
+   "size": "landscape",
+   "env": true,
+   "quantity": 2,
+   "seed": 43001,
+   "prompt": "game asset, a set of three separate mossy grey boulders of different sizes, evenly spaced and not touching, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it, no ground",
+   "neg_extra": ", cropped, cut off, background scenery, ground, grass field, multiple scenes",
+   "mature": false
+  },
+  {
+   "id": "ENV-BS-rock-single",
+   "size": "square",
+   "env": true,
+   "mature": false,
+   "quantity": 2,
+   "seed": 43101,
+   "prompt": "game asset, one single mossy grey boulder, small object, three-quarter top-down view, centered, isolated on a plain white background, lots of empty white space around it, no ground",
+   "neg_extra": ", cropped, cut off, background scenery, ground, grass field, many rocks, pattern, texture, tiled, filling the frame"
+  },
+  {
+   "id": "ENV-BS-rock-pair",
+   "size": "square",
+   "env": true,
+   "mature": false,
+   "quantity": 2,
+   "seed": 43102,
+   "prompt": "game asset, one small pile of two mossy grey stones with a few ferns, small object, three-quarter top-down view, centered, isolated on a plain white background, lots of empty white space around it, no ground",
+   "neg_extra": ", cropped, cut off, background scenery, ground, grass field, many rocks, pattern, texture, tiled, filling the frame"
+  }
+ ]
+}
