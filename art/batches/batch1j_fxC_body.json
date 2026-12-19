@@ -1,0 +1,296 @@
+{
+ "batch": "batch1j_fxC_body",
+ "buzz_cap": 290.0,
+ "jobs": [
+  {
+   "id": "FXC-combo_fist_fire",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86231,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_fist_metal",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86233,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_fist_wood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86234,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_fist_earth",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86235,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_fist_lightning",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86236,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_fist_ice",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86237,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_fist_wind",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86238,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_fist_blood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86239,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_fist_none",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86240,
+   "prompt": "martial arts qi, a single translucent glowing fist made of qi energy punching forward, shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_fire",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86241,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_water",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86242,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_metal",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86243,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_wood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86244,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_earth",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86245,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_lightning",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86246,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_ice",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86247,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_wind",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86248,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_blood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86249,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_palm_none",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86250,
+   "prompt": "martial arts qi, a single large translucent open palm print made of qi energy pushing forward, shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, arm, wrist, person, body, sleeve"
+  },
+  {
+   "id": "FXC-combo_finger_fire",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86251,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_water",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86252,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_metal",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86253,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_wood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86254,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_earth",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86255,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_lightning",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86256,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_ice",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86257,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_wind",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86258,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_blood",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86259,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  },
+  {
+   "id": "FXC-combo_finger_none",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86260,
+   "prompt": "martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, engulfed in fire, explosion, multiple objects, crossed weapons, campfire, ground, hand, holding, arm, wrist"
+  }
+ ]
+}

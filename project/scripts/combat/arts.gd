@@ -115,7 +115,7 @@ static func have_sprite(name: String) -> bool:
 ## Every path has its own painted sprite "combo_<form>_<element>": form "spell" = element-only path
 ## (fire only...), element "none" = form-only path (sword only...). Layered weapon + streak is the fallback.
 ## drawn length = radius x this (≈190–240 px for weapons, ≈110–130 px for fists/palms/spells at base size)
-const SPRITE_LEN := {"sword": 7.3, "spear": 13.0, "finger": 16.0, "saber": 3.0, "fist": 3.8, "palm": 5.0, "spell": 5.0}
+const SPRITE_LEN := {"sword": 7.3, "spear": 13.0, "finger": 16.0, "saber": 3.0, "fist": 3.8, "palm": 4.2, "spell": 5.0}
 static func sprite_meta(form: String, element: String) -> Dictionary:
 	var combo := "combo_%s_%s" % [form, element]
 	if have_sprite(combo):

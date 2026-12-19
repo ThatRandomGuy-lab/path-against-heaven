@@ -1,0 +1,26 @@
+{
+ "batch": "batch1j_fxC_body",
+ "buzz_cap": 290,
+ "jobs": [
+  {
+   "id": "FXC2-combo_palm_metal",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86501,
+   "prompt": "martial arts qi, a single large translucent open hand palm print made of qi energy pushing forward, five fingers clearly visible, outlined in bright golden light with a sharp metallic gleam, tiny golden sparks, a thin faint gold trail behind it, the hand shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, explosion, multiple objects, ground, arm, wrist, person, body, sleeve, blob, white blob, overexposed"
+  },
+  {
+   "id": "FXC2-combo_palm_earth",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86502,
+   "prompt": "martial arts qi, a single large translucent open hand palm print made of qi energy pushing forward, five fingers clearly visible, outlined in warm amber light, small rock fragments and dust around it, a thin faint ochre trail behind it, the hand shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", huge flames, explosion, multiple objects, ground, arm, wrist, person, body, sleeve, blob, white blob, overexposed"
+  }
+ ]
+}

@@ -215,6 +215,314 @@
    "lo": 16,
    "hi": 70,
    "width": 320
+  },
+  "combo_finger_blood": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_blood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_finger_earth": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_earth_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_finger_fire": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_fire_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_finger_ice": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_ice_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280
+  },
+  "combo_finger_lightning": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_lightning_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_finger_metal": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_metal_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_finger_none": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_none_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_finger_water": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_water_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_finger_wind": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_wind_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280
+  },
+  "combo_finger_wood": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_finger_wood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_fist_blood": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_fist_blood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    140,
+    120,
+    640,
+    420
+   ],
+   "flip": true
+  },
+  "combo_fist_earth": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_fist_earth_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    250,
+    200,
+    620,
+    340
+   ],
+   "flip": true
+  },
+  "combo_fist_fire": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_fist_fire_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    150,
+    180,
+    650,
+    330
+   ],
+   "flip": true
+  },
+  "combo_fist_ice": {
+   "source": "art/raw/batch1j_fxC_body_reroll2/FXC2-combo_fist_ice_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    110,
+    180,
+    462,
+    310
+   ]
+  },
+  "combo_fist_lightning": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_fist_lightning_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    150,
+    150,
+    492,
+    340
+   ]
+  },
+  "combo_fist_metal": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_fist_metal_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    170,
+    170,
+    452,
+    310
+   ]
+  },
+  "combo_fist_none": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_fist_none_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    200,
+    160,
+    500,
+    320
+   ]
+  },
+  "combo_fist_wind": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_fist_wind_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    60,
+    160,
+    460,
+    330
+   ]
+  },
+  "combo_fist_wood": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_fist_wood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    160,
+    150,
+    590,
+    330
+   ]
+  },
+  "combo_palm_blood": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_palm_blood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    230,
+    150,
+    620,
+    410
+   ],
+   "flip": true
+  },
+  "combo_palm_earth": {
+   "source": "art/raw/batch1j_fxC_body_reroll/FXC2-combo_palm_earth_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    200,
+    200,
+    560,
+    380
+   ],
+   "flip": true
+  },
+  "combo_palm_fire": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_palm_fire_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    200,
+    180,
+    600,
+    340
+   ],
+   "flip": true
+  },
+  "combo_palm_ice": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_palm_ice_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    100,
+    150,
+    640,
+    360
+   ]
+  },
+  "combo_palm_lightning": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_palm_lightning_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    130,
+    150,
+    610,
+    360
+   ],
+   "flip": true
+  },
+  "combo_palm_metal": {
+   "source": "art/raw/batch1j_fxC_body_reroll/FXC2-combo_palm_metal_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    220,
+    200,
+    620,
+    380
+   ],
+   "flip": true
+  },
+  "combo_palm_none": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_palm_none_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    180,
+    160,
+    620,
+    360
+   ],
+   "flip": true
+  },
+  "combo_palm_water": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_palm_water_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    130,
+    160,
+    620,
+    360
+   ],
+   "flip": true
+  },
+  "combo_palm_wind": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_palm_wind_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    170,
+    90,
+    630,
+    390
+   ],
+   "level": false
+  },
+  "combo_palm_wood": {
+   "source": "art/raw/batch1j_fxC_body/FXC-combo_palm_wood_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "crop": [
+    100,
+    150,
+    620,
+    380
+   ],
+   "flip": true
   }
  }
 }

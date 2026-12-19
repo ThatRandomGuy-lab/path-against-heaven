@@ -1540,5 +1540,453 @@
     "seed": null
    }
   ]
+ },
+ "FXC-combo_fist_fire": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201257091-hzo7",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86231,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_fist_metal": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201322359-v13e",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86233,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_metal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_fist_wood": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201349071-k8uh",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86234,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_fist_earth": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201410266-pp5n",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86235,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_fist_lightning": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201425762-uqr7",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86236,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_fist_ice": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201444248-0me0",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86237,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_ice_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_fist_wind": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201459522-6k25",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86238,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_wind_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_fist_blood": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201506020-hc7n",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86239,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_fist_none": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201511799-1kfy",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86240,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_fist_none_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_fire": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201517679-kgom",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86241,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_water": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201524111-fhx0",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86242,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_metal": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201529934-lz7i",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86243,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_metal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_wood": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201535758-lrsz",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86244,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_earth": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201553788-1vwj",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86245,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_lightning": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201608901-fajm",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86246,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_ice": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201615481-vngb",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86247,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_ice_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_wind": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201622055-zulf",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86248,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_wind_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_blood": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201628371-xy97",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86249,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_palm_none": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201634154-ze9x",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86250,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_palm_none_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_fire": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201639768-ekuj",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86251,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing red-hot orange from within, a few small flame wisps licking along its edge, a thin faint orange glow trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_fire_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_water": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201646728-benr",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86252,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing clear ocean blue, a thin ribbon of water spiralling along it with a few droplets, a thin faint blue trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_metal": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201653961-bjja",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86253,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing bright golden-white with a sharp metallic gleam, tiny golden sparks along its edge, a thin faint gold trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_metal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_wood": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201700187-6ki3",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86254,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing soft spring green, a few small green leaves swirling along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_earth": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201705950-6np4",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86255,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing warm amber, small rock fragments and dust orbiting it, a thin faint ochre trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_lightning": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201713686-l01v",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86256,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, crackling with small violet-white lightning arcs along it, glowing violet edge, a thin faint electric trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_lightning_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_ice": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201719880-kib7",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86257,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing pale icy cyan, small frost crystals forming along its edge, a thin faint cold mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_ice_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_wind": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201726114-3ujh",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86258,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing pale jade, thin swirling wind streaks curling around it, a thin faint airy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_wind_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_blood": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201744454-s57z",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86259,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing deep crimson with a dark blood-red aura, a few blood droplets trailing, a thin faint red trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC-combo_finger_none": {
+  "batch": "batch1j_fxC_body",
+  "workflow": "1744820-20261219201801730-bb12",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86260,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, shining with a thin pale blue-white qi glow, a thin faint white light trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body/FXC-combo_finger_none_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC2-combo_palm_metal": {
+  "batch": "batch1j_fxC_body_reroll",
+  "workflow": "1744820-20261219201942980-couy",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86501,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open hand palm print made of qi energy pushing forward, five fingers clearly visible, outlined in bright golden light with a sharp metallic gleam, tiny golden sparks, a thin faint gold trail behind it, the hand shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body_reroll/FXC2-combo_palm_metal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC2-combo_palm_earth": {
+  "batch": "batch1j_fxC_body_reroll",
+  "workflow": "1744820-20261219201959633-5fsn",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86502,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open hand palm print made of qi energy pushing forward, five fingers clearly visible, outlined in warm amber light, small rock fragments and dust around it, a thin faint ochre trail behind it, the hand shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body_reroll/FXC2-combo_palm_earth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXC2-combo_fist_ice": {
+  "batch": "batch1j_fxC_body_reroll2",
+  "workflow": "1744820-20261219202113074-akqg",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 86503,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing clenched fist made of ice qi punching forward, four knuckles and folded fingers clearly visible, pale icy cyan, small frost crystals along its edge, a thin faint cold mist trail behind it, the fist shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch1j_fxC_body_reroll2/FXC2-combo_fist_ice_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

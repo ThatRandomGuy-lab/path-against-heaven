@@ -1,0 +1,16 @@
+{
+ "batch": "batch1j_fxC_body_reroll2",
+ "buzz_cap": 11,
+ "jobs": [
+  {
+   "id": "FXC2-combo_fist_ice",
+   "size": "anima_m",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 86503,
+   "prompt": "martial arts qi, a single translucent glowing clenched fist made of ice qi punching forward, four knuckles and folded fingers clearly visible, pale icy cyan, small frost crystals along its edge, a thin faint cold mist trail behind it, the fist shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+   "mature": false,
+   "neg_extra": ", explosion, multiple objects, ground, arm, forearm, wrist, person, body, sleeve, ice block, slab, club"
+  }
+ ]
+}

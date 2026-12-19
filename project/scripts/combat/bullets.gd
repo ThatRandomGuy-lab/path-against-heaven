@@ -245,10 +245,14 @@ func _update_render() -> void:
 				_sprite_mmi(aura, 0)
 				var aasp: float = _sprite_aspect[aura]
 				var al := ln * 1.5
-				_put_sprite(aura, 0, Transform2D(ang, Vector2(al, al / aasp), 0.0, pos[i] - dirv * al * 0.3), Color(1, 1, 1, 0.85))
+				_put_sprite(aura, 0, Transform2D(ang, Vector2(al, al / aasp * (-1.0 if dirv.x < 0.0 else 1.0)), 0.0, pos[i] - dirv * al * 0.3), Color(1, 1, 1, 0.85))
 			# the tip (sprite's right end) sits at the hit point, the rest trails behind it
 			var ctr: Vector2 = pos[i] - dirv * maxf(ln * 0.5 - r, 0.0)
-			_put_sprite(spr, 2 if t == 1 else 1, Transform2D(ang, Vector2(ln, ln / asp), 0.0, ctr), Color(1, 1, 1, c.a))
+			# keep the painting's "up" up when flying leftward (hands, tassels), never upside-down;
+			# thin needles get a minimum thickness so they stay visible
+			var flip_y := -1.0 if dirv.x < 0.0 else 1.0
+			var th := maxf(ln / asp, r)
+			_put_sprite(spr, 2 if t == 1 else 1, Transform2D(ang, Vector2(ln, th * flip_y), 0.0, ctr), Color(1, 1, 1, c.a))
 			continue
 		var mmi: MultiMeshInstance2D = _mm[t][sh]
 		var n: int = counts[t][sh]
