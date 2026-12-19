@@ -498,5 +498,131 @@
     "seed": null
    }
   ]
+ },
+ "INK-tex-earth": {
+  "batch": "batch0d_ink",
+  "workflow": "1744820-20261219165041895-73ne",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 51001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, pale dry earth ground with faint cracks and tiny pebbles, monochrome grey ink with a faint green-ochre wash, soft brush strokes, flat even lighting, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch0d_ink/INK-tex-earth_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0d_ink/INK-tex-earth_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "INK-tex-grass": {
+  "batch": "batch0d_ink",
+  "workflow": "1744820-20261219165052581-mrf7",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 51002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, short wild grass tufts scattered on pale ground, monochrome grey ink with a faint green-ochre wash, soft brush strokes, flat even lighting, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch0d_ink/INK-tex-grass_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0d_ink/INK-tex-grass_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "INK-rock": {
+  "batch": "batch0d_ink",
+  "workflow": "1744820-20261219165058905-dzon",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 52001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one craggy grey rock with a few grass tufts at its base, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch0d_ink/INK-rock_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0d_ink/INK-rock_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "INK-bamboo": {
+  "batch": "batch0d_ink",
+  "workflow": "1744820-20261219165105112-kamf",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 52002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one small cluster of green bamboo stalks with leaves, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch0d_ink/INK-bamboo_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0d_ink/INK-bamboo_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "INK-tree": {
+  "batch": "batch0d_ink",
+  "workflow": "1744820-20261219165123914-ebav",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 52003,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one old pine tree with a dark ink trunk and soft green needle clouds, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch0d_ink/INK-tree_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0d_ink/INK-tree_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "INK-rock-solo": {
+  "batch": "batch0d_ink",
+  "workflow": "1744820-20261219165306747-wr1n",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 52101,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one small craggy grey boulder with two grass tufts, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, isolated single object centered on a plain white background, lots of empty white space around it, no landscape",
+  "images": [
+   {
+    "path": "art/raw/batch0d_ink/INK-rock-solo_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0d_ink/INK-rock-solo_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "INK-tree-solo": {
+  "batch": "batch0d_ink",
+  "workflow": "1744820-20261219165317118-d4ok",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 52102,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one small old pine tree with a dark ink trunk and soft green needle clouds, roots visible, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, isolated single object centered on a plain white background, lots of empty white space around it, no landscape",
+  "images": [
+   {
+    "path": "art/raw/batch0d_ink/INK-tree-solo_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch0d_ink/INK-tree-solo_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

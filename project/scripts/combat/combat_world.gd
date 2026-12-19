@@ -1,14 +1,16 @@
 class_name CombatWorld
 extends Node2D
-## Top-down combat world (combat v2). Modes: "map" (Baishou hunting ground), "arena" (event duel),
-## "stress" (bullet benchmark). step(dt) advances everything deterministically from a seed, so the
-## same code runs real-time play, auto-resolve and headless bots.
+## Top-down combat world (combat v2.1). Modes: "map" (Baishou hunt + Wolf King), "duel_rival",
+## "duel_elder" (arena duels), "stress" (bullet benchmark). step(dt) advances everything
+## deterministically from a seed: real-time play, auto-resolve and headless bots share one code path.
+## Party: hero + up to 3 companions (team 0); `player` is whoever you control (G: Take Over).
 
 signal finished(result: String)
 signal message(text: String, col: Color)
 
 var rng := RandomNumberGenerator.new()
 var mode := "map"
+var title := ""
 var headless := false
 var bounds := Rect2(0, 0, 4200, 2800)
 var arena_center := Vector2.ZERO
@@ -17,30 +19,49 @@ var entities: Node2D
 var bullets: BulletSystem
 var fx_layer: Node2D
 var camera: Camera2D
-var player: Actor
-var player_brain: Brain2D
+var zoom_target := 1.0
+var hero: Actor
+var player: Actor                # currently controlled
+var player_brain: Brain2D        # brain of the controlled actor (used when auto-battle is on)
 var player_auto := false
+var party: Array[Actor] = []
 var actors: Array[Actor] = []
-var brains := {}                 # Actor -> Brain2D
-var props: Array = []            # {pos, r, solid}
-var loot: Array = []             # {pos, art, t}
+var brains := {}                 # Actor -> Brain2D (every non-hero actor, plus the hero)
+var props: Array = []
+var loot: Array = []
 var emitters: Array = []
+var domains: Array = []          # {pos, r, t, dur, team, node}
 var fx: Array = []
 var running := true
 var result := ""
 var elapsed := 0.0
 var boss: Actor
+var last_target: Actor
+var flee_t := 0.0
+var flee_cd := 0.0
+var fleeing := false
 var _hostile_cache := {}
 var _frame := 0
+var _prop_set := "baishou"
+var combo_glyphs := 0
 
 const ENEMIES := {
-	"wolf":       {"name": "Spirit Wolf", "rig": "wolf", "scale": 0.15, "kind": "beast", "hp": 70.0, "speed": 300.0, "radius": 34.0, "techs": ["bite", "pounce"], "range": 70.0, "dodge": 0.0, "level": 1.0},
-	"wolf_alpha": {"name": "Wolf Alpha", "rig": "wolf", "scale": 0.20, "kind": "beast", "hp": 170.0, "speed": 320.0, "radius": 44.0, "techs": ["howl", "pounce", "bite"], "range": 80.0, "dodge": 0.0, "level": 1.2},
-	"rogue":      {"name": "Rogue Disciple", "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
-	"caster":     {"name": "Tide Adept", "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 150.0, "speed": 270.0, "radius": 28.0, "element": "water", "form": "spell", "techs": ["mines", "ring8"], "range": 480.0, "dodge": 0.45, "level": 1.3, "tint": Color(0.7, 0.85, 1.1)},
-	"elder":      {"name": "Rogue Elder (Core Formation)", "rig": "m_base", "scale": 0.25, "kind": "boss", "hp": 1500.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
-	"rival":      {"name": "Rival Disciple", "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 420.0, "speed": 330.0, "radius": 28.0, "element": "lightning", "form": "finger", "techs": ["fan", "spike"], "range": 420.0, "dodge": 0.6, "level": 1.0, "tint": Color(0.85, 0.85, 1.15), "swords": 1},
+	"wolf":       {"name": "Spirit Wolf", "realm": "Qi Condensation 6", "tier": 1.5, "rig": "wolf", "scale": 0.15, "kind": "beast", "hp": 70.0, "speed": 300.0, "radius": 34.0, "techs": ["bite", "pounce"], "range": 70.0, "dodge": 0.0, "level": 1.0},
+	"wolf_alpha": {"name": "Wolf Alpha", "realm": "Qi Condensation 10", "tier": 1.75, "rig": "wolf", "scale": 0.20, "kind": "beast", "hp": 170.0, "speed": 320.0, "radius": 44.0, "techs": ["howl", "pounce", "bite"], "range": 80.0, "dodge": 0.0, "level": 1.2},
+	"cub":        {"name": "Wolf Cub", "realm": "Qi Condensation 2", "tier": 1.0, "rig": "wolf", "scale": 0.085, "kind": "swarm", "hp": 16.0, "speed": 370.0, "radius": 20.0, "techs": ["nip"], "range": 40.0, "dodge": 0.0, "level": 0.6},
+	"wolf_king":  {"name": "Silvermane Wolf King", "realm": "Foundation Peak · Beast King", "tier": 2.75, "rig": "wolf", "scale": 0.55, "kind": "boss", "hp": 5200.0, "speed": 250.0, "radius": 110.0, "techs": ["sweep", "stomp", "howl_wave", "summon_cubs"], "range": 200.0, "dodge": 0.0, "level": 2.0},
+	"rogue":      {"name": "Rogue Disciple", "realm": "Qi Condensation 12", "tier": 1.75, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
+	"caster":     {"name": "Tide Adept", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 150.0, "speed": 270.0, "radius": 28.0, "element": "water", "form": "spell", "techs": ["mines", "ring8"], "range": 480.0, "dodge": 0.45, "level": 1.3, "tint": Color(0.7, 0.85, 1.1)},
+	"elder":      {"name": "Rogue Elder", "realm": "Core Formation 1", "tier": 3.0, "rig": "m_base", "scale": 0.25, "kind": "boss", "hp": 1500.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
+	"rival":      {"name": "Rival Disciple", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 420.0, "speed": 330.0, "radius": 28.0, "element": "lightning", "form": "finger", "techs": [], "range": 420.0, "dodge": 0.6, "level": 1.0, "tint": Color(0.85, 0.85, 1.15), "swords": 1},
 }
+
+## Prototype companions (generic test allies; real companions come with their own art in M2).
+const ALLIES := [
+	{"name": "Test Ally · Iron Spear", "element": "metal", "form": "spear", "techs": ["fan", "qi_barrier", "swords"], "tint": Color(0.95, 0.9, 0.75), "swords": 2},
+	{"name": "Test Ally · Tide Healer", "element": "water", "form": "spell", "techs": ["heal", "frost_ring", "spike"], "tint": Color(0.75, 0.9, 1.15)},
+	{"name": "Test Ally · Wood Fist", "element": "wood", "form": "fist", "techs": ["sword_wall", "qi_barrier", "frost_ring"], "tint": Color(0.8, 1.05, 0.8)},
+]
 
 # ------------------------------------------------------------------ setup
 func setup(p_mode: String, opts: Dictionary = {}) -> void:
@@ -49,7 +70,6 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 	rng.seed = int(opts.get("seed", 1))
 	entities = Node2D.new()
 	entities.y_sort_enabled = true
-	entities.z_index = 0
 	add_child(entities)
 	bullets = BulletSystem.new()
 	bullets.world = self
@@ -67,43 +87,84 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 		add_child(camera)
 	match mode:
 		"map": _build_map(opts)
-		"arena": _build_arena(opts)
+		"duel_rival": _build_duel(opts, "rival")
+		"duel_elder": _build_duel(opts, "elder")
 		"stress": _build_stress(opts)
+	_add_companions(int(opts.get("companions", 0)) if mode != "stress" else 0)
 	if camera:
 		camera.limit_left = int(bounds.position.x)
 		camera.limit_top = int(bounds.position.y)
 		camera.limit_right = int(bounds.end.x)
 		camera.limit_bottom = int(bounds.end.y)
 		camera.position = player.position
+		camera.zoom = Vector2.ONE * zoom_target
 		camera.reset_smoothing()
 
-func _make_player(pos: Vector2, opts: Dictionary) -> void:
-	player = Actor.new()
-	player.fname = "You"
-	player.position = pos
-	entities.add_child(player)
-	player.setup(self, "m_base", 0.17, 0)
-	player.radius = 26.0
-	player.max_hp = 420.0; player.hp = 420.0
-	player.element = opts.get("element", "fire")
+func _make_hero(pos: Vector2, opts: Dictionary) -> void:
+	hero = Actor.new()
+	hero.fname = "Lin Mo"
+	hero.hero = true
+	hero.position = pos
+	entities.add_child(hero)
+	hero.setup(self, "m_base", 0.17, 0)
+	hero.radius = 26.0
+	hero.max_hp = 420.0; hero.hp = 420.0
+	var fe: bool = opts.get("realm", "fe") == "fe"
+	hero.realm_tier = 2.0 if fe else 1.75
+	hero.realm_name = "Foundation Establishment 1" if fe else "Qi Condensation 12"
+	hero.element = opts.get("element", "fire")
 	var art := {"form": opts.get("form", "sword"), "grade": "mortal", "affixes": opts.get("affixes", []), "mastery": 5}
-	art["name"] = Arts.manual_name(art.form, art.grade, player.element)
-	player.manuals = [art]
-	player.loadouts = [
-		{"basic": art, "ult": "thunder", "move": "cloud_step", "slots": ["fan", "sword_rain", "qi_barrier", "spike"], "auto": {}},
-		{"basic": art, "ult": "sword_storm", "move": "blink", "slots": ["frost_ring", "fan", "heal", "spike"], "auto": {}},
-		{"basic": art, "ult": "thunder", "move": "cloud_step", "slots": ["qi_barrier", "heal", "frost_ring", "sword_rain"], "auto": {}},
+	art["name"] = Arts.manual_name(art.form, art.grade, hero.element)
+	hero.manuals = [art]
+	hero.loadouts = [
+		{"basic": art, "techs": ["fan", "sword_wall", "swords"], "divine": "thunder", "mystic": "ink_domain", "move": "cloud_step", "auto": {}},
+		{"basic": art, "techs": ["frost_ring", "summon_beast", "heal"], "divine": "spear_halo", "mystic": "ink_domain", "move": "blink", "auto": {}},
+		{"basic": art, "techs": ["sword_rain", "qi_barrier", "spike"], "divine": "sword_storm", "mystic": "ink_domain", "move": "cloud_step", "auto": {}},
 	]
-	player.set_sword_count(3)
-	player.rebuild_basic()
-	actors.append(player)
-	player_brain = Brain2D.new(player, "balanced", rng.randi())
-	player_brain.gambits = Brain2D.default_gambits()
+	hero.items = Arts.ITEMS.duplicate(true)
+	hero.set_sword_count(3)
+	hero.rebuild_basic()
+	actors.append(hero)
+	party.append(hero)
+	var b := Brain2D.new(hero, "player", "balanced", rng.randi())
+	b.gambits = Brain2D.default_gambits()
+	brains[hero] = b
+	player = hero
+	player_brain = b
+
+func _add_companions(n: int) -> void:
+	for i in mini(n, 3):
+		var d: Dictionary = ALLIES[i]
+		var a := Actor.new()
+		a.fname = d.name
+		a.position = clamp_to_walkable(hero.position + Vector2(-90 - 60 * i, 80 * (i - 1)), 26.0)
+		entities.add_child(a)
+		a.setup(self, "m_base", 0.16, 0)
+		a.radius = 26.0
+		a.max_hp = 320.0; a.hp = 320.0
+		a.realm_tier = hero.realm_tier
+		a.realm_name = hero.realm_name
+		a.element = d.element
+		a.rig.tint = d.tint
+		var art := {"form": d.form, "grade": "spirit", "affixes": [], "mastery": 5}
+		a.loadouts = [{"basic": art, "techs": d.techs, "divine": "", "mystic": "", "move": "cloud_step", "auto": {}}]
+		a.rebuild_basic()
+		a.basic_spec.interval *= 1.2
+		if d.has("swords"):
+			a.set_sword_count(d.swords)
+		actors.append(a)
+		party.append(a)
+		var b := Brain2D.new(a, "companion", "balanced", rng.randi())
+		b.pref_range = 360.0 if d.form in ["spell", "finger"] else 160.0
+		b.priority = ["t0", "t1", "t2"]
+		brains[a] = b
 
 func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	var d: Dictionary = ENEMIES[type]
 	var a := Actor.new()
 	a.fname = d.name
+	a.realm_name = d.realm
+	a.realm_tier = d.tier
 	a.position = pos
 	entities.add_child(a)
 	a.setup(self, d.rig, d.scale, 1)
@@ -121,52 +182,49 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 		a.rig.tint = d.tint
 	if d.has("form"):
 		a.element = d.element
-		a.loadouts = [{"basic": {"form": d.form, "affixes": [], "mastery": 5}, "auto": {}}]
+		a.loadouts = [{"basic": {"form": d.form, "affixes": [], "mastery": 5}, "techs": [], "auto": {}}]
 		a.rebuild_basic()
-		a.basic_spec.interval *= 1.6      # enemies attack slower than the player
+		a.basic_spec.interval *= 1.6
 	if d.get("swords", 0) > 0:
 		a.set_sword_count(d.swords)
 	actors.append(a)
-	var b := Brain2D.new(a, "aggressive" if a.kind == "beast" else "balanced", rng.randi())
+	var b := Brain2D.new(a, "swarm" if d.kind == "swarm" else "enemy", "aggressive" if d.kind in ["beast", "swarm"] else "balanced", rng.randi())
 	b.pref_range = d.range
 	b.dodge_chance = d.dodge
-	b.is_enemy = true
 	brains[a] = b
 	return a
 
 func _build_map(opts: Dictionary) -> void:
+	title = "Hunt · Baishou Forest"
+	zoom_target = 0.72
 	bounds = Rect2(0, 0, 4200, 2800)
 	if not headless:
 		_make_ground()
-	_make_player(Vector2(500, 1500), opts)
-	# simple, readable layout: sparse tree ring at the edges, a few clusters, a few rocks + flat stone patches,
-	# den + shrine as landmarks; fight zones kept clear
-	var clear_zones := [Vector2(500, 1500), Vector2(1600, 1080), Vector2(2450, 1650), Vector2(2900, 1180), Vector2(3600, 800)]
+	_make_hero(Vector2(500, 1500), opts)
+	var clear_zones := [Vector2(500, 1500), Vector2(1600, 1080), Vector2(2450, 1650), Vector2(2900, 1180), Vector2(3600, 850)]
 	var x := 120.0
 	while x < 4200.0:
 		for yy in [rng.randf_range(80, 220), rng.randf_range(2620, 2760)]:
 			add_prop(_tree(), Vector2(x + rng.randf_range(-60, 60), yy))
-		x += rng.randf_range(300, 420)
+		x += rng.randf_range(320, 460)
 	var y := 350.0
 	while y < 2500.0:
 		for xx in [rng.randf_range(60, 180), rng.randf_range(4020, 4140)]:
 			add_prop(_tree(), Vector2(xx, y + rng.randf_range(-60, 60)))
-		y += rng.randf_range(320, 440)
+		y += rng.randf_range(340, 460)
 	for c in [Vector2(900, 700), Vector2(2200, 600), Vector2(1900, 2250), Vector2(3300, 2150)]:
 		for k in rng.randi_range(2, 3):
 			add_prop(_tree(), c + Vector2(rng.randf_range(-170, 170), rng.randf_range(-90, 90)))
+		add_prop("bamboo", c + Vector2(rng.randf_range(-260, 260), rng.randf_range(80, 160)))
 	var placed := 0
 	while placed < 7:
 		var p := Vector2(rng.randf_range(400, 3800), rng.randf_range(400, 2400))
 		if _near_path(p, 120) or clear_zones.any(func(z): return z.distance_to(p) < 380):
 			continue
-		add_prop("rock1" if placed % 2 == 0 else "rock2", p)
+		add_prop(_rock(), p)
 		placed += 1
-	for p in [Vector2(1150, 1250), Vector2(2050, 1150), Vector2(2650, 1850), Vector2(3350, 1350)]:
-		add_prop("patch1" if rng.randf() < 0.5 else "patch2", p)
 	add_prop("den", Vector2(1650, 880))
-	add_prop("shrine", Vector2(3600, 600))
-	# packs
+	add_prop("shrine", Vector2(3600, 520))
 	for p in [Vector2(1500, 1000), Vector2(1700, 1150), Vector2(1450, 1200)]:
 		spawn_enemy("wolf", p, 0)
 	spawn_enemy("wolf_alpha", Vector2(1750, 950), 0)
@@ -175,34 +233,44 @@ func _build_map(opts: Dictionary) -> void:
 	spawn_enemy("caster", Vector2(2900, 1100), 2)
 	spawn_enemy("wolf", Vector2(2800, 1250), 2)
 	spawn_enemy("wolf", Vector2(3000, 1250), 2)
-	boss = spawn_enemy("elder", Vector2(3600, 800), 3)
-	brains[boss].leash = 900.0
+	boss = spawn_enemy("wolf_king", Vector2(3600, 850), 3)
+	brains[boss].leash = 1000.0
+	brains[boss].aggro_r = 600.0
 
-func _build_arena(opts: Dictionary) -> void:
+func _build_duel(opts: Dictionary, foe: String) -> void:
+	title = "Duel · Qingxu Sect training ring" if foe == "rival" else "Life-and-Death Duel · Haigu Desert"
+	zoom_target = 1.15 if foe == "rival" else 0.95
 	bounds = Rect2(0, 0, 2400, 1500)
 	arena_center = Vector2(1200, 760)
 	arena_radius = 640.0
 	if not headless:
 		_make_ground()
-	for i in 9:
-		var a := TAU * i / 9.0 + 0.2
-		var kind := _tree() if i % 3 != 0 else ("rock1" if i % 2 == 0 else "rock2")
-		add_prop(kind, arena_center + Vector2(cos(a) * 900, sin(a) * 640))
-	_make_player(arena_center + Vector2(-400, 0), opts)
-	var r := spawn_enemy("rival", arena_center + Vector2(400, 0), 0)
-	r.loadouts = [{"basic": {"form": "finger", "affixes": ["proj1"], "mastery": 5}, "ult": "", "move": "cloud_step", "slots": [], "auto": {}}]
-	r.rebuild_basic()
-	r.basic_spec.interval *= 1.4
-	brains[r].aggro_all()
+	for i in 8:
+		var a := TAU * i / 8.0 + 0.3
+		var kind := ("bamboo" if i % 2 == 0 else _tree()) if foe == "rival" else _rock()
+		add_prop(kind, arena_center + Vector2(cos(a) * 920, sin(a) * 650))
+	_make_hero(arena_center + Vector2(-420, 0), opts)
+	if foe == "rival":
+		var r := spawn_enemy("rival", arena_center + Vector2(420, 0), 0)
+		r.loadouts = [{"basic": {"form": "finger", "affixes": ["proj1"], "mastery": 5}, "techs": ["fan", "spike", "swords"], "divine": "", "mystic": "", "move": "cloud_step", "auto": {}}]
+		r.rebuild_basic()
+		r.basic_spec.interval *= 1.4
+		brains[r].priority = ["t0", "t1", "t2"]
+		brains[r].aggro_all()
+	else:
+		boss = spawn_enemy("elder", arena_center + Vector2(380, 0), 0)
+		brains[boss].aggro_all()
 
 func _build_stress(opts: Dictionary) -> void:
+	title = "Bullet stress test"
+	zoom_target = 0.9
 	bounds = Rect2(0, 0, 2400, 1500)
 	arena_center = Vector2(1200, 750)
 	arena_radius = 700.0
 	if not headless:
 		_make_ground()
-	_make_player(arena_center + Vector2(0, 450), opts)
-	player.max_hp = 1e9; player.hp = 1e9
+	_make_hero(arena_center + Vector2(0, 450), opts)
+	hero.max_hp = 1e9; hero.hp = 1e9
 	boss = spawn_enemy("elder", arena_center, 0)
 	boss.max_hp = 1e9; boss.hp = 1e9
 	brains[boss].stress = true
@@ -210,6 +278,9 @@ func _build_stress(opts: Dictionary) -> void:
 
 func _tree() -> String:
 	return ["tree_broad", "tree_gnarl1", "tree_gnarl2", "tree_pine"][rng.randi_range(0, 3)]
+
+func _rock() -> String:
+	return ["rock1", "rock2", "ink_rock"][rng.randi_range(0, 2)]
 
 func _near_path(p: Vector2, d: float) -> bool:
 	for i in PATH.size() - 1:
@@ -226,8 +297,8 @@ func _make_ground() -> void:
 	rect.z_index = -50
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/ground.gdshader")
-	mat.set_shader_parameter("moss", load("res://art/ground/baishou_moss.jpg"))
-	mat.set_shader_parameter("dirt_tex", load("res://art/ground/baishou_dirt.jpg"))
+	mat.set_shader_parameter("base_tex", load("res://art/ground/ink_grass.jpg"))
+	mat.set_shader_parameter("path_tex", load("res://art/ground/ink_earth.jpg"))
 	mat.set_shader_parameter("map_size", bounds.size)
 	for k in [["noise_big", 0.004], ["noise_small", 0.03]]:
 		var nt := NoiseTexture2D.new()
@@ -238,45 +309,51 @@ func _make_ground() -> void:
 		n.frequency = k[1] * 8.0
 		nt.noise = n
 		mat.set_shader_parameter(k[0], nt)
-	# path mask painted at 1/8 resolution
 	var w := int(bounds.size.x / 8)
 	var h := int(bounds.size.y / 8)
 	var im := Image.create(w, h, false, Image.FORMAT_L8)
-	var pts: Array = PATH if mode == "map" else []
 	if mode != "map":
-		# arena: a dirt circle in the middle
-		for y in h:
-			for x in w:
-				var d := (Vector2(x, y) * 8 - arena_center).length() / arena_radius
-				im.set_pixel(x, y, Color(clampf(1.2 - d, 0, 1), 0, 0))
-	for i in pts.size() - 1:
-		var a: Vector2 = pts[i] / 8.0
-		var b: Vector2 = pts[i + 1] / 8.0
-		var steps := int(a.distance_to(b))
-		for s in steps:
-			var c := a.lerp(b, float(s) / steps)
-			for oy in range(-14, 15):
-				for ox in range(-14, 15):
-					var q := Vector2i(int(c.x) + ox, int(c.y) + oy)
-					if q.x >= 0 and q.y >= 0 and q.x < w and q.y < h:
-						var v := clampf(1.0 - Vector2(ox, oy).length() / 14.0, 0, 1)
-						if v > im.get_pixel(q.x, q.y).r:
-							im.set_pixel(q.x, q.y, Color(v, 0, 0))
+		for yy in h:
+			for xx in w:
+				var dd := (Vector2(xx, yy) * 8 - arena_center)
+				var d := Vector2(dd.x, dd.y * 1.45).length() / arena_radius
+				im.set_pixel(xx, yy, Color(clampf(1.15 - d, 0, 1), 0, 0))
+	else:
+		for i in PATH.size() - 1:
+			var a: Vector2 = PATH[i] / 8.0
+			var b: Vector2 = PATH[i + 1] / 8.0
+			var steps := int(a.distance_to(b))
+			for s in steps:
+				var c := a.lerp(b, float(s) / steps)
+				for oy in range(-14, 15):
+					for ox in range(-14, 15):
+						var q := Vector2i(int(c.x) + ox, int(c.y) + oy)
+						if q.x >= 0 and q.y >= 0 and q.x < w and q.y < h:
+							var v := clampf(1.0 - Vector2(ox, oy).length() / 14.0, 0, 1)
+							if v > im.get_pixel(q.x, q.y).r:
+								im.set_pixel(q.x, q.y, Color(v, 0, 0))
 	mat.set_shader_parameter("path_mask", ImageTexture.create_from_image(im))
 	rect.material = mat
 	add_child(rect)
 
+var _ink_mat: ShaderMaterial
 func add_prop(name: String, pos: Vector2) -> void:
 	var meta: Dictionary = _prop_meta().get(name, {})
+	if meta.is_empty():
+		return
 	props.append({"pos": pos, "r": meta.get("radius", 30.0), "solid": meta.get("solid", true), "name": name})
 	if headless:
 		return
+	if _ink_mat == null:
+		_ink_mat = ShaderMaterial.new()
+		_ink_mat.shader = load("res://shaders/ink_prop.gdshader")
 	var s := Sprite2D.new()
-	s.texture = load("res://art/props/baishou/%s.png" % name)
+	s.texture = load("res://art/props/%s/%s.png" % [_prop_set, name])
 	s.centered = false
 	s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1])
 	s.position = pos
-	if name.begins_with("tree") or name.begins_with("rock"):
+	s.material = _ink_mat
+	if name.begins_with("tree") or name.begins_with("rock") or name == "bamboo":
 		s.scale = Vector2.ONE * rng.randf_range(0.85, 1.1)
 		s.flip_h = rng.randf() < 0.5
 	if meta.get("decal", false):
@@ -289,13 +366,13 @@ func add_prop(name: String, pos: Vector2) -> void:
 var _pm := {}
 func _prop_meta() -> Dictionary:
 	if _pm.is_empty():
-		_pm = JSON.parse_string(FileAccess.get_file_as_string("res://art/props/baishou/props.json"))
+		_pm = JSON.parse_string(FileAccess.get_file_as_string("res://art/props/%s/props.json" % _prop_set))
 	return _pm
 
 # ------------------------------------------------------------------ loop
 func _physics_process(delta: float) -> void:
 	if running and not headless:
-		_read_input()
+		_read_input(delta)
 		step(delta)
 
 func step(dt: float) -> void:
@@ -304,21 +381,31 @@ func step(dt: float) -> void:
 	elapsed += dt
 	_frame += 1
 	_hostile_cache.clear()
-	if player_auto:
-		player_brain.think(dt)
-	else:
+	flee_cd = maxf(0.0, flee_cd - dt)
+	if not player_auto and player:
 		_autocast()
-	for a in brains:
+	for a in brains.keys():
+		if not is_instance_valid(a):
+			continue
+		if a == player and not player_auto:
+			continue
 		brains[a].think(dt)
 	for a in actors:
 		a.step(dt)
+	_step_domains(dt)
 	_step_emitters(dt)
 	bullets.step(dt)
 	_step_loot(dt)
 	_step_fx(dt)
 	if camera:
+		var engaged := boss != null and boss.alive() and boss.aggro and mode == "map"
+		var zt := 0.85 if engaged else zoom_target
+		camera.zoom = camera.zoom.lerp(Vector2.ONE * zt, clampf(dt * 2.0, 0, 1))
 		var lead := (get_global_mouse_position() - player.position).limit_length(300.0) * 0.25 if not player_auto else Vector2.ZERO
-		camera.position = player.position + lead + Vector2(0, -60)
+		var focus := player.position
+		if boss and boss.alive() and boss.aggro and player.position.distance_to(boss.position) < 1400.0:
+			focus = player.position.lerp(boss.position, 0.35)
+		camera.position = focus + lead + Vector2(0, -60)
 	_check_end()
 
 func simulate(seconds: float, dt := 1.0 / 60.0) -> String:
@@ -331,11 +418,13 @@ func simulate(seconds: float, dt := 1.0 / 60.0) -> String:
 	return result
 
 func _check_end() -> void:
-	if not player.alive():
-		_finish("defeat")
+	if not running:
 		return
 	if mode == "stress":
 		return
+	for a in actors:
+		if a.team != 0 and a.alive() and a.kind != "swarm":
+			return
 	for a in actors:
 		if a.team != 0 and a.alive():
 			return
@@ -347,48 +436,88 @@ func _finish(r: String) -> void:
 		result = r
 		finished.emit(r)
 
-# ------------------------------------------------------------------ player input (manual)
-func _read_input() -> void:
+# ------------------------------------------------------------------ input (manual control)
+func _read_input(dt: float) -> void:
 	if Input.is_action_just_pressed("auto_toggle"):
 		player_auto = not player_auto
 		add_text(player.hit_center() + Vector2(0, -120), "Auto-battle ON" if player_auto else "Manual", Color(1, 0.9, 0.5), 24)
+	if Input.is_action_just_pressed("take_over"):
+		take_over()
+	for c in [["cmd_focus", "focus"], ["cmd_guard", "guard"], ["cmd_fallback", "fallback"]]:
+		if Input.is_action_just_pressed(c[0]):
+			command_companions(c[1])
+	# flee: hold X
+	if Input.is_action_pressed("flee") and flee_cd <= 0.0 and player.alive():
+		flee_t += dt * (2.0 if at_flee_edge(player) else 1.0)
+		fleeing = true
+		if flee_t >= 1.5:
+			attempt_flee()
+	else:
+		flee_t = 0.0
+		fleeing = false
 	if player_auto:
 		return
 	var p := player
 	p.move = Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_up", "move_down"))
 	p.aim = get_global_mouse_position()
 	p.want_basic = Input.is_action_pressed("basic")
-	p.want_ult = Input.is_action_just_pressed("ultimate")
+	p.want_tech = -1
+	if Input.is_action_just_pressed("tech_rmb"): p.want_tech = 0
+	elif Input.is_action_just_pressed("tech_q"): p.want_tech = 1
+	elif Input.is_action_just_pressed("tech_e"): p.want_tech = 2
+	p.want_divine = Input.is_action_just_pressed("divine")
+	p.want_mystic = Input.is_action_just_pressed("mystic")
 	p.want_move_art = Input.is_action_just_pressed("move_art")
-	p.want_swords = Input.is_action_just_pressed("swords")
+	p.ward_held = Input.is_action_pressed("ward")
 	p.want_swap = Input.is_action_just_pressed("swap")
-	p.want_slot = -1
-	for i in 4:
-		if Input.is_action_just_pressed("slot%d" % (i + 1)):
-			p.want_slot = i
+	p.want_item = -1
+	for i in 5:
+		if Input.is_action_just_pressed("item%d" % (i + 1)):
+			p.want_item = i
 
 func _autocast() -> void:
-	# per-skill Auto toggles (all OFF by default); fires when ready and a target is in range
 	var p := player
-	if p.busy() or p.want_slot >= 0 or p.want_ult:
+	if p.busy() or p.want_tech >= 0 or p.want_divine or p.want_mystic or p.warding():
 		return
 	var t = nearest_target(p.position, 0, 900.0)
 	if t == null:
 		return
-	var keys := ["ult"] + ["slot1", "slot2", "slot3", "slot4"]
-	for k in keys:
+	var b: Brain2D = brains[p]
+	for k in ["divine", "mystic", "t0", "t1", "t2"]:
 		if not p.auto_on(k):
 			continue
-		var id: String = p.loadout().ult if k == "ult" else p.slot_id(int(k.substr(4)) - 1)
+		var id := p.slot_tech(k)
 		var d := Arts.tech(id)
-		if not p.tech_ready(id) or not player_brain.sensible(id, d, p.position.distance_to(t.position), t):
+		if id == "" or not p.tech_ready(id) or not b.sensible(id, d, p.position.distance_to(t.position), t):
 			continue
 		p.aim = t.hit_center()
-		if k == "ult":
-			p.want_ult = true
-		else:
-			p.want_slot = int(k.substr(4)) - 1
+		match k:
+			"divine": p.want_divine = true
+			"mystic": p.want_mystic = true
+			_: p.want_tech = int(k.substr(1))
 		return
+
+func take_over() -> void:
+	var alive_party := party.filter(func(a): return a.alive())
+	if alive_party.size() < 2:
+		return
+	var i := alive_party.find(player)
+	_set_controlled(alive_party[(i + 1) % alive_party.size()])
+
+func _set_controlled(a: Actor) -> void:
+	if player and brains.has(player):
+		brains[player].mode = "companion"
+	player = a
+	player_brain = brains[a]
+	player_brain.mode = "player"
+	add_text(a.hit_center() + Vector2(0, -130), "Controlling: " + a.fname, Color(1, 0.95, 0.6), 24)
+
+func command_companions(cmd: String) -> void:
+	for a in party:
+		if a != player:
+			a.command = cmd
+	var names := {"focus": "Focus my target", "guard": "Guard me", "fallback": "Fall back"}
+	add_text(player.hit_center() + Vector2(0, -130), names[cmd], Color(0.8, 1, 0.8), 22)
 
 func auto_resolve() -> String:
 	player_auto = true
@@ -397,6 +526,54 @@ func auto_resolve() -> String:
 	var r := simulate(300.0)
 	headless = was
 	return r
+
+# ------------------------------------------------------------------ fleeing
+func engaged_enemies() -> Array:
+	return hostile_actors(0).filter(func(a): return a.aggro and a.kind != "swarm")
+
+func at_flee_edge(a: Actor) -> bool:
+	if arena_radius <= 0.0:
+		return false
+	return absf(a.position.x - arena_center.x) > arena_radius * 0.8
+
+func flee_chance(a: Actor) -> float:
+	var foes := engaged_enemies()
+	if foes.is_empty():
+		return 1.0
+	var fastest := 1.0
+	var strongest := 0.0
+	for f in foes:
+		fastest = maxf(fastest, f.speed)
+		strongest = maxf(strongest, f.realm_tier)
+	var move_bonus: float = {"blink": 0.1, "cloud_step": 0.05}.get(a.loadout().get("move", ""), 0.0)
+	var c: float = 0.5 + move_bonus + (a.speed / fastest - 1.0) * 0.5
+	c -= maxf(0.0, (strongest - a.realm_tier) / 0.25) * 0.15
+	if a.hp < a.max_hp * 0.3:
+		c -= 0.1
+	return clampf(c, 0.05, 0.95)
+
+func attempt_flee() -> bool:
+	flee_t = 0.0
+	var c := flee_chance(player)
+	if rng.randf() < c:
+		var lost := ""
+		if rng.randf() < 0.1 and hero.manuals.size() > 1:
+			var equipped: Dictionary = hero.loadout().basic
+			var spare := hero.manuals.filter(func(m): return m != equipped)
+			if spare.size() > 0:
+				var m: Dictionary = spare[rng.randi_range(0, spare.size() - 1)]
+				hero.manuals.erase(m)
+				lost = "\nIn the scramble you dropped: " + m.name
+		var foes := engaged_enemies()
+		var grudge: String = ("\n%s will remember this (grudge)." % foes[0].fname) if foes.size() > 0 else ""
+		message.emit("You escaped (%d%% chance).%s%s" % [roundi(c * 100), lost, grudge], Color(0.8, 0.95, 1.0))
+		_finish("fled")
+		return true
+	flee_cd = 5.0
+	player.stun_t = 0.8
+	add_text(player.hit_center() + Vector2(0, -120), "Escape failed!", Color(1, 0.5, 0.4), 26)
+	message.emit("Escape failed (%d%% chance). Try again in 5 s." % roundi(c * 100), Color(1, 0.6, 0.5))
+	return false
 
 # ------------------------------------------------------------------ queries
 func hostile_actors(team: int) -> Array:
@@ -422,12 +599,24 @@ func nearest_target(from: Vector2, team: int, maxd := INF):
 			best = a
 	return best
 
+func focus_target():
+	if last_target and is_instance_valid(last_target) and last_target.alive():
+		return last_target
+	var t = nearest_target(player.aim, 0, 500.0)
+	return t if t else nearest_target(player.position, 0, 1200.0)
+
+func hud_target():
+	if boss and boss.alive() and boss.aggro:
+		return boss
+	var t = focus_target()
+	return t if t and t.aggro else null
+
 func clamp_to_walkable(p: Vector2, r: float) -> Vector2:
 	p.x = clampf(p.x, bounds.position.x + r, bounds.end.x - r)
 	p.y = clampf(p.y, bounds.position.y + r + 40.0, bounds.end.y - r)
 	if arena_radius > 0.0:
 		var d := p - arena_center
-		var e := Vector2(d.x, d.y * 1.45)          # elliptical arena (3/4 view)
+		var e := Vector2(d.x, d.y * 1.45)
 		if e.length() > arena_radius - r:
 			e = e.normalized() * (arena_radius - r)
 			p = arena_center + Vector2(e.x, e.y / 1.45)
@@ -444,6 +633,9 @@ func clamp_to_walkable(p: Vector2, r: float) -> Vector2:
 func _col(team: int, c: Color) -> Color:
 	return c if team == 0 else c.lerp(Color(1, 1, 1), 0.15)
 
+func _buff(a: Actor) -> float:
+	return (1.3 if a.buff_t > 0.0 else 1.0) * (1.2 if a.domain_buff else 1.0)
+
 func fire_basic(a: Actor, aim: Vector2) -> void:
 	var s: Dictionary = a.basic_spec
 	var origin := a.hit_center()
@@ -458,22 +650,19 @@ func fire_basic(a: Actor, aim: Vector2) -> void:
 	for i in n:
 		var ang := 0.0 if n == 1 else -spread / 2.0 + spread * i / (n - 1)
 		var d := dir.rotated(ang)
-		var m := {"fx": s.fx, "owner": a, "knock": knock, "angle": d.angle()}
+		var m := {"fx": s.fx, "owner": a, "knock": knock, "angle": d.angle(), "basic": true}
 		bullets.spawn(origin + d * (float(s.offset) + 10.0), d * float(s.speed), float(s.radius), float(s.dmg) * _buff(a),
 			a.team, int(s.shape), _col(a.team, s.col), float(s.life), int(s.pierce), m)
 
-func _buff(a: Actor) -> float:
-	return 1.3 if a.buff_t > 0.0 else 1.0
-
 func shoot(a: Actor, from: Vector2, dir: Vector2, speed: float, r: float, dmg: float, shp: int, c: Color, lf: float,
-		prc := 1, fx := {}, knock := 50.0, dl := 0.0, trn := 0.0) -> void:
-	bullets.spawn(from, dir * speed, r, dmg * _buff(a), a.team, shp, _col(a.team, c), lf, prc,
-		{"fx": fx, "owner": a, "knock": knock, "angle": dir.angle()}, dl, trn)
+		prc := 1, fx := {}, knock := 50.0, dl := 0.0, trn := 0.0, extra := {}) -> void:
+	var m := {"fx": fx, "owner": a, "knock": knock, "angle": dir.angle()}
+	m.merge(extra)
+	bullets.spawn(from, dir * speed, r, dmg * _buff(a), a.team, shp, _col(a.team, c), lf, prc, m, dl, trn)
 
-func strike(a: Actor, at: Vector2, r: float, dmg: float, c: Color, dl: float, fx := {}, knock := 120.0) -> void:
-	# delayed area strike with a ground telegraph
+func strike(a: Actor, at: Vector2, r: float, dmg: float, c: Color, dl: float, fx := {}, knock := 120.0, bolt := false) -> void:
 	bullets.spawn(at, Vector2.ZERO, r, dmg * _buff(a), a.team, Arts.Shape.ORB, _col(a.team, c), dl + 0.14, -1,
-		{"fx": fx, "owner": a, "knock": knock, "telegraph": true, "delay0": dl, "bolt": true}, dl)
+		{"fx": fx, "owner": a, "knock": knock, "telegraph": true, "delay0": dl, "bolt": bolt}, dl)
 
 func pattern_ring(at: Vector2, n: int, speed: float, team: int, c: Color, dmg: float, r := 14.0, owner = null, offset := 0.0) -> void:
 	for i in n:
@@ -495,13 +684,27 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 	var efx: Dictionary = a.basic_spec.get("fx", {})
 	var L := a.level
 	match id:
-		# ---- player ----
+		# ---- divine arts ----
 		"thunder":
-			var pts := [aim] + [aim + Vector2(120, 0), aim + Vector2(-120, 0), aim + Vector2(0, 85), aim + Vector2(0, -85)]
+			var pts := [aim, aim + Vector2(120, 0), aim + Vector2(-120, 0), aim + Vector2(0, 85), aim + Vector2(0, -85)]
 			for i in pts.size():
-				strike(a, pts[i], 95.0, 42.0 * a.power, Color(0.8, 0.85, 1.0), 0.35 + i * 0.09, {"stun": 0.4, "chain": 1}, 220.0)
+				strike(a, pts[i], 95.0, 46.0 * a.power, Color(0.8, 0.85, 1.0), 0.35 + i * 0.09, {"stun": 0.4, "chain": 1}, 220.0, true)
+			add_glyph(aim + Vector2(0, -60), "雷", Color(0.85, 0.9, 1.0))
 		"sword_storm":
 			emitters.append({"owner": a, "type": "storm", "t": 0.0, "dur": 1.8, "rate": 0.045, "acc": 0.0, "aim": aim})
+			add_glyph(o + Vector2(0, -80), "剑", Color(0.8, 0.95, 1.0))
+		"spear_halo":
+			for i in 16:
+				var d := Vector2.RIGHT.rotated(TAU * i / 16.0)
+				shoot(a, o + d * 110.0, d, 1150.0, 16.0, 22.0 * a.power, Arts.Shape.SWORD, Color(1.0, 0.82, 0.35), 0.9, 2, efx, 120.0, 0.55, 0.0, {"show": true})
+			for i in 8:
+				var d2 := Vector2.RIGHT.rotated(TAU * i / 8.0 + 0.2)
+				shoot(a, o + d2 * 70.0, d2, 900.0, 14.0, 14.0 * a.power, Arts.Shape.NEEDLE, Color(1.0, 0.9, 0.5), 1.6, 1, {"homing": 1.0}, 60.0, 0.85, 0.0, {"show": true})
+			add_glyph(o + Vector2(0, -90), "日", Color(1.0, 0.82, 0.35))
+		# ---- mystic ----
+		"ink_domain":
+			add_domain(a, a.position, 450.0, 10.0)
+		# ---- skills ----
 		"fan":
 			_fan(a, dir, 7, 60.0, 900.0, 22.0, 11.0 * a.power, Arts.Shape.CRESCENT, ec, 0.6, efx)
 		"sword_rain":
@@ -517,17 +720,32 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			a.shield = 90.0
 			a.shield_t = 6.0
 		"heal":
-			a.heal_left = 70.0
+			# heals the most wounded party member in range
+			var best := a
+			for m in party:
+				if m.alive() and m.position.distance_to(a.position) < 500.0 and m.hp / m.max_hp < best.hp / best.max_hp:
+					best = m
+			best.heal_left += 70.0
+			add_text(best.hit_center() + Vector2(0, -90), "+70", Color(0.5, 1, 0.5), 22)
+		"swords":
+			a.launch_swords(aim)
+		"sword_wall":
+			var side := dir.orthogonal()
+			for i in 7:
+				var p0 := o + dir * 170.0 + side * (i - 3) * 46.0
+				shoot(a, p0, dir, 1300.0, 18.0, 16.0 * a.power, Arts.Shape.SWORD, Color(0.75, 0.92, 1.0), 0.6, -1, efx, 90.0, 0.45 + absf(i - 3) * 0.04, 0.0, {"show": true})
+		"summon_beast":
+			spawn_summon(a, a.position + dir * 80.0)
 		# ---- beasts ----
-		"bite":
-			shoot(a, o + dir * 40.0, dir, 200.0, 55.0, 12.0 * L, Arts.Shape.CRESCENT, Color(1, 0.9, 0.85), 0.12, -1, {}, 120.0)
+		"bite", "nip":
+			var big := id == "bite"
+			shoot(a, o + dir * (40.0 if big else 25.0), dir, 200.0, 55.0 if big else 30.0, (12.0 if big else 5.0) * L, Arts.Shape.CRESCENT, Color(1, 0.9, 0.85), 0.12, -1, {}, 120.0 if big else 40.0)
 		"pounce":
 			a.vel = dir * 1150.0
-			a.iframes = 0.0
 			shoot(a, o, dir, 1150.0, 48.0, 16.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.3, 1, {}, 200.0)
 		"howl":
 			a.buff_t = 6.0
-			pattern_ring(o, 6, 260.0, a.team, Color(0.8, 0.9, 1.0), 6.0 * L, 16.0, a)
+			pattern_ring(o, 6, 260.0, a.team, Color(0.35, 0.5, 1.0), 6.0 * L, 16.0, a)
 			for b in actors:
 				if b.team == a.team and b.alive() and b.position.distance_to(a.position) < 600.0:
 					b.buff_t = 6.0
@@ -542,24 +760,65 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 				var p := aim + Vector2.RIGHT.rotated(TAU * i / 4.0 + 0.4) * 170.0
 				bullets.spawn(p, Vector2.ZERO, 26.0, 0.0, a.team, Arts.Shape.ORB, ec, 1.2, 1,
 					{"owner": a, "telegraph": true, "delay0": 1.0, "burst": {"n": 6, "speed": 260.0, "col": ec, "dmg": 8.0 * L}}, 1.0)
-		# ---- boss ----
+		# ---- bosses ----
 		"fan7":
-			_fan(a, dir, 7, 70.0, 380.0, 16.0, 12.0, Arts.Shape.ORB, ec, 3.5, {"lifesteal": 0.0})
+			_fan(a, dir, 7, 70.0, 380.0, 16.0, 12.0, Arts.Shape.ORB, ec, 3.5)
 		"ring12":
 			pattern_ring(o, 12, 300.0, a.team, ec, 12.0, 16.0, a, rng.randf() * TAU)
 		"ring16":
 			pattern_ring(o, 16, 340.0, a.team, Color(1, 0.3, 0.45), 11.0, 15.0, a, a.clock * 0.7)
 		"spiral":
 			emitters.append({"owner": a, "type": "spiral", "t": 0.0, "dur": 3.2, "rate": 0.08, "acc": 0.0,
-				"angle": rng.randf() * TAU, "arms": 3 if a.hp < a.max_hp * 0.5 else 2})
+				"angle": rng.randf() * TAU, "arms": 3 if a.hp < a.max_hp * 0.5 else 2, "col": Color(0.95, 0.15, 0.3)})
 		"slam":
 			strike(a, aim, 150.0, 35.0, Color(0.9, 0.2, 0.35), 0.85, {}, 300.0)
+		"stomp":
+			strike(a, a.position, 300.0, 40.0 * L * 0.5, Color(0.85, 0.85, 1.0), 0.75, {"stun": 0.6}, 420.0)
+		"sweep":
+			for i in 3:
+				shoot(a, o + dir * (80.0 + i * 60.0), dir, 300.0, 90.0, 22.0 * L * 0.5, Arts.Shape.CRESCENT, Color(0.9, 0.95, 1.0), 0.22, -1, {}, 260.0, 0.35, 0.0, {"show": true})
+		"howl_wave":
+			pattern_ring(o, 24, 280.0, a.team, Color(0.3, 0.45, 1.0), 9.0, 15.0, a, a.clock)
+			pattern_ring(o, 24, 200.0, a.team, Color(0.3, 0.45, 1.0), 9.0, 15.0, a, a.clock + PI / 24.0)
+		"summon_cubs":
+			var alive_swarm := actors.filter(func(x): return x.kind == "swarm" and x.alive()).size()
+			var n := mini(10 if a.hp > a.max_hp * 0.5 else 16, 50 - alive_swarm)
+			for i in n:
+				var p2 := a.position + Vector2.RIGHT.rotated(TAU * i / maxf(1, n)) * rng.randf_range(160, 260)
+				var c := spawn_enemy("cub", clamp_to_walkable(p2, 20.0), 3)
+				c.aggro = true
+			add_text(a.hit_center() + Vector2(0, -200), "The pack answers!", Color(0.85, 0.9, 1.0), 30)
+		"moon_spiral":
+			emitters.append({"owner": a, "type": "spiral", "t": 0.0, "dur": 3.6, "rate": 0.07, "acc": 0.0,
+				"angle": rng.randf() * TAU, "arms": 4, "col": Color(0.5, 0.35, 1.0)})
 
 func launch_sword(a: Actor, s: Dictionary, aim: Vector2) -> void:
 	s.out = 1.2
 	var origin := a.hit_center() + Vector2(cos(s.angle), sin(s.angle) * 0.45) * 70.0
 	var dir := (aim - origin).normalized()
-	shoot(a, origin, dir, 1500.0, 16.0, 16.0 * a.power, Arts.Shape.NEEDLE, Color(0.75, 0.95, 1.0), 0.7, 2, a.basic_spec.get("fx", {}), 80.0)
+	shoot(a, origin, dir, 1500.0, 16.0, 16.0 * a.power, Arts.Shape.SWORD, Color(0.75, 0.95, 1.0), 0.7, 2, a.basic_spec.get("fx", {}), 80.0)
+
+func spawn_summon(owner: Actor, pos: Vector2) -> void:
+	var s := Actor.new()
+	s.fname = "Spirit Wolf (summoned)"
+	s.position = clamp_to_walkable(pos, 30.0)
+	entities.add_child(s)
+	s.setup(self, "wolf", 0.17, owner.team)
+	s.kind = "summon"
+	s.ghost = true
+	s.life_t = 12.0
+	s.radius = 36.0
+	s.max_hp = 160.0; s.hp = 160.0
+	s.speed = 380.0
+	s.power = owner.power * 1.2
+	s.rig.tint = Color(0.6, 0.9, 1.25)
+	s.enemy_techs = ["pounce", "bite"]
+	actors.append(s)
+	var b := Brain2D.new(s, "summon", "aggressive", rng.randi())
+	b.pref_range = 70.0
+	b.dodge_chance = 0.0
+	brains[s] = b
+	add_text(s.hit_center() + Vector2(0, -60), "Spirit wolf answers!", Color(0.7, 0.95, 1.0), 22)
 
 func _step_emitters(dt: float) -> void:
 	var keep: Array = []
@@ -576,66 +835,131 @@ func _step_emitters(dt: float) -> void:
 					e.angle += 0.32
 					for k in e.arms:
 						var d := Vector2.RIGHT.rotated(e.angle + TAU * k / e.arms)
-						shoot(a, a.hit_center(), d, 280.0, 14.0, 10.0, Arts.Shape.ORB, Color(0.95, 0.15, 0.3), 5.0, 1, {}, 40.0)
+						shoot(a, a.hit_center(), d, 280.0, 14.0, 10.0, Arts.Shape.ORB, e.get("col", Color(0.95, 0.15, 0.3)), 5.0, 1, {}, 40.0)
 				"storm":
 					var start := a.hit_center() + Vector2(rng.randf_range(-160, 160), rng.randf_range(-140, 40))
 					var tgt: Vector2 = e.aim + Vector2(rng.randf_range(-90, 90), rng.randf_range(-60, 60))
 					var t = nearest_target(e.aim, a.team, 250.0)
 					if t: tgt = t.hit_center()
-					shoot(a, start, (tgt - start).normalized(), 1300.0, 14.0, 9.0 * a.power, Arts.Shape.NEEDLE, Color(0.8, 0.95, 1.0), 0.8, 1, {"homing": 1.0}, 30.0)
+					shoot(a, start, (tgt - start).normalized(), 1300.0, 14.0, 9.0 * a.power, Arts.Shape.SWORD, Color(0.8, 0.95, 1.0), 0.8, 1, {"homing": 1.0}, 30.0)
 		if e.t < e.dur:
 			keep.append(e)
 	emitters = keep
 
-## Bullet i of the bullet system hit actor t: damage, element/affix effects, chains, splits.
+# ------------------------------------------------------------------ domains (ink domain)
+func add_domain(a: Actor, pos: Vector2, r: float, dur: float) -> void:
+	var d := {"pos": pos, "r": r, "t": 0.0, "dur": dur, "team": a.team, "node": null}
+	if not headless:
+		var node := Sprite2D.new()
+		var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+		img.fill(Color.WHITE)
+		node.texture = ImageTexture.create_from_image(img)
+		node.scale = Vector2(r * 2.0, r * 2.0 / 1.45) / 4.0
+		node.position = pos
+		node.z_index = -30
+		var mat := ShaderMaterial.new()
+		mat.shader = load("res://shaders/domain.gdshader")
+		node.material = mat
+		add_child(node)
+		d.node = node
+	domains.append(d)
+	add_glyph(pos + Vector2(0, -120), "墨", Color(0.1, 0.1, 0.12))
+	message.emit("Ink Mountain Domain: allies +20% damage and double qi regeneration; enemies slowed, wards broken.", Color(0.85, 0.85, 0.9))
+
+func _step_domains(dt: float) -> void:
+	for a in actors:
+		a.domain_buff = false
+	var keep: Array = []
+	for d in domains:
+		d.t += dt
+		for a in actors:
+			if not a.alive():
+				continue
+			var off: Vector2 = a.position - d.pos
+			if Vector2(off.x, off.y * 1.45).length() > d.r:
+				continue
+			if a.team == d.team:
+				a.domain_buff = true
+			else:
+				a.slow_t = maxf(a.slow_t, 0.2)
+				if a.warding():
+					a.ward_held = false
+					a.state = "idle"
+		if d.node:
+			var k: float = clampf(minf(d.t / 0.6, (d.dur - d.t) / 0.8), 0.0, 1.0)
+			d.node.modulate.a = k
+		if d.t < d.dur:
+			keep.append(d)
+		elif d.node:
+			d.node.queue_free()
+	domains = keep
+
+# ------------------------------------------------------------------ hits
 func bullet_hit(i: int, t: Actor) -> void:
 	var m: Dictionary = bullets.meta[i]
-	var fx: Dictionary = m.get("fx", {})
+	var fx_d: Dictionary = m.get("fx", {})
 	var src = m.get("owner")
 	var p: Vector2 = bullets.pos[i]
 	var v: Vector2 = bullets.vel[i]
 	var from := p - (v.normalized() * 40.0 if v.length_squared() > 1.0 else (t.position - p).normalized() * 40.0)
-	var dealt := t.take_hit(bullets.dmg[i], from, m.get("knock", 50.0), fx, src)
+	var dealt := t.take_hit(bullets.dmg[i], from, m.get("knock", 50.0), fx_d, src)
 	if dealt <= 0.0:
 		return
 	if src and is_instance_valid(src) and src is Actor:
 		src.stats.dealt += dealt
-		if fx.has("lifesteal") and fx.lifesteal > 0.0: src.hp = minf(src.max_hp, src.hp + dealt * fx.lifesteal)
-		if fx.has("heal_on_hit"): src.hp = minf(src.max_hp, src.hp + fx.heal_on_hit)
-		if fx.has("qi_refund"): src.qi = minf(src.max_qi, src.qi + fx.qi_refund)
+		if src.team == 0:
+			src.add_charge(dealt * 0.25)
+			if src == player and t.team != 0:
+				last_target = t
+		if fx_d.has("lifesteal") and fx_d.lifesteal > 0.0:
+			src.hp = minf(src.max_hp, src.hp + dealt * fx_d.lifesteal)
+			add_text(src.hit_center() + Vector2(40, -70), "Reap +%d" % roundi(dealt * fx_d.lifesteal), Color(0.95, 0.4, 0.6), 18)
+		if fx_d.has("heal_on_hit"): src.hp = minf(src.max_hp, src.hp + fx_d.heal_on_hit)
+		if fx_d.has("qi_refund"): src.qi = minf(src.max_qi, src.qi + fx_d.qi_refund)
+		# calligraphy combo: 5th and 9th consecutive basic hits stamp a glyph with bonus damage
+		if m.get("basic", false) and src.team == 0 and t.alive():
+			src.combo_n += 1
+			src.combo_t = 2.5
+			if src.combo_n == 5 or src.combo_n == 9:
+				combo_glyphs += 1
+				var mult := 3.0 if src.combo_n == 5 else 5.0
+				add_glyph(t.hit_center() + Vector2(0, -20), "五" if src.combo_n == 5 else "九", Color(0.08, 0.07, 0.06))
+				t.take_hit(bullets.dmg[i] * mult, src.position, 160.0, {}, src)
+				if src.combo_n == 9:
+					src.combo_n = 0
 	if not headless:
-		self.fx.append({"type": "spark", "pos": p, "t": 0.0, "life": 0.15, "col": bullets.col[i]})
+		fx.append({"type": "spark", "pos": p, "t": 0.0, "life": 0.15, "col": bullets.col[i]})
 	if m.get("child", false):
 		return
 	var team: int = bullets.team[i]
-	if fx.has("explode"):
-		bullets.spawn(p, Vector2.ZERO, fx.explode, bullets.dmg[i] * 0.6, team, Arts.Shape.ORB, bullets.col[i], 0.12, -1,
-			{"fx": {"burn": fx.get("burn", 0.0)}, "owner": src, "child": true, "hit": {t: true}})
-	if int(fx.get("chain", 0)) > 0:
+	if fx_d.has("explode"):
+		bullets.spawn(p, Vector2.ZERO, fx_d.explode, bullets.dmg[i] * 0.6, team, Arts.Shape.ORB, bullets.col[i], 0.12, -1,
+			{"fx": {"burn": fx_d.get("burn", 0.0)}, "owner": src, "child": true, "hit": {t: true}})
+	if int(fx_d.get("chain", 0)) > 0:
 		var hit := {t: true}
 		var cur := t
-		for c in int(fx.chain):
+		for c in int(fx_d.chain):
 			var nxt = _nearest_other(cur.position, team, hit, 320.0)
 			if nxt == null:
 				break
 			hit[nxt] = true
-			var cfx := fx.duplicate()
+			var cfx := fx_d.duplicate()
 			cfx.erase("chain")
 			nxt.take_hit(bullets.dmg[i] * 0.6, cur.position, 30.0, cfx, src)
 			if not headless:
-				self.fx.append({"type": "arc", "a": cur.hit_center(), "b": nxt.hit_center(), "t": 0.0, "life": 0.15})
+				fx.append({"type": "arc", "a": cur.hit_center(), "b": nxt.hit_center(), "t": 0.0, "life": 0.15})
 			cur = nxt
-	if int(fx.get("split", 0)) > 0:
-		for k in int(fx.split):
-			var d := Vector2.RIGHT.rotated(TAU * k / fx.split + v.angle())
+	if int(fx_d.get("split", 0)) > 0:
+		for k in int(fx_d.split):
+			var d := Vector2.RIGHT.rotated(TAU * k / fx_d.split + v.angle())
 			bullets.spawn(p + d * 30.0, d * 600.0, bullets.radius[i] * 0.6, bullets.dmg[i] * 0.4, team, bullets.shape[i], bullets.col[i], 0.35, 1,
 				{"fx": {}, "owner": src, "child": true, "hit": {t: true}, "knock": 20.0})
-	if int(fx.get("bounce", 0)) > 0:
+	if int(fx_d.get("bounce", 0)) > 0:
 		var nb = _nearest_other(t.position, team, {t: true}, 450.0)
 		if nb:
 			var d2: Vector2 = (nb.hit_center() - t.hit_center()).normalized()
-			var cfx2 := fx.duplicate()
-			cfx2.bounce = int(fx.bounce) - 1
+			var cfx2 := fx_d.duplicate()
+			cfx2.bounce = int(fx_d.bounce) - 1
 			bullets.spawn(t.hit_center() + d2 * (t.radius + 10.0), d2 * maxf(600.0, v.length()), bullets.radius[i], bullets.dmg[i] * 0.8, team,
 				bullets.shape[i], bullets.col[i], 0.6, 1, {"fx": cfx2, "owner": src, "hit": {t: true}, "knock": 30.0})
 
@@ -653,26 +977,56 @@ func _nearest_other(from: Vector2, team: int, exclude: Dictionary, maxd: float):
 
 func on_death(a: Actor) -> void:
 	if a.team == 0:
+		_on_party_fall(a)
 		return
-	# pack aggro + loot (free collection: manuals with rolled affixes)
 	var type: String = a.get_meta("type", "")
-	var chance: float = {"wolf": 0.3, "wolf_alpha": 1.0, "rogue": 1.0, "caster": 1.0, "elder": 1.0, "rival": 1.0}.get(type, 0.3)
+	if type != "cub":
+		message.emit("%s defeated." % a.fname, Color(1, 0.85, 0.6))
+	var chance: float = {"wolf": 0.3, "wolf_alpha": 1.0, "rogue": 1.0, "caster": 1.0, "elder": 1.0, "rival": 1.0, "wolf_king": 1.0}.get(type, 0.0)
 	if rng.randf() < chance:
-		var grade: String = {"wolf": "mortal", "wolf_alpha": "spirit", "rogue": "spirit", "caster": "earth", "elder": "heaven", "rival": "earth"}.get(type, "mortal")
+		var grade: String = {"wolf": "mortal", "wolf_alpha": "spirit", "rogue": "spirit", "caster": "earth", "elder": "heaven", "rival": "earth", "wolf_king": "heaven"}.get(type, "mortal")
 		var forms := ["sword", "saber", "spear", "fist", "palm", "finger"]
 		var art := {"form": forms[rng.randi_range(0, forms.size() - 1)], "grade": grade, "affixes": Affixes.roll(grade, rng), "mastery": 5}
-		art["name"] = Arts.manual_name(art.form, grade, player.element)
+		art["name"] = Arts.manual_name(art.form, grade, hero.element)
 		loot.append({"pos": a.position + Vector2(rng.randf_range(-30, 30), rng.randf_range(-20, 20)), "art": art, "t": 0.0})
-	if type == "elder" or type == "rival":
+	if a == boss:
 		bullets.clear_team(1)
 		emitters.clear()
+		for x in actors:
+			if x.kind == "swarm" and x.alive():
+				x.hp = 0.0
+				x._enter("dead")
+
+## Party member fell. The hero falling ends the fight: companions try to flee with you (design rule).
+func _on_party_fall(a: Actor) -> void:
+	if a.kind == "summon":
+		return
+	if not a.hero:
+		message.emit("%s has fallen and is out of the fight." % a.fname, Color(1, 0.6, 0.5))
+		if a == player:
+			_set_controlled(hero)
+		return
+	var helpers := party.filter(func(m): return m.alive() and m != hero)
+	if helpers.is_empty():
+		message.emit("You have fallen.", Color(1, 0.4, 0.35))
+		_finish("defeat")
+		return
+	var best := 0.0
+	for h in helpers:
+		best = maxf(best, flee_chance(h))
+	if rng.randf() < best:
+		message.emit("You fall — your companions carry you out (%d%% escape).\nBadly wounded: on hard lifespan this costs years of life." % roundi(best * 100), Color(0.9, 0.85, 0.6))
+		_finish("rescued")
+	else:
+		message.emit("You fall — your companions fail to escape (%d%%).\nThe enemy will decide your fate: death, capture or robbery." % roundi(best * 100), Color(1, 0.45, 0.4))
+		_finish("captured")
 
 func _step_loot(dt: float) -> void:
 	var keep: Array = []
 	for l in loot:
 		l.t += dt
-		if l.pos.distance_to(player.position) < 60.0 and player.alive():
-			player.manuals.append(l.art)
+		if l.pos.distance_to(player.position) < 70.0 and player.alive():
+			hero.manuals.append(l.art)
 			var txt := "Obtained: %s\n%s" % [l.art.name, Affixes.describe(l.art.affixes, l.art.mastery)]
 			message.emit(txt, Affixes.GRADE_COL[l.art.grade])
 			add_text(player.hit_center() + Vector2(0, -120), l.art.name, Affixes.GRADE_COL[l.art.grade], 22)
@@ -684,7 +1038,12 @@ func _step_loot(dt: float) -> void:
 func add_text(pos: Vector2, text: String, col: Color, size := 22) -> void:
 	if headless:
 		return
-	fx.append({"type": "text", "pos": pos, "text": text, "col": col, "t": 0.0, "life": 0.8, "size": size})
+	fx.append({"type": "text", "pos": pos, "text": text, "col": col, "t": 0.0, "life": 0.9, "size": size})
+
+func add_glyph(pos: Vector2, ch: String, col: Color) -> void:
+	if headless:
+		return
+	fx.append({"type": "glyph", "pos": pos, "ch": ch, "col": col, "t": 0.0, "life": 1.1})
 
 func add_afterimage(a: Actor) -> void:
 	if headless:
@@ -708,20 +1067,29 @@ func _step_fx(dt: float) -> void:
 
 class FxLayer extends Node2D:
 	var world
+	var brush: Font
+
+	func _ready() -> void:
+		brush = load("res://fonts/MaShanZheng-Regular.ttf")
 
 	func _draw() -> void:
 		var font := ThemeDB.fallback_font
 		var w = world
-		# loot
 		for l in w.loot:
 			var c: Color = Affixes.GRADE_COL[l.art.grade]
 			var bob := sin(l.t * 3.0) * 6.0
 			draw_circle(l.pos + Vector2(0, -20 + bob), 22.0, Color(c, 0.25))
 			draw_rect(Rect2(l.pos + Vector2(-12, -34 + bob), Vector2(24, 28)), Color(0.9, 0.85, 0.7))
 			draw_rect(Rect2(l.pos + Vector2(-12, -34 + bob), Vector2(24, 28)), c, false, 3.0)
-		# lightning flash on bolt strikes (bullets with "bolt" meta that are active)
 		var b: BulletSystem = w.bullets
 		for i in b.count:
+			if b.delay[i] <= 0.0 and b.meta[i].get("telegraph", false) and not b.meta[i].get("bolt", false):
+				var k: float = clampf(b.life[i] / 0.14, 0, 1)
+				draw_set_transform(b.pos[i], 0, Vector2(1, 0.7))
+				draw_circle(Vector2.ZERO, b.radius[i], Color(b.col[i], 0.3 * k))
+				draw_arc(Vector2.ZERO, b.radius[i] * (1.15 - 0.15 * k), 0, TAU, 40, Color(1, 1, 1, 0.8 * k), 5.0)
+				draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+				continue
 			if b.delay[i] <= 0.0 and b.meta[i].get("bolt", false):
 				var x: float = b.pos[i].x
 				var top: float = b.pos[i].y - 520.0
@@ -741,11 +1109,20 @@ class FxLayer extends Node2D:
 			match e.type:
 				"text":
 					draw_string(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, Color(e.col, a))
+					draw_string_outline(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, 3, Color(0, 0, 0, 0.35 * a))
 				"spark":
 					draw_circle(e.pos, 10.0 + 26.0 * (1.0 - a), Color(e.col, 0.5 * a))
 				"arc":
 					draw_line(e.a, e.b, Color(0.8, 0.8, 1.0, a), 4.0)
 				"after":
-					draw_set_transform(e.pos, 0, Vector2(1, 1))
-					draw_rect(Rect2(-e.r, -e.h, e.r * 2, e.h), Color(0.6, 0.85, 1.0, 0.22 * a))
+					draw_rect(Rect2(e.pos.x - e.r, e.pos.y - e.h, e.r * 2, e.h), Color(0.6, 0.85, 1.0, 0.22 * a))
+				"glyph":
+					# gold brush smear behind a big ink character, stamped in then fading
+					var k: float = clampf(e.t / 0.12, 0, 1)
+					var sc: float = lerpf(1.8, 1.0, k)
+					var size := int(150 * sc)
+					var alpha: float = clampf((e.life - e.t) / 0.35, 0, 1)
+					draw_set_transform(e.pos, -0.25, Vector2(1.0, 0.55))
+					draw_rect(Rect2(-110, -40, 220, 80), Color(0.95, 0.75, 0.2, 0.55 * alpha))
 					draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+					draw_string(brush, e.pos + Vector2(-size * 0.5, size * 0.35), e.ch, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(e.col, alpha))

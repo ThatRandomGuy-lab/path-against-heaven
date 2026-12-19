@@ -5,7 +5,7 @@ extends Node2D
 ## strikes (delay + telegraph), mines (delay + burst). Target: 2,000+ live bullets at 60 fps.
 
 const MAX := 6000
-const SHAPES := 3   # Arts.Shape: ORB, CRESCENT, NEEDLE
+const SHAPES := 4   # Arts.Shape: ORB, CRESCENT, NEEDLE, SWORD
 
 var world   # CombatWorld (untyped: avoids a cyclic class reference)
 var count := 0
@@ -37,7 +37,7 @@ func _init() -> void:
 	meta.resize(MAX)
 
 func setup_render() -> void:
-	_textures = [_tex_orb(), _tex_crescent(), _tex_needle()]
+	_textures = [_tex_orb(), _tex_crescent(), _tex_needle(), _tex_sword()]
 	for t in 2:
 		var row: Array = []
 		for s in SHAPES:
@@ -155,10 +155,13 @@ func step(dt: float) -> void:
 		_update_render()
 
 func _update_render() -> void:
-	var counts := [[0, 0, 0], [0, 0, 0]]
+	var counts := [[0, 0, 0, 0], [0, 0, 0, 0]]
 	for i in count:
-		if delay[i] > 0.0:
+		var held := delay[i] > 0.0
+		if held and not meta[i].get("show", false):
 			continue
+		if not held and meta[i].get("telegraph", false):
+			continue   # area strikes are drawn as impact rings by the FX layer
 		var t := 0 if team[i] == 0 else 1
 		var s := int(shape[i])
 		var mmi: MultiMeshInstance2D = _mm[t][s]
@@ -167,6 +170,8 @@ func _update_render() -> void:
 		var size := Vector2(r * 2.6, r * 2.6)
 		if s == Arts.Shape.NEEDLE:
 			size = Vector2(maxf(r * 6.0, 40.0), r * 2.2)
+		elif s == Arts.Shape.SWORD:
+			size = Vector2(maxf(r * 7.0, 70.0), maxf(r * 1.6, 16.0))
 		elif s == Arts.Shape.CRESCENT:
 			size = Vector2(r * 1.6, r * 3.0)
 		var ang: float = vel[i].angle() if vel[i].length_squared() > 1.0 else meta[i].get("angle", 0.0)
@@ -174,6 +179,8 @@ func _update_render() -> void:
 		var c := col[i]
 		if t == 0:
 			c.a = 0.7
+		if held:
+			c.a *= 0.55   # summoned weapons hang in the air before they fly
 		mmi.multimesh.set_instance_color(n, c)
 		counts[t][s] = n + 1
 	for t in 2:
@@ -191,6 +198,28 @@ func _draw() -> void:
 			draw_arc(pos[i], radius[i] * k, 0, TAU, 40, Color(c, 0.5), 2.0)
 
 # ------------------------------------------------------------------ procedural textures
+func _tex_sword() -> ImageTexture:
+	# a jian pointing +x: tapered blade, crossguard, short hilt. R = bright core, G = dark outline.
+	var im := Image.create(128, 24, false, Image.FORMAT_RGBA8)
+	for y in 24:
+		for x in 128:
+			var fy := absf(y - 11.5)
+			var a := 0.0
+			var core := 0.0
+			var rim := 0.0
+			if x >= 30 and x < 126:                     # blade
+				var half := lerpf(4.2, 0.6, pow((x - 30) / 96.0, 1.6))
+				if fy <= half + 1.0:
+					a = 1.0
+					core = clampf(1.0 - fy / maxf(half, 0.6), 0, 1)
+					rim = 1.0 if fy > half else 0.0
+			elif x >= 24 and x < 30:                    # crossguard
+				if fy <= 9.0: a = 1.0; rim = 0.5
+			elif x >= 4 and x < 24:                     # hilt
+				if fy <= 2.5: a = 1.0; rim = 0.7
+			im.set_pixel(x, y, Color(core, rim, 0, a))
+	return ImageTexture.create_from_image(im)
+
 func _tex_orb() -> ImageTexture:
 	var im := Image.create(64, 64, false, Image.FORMAT_RGBA8)
 	for y in 64:

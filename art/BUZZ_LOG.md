@@ -35,3 +35,10 @@
 | 2026-12-19 16:36 | batch0c_env | ENV-BS-rocks | 2.0 | succeeded |
 | 2026-12-19 16:37 | batch0c_env | ENV-BS-rock-single | 2.0 | succeeded |
 | 2026-12-19 16:37 | batch0c_env | ENV-BS-rock-pair | 2.0 | succeeded |
+| 2026-12-19 16:50 | batch0d_ink | INK-tex-earth | 2.0 | succeeded |
+| 2026-12-19 16:50 | batch0d_ink | INK-tex-grass | 2.0 | succeeded |
+| 2026-12-19 16:51 | batch0d_ink | INK-rock | 2.0 | succeeded |
+| 2026-12-19 16:51 | batch0d_ink | INK-bamboo | 2.0 | succeeded |
+| 2026-12-19 16:51 | batch0d_ink | INK-tree | 2.0 | succeeded |
+| 2026-12-19 16:53 | batch0d_ink | INK-rock-solo | 2.0 | succeeded |
+| 2026-12-19 16:53 | batch0d_ink | INK-tree-solo | 2.0 | succeeded |

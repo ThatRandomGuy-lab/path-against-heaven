@@ -4,7 +4,7 @@ extends RefCounted
 ## Every attack — including melee slashes — is a short-lived bullet, so one bullet engine handles all.
 ## Numbers are first-pass; the balance bot tunes them in M1.
 
-enum Shape { ORB, CRESCENT, NEEDLE }
+enum Shape { ORB, CRESCENT, NEEDLE, SWORD }
 
 const FORMS := {
 	# interval: seconds between basic shots; melee forms have short life and pierce everything
@@ -31,21 +31,30 @@ const ELEMENTS := {
 
 const SPELL_EXTRA := {"fire": {"explode": 80.0}, "earth": {"radius_mult": 1.4}, "water": {"pierce": 2}}
 
-## Techniques. slot = where it can be equipped (ult, move, skill, enemy). qi/ds cost, cd seconds.
+## Techniques. slot: skill (RMB/Q/E), divine (R, charge-based), mystic (F, Foundation+), move (Space), enemy.
 const TECH := {
-	"thunder":     {"name": "Nine Heavens Thunder", "short": "Thunder", "slot": "ult",   "qi": 60, "ds": 0,  "cd": 18.0, "range": 900.0, "cast": 0.5},
-	"sword_storm": {"name": "Ten Thousand Swords",  "short": "Storm",   "slot": "ult",   "qi": 60, "ds": 0,  "cd": 20.0, "range": 700.0, "cast": 0.6},
-	"cloud_step":  {"name": "Cloud Step",           "short": "Step",    "slot": "move",  "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
-	"blink":       {"name": "Shadow Blink",         "short": "Blink",   "slot": "move",  "qi": 6,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
-	"fan":         {"name": "Sword Qi Fan",         "short": "Fan",     "slot": "skill", "qi": 14, "ds": 0,  "cd": 3.5,  "range": 650.0, "cast": 0.2},
-	"sword_rain":  {"name": "Falling Sword Rain",   "short": "Rain",    "slot": "skill", "qi": 22, "ds": 0,  "cd": 6.0,  "range": 650.0, "cast": 0.3},
-	"frost_ring":  {"name": "Frost Lotus Ring",     "short": "Frost",   "slot": "skill", "qi": 20, "ds": 0,  "cd": 7.0,  "range": 320.0, "cast": 0.3},
-	"spike":       {"name": "Divine Sense Spike",   "short": "Spike",   "slot": "skill", "qi": 8,  "ds": 10, "cd": 8.0,  "range": 900.0, "cast": 0.2},
-	"qi_barrier":  {"name": "Qi Barrier",           "short": "Barrier", "slot": "skill", "qi": 28, "ds": 0,  "cd": 12.0, "range": 0.0,   "cast": 0.2},
-	"heal":        {"name": "Restore Vitality",     "short": "Heal",    "slot": "skill", "qi": 32, "ds": 0,  "cd": 15.0, "range": 0.0,   "cast": 0.3},
-	"swords":      {"name": "Flying Swords",        "short": "Swords",  "slot": "swords","qi": 0,  "ds": 5,  "cd": 4.0,  "range": 900.0, "cast": 0.0},
-	# enemy techniques
+	# --- skills (RMB / Q / E) ---
+	"fan":          {"name": "Sword Qi Fan",            "short": "Fan",     "slot": "skill",  "qi": 14, "ds": 0,  "cd": 3.5,  "range": 650.0, "cast": 0.2},
+	"sword_rain":   {"name": "Falling Sword Rain",      "short": "Rain",    "slot": "skill",  "qi": 22, "ds": 0,  "cd": 6.0,  "range": 650.0, "cast": 0.3},
+	"frost_ring":   {"name": "Frost Lotus Ring",        "short": "Frost",   "slot": "skill",  "qi": 20, "ds": 0,  "cd": 7.0,  "range": 320.0, "cast": 0.3},
+	"spike":        {"name": "Divine Sense Spike",      "short": "Spike",   "slot": "skill",  "qi": 8,  "ds": 10, "cd": 8.0,  "range": 900.0, "cast": 0.2},
+	"qi_barrier":   {"name": "Qi Barrier",              "short": "Barrier", "slot": "skill",  "qi": 28, "ds": 0,  "cd": 12.0, "range": 0.0,   "cast": 0.2},
+	"heal":         {"name": "Restore Vitality",        "short": "Heal",    "slot": "skill",  "qi": 32, "ds": 0,  "cd": 15.0, "range": 0.0,   "cast": 0.3},
+	"swords":       {"name": "Flying Swords",           "short": "Swords",  "slot": "skill",  "qi": 0,  "ds": 5,  "cd": 4.0,  "range": 900.0, "cast": 0.0},
+	"sword_wall":   {"name": "Myriad Blade Screen",     "short": "Screen",  "slot": "skill",  "qi": 24, "ds": 0,  "cd": 7.0,  "range": 700.0, "cast": 0.3},
+	"summon_beast": {"name": "Spirit Wolf Summoning",   "short": "Summon",  "slot": "skill",  "qi": 30, "ds": 0,  "cd": 18.0, "range": 900.0, "cast": 0.4},
+	# --- divine arts (R): no cooldown, need a full charge ---
+	"thunder":      {"name": "Nine Heavens Thunder",    "short": "Thunder", "slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 900.0, "cast": 0.5},
+	"sword_storm":  {"name": "Ten Thousand Swords",     "short": "Storm",   "slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 700.0, "cast": 0.6},
+	"spear_halo":   {"name": "Sunburst Spear Array",    "short": "Sunburst","slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 800.0, "cast": 0.3},
+	# --- mystical abilities (F, Foundation Establishment+) ---
+	"ink_domain":   {"name": "Ink Mountain Domain",     "short": "Domain",  "slot": "mystic", "qi": 30, "ds": 0,  "cd": 30.0, "range": 0.0,   "cast": 0.5},
+	# --- movement arts (Space) ---
+	"cloud_step":   {"name": "Cloud Step",              "short": "Step",    "slot": "move",   "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
+	"blink":        {"name": "Shadow Blink",            "short": "Blink",   "slot": "move",   "qi": 6,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
+	# --- enemy techniques ---
 	"bite":        {"name": "Bite",        "slot": "enemy", "cd": 1.1, "range": 110.0, "cast": 0.25},
+	"nip":         {"name": "Nip",         "slot": "enemy", "cd": 0.9, "range": 70.0,  "cast": 0.15},
 	"pounce":      {"name": "Pounce",      "slot": "enemy", "cd": 4.5, "range": 420.0, "cast": 0.35},
 	"howl":        {"name": "Moon Howl",   "slot": "enemy", "cd": 12.0, "range": 600.0, "cast": 0.5},
 	"fan3":        {"name": "Flame Fan",   "slot": "enemy", "cd": 3.0, "range": 600.0, "cast": 0.35},
@@ -56,7 +65,21 @@ const TECH := {
 	"spiral":      {"name": "Blood Lotus Spiral", "slot": "enemy", "cd": 7.0, "range": 1100.0, "cast": 0.6},
 	"ring16":      {"name": "Crimson Bloom", "slot": "enemy", "cd": 2.2, "range": 1100.0, "cast": 0.3},
 	"slam":        {"name": "Corpse Palm", "slot": "enemy", "cd": 5.0, "range": 900.0, "cast": 0.3},
+	"stomp":       {"name": "Earthshaker Stomp", "slot": "enemy", "cd": 6.0, "range": 330.0, "cast": 0.9},
+	"sweep":       {"name": "Moon Claw Sweep",   "slot": "enemy", "cd": 3.5, "range": 300.0, "cast": 0.6},
+	"howl_wave":   {"name": "Silver Howl",       "slot": "enemy", "cd": 5.0, "range": 1000.0, "cast": 0.5},
+	"summon_cubs": {"name": "Call of the Pack",  "slot": "enemy", "cd": 14.0, "range": 1200.0, "cast": 0.8},
+	"moon_spiral": {"name": "Moonfall Spiral",   "slot": "enemy", "cd": 9.0, "range": 1200.0, "cast": 0.6},
 }
+
+## Quick items (1-5). Prototype stock; the real inventory comes in M1.
+const ITEMS := [
+	{"id": "pill_vitality", "name": "Vitality Pill",       "short": "Vitality", "count": 3},
+	{"id": "pill_qi",       "name": "Qi Gathering Pill",   "short": "Qi Pill",  "count": 3},
+	{"id": "tal_edge",      "name": "Sharp Edge Talisman", "short": "Edge",     "count": 2},
+	{"id": "tal_bind",      "name": "Binding Talisman",    "short": "Binding",  "count": 2},
+	{"id": "tal_meteor",    "name": "Meteor Talisman",     "short": "Meteor",   "count": 2},
+]
 
 static func tech(id: String) -> Dictionary:
 	return TECH.get(id, {})

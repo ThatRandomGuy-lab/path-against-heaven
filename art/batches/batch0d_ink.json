@@ -1,0 +1,76 @@
+{
+ "batch": "batch0d_ink",
+ "buzz_cap": 15,
+ "jobs": [
+  {
+   "id": "INK-tex-earth",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 51001,
+   "prompt": "seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, pale dry earth ground with faint cracks and tiny pebbles, monochrome grey ink with a faint green-ochre wash, soft brush strokes, flat even lighting, uniform detail",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped, objects",
+   "mature": false
+  },
+  {
+   "id": "INK-tex-grass",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 51002,
+   "prompt": "seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, short wild grass tufts scattered on pale ground, monochrome grey ink with a faint green-ochre wash, soft brush strokes, flat even lighting, uniform detail",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped, objects",
+   "mature": false
+  },
+  {
+   "id": "INK-rock",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 52001,
+   "prompt": "game asset, one craggy grey rock with a few grass tufts at its base, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "INK-bamboo",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 52002,
+   "prompt": "game asset, one small cluster of green bamboo stalks with leaves, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "INK-tree",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 52003,
+   "prompt": "game asset, one old pine tree with a dark ink trunk and soft green needle clouds, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "INK-rock-solo",
+   "size": "square",
+   "env": true,
+   "mature": false,
+   "quantity": 2,
+   "seed": 52101,
+   "prompt": "game asset, one small craggy grey boulder with two grass tufts, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, isolated single object centered on a plain white background, lots of empty white space around it, no landscape",
+   "neg_extra": ", photo, 3d render, landscape, mountains, scenery, river, clouds, horizon, sky, frame, border, cropped, multiple objects"
+  },
+  {
+   "id": "INK-tree-solo",
+   "size": "portrait",
+   "env": true,
+   "mature": false,
+   "quantity": 2,
+   "seed": 52102,
+   "prompt": "game asset, one small old pine tree with a dark ink trunk and soft green needle clouds, roots visible, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, isolated single object centered on a plain white background, lots of empty white space around it, no landscape",
+   "neg_extra": ", photo, 3d render, landscape, mountains, scenery, river, clouds, horizon, sky, frame, border, cropped, multiple objects"
+  }
+ ]
+}

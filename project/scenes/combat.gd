@@ -9,7 +9,7 @@ var result_box: HBoxContainer
 
 func _ready() -> void:
 	Controls.ensure()
-	var opts: Dictionary = get_tree().root.get_meta("combat_opts", {"mode": "map", "element": "fire", "form": "sword"}).duplicate()
+	var opts: Dictionary = get_tree().root.get_meta("combat_opts", {"mode": "map", "element": "fire", "form": "sword", "companions": 2, "realm": "fe"}).duplicate()
 	opts["seed"] = int(Time.get_ticks_msec()) % 100000
 	world = CombatWorld.new()
 	add_child(world)

@@ -128,5 +128,31 @@
   "radius": 75,
   "solid": true,
   "decal": false
+ },
+ "bamboo": {
+  "size": [
+   287,
+   420
+  ],
+  "anchor": [
+   143.5,
+   420
+  ],
+  "radius": 30,
+  "solid": true,
+  "decal": false
+ },
+ "ink_rock": {
+  "size": [
+   321,
+   200
+  ],
+  "anchor": [
+   160.5,
+   200
+  ],
+  "radius": 80,
+  "solid": true,
+  "decal": false
  }
 }

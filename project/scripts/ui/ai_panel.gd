@@ -36,7 +36,7 @@ func _rebuild() -> void:
 	for c in _box.get_children():
 		c.queue_free()
 	var br := world.player_brain
-	_box.add_child(Ui.label("Auto-battle settings  (Tab toggles auto-battle; it is OFF unless you turn it on)", 30))
+	_box.add_child(Ui.label("Auto-battle settings  (T toggles auto-battle; it is OFF unless you turn it on)", 30))
 	var row := HBoxContainer.new()
 	for pr in ["aggressive", "balanced", "defensive", "conserve"]:
 		row.add_child(Ui.button(pr.capitalize(), func(): br.preset = pr; _rebuild(), br.preset == pr))
@@ -78,11 +78,12 @@ func _cycle(arr: Array, cur):
 func _action_label(a: String) -> String:
 	var p := world.player
 	match a:
-		"ult": return "Ultimate: " + Arts.tech(p.loadout().get("ult", "")).get("name", "-")
-		"swords": return "Flying swords"
 		"dodge": return "Movement art (dodge)"
+		"ward": return "Raise ward (Shift)"
 		"retreat": return "Retreat"
 		"basic": return "Basic art"
-	if a.begins_with("slot"):
-		return "Slot %s: %s" % [a.substr(4), Arts.tech(p.slot_id(int(a.substr(4)) - 1)).get("name", "-")]
+		"item0": return "Use quick item 1 (%s)" % (p.items[0].name if p.items.size() > 0 else "-")
+	var keys := {"t0": "RMB", "t1": "Q", "t2": "E", "divine": "R", "mystic": "F"}
+	if keys.has(a):
+		return "%s: %s" % [keys[a], Arts.tech(p.slot_tech(a)).get("name", "-")]
 	return a

@@ -1,95 +1,250 @@
 class_name CombatHud
 extends Control
-## Combat v2 HUD: bars, skill bar (LMB/RMB/Space/1-4/R) with cooldowns and AUTO marks,
-## boss bar, loot log, mode line, FPS + bullet counter.
+## Duel-layout HUD everywhere (combat v2.1):
+## top-left you (name, realm, Vitality + Shield, Qi, status icons) · top-right target/boss ·
+## top-centre fight title + timer · bottom-centre skill bar · bottom-left quick items + companion commands ·
+## bottom-right Run (flee chance) + loot/kill feed · flee arrows at arena edges.
 
 var world: CombatWorld
-var log_lines: Array = []        # [{text, col, t}]
+var log_lines: Array = []
+var brush: Font
 
-const CAT_COL := {"ult": Color(1.0, 0.8, 0.3), "move": Color(0.6, 1.0, 0.7), "skill": Color(0.55, 0.8, 1.0), "swords": Color(0.75, 0.95, 1.0)}
+const INK := Color(0.12, 0.11, 0.1, 0.82)
+const GOLD := Color(0.85, 0.7, 0.4)
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	brush = load("res://fonts/MaShanZheng-Regular.ttf")
 
 func push_log(text: String, col: Color) -> void:
 	log_lines.append({"text": text, "col": col, "t": 0.0})
-	if log_lines.size() > 4:
+	if log_lines.size() > 5:
 		log_lines.pop_front()
 
 func _process(dt: float) -> void:
 	for l in log_lines:
 		l.t += dt
-	log_lines = log_lines.filter(func(l): return l.t < 9.0)
+	log_lines = log_lines.filter(func(l): return l.t < 10.0)
 	queue_redraw()
 
-func _bar(pos: Vector2, w: float, h: float, frac: float, col: Color, label: String) -> void:
-	draw_rect(Rect2(pos, Vector2(w, h)), Color(0, 0, 0, 0.55))
-	draw_rect(Rect2(pos + Vector2(2, 2), Vector2((w - 4) * clampf(frac, 0, 1), h - 4)), col)
-	draw_string(ThemeDB.fallback_font, pos + Vector2(8, h - 5), label, HORIZONTAL_ALIGNMENT_LEFT, w, 18, Color(1, 1, 1, 0.95))
+func _font() -> Font:
+	return ThemeDB.fallback_font
+
+func _bar(pos: Vector2, w: float, h: float, frac: float, col: Color, right := false, shield_frac := 0.0) -> void:
+	# ornamented bar: dark ink frame with gold tips
+	draw_rect(Rect2(pos - Vector2(3, 3), Vector2(w + 6, h + 6)), Color(0.05, 0.05, 0.05, 0.85))
+	draw_rect(Rect2(pos, Vector2(w, h)), Color(0.18, 0.05, 0.05, 0.9))
+	var fw := w * clampf(frac, 0, 1)
+	draw_rect(Rect2(pos + Vector2(w - fw if right else 0.0, 0), Vector2(fw, h)), col)
+	if shield_frac > 0.0:
+		var sw := w * clampf(shield_frac, 0, 1)
+		draw_rect(Rect2(pos + Vector2(w - sw if right else 0.0, 0), Vector2(sw, h * 0.35)), Color(0.95, 0.95, 1.0, 0.9))
+	for x in [pos.x - 10, pos.x + w + 10]:
+		draw_colored_polygon(PackedVector2Array([Vector2(x, pos.y + h / 2 - 8), Vector2(x + 6, pos.y + h / 2), Vector2(x, pos.y + h / 2 + 8), Vector2(x - 6, pos.y + h / 2)]), GOLD)
+
+func _icons(pos: Vector2, a: Actor, right := false) -> void:
+	var list: Array = []
+	if a.buff_t > 0.0: list.append(["↑", Color(0.95, 0.6, 0.2), ""])
+	if a.domain_buff: list.append(["墨", Color(0.3, 0.3, 0.35), ""])
+	if a.shield > 0.0: list.append(["盾", Color(0.6, 0.85, 1.0), ""])
+	if a.burn_t > 0.0: list.append(["火", Color(1, 0.45, 0.15), ""])
+	if a.chill > 0: list.append(["冰", Color(0.6, 0.9, 1.0), str(a.chill)])
+	if a.slow_t > 0.0: list.append(["缓", Color(0.4, 0.6, 1.0), ""])
+	if a.poison_t > 0.0: list.append(["毒", Color(0.4, 0.9, 0.3), ""])
+	if a.armor_break_t > 0.0: list.append(["破", Color(0.9, 0.85, 0.6), ""])
+	if a.stun_t > 0.0 or a.freeze_t > 0.0: list.append(["晕", Color(1, 1, 0.4), ""])
+	if a.root_t > 0.0: list.append(["缚", Color(0.8, 0.6, 0.3), ""])
+	for i in list.size():
+		var c := pos + Vector2((-i if right else i) * 34.0, 0)
+		draw_circle(c, 14, Color(0.06, 0.06, 0.06, 0.85))
+		draw_arc(c, 14, 0, TAU, 24, list[i][1], 2.0)
+		draw_string(brush, c + Vector2(-10, 8), list[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, list[i][1])
+		if list[i][2] != "":
+			draw_string(_font(), c + Vector2(6, 16), list[i][2], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
 
 func _draw() -> void:
 	if world == null or world.player == null:
 		return
 	var p := world.player
-	var font := ThemeDB.fallback_font
-	_bar(Vector2(24, 20), 460, 28, p.hp / p.max_hp, Color(0.8, 0.2, 0.2), "HP %d / %d" % [p.hp, p.max_hp] if p.max_hp < 1e8 else "HP ∞")
-	_bar(Vector2(24, 52), 380, 20, p.qi / p.max_qi, Color(0.3, 0.6, 1.0), "Qi %d" % p.qi)
-	_bar(Vector2(24, 76), 300, 16, p.ds / p.max_ds, Color(0.7, 0.5, 1.0), "Divine sense %d" % p.ds)
-	if p.shield > 0.0:
-		draw_string(font, Vector2(500, 42), "Barrier %d" % p.shield, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(0.6, 0.9, 1))
-	var art: Dictionary = p.loadout().get("basic", {})
-	var mode_txt := "AUTO-BATTLE (Tab)" if world.player_auto else "Manual (Tab: auto-battle)"
-	draw_string(font, Vector2(24, 118), "%s    Loadout %d/3 (Q)    %s %s" % [mode_txt, p.loadout_idx + 1,
-		Arts.ELEMENTS[p.element].name, Arts.FORMS[art.get("form", "spell")].name], HORIZONTAL_ALIGNMENT_LEFT, -1, 20,
-		Color(1, 0.9, 0.5) if world.player_auto else Color(0.9, 0.9, 0.9))
-	draw_string(font, Vector2(24, 142), "L: loadout & auto toggles   Esc: AI settings", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, 0.55))
-	# skill bar
+	var f := _font()
+	# ---- top-left: you
+	draw_string(brush, Vector2(28, 52), p.fname, HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color(0.96, 0.94, 0.88))
+	draw_string(f, Vector2(28 + _w(p.fname, 40) + 16, 48), p.realm_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.85, 0.82, 0.75, 0.8))
+	var hpmax := p.max_hp if p.max_hp < 1e8 else 1.0
+	_bar(Vector2(46, 66), 400, 18, p.hp / p.max_hp, Color(0.78, 0.1, 0.1), false, p.shield / hpmax)
+	draw_string(f, Vector2(54, 81), ("%d / %d" % [p.hp, p.max_hp]) + (("   Shield %d" % p.shield) if p.shield > 0 else "") if p.max_hp < 1e8 else "∞", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+	_bar(Vector2(46, 92), 300, 10, p.qi / p.max_qi, Color(0.2, 0.7, 0.75))
+	draw_string(f, Vector2(54, 102), "%d / %d" % [p.qi, p.max_qi], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
+	_icons(Vector2(46, 128), p)
+	if world.player_auto:
+		draw_string(f, Vector2(28, 168), "AUTO-BATTLE (T)", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.85, 0.4))
+	# ---- top-right: target / boss
+	var t = world.hud_target()
+	if t:
+		var nm: String = t.fname
+		draw_string(brush, Vector2(1892 - _w(nm, 40), 52), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color(0.96, 0.94, 0.88))
+		var rl: String = ("Boss · " if t.kind == "boss" else "") + t.realm_name
+		draw_string(f, Vector2(1892 - _w(nm, 40) - 16 - _w(rl, 17), 48), rl, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.85, 0.82, 0.75, 0.8))
+		var tmax: float = t.max_hp if t.max_hp < 1e8 else 1.0
+		_bar(Vector2(1474, 66), 400, 18, t.hp / t.max_hp, Color(0.78, 0.1, 0.1), true, t.shield / tmax)
+		if t.max_hp < 1e8:
+			draw_string(f, Vector2(1474, 81), "%d / %d" % [t.hp, t.max_hp], HORIZONTAL_ALIGNMENT_RIGHT, 392, 14, Color.WHITE)
+		_icons(Vector2(1874, 108), t, true)
+	# ---- top-centre: title + timer
+	draw_string(f, Vector2(0, 30), world.title, HORIZONTAL_ALIGNMENT_CENTER, 1920, 20, Color(0.92, 0.85, 0.65))
+	var secs := int(world.elapsed)
+	draw_string(f, Vector2(0, 56), "%02d:%02d" % [secs / 60, secs % 60], HORIZONTAL_ALIGNMENT_CENTER, 1920, 22, Color(0.95, 0.95, 0.95))
+	# ---- bottom-centre: skill bar
 	var lo := p.loadout()
-	var items := [
-		["LMB", "Basic", {}, 0.0, true, false, Color(Arts.ELEMENTS[p.element].col)],
-		["RMB", Arts.tech(lo.get("ult", "")).get("short", "-"), Arts.tech(lo.get("ult", "")), p.cds.get(lo.get("ult", ""), 0.0), p.tech_ready(lo.get("ult", "")), p.auto_on("ult"), CAT_COL.ult],
-		["Space", Arts.tech(lo.get("move", "")).get("short", "-"), {}, 0.0, p.stamina >= 1.0, false, CAT_COL.move],
+	var slots := [
+		["LMB", "basic", Arts.FORMS[lo.get("basic", {}).get("form", "spell")].name + " · " + Arts.ELEMENTS[p.element].name],
+		["RMB", "t0", ""], ["Q", "t1", ""], ["E", "t2", ""], ["R", "divine", ""], ["F", "mystic", ""],
 	]
-	for i in 4:
-		var id := p.slot_id(i)
-		items.append([str(i + 1), Arts.tech(id).get("short", "-"), Arts.tech(id), p.cds.get(id, 0.0), p.tech_ready(id), p.auto_on("slot%d" % (i + 1)), CAT_COL.skill])
-	if p.swords.size() > 0:
-		items.append(["R", "Swords", Arts.tech("swords"), p.cds.get("swords", 0.0), p.tech_ready("swords"), p.auto_on("swords"), CAT_COL.swords])
-	var x0 := 960.0 - items.size() * 55.0
-	for i in items.size():
-		var it: Array = items[i]
-		var c := Vector2(x0 + i * 110 + 55, 1015)
-		draw_circle(c, 42, Color(0.05, 0.05, 0.08, 0.75))
-		draw_arc(c, 42, 0, TAU, 40, Color(it[6], 0.95 if it[4] else 0.35), 4.0)
-		var d: Dictionary = it[2]
-		if it[3] > 0.0 and d.has("cd"):
-			draw_arc(c, 22, -PI / 2, -PI / 2 + TAU * it[3] / d.cd, 32, Color(0, 0, 0, 0.7), 44)
-			draw_string(font, c + Vector2(-40, 8), "%d" % ceilf(it[3]), HORIZONTAL_ALIGNMENT_CENTER, 80, 22, Color.WHITE)
-		else:
-			draw_string(font, c + Vector2(-42, 6), it[1], HORIZONTAL_ALIGNMENT_CENTER, 84, 15, Color(it[6], 0.95))
-		draw_string(font, c + Vector2(-42, -50), it[0], HORIZONTAL_ALIGNMENT_CENTER, 84, 15, Color(1, 1, 1, 0.7))
-		if it[5]:
-			draw_string(font, c + Vector2(-42, 62), "AUTO", HORIZONTAL_ALIGNMENT_CENTER, 84, 14, Color(1, 0.85, 0.4))
-	# stamina pips over Space
-	for k in int(p.max_stamina):
-		draw_circle(Vector2(x0 + 2 * 110 + 55 - 20 + k * 20, 1066), 6, Color(0.6, 1, 0.6) if p.stamina >= k + 1 else Color(0.25, 0.35, 0.25))
-	# boss bar
-	var b := world.boss
-	if b and b.alive() and b.aggro and b.max_hp < 1e8:
-		_bar(Vector2(560, 40), 800, 26, b.hp / b.max_hp, Color(0.6, 0.1, 0.25), b.fname)
-	# loot log
-	var y := 200.0
-	for l in log_lines:
-		var a := clampf(9.0 - l.t, 0, 1)
-		for line in l.text.split("\n"):
-			draw_string(font, Vector2(24, y), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(l.col, a))
-			y += 22.0
-		y += 8.0
-	# perf
-	draw_string(font, Vector2(1700, 1070), "FPS %d · bullets %d" % [Engine.get_frames_per_second(), world.bullets.count],
-		HORIZONTAL_ALIGNMENT_RIGHT, 200, 16, Color(1, 1, 1, 0.6))
+	var x0 := 960.0 - 380.0
+	for i in slots.size():
+		_skill_box(Vector2(x0 + i * 92, 960), slots[i], p)
+	_util_box(Vector2(x0 + 6 * 92 + 40, 960), "Space", Arts.tech(lo.get("move", "")).get("short", "Move"), p.stamina, p.max_stamina, true)
+	_util_box(Vector2(x0 + 7 * 92 + 40, 960), "Shift", "Ward", p.qi, p.max_qi, false, p.warding())
+	# ---- bottom-left: quick items + companion strip
+	draw_string(f, Vector2(24, 950), "Quick 1 – 5", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.9, 0.88, 0.8, 0.8))
+	for i in 5:
+		var r := Rect2(24 + i * 64, 960, 58, 52)
+		draw_rect(r, INK)
+		draw_rect(r, Color(0.5, 0.45, 0.35, 0.8), false, 1.5)
+		if i < world.hero.items.size():
+			var it: Dictionary = world.hero.items[i]
+			var col := Color(0.95, 0.93, 0.88) if it.count > 0 else Color(0.5, 0.5, 0.5)
+			draw_string(f, r.position + Vector2(4, 14), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.8, 0.8, 0.8))
+			draw_string(f, r.position + Vector2(0, 32), it.short, HORIZONTAL_ALIGNMENT_CENTER, 58, 13, col)
+			draw_string(f, r.position + Vector2(0, 48), "×%d" % it.count, HORIZONTAL_ALIGNMENT_CENTER, 58, 12, col)
+	if world.party.size() > 1:
+		var cmd: String = world.party[1].command if world.party[1] != p else (world.party[0].command if world.party.size() > 0 else "focus")
+		var items := [["F1 Focus", "focus"], ["F2 Guard Me", "guard"], ["F3 Fall Back", "fallback"], ["G Take Over", ""]]
+		var cx := 24.0
+		for it2 in items:
+			var w := _w(it2[0], 13) + 16
+			var on: bool = it2[1] == cmd
+			draw_rect(Rect2(cx, 1022, w, 24), Color(0.5, 0.42, 0.25, 0.9) if on else INK)
+			draw_string(f, Vector2(cx + 8, 1039), it2[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 0.95, 0.8) if on else Color(0.85, 0.82, 0.75))
+			cx += w + 6
+	# ---- bottom-right: Run + feed
+	var chance := world.flee_chance(p)
+	var rc := Vector2(1850, 1010)
+	draw_circle(rc, 40, INK)
+	draw_arc(rc, 40, 0, TAU, 40, GOLD, 2.0)
+	if world.fleeing:
+		draw_arc(rc, 46, -PI / 2, -PI / 2 + TAU * world.flee_t / 1.5, 40, Color(1, 0.9, 0.5), 5.0)
+	draw_string(brush, rc + Vector2(-20, 12), "逃", HORIZONTAL_ALIGNMENT_LEFT, -1, 38, Color(0.95, 0.85, 0.55) if world.flee_cd <= 0.0 else Color(0.5, 0.5, 0.5))
+	draw_string(f, rc + Vector2(-60, 62), "X Run %d%%" % roundi(chance * 100), HORIZONTAL_ALIGNMENT_CENTER, 120, 13, Color(0.9, 0.88, 0.8))
+	var y := 940.0
+	for li in range(log_lines.size() - 1, -1, -1):
+		var l: Dictionary = log_lines[li]
+		var a := clampf(10.0 - l.t, 0, 1)
+		var lines: PackedStringArray = l.text.split("\n")
+		for k in range(lines.size() - 1, -1, -1):
+			draw_string(f, Vector2(1360, y), lines[k], HORIZONTAL_ALIGNMENT_RIGHT, 420, 15, Color(l.col, a))
+			y -= 19.0
+		y -= 6.0
+	# ---- flee arrows (arenas)
+	if world.arena_radius > 0.0 and world.mode != "stress":
+		for s in [-1, 1]:
+			var ax := 30.0 if s < 0 else 1890.0
+			draw_colored_polygon(PackedVector2Array([Vector2(ax, 540), Vector2(ax - s * 22, 520), Vector2(ax - s * 22, 560)]), Color(0.95, 0.92, 0.85, 0.7))
+			draw_string(f, Vector2(ax - (0 if s < 0 else 50) + s * -4, 590), "Flee", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.95, 0.92, 0.85, 0.7))
+	# ---- end banner
 	if not world.running:
-		var msg: String = {"victory": "Hunting ground cleared" if world.mode == "map" else "Victory", "defeat": "Defeated", "timeout": "Stalemate"}.get(world.result, world.result)
+		var msg: String = {"victory": "Victory", "defeat": "Defeated", "timeout": "Stalemate", "fled": "Escaped",
+			"rescued": "Carried out by your companions", "captured": "Captured"}.get(world.result, world.result)
 		draw_rect(Rect2(0, 400, 1920, 180), Color(0, 0, 0, 0.6))
-		draw_string(font, Vector2(0, 510), msg, HORIZONTAL_ALIGNMENT_CENTER, 1920, 80, Color(1, 0.9, 0.6))
+		draw_string(brush, Vector2(0, 520), msg, HORIZONTAL_ALIGNMENT_CENTER, 1920, 84, Color(1, 0.9, 0.6))
+
+func _w(s: String, size: int) -> float:
+	return brush.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x if size >= 30 else _font().get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+
+func _skill_box(pos: Vector2, s: Array, p: Actor) -> void:
+	var f := _font()
+	var r := Rect2(pos, Vector2(80, 80))
+	var key: String = s[0]
+	var slot: String = s[1]
+	var name := ""
+	var ready := true
+	var cd := 0.0
+	var cd_max := 1.0
+	var locked := false
+	var auto := false
+	if slot == "basic":
+		name = s[2]
+	else:
+		var id := p.slot_tech(slot)
+		var d := Arts.tech(id)
+		name = d.get("name", "—")
+		auto = p.auto_on(slot)
+		if id == "":
+			ready = false
+		elif d.slot == "mystic" and not p.mystic_unlocked():
+			locked = true
+		elif d.slot == "divine":
+			ready = p.divine_charge >= 100.0
+		else:
+			ready = p.tech_ready(id)
+			cd = p.cds.get(id, 0.0)
+			cd_max = maxf(0.01, d.get("cd", 1.0))
+	draw_rect(r, INK)
+	draw_rect(r, (GOLD if ready else Color(0.4, 0.38, 0.33)), false, 2.0)
+	draw_string(f, pos + Vector2(4, -4), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.85, 0.82, 0.75, 0.85))
+	if slot == "divine" and p.slot_tech("divine") != "":
+		var k := p.divine_charge / 100.0
+		draw_rect(Rect2(pos + Vector2(0, 80 * (1.0 - k)), Vector2(80, 80 * k)), Color(0.85, 0.65, 0.2, 0.35))
+		if k < 1.0:
+			draw_string(f, pos + Vector2(0, 46), "%d%%" % roundi(k * 100), HORIZONTAL_ALIGNMENT_CENTER, 80, 18, Color(1, 0.9, 0.7))
+		else:
+			draw_string(brush, pos + Vector2(20, 58), "神", HORIZONTAL_ALIGNMENT_LEFT, -1, 44, Color(1, 0.85, 0.4))
+	elif locked:
+		draw_string(f, pos + Vector2(0, 40), "Locked", HORIZONTAL_ALIGNMENT_CENTER, 80, 14, Color(0.6, 0.6, 0.6))
+		draw_string(f, pos + Vector2(0, 58), "(Foundation)", HORIZONTAL_ALIGNMENT_CENTER, 80, 11, Color(0.6, 0.6, 0.6))
+	elif cd > 0.0:
+		draw_rect(Rect2(pos + Vector2(0, 80 * (1.0 - cd / cd_max)), Vector2(80, 80 * cd / cd_max)), Color(0, 0, 0, 0.55))
+		draw_string(f, pos + Vector2(0, 48), "%.1f" % cd, HORIZONTAL_ALIGNMENT_CENTER, 80, 20, Color.WHITE)
+	elif slot == "basic":
+		draw_string(brush, pos + Vector2(20, 58), "法", HORIZONTAL_ALIGNMENT_LEFT, -1, 44, Color(Arts.ELEMENTS[p.element].col))
+	else:
+		var id2 := p.slot_tech(slot)
+		draw_string(brush, pos + Vector2(20, 58), _glyph_for(id2), HORIZONTAL_ALIGNMENT_LEFT, -1, 44, Color(0.85, 0.92, 1.0) if ready else Color(0.5, 0.5, 0.5))
+	var lines := _wrap(name, 12)
+	for i in lines.size():
+		draw_string(f, pos + Vector2(-8, 96 + i * 14), lines[i], HORIZONTAL_ALIGNMENT_CENTER, 96, 12, Color(0.92, 0.9, 0.84, 0.9))
+	if auto:
+		draw_string(f, pos + Vector2(0, 76), "AUTO", HORIZONTAL_ALIGNMENT_CENTER, 80, 11, Color(1, 0.85, 0.4))
+
+func _util_box(pos: Vector2, key: String, name: String, v: float, vmax: float, pips: bool, active := false) -> void:
+	var f := _font()
+	var r := Rect2(pos, Vector2(64, 64))
+	draw_rect(r, Color(0.5, 0.42, 0.25, 0.9) if active else INK)
+	draw_rect(r, GOLD, false, 1.5)
+	draw_string(f, pos + Vector2(4, -4), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.85, 0.82, 0.75, 0.85))
+	draw_string(f, pos + Vector2(-10, 82), name, HORIZONTAL_ALIGNMENT_CENTER, 84, 12, Color(0.92, 0.9, 0.84, 0.9))
+	if pips:
+		for k in int(vmax):
+			draw_circle(pos + Vector2(14 + k * 18, 32), 6, Color(0.6, 1, 0.6) if v >= k + 1 else Color(0.25, 0.35, 0.25))
+	else:
+		draw_string(brush, pos + Vector2(14, 46), "守", HORIZONTAL_ALIGNMENT_LEFT, -1, 36, Color(0.95, 0.9, 0.75))
+
+func _glyph_for(id: String) -> String:
+	return {"fan": "扇", "sword_rain": "雨", "frost_ring": "霜", "spike": "神", "qi_barrier": "盾", "heal": "愈",
+		"swords": "剑", "sword_wall": "幕", "summon_beast": "狼", "ink_domain": "墨", "thunder": "雷",
+		"sword_storm": "剑", "spear_halo": "日"}.get(id, "术")
+
+func _wrap(s: String, max_chars: int) -> Array:
+	var words := s.split(" ")
+	var out: Array = []
+	var cur := ""
+	for w in words:
+		if (cur + " " + w).strip_edges().length() > max_chars and cur != "":
+			out.append(cur)
+			cur = w
+		else:
+			cur = (cur + " " + w).strip_edges()
+	if cur != "":
+		out.append(cur)
+	return out.slice(0, 2)

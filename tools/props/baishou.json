@@ -94,6 +94,26 @@
    "source": "art/raw/batch0b/PROP-BS-shrine_0.jpg",
    "height": 270,
    "radius": 75
+  },
+  "bamboo": {
+   "source": "art/raw/batch0d_ink/INK-bamboo_1.jpg",
+   "height": 420,
+   "radius": 30,
+   "tol": 40,
+   "clear_all_light": true,
+   "fade_top": 80
+  },
+  "ink_rock": {
+   "source": "art/raw/batch0d_ink/INK-rock-solo_0.jpg",
+   "crop": [
+    60,
+    180,
+    1000,
+    860
+   ],
+   "height": 200,
+   "radius": 80,
+   "tol": 45
   }
  }
 }

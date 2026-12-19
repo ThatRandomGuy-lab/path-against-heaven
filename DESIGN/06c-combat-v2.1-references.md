@@ -1,4 +1,4 @@
-# Combat v2.1: Reference Adoption (🟡 awaiting approval)
+# Combat v2.1: Reference Adoption (✅ approved 2026-12-19)
 
 Your 8 reference screenshots and reference questions Q1–Q8 (2026-12-19). This builds on `06b-combat-v2.md`, which stays valid: the top-down 3/4 view, element × form, affixes, bullets that grow with realm, auto toggles off by default, hybrid maps.
 
@@ -30,7 +30,7 @@ The references guide **layout, readability and mechanics only**. All art, names 
 | **F** | **Mystical Ability** | unlocks at Foundation Establishment (shown locked before); e.g. the ink domain |
 | **Space** | Movement Art | dash or blink, stamina charges |
 | **Shift** (hold) | **Ward** | raise a qi ward that absorbs hits while draining qi. A block within 0.15 s of a hit **Neutralizes** it and refunds qi. |
-| **1–5** | Quick items | pills and talismans: Breath-Restoring Pill (heal), Qi Pill, Golden Edge talisman (damage buff), Binding talisman (roots), Falling Star talisman (area strike) |
+| **1–5** | Quick items | pills and talismans: Vitality Pill (heal), Qi Gathering Pill, Sharp Edge Talisman (damage buff), Binding Talisman (roots), Meteor Talisman (area strike) |
 | **Tab** | swap loadout | 3 loadouts |
 | **T** | auto-battle | presets, rules, priority, auto-resolve: unchanged |
 | **X** (hold) | **Run / Flee** | see §4 |
@@ -45,7 +45,7 @@ The references guide **layout, readability and mechanics only**. All art, names 
 |---|---|
 | **Top-left** | your name and realm ("Lin Mo · Qi Condensation 7"); Vitality bar (with Shield overlay); Qi bar; buff/debuff icons with stack counts |
 | **Top-right** | the boss, or the current target, or the nearest elite: name, realm, HP bar, buff icons. In pack fights it follows your target. |
-| **Top-centre** | fight title ("Hunt · Baishou Forest", "Fight to the Death · Mist Stele Ruins") and a timer |
+| **Top-centre** | fight title ("Hunt · Baishou Forest", "Duel · Qingxu Sect training ring") and a timer |
 | **Bottom-centre** | skill bar (LMB, RMB, Q, E, R, F, then Space, Shift) with icons, cooldown numbers and AUTO marks |
 | **Bottom-left** | Quick 1–5 items with counts; companion command strip (F1 Focus · F2 Guard Me · F3 Fall Back · G Take Over) |
 | **Bottom-right** | Run (hold X) with the flee chance shown; loot and kill feed |
@@ -66,7 +66,11 @@ The references guide **layout, readability and mechanics only**. All art, names 
   - **F2 Guard Me:** stay close, intercept, use wards and heals on you.
   - **F3 Fall Back:** keep their distance and play defensively.
 - **G Take Over:** switch your control to the next companion; the one you leave runs on AI. If **you fall** while companions still stand, control switches automatically.
-- **Falling while your team wins (proposal):** you survive, badly wounded. On hard lifespan this costs years of life, and the death rules apply only if the whole party falls.
+- **If YOU fall: defeat, and your companions flee with you** (decided 2026-12-19). At HP 0 the fight ends as a loss and your companions grab you and roll the flee check (§4):
+  - **Success:** you survive, badly wounded (on hard lifespan this costs years of life).
+  - **Failure:** the enemy decides your fate (death, capture or robbery, depending on who they are).
+  - **No companions standing:** a normal defeat, and the death rules apply.
+- **Companions who fall** are out of that fight. Their fate (wounded or dead) follows the companion-agency rules.
 - **Prototype:** 2–3 test companions, built from the base rig with distinct tints and builds.
 
 ## 6. Swarms and giant bosses

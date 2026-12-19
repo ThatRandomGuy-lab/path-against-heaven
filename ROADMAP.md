@@ -14,6 +14,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | 7 | Events: story beats, world events, encounters, quests, scenes | ✅ approved |
 | 8 | Art and audio asset plan | ✅ approved |
 | 6b | Combat v2: top-down ToI-style action RPG (`DESIGN/06b-combat-v2.md`) | ✅ approved |
+| 6c | Combat v2.1: reference adoption (`DESIGN/06c-combat-v2.1-references.md`) | ✅ approved; M0c built |
 | 9 | Production milestones, build, test, release | ✅ approved (`DESIGN/09-production.md`) |
 
 ## Ideas / Backlog

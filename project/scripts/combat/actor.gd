@@ -1,17 +1,22 @@
 class_name Actor
 extends Node2D
-## Top-down combatant (player, NPC cultivator, beast, boss). Logic runs in step(dt) only.
-## Position = feet on the ground plane. Figures face left/right only (ToI style).
+## Top-down combatant (hero, companion, NPC cultivator, beast, boss, swarm minion, summon).
+## Logic runs in step(dt) only. Position = feet on the ground plane; figures face left/right (ToI style).
 ## Controllers (keyboard+mouse or Brain2D) write the intent fields before each step.
 
 var world                       # CombatWorld
 var rig: CutoutRig
 var fname := "Actor"
+var realm_name := "Qi Condensation 5"
+var realm_tier := 1.5           # QC=1, FE=2, CF=3, NS=4; +0.25 per minor stage
 var team := 0
-var kind := "human"             # human | beast | boss
-var radius := 30.0              # body hit radius
-var body_h := 150.0             # visual height (hit centre at ~45%)
-var level := 1.0                # realm tier multiplier for enemy bullets
+var kind := "human"             # human | beast | boss | swarm | summon
+var hero := false               # the protagonist
+var radius := 30.0
+var body_h := 150.0
+var level := 1.0
+var ghost := false              # summons draw translucent
+var life_t := -1.0              # summons expire
 
 # --- stats ---
 var max_hp := 300.0
@@ -27,29 +32,37 @@ var ds := 30.0
 var ds_regen := 2.0
 var speed := 330.0
 var power := 1.0
+var divine_charge := 0.0        # 0..100, fills from damage dealt and taken
 
-# --- build: element × form + loadouts ---
+# --- build ---
 var element := "fire"
-var loadouts: Array = []        # [{basic: art, ult, move, slots:[4], auto:{}}]
+var loadouts: Array = []        # [{basic, techs[3], divine, mystic, move, auto{}}]
 var loadout_idx := 0
-var manuals: Array = []         # collected arts (free collection)
-var enemy_techs: Array = []     # enemy kit (ids)
+var manuals: Array = []
+var enemy_techs: Array = []
+var items: Array = []           # [{id, name, short, count}]
 var basic_spec := {}
 var cds := {}
 var basic_cd := 0.0
 var swap_cd := 0.0
+var item_cd := 0.0
 var basic_hits := 0
+var combo_n := 0
+var combo_t := 0.0
+var command := "focus"          # companions: focus | guard | fallback
 
 # --- intents ---
 var move := Vector2.ZERO
-var aim := Vector2.ZERO          # world point
+var aim := Vector2.ZERO
 var want_basic := false
-var want_ult := false
+var want_tech := -1             # 0 RMB, 1 Q, 2 E
+var want_divine := false
+var want_mystic := false
 var want_move_art := false
-var want_slot := -1
-var want_swords := false
+var ward_held := false
+var want_item := -1
 var want_swap := false
-var want_tech := ""              # enemies: technique id
+var want_enemy_tech := ""
 
 # --- state ---
 var state := "idle"
@@ -57,17 +70,20 @@ var state_t := 0.0
 var state_dur := 0.0
 var clock := 0.0
 var facing := -1
-var vel := Vector2.ZERO          # knockback / dash velocity
+var vel := Vector2.ZERO
 var _cast_id := ""
 var _cast_aim := Vector2.ZERO
 var _cast_done := false
 var aggro := false
 var home := Vector2.ZERO
+var ward_t := 0.0               # seconds since the ward was raised
+var _dt := 1.0 / 60.0
 
 # --- statuses ---
 var iframes := 0.0
 var stun_t := 0.0
 var slow_t := 0.0
+var root_t := 0.0
 var burn_t := 0.0
 var burn_dps := 0.0
 var poison_t := 0.0
@@ -79,15 +95,15 @@ var shield := 0.0
 var shield_t := 0.0
 var heal_left := 0.0
 var buff_t := 0.0
+var domain_buff := false
 var flash_t := 0.0
 var super_armor := false
 var _dot_tick := 0.0
 
 # --- flying swords ---
 var swords: Array = []
-var sword_ready := true
 
-var stats := {"dealt": 0.0, "taken": 0.0, "dodges": 0, "casts": 0, "kills": 0}
+var stats := {"dealt": 0.0, "taken": 0.0, "dodges": 0, "casts": 0, "kills": 0, "neutralized": 0, "items": 0}
 
 func setup(p_world, rig_name: String, rig_scale: float, p_team: int) -> void:
 	world = p_world
@@ -118,6 +134,9 @@ func hit_center() -> Vector2:
 func busy() -> bool:
 	return state in ["cast", "ult", "dash", "hit", "stun", "dead"]
 
+func warding() -> bool:
+	return state == "ward"
+
 func rebuild_basic() -> void:
 	var lo := loadout()
 	var art: Dictionary = lo.get("basic", {"form": "spell", "affixes": [], "mastery": 5})
@@ -126,23 +145,47 @@ func rebuild_basic() -> void:
 func auto_on(key: String) -> bool:
 	return bool(loadout().get("auto", {}).get(key, false))
 
+## id for a slot key: t0/t1/t2, divine, mystic, move
+func slot_tech(key: String) -> String:
+	var lo := loadout()
+	if key.begins_with("t") and key.length() == 2:
+		var t: Array = lo.get("techs", [])
+		var i := int(key.substr(1))
+		return t[i] if i < t.size() else ""
+	return lo.get(key, "")
+
+func mystic_unlocked() -> bool:
+	return realm_tier >= 2.0
+
 func tech_ready(id: String) -> bool:
 	var d := Arts.tech(id)
 	if d.is_empty():
 		return false
+	if d.slot == "divine":
+		return divine_charge >= 100.0
+	if d.slot == "mystic" and not mystic_unlocked():
+		return false
+	if id == "swords" and (swords.is_empty() or swords.all(func(s): return s.out > 0.0)):
+		return false
 	return cds.get(id, 0.0) <= 0.0 and qi >= d.get("qi", 0) and ds >= d.get("ds", 0)
 
-func slot_id(i: int) -> String:
-	var s: Array = loadout().get("slots", [])
-	return s[i] if i >= 0 and i < s.size() else ""
+func add_charge(v: float) -> void:
+	divine_charge = minf(100.0, divine_charge + v)
 
 # ------------------------------------------------------------------ step
 func step(dt: float) -> void:
+	_dt = dt
 	clock += dt
 	state_t += dt
+	if life_t > 0.0:
+		life_t -= dt
+		if life_t <= 0.0 and alive():
+			world.add_text(hit_center(), "fades", Color(0.7, 0.9, 1, 0.8), 16)
+			_die()
 	_tick(dt)
 	if state == "dead":
 		rig.pose("dead", clock, state_t)
+		queue_redraw()
 		return
 	if disabled():
 		if state != "stun":
@@ -165,20 +208,26 @@ func _enter(s: String, dur := 0.0) -> void:
 	state_dur = dur
 
 func _tick(dt: float) -> void:
-	qi = minf(max_qi, qi + qi_regen * dt)
+	var qr := qi_regen * (2.0 if domain_buff else 1.0)
+	if not warding():
+		qi = minf(max_qi, qi + qr * dt)
 	ds = minf(max_ds, ds + ds_regen * dt)
 	stamina = minf(max_stamina, stamina + stamina_regen * dt)
 	for k in cds.keys():
 		cds[k] = maxf(0.0, cds[k] - dt)
 	basic_cd = maxf(0.0, basic_cd - dt)
 	swap_cd = maxf(0.0, swap_cd - dt)
-	for v in ["iframes", "stun_t", "slow_t", "burn_t", "poison_t", "freeze_t", "armor_break_t", "shield_t", "buff_t", "flash_t"]:
+	item_cd = maxf(0.0, item_cd - dt)
+	combo_t = maxf(0.0, combo_t - dt)
+	if combo_t <= 0.0:
+		combo_n = 0
+	for v in ["iframes", "stun_t", "slow_t", "root_t", "burn_t", "poison_t", "freeze_t", "armor_break_t", "shield_t", "buff_t", "flash_t"]:
 		set(v, maxf(0.0, get(v) - dt))
 	if shield_t <= 0.0:
 		shield = 0.0
 	stun_build = maxf(0.0, stun_build - dt * 0.1)
 	if heal_left > 0.0:
-		var h := minf(heal_left, 20.0 * dt)
+		var h := minf(heal_left, 40.0 * dt)
 		heal_left -= h
 		hp = minf(max_hp, hp + h)
 	_dot_tick += dt
@@ -190,7 +239,7 @@ func _tick(dt: float) -> void:
 		if dot > 0.0 and alive():
 			hp -= dot
 			stats.taken += dot
-			world.add_text(hit_center() + Vector2(0, -40), str(roundi(dot)), Color(1, 0.6, 0.2) if burn_t > 0.0 else Color(0.5, 1, 0.4), 18)
+			world.add_text(hit_center() + Vector2(0, -40), "-%d" % roundi(dot), Color(1, 0.6, 0.2) if burn_t > 0.0 else Color(0.5, 1, 0.4), 18)
 			if hp <= 0.0:
 				_die()
 
@@ -202,25 +251,58 @@ func _intents() -> void:
 		world.add_text(hit_center() + Vector2(0, -90), "Loadout %d" % (loadout_idx + 1), Color(0.95, 0.85, 0.5), 24)
 	if state in ["hit", "dead"]:
 		return
-	# movement art cancels casts (not the ultimate)
+	if want_item >= 0 and item_cd <= 0.0:
+		_use_item(want_item)
+	# ward (hold Shift): absorbs hits, drains qi, perfect timing neutralizes
+	if ward_held and qi > 1.0 and state in ["idle", "run", "attack", "ward"]:
+		if state != "ward":
+			_enter("ward")
+			ward_t = 0.0
+		ward_t += _dt
+		qi = maxf(0.0, qi - 12.0 * _dt)
+		return
+	elif state == "ward":
+		_enter("idle")
 	if want_move_art and stamina >= 1.0 and state not in ["dash", "ult"]:
 		_movement_art()
 		return
-	if want_swords:
-		_launch_swords()
 	if busy():
 		return
-	if want_ult and loadout().has("ult") and tech_ready(loadout().ult):
-		_start_cast(loadout().ult, "ult")
+	if want_divine and tech_ready(slot_tech("divine")):
+		divine_charge = 0.0
+		_start_cast(slot_tech("divine"), "ult")
 		return
-	if want_slot >= 0 and tech_ready(slot_id(want_slot)):
-		_start_cast(slot_id(want_slot), "cast")
+	if want_mystic and tech_ready(slot_tech("mystic")):
+		_start_cast(slot_tech("mystic"), "cast")
 		return
-	if want_tech != "" and tech_ready(want_tech):
-		_start_cast(want_tech, "cast")
+	if want_tech >= 0:
+		var id := slot_tech("t%d" % want_tech)
+		if tech_ready(id):
+			_start_cast(id, "cast")
+			return
+	if want_enemy_tech != "" and tech_ready(want_enemy_tech):
+		_start_cast(want_enemy_tech, "cast")
 		return
 	if want_basic and basic_cd <= 0.0 and not basic_spec.is_empty():
 		_fire_basic()
+
+func _use_item(i: int) -> void:
+	if i >= items.size() or items[i].count <= 0:
+		return
+	var it: Dictionary = items[i]
+	it.count -= 1
+	item_cd = 1.0
+	stats.items += 1
+	match it.id:
+		"pill_vitality": heal_left += max_hp * 0.3
+		"pill_qi": qi = minf(max_qi, qi + 60.0)
+		"tal_edge": buff_t = 8.0
+		"tal_bind":
+			for a in world.hostile_actors(team):
+				if a.position.distance_to(position) < 320.0 and a.kind != "boss":
+					a.root_t = 2.5
+		"tal_meteor": world.strike(self, aim, 140.0, 60.0 * power, Color(1, 0.75, 0.3), 0.6, {"burn": 4.0}, 300.0)
+	world.add_text(hit_center() + Vector2(0, -100), it.name, Color(0.9, 1, 0.8), 20)
 
 func _movement_art() -> void:
 	var id: String = loadout().get("move", "cloud_step")
@@ -245,7 +327,8 @@ func _start_cast(id: String, st: String) -> void:
 	var d := Arts.tech(id)
 	qi -= d.get("qi", 0)
 	ds -= d.get("ds", 0)
-	cds[id] = d.cd
+	if d.get("cd", 0.0) > 0.0:
+		cds[id] = d.cd
 	_cast_id = id
 	_cast_aim = aim
 	_cast_done = false
@@ -253,8 +336,8 @@ func _start_cast(id: String, st: String) -> void:
 	if st == "ult":
 		super_armor = true
 	_enter(st, d.cast + 0.2)
-	if team != 0 or st == "ult":
-		world.add_text(hit_center() + Vector2(0, -110), d.name, Color(0.75, 0.9, 1.0) if team == 0 else Color(1, 0.55, 0.45), 22)
+	if team != 0 or st == "ult" or d.slot == "mystic":
+		world.add_text(hit_center() + Vector2(0, -110), d.name, Color(0.75, 0.9, 1.0) if team == 0 else Color(1, 0.55, 0.45), 24)
 	if d.cast <= 0.0:
 		_cast_done = true
 		world.cast_tech(self, id, _cast_aim)
@@ -275,32 +358,21 @@ func _fire_basic() -> void:
 	if state in ["idle", "run"]:
 		_enter("attack", minf(0.3, basic_spec.interval))
 
-func _launch_swords() -> void:
-	if swords.is_empty() or not tech_ready("swords"):
-		return
-	var d := Arts.tech("swords")
-	ds -= d.ds
-	cds["swords"] = d.cd
+func launch_swords(target_point: Vector2) -> void:
 	for s in swords:
 		if s.out <= 0.0:
-			world.launch_sword(self, s, aim)
+			world.launch_sword(self, s, target_point)
 
 func _tick_swords(dt: float) -> void:
 	for s in swords:
 		s.angle += dt * 2.4
 		s.out = maxf(0.0, s.out - dt)
-	# auto only when the player switched it on (off by default)
-	if team == 0 and auto_on("swords") and tech_ready("swords"):
-		var t = world.nearest_target(position, team, 650.0)
-		if t:
-			var keep := aim
-			aim = t.hit_center()
-			_launch_swords()
-			aim = keep
 
 func _move(dt: float) -> void:
 	var spd := speed * (0.5 if slow_t > 0.0 else 1.0) * (1.0 - minf(chill, 4) * 0.1)
-	var can := state in ["idle", "run", "attack"] and not disabled()
+	if warding():
+		spd *= 0.5
+	var can := state in ["idle", "run", "attack", "ward"] and not disabled() and root_t <= 0.0
 	var mv := Vector2.ZERO
 	if can and move.length() > 0.05:
 		mv = move.limit_length(1.0) * spd * (0.65 if state == "attack" else 1.0)
@@ -310,8 +382,7 @@ func _move(dt: float) -> void:
 	position = world.clamp_to_walkable(position + (mv + vel) * dt, radius)
 	if state in ["idle", "run"]:
 		state = "run" if mv.length() > 10.0 else "idle"
-	# facing: toward aim while attacking/casting, otherwise along movement
-	if state in ["attack", "cast", "ult"] or (team != 0 and aggro):
+	if state in ["attack", "cast", "ult", "ward"] or (team != 0 and aggro):
 		if absf(aim.x - position.x) > 8.0:
 			facing = -1 if aim.x < position.x else 1
 	elif absf(mv.x) > 5.0:
@@ -323,30 +394,43 @@ func _view() -> void:
 	var v := state
 	match state:
 		"ult": v = "ultimate"
-		"stun": v = "stun"
-	if kind == "beast" and state == "cast" and _cast_id == "pounce":
+		"ward": v = "cast"
+	if kind in ["beast", "swarm", "summon"] and state == "cast" and _cast_id == "pounce":
 		v = "pounce"
-	rig.pose(v, clock, state_t, k)
+	rig.pose(v, clock, state_t, 0.3 if state == "ward" else k)
 	rig.flash(flash_t / 0.12 if flash_t > 0.0 else 0.0)
-	var a := 0.5 if iframes > 0.0 else 1.0
+	var a := 0.5 if iframes > 0.0 else (0.68 if ghost else 1.0)
 	rig.modulate.a = a
 	if freeze_t > 0.0:
 		rig.modulate = Color(0.6, 0.85, 1.3, a)
 	queue_redraw()
 
 # ------------------------------------------------------------------ damage
+## Returns damage actually dealt.
 func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -> float:
 	if not alive():
 		return 0.0
 	if iframes > 0.0:
-		if team == 0:
+		if team == 0 and kind != "swarm":
 			world.add_text(hit_center() + Vector2(0, -70), "Evade", Color(0.7, 1, 0.8), 20)
 		return 0.0
+	# ward: perfect timing neutralizes, otherwise absorbs 70%
+	if warding():
+		if ward_t <= 0.18:
+			stats.neutralized += 1
+			qi = minf(max_qi, qi + 5.0)
+			world.add_text(hit_center() + Vector2(0, -80), "Neutralize", Color(1, 1, 1), 26)
+			return 0.0
+		var absorbed := amount * 0.7
+		amount -= absorbed
+		qi = maxf(0.0, qi - absorbed * 0.3)
+		world.add_text(hit_center() + Vector2(30, -95), "Shield %d" % roundi(absorbed), Color(0.95, 0.95, 1.0), 20)
 	var crit := false
 	if fx.get("crit", 0.0) > 0.0 and world.rng.randf() < fx.crit:
 		amount *= 1.8
 		crit = true
-	if armor_break_t > 0.0:
+	var breach := armor_break_t > 0.0
+	if breach:
 		amount *= 1.2
 	if fx.get("vs_disabled", 0.0) > 0.0 and disabled():
 		amount *= 1.0 + fx.vs_disabled
@@ -354,10 +438,13 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		var ab := minf(shield, amount)
 		shield -= ab
 		amount -= ab
+		if ab >= 1.0:
+			world.add_text(hit_center() + Vector2(-30, -95), "Shield %d" % roundi(ab), Color(0.95, 0.95, 1.0), 20)
 	hp -= amount
 	stats.taken += amount
 	flash_t = 0.12
-	# element / affix effects
+	if team == 0:
+		add_charge(amount * 0.35)
 	if fx.has("burn"):
 		burn_dps = fx.burn if burn_t <= 0.0 else maxf(burn_dps, fx.burn)
 		burn_t = 3.0
@@ -374,13 +461,16 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		if stun_build >= 1.0:
 			stun_build = 0.0
 			stun_t = 0.8
-	if fx.has("stun"): stun_t = maxf(stun_t, fx.stun)
+	if fx.has("stun") and kind != "boss": stun_t = maxf(stun_t, fx.stun)
 	if not super_armor and knock > 0.0 and kind != "boss":
-		vel += (position - from).normalized() * knock * (2.0 if kind == "beast" else 3.0)
+		vel += (position - from).normalized() * knock * (2.0 if kind in ["beast", "swarm"] else 3.0)
 		if amount >= max_hp * 0.08 and state in ["idle", "run", "attack"]:
 			_enter("hit", 0.18)
-	world.add_text(hit_center() + Vector2(world.rng.randf_range(-20, 20), -60), ("%d!" if crit else "%d") % roundi(amount),
-		Color(1, 0.35, 0.3) if team == 0 else (Color(1, 0.95, 0.3) if crit else Color(1, 1, 1)), 30 if crit else 22)
+	if amount >= 0.5:
+		var txt := ("Breach -%d" if breach else "-%d") % roundi(amount)
+		if crit: txt += "!"
+		var col := Color(1, 0.3, 0.28) if (team == 0 or crit or breach) else Color(1, 0.92, 0.85)
+		world.add_text(hit_center() + Vector2(world.rng.randf_range(-24, 24), -60), txt, col, 32 if crit else (24 if kind != "swarm" else 18))
 	if hp <= 0.0:
 		_die()
 		if src and src is Actor:
@@ -394,24 +484,25 @@ func _die() -> void:
 	world.on_death(self)
 
 func _draw() -> void:
-	# ground shadow (drawn under the rig)
+	var sh := 1.4 if kind != "swarm" else 1.1
 	draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.35))
-	draw_circle(Vector2.ZERO, radius * 1.4, Color(0, 0, 0, 0.35))
+	draw_circle(Vector2.ZERO, radius * sh, Color(0, 0, 0, 0.3 if not ghost else 0.15))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	if not alive():
 		return
 	var top := -body_h - 18.0
-	# overhead HP bar for enemies
-	if team != 0 and hp < max_hp and kind != "boss":
+	if team != 0 and hp < max_hp and kind not in ["boss", "swarm"]:
 		draw_rect(Rect2(-40, top, 80, 8), Color(0, 0, 0, 0.6))
 		draw_rect(Rect2(-39, top + 1, 78 * hp / max_hp, 6), Color(0.85, 0.2, 0.2))
-	# status pips
+	if team == 0 and not hero and kind == "human":
+		# companion: small green HP bar like the references
+		draw_rect(Rect2(-36, top, 72, 7), Color(0, 0, 0, 0.6))
+		draw_rect(Rect2(-35, top + 1, 70 * hp / max_hp, 5), Color(0.45, 0.85, 0.35))
 	var px := -40.0
-	for s in [[burn_t, Color(1, 0.5, 0.1)], [slow_t, Color(0.3, 0.6, 1)], [poison_t, Color(0.4, 1, 0.3)], [freeze_t, Color(0.7, 0.95, 1)], [stun_t, Color(1, 1, 0.4)]]:
+	for s in [[burn_t, Color(1, 0.5, 0.1)], [slow_t, Color(0.3, 0.6, 1)], [poison_t, Color(0.4, 1, 0.3)], [freeze_t, Color(0.7, 0.95, 1)], [stun_t, Color(1, 1, 0.4)], [root_t, Color(0.8, 0.6, 0.3)]]:
 		if s[0] > 0.0:
 			draw_circle(Vector2(px, top - 10), 5, s[1])
 			px += 12
-	# flying swords orbit (ready ones only)
 	var c := Vector2(0, -body_h * 0.5)
 	for s in swords:
 		if s.out > 0.0:
@@ -422,3 +513,7 @@ func _draw() -> void:
 		draw_circle(p - d * 18, 3.0, Color(0.95, 0.8, 0.4))
 	if shield > 0.0:
 		draw_arc(c, 90.0, 0, TAU, 40, Color(0.5, 0.85, 1, 0.3 + 0.4 * minf(1.0, shield / 80.0)), 4.0)
+	if warding():
+		var perfect := ward_t <= 0.18
+		draw_arc(c, 70.0, -1.3 + (PI if facing == -1 else 0.0), 1.3 + (PI if facing == -1 else 0.0), 24,
+			Color(1, 1, 1, 0.95) if perfect else Color(0.9, 0.85, 0.6, 0.8), 7.0 if perfect else 5.0)
