@@ -3,7 +3,7 @@ extends RefCounted
 ## M0.9: versioned JSON saves in user://saves/, with migrations.
 ## Layout: { version, meta, world, characters[] }; world + character list supports legacy continuation.
 
-const VERSION := 2
+const VERSION := 3
 const DIR := "user://saves/"
 
 ## Each migration takes a save dict at version N and returns it at N+1.
@@ -13,6 +13,12 @@ static var MIGRATIONS := {
 		d["characters"] = [d.get("player", {})]
 		d.erase("player")
 		d["version"] = 2
+		return d,
+	2: func(d: Dictionary) -> Dictionary:
+		# v3 (M1a): a "life" section holds the playable cultivator and its RNG/fatigue state.
+		if not d.has("life"):
+			d["life"] = {}
+		d["version"] = 3
 		return d,
 }
 

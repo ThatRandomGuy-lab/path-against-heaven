@@ -19,10 +19,31 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 16)
 	add_child(box)
 	var title := Label.new()
-	title.text = "Path Against Heaven\nM0d — combat prototype"
+	title.text = "Path Against Heaven\nM1a — cultivation life loop (greybox)"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 52)
 	box.add_child(title)
+	# M1a: the cultivation life loop
+	var life_row := HBoxContainer.new()
+	life_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	life_row.add_theme_constant_override("separation", 24)
+	box.add_child(life_row)
+	for spec in [["New life", func(): get_tree().change_scene_to_file("res://scenes/create.tscn")],
+			["Continue", _continue]]:
+		var lb := Button.new()
+		lb.text = spec[0]
+		lb.custom_minimum_size = Vector2(300, 72)
+		lb.add_theme_font_size_override("font_size", 30)
+		lb.pressed.connect(spec[1])
+		life_row.add_child(lb)
+		if spec[0] == "Continue":
+			lb.disabled = Life.list_lives().filter(func(x): return x.alive).is_empty()
+	var sand := Label.new()
+	sand.text = "— or a single battle (combat sandbox) —"
+	sand.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sand.add_theme_font_size_override("font_size", 22)
+	sand.modulate = Color(1, 1, 1, 0.6)
+	box.add_child(sand)
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 16)
@@ -69,6 +90,13 @@ func _row(grid: GridContainer, label: String, items: Array, sel: int, cb: Callab
 	l.custom_minimum_size = Vector2(380, 0)
 	grid.add_child(l)
 	grid.add_child(Ui.dropdown(items, sel, cb, 560))
+
+func _continue() -> void:
+	var lives := Life.list_lives().filter(func(x): return x.alive)
+	if lives.is_empty():
+		return
+	Life.load_life(lives[0].slot)
+	get_tree().change_scene_to_file("res://scenes/residence.tscn")
 
 func _start() -> void:
 	get_tree().root.set_meta("combat_opts", opts.duplicate())

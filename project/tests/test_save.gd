@@ -28,6 +28,7 @@ func _initialize() -> void:
 	# v1 migration
 	var v1 := {"version": 1, "player": {"name": "Old"}, "world": {}}
 	var mig := SaveSystem.migrate(v1)
-	check(mig.version == 2 and mig.characters[0].name == "Old" and not mig.has("player"), "v1 -> v2 migration")
+	check(mig.version == SaveSystem.VERSION and mig.characters[0].name == "Old" and not mig.has("player"), "v1 -> v2 migration")
+	check(mig.has("life"), "v2 -> v3 migration adds the life section")
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

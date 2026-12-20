@@ -35,7 +35,12 @@ func _ready() -> void:
 	result_box.position = Vector2(760, 600)
 	result_box.add_theme_constant_override("separation", 30)
 	result_box.visible = false
-	for spec in [["Again", func(): get_tree().reload_current_scene()], ["Menu", _menu]]:
+	var life: bool = bool(opts.get("life", false))
+	var buttons := [["Return to your cave", _to_residence]] if life else [["Again", func(): get_tree().reload_current_scene()], ["Menu", _menu]]
+	if life:
+		pause_menu.to_menu.disconnect(_menu)
+		pause_menu.to_menu.connect(func(): _to_residence(true))
+	for spec in buttons:
 		var b := Button.new()
 		b.text = spec[0]
 		b.custom_minimum_size = Vector2(180, 70)
@@ -53,6 +58,15 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif ai_panel.visible: ai_panel.close()
 		elif pause_menu.visible: pause_menu.close()
 		else: pause_menu.open()
+
+## M1a: bring the fight's outcome and loot back to the cave residence.
+func _to_residence(retreat := false) -> void:
+	get_tree().paused = false
+	var r: Dictionary = world.life_result()
+	if retreat and world.running:
+		r["result"] = "retreat"
+	get_tree().root.set_meta("combat_result", r)
+	get_tree().change_scene_to_file("res://scenes/residence.tscn")
 
 func _menu() -> void:
 	get_tree().paused = false

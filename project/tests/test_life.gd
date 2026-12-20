@@ -1,0 +1,144 @@
+extends SceneTree
+## M1a: cultivation life loop (creation, seclusion, breakthroughs, fights, tribulation, death, saves).
+var fails := 0
+func check(c: bool, m: String) -> void:
+	if c: print("PASS ", m)
+	else: fails += 1; print("FAIL ", m)
+
+func mk(origin: String, difficulty := "cultivator", seed_val := 7) -> Life:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var root := Cultivation.roll_root(origin, rng)
+	var cv := Cultivator.create("Test", "male", origin, root, "fate", difficulty, "choose", rng)
+	return Life.start_new(cv, seed_val, "test_life")
+
+func _initialize() -> void:
+	# creation per origin
+	var lm := mk("mortal")
+	var lg := mk("genius")
+	var ld := mk("demonic")
+	check(lm.c.root.elements.size() >= 4 and lm.c.root.purity == 0, "mortal: trash root of 4–5 elements")
+	check(lg.c.root.elements.size() == 1 and lg.c.root.purity == 4, "genius: Heaven-grade single root")
+	check(ld.c.root.elements == ["blood"], "demonic: Blood root")
+	check(lg.c.age_years() >= 15.0 and lg.c.age_years() < 17.0 and lg.c.realm == 1 and lg.c.layer == 1, "a life starts at 15–16, Qi Condensation 1")
+	check(lg.c.fortune == 1, "Fate root grants +1 hidden fortune")
+	check(Cultivation.gain_per_day(lg.c) > Cultivation.gain_per_day(ld.c) and Cultivation.gain_per_day(ld.c) > Cultivation.gain_per_day(lm.c), "seclusion speed: genius > demonic > mortal")
+	check(is_equal_approx(lg.c.lifespan(), 120.0), "Qi Condensation lifespan 120 (classic)")
+	# seclusion
+	var age0 := lg.c.age_years()
+	var r := lg.seclude_step(360.0)
+	check(lg.c.age_years() > age0 and float(r.gained) > 0.0, "seclusion spends years and grows cultivation")
+	check(String(r.stop) in ["ready", "", "event"], "a full bar stops the seclusion for a breakthrough (stop=%s)" % r.stop)
+	# breakthroughs
+	lg.c.base = lg.c.needed()
+	var layer0 := lg.c.layer
+	var ok := 0
+	for k in 30:
+		lg.c.base = lg.c.needed()
+		lg.c.injury_days = 0.0
+		var res := lg.minor_breakthrough()
+		if res.ok: ok += 1
+	check(lg.c.layer > layer0 and ok > 0, "minor breakthroughs advance layers (now %s)" % lg.c.label())
+	check(lg.c.layer <= Cultivation.QC_LAYERS, "Qi Condensation stops at layer 15")
+	# fights: synthetic hunt result
+	var b0 := ld.c.base
+	var st0 := ld.c.spirit_stones
+	var lines := ld.apply_fight({"fight": "hunt", "result": "victory", "kills": {"wolf": 6, "wolf_alpha": 1, "rogue": 1, "caster": 1},
+		"spirit_stones": 40, "cores": 2, "herbs": 0, "manuals": ld.c.manuals, "combat_items": ld.c.combat_items, "hp_frac": 0.8})
+	check(ld.c.base > b0 and ld.c.spirit_stones == st0 + 80 and lines.size() > 0, "a won fight gives battle insight and loot")
+	var b1 := ld.c.base
+	ld.apply_fight({"fight": "hunt", "result": "victory", "kills": {"wolf": 6, "wolf_alpha": 1, "rogue": 1, "caster": 1}, "spirit_stones": 0, "cores": 0,
+		"manuals": ld.c.manuals, "combat_items": ld.c.combat_items, "hp_frac": 0.8})
+	check(ld.c.base - b1 < b1 - b0, "fighting again within a month gives less insight (fatigue)")
+	ld.apply_fight({"fight": "spar", "result": "defeat", "kills": {}, "spirit_stones": 0, "cores": 0, "manuals": ld.c.manuals, "combat_items": ld.c.combat_items, "hp_frac": 0.0})
+	check(ld.c.injury_days > 0.0, "a lost fight injures you")
+	var fo := lm.fight_opts("hunt")
+	check(fo.life and fo.hero_stats.power < 1.0 and fo.enemy_scale < 1.0 and fo.no_boss, "fight options scale to a Qi Condensation cultivator")
+	# store / items
+	lm.c.spirit_stones = 400
+	check(lm.buy("foundation_pill") and int(lm.c.items.foundation_pill) == 1 and lm.c.spirit_stones == 100, "the store sells a Foundation Pill")
+	var bq := lm.c.base
+	lm.use_item("qi_gathering")
+	check(lm.c.base > bq, "a Qi Gathering Pill adds base")
+	# tribulation
+	lm.c.layer = 15
+	lm.c.base = lm.c.needed()
+	check(lm.can_major() and not lm.can_minor(), "QC 15 with a full bar asks for the tribulation")
+	var to := lm.tribulation_opts()
+	check(to.mode == "tribulation" and to.trib_dmg == 1.0, "tribulation options")
+	var tl := lm.apply_fight({"fight": "tribulation", "result": "victory"})
+	check(lm.c.realm == 2 and lm.c.layer == 0 and is_equal_approx(lm.c.lifespan(), 250.0) and lm.c.heaven_attention > 0.0, "surviving the tribulation: Foundation, lifespan 250, Heaven notices")
+	var lh := mk("genius", "heaven", 11)
+	lh.c.layer = 15
+	lh.c.base = lh.c.needed()
+	lh.apply_fight({"fight": "tribulation", "result": "defeat"})
+	check(not lh.c.alive, "Heaven-Defier: falling in the tribulation is death")
+	var lc := mk("genius", "cultivator", 12)
+	lc.c.layer = 15
+	lc.c.base = lc.c.needed()
+	var a0 := lc.c.age_years()
+	lc.apply_fight({"fight": "tribulation", "result": "defeat"})
+	check(lc.c.alive and lc.c.age_years() - a0 >= 3.0 and lc.c.injury_days > 0.0, "Cultivator: a failed tribulation costs years and injures")
+	# old age
+	var lo := mk("mortal", "cultivator", 13)
+	for k in 400:
+		if not lo.c.alive: break
+		var rr := lo.seclude_step(360.0)
+		if String(rr.stop) == "ready": lo.minor_breakthrough()
+	check(not lo.c.alive and lo.c.cause_of_death.begins_with("old age"), "the lifespan runs out: death by old age")
+	var lsoft := mk("mortal", "mortal", 14)
+	lsoft.c.birth_day = lsoft.c.day - 121.0 * 360.0
+	lsoft.pass_time(1.0)
+	check(lsoft.c.alive and lsoft.c.declining(), "Mortal difficulty: soft lifespan (decline before death)")
+	# saves
+	lsoft.autosave()
+	var lg2 := Life.load_life("test_life")
+	check(lg2 != null and lg2.c.name == "Test" and lg2.c.realm == lsoft.c.realm and is_equal_approx(lg2.c.day, lsoft.c.day), "a life saves and loads")
+	var d := Life.date_text(400.0)
+	check(d.begins_with("Liufang Year 2"), "calendar text (%s)" % d)
+	# tribulation arena runs headless: 3 lightning waves, then the shadow self, then a result
+	var to2 := mk("genius", "cultivator", 21).tribulation_opts()
+	to2["headless"] = true
+	to2["seed"] = 5
+	var tw := CombatWorld.new()
+	root.add_child(tw)
+	tw.setup("tribulation", to2)
+	tw.player_auto = true
+	tw.hero.hp = 1e6   # this check is about the sequence, not the bot dodging (bolt damage scales with max HP)
+	var waves_hit := false
+	var shadow_seen := false
+	var t := 0.0
+	while tw.running and t < 150.0:
+		tw.step(1.0 / 60.0)
+		t += 1.0 / 60.0
+		if tw.trib_phase >= 1 and float(tw.hero.stats.taken) > 0.0:
+			waves_hit = true
+		if tw.trib_phase >= 3 and tw.boss != null:
+			shadow_seen = true
+	check(waves_hit, "tribulation lightning waves strike the cultivator")
+	check(shadow_seen and tw.boss.fname.begins_with("Heart Demon"), "the heart demon (shadow self) appears after three waves")
+	check(not tw.running and tw.result in ["victory", "defeat"], "the tribulation ends in victory or defeat (%s after %.0f s)" % [tw.result, t])
+	var lr: Dictionary = tw.life_result()
+	check(lr.fight == "tribulation", "the tribulation result reports back to the residence")
+	tw.queue_free()
+	# a life fight in a real combat mode scales enemies and reports kills
+	var fo2 := mk("mortal", "cultivator", 22).fight_opts("hunt")
+	fo2["headless"] = true
+	fo2["seed"] = 6
+	var hw := CombatWorld.new()
+	root.add_child(hw)
+	hw.setup("map", fo2)
+	check(hw.boss == null, "the hub's wolf hunt leaves the Wolf King out")
+	check(is_equal_approx(hw.hero.power, float(fo2.hero_stats.power)) and hw.hero.realm_name == "Qi Condensation 1", "the hero fights at the cultivator's realm")
+	hw.player_auto = true
+	hw.simulate(120.0)
+	var hr: Dictionary = hw.life_result()
+	check(hr.kills.size() > 0, "kills are counted by type (%s)" % str(hr.kills))
+	hw.queue_free()
+	# screens compile and build
+	for sc in ["res://scenes/create.tscn", "res://scenes/residence.tscn", "res://scenes/boot.tscn"]:
+		var ps: PackedScene = load(sc)
+		check(ps != null and ps.can_instantiate(), "%s loads" % sc.get_file())
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_life.json"))
+	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
+	quit(1 if fails > 0 else 0)

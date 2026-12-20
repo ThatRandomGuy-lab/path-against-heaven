@@ -70,10 +70,20 @@ const ALLIES := [
 ]
 
 # ------------------------------------------------------------------ setup
+var life_opts := {}                 # M1a: fights launched from the cave residence
+var enemy_scale := 1.0
+var kills_by_type := {}
+var heaven: Actor = null            # tribulation: the unseen source of heavenly lightning
+var trib_phase := -1                # tribulation: 0..2 lightning waves, 3 = shadow self
+var trib_t := 0.0
+var trib_next := 0.0
+
 func setup(p_mode: String, opts: Dictionary = {}) -> void:
 	mode = p_mode
 	headless = opts.get("headless", false)
 	rng.seed = int(opts.get("seed", 1))
+	life_opts = opts
+	enemy_scale = float(opts.get("enemy_scale", 1.0))
 	props_layer = Node2D.new()
 	props_layer.y_sort_enabled = true
 	props_layer.z_index = -10
@@ -100,6 +110,7 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 		"duel_rival": _build_duel(opts, "rival")
 		"duel_elder": _build_duel(opts, "elder")
 		"stress": _build_stress(opts)
+		"tribulation": _build_tribulation(opts)
 	_add_companions(int(opts.get("companions", 0)) if mode != "stress" else 0)
 	situational = opts.get("situational", "none")
 	if camera:
@@ -134,6 +145,20 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 	]
 	hero.items = Arts.ITEMS.duplicate(true)
 	hero.set_sword_count(3)
+	if opts.has("hero_stats"):
+		# M1a: the cultivator's realm sets combat power; carried items and collected manuals come along
+		var hs: Dictionary = opts.hero_stats
+		hero.fname = String(hs.get("name", hero.fname))
+		hero.power = float(hs.power)
+		hero.max_hp = float(hs.hp); hero.hp = hero.max_hp
+		hero.realm_tier = float(hs.tier)
+		hero.realm_name = String(hs.realm_name)
+		var ci: Dictionary = opts.get("combat_items", {})
+		for it in hero.items:
+			it.count = int(ci.get(it.id, 0))
+		var mans: Array = opts.get("manuals", [])
+		if mans.size() > 0:
+			hero.manuals = mans.duplicate(true)
 	hero.rebuild_basic()
 	hero.use_frames("hero_sword", "sword")   # M0g painted-frame demo (sword form only)
 	actors.append(hero)
@@ -187,6 +212,9 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	a.speed = d.speed
 	a.level = d.level
 	a.power = d.level
+	if enemy_scale != 1.0 and mode != "stress":
+		a.max_hp *= enemy_scale; a.hp = a.max_hp
+		a.power *= lerpf(1.0, enemy_scale, 0.75)
 	a.enemy_techs = d.techs.duplicate()
 	a.set_meta("type", type)
 	a.set_meta("pack", pack)
@@ -246,6 +274,8 @@ func _build_map(opts: Dictionary) -> void:
 	spawn_enemy("caster", Vector2(2900, 1100), 2)
 	spawn_enemy("wolf", Vector2(2800, 1250), 2)
 	spawn_enemy("wolf", Vector2(3000, 1250), 2)
+	if opts.get("no_boss", false):
+		return
 	boss = spawn_enemy("wolf_king", Vector2(3600, 850), 3)
 	brains[boss].leash = 1000.0
 	brains[boss].aggro_r = 600.0
@@ -274,6 +304,87 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
 	else:
 		boss = spawn_enemy("elder", arena_center + Vector2(380, 0), 0)
 		brains[boss].aggro_all()
+
+## M1a tribulation: three waves of heavenly lightning, then the heart demon (your shadow self).
+func _build_tribulation(opts: Dictionary) -> void:
+	title = "Foundation Tribulation"
+	zoom_target = 0.95
+	bounds = Rect2(0, 0, 2400, 1500)
+	arena_center = Vector2(1200, 760)
+	arena_radius = 640.0
+	if not headless:
+		_make_ground()
+	for i in 6:
+		add_prop(_rock(), arena_center + Vector2(cos(TAU * i / 6.0 + 0.3) * 980, sin(TAU * i / 6.0 + 0.3) * 690))
+	_make_hero(arena_center, opts)
+	heaven = Actor.new()
+	heaven.fname = "Heaven"
+	heaven.visible = false
+	heaven.position = arena_center + Vector2(0, -2000)
+	entities.add_child(heaven)
+	heaven.setup(self, "m_v2", 0.01, 1)
+	heaven.power = float(opts.get("trib_power", 1.0))
+	trib_phase = 0
+	trib_t = 0.0
+	trib_next = 1.2
+	message.emit("Heavenly Tribulation descends. Endure three waves of lightning.", Color(0.85, 0.85, 1.0))
+
+func _step_tribulation(dt: float) -> void:
+	if trib_phase < 0 or trib_phase >= 3:
+		return
+	trib_t += dt
+	trib_next -= dt
+	var wave_len := 11.0
+	if trib_next <= 0.0 and hero.alive():
+		# one telegraphed bolt aimed at the cultivator (dodge it) + scattered bolts that deny ground; denser each wave.
+		# Tuned so a typical player ends the three waves at roughly a third of their health.
+		var n := 1 + trib_phase
+		var dmg: float = hero.max_hp * 0.05 * float(life_opts.get("trib_dmg", 1.0))
+		for k in n:
+			var off := Vector2.ZERO
+			if k > 0:
+				off = Vector2.RIGHT.rotated(rng.randf() * TAU) * rng.randf_range(150.0, 420.0) * Vector2(1.0, 0.65)
+			strike(heaven, hero.position + off, 90.0, dmg, Color(0.8, 0.85, 1.0), 0.8, {"stun": 0.25}, 140.0, true)
+		trib_next = [1.2, 1.0, 0.8][trib_phase] * rng.randf_range(0.85, 1.15)
+	if trib_t >= wave_len:
+		trib_t = 0.0
+		trib_phase += 1
+		if trib_phase < 3:
+			message.emit("Wave %d." % (trib_phase + 1), Color(0.85, 0.85, 1.0))
+			shake(0.3, 10.0)
+		else:
+			_spawn_shadow()
+
+func _spawn_shadow() -> void:
+	var a := Actor.new()
+	a.fname = "Heart Demon · " + hero.fname
+	a.realm_name = hero.realm_name
+	a.realm_tier = hero.realm_tier
+	a.position = arena_center + Vector2(380, 0)
+	entities.add_child(a)
+	a.setup(self, "m_v2", 0.17, 1)
+	a.kind = "human"
+	a.radius = hero.radius
+	a.max_hp = hero.max_hp * float(life_opts.get("shadow_hp", 1.0)); a.hp = a.max_hp
+	a.power = hero.power * float(life_opts.get("shadow_power", 0.9))
+	a.speed = hero.speed
+	a.element = hero.element
+	a.loadouts = hero.loadouts.duplicate(true)
+	a.manuals = hero.manuals.duplicate(true)
+	a.rig.tint = Color(0.38, 0.32, 0.5)
+	a.set_meta("type", "heart_demon")
+	a.rebuild_basic()
+	a.basic_spec.interval *= 1.3
+	actors.append(a)
+	var b := Brain2D.new(a, "enemy", "balanced", rng.randi())
+	b.pref_range = 380.0
+	b.dodge_chance = 0.4
+	b.priority = ["t0", "t1", "t2"]
+	brains[a] = b
+	b.aggro_all()
+	boss = a
+	message.emit("Your heart demon steps out of the lightning: yourself, without mercy.", Color(0.8, 0.6, 1.0))
+	shake(0.4, 12.0)
 
 func _build_stress(opts: Dictionary) -> void:
 	title = "Bullet stress test"
@@ -520,6 +631,7 @@ func step(dt: float) -> void:
 	_step_emitters(dt)
 	bullets.step(dt)
 	_step_loot(dt)
+	_step_tribulation(dt)
 	_step_fx(dt)
 	if camera:
 		var engaged := boss != null and boss.alive() and boss.aggro and mode == "map"
@@ -531,6 +643,17 @@ func step(dt: float) -> void:
 			focus = player.position.lerp(boss.position, 0.35)
 		camera.position = focus + lead + Vector2(0, -60)
 	_check_end()
+
+## M1a: what the cultivator brings home from this fight.
+func life_result() -> Dictionary:
+	var items := {}
+	if hero:
+		for it in hero.items:
+			items[it.id] = int(it.count)
+	return {"fight": life_opts.get("fight", ""), "result": result, "kills": kills_by_type.duplicate(),
+		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs,
+		"manuals": hero.manuals.duplicate(true) if hero else [], "combat_items": items,
+		"hp_frac": (hero.hp / hero.max_hp) if hero and hero.max_hp > 0.0 else 0.0, "elapsed": elapsed}
 
 func simulate(seconds: float, dt := 1.0 / 60.0) -> String:
 	var t := 0.0
@@ -545,6 +668,8 @@ func _check_end() -> void:
 	if not running:
 		return
 	if mode == "stress":
+		return
+	if mode == "tribulation" and trib_phase < 3:
 		return
 	for a in actors:
 		if a.team != 0 and a.alive() and a.kind != "swarm":
@@ -1160,6 +1285,7 @@ func on_death(a: Actor) -> void:
 		_on_party_fall(a)
 		return
 	var type: String = a.get_meta("type", "")
+	kills_by_type[type] = int(kills_by_type.get(type, 0)) + 1
 	if type != "cub":
 		message.emit("%s defeated." % a.fname, Color(1, 0.85, 0.6))
 	var chance: float = {"wolf": 0.3, "wolf_alpha": 1.0, "rogue": 1.0, "caster": 1.0, "elder": 1.0, "rival": 1.0, "wolf_king": 1.0}.get(type, 0.0)
