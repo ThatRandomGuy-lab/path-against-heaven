@@ -9,7 +9,7 @@ rig.json (pivot, parent, z) for the Godot loader. A preview with pivots goes to 
 """
 import json, os, sys
 from collections import deque
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -45,6 +45,51 @@ def remove_bg(im, tol):
     return im
 
 
+def subtract(layer, mask, fill):
+    hole = mask.point(lambda v: 255 if v > 90 else 0)
+    a = layer.getchannel("A")
+    if fill == "clear":
+        layer.putalpha(ImageChops.subtract(a, mask))
+        return layer
+    if fill == "inpaint":
+        # diffuse colours from the solid surroundings into the hole; the layer keeps its own outline
+        bb = hole.getbbox()
+        if not bb:
+            return layer
+        x0, y0, x1, y1 = max(0, bb[0] - 8), max(0, bb[1] - 8), min(layer.width, bb[2] + 8), min(layer.height, bb[3] + 8)
+        reg = layer.crop((x0, y0, x1, y1)).convert("RGBA")
+        hm = hole.crop((x0, y0, x1, y1))
+        solid = reg.getchannel("A").point(lambda v: 255 if v > 200 else 0)
+        known = ImageChops.multiply(ImageChops.invert(hm), solid)
+        rgb = reg.convert("RGB")
+        # start unknown pixels at the mean known colour so nothing diffuses in from black
+        stat = [0, 0, 0]
+        kp, rp = known.load(), rgb.load()
+        n = 0
+        for yy in range(0, rgb.height, 2):
+            for xx in range(0, rgb.width, 2):
+                if kp[xx, yy]:
+                    c = rp[xx, yy]; stat[0] += c[0]; stat[1] += c[1]; stat[2] += c[2]; n += 1
+        mean = tuple(int(v / max(1, n)) for v in stat)
+        base = Image.composite(rgb, Image.new("RGB", rgb.size, mean), known)
+        for _ in range(60):
+            base = Image.composite(rgb, base.filter(ImageFilter.BoxBlur(2)), known)
+        out = layer.copy()
+        patch = base.convert("RGBA")
+        patch.putalpha(reg.getchannel("A"))
+        out.paste(patch, (x0, y0), hm)
+        # restore the original outline alpha inside the hole region
+        a2 = out.getchannel("A")
+        a2.paste(reg.getchannel("A"), (x0, y0), hm)
+        out.putalpha(a2)
+        return out
+    col = Image.new("RGBA", layer.size, tuple(fill))
+    keep_alpha = a  # only paint where the layer had content
+    painted = Image.composite(col, layer, hole)
+    painted.putalpha(keep_alpha)
+    return painted
+
+
 def main(spec_path):
     spec = json.load(open(spec_path))
     src = Image.open(os.path.join(ROOT, spec["source"])).convert("RGBA")
@@ -69,13 +114,39 @@ def main(spec_path):
     os.makedirs(out, exist_ok=True)
     parts = {}
     layers = {}
+    masks = {}
     for name, p in spec["parts"].items():
+        if "copy_of" in p:
+            continue
         mask = Image.new("L", src.size, 0)
         ImageDraw.Draw(mask).polygon([tuple(v) for v in p["poly"]], fill=255)
+        if p.get("mask") == "dark":
+            # only the dark pixels inside the polygon (sash tassels over a light robe)
+            lum = src.convert("L").point(lambda v, t=p.get("dark_max", 70): 255 if v < t else 0)
+            lum = lum.filter(ImageFilter.MaxFilter(3))
+            mask = ImageChops.multiply(mask, lum)
         mask = mask.filter(ImageFilter.GaussianBlur(1.2))
+        masks[name] = mask
         layer = Image.new("RGBA", src.size, (0, 0, 0, 0))
         layer.paste(src, (0, 0), Image.composite(src.getchannel("A"), Image.new("L", src.size, 0), mask))
         layers[name] = layer
+    # subtract: a cut-out piece (hair, hand, sash, apron) leaves its pixels on the layers below it;
+    # remove them there and fill the hole (flat colour, "clear" or "inpaint" from the surroundings)
+    for name, p in spec["parts"].items():
+        for other, fill in p.get("subtract", {}).items():
+            layers[other] = subtract(layers[other], masks[name], fill)
+    # copies (placeholder back arm = darkened front arm moved to the far shoulder)
+    for name, p in spec["parts"].items():
+        if "copy_of" in p:
+            dx, dy = p["offset"]
+            srcl = layers[p["copy_of"]]
+            k = p.get("darken", 0.6)
+            r, g, b, a = srcl.split()
+            dark = Image.merge("RGBA", (r.point(lambda v: int(v * k)), g.point(lambda v: int(v * k)),
+                                        b.point(lambda v: int(v * k)), a))
+            lay = Image.new("RGBA", src.size, (0, 0, 0, 0))
+            lay.paste(dark, (dx, dy), dark)
+            layers[name] = lay
     # patch: paint holes that a moving part would reveal on its parent
     for name, p in spec["parts"].items():
         for patch in p.get("patch", []):
@@ -87,6 +158,8 @@ def main(spec_path):
         p = spec["parts"][name]
         parts[name] = {"parent": p.get("parent"), "z": p.get("z", 0), "pivot": p["pivot"],
                        "origin": [bbox[0], bbox[1]], "size": [crop.width, crop.height]}
+        if "attach" in p:
+            parts[name]["attach"] = p["attach"]
     json.dump({"name": spec["name"], "facing": spec.get("facing", "left"), "parts": parts},
               open(os.path.join(out, "rig.json"), "w"), indent=1)
     # preview: reassembled rest pose + pivots

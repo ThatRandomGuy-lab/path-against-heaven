@@ -1,0 +1,269 @@
+{
+ "name": "m_v2",
+ "facing": "left",
+ "parts": {
+  "pelvis": {
+   "parent": null,
+   "z": 0,
+   "pivot": [
+    420,
+    690
+   ],
+   "origin": [
+    269,
+    435
+   ],
+   "size": [
+    240,
+    274
+   ]
+  },
+  "chest": {
+   "parent": "pelvis",
+   "z": 4,
+   "pivot": [
+    405,
+    455
+   ],
+   "origin": [
+    294,
+    182
+   ],
+   "size": [
+    227,
+    274
+   ]
+  },
+  "head": {
+   "parent": "chest",
+   "z": 6,
+   "pivot": [
+    400,
+    232
+   ],
+   "origin": [
+    313,
+    43
+   ],
+   "size": [
+    216,
+    216
+   ]
+  },
+  "hair_back": {
+   "parent": "head",
+   "z": -1,
+   "pivot": [
+    452,
+    100
+   ],
+   "origin": [
+    425,
+    86
+   ],
+   "size": [
+    99,
+    148
+   ]
+  },
+  "arm_up_front": {
+   "parent": "chest",
+   "z": 7,
+   "pivot": [
+    548,
+    272
+   ],
+   "origin": [
+    511,
+    224
+   ],
+   "size": [
+    83,
+    244
+   ]
+  },
+  "arm_lo_front": {
+   "parent": "arm_up_front",
+   "z": 8,
+   "pivot": [
+    560,
+    452
+   ],
+   "origin": [
+    501,
+    417
+   ],
+   "size": [
+    93,
+    166
+   ]
+  },
+  "hand_front": {
+   "parent": "arm_lo_front",
+   "z": 9,
+   "pivot": [
+    528,
+    586
+   ],
+   "origin": [
+    456,
+    575
+   ],
+   "size": [
+    96,
+    95
+   ]
+  },
+  "thigh_back": {
+   "parent": "pelvis",
+   "z": -2,
+   "pivot": [
+    360,
+    705
+   ],
+   "origin": [
+    240,
+    677
+   ],
+   "size": [
+    189,
+    220
+   ]
+  },
+  "shin_back": {
+   "parent": "thigh_back",
+   "z": -3,
+   "pivot": [
+    310,
+    890
+   ],
+   "origin": [
+    147,
+    859
+   ],
+   "size": [
+    225,
+    302
+   ]
+  },
+  "thigh_front": {
+   "parent": "pelvis",
+   "z": 1,
+   "pivot": [
+    452,
+    705
+   ],
+   "origin": [
+    392,
+    677
+   ],
+   "size": [
+    203,
+    242
+   ]
+  },
+  "shin_front": {
+   "parent": "thigh_front",
+   "z": 2,
+   "pivot": [
+    548,
+    900
+   ],
+   "origin": [
+    485,
+    875
+   ],
+   "size": [
+    153,
+    316
+   ]
+  },
+  "apron": {
+   "parent": "pelvis",
+   "z": 2,
+   "pivot": [
+    365,
+    505
+   ],
+   "origin": [
+    283,
+    497
+   ],
+   "size": [
+    163,
+    199
+   ]
+  },
+  "sash_tail": {
+   "parent": "pelvis",
+   "z": 3,
+   "pivot": [
+    342,
+    505
+   ],
+   "origin": [
+    297,
+    497
+   ],
+   "size": [
+    89,
+    168
+   ]
+  },
+  "arm_up_back": {
+   "parent": "pelvis",
+   "z": -1,
+   "pivot": [
+    330,
+    260
+   ],
+   "origin": [
+    294,
+    213
+   ],
+   "size": [
+    82,
+    241
+   ],
+   "attach": {
+    "to": "chest",
+    "at": [
+     330,
+     260
+    ]
+   }
+  },
+  "arm_lo_back": {
+   "parent": "arm_up_back",
+   "z": 0,
+   "pivot": [
+    342,
+    440
+   ],
+   "origin": [
+    285,
+    407
+   ],
+   "size": [
+    90,
+    163
+   ]
+  },
+  "hand_back": {
+   "parent": "arm_lo_back",
+   "z": 1,
+   "pivot": [
+    310,
+    574
+   ],
+   "origin": [
+    239,
+    565
+   ],
+   "size": [
+    93,
+    91
+   ]
+  }
+ }
+}

@@ -47,6 +47,14 @@ var basic_cd := 0.0
 var swap_cd := 0.0
 var item_cd := 0.0
 var basic_hits := 0
+# --- M0g animation context (visual only; never read by gameplay) ---
+var chain_idx := 0          # which motion of the 3-hit chain the last basic used
+var atk_t0 := -10.0         # clock at the last basic attack
+var atk_move := ""          # its move name (keeps playing its follow-through after the state ends)
+var item_anim := ""         # one-arm overlay move for quick items
+var item_anim_t := 0.0
+var hit_back := false       # last hit came from behind
+var blinked := false        # last movement art was a blink
 var combo_n := 0
 var combo_t := 0.0
 var command := "focus"          # companions: focus | guard | fallback
@@ -141,6 +149,9 @@ func rebuild_basic() -> void:
 	var lo := loadout()
 	var art: Dictionary = lo.get("basic", {"form": "spell", "affixes": [], "mastery": 5})
 	basic_spec = Arts.basic_spec(art.get("form", "spell"), element, art, power)
+	if rig and rig.v2:
+		var sm: Dictionary = basic_spec.get("sprite_meta", {})
+		rig.set_weapon(String(sm.get("sprite", "")), String(basic_spec.form))
 
 func auto_on(key: String) -> bool:
 	return bool(loadout().get("auto", {}).get(key, false))
@@ -184,7 +195,10 @@ func step(dt: float) -> void:
 			_die()
 	_tick(dt)
 	if state == "dead":
-		rig.pose("dead", clock, state_t)
+		if rig.v2:
+			rig.animate({"move": "death", "t": state_t, "facing": facing}, dt)
+		else:
+			rig.pose("dead", clock, state_t)
 		# dissolve: fall, then fade out and leave the field (no bodies left on screen)
 		var k := clampf((state_t - 0.55) / 0.5, 0.0, 1.0)
 		modulate.a = 1.0 - k
@@ -309,6 +323,8 @@ func _use_item(i: int) -> void:
 					a.root_t = 2.5
 		"tal_meteor": world.strike(self, aim, 140.0, 60.0 * power, Color(1, 0.75, 0.3), 0.8, {"burn": 4.0}, 300.0, false, "fireball")
 	world.add_text(hit_center() + Vector2(0, -100), it.name, Color(0.9, 1, 0.8), 20)
+	item_anim = "item_pill" if String(it.id).begins_with("pill") else "item_talisman"
+	item_anim_t = 0.0
 
 func _movement_art() -> void:
 	var id: String = loadout().get("move", "cloud_step")
@@ -317,6 +333,7 @@ func _movement_art() -> void:
 	var dir := move.normalized() if move.length() > 0.1 else (aim - position).normalized()
 	if dir == Vector2.ZERO:
 		dir = Vector2(facing, 0)
+	blinked = id == "blink" and qi >= 6
 	if id == "blink" and qi >= 6:
 		qi -= 6
 		world.add_afterimage(self)
@@ -361,7 +378,10 @@ func _fire_basic() -> void:
 	if basic_spec.get("hp_cost", 0.0) > 0.0:
 		hp = maxf(1.0, hp - basic_spec.hp_cost)
 	world.fire_basic(self, aim)
-	if state in ["idle", "run"]:
+	chain_idx = 0 if clock - atk_t0 > 0.8 else (chain_idx + 1) % 3
+	atk_t0 = clock
+	atk_move = "atk_%s_%d" % [basic_spec.form, chain_idx]
+	if state in ["idle", "run", "attack"]:
 		_enter("attack", minf(0.3, basic_spec.interval))
 
 func launch_swords(target_point: Vector2) -> void:
@@ -396,6 +416,9 @@ func _move(dt: float) -> void:
 
 func _view() -> void:
 	rig.set_facing(facing)
+	if rig.v2:
+		_view_v2()
+		return
 	var k := state_t / state_dur if state_dur > 0.0 else 0.0
 	var v := state
 	match state:
@@ -404,6 +427,53 @@ func _view() -> void:
 	if kind in ["beast", "swarm", "summon"] and state == "cast" and _cast_id == "pounce":
 		v = "pounce"
 	rig.pose(v, clock, state_t, 0.3 if state == "ward" else k)
+	rig.flash(flash_t / 0.12 if flash_t > 0.0 else 0.0)
+	var a := 0.5 if iframes > 0.0 else (0.68 if ghost else 1.0)
+	rig.modulate.a = a
+	if freeze_t > 0.0:
+		rig.modulate = Color(0.6, 0.85, 1.3, a)
+	queue_redraw()
+
+## M0g: pick the move for the current state and drive the keyframed rig.
+func _view_v2() -> void:
+	var mv := "idle"
+	var t := state_t
+	var prog := state_t / state_dur if state_dur > 0.0 else 0.0
+	match state:
+		"dead": mv = "death"
+		"stun": mv = "stun"
+		"hit": mv = "hurt"
+		"dash": mv = "blink" if blinked else "dash"
+		"ward": mv = "ward"
+		"attack":
+			mv = atk_move if atk_move != "" else "atk_spell_0"
+			t = clock - atk_t0
+		"cast", "ult":
+			mv = RigAnim.tech_move(_cast_id)
+		"run": mv = "run"
+		_:
+			mv = "idle"
+	# let a basic attack finish its flowing follow-through after the short attack state ends
+	if state == "idle" and atk_move != "" and RigAnim.has_move(atk_move):
+		var al: float = float(RigAnim.MOVES[atk_move]["len"])
+		if clock - atk_t0 < al:
+			mv = atk_move
+			t = clock - atk_t0
+	if mv in ["idle", "run", "stun", "ward"]:
+		t = clock
+	var origin := hit_center()
+	var pitch := 0.0
+	if mv.begins_with("atk_") or mv.begins_with("tech_") or mv.begins_with("item_"):
+		var d := aim - origin
+		pitch = rad_to_deg(atan2(-d.y, absf(d.x) + 1.0))
+	if item_anim != "":
+		item_anim_t += _dt
+		if item_anim_t > float(RigAnim.MOVES[item_anim]["len"]):
+			item_anim = ""
+	var stance: String = String(basic_spec.get("form", "")) if not basic_spec.is_empty() else ""
+	rig.animate({"move": mv, "t": t, "prog": prog, "stance": stance, "vx": vel.x + move.x * speed * (1.0 if state == "run" else 0.0),
+		"facing": facing, "pitch": pitch, "hit_back": hit_back, "flee": hero and bool(world.fleeing),
+		"overlay": item_anim, "overlay_t": item_anim_t}, _dt)
 	rig.flash(flash_t / 0.12 if flash_t > 0.0 else 0.0)
 	var a := 0.5 if iframes > 0.0 else (0.68 if ghost else 1.0)
 	rig.modulate.a = a
@@ -471,6 +541,7 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 	if not super_armor and knock > 0.0 and kind != "boss":
 		vel += (position - from).normalized() * knock * (2.0 if kind in ["beast", "swarm"] else 3.0)
 		if amount >= max_hp * 0.08 and state in ["idle", "run", "attack"]:
+			hit_back = (from.x - position.x) * float(facing) < 0.0
 			_enter("hit", 0.18)
 	if amount >= 0.5:
 		var txt := ("Breach -%d" if breach else "-%d") % roundi(amount)

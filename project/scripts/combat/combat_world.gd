@@ -56,10 +56,10 @@ const ENEMIES := {
 	"wolf_alpha": {"name": "Wolf Alpha", "realm": "Qi Condensation 10", "tier": 1.75, "rig": "wolf", "scale": 0.20, "kind": "beast", "hp": 170.0, "speed": 320.0, "radius": 44.0, "techs": ["howl", "pounce", "bite"], "range": 80.0, "dodge": 0.0, "level": 1.2},
 	"cub":        {"name": "Wolf Cub", "realm": "Qi Condensation 2", "tier": 1.0, "rig": "wolf", "scale": 0.085, "kind": "swarm", "hp": 16.0, "speed": 370.0, "radius": 20.0, "techs": ["nip"], "range": 40.0, "dodge": 0.0, "level": 0.6},
 	"wolf_king":  {"name": "Silvermane Wolf King", "realm": "Foundation Peak · Beast King", "tier": 2.75, "rig": "wolf", "scale": 0.55, "kind": "boss", "hp": 5200.0, "speed": 250.0, "radius": 110.0, "techs": ["sweep", "stomp", "howl_wave", "summon_cubs"], "range": 200.0, "dodge": 0.0, "level": 2.0},
-	"rogue":      {"name": "Rogue Disciple", "realm": "Qi Condensation 12", "tier": 1.75, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
-	"caster":     {"name": "Tide Adept", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 150.0, "speed": 270.0, "radius": 28.0, "element": "water", "form": "spell", "techs": ["mines", "ring8"], "range": 480.0, "dodge": 0.45, "level": 1.3, "tint": Color(0.7, 0.85, 1.1)},
-	"elder":      {"name": "Rogue Elder", "realm": "Core Formation 1", "tier": 3.0, "rig": "m_base", "scale": 0.25, "kind": "boss", "hp": 2600.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
-	"rival":      {"name": "Rival Disciple", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_base", "scale": 0.17, "kind": "human", "hp": 420.0, "speed": 330.0, "radius": 28.0, "element": "lightning", "form": "finger", "techs": [], "range": 420.0, "dodge": 0.6, "level": 1.0, "tint": Color(0.85, 0.85, 1.15), "swords": 1},
+	"rogue":      {"name": "Rogue Disciple", "realm": "Qi Condensation 12", "tier": 1.75, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
+	"caster":     {"name": "Tide Adept", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 150.0, "speed": 270.0, "radius": 28.0, "element": "water", "form": "spell", "techs": ["mines", "ring8"], "range": 480.0, "dodge": 0.45, "level": 1.3, "tint": Color(0.7, 0.85, 1.1)},
+	"elder":      {"name": "Rogue Elder", "realm": "Core Formation 1", "tier": 3.0, "rig": "m_v2", "scale": 0.25, "kind": "boss", "hp": 2600.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
+	"rival":      {"name": "Rival Disciple", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 420.0, "speed": 330.0, "radius": 28.0, "element": "lightning", "form": "finger", "techs": [], "range": 420.0, "dodge": 0.6, "level": 1.0, "tint": Color(0.85, 0.85, 1.15), "swords": 1},
 }
 
 ## Prototype companions (generic test allies; real companions come with their own art in M2).
@@ -117,7 +117,7 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 	hero.hero = true
 	hero.position = pos
 	entities.add_child(hero)
-	hero.setup(self, "m_base", 0.17, 0)
+	hero.setup(self, "m_v2", 0.17, 0)
 	hero.radius = 26.0
 	hero.max_hp = 420.0; hero.hp = 420.0
 	var fe: bool = opts.get("realm", "fe") == "fe"
@@ -150,7 +150,7 @@ func _add_companions(n: int) -> void:
 		a.fname = d.name
 		a.position = clamp_to_walkable(hero.position + Vector2(-90 - 60 * i, 80 * (i - 1)), 26.0)
 		entities.add_child(a)
-		a.setup(self, "m_base", 0.16, 0)
+		a.setup(self, "m_v2", 0.16, 0)
 		a.radius = 26.0
 		a.max_hp = 320.0; a.hp = 320.0
 		a.realm_tier = hero.realm_tier
@@ -586,7 +586,7 @@ func _check_situational() -> void:
 	a.fname = "Han Ze (old friend)"
 	a.position = clamp_to_walkable(hero.position + Vector2(-520, 120), 26.0)
 	entities.add_child(a)
-	a.setup(self, "m_base", 0.16, 0)
+	a.setup(self, "m_v2", 0.16, 0)
 	a.radius = 26.0
 	a.max_hp = 360.0; a.hp = 360.0
 	a.realm_tier = hero.realm_tier

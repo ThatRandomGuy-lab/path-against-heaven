@@ -48,9 +48,163 @@ func load_rig(rig_name: String, scale_px: float = 0.45) -> void:
 			bone.position = Vector2(p.pivot[0] - par.pivot[0], p.pivot[1] - par.pivot[1])
 			bone.show_behind_parent = int(p.z) < int(par.z)
 	kind = "quad" if bones.has("body") else "biped"
+	v2 = bones.has("pelvis")
+	_attach.clear()
+	for pname in parts:
+		var p2: Dictionary = parts[pname]
+		if p2.has("attach"):
+			var at: Array = p2["attach"]["at"]
+			var to: String = p2["attach"]["to"]
+			var tp: Array = parts[to]["pivot"]
+			_attach.append([bones[pname], bones[to], Vector2(float(at[0]) - float(tp[0]), float(at[1]) - float(tp[1]))])
+	_rest_pos.clear()
+	for pname in bones:
+		_rest_pos[pname] = bones[pname].position
 	scale = Vector2(scale_px, scale_px)
 	foot_offset = (bottom - root_pivot_y) * scale_px
 	position.y = -foot_offset  # owner's origin = feet on the ground
+
+# ------------------------------------------------------------------ rig v2 (M0g)
+var v2 := false
+var _attach: Array = []            # [bone, follow_bone, point in follow_bone space]
+var _rest_pos := {}
+var _move := ""
+var _move_t := -1.0
+var _pose := {}                    # last applied joint values
+var _from := {}                    # pose at the start of a cross-fade
+var _fade_t := 1.0
+var _fade_len := 0.1
+var _spring := {"hair_back": [0.0, 0.0], "sash_tail": [0.0, 0.0], "apron": [0.0, 0.0]}
+var _prev_vx := 0.0
+var _weapon: Node2D = null
+var _weapon_spr: Sprite2D = null
+const WEAPON := {   # length in rig px, grip point as a fraction of the sprite width from the hilt end
+	"sword": [560.0, 0.12], "saber": [520.0, 0.13], "spear": [1250.0, 0.30]}
+const FIST := Vector2(-22.0, 40.0)   # fist centre relative to the wrist pivot (rig px)
+
+## Held weapon for sword/saber/spear users (the same painted sprite as their projectile). "" = bare hands.
+func set_weapon(sprite_name: String, form: String) -> void:
+	if not v2:
+		return
+	if _weapon == null:
+		_weapon = Node2D.new()
+		_weapon.name = "weapon"
+		_weapon_spr = Sprite2D.new()
+		_weapon_spr.centered = false
+		_weapon.add_child(_weapon_spr)
+		bones["hand_front"].add_child(_weapon)
+		_weapon.position = FIST
+		_weapon.show_behind_parent = true   # the fist wraps over the grip
+	var path := "res://art/fx/gen/%s.png" % sprite_name
+	if sprite_name == "" or not WEAPON.has(form) or not ResourceLoader.exists(path):
+		_weapon.visible = false
+		return
+	var tex: Texture2D = load(path)
+	var spec: Array = WEAPON[form]
+	var sc: float = float(spec[0]) / float(tex.get_width())
+	_weapon_spr.texture = tex
+	_weapon_spr.scale = Vector2(sc, sc)
+	_weapon_spr.position = Vector2(-float(spec[1]) * tex.get_width() * sc, -tex.get_height() * sc * 0.5)
+	_weapon.visible = true
+
+## Drive a v2 rig. ctx: move, t (s in move), prog (0..1 cast progress), stance (form), vx (world px/s),
+## facing, pitch (deg, + = aiming up), hit_back (bool), flee (bool), overlay ("" or item move), overlay_t.
+func animate(ctx: Dictionary, dt: float) -> void:
+	if bones.is_empty() or not v2:
+		return
+	var mv: String = ctx.get("move", "idle")
+	var t: float = float(ctx.get("t", 0.0))
+	if mv != _move or t + 0.0001 < _move_t:
+		_from = _pose.duplicate()
+		_fade_t = 0.0
+		var md: Dictionary = RigAnim.MOVES.get(mv, {})
+		_fade_len = float(md.get("blend", 0.1))
+		_move = mv
+	_move_t = t
+	var pose := {}
+	RigAnim.sample(mv, t, float(ctx.get("prog", 0.0)), String(ctx.get("stance", "")), pose)
+	var md2: Dictionary = RigAnim.MOVES.get(mv, {})
+	var pitch: float = clampf(float(ctx.get("pitch", 0.0)), -50.0, 50.0)
+	for j in md2.get("aim", []):
+		pose[j] = float(pose[j]) + pitch
+	if mv == "hurt" and bool(ctx.get("hit_back", false)):
+		for j in ["ch", "hd", "fx"]:
+			pose[j] = -float(pose[j])
+	if bool(ctx.get("flee", false)) and mv == "run":
+		pose["hd"] = float(pose["hd"]) + 12.0
+		pose["ch"] = float(pose["ch"]) - 6.0
+	var ov: String = ctx.get("overlay", "")
+	if ov != "":
+		var op := {}
+		var ot: float = float(ctx.get("overlay_t", 0.0))
+		RigAnim.sample(ov, ot, 0.0, String(ctx.get("stance", "")), op)
+		var ol: float = float(RigAnim.MOVES[ov]["len"])
+		var wgt: float = sin(clampf(ot / ol, 0.0, 1.0) * PI)
+		for j in ["au", "al", "ha", "hd"]:
+			pose[j] = lerpf(float(pose[j]), float(op[j]), wgt)
+	if _fade_t < _fade_len and not _from.is_empty():
+		var k: float = smoothstep(0.0, 1.0, _fade_t / _fade_len)
+		for j in pose:
+			var a0: float = float(_from.get(j, pose[j]))
+			var b0: float = float(pose[j])
+			if j == "w":   # weapon spins: blend the short way round
+				b0 += 360.0 * roundf((a0 - b0) / 360.0)
+			pose[j] = lerpf(a0, b0, k)
+		_fade_t += dt
+	_pose = pose
+	_apply(pose, ctx, dt)
+
+func _apply(p: Dictionary, ctx: Dictionary, dt: float) -> void:
+	var pel: Node2D = bones["pelvis"]
+	pel.position = Vector2(-float(p["fx"]), -float(p["py"]))
+	pel.rotation = deg_to_rad(float(p["pv"]))
+	var map := {"chest": "ch", "head": "hd", "arm_up_front": "au", "arm_lo_front": "al", "hand_front": "ha",
+		"arm_up_back": "bu", "arm_lo_back": "bl", "hand_back": "bh",
+		"thigh_front": "tf", "shin_front": "sf", "thigh_back": "tb", "shin_back": "sb"}
+	for b in map:
+		if bones.has(b):
+			bones[b].rotation = deg_to_rad(float(p[map[b]]))
+	# shoulder reach: the near shoulder slides forward (-x) as the body turns into a strike
+	if bones.has("arm_up_front"):
+		bones["arm_up_front"].position = _rest_pos["arm_up_front"] + Vector2(-float(p["sr"]), 0.0)
+	# back arm hangs from the chest's far shoulder although it draws behind the pelvis
+	for a in _attach:
+		var bone: Node2D = a[0]
+		var follow: Node2D = a[1]
+		bone.position = _local_point(bone.get_parent(), follow, a[2] + Vector2(-float(p["br"]), 0.0))
+	if _weapon:
+		_weapon.rotation = deg_to_rad(90.0 + float(p["w"]))
+	_springs(p, ctx, dt)
+
+func _local_point(parent: Node2D, follow: Node2D, pt: Vector2) -> Vector2:
+	# follow-bone point -> parent space (both under the same rig root)
+	var g := follow.get_global_transform() * pt
+	return parent.get_global_transform().affine_inverse() * g
+
+func _springs(p: Dictionary, ctx: Dictionary, dt: float) -> void:
+	dt = clampf(dt, 0.0, 1.0 / 30.0)
+	if dt <= 0.0:
+		return
+	var fac: int = int(ctx.get("facing", facing))
+	var vx: float = float(ctx.get("vx", 0.0)) * float(-fac)        # rig-local: forward is -x
+	var acc: float = (vx - _prev_vx) / dt
+	_prev_vx = vx
+	var pv: float = float(p["pv"])
+	var specs := {
+		"hair_back": [-(pv + float(p["ch"]) + float(p["hd"])) * 0.8, 90.0, 9.0, 40.0],
+		"sash_tail": [-pv * 0.9 - float(p["ch"]) * 0.2, 70.0, 6.0, 35.0],
+		"apron": [-pv * 0.9 + float(p["tf"]) * 0.4, 120.0, 14.0, 22.0],
+	}
+	for b in specs:
+		if not bones.has(b):
+			continue
+		var sp: Array = specs[b]
+		var st: Array = _spring[b]
+		var target: float = float(sp[0]) + vx * 0.035
+		var a: float = float(sp[1]) * (target - st[0]) - float(sp[2]) * st[1] + acc * 0.02
+		st[1] += a * dt
+		st[0] = clampf(st[0] + st[1] * dt, -float(sp[3]), float(sp[3]))
+		bones[b].rotation = deg_to_rad(st[0])
 
 func set_facing(dir: int) -> void:
 	facing = dir
@@ -68,12 +222,18 @@ func _r(part: String, deg: float) -> void:
 func _reset() -> void:
 	for k in bones:
 		bones[k].rotation = 0.0
-	var root: Node2D = bones["body"] if kind == "quad" else bones["torso"]
-	root.position = Vector2.ZERO
+	var rk := "body" if kind == "quad" else ("pelvis" if v2 else "torso")
+	if bones.has(rk):
+		bones[rk].position = Vector2.ZERO
 
 ## Pure function of time: s = state, time = global clock, st = time in state, k = 0..1 progress.
 func pose(s: String, time: float, st: float, k: float = 0.0) -> void:
 	if bones.is_empty():
+		return
+	if v2:
+		# legacy callers on a v2 rig: map the old state names onto the move library
+		var m := {"attack": "atk_sword_0", "cast": "tech_seal", "ultimate": "tech_divine", "dead": "death", "hit": "hurt"}
+		animate({"move": m.get(s, s if RigAnim.has_move(s) else "idle"), "t": st, "prog": k}, 1.0 / 60.0)
 		return
 	_reset()
 	if kind == "quad":
