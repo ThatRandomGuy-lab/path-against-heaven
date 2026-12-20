@@ -2996,5 +2996,215 @@
     "seed": null
    }
   ]
+ },
+ "BEAST-boar_0": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041229865-s833",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93000,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant iron-hide spirit boar, feral beast, dark iron-grey armoured hide plates along its back, bristly black mane, long curved ivory tusks, glowing amber eyes, standing on all four legs, legs clearly separated, short tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-boar_0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-boar_1": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041238940-7lns",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93007,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant iron-hide spirit boar, feral beast, dark iron-grey armoured hide plates along its back, bristly black mane, long curved ivory tusks, glowing amber eyes, standing on all four legs, legs clearly separated, short tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-boar_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-boar_2": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041247789-34my",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93014,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant iron-hide spirit boar, feral beast, dark iron-grey armoured hide plates along its back, bristly black mane, long curved ivory tusks, glowing amber eyes, standing on all four legs, legs clearly separated, short tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-boar_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-serpent_0": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041308195-xfb4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93021,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant venom spirit serpent, feral snake, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, long body stretched out almost straight along the ground, head raised slightly on the left, tail on the right, the whole length visible, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-serpent_0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-serpent_1": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041318790-x8oo",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93028,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant venom spirit serpent, feral snake, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, long body stretched out almost straight along the ground, head raised slightly on the left, tail on the right, the whole length visible, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-serpent_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-serpent_2": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041330401-a02t",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93035,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant venom spirit serpent, feral snake, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, long body stretched out almost straight along the ground, head raised slightly on the left, tail on the right, the whole length visible, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-serpent_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-hawk_0": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041343722-h0q7",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93042,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant thunder spirit hawk, bird of prey, storm-grey and white feathers with electric blue accents, crackling sparks along the wing tips, flying, both wings raised high and spread, full wingspan visible, talons open, fanned tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-hawk_0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-hawk_1": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041358152-1wjt",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93049,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant thunder spirit hawk, bird of prey, storm-grey and white feathers with electric blue accents, crackling sparks along the wing tips, flying, both wings raised high and spread, full wingspan visible, talons open, fanned tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-hawk_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-hawk_2": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041419592-g5dk",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93056,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant thunder spirit hawk, bird of prey, storm-grey and white feathers with electric blue accents, crackling sparks along the wing tips, flying, both wings raised high and spread, full wingspan visible, talons open, fanned tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-hawk_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-ape_0": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041431219-7zd0",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93063,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant stone-arm spirit ape, feral gorilla-like beast, massive long arms covered in grey stone plates, shaggy dark brown fur, glowing green eyes, standing upright on two legs, legs apart, long arms hanging down at its sides, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-ape_0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-ape_1": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041501976-dbgy",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93070,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant stone-arm spirit ape, feral gorilla-like beast, massive long arms covered in grey stone plates, shaggy dark brown fur, glowing green eyes, standing upright on two legs, legs apart, long arms hanging down at its sides, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-ape_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-ape_2": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041515154-w5xo",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93077,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant stone-arm spirit ape, feral gorilla-like beast, massive long arms covered in grey stone plates, shaggy dark brown fur, glowing green eyes, standing upright on two legs, legs apart, long arms hanging down at its sides, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-ape_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-serpent2_0": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041606001-fzps",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93500,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant venom cobra, legless snake, no legs, no limbs, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, body lying flat on the ground stretched out horizontally in a long gentle wave, head raised slightly on the left, tail on the right, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-serpent2_0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-serpent2_1": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041628762-nufg",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93511,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant venom cobra, legless snake, no legs, no limbs, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, body lying flat on the ground stretched out horizontally in a long gentle wave, head raised slightly on the left, tail on the right, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-serpent2_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BEAST-serpent2_2": {
+  "batch": "batch2a_beasts",
+  "workflow": "1744820-20261220041639748-79k4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 93522,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, solo, giant venom cobra, legless snake, no legs, no limbs, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, body lying flat on the ground stretched out horizontally in a long gentle wave, head raised slightly on the left, tail on the right, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+  "images": [
+   {
+    "path": "art/raw/batch2a_beasts/BEAST-serpent2_2_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

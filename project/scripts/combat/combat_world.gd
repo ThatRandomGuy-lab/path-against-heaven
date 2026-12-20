@@ -227,12 +227,30 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 		a.basic_spec.interval *= 1.6
 	if d.get("swords", 0) > 0:
 		a.set_sword_count(d.swords)
+	if d.kind == "human" or d.has("form"):
+		a.set_meta("inventory", _make_inventory(type, d))
 	actors.append(a)
 	var b := Brain2D.new(a, "swarm" if d.kind == "swarm" else "enemy", "aggressive" if d.kind in ["beast", "swarm"] else "balanced", rng.randi())
 	b.pref_range = d.range
 	b.dodge_chance = d.dodge
 	brains[a] = b
 	return a
+
+## M1a.1: a cultivator carries real things, and drops exactly those (no random loot rolls).
+const NPC_KIT := {
+	"rogue": {"grade": "spirit", "stones": [15, 35], "items": [["pill_vitality", 1], ["tal_edge", 1]], "herbs": 0},
+	"caster": {"grade": "earth", "stones": [25, 45], "items": [["pill_qi", 2], ["tal_bind", 1]], "herbs": 1},
+	"rival": {"grade": "earth", "stones": [40, 70], "items": [["pill_vitality", 2], ["tal_meteor", 1]], "herbs": 0},
+	"elder": {"grade": "heaven", "stones": [180, 260], "items": [["pill_vitality", 3], ["tal_meteor", 2], ["pill_qi", 2]], "herbs": 3},
+}
+func _make_inventory(type: String, d: Dictionary) -> Dictionary:
+	var kit: Dictionary = NPC_KIT.get(type, {"grade": "mortal", "stones": [5, 15], "items": [], "herbs": 0})
+	var grade: String = kit.grade
+	var form: String = d.get("form", "sword")
+	var art := {"form": form, "grade": grade, "affixes": Affixes.roll(grade, rng), "mastery": 5}
+	art["name"] = Arts.manual_name(form, grade, d.get("element", "fire"))
+	var st: Array = kit.stones
+	return {"manual": art, "stones": rng.randi_range(int(st[0]), int(st[1])), "items": (kit.items as Array).duplicate(true), "herbs": int(kit.herbs)}
 
 func _build_map(opts: Dictionary) -> void:
 	title = "Hunt · Baishou Forest"
@@ -681,6 +699,8 @@ func _check_end() -> void:
 
 func _finish(r: String) -> void:
 	if running:
+		if r == "victory" and hero and hero.alive():
+			collect_all_loot()
 		running = false
 		result = r
 		finished.emit(r)
@@ -1288,27 +1308,28 @@ func on_death(a: Actor) -> void:
 	kills_by_type[type] = int(kills_by_type.get(type, 0)) + 1
 	if type != "cub":
 		message.emit("%s defeated." % a.fname, Color(1, 0.85, 0.6))
-	var chance: float = {"wolf": 0.3, "wolf_alpha": 1.0, "rogue": 1.0, "caster": 1.0, "elder": 1.0, "rival": 1.0, "wolf_king": 1.0}.get(type, 0.0)
 	var at := a.position
-	if rng.randf() < chance:
-		var grade: String = {"wolf": "mortal", "wolf_alpha": "spirit", "rogue": "spirit", "caster": "earth", "elder": "heaven", "rival": "earth", "wolf_king": "heaven"}.get(type, "mortal")
-		var forms := ["sword", "saber", "spear", "fist", "palm", "finger"]
-		var art := {"form": forms[rng.randi_range(0, forms.size() - 1)], "grade": grade, "affixes": Affixes.roll(grade, rng), "mastery": 5}
-		art["name"] = Arts.manual_name(art.form, grade, hero.element)
-		_drop(at, {"kind": "manual", "icon": "manual_" + grade, "grade": grade, "art": art})
-	if type != "cub":
-		var stones: int = {"wolf": 3, "wolf_alpha": 12, "rogue": 20, "caster": 30, "elder": 200, "rival": 50, "wolf_king": 300}.get(type, 2)
-		_drop(at, {"kind": "stones", "icon": "spirit_stone", "grade": "spirit", "count": stones})
-	if a.kind in ["beast", "boss"] and type != "elder" and (rng.randf() < 0.4 or type in ["wolf_alpha", "wolf_king"]):
-		_drop(at, {"kind": "core", "icon": "beast_core", "grade": "earth" if type == "wolf_king" else "spirit",
-			"name": "Silvermane Beast Core" if type == "wolf_king" else "%s Core" % a.fname})
-	if a.kind in ["human", "boss"] and type != "wolf_king":
-		if rng.randf() < 0.25:
-			_drop(at, {"kind": "item", "icon": "vitality_pill", "grade": "spirit", "item": "pill_vitality"})
-		if rng.randf() < 0.2:
-			_drop(at, {"kind": "herb", "icon": "spirit_herb", "grade": "spirit", "count": rng.randi_range(1, 3)})
-		if rng.randf() < 0.2:
-			_drop(at, {"kind": "item", "icon": "talisman", "grade": "spirit", "item": ["tal_edge", "tal_bind", "tal_meteor"][rng.randi_range(0, 2)]})
+	if a.has_meta("inventory"):
+		# a cultivator drops exactly what they carried: their own manual, pouch, pills, talismans, herbs
+		var inv: Dictionary = a.get_meta("inventory")
+		if inv.has("manual"):
+			var art: Dictionary = inv.manual
+			_drop(at, {"kind": "manual", "icon": "manual_" + String(art.grade), "grade": art.grade, "art": art})
+		if int(inv.get("stones", 0)) > 0:
+			_drop(at, {"kind": "stones", "icon": "spirit_stone", "grade": "spirit", "count": int(inv.stones)})
+		for it in inv.get("items", []):
+			for k in int(it[1]):
+				_drop(at, {"kind": "item", "icon": "vitality_pill" if String(it[0]).begins_with("pill") else "talisman", "grade": "spirit", "item": it[0]})
+		if int(inv.get("herbs", 0)) > 0:
+			_drop(at, {"kind": "herb", "icon": "spirit_herb", "grade": "spirit", "count": int(inv.herbs)})
+	else:
+		# beasts: cores and spirit stones (your choice for M1a.1)
+		var bd: Dictionary = BEAST_DROPS.get(type, {"stones": 2, "core": 0.3})
+		if int(bd.stones) > 0:
+			_drop(at, {"kind": "stones", "icon": "spirit_stone", "grade": "spirit", "count": int(bd.stones)})
+		if rng.randf() < float(bd.core):
+			var king: bool = a.kind == "boss"
+			_drop(at, {"kind": "core", "icon": "beast_core", "grade": "earth" if king else "spirit", "name": "%s Core" % a.fname})
 	if a == boss:
 		bullets.clear_team(1)
 		emitters.clear()
@@ -1316,6 +1337,11 @@ func on_death(a: Actor) -> void:
 			if x.kind == "swarm" and x.alive():
 				x.hp = 0.0
 				x._enter("dead")
+
+const BEAST_DROPS := {
+	"cub": {"stones": 0, "core": 0.0}, "wolf": {"stones": 3, "core": 0.35}, "wolf_alpha": {"stones": 12, "core": 1.0},
+	"wolf_king": {"stones": 300, "core": 1.0},
+}
 
 func _drop(at: Vector2, l: Dictionary) -> void:
 	var pos := at + Vector2(rng.randf_range(-45, 45), rng.randf_range(-25, 25))
@@ -1363,11 +1389,22 @@ func _step_loot(dt: float) -> void:
 	var keep: Array = []
 	for l in loot:
 		l.t += dt
-		if l.pos.distance_to(player.position) < 70.0 and player.alive():
+		var d: float = l.pos.distance_to(player.position) if player else 1e9
+		if d < 220.0 and player.alive() and l.t > 0.35:
+			# loot flies to you
+			l.pos = l.pos.move_toward(player.position, (500.0 + (220.0 - d) * 6.0) * dt)
+			d = l.pos.distance_to(player.position)
+		if d < 40.0 and player.alive():
 			_pick(l)
 		else:
 			keep.append(l)
 	loot = keep
+
+## Everything still lying on the field is gathered when the fight is won.
+func collect_all_loot() -> void:
+	for l in loot:
+		_pick(l)
+	loot.clear()
 
 func _pick(l: Dictionary) -> void:
 	var col: Color = Affixes.GRADE_COL.get(l.grade, Color.WHITE)

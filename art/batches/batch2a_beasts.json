@@ -1,0 +1,141 @@
+{
+ "batch": "batch2a_beasts",
+ "buzz_cap": 60,
+ "jobs": [
+  {
+   "id": "BEAST-boar_0",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93000,
+   "prompt": "no humans, solo, giant iron-hide spirit boar, feral beast, dark iron-grey armoured hide plates along its back, bristly black mane, long curved ivory tusks, glowing amber eyes, standing on all four legs, legs clearly separated, short tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-boar_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93007,
+   "prompt": "no humans, solo, giant iron-hide spirit boar, feral beast, dark iron-grey armoured hide plates along its back, bristly black mane, long curved ivory tusks, glowing amber eyes, standing on all four legs, legs clearly separated, short tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-boar_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93014,
+   "prompt": "no humans, solo, giant iron-hide spirit boar, feral beast, dark iron-grey armoured hide plates along its back, bristly black mane, long curved ivory tusks, glowing amber eyes, standing on all four legs, legs clearly separated, short tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-serpent_0",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93021,
+   "prompt": "no humans, solo, giant venom spirit serpent, feral snake, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, long body stretched out almost straight along the ground, head raised slightly on the left, tail on the right, the whole length visible, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-serpent_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93028,
+   "prompt": "no humans, solo, giant venom spirit serpent, feral snake, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, long body stretched out almost straight along the ground, head raised slightly on the left, tail on the right, the whole length visible, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-serpent_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93035,
+   "prompt": "no humans, solo, giant venom spirit serpent, feral snake, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, long body stretched out almost straight along the ground, head raised slightly on the left, tail on the right, the whole length visible, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-hawk_0",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93042,
+   "prompt": "no humans, solo, giant thunder spirit hawk, bird of prey, storm-grey and white feathers with electric blue accents, crackling sparks along the wing tips, flying, both wings raised high and spread, full wingspan visible, talons open, fanned tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-hawk_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93049,
+   "prompt": "no humans, solo, giant thunder spirit hawk, bird of prey, storm-grey and white feathers with electric blue accents, crackling sparks along the wing tips, flying, both wings raised high and spread, full wingspan visible, talons open, fanned tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-hawk_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93056,
+   "prompt": "no humans, solo, giant thunder spirit hawk, bird of prey, storm-grey and white feathers with electric blue accents, crackling sparks along the wing tips, flying, both wings raised high and spread, full wingspan visible, talons open, fanned tail, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-ape_0",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 93063,
+   "prompt": "no humans, solo, giant stone-arm spirit ape, feral gorilla-like beast, massive long arms covered in grey stone plates, shaggy dark brown fur, glowing green eyes, standing upright on two legs, legs apart, long arms hanging down at its sides, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-ape_1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 93070,
+   "prompt": "no humans, solo, giant stone-arm spirit ape, feral gorilla-like beast, massive long arms covered in grey stone plates, shaggy dark brown fur, glowing green eyes, standing upright on two legs, legs apart, long arms hanging down at its sides, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-ape_2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 93077,
+   "prompt": "no humans, solo, giant stone-arm spirit ape, feral gorilla-like beast, massive long arms covered in grey stone plates, shaggy dark brown fur, glowing green eyes, standing upright on two legs, legs apart, long arms hanging down at its sides, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, saddle, scenery, cropped, cropped legs, cropped tail, cropped wings, multiple views, text, sitting, lying"
+  },
+  {
+   "id": "BEAST-serpent2_0",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93500,
+   "prompt": "no humans, solo, giant venom cobra, legless snake, no legs, no limbs, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, body lying flat on the ground stretched out horizontally in a long gentle wave, head raised slightly on the left, tail on the right, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, scenery, cropped, cropped tail, multiple views, text, legs, arms, claws, feet, limbs, dragon, wings, horns, antlers, hood icon, extra heads"
+  },
+  {
+   "id": "BEAST-serpent2_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93511,
+   "prompt": "no humans, solo, giant venom cobra, legless snake, no legs, no limbs, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, body lying flat on the ground stretched out horizontally in a long gentle wave, head raised slightly on the left, tail on the right, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, scenery, cropped, cropped tail, multiple views, text, legs, arms, claws, feet, limbs, dragon, wings, horns, antlers, hood icon, extra heads"
+  },
+  {
+   "id": "BEAST-serpent2_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 93522,
+   "prompt": "no humans, solo, giant venom cobra, legless snake, no legs, no limbs, emerald green scales with purple venom markings, flared hood, long fangs, glowing yellow eyes, body lying flat on the ground stretched out horizontally in a long gentle wave, head raised slightly on the left, tail on the right, full body, from side, profile facing left, simple white background, character reference sheet style, flat even lighting, no shadow",
+   "mature": false,
+   "neg_extra": ", human, rider, scenery, cropped, cropped tail, multiple views, text, legs, arms, claws, feet, limbs, dragon, wings, horns, antlers, hood icon, extra heads"
+  }
+ ]
+}

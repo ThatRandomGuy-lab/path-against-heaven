@@ -55,8 +55,15 @@ func _initialize() -> void:
 	var fo := lm.fight_opts("hunt")
 	check(fo.life and fo.hero_stats.power < 1.0 and fo.enemy_scale < 1.0 and fo.no_boss, "fight options scale to a Qi Condensation cultivator")
 	# store / items
-	lm.c.spirit_stones = 400
-	check(lm.buy("foundation_pill") and int(lm.c.items.foundation_pill) == 1 and lm.c.spirit_stones == 100, "the store sells a Foundation Pill")
+	lm.c.spirit_stones = 600
+	check(not lm.has_sect_store() and not lm.buy("foundation_pill", "sect"), "a mortal servant has no sect store")
+	check(lm.buy("foundation_pill", "market") and int(lm.c.items.foundation_pill) == 1 and lm.c.spirit_stones == 120, "the town market sells a Foundation Pill (480)")
+	lg.c.spirit_stones = 400
+	check(lg.has_sect_store() and lg.buy("foundation_pill", "sect") and lg.c.spirit_stones == 100, "a sect disciple buys it at the sect store (300)")
+	check(lg.price("layer_pill", "market") == 0 and lg.buy("layer_pill", "sect") == (lg.c.spirit_stones >= 0), "the Layer-Crossing Pill is sect-only")
+	var bp := lm.c.base
+	lm.pass_time(30.0)
+	check(lm.c.base > bp, "living at the cave cultivates passively")
 	var bq := lm.c.base
 	lm.use_item("qi_gathering")
 	check(lm.c.base > bq, "a Qi Gathering Pill adds base")

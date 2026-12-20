@@ -80,10 +80,31 @@ static func date_text(day: float) -> String:
 	return "Liufang Year %d, %s, day %d" % [y, seasons[m], int(fposmod(rem, MONTH)) + 1]
 
 ## Spend time outside seclusion (fights, rest, travel). Returns false if the cultivator died of old age.
-func pass_time(days: float) -> bool:
+func pass_time(days: float, passive := true) -> bool:
+	# living at the cave cultivates on its own (not while away fighting)
+	if passive and c.alive:
+		var g := Cultivation.gain_per_day(c, density) * Cultivation.PASSIVE_RATE * days
+		c.base = minf(c.base + g, c.needed() * 1.5)
+		last_passive += g
 	c.day += days
 	c.injury_days = maxf(0.0, c.injury_days - days)
 	return _check_old_age()
+
+var last_passive := 0.0   # passive base gained since the UI last read it
+
+func take_passive() -> float:
+	var g := last_passive
+	last_passive = 0.0
+	return g
+
+func has_sect_store() -> bool:
+	return Cultivation.SECT_OF.has(c.origin)
+
+func price(id: String, store: String) -> int:
+	if Cultivation.QUICK_PRICES.has(id):
+		return int(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2))
+	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})
+	return int(it.get("cost" if store == "sect" else "market", 0))
 
 func _check_old_age() -> bool:
 	if c.age_years() >= c.death_age():
@@ -186,20 +207,17 @@ func minor_breakthrough() -> Dictionary:
 	return {"ok": false, "chance": ch, "text": "The breakthrough fails. Qi backlash injures you (gains halved while injured)."}
 
 # ---------------------------------------------------------------- items / store
-func buy(id: String) -> bool:
-	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})
-	var cost: int = int(it.get("cost", 0))
-	if not id in Cultivation.HUB_ITEMS:
-		var q := {"pill_vitality": 15, "pill_qi": 15, "tal_edge": 20, "tal_bind": 20, "tal_meteor": 30}
-		if not q.has(id) or c.spirit_stones < int(q[id]):
-			return false
-		c.spirit_stones -= int(q[id])
-		c.combat_items[id] = int(c.combat_items.get(id, 0)) + 1
-		return true
-	if c.spirit_stones < cost:
+func buy(id: String, store := "market") -> bool:
+	if store == "sect" and not has_sect_store():
+		return false
+	var cost := price(id, store)
+	if cost <= 0 or c.spirit_stones < cost:
 		return false
 	c.spirit_stones -= cost
-	c.items[id] = int(c.items.get(id, 0)) + 1
+	if Cultivation.QUICK_PRICES.has(id):
+		c.combat_items[id] = int(c.combat_items.get(id, 0)) + 1
+	else:
+		c.items[id] = int(c.items.get(id, 0)) + 1
 	return true
 
 func use_item(id: String) -> String:
@@ -290,7 +308,10 @@ func apply_fight(r: Dictionary) -> Array:
 		c.injury_days = maxf(c.injury_days, 15.0)
 		lines.append("Badly hurt: 15 days of light injury.")
 	c.add_log("%s: %s." % [String(FIGHTS.get(id, ["Fight"])[0]), result])
-	if pass_time(days):
+	var alive_after := pass_time(0.25, false)   # the hunt itself: away from the cave
+	if alive_after and days > 0.25:
+		alive_after = pass_time(days - 0.25)
+	if alive_after:
 		autosave()
 	return lines
 

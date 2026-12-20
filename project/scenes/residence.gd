@@ -84,13 +84,16 @@ func _build() -> void:
 	rv.add_theme_constant_override("separation", 14)
 	right.add_child(rv)
 	rv.add_child(Ui.label("Actions", 30))
-	for spec in [["Seclude (cultivate)", _open_seclusion], ["Train (fight)", _open_train], ["Breakthrough", _open_breakthrough],
-			["Pills & items", _open_items], ["Sect store", _open_store], ["Basic art", _open_art],
-			["Save & return to menu", _to_menu]]:
+	var acts := [["Seclude (cultivate)", _open_seclusion], ["Hunt (beasts)", _open_train], ["Breakthrough", _open_breakthrough],
+			["Pills & items", _open_items], ["Town market", func(): _open_store("market")]]
+	if life.has_sect_store():
+		acts.append(["Sect store · %s" % Cultivation.SECT_OF[c.origin], func(): _open_store("sect")])
+	acts.append_array([["Combat stats", _open_stats], ["Basic art", _open_art], ["Save & return to menu", _to_menu]])
+	for spec in acts:
 		var b := Ui.button(spec[0], spec[1])
 		b.toggle_mode = false
-		b.custom_minimum_size = Vector2(370, 70)
-		b.add_theme_font_size_override("font_size", 24)
+		b.custom_minimum_size = Vector2(370, 64)
+		b.add_theme_font_size_override("font_size", 23)
 		rv.add_child(b)
 		if spec[0] == "Breakthrough":
 			bt_btn = b
@@ -156,6 +159,11 @@ func _refresh() -> void:
 	if c.injury_days > 0.0:
 		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 20, Color(0.6, 0.1, 0.05)))
 	stat_box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 22))
+	var cn := _combat_numbers()
+	stat_box.add_child(Ui.label("Combat: HP %d · Power ×%.2f · %d dmg/hit (Combat stats)" % [roundi(cn.hp), cn.power, roundi(float(cn.spec.dmg))], 20, Color(0.25, 0.2, 0.35)))
+	var pg := life.take_passive()
+	if pg >= 1.0:
+		c.add_log("Living at the cave: +%d base (passive cultivation)." % roundi(pg))
 	stat_box.add_child(Ui.label("Basic art: %s · element %s" % [Arts.FORMS[c.form].name, Arts.ELEMENTS[c.element()].name], 20))
 	stat_box.add_child(Ui.label("Difficulty: %s" % {"mortal": "Mortal", "cultivator": "Cultivator", "heaven": "Heaven-Defier"}[c.difficulty], 20))
 	if peak and c.realm == 1:
@@ -203,23 +211,70 @@ func _message(title: String, lines: Array) -> void:
 	_btn("Continue", _close_dialog)
 
 # --- seclusion
+var sec_days := 360.0
+var sec_slider: HSlider
+var sec_num: SpinBox
+var sec_unit: OptionButton
+var sec_info: Label
+const UNIT_DAYS := [1.0, 30.0, 360.0]
+
 func _open_seclusion() -> void:
 	if not c.alive:
 		return
 	_open_dialog("Seclusion")
-	_text("Seal your cave and cultivate. Seclusion is efficient but spends your lifespan (%d years left). Gain: %.2f base/day%s." % [
-		floori(c.years_left()), Cultivation.gain_per_day(c, life.density), " (injured: halved)" if c.injury_days > 0 else ""])
+	_text("Seal your cave and cultivate. Seclusion is efficient but spends your lifespan (%d years left). Sealed: %.2f base/day (living at the cave without sealing: %d%%)%s." % [
+		floori(c.years_left()), Cultivation.gain_per_day(c, life.density), roundi(Cultivation.PASSIVE_RATE * 100), " (injured: halved)" if c.injury_days > 0 else ""])
 	if c.bar_full():
 		_text("Your cultivation bar is already full: break through first (Breakthrough).", 22, Color(0.5, 0.1, 0.05))
-	var g := GridContainer.new()
-	g.columns = 4
-	dialog_box.add_child(g)
-	for d in DURATIONS:
-		var days: float = d[1]
-		var est := Cultivation.gain_per_day(c, life.density) * days
-		var b := _btn("%s\n≈ +%d base" % [d[0], roundi(est)], func(): _start_lapse(days), g)
-		b.custom_minimum_size = Vector2(220, 80)
+	# slider: 1 day .. 100 years on a log scale
+	sec_slider = HSlider.new()
+	sec_slider.min_value = 0.0
+	sec_slider.max_value = 1.0
+	sec_slider.step = 0.001
+	sec_slider.custom_minimum_size = Vector2(900, 40)
+	sec_slider.value = log(sec_days) / log(36000.0)
+	dialog_box.add_child(sec_slider)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	dialog_box.add_child(row)
+	row.add_child(Ui.label("Or type:", 22))
+	sec_num = SpinBox.new()
+	sec_num.min_value = 1
+	sec_num.max_value = 36000
+	sec_num.step = 1
+	sec_num.custom_minimum_size = Vector2(180, 44)
+	row.add_child(sec_num)
+	sec_unit = Ui.dropdown(["days", "months", "years"], 2, func(_i): _sec_from_typed(), 200)
+	row.add_child(sec_unit)
+	sec_info = _text("", 24)
+	_sec_sync_typed()
+	sec_slider.value_changed.connect(func(v):
+		sec_days = clampf(round(pow(36000.0, v)), 1.0, 36000.0)
+		_sec_sync_typed())
+	sec_num.value_changed.connect(func(_v): _sec_from_typed())
+	var go := _btn("Seal the cave", func(): _start_lapse(sec_days))
+	go.custom_minimum_size = Vector2(0, 66)
 	_btn("Cancel", _close_dialog)
+
+func _sec_from_typed() -> void:
+	if sec_num == null:
+		return
+	sec_days = clampf(float(sec_num.value) * UNIT_DAYS[sec_unit.selected], 1.0, 36000.0)
+	sec_slider.set_value_no_signal(log(sec_days) / log(36000.0))
+	_sec_info()
+
+func _sec_sync_typed() -> void:
+	var u := 0 if sec_days < 60.0 else (1 if sec_days < 720.0 else 2)
+	sec_unit.select(u)
+	sec_num.set_value_no_signal(maxf(1.0, round(sec_days / UNIT_DAYS[u])))
+	_sec_info()
+
+func _sec_info() -> void:
+	var est := Cultivation.gain_per_day(c, life.density) * sec_days
+	var age_after := c.age_years() + sec_days / Cultivation.DAYS_PER_YEAR
+	sec_info.text = "%s  →  ≈ +%d base   ·   age %.1f → %.1f%s" % [_dur_text(sec_days), roundi(est), c.age_years(), age_after,
+		"   ·   beyond your lifespan!" if age_after >= c.death_age() else ""]
+	sec_info.add_theme_color_override("font_color", Color(0.55, 0.08, 0.05) if age_after >= c.death_age() else Color(0.15, 0.1, 0.08))
 
 func _start_lapse(days: float) -> void:
 	_open_dialog("Secluded…")
@@ -395,21 +450,59 @@ func _quick_name(id: String) -> String:
 			return it.name
 	return id
 
-func _open_store() -> void:
-	_open_dialog("Sect store · %d spirit stones" % c.spirit_stones)
+func _open_store(store := "market") -> void:
+	var title := "Town market" if store == "market" else "Sect store · %s (disciple prices)" % Cultivation.SECT_OF.get(c.origin, "")
+	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
 	for id in Cultivation.HUB_ITEMS:
 		var it: Dictionary = Cultivation.HUB_ITEMS[id]
-		var b := _btn("Buy %s — %d stones: %s" % [it.name, it.cost, it.desc], func():
-			if life.buy(id):
+		var p := life.price(id, store)
+		if p <= 0:
+			continue
+		var b := _btn("Buy %s — %d stones: %s" % [it.name, p, it.desc], func():
+			if life.buy(id, store):
 				_refresh()
-				_open_store())
-		b.disabled = c.spirit_stones < int(it.cost)
-	for q in [["pill_vitality", 15], ["pill_qi", 15], ["tal_edge", 20], ["tal_bind", 20], ["tal_meteor", 30]]:
-		var b2 := _btn("Buy %s — %d stones (battle quick item)" % [_quick_name(q[0]), q[1]], func():
-			if life.buy(q[0]):
+				_open_store(store))
+		b.disabled = c.spirit_stones < p
+	for q in Cultivation.QUICK_PRICES:
+		var p2 := life.price(q, store)
+		var b2 := _btn("Buy %s — %d stones (battle quick item)" % [_quick_name(q), p2], func():
+			if life.buy(q, store):
 				_refresh()
-				_open_store())
-		b2.disabled = c.spirit_stones < int(q[1])
+				_open_store(store))
+		b2.disabled = c.spirit_stones < p2
+	if store == "market" and life.has_sect_store():
+		_text("Your sect store sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.35, 0.3, 0.25))
+	elif store == "market":
+		_text("As a sect servant you have no access to the Qingxu store: Foundation Pills cost far more out here.", 19, Color(0.35, 0.3, 0.25))
+	_btn("Close", _close_dialog)
+
+## Combat stats: what your realm, root and condition mean in a fight.
+func _combat_numbers() -> Dictionary:
+	var fo := life.fight_opts("hunt")
+	var hs: Dictionary = fo.hero_stats
+	var spec := Arts.basic_spec(c.form, c.element(), {"affixes": [], "mastery": 5}, float(hs.power))
+	return {"hp": float(hs.hp), "power": float(hs.power), "tier": float(hs.tier), "spec": spec}
+
+func _open_stats() -> void:
+	_open_dialog("Combat stats · %s" % c.label())
+	var n := _combat_numbers()
+	var spec: Dictionary = n.spec
+	var el: Dictionary = Arts.ELEMENTS[c.element()]
+	var notes := []
+	if c.injury_days > 0.0: notes.append("injured: −15% power")
+	if c.declining(): notes.append("old age: −10% power and HP")
+	var cond := ("  (" + ", ".join(notes) + ")") if notes.size() > 0 else ""
+	_text("HP %d — how much damage you can take before you fall.%s" % [roundi(n.hp), cond])
+	_text("Power ×%.2f — multiplies all your damage (basic art, techniques, flying swords)." % n.power)
+	_text("Qi 100 (+7/s) — pays for techniques; Ward (Shift) drains it while held.")
+	_text("Basic art: %s · %s — %d damage per hit, %.1f hits/s, range ≈ %d, %d projectile(s)." % [Arts.FORMS[c.form].name, el.name,
+		roundi(float(spec.dmg)), 1.0 / float(spec.interval), roundi(float(spec.speed) * float(spec.life)), int(spec.count)])
+	var fx := []
+	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal"]:
+		if el.has(k): fx.append(k.replace("_", " "))
+	_text("Element %s on hit: %s." % [el.name, ", ".join(fx) if fx.size() > 0 else "none (pure qi)"])
+	_text("Movement 330 · Dash stamina 3 (+0.9/s) · Realm tier %.2f — your shots grow and hit harder against lower realms, and weaker against higher ones." % n.tier)
+	_text("These numbers rise with every breakthrough (Qi Condensation 1 → 15 → Foundation).", 19, Color(0.35, 0.3, 0.25))
 	_btn("Close", _close_dialog)
 
 func _open_art() -> void:

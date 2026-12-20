@@ -30,12 +30,16 @@ const ORIGINS := {
 }
 
 ## Hub items (used at the residence). Combat quick items keep their ids from Arts.ITEMS.
+## cost = sect-store price; market = town-market price (0 = not sold there: sect-only)
 const HUB_ITEMS := {
-	"qi_gathering": {"name": "Qi Gathering Pill", "cost": 25, "desc": "Absorb at once: + cultivation base (grows with realm)."},
-	"layer_pill": {"name": "Layer-Crossing Pill", "cost": 40, "desc": "+15% to your next minor breakthrough."},
-	"healing_pill": {"name": "Meridian Healing Pill", "cost": 50, "desc": "Cures an injury at once."},
-	"foundation_pill": {"name": "Foundation Pill", "cost": 300, "desc": "Required to attempt Foundation Establishment (tribulation)."},
+	"qi_gathering": {"name": "Qi Gathering Pill", "cost": 25, "market": 30, "desc": "Absorb at once: + cultivation base (grows with realm)."},
+	"layer_pill": {"name": "Layer-Crossing Pill", "cost": 40, "market": 0, "desc": "+15% to your next minor breakthrough (sect recipe)."},
+	"healing_pill": {"name": "Meridian Healing Pill", "cost": 50, "market": 60, "desc": "Cures an injury at once."},
+	"foundation_pill": {"name": "Foundation Pill", "cost": 300, "market": 480, "desc": "Required to attempt Foundation Establishment (tribulation)."},
 }
+const QUICK_PRICES := {"pill_vitality": 15, "pill_qi": 15, "tal_edge": 20, "tal_bind": 20, "tal_meteor": 30}
+const SECT_OF := {"genius": "Xuanji Sect", "demonic": "Xuesha Sect"}   # disciples with store access (the mortal is a servant)
+const PASSIVE_RATE := 0.4   # cultivation while simply living at the cave, vs. sealed seclusion
 
 # ---------------------------------------------------------------- roots
 static func root_factor(root: Dictionary) -> float:

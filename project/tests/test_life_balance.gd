@@ -33,8 +33,9 @@ func live(origin: String, seed_val: int) -> Dictionary:
 				var won := rng.randf() < 0.75
 				l.apply_fight({"fight": "tribulation", "result": "victory" if won else "defeat"})
 				continue
-			if l.c.spirit_stones >= 300:
-				l.buy("foundation_pill")
+			var store := "sect" if l.has_sect_store() else "market"
+			if l.c.spirit_stones >= l.price("foundation_pill", store):
+				l.buy("foundation_pill", store)
 				secs += SEC_MISC
 				continue
 		elif l.can_minor():
@@ -62,8 +63,8 @@ func live(origin: String, seed_val: int) -> Dictionary:
 			seclusions += 1
 			secs += SEC_SECLUDE
 			# a careful player tops up qi pills once the Foundation Pill money is safe
-			if l.c.spirit_stones > 380:
-				l.buy("qi_gathering")
+			if l.c.spirit_stones > l.price("foundation_pill", "sect" if l.has_sect_store() else "market") + 80:
+				l.buy("qi_gathering", "sect" if l.has_sect_store() else "market")
 				l.use_item("qi_gathering")
 	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "alive": l.c.alive, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions}
 
