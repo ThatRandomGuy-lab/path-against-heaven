@@ -1,0 +1,33 @@
+{
+ "batch": "batch3c_events_reroll",
+ "buzz_cap": 14,
+ "jobs": [
+  {
+   "id": "EV2-ambush_bandits",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96001,
+   "prompt": "3people, 2boys, 1girl, adult bandit cultivators standing side by side blocking a narrow rocky mountain pass, mismatched leather and iron armour, drawn swords, a woman in dark robes with water swirling around her hands, a glowing blue net of qi stretched across the path, dust, menacing grins, full body, from front, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border, calligraphy, chinese characters, giant, armored knight, mecha, robot, monster"
+  },
+  {
+   "id": "EV2-elder_test",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96002,
+   "prompt": "1boy, solo, male focus, old man, elderly sect elder, long white beard, white and gold daoist robes, hands hidden in his wide sleeves, polite smile, narrowed eyes, standing on a white jade terrace above a sea of clouds, mountain peaks with pavilions behind him, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border, calligraphy, chinese characters, 1girl, woman, female, breasts"
+  },
+  {
+   "id": "EV2-hermit_chess",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96003,
+   "prompt": "1boy, solo, male focus, old hermit in a patched grey robe, long grey hair and beard, sitting cross-legged in front of a stone go board covered with black and white go stones, hand holding a go stone, under an ancient twisted pine tree on a mountain summit, sea of clouds, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border, calligraphy, chinese characters, 1girl, woman"
+  }
+ ]
+}

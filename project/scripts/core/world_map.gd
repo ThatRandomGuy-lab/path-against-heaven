@@ -8,7 +8,7 @@ const REGIONS := {
 	"baishou": {"name": "Baishou Forest", "zh": "百兽林", "band": "Qi Condensation – Core Formation", "stance": "No mortals", "label": Vector2(0.2, 0.12)},
 	"yunmu": {"name": "Yunmu Mountains", "zh": "云幕山", "band": "Qi Condensation 8 – Foundation", "stance": "Tribute", "label": Vector2(0.72, 0.06)},
 	"xuezhao": {"name": "Xuezhao Marsh", "zh": "血沼", "band": "Foundation – Core Formation", "stance": "Enslaved", "label": Vector2(0.77, 0.93)},
-	"wanbao": {"name": "Wanbao City", "zh": "万宝城", "band": "all realms", "stance": "Indifferent", "label": Vector2(0.67, 0.5)},
+	"wanbao": {"name": "Wanbao City", "zh": "万宝城", "band": "all realms", "stance": "Indifferent", "label": Vector2(0.46, 0.5)},
 }
 
 ## Regions still in the mist (later content): shown on the map edge, not reachable.

@@ -34,6 +34,11 @@ func _initialize() -> void:
 			no_cg.append(id)
 	check(triggers.has("travel") and triggers.has("enter") and triggers.has("rest") and triggers.has("tavern") and triggers.has("seclusion"), "every trigger has events (%s)" % str(triggers.keys()))
 	check(no_cg.is_empty(), "every event names its illustration")
+	var no_img := []
+	for id in idx:
+		if not ResourceLoader.exists("res://art/events/%s.jpg" % idx[id].cg):
+			no_img.append(id)
+	check(no_img.is_empty(), "every event's illustration is painted (%s)" % str(no_img))
 	# play every event 10 times with random choices
 	var panel := EventPanel.new()
 	panel.auto = true

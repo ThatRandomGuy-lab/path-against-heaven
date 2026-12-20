@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-20 · **Overall:** ~59% (M1a.2 fixes built; M1b approved, in progress)
+**Last updated:** 2026-12-20 · **Overall:** ~62% (M1b built: world map, travel, places, caves, markets, 18 illustrated Ink events with the director, ambushes, Beast Tide, 18+ guard; awaiting your playtest; then M1b.2)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -87,8 +87,12 @@
 
 - 2026-12-20: M1b design approved ("Approve, start building"): 20% passive cultivation on the road; a travelling peddler visits the cave now and then (basic pills/quick items at +30%, buys materials at −20%); all starting caves at qi 1.0. Building M1b.
 
+- 2026-12-20: M1b build question: genius/demonic start at QC1 with no low ground nearby → answer "Sect training grounds" (Xuanji Beast Garden, Xuesha Blood Pens; QC 1–6, members only, no king).
+
+- 2026-12-20: M1b built (`DESIGN/M1b-report.md`): painted map (img2img over a layout sketch, 4 Buzz), 19 places, click-to-travel with 20% road passive, place hub with backdrops, seclude anywhere (open air ×3 risk), Quiet Rooms, per-town markets, peddler, sect training grounds, Ink event player + director (density setting, drought fix, repeat suppression, cooldowns, once-only), 18 illustrated events (WAI, 95 Buzz incl. rerolls), road ambush arena, Beast Tide + Spirit Spring world events, journal + Chronicle, 18+ first-launch prompt + toggle + age/consent guard (also: no adult events before the cultivator is 18). Ink build tool lints tags, conditions and the adult guard. Balance with travel: genius 25.8 / demonic 28.2 / mortal 60.3; 48–64 min per QC life.
+
 ## Open questions
-- None blocking. M1b in progress.
+- M1b playtest feedback (then M1b.2: ruins, missions/bounties, Xuesha raids, ~10 events).
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -107,7 +111,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: 1,267 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames), 2a beasts: 60, 2b grounds: 60, 2c ground/icon rerolls: 30, 2d icon rerolls: 6.
+- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: 1,366 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames), 2a beasts: 60, 2b grounds: 60, 2c ground/icon rerolls: 30, 2d icon rerolls: 6, 3a world map: 4, 3b events + backdrops: 79, 3c/3d event rerolls: 16.
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.
@@ -176,3 +180,20 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | Breakthrough pity (+15% per failure, reset on success; no injury penalty on the chance) | ✅ | `Cultivation.minor_chance`, `Life.minor_breakthrough`, breakthrough dialog |
 | Easier, shorter hunts (beast damage ×0.5, 3 packs, 5/7 map) | ✅ | `CombatWorld.GROUNDS`, `_build_ground`; probe: 4–32% HP |
 | Balance targets moved (your call) and tests | ✅ | 8 suites pass; builds `builds/path-against-heaven-m1a2-*` |
+
+## M1b status (world map, travel, places, events)
+| Task | Status | Result |
+|---|---|---|
+| b.1 World data + save v4 | ✅ | `scripts/core/world_map.gd`, `world.gd`, `life.gd` (places, caves, markets, world clock), `save_system.gd` v4 |
+| b.2 Painted map + map screen + travel | ✅ | `scenes/world_map.gd`; `art/map/liufang_east.jpg` (4 Buzz) |
+| b.3 Place hub, seclude anywhere, open-air interruptions | ✅ | `scenes/residence.gd` |
+| b.4 Markets per town, sect store at the sect, peddler, grounds as places, sect training grounds | ✅ | `WorldMap.MARKETS`, `CombatWorld.GROUNDS` |
+| b.5 Ink event player (illustration, prose, gated choices, fight hand-off) | ✅ | `scripts/ui/event_panel.gd` |
+| b.6 Director + event density | ✅ | `scripts/core/director.gd` |
+| b.7 Road ambush arena | ✅ | `CombatWorld.ENCOUNTERS`, `_build_encounter` |
+| b.8 World events: Beast Tide, Spirit Spring, rumours | ✅ | `scripts/core/world.gd` |
+| b.9 Journal + Chronicle | ✅ | hub Journal |
+| b.10 18+ toggle, first-launch prompt, age/consent guard, 2 test scenes | ✅ | `boot.gd`, `game_settings.gd`, `event_panel.gd` |
+| b.11 18 events in Ink + build/lint tool | ✅ | `project/ink/events/*.ink`, `tools/inkc/ink_build.js` |
+| b.12 Art: map, 18 illustrations, 7 backdrops | ✅ | 99 Buzz; `project/art/events`, `project/art/backdrops` |
+| b.13 Balance bot with travel, tests, builds, report | ✅ | 11 suites pass; `builds/path-against-heaven-m1b-*`; `DESIGN/M1b-report.md` |

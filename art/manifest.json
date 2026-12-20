@@ -4086,5 +4086,341 @@
     "seed": null
    }
   ]
+ },
+ "EV-hunters_tale": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120035319-j56c",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95006,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1girl, adult woman, mature female, one-eyed huntress with a leather eyepatch, scar on cheek, fur-lined cloak, laughing while telling a story beside a big campfire, rough hunters sitting around the fire in the background, iron cauldron with antlers, pine forest at night, warm firelight, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-hunters_tale_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-elder_test": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120044132-4rbl",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95007,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, elderly man, sect elder in white and gold daoist robes, long white beard, hands hidden in his sleeves, polite smile, narrowed eyes, standing on a terrace of white jade above a sea of clouds, mountain peaks with pavilions, 1girl, adult woman attendant in water-blue robes standing behind him with glowing water around her hands, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-elder_test_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-hermit_chess": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120105609-lu29",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95008,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, old hermit in a patched grey robe, long grey hair, sitting cross-legged at a stone go board with black and white stones, under a twisted ancient pine on a mountain summit, sea of clouds below, calm, serene, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-hermit_chess_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-puppet_offer": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120117080-iji1",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95009,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, mysterious man wearing a red lacquered mask and dark red robes, sitting behind a table covered with glass jars containing strange moving shapes, creepy marsh village square, villagers with blank empty eyes standing behind him, red lanterns, fog, dark atmosphere, eerie, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-puppet_offer_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-pickpocket": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120136879-2dz7",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95010,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, adult man, young man with a handsome scholar's face in ragged beggar clothes, sly smile, one hand raised, crowded night market street in a huge chinese fantasy city, thousands of glowing hanging lanterns, stalls selling flying swords and caged crickets, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-pickpocket_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-ambush_toll": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120148504-jewr",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95011,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, adult man, scruffy rogue cultivator in a faded grey robe, messy topknot, stubble, sitting on a boulder eating a peach, a sword lying across his knees, smirking, narrow dusty mountain road squeezed between two large boulders, afternoon light, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-ambush_toll_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-ambush_bandits": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120213279-kor8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95012,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 2boys, 1girl, bandit cultivators ambushing at a rocky mountain pass, two men in mismatched leather and iron armour with drawn swords, a woman in dark robes with water flowing around her hands, a glowing net of blue qi stretched across the path, dust, dramatic, menacing, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-ambush_bandits_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-open_beast": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120225297-b486",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95013,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, a large spirit wolf with glowing yellow eyes stalking out of the dark at night, sniffing the air, forest clearing, moonlight, faint blue qi motes floating in the air, ominous, tense, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-open_beast_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-open_thief": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120244999-pp2k",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95014,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, adult man, thief in dark clothes and a cloth mask, crouching and reaching for a coin pouch, sneaking, night, moonlit roadside campsite, embers of a dying fire, tense, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-open_thief_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-tavern_gossip": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120303831-qyrs",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95015,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, multiple boys, multiple girls, crowded chinese fantasy tavern interior, travellers and cultivators drinking at wooden tables, wine jars, hanging lanterns, a drunk caravan guard telling a story, lively, warm light, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-tavern_gossip_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-pleasure_house": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120326051-siad",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95016,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1girl, adult woman, mature female, 27 years old, beautiful elegant courtesan in layered violet silk hanfu, hair ornaments and hairpins, gentle knowing smile, pouring tea, sitting beside a guqin, luxurious room with red silk curtains and paper lanterns, a black pond with floating lanterns outside the window, night, romantic atmosphere, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-pleasure_house_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-road_cultivator": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120338466-u6j6",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95017,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, a small campfire beside a country road at dusk, a hare roasting on a spit, a sword in a sharkskin sheath leaning against a log, a folded blanket, first stars in a purple sky, quiet landscape, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-road_cultivator_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-sect_summons": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120349593-3wg2",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95018,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, a glowing paper crane unfolding itself on the stone floor of a dark meditation cave, sealed stone door, candlelight, incense smoke, mysterious, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-sect_summons_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BG-sect": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120403925-3rkf",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 95101,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, a chinese cultivation sect on a misty mountain, temple halls and pavilions on terraces, stone stairs, pine trees, clouds, wide view, no people",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/BG-sect_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BG-town": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120413353-5lpa",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 95102,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, a chinese market town street with tiled roofs, shop signs and lanterns, mountains in the distance, afternoon, wide view, no people",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/BG-town_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BG-city": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120418088-zyvs",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 95103,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, a great walled chinese fantasy city by a river, thousands of rooftops, pagodas, lanterns, bustling, evening, wide view, no people",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/BG-city_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BG-village": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120423137-x1dx",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 95104,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, a small chinese fishing village on a misty river, wooden houses on stilts, a ferry boat, willow trees, dawn, wide view, no people",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/BG-village_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BG-camp": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120426895-0686",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 95105,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, a hunters' camp in a pine forest clearing, tents, drying hides, a big fire pit, smoke, evening, wide view, no people",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/BG-camp_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BG-ground": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120431358-q0ua",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 95106,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, wild hunting grounds, a forest clearing with tall grass and old trees, beast tracks, mist, morning light, wide view, no people",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/BG-ground_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BG-spot": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120435266-o2qm",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 95107,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, a mystical hidden spring among giant tree roots, glowing water, moss, faint spirit light, quiet, wide view, no people",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/BG-spot_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV2-ambush_bandits": {
+  "batch": "batch3c_events_reroll",
+  "workflow": "1744820-20261220120521843-z1nn",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96001,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 3people, 2boys, 1girl, adult bandit cultivators standing side by side blocking a narrow rocky mountain pass, mismatched leather and iron armour, drawn swords, a woman in dark robes with water swirling around her hands, a glowing blue net of qi stretched across the path, dust, menacing grins, full body, from front, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3c_events_reroll/EV2-ambush_bandits_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV2-elder_test": {
+  "batch": "batch3c_events_reroll",
+  "workflow": "1744820-20261220120544214-teql",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96002,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, male focus, old man, elderly sect elder, long white beard, white and gold daoist robes, hands hidden in his wide sleeves, polite smile, narrowed eyes, standing on a white jade terrace above a sea of clouds, mountain peaks with pavilions behind him, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3c_events_reroll/EV2-elder_test_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV2-hermit_chess": {
+  "batch": "batch3c_events_reroll",
+  "workflow": "1744820-20261220120556856-2qeq",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96003,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, male focus, old hermit in a patched grey robe, long grey hair and beard, sitting cross-legged in front of a stone go board covered with black and white go stones, hand holding a go stone, under an ancient twisted pine tree on a mountain summit, sea of clouds, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3c_events_reroll/EV2-hermit_chess_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV3-hermit_chess": {
+  "batch": "batch3d_hermit",
+  "workflow": "1744820-20261220120621104-url3",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96101,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, male focus, old chinese hermit in a patched grey daoist robe, long grey hair and beard, sitting at a square stone table with a go board covered with black and white go stones in the foreground, placing a stone, an ancient twisted pine tree overhead, mountain summit above a sea of clouds, warm afternoon light, detailed background, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3d_hermit/EV3-hermit_chess_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

@@ -26,6 +26,7 @@
 | Shops | **In towns and sects:** you travel to shop, and prices and stock differ by place. |
 | 18+ | **Guard plus 2 test scenes:** the 18+ toggle and the age/consent guard wired into the event player, plus two scenes you can decline. |
 | Split | **Two builds:** M1b first, then M1b.2. You playtest in between. |
+| Early hunts (asked during the build) | **Sect training grounds:** the genius and the demonic start at Qi Condensation 1 far from any low ground, so Xuanji keeps a **Beast Garden** and Xuesha the **Blood Pens** (QC 1–6, members only, no king). |
 
 ## 2. The map
 

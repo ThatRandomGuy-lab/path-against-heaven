@@ -1,0 +1,15 @@
+{
+ "batch": "batch3d_hermit",
+ "buzz_cap": 5,
+ "jobs": [
+  {
+   "id": "EV3-hermit_chess",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96101,
+   "prompt": "1boy, solo, male focus, old chinese hermit in a patched grey daoist robe, long grey hair and beard, sitting at a square stone table with a go board covered with black and white go stones in the foreground, placing a stone, an ancient twisted pine tree overhead, mountain summit above a sea of clouds, warm afternoon light, detailed background, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, frame, border, calligraphy, chinese characters, 1girl, woman, cross, christian, necklace, pendant, snow"
+  }
+ ]
+}

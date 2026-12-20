@@ -9,7 +9,8 @@ const path = require("path");
 const ink = require("inkjs/full");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const DIR = path.join(ROOT, "project", "ink", "events");
+const DIR = process.env.INK_DIR || path.join(ROOT, "project", "ink", "events");
+const OUT = process.env.INK_OUT || path.join(ROOT, "project", "ink");
 const KEYS = new Set(["id", "title", "trigger", "region", "location", "weight", "cond", "once", "cooldown", "cg", "adult", "kind", "dark"]);
 const TRIGGERS = new Set(["travel", "enter", "rest", "tavern", "seclusion", "month", "service"]);
 const COND_NAMES = new Set(["realm", "layer", "ladder", "origin", "location", "region", "stones", "age", "injured", "tide", "tide_rumour",
@@ -94,6 +95,6 @@ if (errors.length) {
   console.error("INK LINT FAILED\n" + errors.join("\n"));
   process.exit(1);
 }
-fs.writeFileSync(path.join(ROOT, "project", "ink", "events.ink.json"), story.ToJson());
-fs.writeFileSync(path.join(ROOT, "project", "ink", "events_index.json"), JSON.stringify({ events: index }, null, 1));
+fs.writeFileSync(path.join(OUT, "events.ink.json"), story.ToJson());
+fs.writeFileSync(path.join(OUT, "events_index.json"), JSON.stringify({ events: index }, null, 1));
 console.log(`compiled ${files.length} files, ${Object.keys(index).length} events -> project/ink/events.ink.json`);
