@@ -1,0 +1,36 @@
+{
+ "batch": "batch4e_items_reroll",
+ "buzz_cap": 8,
+ "jobs": [
+  {
+   "id": "IT2-acc_wind",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99701,
+   "prompt": "game item icon, a single silver chain anklet bracelet lying flat with small feather charms, jewellery, centered, isolated on a plain white background, no background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, sky, clouds, sea, person, feet, foot, leg, legs, body, skin, hand, text, frame, cropped",
+   "mature": false
+  },
+  {
+   "id": "IT2-acc_wind_e",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99702,
+   "prompt": "game item icon, a single ornate pale blue metal anklet bracelet lying flat with glowing wind swirl engravings, jewellery, centered, isolated on a plain white background, no background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, sky, clouds, sea, person, feet, foot, leg, legs, body, skin, hand, text, frame, cropped",
+   "mature": false
+  },
+  {
+   "id": "IT2-fly_cloud",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99703,
+   "prompt": "game item icon, a single long ornate flying sword with a white cloud wrapped around its blade, glowing, centered, isolated on a plain white background, no background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, sky, clouds, sea, person, feet, foot, leg, legs, body, skin, hand, text, frame, cropped",
+   "mature": false
+  }
+ ]
+}

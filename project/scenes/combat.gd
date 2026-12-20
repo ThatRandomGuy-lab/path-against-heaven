@@ -34,6 +34,15 @@ func _ready() -> void:
 	auto_btn.custom_minimum_size = Vector2(230, 52)
 	auto_btn.add_theme_font_size_override("font_size", 20)
 	auto_btn.text = "Auto-battle: Off  (T)"
+	for st in [["normal", Color(0.06, 0.06, 0.07, 0.8)], ["hover", Color(0.16, 0.13, 0.08, 0.9)], ["pressed", Color(0.45, 0.3, 0.05, 0.92)], ["hover_pressed", Color(0.5, 0.35, 0.08, 0.95)]]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = st[1]
+		sb.border_color = Color(0.85, 0.7, 0.4, 0.8)
+		sb.set_border_width_all(1)
+		sb.set_corner_radius_all(10)
+		auto_btn.add_theme_stylebox_override(st[0], sb)
+	auto_btn.add_theme_color_override("font_color", Color(0.94, 0.92, 0.86))
+	auto_btn.add_theme_color_override("font_pressed_color", Color(1, 0.92, 0.6))
 	auto_btn.toggled.connect(func(on):
 		world.player_auto = on
 		world.add_text(world.player.hit_center() + Vector2(0, -120), "Auto-battle ON" if on else "Manual", Color(1, 0.9, 0.5), 24))

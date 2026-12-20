@@ -1,0 +1,144 @@
+{
+ "batch": "batch4a_ui_kit",
+ "buzz_cap": 90,
+ "jobs": [
+  {
+   "id": "UI-paper",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 98001,
+   "prompt": "seamless tileable texture, aged chinese rice paper, warm cream colour, subtle long fibres, very faint ink stains, flat even lighting, seen straight on, uniform detail",
+   "neg_extra": ", text, letters, watermark, frame, border, objects, people, person, perspective, shadow",
+   "mature": false
+  },
+  {
+   "id": "UI-wood",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 98002,
+   "prompt": "seamless tileable texture, dark red-brown lacquered wood with fine straight grain, polished, chinese furniture, flat even lighting, seen straight on, uniform detail",
+   "neg_extra": ", text, letters, watermark, frame, border, objects, people, person, perspective, shadow",
+   "mature": false
+  },
+  {
+   "id": "UI-jade",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 98003,
+   "prompt": "seamless tileable texture, polished pale green jade stone with soft cloudy white veins, flat even lighting, seen straight on, uniform detail",
+   "neg_extra": ", text, letters, watermark, frame, border, objects, people, person, perspective, shadow",
+   "mature": false
+  },
+  {
+   "id": "UI-ink",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 98004,
+   "prompt": "seamless tileable texture, dark charcoal ink-wash paper, near black with subtle grey brush texture, flat even lighting, seen straight on, uniform detail",
+   "neg_extra": ", text, letters, watermark, frame, border, objects, people, person, perspective, shadow",
+   "mature": false
+  },
+  {
+   "id": "UI-corner",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 98101,
+   "prompt": "a single ornate gold chinese cloud-pattern corner ornament, right angle shape, filigree, isolated on a pure white background, flat front view, full object visible",
+   "neg_extra": ", text, letters, watermark, people, person, background scene, scenery, multiple objects",
+   "mature": false
+  },
+  {
+   "id": "UI-divider",
+   "size": "landscape",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 98102,
+   "prompt": "a single horizontal ornamental divider, thin black ink line with a small gold cloud swirl in the middle, isolated on a pure white background, flat front view, full object visible",
+   "neg_extra": ", text, letters, watermark, people, person, background scene, scenery, multiple objects",
+   "mature": false
+  },
+  {
+   "id": "UI-brush",
+   "size": "landscape",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 98103,
+   "prompt": "a single thick horizontal black ink brush stroke with dry brush edges, isolated on a pure white background, flat front view, full object visible",
+   "neg_extra": ", text, letters, watermark, people, person, background scene, scenery, multiple objects",
+   "mature": false
+  },
+  {
+   "id": "UI-seal",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 98104,
+   "prompt": "a single blank square red chinese cinnabar seal stamp impression with rough edges, empty centre, isolated on a pure white background, flat front view, full object visible",
+   "neg_extra": ", text, letters, watermark, people, person, background scene, scenery, multiple objects",
+   "mature": false
+  },
+  {
+   "id": "UI-scroll",
+   "size": "landscape",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 98105,
+   "prompt": "a horizontal blank paper scroll banner unrolled, with dark wooden rollers and jade caps at both ends, isolated on a pure white background, flat front view, full object visible",
+   "neg_extra": ", text, letters, watermark, people, person, background scene, scenery, multiple objects",
+   "mature": false
+  },
+  {
+   "id": "UI-frame",
+   "size": "portrait",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 98106,
+   "prompt": "an empty rectangular frame of dark carved wood with gold cloud-pattern corners, empty inside, isolated on a pure white background, flat front view, full object visible",
+   "neg_extra": ", text, letters, watermark, people, person, background scene, scenery, multiple objects",
+   "mature": false
+  },
+  {
+   "id": "UI-ring",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 98107,
+   "prompt": "an empty round frame ring of dark carved wood inlaid with gold cloud patterns, empty inside, isolated on a pure white background, flat front view, full object visible",
+   "neg_extra": ", text, letters, watermark, people, person, background scene, scenery, multiple objects",
+   "mature": false
+  },
+  {
+   "id": "KEY-title",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 98201,
+   "prompt": "1boy, solo, very small distant figure of a cultivator in grey robes standing on the edge of a cliff seen from behind, looking up at a vast stormy sky split by a glowing golden crack of light, sea of clouds, towering mountains, epic scale, wide shot, dramatic lighting, detailed background, illustration",
+   "neg_extra": ", text, watermark, close-up, multiple views",
+   "mature": false
+  },
+  {
+   "id": "KEY-create",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 98202,
+   "prompt": "traditional chinese ink wash landscape painting, misty mountains and a winding river at dawn, distant sect pavilions on a peak, calm, soft colours, wide view",
+   "neg_extra": ", text, watermark, people, person, frame, border",
+   "mature": false
+  },
+  {
+   "id": "PORT-hero",
+   "size": "portrait",
+   "quantity": 3,
+   "seed": 98301,
+   "prompt": "1boy, solo, adult man, upper body, portrait, looking at viewer, long black hair in a high topknot ponytail, sharp handsome face, calm determined expression, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, simple light grey background, soft rim light",
+   "neg_extra": ", text, watermark, multiple views, full body, weapon in hand",
+   "mature": false
+  }
+ ]
+}

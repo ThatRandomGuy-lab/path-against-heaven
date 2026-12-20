@@ -751,15 +751,25 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	if not alive():
 		return
-	var top := -body_h - 18.0
-	if team != 0 and hp < max_hp and kind not in ["boss", "swarm"]:
-		draw_rect(Rect2(-40, top, 80, 8), Color(0, 0, 0, 0.6))
-		draw_rect(Rect2(-39, top + 1, 78 * hp / max_hp, 6), Color(0.85, 0.2, 0.2))
+	var top := -body_h - 18.0 - fly_h
+	if team != 0:
+		# M1b.1: an HP bar and a realm badge over every foe
+		var bw := 46.0 if kind == "swarm" else (130.0 if kind == "boss" else 84.0)
+		draw_rect(Rect2(-bw / 2 - 2, top - 1, bw + 4, 9), Color(0, 0, 0, 0.7))
+		draw_rect(Rect2(-bw / 2, top + 1, bw * clampf(hp / max_hp, 0, 1), 5), Color(0.9, 0.22, 0.18) if kind != "boss" else Color(0.95, 0.35, 0.1))
+		if kind != "swarm" and realm_name != "":
+			var rn := realm_name.replace("Qi Condensation", "QC").replace("Foundation", "FE").replace(" · Beast King", " · King")
+			var f := ThemeDB.fallback_font
+			var tw := f.get_string_size(rn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+			draw_rect(Rect2(-tw / 2 - 5, top - 20, tw + 10, 16), Color(0.45, 0.08, 0.06, 0.85) if kind == "boss" else Color(0.05, 0.05, 0.06, 0.7))
+			draw_string(f, Vector2(-tw / 2, top - 7), rn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 0.92, 0.75))
 	if team == 0 and not hero and kind == "human":
 		# companion: small green HP bar like the references
 		draw_rect(Rect2(-36, top, 72, 7), Color(0, 0, 0, 0.6))
 		draw_rect(Rect2(-35, top + 1, 70 * hp / max_hp, 5), Color(0.45, 0.85, 0.35))
 	var px := -40.0
+	if team != 0:
+		top -= 24.0
 	for s in [[burn_t, Color(1, 0.5, 0.1)], [slow_t, Color(0.3, 0.6, 1)], [poison_t, Color(0.4, 1, 0.3)], [freeze_t, Color(0.7, 0.95, 1)], [stun_t, Color(1, 1, 0.4)], [root_t, Color(0.8, 0.6, 0.3)]]:
 		if s[0] > 0.0:
 			draw_circle(Vector2(px, top - 10), 5, s[1])

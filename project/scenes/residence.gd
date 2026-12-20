@@ -18,6 +18,7 @@ var act_box: VBoxContainer
 var place_title: Label
 var place_desc: Label
 var place_img: TextureRect
+var portrait: TextureRect
 var events: EventPanel
 var char_panel: CharacterPanel
 # time-lapse
@@ -73,50 +74,69 @@ func _build() -> void:
 	bg.color = Color(0.12, 0.11, 0.1)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	top_label = Ui.label("", 28, Color(0.95, 0.92, 0.85))
-	top_label.position = Vector2(60, 26)
+	top_label = Ui.label("", 24, Color(0.95, 0.92, 0.85))
+	top_label.position = Vector2(40, 24)
 	add_child(top_label)
-	# left: the cultivator
-	var left := _panel(Vector2(60, 90), Vector2(560, 900))
+	# M1b.1b layout. Left: your portrait card
+	var left := _panel(Vector2(24, 80), Vector2(470, 980))
+	left.clip_contents = true
+	var lv := VBoxContainer.new()
+	lv.add_theme_constant_override("separation", 6)
+	left.add_child(lv)
+	portrait = TextureRect.new()
+	portrait.custom_minimum_size = Vector2(390, 300)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	portrait.clip_contents = true
+	lv.add_child(portrait)
 	stat_box = VBoxContainer.new()
-	stat_box.add_theme_constant_override("separation", 8)
-	left.add_child(stat_box)
-	# centre: life log
-	var mid := _panel(Vector2(650, 90), Vector2(760, 900))
+	stat_box.add_theme_constant_override("separation", 4)
+	lv.add_child(stat_box)
+	# centre: the place, large, and the life log
+	var mid := _panel(Vector2(506, 80), Vector2(900, 980))
 	var mv := VBoxContainer.new()
+	mv.add_theme_constant_override("separation", 6)
 	mid.add_child(mv)
-	place_title = Ui.label("", 30)
-	mv.add_child(place_title)
-	place_desc = Ui.label("", 19, Color(0.3, 0.24, 0.18))
-	place_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	place_desc.custom_minimum_size = Vector2(700, 0)
-	mv.add_child(place_desc)
 	place_img = TextureRect.new()
-	place_img.custom_minimum_size = Vector2(700, 280)
+	place_img.custom_minimum_size = Vector2(820, 400)
 	place_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	place_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	place_img.clip_contents = true
 	mv.add_child(place_img)
-	mv.add_child(Ui.label("Life log", 24))
+	place_title = Ui.label("", 44)
+	place_title.add_theme_color_override("font_outline_color", Color(0.98, 0.95, 0.88))
+	place_title.add_theme_constant_override("outline_size", 8)
+	place_title.position = Vector2(18, 340)
+	place_img.add_child(place_title)
+	place_desc = Ui.label("", 20, Color(0.3, 0.24, 0.18))
+	place_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	place_desc.custom_minimum_size = Vector2(820, 0)
+	mv.add_child(place_desc)
+	var lrow := HBoxContainer.new()
+	mv.add_child(lrow)
+	lrow.add_child(Ui.label("Life log", 30))
+	var tog := Ui.button("Hide", func(): pass)
+	tog.toggle_mode = false
+	tog.custom_minimum_size = Vector2(120, 40)
+	lrow.add_child(tog)
 	log_box = RichTextLabel.new()
-	log_box.custom_minimum_size = Vector2(700, 400)
+	log_box.custom_minimum_size = Vector2(820, 330)
 	log_box.add_theme_font_size_override("normal_font_size", 20)
 	log_box.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	log_box.scroll_following = true
 	mv.add_child(log_box)
-	# right: actions
-	var right := _panel(Vector2(1440, 90), Vector2(420, 900))
+	tog.pressed.connect(func():
+		log_box.visible = not log_box.visible
+		tog.text = "Hide" if log_box.visible else "Show")
+	# right: actions as grouped tiles
+	var right := _panel(Vector2(1418, 80), Vector2(478, 980))
 	right.clip_contents = true
-	var rv := VBoxContainer.new()
-	rv.add_theme_constant_override("separation", 10)
-	right.add_child(rv)
-	rv.add_child(Ui.label("Actions", 30))
 	var asc := ScrollContainer.new()
-	asc.custom_minimum_size = Vector2(380, 800)
+	asc.custom_minimum_size = Vector2(400, 900)
 	asc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	rv.add_child(asc)
+	right.add_child(asc)
 	act_box = VBoxContainer.new()
-	act_box.add_theme_constant_override("separation", 9)
+	act_box.add_theme_constant_override("separation", 6)
 	asc.add_child(act_box)
 	var wr := Ui.window_row(get_tree(), Color(0.85, 0.82, 0.75))
 	wr.position = Vector2(1180, 22)
@@ -163,42 +183,54 @@ func _build_actions() -> void:
 	var sec := "Seclude in the open (qi %.1f, risky)" % life.density
 	if not cave.is_empty():
 		sec = ("Seclude in your cave (qi %.1f)" if String(cave.kind) == "own" else "Seclude in your Quiet Room (qi %.1f)") % life.density
-	var acts := [[sec, _open_seclusion]]
+	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
+	if S.has("inn") or not cave.is_empty():
+		cult.append(["歇", "Rest", _open_rest])
+	var here := []
 	var g := WorldMap.ground_at(c.location)
 	if g != "":
-		acts.append(["Hunt · %s" % CombatWorld.GROUNDS[g].name, func(): _open_ground(g)])
+		here.append(["猎", "Hunt · %s" % CombatWorld.GROUNDS[g].name, func(): _open_ground(g)])
 	if S.has("market"):
-		acts.append([String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
+		here.append(["市", String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
 	if life.sect_store_here():
-		acts.append(["Sect store · %s" % Cultivation.SECT_OF[c.origin], func(): _open_store("sect")])
+		here.append(["宗", "Sect store · %s" % Cultivation.SECT_OF[c.origin], func(): _open_store("sect")])
 	if life.peddler_here():
-		acts.append(["The peddler's cart (a few days only)", func(): _open_store("peddler")])
+		here.append(["货", "The peddler's cart (a few days only)", func(): _open_store("peddler")])
 	if S.has("rooms"):
-		acts.append(["Quiet Rooms (rent, qi %.1f)" % WorldMap.ROOM_QI, _open_rooms])
+		here.append(["房", "Quiet Rooms (rent, qi %.1f)" % WorldMap.ROOM_QI, _open_rooms])
 	if S.has("tavern"):
-		acts.append(["Tavern: drink and listen", _open_tavern])
+		here.append(["酒", "Tavern: drink and listen", _open_tavern])
 	GameSettings.load_once()
 	if S.has("pleasure") and GameSettings.adult and c.age_years() >= 18.0:
-		acts.append(["House of Drifting Lanterns (18+)", func(): _play_event("pleasure_house")])
-	if S.has("inn") or not cave.is_empty():
-		acts.append(["Rest", _open_rest])
-	acts.append_array([["Breakthrough", _open_breakthrough], ["Character (C)", _open_character], ["Journal", _open_journal],
-		["World map · travel", _to_map], ["Settings", _open_settings], ["Save & return to menu", _to_menu]])
-	for spec in acts:
-		var b := Ui.button(spec[0], spec[1])
-		b.toggle_mode = false
-		b.custom_minimum_size = Vector2(360, 54)
-		b.add_theme_font_size_override("font_size", 20)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		act_box.add_child(b)
-		if spec[0] == "Breakthrough":
-			bt_btn = b
+		here.append(["灯", "House of Drifting Lanterns (18+)", func(): _play_event("pleasure_house")])
+	var you := [["图", "World map · travel", _to_map], ["我", "Character (C)", _open_character], ["录", "Journal", _open_journal]]
+	var sys := [["设", "Settings", _open_settings], ["存", "Save & return to menu", _to_menu]]
+	bt_btn = null
+	for grp in [["Cultivate", cult], ["Here", here], ["Travel & you", you], ["System", sys]]:
+		if (grp[1] as Array).is_empty():
+			continue
+		act_box.add_child(Ui.label(grp[0], 30, Color(0.4, 0.12, 0.07)))
+		for spec in grp[1]:
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 8)
+			act_box.add_child(row)
+			row.add_child(UiTheme.seal(spec[0], Vector2(52, 52), 32))
+			var b := Ui.button(spec[1], spec[2])
+			b.toggle_mode = false
+			b.custom_minimum_size = Vector2(336, 52)
+			b.add_theme_font_size_override("font_size", 20)
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			row.add_child(b)
+			if String(spec[1]).begins_with("Breakthrough"):
+				bt_btn = b
 
 func _refresh() -> void:
 	var L := life.here()
 	top_label.text = "%s   ·   Age %d / lifespan %d" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan())]
 	var rn := WorldMap.region_name(c.location)
 	place_title.text = String(L.get("name", "")) + ("" if rn == String(L.get("name", "")) else " · " + rn)
+	var pp := "res://art/ui/portrait_hero.png"
+	portrait.texture = load(pp) if ResourceLoader.exists(pp) else load("res://art/frames/hero_sword/idle_00.png")
 	var cv := life.cave_here()
 	place_desc.text = "%s\nQi density %.1f%s." % [L.get("desc", ""), life.density,
 		(" · your cave" if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
@@ -212,9 +244,9 @@ func _refresh() -> void:
 	var o: Dictionary = Cultivation.ORIGINS[c.origin]
 	stat_box.add_child(Ui.label(c.name, 34))
 	stat_box.add_child(Ui.label("%s · %s" % [o.name, "male" if c.gender == "male" else "female"], 22))
-	stat_box.add_child(Ui.label(c.label(), 30, Color(0.35, 0.12, 0.08)))
+	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % Cultivation.FOUNDATION[c.foundation] if c.foundation >= 0 else ""), Vector2(390, 50), 28))
 	bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(500, 34)
+	bar.custom_minimum_size = Vector2(390, 26)
 	bar.max_value = 1.0
 	bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
 	bar.show_percentage = false
@@ -244,7 +276,10 @@ func _refresh() -> void:
 	stat_box.add_child(Ui.label("Difficulty: %s" % {"mortal": "Mortal", "cultivator": "Cultivator", "heaven": "Heaven-Defier"}[c.difficulty], 20))
 	if peak and c.realm == 1:
 		stat_box.add_child(Ui.label("Peak of Qi Condensation: Foundation needs a\nFoundation Pill and the Heavenly Tribulation.", 19, Color(0.35, 0.12, 0.08)))
-	bt_btn.text = "Breakthrough" + (" ★" if ready else "")
+	for ch in stat_box.get_children():
+		if ch is Label:
+			(ch as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			(ch as Label).custom_minimum_size.x = 392
 	log_box.clear()
 	for e in c.log:
 		log_box.append_text("[color=#6b5a44]%s[/color]\n  %s\n" % [Life.date_text(float(e[0])), e[1]])
@@ -597,10 +632,10 @@ func _open_store(store := "market") -> void:
 		for m in c.materials.keys():
 			var n := int(c.materials[m])
 			var each := int(round(int(Cultivation.MATERIAL_PRICES.get(m, 3)) * mult))
-			_btn("Sell %s ×%d — %d stones each (%d)" % [m, n, each, n * each], func():
+			Ui.with_icon(_btn("Sell %s ×%d — %d stones each (%d)" % [m, n, each, n * each], func():
 				life.sell_material(m, -1, store)
 				_refresh()
-				_open_store(store))
+				_open_store(store)), m)
 	for id in Cultivation.HUB_ITEMS:
 		var it: Dictionary = Cultivation.HUB_ITEMS[id]
 		var p := life.price(id, store)
@@ -610,6 +645,7 @@ func _open_store(store := "market") -> void:
 			if life.buy(id, store):
 				_refresh()
 				_open_store(store))
+		Ui.with_icon(b, id)
 		b.disabled = c.spirit_stones < p
 	for q in Cultivation.QUICK_PRICES:
 		var p2 := life.price(q, store)
@@ -619,6 +655,7 @@ func _open_store(store := "market") -> void:
 			if life.buy(q, store):
 				_refresh()
 				_open_store(store))
+		Ui.with_icon(b2, q)
 		b2.disabled = c.spirit_stones < p2
 	var gear_list: Array = WorldMap.MARKETS.get(store, {}).get("gear", []) if store != "sect" else []
 	if not gear_list.is_empty():
@@ -631,6 +668,7 @@ func _open_store(store := "market") -> void:
 					life.autosave()
 					_refresh()
 					_open_store(store))
+			Ui.with_icon(gb, gid)
 			gb.disabled = c.spirit_stones < gp
 	if store != "sect" and store != "peddler":
 		for gid in c.gear.keys():

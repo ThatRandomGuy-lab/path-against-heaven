@@ -1,0 +1,42 @@
+{
+ "batch": "batch4d_icon_reroll",
+ "buzz_cap": 44,
+ "jobs": [
+  {
+   "id": "SK2-sword_rain",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99500,
+   "prompt": "game skill icon, dozens of large glowing blue swords falling diagonally from above like heavy rain, bold, filling the frame, centered, dark background, glowing, high contrast",
+   "mature": false
+  },
+  {
+   "id": "SK2-swords",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99501,
+   "prompt": "game skill icon, three large bold glowing flying swords circling in a tight orbit, big, filling the frame, centered, dark background, glowing, high contrast",
+   "mature": false
+  },
+  {
+   "id": "SK2-fan",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99502,
+   "prompt": "game skill icon, a wide bold fan-shaped burst of seven large glowing sword-qi crescents, big, filling the frame, centered, dark background, glowing, high contrast",
+   "mature": false
+  },
+  {
+   "id": "FM2-finger",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99503,
+   "prompt": "game skill icon, a large bold pointing finger shooting a thick glowing beam of qi, big hand, filling the frame, centered, dark background, glowing, high contrast",
+   "mature": false
+  }
+ ]
+}

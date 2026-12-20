@@ -24,9 +24,7 @@ func _ready() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
 	var panel := PanelContainer.new()
-	var sb := Ui.parchment()
-	sb.bg_color.a = 1.0
-	panel.add_theme_stylebox_override("panel", sb)
+	panel.add_theme_stylebox_override("panel", Ui.parchment())
 	panel.position = Vector2(120, 60)
 	panel.custom_minimum_size = Vector2(1680, 960)
 	panel.size = Vector2(1680, 960)
@@ -224,6 +222,7 @@ func _equipment() -> void:
 			life.equip(id)
 			life.autosave()
 			_show("Equipment"))
+		Ui.with_icon(b2, id)
 		b2.disabled = worn
 
 func _arts() -> void:
@@ -257,11 +256,11 @@ func _items() -> void:
 		if id == "foundation_pill":
 			_t("%s ×%d — swallowed at the tribulation." % [it.name, n])
 			continue
-		_b("Use %s (×%d): %s" % [it.name, n, it.desc], func():
+		Ui.with_icon(_b("Use %s (×%d): %s" % [it.name, n, it.desc], func():
 			var msg := life.use_item(id)
 			life.autosave()
 			_show("Items")
-			_t(msg, 21, Color(0.2, 0.35, 0.2)))
+			_t(msg, 21, Color(0.2, 0.35, 0.2))), id)
 	if not any:
 		_t("No pills. Markets in towns sell them.", 20)
 	var active := []

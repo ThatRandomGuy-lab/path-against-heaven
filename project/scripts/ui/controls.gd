@@ -14,6 +14,7 @@ const KEYS := {
 const MOUSE := {"basic": MOUSE_BUTTON_LEFT, "tech_rmb": MOUSE_BUTTON_RIGHT}
 
 static func ensure() -> void:
+	UiTheme.apply(Engine.get_main_loop() as SceneTree)   # M1b.1b: the painted UI theme everywhere
 	for a in KEYS:
 		if InputMap.has_action(a):
 			continue

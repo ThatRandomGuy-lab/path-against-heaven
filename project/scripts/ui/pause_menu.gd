@@ -10,8 +10,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	add_theme_stylebox_override("panel", Ui.parchment())
-	position = Vector2(560, 220)
-	custom_minimum_size = Vector2(800, 630)
+	position = Vector2(560, 150)
+	custom_minimum_size = Vector2(800, 760)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	add_child(box)
@@ -33,6 +33,25 @@ func _ready() -> void:
 		GameSettings.save()
 		sh.text = "Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off"))
 	box.add_child(sh)
+	# M1b.1b: the same settings as in your cave, from anywhere
+	var ad := Ui.button("18+ content: %s" % ("On" if GameSettings.adult else "Off"), func(): pass)
+	ad.toggle_mode = false
+	ad.custom_minimum_size = Vector2(0, 60)
+	ad.pressed.connect(func():
+		GameSettings.adult = not GameSettings.adult
+		GameSettings.adult_asked = true
+		GameSettings.save()
+		ad.text = "18+ content: %s" % ("On" if GameSettings.adult else "Off"))
+	box.add_child(ad)
+	var dens := ["calm", "normal", "eventful"]
+	var dn := Ui.button("Event density: %s" % GameSettings.event_density.capitalize(), func(): pass)
+	dn.toggle_mode = false
+	dn.custom_minimum_size = Vector2(0, 60)
+	dn.pressed.connect(func():
+		GameSettings.event_density = dens[(dens.find(GameSettings.event_density) + 1) % 3]
+		GameSettings.save()
+		dn.text = "Event density: %s" % GameSettings.event_density.capitalize())
+	box.add_child(dn)
 	box.add_child(Ui.window_row(get_tree(), Color(0.15, 0.1, 0.08)))
 
 func open() -> void:

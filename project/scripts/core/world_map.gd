@@ -14,7 +14,7 @@ const REGIONS := {
 ## Regions still in the mist (later content): shown on the map edge, not reachable.
 const MIST := [
 	["Tiexue Plains", Vector2(0.09, 0.6)], ["Piaodao Sea", Vector2(0.9, 0.56)], ["Haigu Desert", Vector2(0.45, 0.03)],
-	["Xuanfeng Peaks", Vector2(0.88, 0.035)], ["Liufang Gate", Vector2(0.5, 0.97)],
+	["Xuanfeng Peaks", Vector2(0.88, 0.035)], ["Liufang Gate", Vector2(0.69, 0.985)],
 ]
 
 ## kind: sect | town | city | village | camp | ground | spot | ruin

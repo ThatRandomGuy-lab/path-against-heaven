@@ -91,8 +91,8 @@ func _build() -> void:
 	add_child(char_panel)
 	var cb := Ui.button("Character (C)", func(): if not travelling: char_panel.open(life))
 	cb.toggle_mode = false
-	cb.position = Vector2(860, 22)
-	cb.custom_minimum_size = Vector2(220, 48)
+	cb.position = Vector2(1410, 1032)
+	cb.custom_minimum_size = Vector2(480, 44)
 	add_child(cb)
 	_refresh_top()
 
@@ -400,6 +400,21 @@ class MapLayer extends Control:
 			var nw := font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
 			draw_string_outline(font, p2 + Vector2(-nw / 2.0, rad + 20), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 5, Color(0.95, 0.92, 0.84, 0.9))
 			draw_string(font, p2 + Vector2(-nw / 2.0, rad + 20), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.15, 0.1, 0.07))
+		# legend (M1b.1b)
+		var lg := Rect2(528, size.y - 168, 300, 138)
+		draw_rect(lg, Color(0.96, 0.92, 0.82, 0.88))
+		draw_rect(lg, Color(0.35, 0.22, 0.12, 0.9), false, 2.0)
+		var items := [["宗", "sect"], ["镇", "town"], ["城", "city"], ["猎", "hunting ground"], ["灵", "spirit spot"], ["营", "camp · 村 village"]]
+		for i in items.size():
+			var lp := lg.position + Vector2(16 + (i % 2) * 140, 24 + (i / 2) * 26)
+			draw_circle(lp, 10, Color(0.45, 0.3, 0.2))
+			draw_string(brush, lp + Vector2(-8, 7), items[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.98, 0.95, 0.88))
+			draw_string(font, lp + Vector2(16, 6), items[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.2, 0.14, 0.1))
+		var rings := [[Color(0.45, 0.85, 0.4), "your level"], [Color(0.95, 0.25, 0.15), "dangerous"], [Color(0.7, 0.7, 0.68), "below you"], [Color(1.0, 0.8, 0.25), "your cave"]]
+		for i in rings.size():
+			var rp := lg.position + Vector2(16 + (i % 2) * 140, 104 + (i / 2) * 22)
+			draw_arc(rp, 8, 0, TAU, 20, rings[i][0], 3.0, true)
+			draw_string(font, rp + Vector2(16, 5), rings[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.2, 0.14, 0.1))
 		# your token: a red seal
 		var tp: Vector2 = screen.token_pos() + Vector2(0, -34)
 		draw_rect(Rect2(tp - Vector2(16, 16), Vector2(32, 32)), Color(0.72, 0.1, 0.07))

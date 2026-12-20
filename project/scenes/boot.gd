@@ -9,20 +9,45 @@ const MODES := [["map", "Hunt: Baishou Forest (Silvermane Wolf King)"], ["duel_r
 	["duel_elder", "Life-and-Death Duel: Rogue Core Formation Elder"], ["stress", "Developer: bullet stress test"]]
 
 func _ready() -> void:
+	Controls.ensure()
 	var bg := ColorRect.new()
 	bg.color = Color(0.1, 0.1, 0.12)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	# M1b.1b: painted title screen
+	var art := TextureRect.new()
+	if ResourceLoader.exists("res://art/ui/title_bg.jpg"):
+		art.texture = load("res://art/ui/title_bg.jpg")
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(art)
+	var shade := ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.35)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(shade)
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 16)
 	add_child(box)
 	var title := Label.new()
-	title.text = "Path Against Heaven\nM1b — world map, travel and events (greybox)"
+	title.text = "逆天之路  Path Against Heaven"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 52)
+	title.add_theme_font_override("font", UiTheme.brush_font())
+	title.add_theme_font_size_override("font_size", 96)
+	title.add_theme_color_override("font_color", Color(1, 0.93, 0.78))
+	title.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02, 0.9))
+	title.add_theme_constant_override("outline_size", 14)
 	box.add_child(title)
+	var sub := Label.new()
+	sub.text = "M1b.1 · greybox build"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_font_size_override("font_size", 24)
+	sub.add_theme_color_override("font_color", Color(0.95, 0.9, 0.8))
+	sub.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	sub.add_theme_constant_override("outline_size", 6)
+	box.add_child(sub)
 	# M1a: the cultivation life loop
 	var life_row := HBoxContainer.new()
 	life_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -38,18 +63,27 @@ func _ready() -> void:
 		life_row.add_child(lb)
 		if spec[0] == "Continue":
 			lb.disabled = Life.list_lives().filter(func(x): return x.alive).is_empty()
-	var sand := Label.new()
-	sand.text = "— or a single battle (combat sandbox) —"
-	sand.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sand.add_theme_font_size_override("font_size", 22)
-	sand.modulate = Color(1, 1, 1, 0.6)
+	var sand := Button.new()
+	sand.text = "Combat sandbox ▾"
+	sand.custom_minimum_size = Vector2(300, 48)
+	sand.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	box.add_child(sand)
+	var sand_panel := PanelContainer.new()
+	sand_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	sand_panel.visible = false
+	box.add_child(sand_panel)
+	var sand_box := VBoxContainer.new()
+	sand_box.add_theme_constant_override("separation", 10)
+	sand_panel.add_child(sand_box)
+	sand.pressed.connect(func():
+		sand_panel.visible = not sand_panel.visible
+		sand.text = "Combat sandbox ▴" if sand_panel.visible else "Combat sandbox ▾")
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 16)
 	grid.add_theme_constant_override("v_separation", 10)
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	box.add_child(grid)
+	sand_box.add_child(grid)
 	_row(grid, "Battle", MODES.map(func(m): return m[1]), 0, func(i): opts.mode = MODES[i][0])
 	_row(grid, "Element (spiritual root)", ELEMS.map(func(e): return "None (pure qi, form only)" if e == "none" else Arts.ELEMENTS[e].name), 0, func(i): opts.element = ELEMS[i])
 	_row(grid, "Form (martial art)", FORMS.map(func(f): return Arts.FORMS[f].name), 0, func(i): opts.form = FORMS[i])
@@ -62,14 +96,14 @@ func _ready() -> void:
 	start.add_theme_font_size_override("font_size", 30)
 	start.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	start.pressed.connect(_start)
-	box.add_child(start)
+	sand_box.add_child(start)
 	var bench := Button.new()
 	bench.text = "World-sim benchmark"
 	bench.custom_minimum_size = Vector2(420, 52)
 	bench.add_theme_font_size_override("font_size", 22)
 	bench.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bench.pressed.connect(_bench)
-	box.add_child(bench)
+	sand_box.add_child(bench)
 	box.add_child(Ui.window_row(get_tree()))
 	out = Label.new()
 	out.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -79,7 +113,9 @@ func _ready() -> void:
 	help.text = "WASD move · mouse aim · LMB basic art · RMB/Q/E techniques · R divine art · F mystical ability · Space movement · Shift ward\n1-5 quick items · Tab swap loadout · T auto-battle · X (hold) run · F1/F2/F3 companion commands · G take over · L loadout · Esc pause menu"
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.add_theme_font_size_override("font_size", 19)
-	help.modulate = Color(1, 1, 1, 0.65)
+	help.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))
+	help.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	help.add_theme_constant_override("outline_size", 5)
 	box.add_child(help)
 	GameSettings.load_once()
 	if not GameSettings.adult_asked:

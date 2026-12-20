@@ -1,0 +1,117 @@
+{
+ "batch": "batch4p_icon_pilot",
+ "buzz_cap": 60,
+ "jobs": [
+  {
+   "id": "PIL-env-thunder",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 97000,
+   "prompt": "game skill icon, a bolt of violet lightning striking down from churning dark clouds, crackling, chinese xianxia style, centered, dark ink background, square composition, painterly, glowing",
+   "neg_extra": ", text, letters, frame, border, people, person",
+   "mature": false
+  },
+  {
+   "id": "PIL-icon-thunder",
+   "size": "square",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 97001,
+   "prompt": "a bolt of violet lightning striking down from churning dark clouds, crackling, glowing, dark background",
+   "mature": false
+  },
+  {
+   "id": "PIL-wai-thunder",
+   "size": "square",
+   "quantity": 1,
+   "seed": 97002,
+   "prompt": "no humans, game skill icon, a bolt of violet lightning striking down from churning dark clouds, crackling, chinese xianxia, centered, dark background, glowing, simple composition",
+   "neg_extra": ", text, frame, border, people, person, 1boy, 1girl",
+   "mature": false
+  },
+  {
+   "id": "PIL-anima-thunder",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 97003,
+   "prompt": "game skill icon, a bolt of violet lightning striking down from churning dark clouds, crackling, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "PIL-env-frost_ring",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 97004,
+   "prompt": "game skill icon, a ring of sharp ice shards bursting outward, cold blue frost mist, chinese xianxia style, centered, dark ink background, square composition, painterly, glowing",
+   "neg_extra": ", text, letters, frame, border, people, person",
+   "mature": false
+  },
+  {
+   "id": "PIL-icon-frost_ring",
+   "size": "square",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 97005,
+   "prompt": "a ring of sharp ice shards bursting outward, cold blue frost mist, glowing, dark background",
+   "mature": false
+  },
+  {
+   "id": "PIL-wai-frost_ring",
+   "size": "square",
+   "quantity": 1,
+   "seed": 97006,
+   "prompt": "no humans, game skill icon, a ring of sharp ice shards bursting outward, cold blue frost mist, chinese xianxia, centered, dark background, glowing, simple composition",
+   "neg_extra": ", text, frame, border, people, person, 1boy, 1girl",
+   "mature": false
+  },
+  {
+   "id": "PIL-anima-frost_ring",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 97007,
+   "prompt": "game skill icon, a ring of sharp ice shards bursting outward, cold blue frost mist, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "PIL-env-qi_barrier",
+   "size": "square",
+   "env": true,
+   "quantity": 1,
+   "seed": 97008,
+   "prompt": "game skill icon, a glowing golden dome shield of qi with faint rune patterns, chinese xianxia style, centered, dark ink background, square composition, painterly, glowing",
+   "neg_extra": ", text, letters, frame, border, people, person",
+   "mature": false
+  },
+  {
+   "id": "PIL-icon-qi_barrier",
+   "size": "square",
+   "recipe": "icon",
+   "quantity": 1,
+   "seed": 97009,
+   "prompt": "a glowing golden dome shield of qi with faint rune patterns, glowing, dark background",
+   "mature": false
+  },
+  {
+   "id": "PIL-wai-qi_barrier",
+   "size": "square",
+   "quantity": 1,
+   "seed": 97010,
+   "prompt": "no humans, game skill icon, a glowing golden dome shield of qi with faint rune patterns, chinese xianxia, centered, dark background, glowing, simple composition",
+   "neg_extra": ", text, frame, border, people, person, 1boy, 1girl",
+   "mature": false
+  },
+  {
+   "id": "PIL-anima-qi_barrier",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 97011,
+   "prompt": "game skill icon, a glowing golden dome shield of qi with faint rune patterns, centered, dark background, glowing",
+   "mature": false
+  }
+ ]
+}

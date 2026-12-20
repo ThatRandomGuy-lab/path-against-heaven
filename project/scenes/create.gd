@@ -26,14 +26,31 @@ const VARIANTS := ["lightning", "ice", "wind"]
 
 func _ready() -> void:
 	rng.randomize()
+	Controls.ensure()
 	var bg := ColorRect.new()
 	bg.color = Color(0.1, 0.1, 0.12)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var title := Ui.label("A New Life", 52, Color(0.95, 0.92, 0.85))
+	# M1b.1b: a painted ink landscape behind the creation panels
+	if ResourceLoader.exists("res://art/ui/create_bg.jpg"):
+		var art := TextureRect.new()
+		art.texture = load("res://art/ui/create_bg.jpg")
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(art)
+		var shade := ColorRect.new()
+		shade.color = Color(0, 0, 0, 0.3)
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(shade)
+	var title := Ui.label("A New Life", 64, Color(1, 0.94, 0.8))
+	title.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02, 0.9))
+	title.add_theme_constant_override("outline_size", 10)
 	title.position = Vector2(80, 40)
 	add_child(title)
-	var sub := Ui.label("Greybox (M1a). Appearance comes with the M2 art round.", 20, Color(0.75, 0.72, 0.65))
+	var sub := Ui.label("Appearance comes with the M2 art round.", 20, Color(0.97, 0.94, 0.86))
+	sub.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	sub.add_theme_constant_override("outline_size", 5)
 	sub.position = Vector2(84, 112)
 	add_child(sub)
 	# --- left: identity, difficulty, slot
@@ -93,7 +110,7 @@ func _ready() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.custom_minimum_size = Vector2(540, 190)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", 20)
+		b.add_theme_font_size_override("font_size", 23)
 		b.pressed.connect(func(): _set_origin(o))
 		mb.add_child(b)
 		origin_btns[o] = b

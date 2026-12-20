@@ -1,0 +1,447 @@
+{
+ "batch": "batch4b_icons",
+ "buzz_cap": 260,
+ "jobs": [
+  {
+   "id": "SK-fan",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99000,
+   "prompt": "game skill icon, a fan-shaped spread of seven glowing sword-qi crescents flying outward, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-sword_rain",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99001,
+   "prompt": "game skill icon, many small glowing flying swords falling from above like rain, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-spike",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99002,
+   "prompt": "game skill icon, a single sharp violet needle of spiritual sense piercing forward, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-heal",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99003,
+   "prompt": "game skill icon, a soft green lotus of healing light with rising sparkles, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-swords",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99004,
+   "prompt": "game skill icon, three glowing flying swords circling in an orbit, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-sword_wall",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99005,
+   "prompt": "game skill icon, a wall of many upright glowing swords in a row like a screen, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-summon_beast",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99006,
+   "prompt": "game skill icon, a ghostly blue spirit wolf head howling, made of light, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-sword_storm",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99007,
+   "prompt": "game skill icon, a vortex storm of countless glowing swords spiralling, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-spear_halo",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99008,
+   "prompt": "game skill icon, a golden sunburst halo of radiating spears around a bright sun, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-ink_domain",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99009,
+   "prompt": "game skill icon, a black ink mountain landscape inside a swirling ink circle, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-cloud_step",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99010,
+   "prompt": "game skill icon, a stylised swirl of white cloud with motion lines, swift step, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "SK-blink",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99011,
+   "prompt": "game skill icon, a dark shadow silhouette dissolving into purple smoke, teleport, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "FM-sword",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99012,
+   "prompt": "game skill icon, a straight chinese jian sword glowing with blue qi, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "FM-saber",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99013,
+   "prompt": "game skill icon, a curved broad chinese dao saber glowing with qi, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "FM-spear",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99014,
+   "prompt": "game skill icon, a chinese spear with red tassel glowing with qi, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "FM-fist",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99015,
+   "prompt": "game skill icon, a clenched fist wrapped in glowing qi energy, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "FM-palm",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99016,
+   "prompt": "game skill icon, an open palm strike radiating a glowing palm print of qi, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "FM-finger",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99017,
+   "prompt": "game skill icon, a single pointing finger shooting a thin beam of qi, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "FM-spell",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 99018,
+   "prompt": "game skill icon, a glowing taoist talisman circle with runes, magic, centered, dark background, glowing",
+   "mature": false
+  },
+  {
+   "id": "IT-qi_gathering",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99020,
+   "prompt": "game item icon, a single round pale blue pill glowing softly with swirling qi, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-layer_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99021,
+   "prompt": "game item icon, a single small white jade pill with a golden ring pattern, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-healing_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99022,
+   "prompt": "game item icon, a single round green pill with a faint healing glow, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-foundation_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99023,
+   "prompt": "game item icon, a single large golden pill with nine faint cloud patterns, radiant, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-tempering_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99024,
+   "prompt": "game item icon, a single dark red pill with tiny flames and an iron sheen, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-mending_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99025,
+   "prompt": "game item icon, a single pearl-white pill with thin golden cracks glowing, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-incense",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99026,
+   "prompt": "game item icon, a single bronze incense burner with three sticks and soft white smoke, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-pure_heart_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99027,
+   "prompt": "game item icon, a single clear crystal pill with a tiny lotus inside, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-pill_qi",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99028,
+   "prompt": "game item icon, a single small bright cyan pill in a tiny porcelain dish, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-tal_edge",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99029,
+   "prompt": "game item icon, a single yellow paper talisman with a red sword rune, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-tal_bind",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99030,
+   "prompt": "game item icon, a single yellow paper talisman with red chain runes wrapped around a glass eye, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-tal_meteor",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99031,
+   "prompt": "game item icon, a single yellow paper talisman with a red falling star rune, burning edge, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-weapon_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99032,
+   "prompt": "game item icon, a single plain iron chinese straight sword with a simple guard, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-weapon_spirit",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99033,
+   "prompt": "game item icon, a single chinese straight sword of blue spirit iron with a faint glow, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-weapon_earth",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99034,
+   "prompt": "game item icon, a single ornate chinese straight sword with red-gold flames along the blade, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-robe_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99035,
+   "prompt": "game item icon, a single folded plain hemp daoist robe, grey-brown, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-robe_spirit",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99036,
+   "prompt": "game item icon, a single folded white cloudsilk daoist robe with blue cloud embroidery, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-robe_earth",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99037,
+   "prompt": "game item icon, a single folded black daoist robe with a gold tortoise-shell pattern, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-acc_jade",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99038,
+   "prompt": "game item icon, a single green jade pendant on a red silk cord, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-acc_tiger",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99039,
+   "prompt": "game item icon, a single gold ring with an amber tiger-eye stone, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-acc_wind",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99040,
+   "prompt": "game item icon, a single silver anklet with small feather charms, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-acc_jade_e",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99041,
+   "prompt": "game item icon, a single ornate dragon-shaped jade pendant glowing faintly, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-acc_tiger_e",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99042,
+   "prompt": "game item icon, a single heavy ring with a blood-red stone and tiger head, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-acc_wind_e",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99043,
+   "prompt": "game item icon, a single anklet of pale blue metal with wind swirls glowing, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-fly_wind",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99044,
+   "prompt": "game item icon, a single slim flying sword with pale blue wind ribbons around it, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-fly_cloud",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99045,
+   "prompt": "game item icon, a single long flying sword piercing a small white cloud, glowing, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT-fly_boat",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 99046,
+   "prompt": "game item icon, a single small flying wooden boat with a sail riding on a cloud, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  }
+ ]
+}

@@ -31,9 +31,7 @@ func _ready() -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(dim)
 	var panel := PanelContainer.new()
-	var sb := Ui.parchment()
-	sb.bg_color.a = 1.0
-	panel.add_theme_stylebox_override("panel", sb)
+	panel.add_theme_stylebox_override("panel", Ui.parchment())
 	panel.position = Vector2(140, 70)
 	panel.custom_minimum_size = Vector2(1640, 940)
 	panel.size = Vector2(1640, 940)
@@ -41,12 +39,20 @@ func _ready() -> void:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 26)
 	panel.add_child(hb)
+	var frame := PanelContainer.new()
+	var fsb := StyleBoxFlat.new()
+	fsb.bg_color = Color(0.05, 0.04, 0.03)
+	fsb.border_color = Color(0.85, 0.68, 0.38)
+	fsb.set_border_width_all(3)
+	fsb.set_content_margin_all(5)
+	frame.add_theme_stylebox_override("panel", fsb)
+	hb.add_child(frame)
 	img = TextureRect.new()
-	img.custom_minimum_size = Vector2(620, 890)
+	img.custom_minimum_size = Vector2(600, 870)
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	img.clip_contents = true
-	hb.add_child(img)
+	frame.add_child(img)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	vb.custom_minimum_size = Vector2(930, 890)
@@ -57,8 +63,9 @@ func _ready() -> void:
 	prose.bbcode_enabled = true
 	prose.custom_minimum_size = Vector2(930, 560)
 	prose.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	prose.add_theme_font_size_override("normal_font_size", 23)
-	prose.add_theme_font_size_override("italics_font_size", 22)
+	prose.add_theme_font_size_override("normal_font_size", 26)
+	prose.add_theme_font_size_override("italics_font_size", 25)
+	prose.add_theme_font_override("italics_font", UiTheme.body_font())
 	prose.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	prose.scroll_following = true
 	vb.add_child(prose)

@@ -1616,7 +1616,7 @@ func on_death(a: Actor) -> void:
 		if int(inv.get("herbs", 0)) > 0:
 			_drop(at, {"kind": "herb", "icon": "spirit_herb", "grade": "spirit", "count": int(inv.herbs)})
 		for gid in inv.get("gear", []):
-			_drop(at, {"kind": "gear", "icon": "gear_" + String(Gear.ITEMS[gid].slot), "grade": String(Gear.ITEMS[gid].grade), "id": gid})
+			_drop(at, {"kind": "gear", "icon": gid, "grade": String(Gear.ITEMS[gid].grade), "id": gid})
 	else:
 		# beasts: cores and spirit stones (your choice for M1a.1)
 		var bd: Dictionary = BEAST_DROPS.get(type, {"stones": 2, "core": 0.3})
@@ -1627,7 +1627,7 @@ func on_death(a: Actor) -> void:
 			_drop(at, {"kind": "core", "icon": "beast_core", "grade": "earth" if king else "spirit", "name": "%s Core" % a.fname})
 		if a.kind == "boss" and rng.randf() < 0.3:   # M1b.1: kings may drop an earth-grade piece
 			var gid2: String = Gear.EARTH_DROPS[rng.randi_range(0, Gear.EARTH_DROPS.size() - 1)]
-			_drop(at, {"kind": "gear", "icon": "gear_" + String(Gear.ITEMS[gid2].slot), "grade": "earth", "id": gid2})
+			_drop(at, {"kind": "gear", "icon": gid2, "grade": "earth", "id": gid2})
 		if bd.has("mat") and rng.randf() < float(bd.mat[1]):
 			var mname: String = bd.mat[0]
 			for k in int(bd.mat[2]):

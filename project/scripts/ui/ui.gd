@@ -2,19 +2,19 @@ class_name Ui
 extends RefCounted
 ## Small UI helpers (placeholder parchment look until the M2 theme pass).
 
-static func parchment() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.93, 0.89, 0.8, 0.97)
-	sb.border_color = Color(0.2, 0.15, 0.1)
-	sb.set_border_width_all(4)
-	sb.set_content_margin_all(22)
-	return sb
+## The painted parchment panel (M1b.1b theme; flat fallback until the art is composed).
+static func parchment() -> StyleBox:
+	return UiTheme.panel()
 
+## Text label; 28 px and up are headings in the brush font.
 static func label(t: String, size := 24, col := Color(0.15, 0.1, 0.08)) -> Label:
 	var l := Label.new()
 	l.text = t
-	l.add_theme_font_size_override("font_size", size)
+	# EB Garamond runs small: body text is set ~10% larger than the requested size
+	l.add_theme_font_size_override("font_size", size if size >= 28 else int(round(size * 1.1)))
 	l.add_theme_color_override("font_color", col)
+	if size >= 28:
+		l.add_theme_font_override("font", UiTheme.brush_font())
 	return l
 
 static func button(t: String, cb: Callable, on := false) -> Button:
@@ -24,7 +24,7 @@ static func button(t: String, cb: Callable, on := false) -> Button:
 	b.button_pressed = on
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, 50)
-	b.add_theme_font_size_override("font_size", 20)
+	b.add_theme_font_size_override("font_size", 21)
 	b.pressed.connect(cb)
 	return b
 
@@ -98,3 +98,20 @@ static func window_row(tree: SceneTree, label_col := Color(0.92, 0.92, 0.9)) -> 
 	q.pressed.connect(func(): tree.quit())
 	row.add_child(q)
 	return row
+
+## M1b.1b: the painted icon for an item, quick item, gear piece or material id (null if none).
+static func item_icon(id: String) -> Texture2D:
+	var alias := {"pill_vitality": "vitality_pill", "Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide",
+		"Venom Sac": "mat_venom", "Thunder Feather": "mat_feather"}
+	var n: String = alias.get(id, id)
+	var p := "res://art/items/%s.png" % n
+	return load(p) if ResourceLoader.exists(p) else null
+
+## Put an item's icon on a button (scaled to the button's height).
+static func with_icon(b: Button, id: String) -> Button:
+	var t := item_icon(id)
+	if t:
+		b.icon = t
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", 44)
+	return b

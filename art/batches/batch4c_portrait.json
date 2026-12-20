@@ -1,0 +1,15 @@
+{
+ "batch": "batch4c_portrait",
+ "buzz_cap": 10,
+ "jobs": [
+  {
+   "id": "PORT2-hero",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 98401,
+   "prompt": "1boy, solo, adult man, upper body, portrait, looking at viewer, long black hair in a high topknot ponytail, sharp handsome face, calm determined expression, (light grey sleeveless chinese tunic:1.3), white high collar with black frog buttons, bare muscular arms, wide black belt with silver trim, simple pale background, soft rim light",
+   "neg_extra": ", text, watermark, multiple views, full body, black clothes, black shirt, dark tunic, weapon",
+   "mature": false
+  }
+ ]
+}

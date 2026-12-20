@@ -29,7 +29,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | M1a.1 | Playtest revisions: Hunt with 5 hunting grounds + kings, 4 new beasts on cut-out rigs, materials, market/sect store, loot magnet, combat stats, seclusion slider, passive cultivation (`DESIGN/M1a1-report.md`) | ✅ playtested ("all feel right") |
 | M1a.2 | Breakthrough pity, easier + shorter hunts | ✅ built (included in M1b) |
 | M1b | Painted world map (starter five regions), click-to-travel, locations with qi density, caves + seclude anywhere, town markets, Ink event player + director + journal, travel ambushes, Beast Tide world event, 18+ toggle + guard + 2 test scenes, 16 illustrated events (`DESIGN/11-m1b-world-map-events.md`, `DESIGN/M1b-report.md`) | ✅ playtested |
-| M1b.1 | Foundation quality, heart demon by Dao heart + items, flying treasures, basic equipment, character screen, tavern/Chronicle, full UI/HUD polish (`DESIGN/12-m1b1-polish.md`) | 🔨 approved, building (1a systems, 1b UI) |
+| M1b.1 | Foundation quality, heart demon by Dao heart + items, flying treasures, basic equipment, character screen, tavern/Chronicle, full UI/HUD polish (`DESIGN/12-m1b1-polish.md`, `DESIGN/M1b1-report.md`) | ✅ built, awaiting playtest |
 | M1b.2 | Ruins (event chain + fights), sect missions + Wanbao bounties, Xuesha raids, ~10 illustrated events | ⬜ after M1b.1 |
 | M1c+ | Remaining M1 core systems (arts collection/loadouts, treasures, crafts, market, NPC tiers, karma/fortune, legacy, settings) in playable sub-builds | ⬜ |
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
@@ -50,6 +50,8 @@ Plan-first process: every phase is a question round, then a written design doc, 
 - Reroll the Thundercloud Cliffs ground texture if it reads too busy
 - Gender-aware event illustrations (e.g. the roadside fire with Lan Qiu or Shen Ye), once player looks are final (M2)
 - Spirit veins, sect founding and formation arrays as better cave options (later realms)
+- Cloud Boat icon (when it becomes obtainable); reroll the iron sword icon speck; a plated Qi Restoring Pill dish
+- UI: animated transitions between screens, sound for buttons (with the CC0 audio pass)
 - Optional rerolls: earth spell (reads as a golden drill), palm fan clutter at the cast
 - M2 note: appearance customization vs painted frame sets (each look needs its own frames) → propose appearance presets
 - Later realms 5–9 (Spirit Transformation → Dao Origin) and other worlds beyond Liufang

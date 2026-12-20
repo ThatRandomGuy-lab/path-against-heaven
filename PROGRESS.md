@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-20 · **Overall:** ~64% (M1b.1a systems built; M1b.1b UI/HUD polish + art in progress)
+**Last updated:** 2026-12-20 · **Overall:** ~66% (M1b.1 built: systems + painted UI/HUD polish; awaiting your playtest; then M1b.2)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -97,8 +97,10 @@
 
 - 2026-12-20: M1b.1a built (`DESIGN/M1b1a-report.md`): pity +20%, foundation quality (5 grades, forecast on the breakthrough screen, mending pill, shatter and rebuild), heart demon scaled by Dao heart + incense + Pure Heart Pill, basic equipment (4 slots, 3 grades, stock per town, drops, selling), flying treasures (×0.5 / ×0.33 travel days), character screen (7 tabs, C), tavern rumours from world state, milestone-only Chronicle, clickable Auto-battle button. 12 suites pass; balance 25.8 / 27.6 / 60.0.
 
+- 2026-12-20: M1b.1b built (`DESIGN/M1b1-report.md`): painted UI theme (paper panels in lacquered-wood frames, wood buttons, EB Garamond + brush headings), title + creation art, new hub layout (portrait card, big backdrop, grouped seal tiles), item icons on all item buttons, framed event art, map legend, settings in the pause menu; combat HUD rework (portrait, painted skill icons with cooldown sweeps, minimap, battle log, target frame, bars + realm badges over every foe, styled Auto button). Icon pilot chose Anima for skills. 391 Buzz (cap 1,000). Wind Anklets became Feather Charms (art kept producing feet).
+
 ## Open questions
-- None blocking. M1b.1b (UI/HUD polish + art) in progress.
+- M1b.1 playtest feedback (then M1b.2: ruins, missions/bounties, Xuesha raids, ~10 events).
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -117,7 +119,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: 1,366 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames), 2a beasts: 60, 2b grounds: 60, 2c ground/icon rerolls: 30, 2d icon rerolls: 6, 3a world map: 4, 3b events + backdrops: 79, 3c/3d event rerolls: 16.
+- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: 1,757 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames), 2a beasts: 60, 2b grounds: 60, 2c ground/icon rerolls: 30, 2d icon rerolls: 6, 3a world map: 4, 3b events + backdrops: 79, 3c/3d event rerolls: 16, 4p icon pilot: 54, 4a UI kit: 40, 4b icons: 244, 4c–4e rerolls: 53.
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.
@@ -216,4 +218,8 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | p.7 Tavern rumours, milestone Chronicle | ✅ | `Life.tavern_rumours`, `Cultivator.chronicle` |
 | Auto-battle button (your point 3) | ✅ | `scenes/combat.gd` |
 | M1b.1a tests, build, report | ✅ | `tests/test_m1b1.gd`; `builds/path-against-heaven-m1b1a-*` |
-| p.8–p.12 UI/HUD polish + art (M1b.1b) | 🔨 | in progress |
+| p.8 UI kit art + theme | ✅ | `tools/ui_kit.py`, `scripts/ui/ui_theme.gd`, `project/art/ui/` |
+| p.9 Combat HUD rework | ✅ | `scripts/ui/combat_hud.gd`, enemy bars in `actor.gd` |
+| p.10 Hub/map/events/dialogs/menus/creation reskin | ✅ | `residence.gd`, `world_map.gd`, `event_panel.gd`, `boot.gd`, `create.gd`, `pause_menu.gd` |
+| p.11 Icon art (22 skills/forms, 26 items/gear) | ✅ | `project/art/icons/`, `project/art/items/`, `tools/skill_icons.py`, `tools/icons/m1b1.json` |
+| p.12 Tests, builds, report | ✅ | 12 suites pass; `builds/path-against-heaven-m1b1-*`; `DESIGN/M1b1-report.md` |

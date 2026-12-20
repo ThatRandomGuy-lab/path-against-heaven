@@ -1,0 +1,97 @@
+{
+ "out": "project/art/items",
+ "size": 128,
+ "icons": {
+  "acc_jade": {
+   "source": "art/raw/batch4b_icons/IT-acc_jade_1.jpg"
+  },
+  "acc_jade_e": {
+   "source": "art/raw/batch4b_icons/IT-acc_jade_e_0.jpg"
+  },
+  "acc_tiger": {
+   "source": "art/raw/batch4b_icons/IT-acc_tiger_0.jpg"
+  },
+  "acc_tiger_e": {
+   "source": "art/raw/batch4b_icons/IT-acc_tiger_e_1.jpg"
+  },
+  "fly_wind": {
+   "source": "art/raw/batch4b_icons/IT-fly_wind_0.jpg"
+  },
+  "foundation_pill": {
+   "source": "art/raw/batch4b_icons/IT-foundation_pill_0.jpg"
+  },
+  "healing_pill": {
+   "source": "art/raw/batch4b_icons/IT-healing_pill_1.jpg"
+  },
+  "incense": {
+   "source": "art/raw/batch4b_icons/IT-incense_0.jpg"
+  },
+  "layer_pill": {
+   "source": "art/raw/batch4b_icons/IT-layer_pill_0.jpg"
+  },
+  "mending_pill": {
+   "source": "art/raw/batch4b_icons/IT-mending_pill_1.jpg"
+  },
+  "pill_qi": {
+   "source": "art/raw/batch4b_icons/IT-pill_qi_0.jpg",
+   "tol": 40,
+   "step": 8,
+   "keep_poly": [
+    [
+     370,
+     350
+    ],
+    [
+     660,
+     350
+    ],
+    [
+     660,
+     630
+    ],
+    [
+     370,
+     630
+    ]
+   ]
+  },
+  "pure_heart_pill": {
+   "source": "art/raw/batch4b_icons/IT-pure_heart_pill_0.jpg"
+  },
+  "qi_gathering": {
+   "source": "art/raw/batch4b_icons/IT-qi_gathering_1.jpg",
+   "tol": 28,
+   "step": 5
+  },
+  "robe_earth": {
+   "source": "art/raw/batch4b_icons/IT-robe_earth_0.jpg"
+  },
+  "robe_mortal": {
+   "source": "art/raw/batch4b_icons/IT-robe_mortal_0.jpg"
+  },
+  "robe_spirit": {
+   "source": "art/raw/batch4b_icons/IT-robe_spirit_1.jpg"
+  },
+  "tal_bind": {
+   "source": "art/raw/batch4b_icons/IT-tal_bind_0.jpg"
+  },
+  "tal_edge": {
+   "source": "art/raw/batch4b_icons/IT-tal_edge_0.jpg"
+  },
+  "tal_meteor": {
+   "source": "art/raw/batch4b_icons/IT-tal_meteor_0.jpg"
+  },
+  "tempering_pill": {
+   "source": "art/raw/batch4b_icons/IT-tempering_pill_1.jpg"
+  },
+  "weapon_earth": {
+   "source": "art/raw/batch4b_icons/IT-weapon_earth_1.jpg"
+  },
+  "weapon_mortal": {
+   "source": "art/raw/batch4b_icons/IT-weapon_mortal_1.jpg"
+  },
+  "weapon_spirit": {
+   "source": "art/raw/batch4b_icons/IT-weapon_spirit_0.jpg"
+  }
+ }
+}

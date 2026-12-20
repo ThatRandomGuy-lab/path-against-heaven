@@ -4422,5 +4422,1305 @@
     "seed": null
    }
   ]
+ },
+ "PIL-env-thunder": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133737322-octm",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 97000,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game skill icon, a bolt of violet lightning striking down from churning dark clouds, crackling, chinese xianxia style, centered, dark ink background, square composition, painterly, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-env-thunder_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-icon-thunder": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133747562-8unh",
+  "status": "succeeded",
+  "buzz": 3.0,
+  "seed": 97001,
+  "prompt": "gmic_\\(2dguofeng\\), game item icon, single item, centered, a bolt of violet lightning striking down from churning dark clouds, crackling, glowing, dark background",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-icon-thunder_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-wai-thunder": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133758494-iv3q",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 97002,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, game skill icon, a bolt of violet lightning striking down from churning dark clouds, crackling, chinese xianxia, centered, dark background, glowing, simple composition",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-wai-thunder_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-anima-thunder": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133809767-zt9d",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 97003,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a bolt of violet lightning striking down from churning dark clouds, crackling, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-anima-thunder_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-env-frost_ring": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133836366-wt7w",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 97004,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game skill icon, a ring of sharp ice shards bursting outward, cold blue frost mist, chinese xianxia style, centered, dark ink background, square composition, painterly, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-env-frost_ring_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-icon-frost_ring": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133854946-c1cu",
+  "status": "succeeded",
+  "buzz": 3.0,
+  "seed": 97005,
+  "prompt": "gmic_\\(2dguofeng\\), game item icon, single item, centered, a ring of sharp ice shards bursting outward, cold blue frost mist, glowing, dark background",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-icon-frost_ring_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-wai-frost_ring": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133906049-8r1k",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 97006,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, game skill icon, a ring of sharp ice shards bursting outward, cold blue frost mist, chinese xianxia, centered, dark background, glowing, simple composition",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-wai-frost_ring_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-anima-frost_ring": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133925889-xusu",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 97007,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a ring of sharp ice shards bursting outward, cold blue frost mist, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-anima-frost_ring_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-env-qi_barrier": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220133956558-zmts",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 97008,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game skill icon, a glowing golden dome shield of qi with faint rune patterns, chinese xianxia style, centered, dark ink background, square composition, painterly, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-env-qi_barrier_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-icon-qi_barrier": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220134005930-74tj",
+  "status": "succeeded",
+  "buzz": 3.0,
+  "seed": 97009,
+  "prompt": "gmic_\\(2dguofeng\\), game item icon, single item, centered, a glowing golden dome shield of qi with faint rune patterns, glowing, dark background",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-icon-qi_barrier_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-wai-qi_barrier": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220134016678-rlh1",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 97010,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, game skill icon, a glowing golden dome shield of qi with faint rune patterns, chinese xianxia, centered, dark background, glowing, simple composition",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-wai-qi_barrier_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PIL-anima-qi_barrier": {
+  "batch": "batch4p_icon_pilot",
+  "workflow": "1744820-20261220134028378-6qei",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 97011,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a glowing golden dome shield of qi with faint rune patterns, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4p_icon_pilot/PIL-anima-qi_barrier_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-paper": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134053907-p00l",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, aged chinese rice paper, warm cream colour, subtle long fibres, very faint ink stains, flat even lighting, seen straight on, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-paper_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-paper_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-wood": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134113364-j0wu",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, dark red-brown lacquered wood with fine straight grain, polished, chinese furniture, flat even lighting, seen straight on, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-wood_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-wood_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-jade": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134122473-94r4",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98003,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, polished pale green jade stone with soft cloudy white veins, flat even lighting, seen straight on, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-jade_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-jade_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-ink": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134135358-8hzf",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98004,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, dark charcoal ink-wash paper, near black with subtle grey brush texture, flat even lighting, seen straight on, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-ink_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-ink_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-corner": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134149479-a6oj",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98101,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, a single ornate gold chinese cloud-pattern corner ornament, right angle shape, filigree, isolated on a pure white background, flat front view, full object visible",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-corner_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-corner_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-divider": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134155679-dk5q",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98102,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, a single horizontal ornamental divider, thin black ink line with a small gold cloud swirl in the middle, isolated on a pure white background, flat front view, full object visible",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-divider_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-divider_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-brush": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134202592-vt6h",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98103,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, a single thick horizontal black ink brush stroke with dry brush edges, isolated on a pure white background, flat front view, full object visible",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-brush_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-brush_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-seal": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134208815-634k",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98104,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, a single blank square red chinese cinnabar seal stamp impression with rough edges, empty centre, isolated on a pure white background, flat front view, full object visible",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-seal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-seal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-scroll": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134228416-ons7",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98105,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, a horizontal blank paper scroll banner unrolled, with dark wooden rollers and jade caps at both ends, isolated on a pure white background, flat front view, full object visible",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-scroll_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-scroll_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-frame": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134239266-19gk",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98106,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, an empty rectangular frame of dark carved wood with gold cloud-pattern corners, empty inside, isolated on a pure white background, flat front view, full object visible",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-frame_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-frame_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UI-ring": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134249385-i7j5",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 98107,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, an empty round frame ring of dark carved wood inlaid with gold cloud patterns, empty inside, isolated on a pure white background, flat front view, full object visible",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-ring_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/UI-ring_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KEY-title": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134255650-tblr",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 98201,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, very small distant figure of a cultivator in grey robes standing on the edge of a cliff seen from behind, looking up at a vast stormy sky split by a glowing golden crack of light, sea of clouds, towering mountains, epic scale, wide shot, dramatic lighting, detailed background, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/KEY-title_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/KEY-title_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KEY-create": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134314972-yv4t",
+  "status": "succeeded",
+  "buzz": 1.0,
+  "seed": 98202,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, traditional chinese ink wash landscape painting, misty mountains and a winding river at dawn, distant sect pavilions on a peak, calm, soft colours, wide view",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/KEY-create_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PORT-hero": {
+  "batch": "batch4a_ui_kit",
+  "workflow": "1744820-20261220134322522-xjec",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 98301,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, upper body, portrait, looking at viewer, long black hair in a high topknot ponytail, sharp handsome face, calm determined expression, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, simple light grey background, soft rim light",
+  "images": [
+   {
+    "path": "art/raw/batch4a_ui_kit/PORT-hero_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/PORT-hero_1.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4a_ui_kit/PORT-hero_2.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-fan": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134348305-b9i0",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99000,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a fan-shaped spread of seven glowing sword-qi crescents flying outward, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-fan_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-sword_rain": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134417098-g0dx",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99001,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, many small glowing flying swords falling from above like rain, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-sword_rain_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-spike": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134426764-5jm9",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99002,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a single sharp violet needle of spiritual sense piercing forward, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-spike_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-heal": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134435449-ggcp",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99003,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a soft green lotus of healing light with rising sparkles, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-heal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-swords": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134443741-h5xc",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99004,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, three glowing flying swords circling in an orbit, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-swords_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-sword_wall": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134501886-czq7",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99005,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a wall of many upright glowing swords in a row like a screen, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-sword_wall_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-summon_beast": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134529056-fvcv",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99006,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a ghostly blue spirit wolf head howling, made of light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-summon_beast_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-sword_storm": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134547053-yhdw",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99007,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a vortex storm of countless glowing swords spiralling, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-sword_storm_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-spear_halo": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134606852-jp7d",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99008,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a golden sunburst halo of radiating spears around a bright sun, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-spear_halo_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-ink_domain": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134624813-f6d2",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99009,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a black ink mountain landscape inside a swirling ink circle, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-ink_domain_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-cloud_step": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134635500-cp0h",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99010,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a stylised swirl of white cloud with motion lines, swift step, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-cloud_step_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-blink": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134645601-19q1",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99011,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a dark shadow silhouette dissolving into purple smoke, teleport, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/SK-blink_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FM-sword": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134654063-cc8l",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99012,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a straight chinese jian sword glowing with blue qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/FM-sword_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FM-saber": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134702546-jz3x",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99013,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a curved broad chinese dao saber glowing with qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/FM-saber_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FM-spear": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134722765-3mtm",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99014,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a chinese spear with red tassel glowing with qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/FM-spear_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FM-fist": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134744225-w1ut",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99015,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a clenched fist wrapped in glowing qi energy, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/FM-fist_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FM-palm": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134808931-8zu4",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99016,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, an open palm strike radiating a glowing palm print of qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/FM-palm_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FM-finger": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134825902-4jah",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99017,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a single pointing finger shooting a thin beam of qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/FM-finger_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FM-spell": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134845010-vv3k",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99018,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a glowing taoist talisman circle with runes, magic, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/FM-spell_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-qi_gathering": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134902962-2zwt",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99020,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single round pale blue pill glowing softly with swirling qi, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-qi_gathering_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-qi_gathering_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-layer_pill": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134927082-ej5k",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99021,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small white jade pill with a golden ring pattern, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-layer_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-layer_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-healing_pill": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134948169-wsvy",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99022,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single round green pill with a faint healing glow, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-healing_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-healing_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-foundation_pill": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220134955967-ypyw",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99023,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single large golden pill with nine faint cloud patterns, radiant, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-foundation_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-foundation_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-tempering_pill": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135002616-0wen",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99024,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single dark red pill with tiny flames and an iron sheen, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-tempering_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-tempering_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-mending_pill": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135020744-le1c",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99025,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single pearl-white pill with thin golden cracks glowing, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-mending_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-mending_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-incense": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135026836-htp4",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99026,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single bronze incense burner with three sticks and soft white smoke, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-incense_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-incense_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-pure_heart_pill": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135045628-16l8",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99027,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single clear crystal pill with a tiny lotus inside, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-pure_heart_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-pure_heart_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-pill_qi": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135051598-lbc0",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99028,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small bright cyan pill in a tiny porcelain dish, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-pill_qi_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-pill_qi_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-tal_edge": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135057515-yena",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99029,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single yellow paper talisman with a red sword rune, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-tal_edge_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-tal_edge_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-tal_bind": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135107856-6mv7",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99030,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single yellow paper talisman with red chain runes wrapped around a glass eye, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-tal_bind_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-tal_bind_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-tal_meteor": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135115513-8htz",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99031,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single yellow paper talisman with a red falling star rune, burning edge, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-tal_meteor_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-tal_meteor_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-weapon_mortal": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135122059-vgn3",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99032,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single plain iron chinese straight sword with a simple guard, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-weapon_mortal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-weapon_mortal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-weapon_spirit": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135127847-v6jr",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99033,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single chinese straight sword of blue spirit iron with a faint glow, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-weapon_spirit_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-weapon_spirit_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-weapon_earth": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135147324-2yew",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99034,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single ornate chinese straight sword with red-gold flames along the blade, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-weapon_earth_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-weapon_earth_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-robe_mortal": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135154820-915m",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99035,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single folded plain hemp daoist robe, grey-brown, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-robe_mortal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-robe_mortal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-robe_spirit": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135205505-tuc8",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99036,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single folded white cloudsilk daoist robe with blue cloud embroidery, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-robe_spirit_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-robe_spirit_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-robe_earth": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135216014-dsgy",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99037,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single folded black daoist robe with a gold tortoise-shell pattern, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-robe_earth_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-robe_earth_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-acc_jade": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135222962-n7d0",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99038,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single green jade pendant on a red silk cord, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_jade_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_jade_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-acc_tiger": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135229387-dde2",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99039,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single gold ring with an amber tiger-eye stone, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_tiger_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_tiger_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-acc_wind": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135235904-vf92",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99040,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single silver anklet with small feather charms, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_wind_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_wind_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-acc_jade_e": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135243383-23jh",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99041,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single ornate dragon-shaped jade pendant glowing faintly, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_jade_e_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_jade_e_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-acc_tiger_e": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135249882-wkys",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99042,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single heavy ring with a blood-red stone and tiger head, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_tiger_e_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_tiger_e_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-acc_wind_e": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135301544-0voy",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99043,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single anklet of pale blue metal with wind swirls glowing, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_wind_e_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-acc_wind_e_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-fly_wind": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135311932-8ncj",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99044,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single slim flying sword with pale blue wind ribbons around it, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-fly_wind_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-fly_wind_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-fly_cloud": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135320557-8phq",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99045,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single long flying sword piercing a small white cloud, glowing, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-fly_cloud_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-fly_cloud_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT-fly_boat": {
+  "batch": "batch4b_icons",
+  "workflow": "1744820-20261220135327150-xbe8",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99046,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small flying wooden boat with a sail riding on a cloud, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4b_icons/IT-fly_boat_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4b_icons/IT-fly_boat_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PORT2-hero": {
+  "batch": "batch4c_portrait",
+  "workflow": "1744820-20261220135338860-7t15",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 98401,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, upper body, portrait, looking at viewer, long black hair in a high topknot ponytail, sharp handsome face, calm determined expression, (light grey sleeveless chinese tunic:1.3), white high collar with black frog buttons, bare muscular arms, wide black belt with silver trim, simple pale background, soft rim light",
+  "images": [
+   {
+    "path": "art/raw/batch4c_portrait/PORT2-hero_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4c_portrait/PORT2-hero_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sword_rain": {
+  "batch": "batch4d_icon_reroll",
+  "workflow": "1744820-20261220135335476-lajg",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99500,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, dozens of large glowing blue swords falling diagonally from above like heavy rain, bold, filling the frame, centered, dark background, glowing, high contrast",
+  "images": [
+   {
+    "path": "art/raw/batch4d_icon_reroll/SK2-sword_rain_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-swords": {
+  "batch": "batch4d_icon_reroll",
+  "workflow": "1744820-20261220135414631-aahw",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99501,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, three large bold glowing flying swords circling in a tight orbit, big, filling the frame, centered, dark background, glowing, high contrast",
+  "images": [
+   {
+    "path": "art/raw/batch4d_icon_reroll/SK2-swords_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-fan": {
+  "batch": "batch4d_icon_reroll",
+  "workflow": "1744820-20261220135435628-1q1w",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99502,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a wide bold fan-shaped burst of seven large glowing sword-qi crescents, big, filling the frame, centered, dark background, glowing, high contrast",
+  "images": [
+   {
+    "path": "art/raw/batch4d_icon_reroll/SK2-fan_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FM2-finger": {
+  "batch": "batch4d_icon_reroll",
+  "workflow": "1744820-20261220135455559-047t",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 99503,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a large bold pointing finger shooting a thick glowing beam of qi, big hand, filling the frame, centered, dark background, glowing, high contrast",
+  "images": [
+   {
+    "path": "art/raw/batch4d_icon_reroll/FM2-finger_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT2-acc_wind": {
+  "batch": "batch4e_items_reroll",
+  "workflow": "1744820-20261220135525659-uh0e",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99701,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single silver chain anklet bracelet lying flat with small feather charms, jewellery, centered, isolated on a plain white background, no background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4e_items_reroll/IT2-acc_wind_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4e_items_reroll/IT2-acc_wind_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT2-acc_wind_e": {
+  "batch": "batch4e_items_reroll",
+  "workflow": "1744820-20261220135537520-x00y",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99702,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single ornate pale blue metal anklet bracelet lying flat with glowing wind swirl engravings, jewellery, centered, isolated on a plain white background, no background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4e_items_reroll/IT2-acc_wind_e_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4e_items_reroll/IT2-acc_wind_e_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT2-fly_cloud": {
+  "batch": "batch4e_items_reroll",
+  "workflow": "1744820-20261220135559400-69sd",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 99703,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single long ornate flying sword with a white cloud wrapped around its blade, glowing, centered, isolated on a plain white background, no background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch4e_items_reroll/IT2-fly_cloud_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch4e_items_reroll/IT2-fly_cloud_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }
