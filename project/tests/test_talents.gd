@@ -89,16 +89,20 @@ func _initialize() -> void:
 	var ly := mk("genius", 13, {"physique": {"id": "severed_yin", "stage": 0}, "bone": {}, "eye": {}})
 	ly.c.birth_day = ly.c.day - 24.9 * Cultivation.DAYS_PER_YEAR
 	ly.pass_time(90.0)
-	check(not ly.c.alive and ly.c.cause_of_death.contains("Severed Yin"), "Severed Yin Meridians kill at 25")
+	check(ly.c.alive, "Severed Yin Meridians no longer kill at 25 (your note 7)")
+	ly.c.birth_day = ly.c.day - 39.9 * Cultivation.DAYS_PER_YEAR
+	ly.pass_time(90.0)
+	check(not ly.c.alive and ly.c.cause_of_death.contains("Severed Yin"), "Severed Yin Meridians kill at 40 in Qi Condensation")
+	check(Talents.yin_deadline(2) >= 100.0, "Foundation pushes the yin deadline to 100")
 	var ly2 := mk("genius", 14, {"physique": {"id": "severed_yin", "stage": 0}, "bone": {}, "eye": {}})
 	ly2.c.items["sun_flame_fruit"] = 1
 	ly2.use_item("sun_flame_fruit")
 	check(String(ly2.c.physique.id) == "nine_yin_sovereign", "a Sun-Flame Fruit masters it (Nine Yin Sovereign Body)")
 	var lp := mk("demonic", 15, {"physique": {"id": "calamity_poison", "stage": 0}, "bone": {}, "eye": {}})
 	lp.pass_time(Cultivation.DAYS_PER_YEAR * 2.0)
-	check(float(lp.c.doom.get("erosion", 0.0)) > 0.06 and float(lp.hero_stats().hp) < 0.95, "Calamity Poison erodes max HP")
+	check(float(lp.c.doom.get("erosion", 0.0)) > 0.03 and float(lp.c.doom.get("erosion", 0.0)) < 0.05 and float(lp.hero_stats().hp) < 0.98, "Calamity Poison erodes max HP at 2% a year")
 	var lb := mk("demonic", 16, {"physique": {"id": "burning_blood", "stage": 0}, "bone": {}, "eye": {}})
-	check(lb.c.lifespan() < Cultivation.lifespan(1) * 0.7, "Burning Blood takes 40% of the lifespan")
+	check(lb.c.lifespan() < Cultivation.lifespan(1) * 0.8 and lb.c.lifespan() > Cultivation.lifespan(1) * 0.65, "Burning Blood takes 25% of the lifespan in QC")
 	var lh := mk("genius", 17, {"physique": {"id": "heaven_envied", "stage": 0}, "bone": {}, "eye": {}})
 	check(lh.tribulation_opts().get("jealousy", false), "the Heaven-Envied Body draws a Jealousy wave")
 	# ---- every awakened skill in a headless fight

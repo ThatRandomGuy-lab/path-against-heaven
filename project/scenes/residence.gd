@@ -564,6 +564,9 @@ func _open_breakthrough() -> void:
 	if not c.alive:
 		return
 	_open_dialog("Breakthrough")
+	var both := life.can_minor() and life.can_major()
+	if both:
+		_text("From Qi Condensation 10 you may build your Foundation now, or keep climbing: each layer above 10 builds a better foundation (+6 quality, and the best grade rises from Standard at QC 10–11 to Superior at 12–13 and Perfect at 14–15).", 20, Color(0.24, 0.13, 0.38))
 	if life.can_minor():
 		var ch := Cultivation.minor_chance(c, life.density)
 		_text("Attempt to break through to the next layer. Chance %d%%%s." % [roundi(ch * 100), " (Layer-Crossing Pill active)" if c.flags.get("layer_pill", false) else ""])
@@ -572,18 +575,18 @@ func _open_breakthrough() -> void:
 			_text("Your %d failed attempt%s taught you: +%d%% included." % [fails, "" if fails == 1 else "s", roundi(Cultivation.PITY_STEP * 100.0 * fails)], 20, Color(0.2, 0.4, 0.2))
 		if c.foundation >= 0:
 			_text("Your %s Foundation: %+d%% to this chance." % [Cultivation.FOUNDATION[c.foundation], roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100)], 20, Color(0.24, 0.13, 0.38))
-		_text("Failure costs 10% of the layer and injures you for 1–3 months (gains halved), but each failure adds +20% to the next try.", 20)
+		_text("Failure costs 10%% of the layer and injures you for 1–3 months (gains halved), but each failure adds +%d%% to the next try." % roundi(Cultivation.PITY_STEP * 100.0), 20)
 		_btn("Attempt (%d%%)" % roundi(ch * 100), func():
 			var res := life.minor_breakthrough()
 			_message("Breakthrough", [res.text]))
-	elif life.can_major():
+	if life.can_major():
 		var has_pill := int(c.items.get("foundation_pill", 0)) > 0
-		_text("You stand at the peak of Qi Condensation. To build your Foundation you must swallow a Foundation Pill and face the Heavenly Tribulation: three waves of lightning, then your own heart demon.")
+		_text("%s To build your Foundation you must swallow a Foundation Pill and face the Heavenly Tribulation: three waves of lightning, then your own heart demon." % ("You stand at the peak of Qi Condensation." if c.layer >= Cultivation.QC_LAYERS else "Your qi is ready for Foundation (QC %d)." % c.layer))
 		_text("On %s difficulty a failure %s." % [c.difficulty.capitalize(), {"mortal": "injures you and costs 1–3 years", "cultivator": "severely injures you, costs 3–10 years and may crack your cultivation", "heaven": "can kill you"}[c.difficulty]], 20)
 		# M1b.1: the foundation you would build now, and the heart demon you would face
 		var fc := life.foundation_forecast()
-		var g := Cultivation.foundation_grade(float(fc.score))
-		_text("Your foundation, if built now: %s (quality %d before fate ±10). %s." % [Cultivation.FOUNDATION[g], roundi(float(fc.score)), String(fc.text).capitalize()], 21, Color(0.24, 0.13, 0.38))
+		var g := int(fc.grade)
+		_text("Your foundation, if built now: %s (quality %d before fate ±10; at QC %d the best possible is %s). %s." % [Cultivation.FOUNDATION[g], roundi(float(fc.score)), c.layer, Cultivation.FOUNDATION[int(fc.cap)], String(fc.text).capitalize()], 21, Color(0.24, 0.13, 0.38))
 		_text("Better: wait until your bar overfills (up to 150%), steady your Dao heart, take a Foundation-Tempering Pill, break through somewhere with dense qi, and never while injured.", 19, Color(0.24, 0.18, 0.13))
 		var hd := life.heart_demon_mult()
 		_text("Your heart demon will be ×%.2f as strong (Dao heart %.2f%s)." % [hd, c.dao_heart, ", incense lit" if c.flags.get("incense", false) else ""], 21, Color(0.45, 0.1, 0.1) if hd > 1.0 else Color(0.2, 0.35, 0.2))
@@ -594,7 +597,7 @@ func _open_breakthrough() -> void:
 				get_tree().change_scene_to_file("res://scenes/combat.tscn"))
 		else:
 			_text("You have no Foundation Pill. %s" % ("Your sect store sells it for %d stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao %d stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
-	else:
+	if not life.can_minor() and not life.can_major():
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
 	if c.realm >= 2 and c.foundation >= 0:
 		_text("Your foundation: %s." % Cultivation.FOUNDATION[c.foundation], 21, Color(0.24, 0.13, 0.38))
@@ -650,10 +653,10 @@ func _doom_text() -> String:
 	if c.physique.get("hidden", false) or Talents.data("physique", id).get("tier", "") != "cursed":
 		return ""
 	match id:
-		"severed_yin": return "Curse: the yin cold kills you at 25 (%.1f years left)." % maxf(0.0, 25.0 - c.age_years())
+		"severed_yin": return "Curse: the yin cold kills you at %d (%.1f years left)." % [roundi(Talents.yin_deadline(c.realm)), maxf(0.0, Talents.yin_deadline(c.realm) - c.age_years())]
 		"calamity_poison": return "Curse: poison erosion %d%% of max HP%s." % [roundi(100.0 * float(c.doom.get("erosion", 0.0))), " (sealed)" if c.day < float(c.doom.get("paused_until", -1.0)) else ""]
 		"heaven_envied": return "Curse: Heaven's jealousy waits at your Foundation tribulation."
-		"burning_blood": return "Curse: your blood burns your lifespan (−%d%%)." % (20 if c.doom.get("halved", false) else 40)
+		"burning_blood": return "Curse: your blood burns your lifespan (−%d%%)." % roundi(100.0 * float(Talents.BURN_LOSS[clampi(c.realm, 0, 4)]) * (0.5 if c.doom.get("halved", false) else 1.0))
 	return ""
 
 func _open_training() -> void:

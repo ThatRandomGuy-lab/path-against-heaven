@@ -242,20 +242,20 @@ const PHYSIQUES := {
 	# ---- cursed (§13.2): huge power, a doom you must cure or master ----
 	"severed_yin": {"name": "Severed Yin Meridians", "cn": "九阴绝脉", "tier": "cursed", "col": Color(0.45, 0.65, 0.95),
 		"mods": {"el_water": 0.25, "el_ice": 0.25, "qi": 0.25}, "skill": "tk_yin_surge", "mastered": "nine_yin_sovereign",
-		"doom": {"kind": "age", "age": 25.0}, "cure": ["sun_flame_fruit"],
-		"txt": ["Water and Ice arts +25%; Qi +25%.", "Yin cold builds: death at age 25 unless cured (Sun-Flame Fruit; later body forging, meridian stage)."]},
+		"doom": {"kind": "age", "age": 40.0}, "cure": ["sun_flame_fruit"],
+		"txt": ["Water and Ice arts +25%; Qi +25%.", "Yin cold builds: death at age 40 in Qi Condensation, pushed back by each major realm (Foundation 100, Core 220, Nascent 450) unless cured (Sun-Flame Fruit; body forging, meridian stage)."]},
 	"calamity_poison": {"name": "Calamity Poison Body", "cn": "厄毒之体", "tier": "cursed", "col": Color(0.4, 0.8, 0.2),
 		"mods": {"el_poison": 0.3, "hit_poison": 1, "poison_res": 1.0}, "skill": "tk_miasma", "mastered": "poison_sovereign",
-		"doom": {"kind": "erosion", "per_year": 0.04}, "cure": ["poison_seal_pill", "serpent_core"],
-		"txt": ["Poison arts +30%; your hits poison; immune to poison.", "Poison erosion: max HP −4% a year, death at 100%. Poison-Sealing Pills pause it; devouring the Mistvenom serpent queen's core masters it."]},
+		"doom": {"kind": "erosion", "per_year": 0.02}, "cure": ["poison_seal_pill", "serpent_core"],
+		"txt": ["Poison arts +30%; your hits poison; immune to poison.", "Poison erosion: max HP −2% a year in Qi Condensation (each major realm halves the rate and the erosion), death at 100%. Poison-Sealing Pills pause it; devouring the Mistvenom serpent queen's core masters it."]},
 	"heaven_envied": {"name": "Heaven-Envied Body", "cn": "天妒之体", "tier": "cursed", "col": Color(0.95, 0.95, 0.6),
 		"mods": {"cult": 0.3, "all_attr": 3, "attention": 1.0}, "skill": "tk_rebuke", "mastered": "heaven_defying",
 		"doom": {"kind": "trib"}, "cure": ["survive_foundation"],
-		"txt": ["Cultivation ×1.3; all attributes +3.", "Heaven's attention ×2; your first major tribulation adds a Jealousy wave, and failing it means death. Survive it to master the body."]},
+		"txt": ["Cultivation ×1.3; all attributes +3.", "Heaven's attention ×2; your first major tribulation adds a Jealousy wave. Failing it costs 5 extra years; survive it to master the body."]},
 	"burning_blood": {"name": "Burning Blood Body", "cn": "焚血之体", "tier": "cursed", "col": Color(0.95, 0.3, 0.1),
 		"mods": {"power": 0.2, "el_fire": 0.15}, "skill": "tk_blood_blaze", "mastered": "golden_crow_blood",
-		"doom": {"kind": "life", "mult": -0.4}, "cure": ["frost_spirit_jade"],
-		"txt": ["Power +20%; Fire +15%.", "Blood burns life: lifespan −40%. A Frost Spirit Jade halves it; body forging (blood stage) masters it."]},
+		"doom": {"kind": "life", "mult": -0.25}, "cure": ["frost_spirit_jade"],
+		"txt": ["Power +20%; Fire +15%.", "Blood burns life: lifespan −25% in Qi Condensation, −15% from Foundation, −10% from Core. A Frost Spirit Jade halves it; body forging (blood stage) masters it."]},
 	# mastered forms (never rolled)
 	"nine_yin_sovereign": {"name": "Nine Yin Sovereign Body", "cn": "九阴圣体", "tier": "mastered", "col": Color(0.55, 0.8, 1.0),
 		"mods": {"el_water": 0.25, "el_ice": 0.25, "qi": 0.4}, "skill": "tk_yin_surge", "skill_bonus": 1,
@@ -377,6 +377,12 @@ const KIND_NAME := {"physique": "Physique", "bone": "Bone", "eye": "Eyes"}
 const STAGES := ["Dormant", "Awakened", "Great Perfection", "Ultimate"]
 const TIER_COL := {"minor": Color(0.35, 0.55, 0.35), "rare": Color(0.25, 0.4, 0.7), "legendary": Color(0.75, 0.55, 0.1),
 	"cursed": Color(0.55, 0.1, 0.45), "mastered": Color(0.75, 0.55, 0.1)}
+
+## M1b.2b (your note 7): curse deadlines grow with your realm.
+const YIN_DEADLINE := [40.0, 40.0, 100.0, 220.0, 450.0]
+const BURN_LOSS := [0.25, 0.25, 0.15, 0.10, 0.10]
+static func yin_deadline(realm: int) -> float:
+	return YIN_DEADLINE[clampi(realm, 0, 4)]
 
 ## Odds per origin (DESIGN §2.1 / §13): [none, minor, rare, cursed, legendary].
 const ODDS := {

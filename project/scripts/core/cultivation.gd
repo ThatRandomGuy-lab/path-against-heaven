@@ -64,6 +64,16 @@ const FOUNDATION_SPEED := [0.8, 0.9, 1.0, 1.15, 1.3]
 const FOUNDATION_BT := [-0.15, -0.07, 0.0, 0.07, 0.15]
 const FOUNDATION_LIFE := [0.9, 0.95, 1.0, 1.05, 1.1]
 
+## M1b.2b (your note 10): Foundation can be built from QC 10; later layers add quality and lift the grade cap.
+const FOUNDATION_MIN_LAYER := 10
+static func foundation_layer_points(layer: int) -> float:
+	return 6.0 * float(clampi(layer, FOUNDATION_MIN_LAYER, QC_LAYERS) - FOUNDATION_MIN_LAYER)
+
+static func foundation_cap(layer: int) -> int:
+	if layer >= 14: return 4   # Perfect
+	if layer >= 12: return 3   # Superior
+	return 2                   # Standard
+
 static func foundation_grade(score: float) -> int:
 	if score < -15.0: return 0
 	if score < 0.0: return 1

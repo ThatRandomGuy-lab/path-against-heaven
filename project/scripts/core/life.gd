@@ -260,6 +260,12 @@ func grow_major() -> Array:
 	for k in Attributes.LIST:
 		c.add_attr(k, {"body": 6.0, "soul": 6.0, "divine_sense": 10.0}.get(k, 3.0))
 	lines.append("Foundation remakes you: Body +6, Soul +6, Divine Sense +10 (it fully opens), every other attribute +3.")
+	match String(c.physique.get("id", "")):
+		"severed_yin":
+			lines.append("The yin cold retreats before your new foundation: your meridians will hold until about age %d." % roundi(Talents.yin_deadline(c.realm)))
+		"calamity_poison":
+			c.doom["erosion"] = float(c.doom.get("erosion", 0.0)) * 0.5
+			lines.append("Your foundation burns away half the poison in you, and it gnaws more slowly now.")
 	lines.append_array(awaken())
 	if String(c.physique.get("id", "")) == "heaven_envied":
 		lines.append(master_curse("You lived through Heaven's jealousy. The flaw in your body closes; what is left defies Heaven."))
@@ -308,7 +314,7 @@ func _doom_month() -> void:
 		return   # the mortal's hidden curse still works on you, but its signs only show once revealed
 	match id:
 		"severed_yin":
-			var left := 25.0 - c.age_years()
+			var left := Talents.yin_deadline(c.realm) - c.age_years()
 			if left <= 0.0:
 				_doom_strike("Severed Yin Meridians: the yin cold reached your heart")
 			elif left < 3.0 and not c.doom.get("warned_%d" % int(left), false):
@@ -316,7 +322,7 @@ func _doom_month() -> void:
 				news.append("Frost forms on your skin at night. The Severed Yin Meridians give you about %d more year%s. Rumour says a Sun-Flame Fruit can burn the cold away." % [ceili(left), "" if ceili(left) == 1 else "s"])
 		"calamity_poison":
 			if c.day >= float(c.doom.get("paused_until", -1.0)):
-				c.doom["erosion"] = float(c.doom.get("erosion", 0.0)) + 0.04 / 12.0
+				c.doom["erosion"] = float(c.doom.get("erosion", 0.0)) + 0.02 / pow(2.0, maxf(0.0, c.realm - 1)) / 12.0
 			if float(c.doom.get("erosion", 0.0)) >= 1.0:
 				_doom_strike("the Calamity Poison Body: the poison ate you from within")
 
@@ -534,8 +540,9 @@ func _seclusion_event(months: float) -> Dictionary:
 func can_minor() -> bool:
 	return c.alive and c.bar_full() and not Cultivation.is_peak(c.realm, c.layer)
 
+## M1b.2b: the Foundation tribulation is open from QC 10 with a full bar (your note 10).
 func can_major() -> bool:
-	return c.alive and c.bar_full() and Cultivation.is_peak(c.realm, c.layer) and c.realm == 1
+	return c.alive and c.bar_full() and c.realm == 1 and c.layer >= Cultivation.FOUNDATION_MIN_LAYER
 
 func minor_breakthrough() -> Dictionary:
 	if not can_minor():
@@ -685,13 +692,19 @@ func foundation_forecast() -> Dictionary:
 	if c.flags.get("tempering", false):
 		parts.append(["Foundation-Tempering Pill", 15.0])
 	parts.append(["qi %.1f here" % density, (density - 1.0) * 20.0])
+	if c.realm == 1:
+		parts.append(["QC %d" % c.layer, Cultivation.foundation_layer_points(c.layer)])
+	if String(c.bone.get("id", "")) == "immortal_bone" and int(c.bone.get("stage", 0)) >= 0:
+		parts.append(["Immortal Bone", 10.0])
 	var score := 0.0
 	var txt := []
 	for p in parts:
 		score += float(p[1])
 		if absf(float(p[1])) >= 0.5:
 			txt.append("%s %+d" % [p[0], roundi(float(p[1]))])
-	return {"score": score, "parts": parts, "text": ", ".join(txt) if not txt.is_empty() else "nothing special"}
+	var cap := Cultivation.foundation_cap(c.layer) if c.realm == 1 else 4
+	return {"score": score, "parts": parts, "text": ", ".join(txt) if not txt.is_empty() else "nothing special", "cap": cap,
+		"grade": mini(Cultivation.foundation_grade(score), cap)}
 
 ## Shatter your foundation and rebuild it (at your own cave): back to Qi Condensation 15, a year lost, Dao heart −0.05.
 func shatter_foundation() -> bool:
@@ -989,7 +1002,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 		c.realm = 2
 		c.layer = 0
 		c.base = 0.0
-		c.foundation = Cultivation.foundation_grade(score)
+		c.foundation = mini(Cultivation.foundation_grade(score), int(fc.cap))   # the layer caps the grade
 		c.foundation_score = score
 		if Cultivation.ORIGINS[c.origin].get("seed", false):
 			c.seed_mult = minf(4.0, c.seed_mult + 1.0)
@@ -1032,10 +1045,10 @@ func apply_tribulation(r: Dictionary) -> Array:
 			pass_time(5.0 * Cultivation.DAYS_PER_YEAR)
 			c.injury_days = 180.0
 			lines.append("You crawl out of the scorched ground alive. Five years lost.")
-	if String(c.physique.get("id", "")) == "heaven_envied" and c.difficulty != "mortal":
-		die("Heaven's jealousy: the Heaven-Envied Body could not outlive its first tribulation")
-		lines.append("Heaven's jealous lightning finds the flaw in your body. It does not miss twice.")
-		return lines
+	if String(c.physique.get("id", "")) == "heaven_envied":
+		# M1b.2b (your note 7): no longer death; the jealous lightning costs 5 more years
+		pass_time(5.0 * Cultivation.DAYS_PER_YEAR)
+		lines.append("Heaven's jealous lightning finds the flaw in your body: five more years lost before you can stand again.")
 	c.add_log("Failed the Foundation tribulation.", true)
 	if c.alive:
 		autosave()

@@ -66,8 +66,8 @@ func lifespan() -> float:
 		ls *= Cultivation.FOUNDATION_LIFE[foundation]
 	var m := tmods()
 	ls *= 1.0 + float(m.get("life", 0.0)) + Attributes.d(attr("vitality")) * 0.004
-	if String(physique.get("id", "")) == "burning_blood":   # cursed: the blood burns life away
-		ls *= 1.0 - 0.4 * (0.5 if doom.get("halved", false) else 1.0)
+	if String(physique.get("id", "")) == "burning_blood":   # cursed: the blood burns life away (less each realm)
+		ls *= 1.0 - float(Talents.BURN_LOSS[clampi(realm, 0, 4)]) * (0.5 if doom.get("halved", false) else 1.0)
 	return ls
 
 # ---------------------------------------------------------------- M1b.2 talents and attributes

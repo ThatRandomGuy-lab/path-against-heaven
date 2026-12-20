@@ -150,7 +150,7 @@ func _overview() -> void:
 			roundi(Cultivation.FOUNDATION_BT[g] * 100), Cultivation.FOUNDATION_LIFE[g]], 21, Color(0.24, 0.13, 0.38))
 	elif c.realm == 1:
 		var fc := life.foundation_forecast()
-		_t("If you built your Foundation now: %s (quality %d before fate: %s)." % [Cultivation.FOUNDATION[Cultivation.foundation_grade(fc.score)], roundi(fc.score), fc.text], 20, Color(0.24, 0.13, 0.38))
+		_t("If you built your Foundation now: %s (quality %d before fate: %s; best possible at QC %d: %s)." % [Cultivation.FOUNDATION[int(fc.grade)], roundi(fc.score), fc.text, c.layer, Cultivation.FOUNDATION[int(fc.cap)]], 20, Color(0.24, 0.13, 0.38))
 	# M1b.2b (your note 5): the basic combat numbers on the Overview
 	var hs: Dictionary = life.fight_opts("hunt").hero_stats
 	var gt := Gear.totals(c.equipped)

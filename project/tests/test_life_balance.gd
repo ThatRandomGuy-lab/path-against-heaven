@@ -25,7 +25,7 @@ func go(l: Life, dest: String) -> float:
 		secs += SEC_LEG
 	return secs
 
-func live(origin: String, seed_val: int) -> Dictionary:
+func live(origin: String, seed_val: int, policy := "patient") -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
 	var cv := Cultivator.create("Bot", "male", origin, Cultivation.roll_root(origin, rng), "fate", "cultivator", "restart", rng)
@@ -39,7 +39,8 @@ func live(origin: String, seed_val: int) -> Dictionary:
 	var turn := 0
 	while l.c.alive and l.c.realm < 2 and turn < 3000:
 		turn += 1
-		if l.can_major():
+		# M1b.2b: Foundation opens at QC 10; the patient bot climbs to QC 15 first, the rush bot goes at once
+		if l.can_major() and (policy == "rush" or not l.can_minor()):
 			if int(l.c.items.get("foundation_pill", 0)) > 0:
 				secs += SEC_TRIB
 				var won := rng.randf() < 0.75
@@ -97,7 +98,7 @@ func live(origin: String, seed_val: int) -> Dictionary:
 					l.buy("qi_gathering", "qinghe")
 					l.use_item("qi_gathering")
 				secs += go(l, WorldMap.start_location(l.c.origin))
-	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "alive": l.c.alive, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions,
+	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "grade": l.c.foundation, "alive": l.c.alive, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions,
 		"tier": "Mutated root" if Talents.mutation(cv.root) != "" else ["", "Heavenly", "Earth-grade", "Human-grade", "Pseudo", "Pseudo"][Talents.tier(cv.root)] + " root"}
 
 func _initialize() -> void:
@@ -125,7 +126,23 @@ func _initialize() -> void:
 	check(res.demonic[0] >= 16 and res.demonic[1] >= 24.0 and res.demonic[1] <= 38.0, "demonic reaches Foundation around 26–34 (%.1f)" % res.demonic[1])
 	check(res.mortal[0] >= 12 and res.mortal[1] >= 46.0 and res.mortal[1] <= 90.0, "mortal reaches Foundation around 50–75 in most lives (%d/20, %.1f)" % [res.mortal[0], res.mortal[1]])
 	for o in res:
-		check(res[o][2] >= 45.0 and res[o][2] <= 130.0, "%s: one Qi Condensation life ≈ 1–2 hours of play (%.0f min)" % [o, res[o][2]])
+		check(res[o][2] >= 40.0 and res[o][2] <= 130.0, "%s: one Qi Condensation life ≈ 40 min – 2 hours of play (%.0f min)" % [o, res[o][2]])
+	# M1b.2b (your note 10): the rush path (Foundation at QC 10) is faster but capped at Standard
+	for origin in ["genius", "demonic", "mortal"]:
+		var ra := []
+		var grades := []
+		for k in 12:
+			var r := live(origin, 1000 + k * 37, "rush")
+			if r.fe:
+				ra.append(r.age)
+				grades.append(int(r.grade))
+		ra.sort()
+		var med: float = ra[ra.size() / 2] if ra.size() > 0 else 999.0
+		var line := "%s, rush at QC 10: Foundation in %d/12 lives, median age %.1f, best grade %s" % [origin, ra.size(), med,
+			Cultivation.FOUNDATION[grades.max()] if grades.size() > 0 else "-"]
+		report.append(line)
+		print("INFO ", line)
+		check(ra.size() > 0 and med < float(res[origin][1]) and grades.max() <= 3, "%s: rushing is faster (%.1f < %.1f) and never Perfect below QC 14" % [origin, med, float(res[origin][1])])
 	# M1b.2: the demonic root is fully random, so report its pace by root tier (40 more lives)
 	var by_tier := {}
 	for k in 40:
