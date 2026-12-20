@@ -48,9 +48,20 @@ def build_prompt(job, blocks):
 def call(method, url, body=None):
     cmd = ["curl", "-sS", "-m", "180", "-X", method, url,
            "-H", "Authorization: Bearer proxy-injected", "-H", "Content-Type: application/json"]
+    tmp = None
     if body is not None:
-        cmd += ["--data-binary", json.dumps(body)]
+        data = json.dumps(body)
+        if len(data) > 100000:   # big bodies (paint-over images) go through a file, not argv
+            import tempfile
+            fd, tmp = tempfile.mkstemp(suffix=".json")
+            with os.fdopen(fd, "w") as f:
+                f.write(data)
+            cmd += ["--data-binary", "@" + tmp]
+        else:
+            cmd += ["--data-binary", data]
     r = subprocess.run(cmd, capture_output=True, text=True)
+    if tmp:
+        os.remove(tmp)
     try:
         return json.loads(r.stdout)
     except Exception:
@@ -66,6 +77,14 @@ def body(job, prompt, neg):
     if e.get("loras"):
         inp["loras"] = dict(e["loras"])
     inp["seed"] = job["seed"]  # always explicit: the API does not report seeds back
+    if job.get("init_image"):
+        # paint-over (img2img): repaint a rendered pose in the style lock, keeping its composition
+        import base64
+        raw = open(os.path.join(ROOT, job["init_image"]), "rb").read()
+        mime = "image/png" if job["init_image"].endswith(".png") else "image/jpeg"
+        inp["operation"] = "createVariant"
+        inp["image"] = "data:%s;base64,%s" % (mime, base64.b64encode(raw).decode())
+        inp["strength"] = float(job.get("strength", 0.55))
     return {"allowMatureContent": bool(job.get("mature")), "steps": [{"$type": "imageGen", "input": inp}]}
 
 

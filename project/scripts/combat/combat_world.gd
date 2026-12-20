@@ -445,10 +445,57 @@ func _prop_meta() -> Dictionary:
 	return _pm
 
 # ------------------------------------------------------------------ loop
+# --- M0g impact feedback (real-time only: never inside step(), so auto-resolve stays deterministic) ---
+var hitstop_t := 0.0
+var _hitstop_cd := 0.0
+var shake_t := 0.0
+var _shake_dur := 0.0
+var _shake_amp := 0.0
+var _fx_rng := RandomNumberGenerator.new()   # visual randomness only; never the gameplay rng
+
 func _physics_process(delta: float) -> void:
 	if running and not headless:
 		_read_input(delta)
-		step(delta)
+		_hitstop_cd = maxf(0.0, _hitstop_cd - delta)
+		if hitstop_t > 0.0:
+			hitstop_t -= delta   # the whole fight holds for a beat: the "crunch" of a landed blow
+		else:
+			step(delta)
+		_shake_camera(delta)
+
+## A hit landed. Freeze briefly when it involves the controlled character or is heavy; shake on heavy hits.
+func hit_feedback(victim, src, dealt: float) -> void:
+	if headless or dealt <= 0.0:
+		return
+	var src_actor: Actor = src if src is Actor else null
+	var heavy := dealt >= 35.0 or (src_actor != null and src_actor.kind == "boss" and dealt >= 20.0)
+	var involves: bool = victim == player or src_actor == player
+	if victim is Actor and victim.kind == "swarm" and not heavy:
+		return
+	if (involves or heavy) and _hitstop_cd <= 0.0:
+		hitstop_t = maxf(hitstop_t, clampf(0.03 + dealt * 0.0012, 0.03, 0.08))
+		_hitstop_cd = 0.12
+	if heavy:
+		shake(0.22, clampf(dealt * 0.25, 6.0, 16.0))
+
+func shake(dur: float, amp: float) -> void:
+	GameSettings.load_once()
+	if headless or not GameSettings.screen_shake:
+		return
+	shake_t = maxf(shake_t, dur)
+	_shake_dur = maxf(_shake_dur if shake_t > 0.0 else 0.0, dur)
+	_shake_amp = maxf(_shake_amp if shake_t > 0.0 else 0.0, amp)
+
+func _shake_camera(delta: float) -> void:
+	if camera == null:
+		return
+	if shake_t > 0.0:
+		shake_t -= delta
+		var k := clampf(shake_t / maxf(_shake_dur, 0.001), 0.0, 1.0)
+		camera.offset = Vector2(_fx_rng.randf_range(-1, 1), _fx_rng.randf_range(-1, 1)) * _shake_amp * k
+	else:
+		camera.offset = Vector2.ZERO
+		_shake_amp = 0.0
 
 func step(dt: float) -> void:
 	if not running:
@@ -797,6 +844,9 @@ func _tr(e: String) -> Dictionary:
 	return {"trail": e}
 
 func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
+	if id in ["slam", "stomp", "moon_spiral", "spiral", "howl_wave"]:
+		shake(0.3, 12.0)
+		add_dust(a.position, 2.2)
 	var o := a.hit_center()
 	var dir := (aim - o).normalized()
 	if dir == Vector2.ZERO:
@@ -1234,7 +1284,18 @@ func add_death_puff(a: Actor) -> void:
 func add_afterimage(a: Actor) -> void:
 	if headless:
 		return
+	if a.rig and a.rig.v2:
+		# ink afterimage: a snapshot of the posed figure that fades in the element colour
+		var col: Color = Arts.ELEMENTS.get(a.element, Arts.ELEMENTS["none"]).col
+		fx.append({"type": "ghost", "parts": a.rig.snapshot(), "t": 0.0, "life": 0.3, "col": col})
+		return
 	fx.append({"type": "after", "pos": a.position, "t": 0.0, "life": 0.25, "h": a.body_h, "r": a.radius})
+
+func add_dust(pos: Vector2, size := 1.0) -> void:
+	if headless:
+		return
+	fx.append({"type": "dust", "pos": pos, "t": 0.0, "life": 0.45, "r": 26.0 * size,
+		"seed": _fx_rng.randi()})
 
 func _step_fx(dt: float) -> void:
 	if headless:
@@ -1371,6 +1432,23 @@ class FxLayer extends Node2D:
 						draw_circle(e.pos + off, e.r * 0.35 * a, Color(0.15, 0.15, 0.17, 0.35 * a))
 				"after":
 					draw_rect(Rect2(e.pos.x - e.r, e.pos.y - e.h, e.r * 2, e.h), Color(0.6, 0.85, 1.0, 0.22 * a))
+				"ghost":
+					var inv := get_global_transform().affine_inverse()
+					var gc: Color = e.col.lerp(Color(0.15, 0.12, 0.1), 0.35)
+					for pp in e.parts:
+						draw_set_transform_matrix(inv * pp[1])
+						draw_texture(pp[0], pp[2], Color(gc, 0.38 * a))
+					draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+				"dust":
+					var dr := RandomNumberGenerator.new()
+					dr.seed = int(e.seed)
+					var k5: float = clampf(e.t / e.life, 0, 1)
+					for q in 5:
+						var off: Vector2 = Vector2(dr.randf_range(-1.2, 1.2), dr.randf_range(-0.3, 0.2)) * e.r
+						var rr: float = e.r * (0.35 + 0.6 * k5) * dr.randf_range(0.7, 1.2)
+						draw_set_transform(e.pos + off + Vector2(0, -rr * 0.3 * k5), 0, Vector2(1.0, 0.55))
+						draw_circle(Vector2.ZERO, rr, Color(0.55, 0.48, 0.38, 0.35 * (1.0 - k5)))
+					draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 				"glyph":
 					# gold brush smear behind a big ink character, stamped in then fading
 					var k: float = clampf(e.t / 0.12, 0, 1)

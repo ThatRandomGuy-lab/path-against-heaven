@@ -1,0 +1,198 @@
+{
+ "batch": "batch1l_fbf_pilot",
+ "buzz_cap": 120,
+ "jobs": [
+  {
+   "id": "FBF-sheet_sword1_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91000,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: standing ready holding a straight chinese jian sword low in front, 2: sword raised high above the head with both arms up, 3: slashing the sword down diagonally in front, 4: follow-through with the sword low and forward, body leaning forward",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_sword1_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91001,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: standing ready holding a straight chinese jian sword low in front, 2: sword raised high above the head with both arms up, 3: slashing the sword down diagonally in front, 4: follow-through with the sword low and forward, body leaning forward",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_sword2_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91002,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: sword held low behind the hip, 2: rising upward slash, sword swinging up in front, 3: sword high above after the rising slash, 4: returning to a ready stance with the sword in front",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_sword2_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91003,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: sword held low behind the hip, 2: rising upward slash, sword swinging up in front, 3: sword high above after the rising slash, 4: returning to a ready stance with the sword in front",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_sword3_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91004,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: drawing the sword arm back with the elbow bent, sword pointing forward, 2: lunging forward with a straight thrust, arm fully extended, front knee bent, 3: deep lunge holding the thrust, back arm stretched behind for balance, 4: pulling back to a ready stance",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_sword3_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91005,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: drawing the sword arm back with the elbow bent, sword pointing forward, 2: lunging forward with a straight thrust, arm fully extended, front knee bent, 3: deep lunge holding the thrust, back arm stretched behind for balance, 4: pulling back to a ready stance",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_fist_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91006,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: fighting stance with fists raised, 2: front jab punch with the arm extended, 3: rear cross punch with hip twist, 4: rising uppercut",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_fist_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91007,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: fighting stance with fists raised, 2: front jab punch with the arm extended, 3: rear cross punch with hip twist, 4: rising uppercut",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_run_1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91008,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1 to 4: running cycle, a full stride: right leg forward, legs passing, left leg forward, legs passing, arms swinging, leaning forward",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-sheet_run_2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 91009,
+   "prompt": "character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1 to 4: running cycle, a full stride: right leg forward, legs passing, left leg forward, legs passing, arms swinging, leaning forward",
+   "mature": false,
+   "neg_extra": ", cropped, cropped feet, cropped head, overlapping figures, text, scenery, two swords, dual wielding, sheath on back"
+  },
+  {
+   "id": "FBF-single_s1_ready",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 91500,
+   "prompt": "full body, from side, facing right, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, standing in a ready stance holding a straight chinese jian sword low in front with one hand",
+   "mature": false,
+   "neg_extra": ", multiple views, cropped, cropped feet, cropped head, text, scenery, two swords, dual wielding"
+  },
+  {
+   "id": "FBF-single_s1_raise",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 91500,
+   "prompt": "full body, from side, facing right, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, raising a straight chinese jian sword high above the head with one hand, about to slash",
+   "mature": false,
+   "neg_extra": ", multiple views, cropped, cropped feet, cropped head, text, scenery, two swords, dual wielding"
+  },
+  {
+   "id": "FBF-single_s1_slash",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 91500,
+   "prompt": "full body, from side, facing right, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, slashing a straight chinese jian sword down diagonally in front with one hand, dynamic pose",
+   "mature": false,
+   "neg_extra": ", multiple views, cropped, cropped feet, cropped head, text, scenery, two swords, dual wielding"
+  },
+  {
+   "id": "FBF-single_s1_follow",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 91500,
+   "prompt": "full body, from side, facing right, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, after a downward slash, straight chinese jian sword low and forward in one hand, leaning forward",
+   "mature": false,
+   "neg_extra": ", multiple views, cropped, cropped feet, cropped head, text, scenery, two swords, dual wielding"
+  },
+  {
+   "id": "PO-sword_raise_45",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 92000,
+   "init_image": "art/poses/sword_raise.jpg",
+   "strength": 0.45,
+   "prompt": "1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, raising a straight chinese jian sword high above his head with his right hand, about to slash down, both arms visible",
+   "mature": false,
+   "neg_extra": ", multiple views, extra arms, extra legs, missing foot, cropped, text, scenery, two swords"
+  },
+  {
+   "id": "PO-sword_raise_60",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 92000,
+   "init_image": "art/poses/sword_raise.jpg",
+   "strength": 0.6,
+   "prompt": "1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, raising a straight chinese jian sword high above his head with his right hand, about to slash down, both arms visible",
+   "mature": false,
+   "neg_extra": ", multiple views, extra arms, extra legs, missing foot, cropped, text, scenery, two swords"
+  },
+  {
+   "id": "PO-sword_thrust_45",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 92000,
+   "init_image": "art/poses/sword_thrust.jpg",
+   "strength": 0.45,
+   "prompt": "1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, lunging forward thrusting a straight chinese jian sword with his arm fully extended, holding the sword hilt firmly in his fist, other arm stretched back",
+   "mature": false,
+   "neg_extra": ", multiple views, extra arms, extra legs, missing foot, cropped, text, scenery, two swords"
+  },
+  {
+   "id": "PO-sword_thrust_60",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 92000,
+   "init_image": "art/poses/sword_thrust.jpg",
+   "strength": 0.6,
+   "prompt": "1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, lunging forward thrusting a straight chinese jian sword with his arm fully extended, holding the sword hilt firmly in his fist, other arm stretched back",
+   "mature": false,
+   "neg_extra": ", multiple views, extra arms, extra legs, missing foot, cropped, text, scenery, two swords"
+  },
+  {
+   "id": "PO-run_cross_45",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 92000,
+   "init_image": "art/poses/run_cross.jpg",
+   "strength": 0.45,
+   "prompt": "1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, running, mid stride, one knee raised, both legs and both boots clearly visible, arms swinging",
+   "mature": false,
+   "neg_extra": ", multiple views, extra arms, extra legs, missing foot, cropped, text, scenery, two swords"
+  },
+  {
+   "id": "PO-run_cross_60",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 92000,
+   "init_image": "art/poses/run_cross.jpg",
+   "strength": 0.6,
+   "prompt": "1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, running, mid stride, one knee raised, both legs and both boots clearly visible, arms swinging",
+   "mature": false,
+   "neg_extra": ", multiple views, extra arms, extra legs, missing foot, cropped, text, scenery, two swords"
+  }
+ ]
+}

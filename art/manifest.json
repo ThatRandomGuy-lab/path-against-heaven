@@ -2128,5 +2128,285 @@
     "seed": null
    }
   ]
+ },
+ "FBF-sheet_sword1_1": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012239038-4qcx",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91000,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: standing ready holding a straight chinese jian sword low in front, 2: sword raised high above the head with both arms up, 3: slashing the sword down diagonally in front, 4: follow-through with the sword low and forward, body leaning forward",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_sword1_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_sword1_2": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012248990-aju8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91001,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: standing ready holding a straight chinese jian sword low in front, 2: sword raised high above the head with both arms up, 3: slashing the sword down diagonally in front, 4: follow-through with the sword low and forward, body leaning forward",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_sword1_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_sword2_1": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012304077-221m",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91002,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: sword held low behind the hip, 2: rising upward slash, sword swinging up in front, 3: sword high above after the rising slash, 4: returning to a ready stance with the sword in front",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_sword2_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_sword2_2": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012324476-029p",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91003,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: sword held low behind the hip, 2: rising upward slash, sword swinging up in front, 3: sword high above after the rising slash, 4: returning to a ready stance with the sword in front",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_sword2_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_sword3_1": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012337207-rdyt",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91004,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: drawing the sword arm back with the elbow bent, sword pointing forward, 2: lunging forward with a straight thrust, arm fully extended, front knee bent, 3: deep lunge holding the thrust, back arm stretched behind for balance, 4: pulling back to a ready stance",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_sword3_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_sword3_2": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012349025-96y6",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91005,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: drawing the sword arm back with the elbow bent, sword pointing forward, 2: lunging forward with a straight thrust, arm fully extended, front knee bent, 3: deep lunge holding the thrust, back arm stretched behind for balance, 4: pulling back to a ready stance",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_sword3_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_fist_1": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012401848-ka80",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91006,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: fighting stance with fists raised, 2: front jab punch with the arm extended, 3: rear cross punch with hip twist, 4: rising uppercut",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_fist_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_fist_2": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012414978-yr0a",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91007,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1: fighting stance with fists raised, 2: front jab punch with the arm extended, 3: rear cross punch with hip twist, 4: rising uppercut",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_fist_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_run_1": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012427084-ei4m",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91008,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1 to 4: running cycle, a full stride: right leg forward, legs passing, left leg forward, legs passing, arms swinging, leaning forward",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_run_1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-sheet_run_2": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012437164-4e7j",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91009,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, character sprite sheet, animation sequence, the same man shown 4 times in a row from left to right, side view, all facing right, full body each figure, evenly spaced, not overlapping, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, 1 to 4: running cycle, a full stride: right leg forward, legs passing, left leg forward, legs passing, arms swinging, leaning forward",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-sheet_run_2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-single_s1_ready": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012453111-ls5e",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91500,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, full body, from side, facing right, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, standing in a ready stance holding a straight chinese jian sword low in front with one hand",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-single_s1_ready_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-single_s1_raise": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012505477-1f1b",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91500,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, full body, from side, facing right, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, raising a straight chinese jian sword high above the head with one hand, about to slash",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-single_s1_raise_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-single_s1_slash": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012524012-pu82",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91500,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, full body, from side, facing right, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, slashing a straight chinese jian sword down diagonally in front with one hand, dynamic pose",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-single_s1_slash_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FBF-single_s1_follow": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220012540316-6fxc",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91500,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, full body, from side, facing right, simple white background, flat even lighting, no shadow, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, after a downward slash, straight chinese jian sword low and forward in one hand, leaning forward",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/FBF-single_s1_follow_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PO-sword_raise_45": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220013936829-hwpl",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 92000,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, raising a straight chinese jian sword high above his head with his right hand, about to slash down, both arms visible",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/PO-sword_raise_45_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PO-sword_raise_60": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220013955805-j0w9",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 92000,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, raising a straight chinese jian sword high above his head with his right hand, about to slash down, both arms visible",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/PO-sword_raise_60_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PO-sword_thrust_45": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220014007271-1ma5",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 92000,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, lunging forward thrusting a straight chinese jian sword with his arm fully extended, holding the sword hilt firmly in his fist, other arm stretched back",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/PO-sword_thrust_45_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PO-sword_thrust_60": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220014030751-oycc",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 92000,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, lunging forward thrusting a straight chinese jian sword with his arm fully extended, holding the sword hilt firmly in his fist, other arm stretched back",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/PO-sword_thrust_60_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PO-run_cross_45": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220014101731-tyhu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 92000,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, running, mid stride, one knee raised, both legs and both boots clearly visible, arms swinging",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/PO-run_cross_45_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PO-run_cross_60": {
+  "batch": "batch1l_fbf_pilot",
+  "workflow": "1744820-20261220014120472-ba3i",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 92000,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, tall, muscular, long black hair in a high topknot ponytail, sharp handsome face, sleeveless light grey chinese tunic with black frog buttons and high collar, bare muscular arms, wide black belt with silver trim, grey front apron panel, dark grey baggy trousers, black knee-high leather boots, full body, from side, simple white background, flat even lighting, running, mid stride, one knee raised, both legs and both boots clearly visible, arms swinging",
+  "images": [
+   {
+    "path": "art/raw/batch1l_fbf_pilot/PO-run_cross_60_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

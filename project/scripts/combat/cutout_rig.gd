@@ -153,6 +153,7 @@ func animate(ctx: Dictionary, dt: float) -> void:
 		_fade_t += dt
 	_pose = pose
 	_apply(pose, ctx, dt)
+	_track_trail(mv, t, float(ctx.get("prog", 0.0)), dt)
 
 func _apply(p: Dictionary, ctx: Dictionary, dt: float) -> void:
 	var pel: Node2D = bones["pelvis"]
@@ -175,6 +176,46 @@ func _apply(p: Dictionary, ctx: Dictionary, dt: float) -> void:
 	if _weapon:
 		_weapon.rotation = deg_to_rad(90.0 + float(p["w"]))
 	_springs(p, ctx, dt)
+
+# ------------------------------------------------------------------ swing trail + snapshots
+const TRAIL_LIFE := 0.13
+var trail: Array = []   # [global tip position, age]
+
+func _track_trail(mv: String, t: float, prog: float, dt: float) -> void:
+	for p in trail:
+		p[1] += dt
+	while trail.size() > 0 and float(trail[0][1]) > TRAIL_LIFE:
+		trail.pop_front()
+	var active := false
+	var md: Dictionary = RigAnim.MOVES.get(mv, {})
+	if mv.begins_with("atk_"):
+		active = t / float(md.get("len", 0.5)) < 0.55
+	elif mv in ["tech_swords", "tech_rain", "tech_slam"]:
+		active = prog > 0.5 and prog < 0.85
+	if not active:
+		return
+	var tip: Vector2
+	if _weapon and _weapon.visible and _weapon_spr.texture:
+		var tw: float = _weapon_spr.texture.get_width()
+		tip = _weapon_spr.to_global(Vector2(tw, _weapon_spr.texture.get_height() * 0.5))
+	else:
+		var aim: Array = md.get("aim", ["au"])
+		var hand := "hand_back" if aim.size() > 0 and String(aim[0]) == "bu" else "hand_front"
+		tip = bones[hand].to_global(FIST)
+	trail.append([tip, 0.0])
+
+## Posed parts for an afterimage: [texture, global transform, sprite offset] per bone.
+func snapshot() -> Array:
+	var out: Array = []
+	_collect(self, out)
+	return out
+
+func _collect(n: Node, out: Array) -> void:
+	for c in n.get_children():
+		if c is Sprite2D and c.visible and c.texture:
+			var off: Vector2 = c.offset if not c.centered else -c.texture.get_size() * 0.5
+			out.append([c.texture, c.get_global_transform(), off])
+		_collect(c, out)
 
 func _local_point(parent: Node2D, follow: Node2D, pt: Vector2) -> Vector2:
 	# follow-bone point -> parent space (both under the same rig root)

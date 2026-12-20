@@ -11,7 +11,7 @@ func _ready() -> void:
 	visible = false
 	add_theme_stylebox_override("panel", Ui.parchment())
 	position = Vector2(560, 220)
-	custom_minimum_size = Vector2(800, 560)
+	custom_minimum_size = Vector2(800, 630)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	add_child(box)
@@ -24,6 +24,15 @@ func _ready() -> void:
 		b.toggle_mode = false
 		b.custom_minimum_size = Vector2(0, 60)
 		box.add_child(b)
+	GameSettings.load_once()
+	var sh := Ui.button("Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off"), func(): pass)
+	sh.toggle_mode = false
+	sh.custom_minimum_size = Vector2(0, 60)
+	sh.pressed.connect(func():
+		GameSettings.screen_shake = not GameSettings.screen_shake
+		GameSettings.save()
+		sh.text = "Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off"))
+	box.add_child(sh)
 	box.add_child(Ui.window_row(get_tree(), Color(0.15, 0.1, 0.08)))
 
 func open() -> void:

@@ -55,6 +55,8 @@ var item_anim := ""         # one-arm overlay move for quick items
 var item_anim_t := 0.0
 var hit_back := false       # last hit came from behind
 var blinked := false        # last movement art was a blink
+var _ghost_t := 0.0
+var arc: Node2D = null       # swing-arc drawer (child after the rig, so it draws on top)
 var combo_n := 0
 var combo_t := 0.0
 var command := "focus"          # companions: focus | guard | fallback
@@ -120,6 +122,10 @@ func setup(p_world, rig_name: String, rig_scale: float, p_team: int) -> void:
 	add_child(rig)
 	rig.load_rig(rig_name, rig_scale)
 	body_h = rig.foot_offset * 1.9
+	if rig.v2:
+		arc = SwingArc.new()
+		arc.actor = self
+		add_child(arc)
 	home = position
 
 func set_sword_count(n: int) -> void:
@@ -212,7 +218,14 @@ func step(dt: float) -> void:
 			_enter("stun")
 	elif state == "stun":
 		_enter("idle")
+	if state == "dash":
+		_ghost_t -= dt
+		if _ghost_t <= 0.0:
+			_ghost_t = 0.05
+			world.add_afterimage(self)
 	if state_dur > 0.0 and state_t >= state_dur:
+		if state == "dash":
+			world.add_dust(position, 1.0)
 		_enter("idle")
 		super_armor = false
 	if not disabled():
@@ -358,6 +371,7 @@ func _start_cast(id: String, st: String) -> void:
 	stats.casts += 1
 	if st == "ult":
 		super_armor = true
+		world.shake(0.3, 10.0)
 	_enter(st, d.cast + 0.2)
 	if team != 0 or st == "ult" or d.slot == "mystic":
 		world.add_text(hit_center() + Vector2(0, -110), d.name, Color(0.75, 0.9, 1.0) if team == 0 else Color(1, 0.55, 0.45), 24)
@@ -479,7 +493,35 @@ func _view_v2() -> void:
 	rig.modulate.a = a
 	if freeze_t > 0.0:
 		rig.modulate = Color(0.6, 0.85, 1.3, a)
+	if arc:
+		arc.queue_redraw()
 	queue_redraw()
+
+## Ink-brush smear along the weapon tip / striking fist path, in the element colour.
+class SwingArc extends Node2D:
+	var actor
+	func _draw() -> void:
+		if actor == null or actor.rig == null:
+			return
+		var tr: Array = actor.rig.trail
+		if tr.size() < 2:
+			return
+		var col: Color = Arts.ELEMENTS.get(actor.element, Arts.ELEMENTS["none"]).col
+		var ink := col.lerp(Color(0.12, 0.1, 0.08), 0.25)
+		var life: float = actor.rig.TRAIL_LIFE
+		var w0: float = 34.0 * actor.rig.scale.y / 0.17
+		for i in tr.size() - 1:
+			var p0: Vector2 = to_local(tr[i][0])
+			var p1: Vector2 = to_local(tr[i + 1][0])
+			var k0: float = 1.0 - clampf(float(tr[i][1]) / life, 0.0, 1.0)
+			var k1: float = 1.0 - clampf(float(tr[i + 1][1]) / life, 0.0, 1.0)
+			var d := (p1 - p0)
+			if d.length() < 0.5:
+				continue
+			var n := d.normalized().orthogonal()
+			var pts := PackedVector2Array([p0 + n * w0 * k0 * 0.5, p1 + n * w0 * k1 * 0.5, p1 - n * w0 * k1 * 0.15, p0 - n * w0 * k0 * 0.15])
+			var cs := PackedColorArray([Color(ink, 0.55 * k0), Color(ink, 0.55 * k1), Color(col, 0.25 * k1), Color(col, 0.25 * k0)])
+			draw_primitive(pts, cs, PackedVector2Array())
 
 # ------------------------------------------------------------------ damage
 ## Returns damage actually dealt.
@@ -548,6 +590,7 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		if crit: txt += "!"
 		var col := Color(0.55, 0.12, 0.6) if team == 0 else (Color(0.9, 0.1, 0.05) if (crit or breach) else Color(0.78, 0.1, 0.08))
 		world.add_text(hit_center() + Vector2(world.rng.randf_range(-24, 24), -60), txt, col, 32 if crit else (24 if kind != "swarm" else 18))
+	world.hit_feedback(self, src, amount)
 	if hp <= 0.0:
 		_die()
 		if src and src is Actor:
