@@ -25,7 +25,7 @@ func _ready() -> void:
 	if not get_tree().root.has_node("__InkRuntime"):
 		var rt = load("res://addons/inkgd/ink_runtime.gd").new()
 		get_tree().root.add_child.call_deferred(rt)
-	dim = ColorRect.new()
+	dim = Ui.fill(ColorRect.new())
 	dim.color = Color(0, 0, 0, 0.62)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -63,7 +63,7 @@ func _ready() -> void:
 	prose.bbcode_enabled = true
 	prose.custom_minimum_size = Vector2(930, 560)
 	prose.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	prose.add_theme_font_size_override("normal_font_size", 26)
+	prose.add_theme_font_size_override("normal_font_size", Ui.fs(26))
 	prose.add_theme_font_size_override("italics_font_size", 25)
 	prose.add_theme_font_override("italics_font", UiTheme.body_font())
 	prose.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
@@ -178,7 +178,7 @@ func _choice_button(t: String, cb: Callable) -> Button:
 	var b := Ui.button(t, cb)
 	b.toggle_mode = false
 	b.custom_minimum_size = Vector2(930, 56)
-	b.add_theme_font_size_override("font_size", 21)
+	b.add_theme_font_size_override("font_size", Ui.fs(21))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	choices_box.add_child(b)

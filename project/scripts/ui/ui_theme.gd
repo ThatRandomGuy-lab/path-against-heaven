@@ -16,7 +16,7 @@ static func body_font() -> Font:
 	if _body == null:
 		var fv := FontVariation.new()
 		fv.base_font = load("res://fonts/EBGaramond.ttf")
-		fv.variation_opentype = {"wght": 520}
+		fv.variation_opentype = {"wght": 600}
 		_body = fv
 	return _body
 
@@ -68,7 +68,7 @@ static func get_theme() -> Theme:
 		return _theme
 	var t := Theme.new()
 	t.default_font = body_font()
-	t.default_font_size = 22
+	t.default_font_size = Ui.fs(22)
 	# buttons: lacquered wood with a gold edge
 	var bn := _sbt("button_normal", 14.0, Vector4(16, 8, 16, 8))
 	var states := {
@@ -143,6 +143,11 @@ static func get_theme() -> Theme:
 	return t
 
 ## Every screen calls this (via Controls.ensure) so the whole UI wears the theme.
+## Rebuild the theme (after the Text size setting changes).
+static func rebuild(tree: SceneTree) -> void:
+	_theme = null
+	apply(tree)
+
 static func apply(tree: SceneTree) -> void:
 	if tree and tree.root and tree.root.theme != get_theme():
 		tree.root.theme = get_theme()
@@ -167,7 +172,11 @@ static func seal(text: String, size := Vector2(170, 64), font_size := 26) -> Con
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", brush_font())
-	l.add_theme_font_size_override("font_size", font_size)
+	# shrink the brush text until it fits inside the seal (bigger Text size settings)
+	var fsz := Ui.fs(font_size)
+	while fsz > 12 and brush_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x > size.x - minf(34.0, size.x * 0.2):
+		fsz -= 1
+	l.add_theme_font_size_override("font_size", fsz)
 	l.add_theme_color_override("font_color", Color(1, 0.95, 0.88))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

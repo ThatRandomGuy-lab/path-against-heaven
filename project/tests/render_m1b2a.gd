@@ -5,11 +5,12 @@ func _shot(n: String) -> void:
 	for i in 4:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("user://shot_m1b2a_%s.png" % n)
+	root.get_texture().get_image().save_png("user://shot_%s_%s.png" % [OS.get_environment("SHOT_TAG") if OS.get_environment("SHOT_TAG") != "" else "m1b2a", n])
 	print("shot ", n)
 
 func _initialize() -> void:
-	root.size = Vector2i(1920, 1080)
+	var sz := OS.get_environment("SHOT_SIZE")
+	root.size = Vector2i(int(sz.split("x")[0]), int(sz.split("x")[1])) if sz != "" else Vector2i(1920, 1080)
 	Controls.ensure()
 	GameSettings.load_once()
 	GameSettings.adult_asked = true

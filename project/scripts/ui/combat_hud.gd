@@ -70,6 +70,7 @@ func _panel(r: Rect2, radius := 10.0, fill := PANEL, line := LINE) -> void:
 
 func _text(pos: Vector2, t: String, size: int, col := TEXT, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0, font: Font = null) -> void:
 	var f := font if font else _font()
+	size = int(round(size * (1.0 + (GameSettings.text_scale - 1.0) * 0.6)))   # Text size setting (the HUD's boxes are tight)
 	draw_string_outline(f, pos, t, align, width, size, 4, Color(0, 0, 0, 0.75))
 	draw_string(f, pos, t, align, width, size, col)
 
@@ -195,6 +196,8 @@ func _inspect_lines(t: Actor) -> Array:
 
 ## Minimap: the whole ground, solid props, beasts and foes, loot, you; the camera view as a box.
 func _minimap(r: Rect2) -> void:
+	r.position.x += _ex   # the right-edge group (the arena ring below resets the draw transform)
+	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	_panel(r.grow(6), 10)
 	var b: Rect2 = world.bounds
 	if b.size.x <= 0.0:
@@ -247,12 +250,23 @@ func _log_panel() -> void:
 		y += 26.0
 
 # ---------------------------------------------------------------- draw
+var _ex := 0.0
+
+## M1b.2b (your note 2): on wide or tall screens the HUD keeps its layout but each group sticks to its edge.
+func _at(dx: float, dy: float) -> void:
+	draw_set_transform(Vector2(dx, dy), 0.0, Vector2.ONE)
+
 func _draw() -> void:
 	if world == null or world.player == null:
 		return
+	var vs := get_viewport_rect().size
+	var ex := maxf(0.0, vs.x - 1920.0)
+	var ey := maxf(0.0, vs.y - 1080.0)
+	_ex = ex
 	var p := world.player
 	_player_frame(p)
 	var t = world.hud_target()
+	_at(ex, 0)
 	if t:
 		_target_frame(t)
 	if world.mode in ["map", "encounter"]:
@@ -260,6 +274,7 @@ func _draw() -> void:
 		if t and t.has_meta("npc"):
 			my += 18.0 + 22.0 * _inspect_lines(t).size() + 8.0   # below the inspection panel
 		_minimap(Rect2(1704, my, 200, 134))
+	_at(ex / 2.0, 0)
 	# title + timer
 	var title_w := maxf(_font().get_string_size(world.title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 40, 180)
 	_panel(Rect2(960 - title_w / 2, 12, title_w, 56), 14)
@@ -267,6 +282,7 @@ func _draw() -> void:
 	var secs := int(world.elapsed)
 	_text(Vector2(0, 60), "%02d:%02d" % [secs / 60, secs % 60], 18, TEXT, HORIZONTAL_ALIGNMENT_CENTER, 1920)
 	# skill bar
+	_at(ex / 2.0, ey)
 	var lo := p.loadout()
 	var slots := [
 		["LMB", "basic", Arts.FORMS[lo.get("basic", {}).get("form", "spell")].name + " · " + Arts.ELEMENTS[p.element].name],
@@ -279,26 +295,33 @@ func _draw() -> void:
 	_util_box(Vector2(x0 + 6 * 88 + 26, 960), "Space", Arts.tech(lo.get("move", "")).get("short", "Move"), p.stamina, p.max_stamina, true)
 	_util_box(Vector2(x0 + 6 * 88 + 26 + 76, 960), "Shift", "Ward", p.qi, p.max_qi, false, p.warding())
 	_talent_bar(p)
+	_at(0, ey)
 	_quick_items()
 	_log_panel()
+	_at(0, 0)
 	_companions(p)
+	_at(ex, ey)
 	_flee(p)
+	_at(0, ey / 2.0)
 	# flee arrows (arenas)
 	if world.arena_radius > 0.0 and world.mode != "stress":
 		for s in [-1, 1]:
-			var ax := 30.0 if s < 0 else 1890.0
+			var ax := 30.0 if s < 0 else 1890.0 + ex
 			draw_colored_polygon(PackedVector2Array([Vector2(ax, 540), Vector2(ax - s * 22, 520), Vector2(ax - s * 22, 560)]), Color(0.9, 0.85, 0.7, 0.7))
 			_text(Vector2(ax - (0 if s < 0 else 50) + s * -4, 590), "Flee", 15)
+	_at(0, 0)
 	if world.player_auto:
 		_panel(Rect2(14, 150, 196, 32), 10, Color(0.45, 0.3, 0.05, 0.85), GOLD)
 		_text(Vector2(14, 172), "AUTO-BATTLE", 16, Color(1, 0.92, 0.6), HORIZONTAL_ALIGNMENT_CENTER, 196)
 	if not world.running:
 		var msg: String = {"victory": "Victory", "defeat": "Defeated", "timeout": "Stalemate", "fled": "Escaped",
 			"rescued": "Carried out by your companions", "captured": "Captured"}.get(world.result, world.result)
-		draw_rect(Rect2(0, 400, 1920, 180), Color(0, 0, 0, 0.6))
-		draw_line(Vector2(560, 412), Vector2(1360, 412), GOLD, 1.5)
-		draw_line(Vector2(560, 568), Vector2(1360, 568), GOLD, 1.5)
-		draw_string(brush, Vector2(0, 520), msg, HORIZONTAL_ALIGNMENT_CENTER, 1920, 84, Color(1, 0.9, 0.6))
+		_at(0, ey / 2.0)
+		draw_rect(Rect2(0, 400, vs.x, 180), Color(0, 0, 0, 0.6))
+		draw_line(Vector2(560 + ex / 2.0, 412), Vector2(1360 + ex / 2.0, 412), GOLD, 1.5)
+		draw_line(Vector2(560 + ex / 2.0, 568), Vector2(1360 + ex / 2.0, 568), GOLD, 1.5)
+		draw_string(brush, Vector2(0, 520), msg, HORIZONTAL_ALIGNMENT_CENTER, vs.x, 84, Color(1, 0.9, 0.6))
+	_at(0, 0)
 
 func _quick_items() -> void:
 	_panel(Rect2(14, 948, 5 * 66 + 12, 118), 14)

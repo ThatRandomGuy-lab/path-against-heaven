@@ -33,6 +33,7 @@ func _ready() -> void:
 		return
 	c = life.c
 	_build()
+	Ui.fit_stage(self)
 	selected = c.location
 	_show_place(selected)
 	# back from a fight that a travel event started: finish the event, then walk on
@@ -45,7 +46,7 @@ func _ready() -> void:
 		_next_leg()
 
 func _build() -> void:
-	var bg := ColorRect.new()
+	var bg: ColorRect = Ui.fill(ColorRect.new())
 	bg.color = Color(0.12, 0.11, 0.1)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
@@ -82,9 +83,7 @@ func _build() -> void:
 	toast.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	toast.add_theme_constant_override("outline_size", 6)
 	add_child(toast)
-	var wr := Ui.window_row(get_tree(), Color(0.85, 0.82, 0.75))
-	wr.position = Vector2(1180, 22)
-	add_child(wr)
+	# (your note 8: no Maximize/Minimize/Quit row here; display mode lives in Settings, Quit in the menus)
 	events = EventPanel.new()
 	add_child(events)
 	char_panel = CharacterPanel.new()
@@ -124,7 +123,7 @@ func _btn(t: String, cb: Callable) -> Button:
 	var b := Ui.button(t, cb)
 	b.toggle_mode = false
 	b.custom_minimum_size = Vector2(420, 56)
-	b.add_theme_font_size_override("font_size", 21)
+	b.add_theme_font_size_override("font_size", Ui.fs(21))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	side.add_child(b)
 	return b
@@ -190,9 +189,9 @@ func _show_place(id: String) -> void:
 			var days := float(rt.days) * tm
 			var dtext := ("%s days flying (%d walking)" % [_days(days), int(rt.days)]) if tm < 1.0 else "%d days" % int(rt.days)
 			_txt("Route: %s · %s" % [dtext, " → ".join(names)], 19)
-			_txt("You age %.2f years on the road and cultivate at %d%% while %s." % [days / Cultivation.DAYS_PER_YEAR, roundi(Cultivation.ROAD_RATE * 100), "flying" if tm < 1.0 else "walking"], 18, Color(0.35, 0.3, 0.25))
+			_txt("You age %.2f years on the road and cultivate at %d%% while %s." % [days / Cultivation.DAYS_PER_YEAR, roundi(Cultivation.ROAD_RATE * 100), "flying" if tm < 1.0 else "walking"], 18, Color(0.24, 0.18, 0.13))
 			if tm >= 1.0:
-				_txt("A flying treasure (Wind-Riding Sword: Cloudmist, Wanbao) would halve the journey.", 17, Color(0.35, 0.3, 0.25))
+				_txt("A flying treasure (Wind-Riding Sword: Cloudmist, Wanbao) would halve the journey.", 17, Color(0.24, 0.18, 0.13))
 			_btn("%s there (%s days)" % ["Fly" if tm < 1.0 else "Travel", _days(days)], func(): _travel_to(id))
 	if id != c.location:
 		_btn("Back to %s" % WorldMap.loc(c.location).name, func(): _show_place(c.location))

@@ -45,6 +45,7 @@ func _ready() -> void:
 		life = Life.load_life(lives[0].slot)
 	c = life.c
 	_build()
+	Ui.fit_stage(self)
 	var tree_root := get_tree().root
 	if tree_root.has_meta("combat_result"):
 		var r: Dictionary = tree_root.get_meta("combat_result")
@@ -70,10 +71,16 @@ func _ready() -> void:
 
 # ---------------------------------------------------------------- layout
 func _build() -> void:
-	var bg := ColorRect.new()
+	var bg: ColorRect = Ui.fill(ColorRect.new())
 	bg.color = Color(0.12, 0.11, 0.1)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	# your note 2: on wide screens the place's painting fills the sides, dimmed behind the panels
+	back_art = Ui.fill(TextureRect.new())
+	back_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	back_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	back_art.modulate = Color(0.42, 0.4, 0.38)
+	add_child(back_art)
 	top_label = Ui.label("", 24, Color(0.95, 0.92, 0.85))
 	top_label.position = Vector2(40, 24)
 	add_child(top_label)
@@ -84,14 +91,19 @@ func _build() -> void:
 	lv.add_theme_constant_override("separation", 6)
 	left.add_child(lv)
 	portrait = TextureRect.new()
-	portrait.custom_minimum_size = Vector2(390, 300)
+	portrait.custom_minimum_size = Vector2(390, 250)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	portrait.clip_contents = true
 	lv.add_child(portrait)
 	stat_box = VBoxContainer.new()
 	stat_box.add_theme_constant_override("separation", 4)
-	lv.add_child(stat_box)
+	var ssc := ScrollContainer.new()   # a safety net when the Text size setting is large
+	ssc.custom_minimum_size = Vector2(410, 620)
+	ssc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	ssc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ssc.add_child(stat_box)
+	lv.add_child(ssc)
 	# centre: the place, large, and the life log
 	var mid := _panel(Vector2(506, 80), Vector2(900, 980))
 	var mv := VBoxContainer.new()
@@ -121,7 +133,7 @@ func _build() -> void:
 	lrow.add_child(tog)
 	log_box = RichTextLabel.new()
 	log_box.custom_minimum_size = Vector2(820, 330)
-	log_box.add_theme_font_size_override("normal_font_size", 20)
+	log_box.add_theme_font_size_override("normal_font_size", Ui.fs(20))
 	log_box.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	log_box.scroll_following = true
 	mv.add_child(log_box)
@@ -138,11 +150,9 @@ func _build() -> void:
 	act_box = VBoxContainer.new()
 	act_box.add_theme_constant_override("separation", 6)
 	asc.add_child(act_box)
-	var wr := Ui.window_row(get_tree(), Color(0.85, 0.82, 0.75))
-	wr.position = Vector2(1180, 22)
-	add_child(wr)
+	# (your note 8: no Maximize/Minimize/Quit row here; display mode lives in Settings, Quit in the menus)
 	# modal dialog over a dimmed screen
-	dim = ColorRect.new()
+	dim = Ui.fill(ColorRect.new())
 	dim.color = Color(0, 0, 0, 0.55)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.visible = false
@@ -219,7 +229,7 @@ func _build_actions() -> void:
 			var b := Ui.button(spec[1], spec[2])
 			b.toggle_mode = false
 			b.custom_minimum_size = Vector2(336, 52)
-			b.add_theme_font_size_override("font_size", 20)
+			b.add_theme_font_size_override("font_size", Ui.fs(20))
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			row.add_child(b)
 			if String(spec[1]).begins_with("Breakthrough"):
@@ -238,6 +248,7 @@ func _refresh() -> void:
 	var kind := String(L.get("kind", "town"))
 	var bp := "res://art/backdrops/%s.jpg" % ("spot" if kind == "ruin" else kind)
 	place_img.texture = load(bp) if ResourceLoader.exists(bp) else null
+	back_art.texture = place_img.texture
 	place_img.visible = place_img.texture != null
 	_build_actions()
 	for ch in stat_box.get_children():
@@ -270,7 +281,6 @@ func _refresh() -> void:
 	var doom := _doom_text()
 	if doom != "":
 		stat_box.add_child(Ui.label(doom, 20, Color(0.6, 0.1, 0.3)))
-	stat_box.add_child(Ui.label("Seclusion speed: %.2f base/day" % Cultivation.gain_per_day(c, life.density), 20))
 	if o.get("seed", false):
 		stat_box.add_child(Ui.label("The black seed: ×%.2f" % c.seed_mult, 20, Color(0.25, 0.2, 0.3)))
 	stat_box.add_child(Ui.label("Dao Heart %d (%s) · Comprehension %d" % [roundi(c.attr("dao_heart")), Attributes.grade(c.attr("dao_heart")), roundi(c.attr("comprehension"))], 20))
@@ -278,12 +288,10 @@ func _refresh() -> void:
 		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 20, Color(0.6, 0.1, 0.05)))
 	stat_box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 22))
 	var cn := _combat_numbers()
-	stat_box.add_child(Ui.label("Combat: HP %d · Power ×%.2f · %d dmg/hit (Combat stats)" % [roundi(cn.hp), cn.power, roundi(float(cn.spec.dmg))], 20, Color(0.25, 0.2, 0.35)))
+	stat_box.add_child(Ui.label("HP %d · Attack ×%.2f" % [roundi(cn.hp), cn.power], 20, Color(0.22, 0.14, 0.32)))
 	var pg := life.take_passive()
 	if pg >= 1.0:
 		c.add_log("Passive cultivation: +%d base." % roundi(pg))
-	stat_box.add_child(Ui.label("Basic art: %s · element %s" % [Arts.FORMS[c.form].name, Arts.ELEMENTS[c.element()].name], 20))
-	stat_box.add_child(Ui.label("Difficulty: %s" % {"mortal": "Mortal", "cultivator": "Cultivator", "heaven": "Heaven-Defier"}[c.difficulty], 20))
 	if peak and c.realm == 1:
 		stat_box.add_child(Ui.label("Peak of Qi Condensation: Foundation needs a\nFoundation Pill and the Heavenly Tribulation.", 19, Color(0.35, 0.12, 0.08)))
 	for ch in stat_box.get_children():
@@ -292,7 +300,7 @@ func _refresh() -> void:
 			(ch as Label).custom_minimum_size.x = 392
 	log_box.clear()
 	for e in c.log:
-		log_box.append_text("[color=#6b5a44]%s[/color]\n  %s\n" % [Life.date_text(float(e[0])), e[1]])
+		log_box.append_text("[color=#4a3a28]%s[/color]\n  %s\n" % [Life.date_text(float(e[0])), e[1]])
 
 # ---------------------------------------------------------------- dialogs
 func _open_dialog(title: String) -> void:
@@ -312,7 +320,7 @@ func _btn(t: String, cb: Callable, parent: Node = null) -> Button:
 	var b := Ui.button(t, cb)
 	b.toggle_mode = false
 	b.custom_minimum_size = Vector2(0, 58)
-	b.add_theme_font_size_override("font_size", 22)
+	b.add_theme_font_size_override("font_size", Ui.fs(22))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	(parent if parent else dialog_box).add_child(b)
@@ -333,6 +341,7 @@ func _message(title: String, lines: Array) -> void:
 
 # --- seclusion
 var sec_days := 360.0
+var back_art: TextureRect
 var sec_slider: HSlider
 var sec_num: SpinBox
 var sec_unit: OptionButton
@@ -361,7 +370,7 @@ func _open_seclusion() -> void:
 	ticks.custom_minimum_size = Vector2(900, 26)
 	dialog_box.add_child(ticks)
 	for tk in [[1.0, "1 day"], [30.0, "1 month"], [360.0, "1 year"], [3600.0, "10 years"], [36000.0, "100 years"]]:
-		var tl := Ui.label(tk[1], 18, Color(0.35, 0.22, 0.12))
+		var tl := Ui.label(tk[1], 18, Color(0.28, 0.16, 0.08))
 		tl.position = Vector2(clampf(900.0 * log(float(tk[0])) / log(36000.0) - 30.0, 0.0, 820.0), 0)
 		ticks.add_child(tl)
 	var row := HBoxContainer.new()
@@ -411,7 +420,7 @@ func _start_lapse(days: float) -> void:
 	lapse_label = _text("", 26)
 	lapse_events = RichTextLabel.new()
 	lapse_events.custom_minimum_size = Vector2(900, 380)
-	lapse_events.add_theme_font_size_override("normal_font_size", 20)
+	lapse_events.add_theme_font_size_override("normal_font_size", Ui.fs(20))
 	lapse_events.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	lapse_events.scroll_following = true
 	dialog_box.add_child(lapse_events)
@@ -532,7 +541,7 @@ func _open_ground(g: String) -> void:
 	for e in gd.pop:
 		mix.append("%s %d%%" % [POP_NAMES.get(e[0], e[0]), int(e[1])])
 	_text("Beasts here: " + ", ".join(mix) + ".", 20)
-	_text("Insight here: ×%.2f of normal for your realm." % life.danger_factor(g), 19, Color(0.35, 0.3, 0.25))
+	_text("Insight here: ×%.2f of normal for your realm." % life.danger_factor(g), 19, Color(0.24, 0.18, 0.13))
 	if World.tide_active(life) and g in ["baishou", "hills"]:
 		_text("The Beast Tide is on: hunts here yield double cores.", 20, Color(0.5, 0.25, 0.05))
 	_btn("Hunt — beast packs across the ground%s" % ("" if String(gd.king) == "" else " (the king stays in its lair)"), func(): _start_fight("hunt:" + g))
@@ -562,7 +571,7 @@ func _open_breakthrough() -> void:
 		if fails > 0:
 			_text("Your %d failed attempt%s taught you: +%d%% included." % [fails, "" if fails == 1 else "s", roundi(Cultivation.PITY_STEP * 100.0 * fails)], 20, Color(0.2, 0.4, 0.2))
 		if c.foundation >= 0:
-			_text("Your %s Foundation: %+d%% to this chance." % [Cultivation.FOUNDATION[c.foundation], roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100)], 20, Color(0.3, 0.2, 0.45))
+			_text("Your %s Foundation: %+d%% to this chance." % [Cultivation.FOUNDATION[c.foundation], roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100)], 20, Color(0.24, 0.13, 0.38))
 		_text("Failure costs 10% of the layer and injures you for 1–3 months (gains halved), but each failure adds +20% to the next try.", 20)
 		_btn("Attempt (%d%%)" % roundi(ch * 100), func():
 			var res := life.minor_breakthrough()
@@ -574,8 +583,8 @@ func _open_breakthrough() -> void:
 		# M1b.1: the foundation you would build now, and the heart demon you would face
 		var fc := life.foundation_forecast()
 		var g := Cultivation.foundation_grade(float(fc.score))
-		_text("Your foundation, if built now: %s (quality %d before fate ±10). %s." % [Cultivation.FOUNDATION[g], roundi(float(fc.score)), String(fc.text).capitalize()], 21, Color(0.3, 0.2, 0.45))
-		_text("Better: wait until your bar overfills (up to 150%), steady your Dao heart, take a Foundation-Tempering Pill, break through somewhere with dense qi, and never while injured.", 19, Color(0.35, 0.3, 0.25))
+		_text("Your foundation, if built now: %s (quality %d before fate ±10). %s." % [Cultivation.FOUNDATION[g], roundi(float(fc.score)), String(fc.text).capitalize()], 21, Color(0.24, 0.13, 0.38))
+		_text("Better: wait until your bar overfills (up to 150%), steady your Dao heart, take a Foundation-Tempering Pill, break through somewhere with dense qi, and never while injured.", 19, Color(0.24, 0.18, 0.13))
 		var hd := life.heart_demon_mult()
 		_text("Your heart demon will be ×%.2f as strong (Dao heart %.2f%s)." % [hd, c.dao_heart, ", incense lit" if c.flags.get("incense", false) else ""], 21, Color(0.45, 0.1, 0.1) if hd > 1.0 else Color(0.2, 0.35, 0.2))
 		if has_pill:
@@ -588,11 +597,11 @@ func _open_breakthrough() -> void:
 	else:
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
 	if c.realm >= 2 and c.foundation >= 0:
-		_text("Your foundation: %s." % Cultivation.FOUNDATION[c.foundation], 21, Color(0.3, 0.2, 0.45))
+		_text("Your foundation: %s." % Cultivation.FOUNDATION[c.foundation], 21, Color(0.24, 0.13, 0.38))
 		if String(life.cave_here().get("kind", "")) == "own":
 			_btn("Shatter your foundation and rebuild it…", _confirm_shatter)
 		else:
-			_text("Shattering and rebuilding a foundation can only be done in your own cave.", 19, Color(0.35, 0.3, 0.25))
+			_text("Shattering and rebuilding a foundation can only be done in your own cave.", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 
 func _confirm_shatter() -> void:
@@ -733,9 +742,9 @@ func _open_store(store := "market") -> void:
 				_refresh()
 				_open_store(store))
 	if store == "peddler":
-		_text("The peddler charges extra for carrying it all the way out here, and pays less for your materials.", 19, Color(0.35, 0.3, 0.25))
+		_text("The peddler charges extra for carrying it all the way out here, and pays less for your materials.", 19, Color(0.24, 0.18, 0.13))
 	elif store != "sect" and life.has_sect_store():
-		_text("Your sect store sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.35, 0.3, 0.25))
+		_text("Your sect store sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 
 # --- M1b: rooms, tavern, rest, journal, settings, travel, events
@@ -761,7 +770,7 @@ func _open_tavern() -> void:
 		_btn("Leave", _close_dialog)
 		return
 	c.spirit_stones -= 3
-	_text("You buy a jar of wine (3 stones) and listen.", 21, Color(0.35, 0.3, 0.25))
+	_text("You buy a jar of wine (3 stones) and listen.", 21, Color(0.24, 0.18, 0.13))
 	var heard := life.tavern_rumours()
 	if heard.is_empty():
 		_text("Nothing you haven't heard already.", 21)
@@ -811,8 +820,8 @@ func _open_journal() -> void:
 	if World.tide_active(life):
 		_text("Now: the Baishou Beast Tide floods the Qinghe border.", 21, Color(0.5, 0.25, 0.05))
 	_text("Missions", 28)
-	_text("No missions yet. (Sect mission boards and the Wanbao bounty board arrive in M1b.2.)", 20, Color(0.35, 0.3, 0.25))
-	_text("Your Chronicle is in the character screen (C).", 19, Color(0.35, 0.3, 0.25))
+	_text("No missions yet. (Sect mission boards and the Wanbao bounty board arrive in M1b.2.)", 20, Color(0.24, 0.18, 0.13))
+	_text("Your Chronicle is in the character screen (C).", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 
 ## Your life as a short chronicle: the log's milestones, grouped by year of age.
@@ -853,17 +862,31 @@ func _open_settings() -> void:
 		GameSettings.adult_asked = true
 		GameSettings.save()
 		_open_settings())
-	_text("Adult scenes involve adults only, with consent, and you can always decline. With 18+ off they are skipped.", 18, Color(0.35, 0.3, 0.25))
+	_text("Adult scenes involve adults only, with consent, and you can always decline. With 18+ off they are skipped.", 18, Color(0.24, 0.18, 0.13))
 	var dens := ["calm", "normal", "eventful"]
 	_btn("Event density: %s" % GameSettings.event_density.capitalize(), func():
 		GameSettings.event_density = dens[(dens.find(GameSettings.event_density) + 1) % 3]
 		GameSettings.save()
 		_open_settings())
-	_text("Calm ×0.6 · Normal ×1 · Eventful ×1.5 events.", 18, Color(0.35, 0.3, 0.25))
+	_text("Calm ×0.6 · Normal ×1 · Eventful ×1.5 events.", 18, Color(0.24, 0.18, 0.13))
 	_btn("Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off"), func():
 		GameSettings.screen_shake = not GameSettings.screen_shake
 		GameSettings.save()
 		_open_settings())
+	# M1b.2b (your note 1): text size
+	var sizes := [1.0, 1.2, 1.4]
+	_btn("Text size: %d%%" % roundi(GameSettings.text_scale * 100.0), func():
+		var i := sizes.find(snappedf(GameSettings.text_scale, 0.1))
+		GameSettings.text_scale = sizes[(i + 1) % sizes.size()]
+		GameSettings.save()
+		UiTheme.rebuild(get_tree())
+		get_tree().reload_current_scene())
+	var disp := Ui.dropdown(Ui.DISPLAY_MODES, Ui.current_display_mode(), func(i): Ui.set_display_mode(i), 360)
+	var drow := HBoxContainer.new()
+	drow.add_theme_constant_override("separation", 12)
+	drow.add_child(Ui.label("Display:", 22))
+	drow.add_child(disp)
+	dialog_box.add_child(drow)
 	_btn("Close", _close_dialog)
 
 func _open_character(start := "Overview") -> void:
@@ -926,7 +949,7 @@ func _open_stats() -> void:
 		if el.has(k): fx.append(k.replace("_", " "))
 	_text("Element %s on hit: %s." % [el.name, ", ".join(fx) if fx.size() > 0 else "none (pure qi)"])
 	_text("Movement 330 · Dash stamina 3 (+0.9/s) · Realm tier %.2f — your shots grow and hit harder against lower realms, and weaker against higher ones." % n.tier)
-	_text("These numbers rise with every breakthrough (Qi Condensation 1 → 15 → Foundation).", 19, Color(0.35, 0.3, 0.25))
+	_text("These numbers rise with every breakthrough (Qi Condensation 1 → 15 → Foundation).", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 
 func _open_art() -> void:

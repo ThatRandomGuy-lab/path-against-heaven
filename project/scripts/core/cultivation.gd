@@ -81,7 +81,7 @@ const SECT_OF := {"genius": "Xuanji Sect", "demonic": "Xuesha Sect"}   # discipl
 const MATERIAL_PRICES := {"Spirit Wolf Pelt": 6, "Iron Tusk": 8, "Spirit Ape Hide": 10, "Venom Sac": 12, "Thunder Feather": 14}
 const PASSIVE_RATE := 0.4
 const ROAD_RATE := 0.2      # M1b: passive cultivation on the road and away from your caves (your call)
-const PITY_STEP := 0.2      # minor breakthrough: chance added per failed attempt in a row (M1b.1: +20%)
+const PITY_STEP := 0.25     # minor breakthrough: chance added per failed attempt in a row (M1b.2b: +25%, your note 12)
 
 # ---------------------------------------------------------------- roots (M1b.2: see Talents)
 static func root_factor(root: Dictionary) -> float:

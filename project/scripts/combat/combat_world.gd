@@ -331,7 +331,7 @@ func _build_ground(opts: Dictionary) -> void:
 	clear.append(Vector2(500, 1500) * S)
 	clear.append(lair)
 	_ground_props(clear)
-	_scatter_decals(56, 17, [])
+	_scatter_decals(26, 7, [])
 	# packs: each spot rolls a beast type from the population mix (Baishou: mostly wolves, some boars and birds)
 	var total := 0
 	for e in g.pop:
@@ -377,20 +377,22 @@ func _ground_props(clear_zones: Array) -> void:
 		for xx in [rng.randf_range(60, 170), rng.randf_range(W - 170, W - 60)]:
 			add_prop(big[rng.randi_range(0, big.size() - 1)], Vector2(xx, y + rng.randf_range(-80, 80)))
 		y += rng.randf_range(440, 600)
-	for c in [Vector2(0.19, 0.21), Vector2(0.3, 0.84), Vector2(0.79, 0.8)]:
-		for k in 2:
-			add_prop(big[rng.randi_range(0, big.size() - 1)], Vector2(c.x * W, c.y * H) + Vector2(rng.randf_range(-150, 150), rng.randf_range(-70, 70)))
+	# M1b.2b (your note 11): props frame the edges; the middle stays open. Two corner landmarks instead of three
+	# inner clusters, two mid rocks well away from the fight, one decal.
+	for c in [Vector2(0.1, 0.16), Vector2(0.9, 0.86)]:
+		add_prop(big[rng.randi_range(0, big.size() - 1)], Vector2(c.x * W, c.y * H) + Vector2(rng.randf_range(-60, 60), rng.randf_range(-30, 30)))
 	var placed := 0
 	var tries := 0
-	while placed < 5 and tries < 400:
+	while placed < 2 and tries < 400:
 		tries += 1
-		var p := Vector2(rng.randf_range(400, W - 400), rng.randf_range(400, H - 400))
-		if clear_zones.any(func(z): return z.distance_to(p) < 380):
-			continue
+		var p := Vector2(rng.randf_range(260, W - 260), rng.randf_range(260, H - 260))
+		var edge := minf(minf(p.x, W - p.x) / W, minf(p.y, H - p.y) / H)
+		if edge > 0.2 or clear_zones.any(func(z): return z.distance_to(p) < 520):
+			continue   # only near the edges, never in a fight zone
 		add_prop(mid[rng.randi_range(0, mid.size() - 1)], p)
 		placed += 1
-	for k in (3 if not decal.is_empty() else 0):
-		var p2 := Vector2(rng.randf_range(400, W - 400), rng.randf_range(400, H - 400))
+	for k in (1 if not decal.is_empty() else 0):
+		var p2 := Vector2(rng.randf_range(300, W - 300), rng.randf_range(260, 420) if rng.randf() < 0.5 else rng.randf_range(H - 420, H - 260))
 		add_prop(decal[rng.randi_range(0, decal.size() - 1)], p2)
 
 func _build_map(opts: Dictionary) -> void:
@@ -427,7 +429,7 @@ func _build_map(opts: Dictionary) -> void:
 		add_prop(_rock(), p)
 		placed += 1
 	add_prop("shrine", Vector2(3600, 520))
-	_scatter_decals(110, 34, [])
+	_scatter_decals(50, 14, [])
 	for p in [Vector2(1500, 1000), Vector2(1700, 1150), Vector2(1450, 1200)]:
 		spawn_enemy("wolf", p, 0)
 	spawn_enemy("wolf_alpha", Vector2(1750, 950), 0)
@@ -454,7 +456,7 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
 		var a := TAU * i / 6.0 + 0.5
 		var kind := ("bamboo" if i % 2 == 0 else _tree()) if foe == "rival" else _rock()
 		add_prop(kind, arena_center + Vector2(cos(a) * 980, sin(a) * 690))
-	_scatter_decals(28, 12, [[arena_center, arena_radius * 0.45]])
+	_scatter_decals(14, 5, [[arena_center, arena_radius * 0.55]])
 	_make_hero(arena_center + Vector2(-420, 0), opts)
 	if foe == "rival":
 		var r := spawn_enemy("rival", arena_center + Vector2(420, 0), 0)
@@ -712,7 +714,7 @@ func _build_encounter(opts: Dictionary) -> void:
 	ground_id = look_id   # props of the region
 	_ground_props([arena_center, arena_center + Vector2(-500, 0), arena_center + Vector2(450, 0)])
 	ground_id = save_gid
-	_scatter_decals(30, 12, [[arena_center, arena_radius * 0.5]])
+	_scatter_decals(14, 5, [[arena_center, arena_radius * 0.6]])
 	_make_hero(arena_center + Vector2(-500, 0), opts)
 	var list: Array = opts.get("enemies", [])
 	var i := 0
@@ -724,6 +726,7 @@ func _build_encounter(opts: Dictionary) -> void:
 			# M1b.2: demonic cultivators and puppets are impure (Light deals +30%)
 			a.impure = String(opts.get("region", "")) == "xuezhao" or String(opts.get("encounter", "")) == "puppets" or String(e[0]).contains("puppet")
 			if a.kind == "human":
+				_relabel_by_player(a, String(e[0]), opts)
 				_npc_talents(a)
 			i += 1
 
@@ -1188,6 +1191,26 @@ func focus_target():
 		return last_target
 	var t = nearest_target(player.aim, 0, 500.0)
 	return t if t else nearest_target(player.position, 0, 1200.0)
+
+## M1b.2b (your note 9): event and ambush foes take their realm from yours (within the region's range),
+## never a fixed "Foundation Establishment 1" in front of a Qi Condensation 3 player.
+const FOE_OFFSET := {"rogue": [-1, 1], "caster": [0, 2], "rival": [0, 2], "puppet": [-1, 1]}
+func _relabel_by_player(a: Actor, type: String, opts: Dictionary) -> void:
+	var prl: Array = opts.get("player_rl", [])
+	if prl.size() < 2:
+		return
+	var pr := int(prl[0])
+	var pl := int(prl[1])
+	var off: Array = FOE_OFFSET.get(type, [-1, 1])
+	var band: Array = opts.get("band", [1, 15])
+	if pr <= 1:
+		var lay := clampi(pl + rng.randi_range(int(off[0]), int(off[1])), maxi(1, int(band[0]) - 2), mini(15, int(band[1]) + 2))
+		a.realm_name = Cultivation.realm_label(1, lay)
+		a.realm_tier = float(Cultivation.combat_stats(1, lay).tier)
+	else:
+		var st := clampi(pl + rng.randi_range(int(off[0]), int(off[1])), 0, 3)
+		a.realm_name = Cultivation.realm_label(pr, st)
+		a.realm_tier = float(Cultivation.combat_stats(pr, st).tier)
 
 ## M1b.2: a human foe's root, physique, bone and divine sense (read by inspection; plundered in 2b).
 func _npc_talents(a: Actor) -> void:

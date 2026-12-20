@@ -18,7 +18,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	var dim := ColorRect.new()
+	var dim: ColorRect = Ui.fill(ColorRect.new())
 	dim.color = Color(0, 0, 0, 0.6)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -105,7 +105,7 @@ func _b(t: String, cb: Callable, parent: Node = null) -> Button:
 	var b := Ui.button(t, cb)
 	b.toggle_mode = false
 	b.custom_minimum_size = Vector2(0, 50)
-	b.add_theme_font_size_override("font_size", 19)
+	b.add_theme_font_size_override("font_size", Ui.fs(19))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	(parent if parent else box).add_child(b)
 	return b
@@ -147,10 +147,28 @@ func _overview() -> void:
 		var g := c.foundation
 		_t("%s Foundation (quality %d): power and HP ×%.2f · cultivation ×%.2f · breakthroughs %+d%% · lifespan ×%.2f" % [
 			Cultivation.FOUNDATION[g], roundi(c.foundation_score), Cultivation.FOUNDATION_POWER[g], Cultivation.FOUNDATION_SPEED[g],
-			roundi(Cultivation.FOUNDATION_BT[g] * 100), Cultivation.FOUNDATION_LIFE[g]], 21, Color(0.3, 0.2, 0.45))
+			roundi(Cultivation.FOUNDATION_BT[g] * 100), Cultivation.FOUNDATION_LIFE[g]], 21, Color(0.24, 0.13, 0.38))
 	elif c.realm == 1:
 		var fc := life.foundation_forecast()
-		_t("If you built your Foundation now: %s (quality %d before fate: %s)." % [Cultivation.FOUNDATION[Cultivation.foundation_grade(fc.score)], roundi(fc.score), fc.text], 20, Color(0.3, 0.2, 0.45))
+		_t("If you built your Foundation now: %s (quality %d before fate: %s)." % [Cultivation.FOUNDATION[Cultivation.foundation_grade(fc.score)], roundi(fc.score), fc.text], 20, Color(0.24, 0.13, 0.38))
+	# M1b.2b (your note 5): the basic combat numbers on the Overview
+	var hs: Dictionary = life.fight_opts("hunt").hero_stats
+	var gt := Gear.totals(c.equipped)
+	var grid0 := GridContainer.new()
+	grid0.columns = 5
+	grid0.add_theme_constant_override("h_separation", 26)
+	grid0.add_theme_constant_override("v_separation", 2)
+	box.add_child(grid0)
+	var spec := Arts.basic_spec(c.form, c.element(), {"affixes": [], "mastery": 5}, float(hs.power))
+	for pair in [["Attack", "×%.2f (%d / hit)" % [float(hs.power), roundi(float(spec.dmg))]], ["HP", "%d" % roundi(float(hs.hp))],
+			["Qi", "%d (+%.1f/s)" % [roundi(100.0 * float(hs.get("qi_max", 1.0))), 7.0 * (1.0 + float(hs.qi_regen))]],
+			["Defence", "−%d%% damage taken" % roundi(float(hs.dr) * 100.0)], ["Crit", "%d%% · ×%.1f" % [roundi(float(hs.crit) * 100.0), 1.0 + float(hs.get("crit_dmg", 0.8))]],
+			["Move", "%d" % roundi(330.0 * (1.0 + float(gt.move)))], ["Divine Sense", "×%.2f pool" % float(hs.get("ds_max", 1.0))],
+			["Flying swords", "%d" % int(hs.get("swords", 3))], ["Soul attack", "×%.2f" % float(hs.get("soul", 1.0))], ["Realm tier", "%.2f" % float(hs.tier)]]:
+		var cell := VBoxContainer.new()
+		cell.add_child(Ui.label(pair[0], 17, Color(0.3, 0.14, 0.08)))
+		cell.add_child(Ui.label(pair[1], 21))
+		grid0.add_child(cell)
 	_t("Root: %s" % Talents.root_name(c.root))
 	_t("Age %.1f of %d (%d years left)%s" % [c.age_years(), roundi(c.lifespan()), floori(c.years_left()), " · declining with age" if c.declining() else ""])
 	# M1b.2: the nine attributes
@@ -171,11 +189,11 @@ func _overview() -> void:
 		var val := Ui.label(Attributes.fortune_word(v) if k == "fortune" else "%d  %s%s" % [roundi(v), Attributes.grade(v), "  (+%d talents/gear)" % roundi(v - base) if absf(v - base) >= 1.0 else ""], 21)
 		val.custom_minimum_size = Vector2(330, 0)
 		grid.add_child(val)
-		var ds := Ui.label(Attributes.DESC[k], 16, Color(0.4, 0.32, 0.24))
+		var ds := Ui.label(Attributes.DESC[k], 16, Color(0.25, 0.18, 0.12))
 		ds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ds.custom_minimum_size = Vector2(560, 0)
 		grid.add_child(ds)
-	_t("Training and pills stop at %d in this realm (events and talents can go beyond). Heart demon at your next major breakthrough ×%.2f." % [roundi(Attributes.soft_cap(c.realm)), life.heart_demon_mult()], 19, Color(0.35, 0.3, 0.25))
+	_t("Training and pills stop at %d in this realm (events and talents can go beyond). Heart demon at your next major breakthrough ×%.2f." % [roundi(Attributes.soft_cap(c.realm)), life.heart_demon_mult()], 19, Color(0.24, 0.18, 0.13))
 	_h("Standing")
 	_t("Karma %+d · Heaven's attention %d · Impurity %d%s · Infamy %d" % [roundi(c.karma), roundi(c.heaven_attention), roundi(c.impurity),
 		" (breakthroughs −%d%%)" % roundi(0.3 * c.impurity) if c.impurity >= 1.0 else "", roundi(c.infamy)])
@@ -200,7 +218,7 @@ func _talents() -> void:
 		_t("%-10s %s%s  %d" % [Talents.el_name(b[0]), "■".repeat(n / 10), "□".repeat(10 - n / 10), n], 22, Color(Arts.ELEMENTS[b[0]].col).darkened(0.6) if Arts.ELEMENTS.has(b[0]) else Color.BLACK)
 	var fused: Array = c.root.get("fused", [])
 	if not fused.is_empty():
-		_t("Mutated from %s. It counts as its parents for matching arts, at half the bonus." % " + ".join(fused.map(func(x): return Talents.el_name(x))), 19, Color(0.35, 0.3, 0.25))
+		_t("Mutated from %s. It counts as its parents for matching arts, at half the bonus." % " + ".join(fused.map(func(x): return Talents.el_name(x))), 19, Color(0.24, 0.18, 0.13))
 	_t("Seclusion speed from the root ×%.2f · you fight with %s · matching arts +%d%%, others −10%%." % [Talents.root_factor(c.root), Talents.el_name(c.element()),
 		roundi((Talents.match_mult(c.root, c.element()) - 1.0) * 100.0)], 20)
 	var keys := {"physique": "V", "bone": "B", "eye": "N"}
@@ -209,10 +227,10 @@ func _talents() -> void:
 		var t: Dictionary = pair[1]
 		_h(Talents.KIND_NAME[kind])
 		if t.is_empty() or String(t.get("id", "")) == "":
-			_t("None. Bloodline treasures, events, the black seed or plunder may change that.", 20, Color(0.35, 0.3, 0.25))
+			_t("None. Bloodline treasures, events, the black seed or plunder may change that.", 20, Color(0.24, 0.18, 0.13))
 			continue
 		if t.get("hidden", false):
-			_t("??? Something sleeps in you that the sect's testers missed. It wakes at Foundation.", 20, Color(0.3, 0.2, 0.45))
+			_t("??? Something sleeps in you that the sect's testers missed. It wakes at Foundation.", 20, Color(0.24, 0.13, 0.38))
 			continue
 		var d := Talents.data(kind, String(t.id))
 		var st := int(t.get("stage", 0))
@@ -231,11 +249,11 @@ func _talents() -> void:
 		var sk := Arts.tech(String(d.get("skill", "")))
 		if not sk.is_empty():
 			var how := "passive" if sk.kind == "passive" else "key %s, cooldown %ds" % [keys[kind], roundi(float(sk.cd))]
-			_t("Awakened skill: %s (%s) — %s" % [sk.name, how, "unlocked, level %d" % (st + int(d.get("skill_bonus", 0))) if st >= 1 else "wakes at Foundation"], 20, Color(0.25, 0.2, 0.4) if st >= 1 else Color(0.45, 0.4, 0.35))
+			_t("Awakened skill: %s (%s) — %s" % [sk.name, how, "unlocked, level %d" % (st + int(d.get("skill_bonus", 0))) if st >= 1 else "wakes at Foundation"], 20, Color(0.25, 0.2, 0.4) if st >= 1 else Color(0.28, 0.22, 0.17))
 		if d.tier == "cursed":
 			_t("The curse: " + String(d.txt[1]), 20, Color(0.55, 0.1, 0.3))
 		elif d.txt.size() > 1:
-			_t("Great Perfection / Ultimate: " + String(d.txt[1]), 19, Color(0.35, 0.3, 0.25))
+			_t("Great Perfection / Ultimate: " + String(d.txt[1]), 19, Color(0.24, 0.18, 0.13))
 		if kind == "bone" and String(t.id) == "supreme_bone":
 			_t("Your Supreme Technique: Supreme %s." % String(t.get("variant", "palm")).capitalize(), 19)
 
@@ -254,7 +272,7 @@ func _combat() -> void:
 	if c.injury_days > 0.0: parts.append("injured −15% power")
 	if c.declining(): parts.append("old age −10%")
 	if not parts.is_empty():
-		_t("From: " + ", ".join(parts), 19, Color(0.35, 0.3, 0.25))
+		_t("From: " + ", ".join(parts), 19, Color(0.24, 0.18, 0.13))
 	_t("Qi %d (+%.1f/s) · damage taken −%d%% · crit %d%% (×%.1f) · movement %d" % [roundi(100.0 * float(hs.get("qi_max", 1.0))), 7.0 * (1.0 + float(hs.qi_regen)),
 		roundi(float(hs.dr) * 100), roundi(float(hs.crit) * 100), 1.0 + float(hs.get("crit_dmg", 0.8)), roundi(330.0 * (1.0 + float(gt.move)))])
 	_t("Technique qi cost ×%.2f · cooldowns ×%.2f · divine sense pool ×%.2f · soul attacks ×%.2f · flying swords %d%s" % [float(hs.get("qi_cost", 1.0)),
@@ -272,7 +290,7 @@ func _combat() -> void:
 			"poison_stack", "ground_burn", "pull", "confuse", "blind", "vs_impure", "cleanse", "pierce_def", "time_slow", "chaos"]:
 		if el.has(k): fx.append(k.replace("_", " "))
 	_t("Element %s on hit: %s." % [el.name, ", ".join(fx) if fx.size() > 0 else "none (pure qi)"])
-	_t("Dash stamina 3 (+0.9/s). Your shots hit harder against lower realms and weaker against higher ones.", 19, Color(0.35, 0.3, 0.25))
+	_t("Dash stamina 3 (+0.9/s). Your shots hit harder against lower realms and weaker against higher ones.", 19, Color(0.24, 0.18, 0.13))
 
 func _equipment() -> void:
 	_h("Equipped")
@@ -323,7 +341,7 @@ func _arts() -> void:
 			life.autosave()
 			_show("Arts"))
 		b.disabled = f == c.form
-	_t("The full arts collection, mastery and loadouts arrive in a later block.", 19, Color(0.35, 0.3, 0.25))
+	_t("The full arts collection, mastery and loadouts arrive in a later block.", 19, Color(0.24, 0.18, 0.13))
 
 func _items() -> void:
 	_h("Pills and items")

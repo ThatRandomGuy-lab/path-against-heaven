@@ -24,7 +24,7 @@ func _initialize() -> void:
 	lp.c.layer = 8
 	var ch0 := Cultivation.minor_chance(lp.c)
 	lp.c.flags["bt_fails"] = 1
-	check(is_equal_approx(Cultivation.minor_chance(lp.c), ch0 + 0.2), "a failed breakthrough adds +20%")
+	check(is_equal_approx(Cultivation.minor_chance(lp.c), ch0 + 0.25), "a failed breakthrough adds +25%")
 	# foundation quality: a rushed, injured, unsettled breakthrough vs a prepared one
 	var bad := mk("mortal", 2)
 	peak(bad)

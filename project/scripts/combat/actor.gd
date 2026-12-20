@@ -898,7 +898,7 @@ func _draw() -> void:
 		draw_rect(Rect2(-bw / 2 - 2, top - 1, bw + 4, 9), Color(0, 0, 0, 0.7))
 		draw_rect(Rect2(-bw / 2, top + 1, bw * clampf(hp / max_hp, 0, 1), 5), Color(0.9, 0.22, 0.18) if kind != "boss" else Color(0.95, 0.35, 0.1))
 		if kind != "swarm" and realm_name != "":
-			var rn := realm_name.replace("Qi Condensation", "QC").replace("Foundation", "FE").replace(" · Beast King", " · King")
+			var rn := realm_name.replace("Qi Condensation", "QC").replace("Foundation Establishment", "FE").replace("Foundation", "FE").replace("Core Formation", "CF").replace(" · Beast King", " · King")
 			var f := ThemeDB.fallback_font
 			var tw := f.get_string_size(rn, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
 			draw_rect(Rect2(-tw / 2 - 5, top - 20, tw + 10, 16), Color(0.45, 0.08, 0.06, 0.85) if kind == "boss" else Color(0.05, 0.05, 0.06, 0.7))

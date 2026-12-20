@@ -6,12 +6,17 @@ extends RefCounted
 static func parchment() -> StyleBox:
 	return UiTheme.panel()
 
+## M1b.2b (your note 1): every font size goes through the Text size setting (default 120%).
+static func fs(size: float) -> int:
+	GameSettings.load_once()
+	return int(round(size * GameSettings.text_scale))
+
 ## Text label; 28 px and up are headings in the brush font.
 static func label(t: String, size := 24, col := Color(0.15, 0.1, 0.08)) -> Label:
 	var l := Label.new()
 	l.text = t
 	# EB Garamond runs small: body text is set ~10% larger than the requested size
-	l.add_theme_font_size_override("font_size", size if size >= 28 else int(round(size * 1.1)))
+	l.add_theme_font_size_override("font_size", fs(size) if size >= 28 else fs(size * 1.1))
 	l.add_theme_color_override("font_color", col)
 	if size >= 28:
 		l.add_theme_font_override("font", UiTheme.brush_font())
@@ -24,7 +29,7 @@ static func button(t: String, cb: Callable, on := false) -> Button:
 	b.button_pressed = on
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(0, 50)
-	b.add_theme_font_size_override("font_size", 21)
+	b.add_theme_font_size_override("font_size", fs(21))
 	b.pressed.connect(cb)
 	return b
 
@@ -37,8 +42,8 @@ static func dropdown(items: Array, selected: int, cb: Callable, width := 300) ->
 		o.add_item(str(it))
 	o.selected = selected
 	o.custom_minimum_size = Vector2(width, 54)
-	o.add_theme_font_size_override("font_size", 22)
-	o.get_popup().add_theme_font_size_override("font_size", 22)
+	o.add_theme_font_size_override("font_size", fs(22))
+	o.get_popup().add_theme_font_size_override("font_size", fs(22))
 	o.focus_mode = Control.FOCUS_NONE
 	o.item_selected.connect(cb)
 	return o
@@ -72,28 +77,21 @@ static func set_display_mode(i: int) -> void:
 static func minimize() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MINIMIZED)
 
-## Row of window controls: Display dropdown + Minimize + Quit
+## Row of window controls: Display dropdown + Quit (main menu and pause menu only; your note 8)
 static func window_row(tree: SceneTree, label_col := Color(0.92, 0.92, 0.9)) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 12)
 	var l := Label.new()
 	l.text = "Display:"
-	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_font_size_override("font_size", fs(22))
 	l.add_theme_color_override("font_color", label_col)
 	row.add_child(l)
 	row.add_child(dropdown(DISPLAY_MODES, current_display_mode(), func(i): set_display_mode(i), 280))
-	var mn := Button.new()
-	mn.text = "Minimize"
-	mn.custom_minimum_size = Vector2(160, 54)
-	mn.add_theme_font_size_override("font_size", 22)
-	mn.focus_mode = Control.FOCUS_NONE
-	mn.pressed.connect(minimize)
-	row.add_child(mn)
 	var q := Button.new()
 	q.text = "Quit game"
 	q.custom_minimum_size = Vector2(160, 54)
-	q.add_theme_font_size_override("font_size", 22)
+	q.add_theme_font_size_override("font_size", fs(22))
 	q.focus_mode = Control.FOCUS_NONE
 	q.pressed.connect(func(): tree.quit())
 	row.add_child(q)
@@ -115,3 +113,36 @@ static func with_icon(b: Button, id: String) -> Button:
 		b.expand_icon = true
 		b.add_theme_constant_override("icon_max_width", 44)
 	return b
+
+## ---- M1b.2b (your note 2): wide and tall screens ----
+## The project stretches with aspect "expand". Each screen keeps its 1920×1080 layout centred; any Control marked
+## with the meta "fill" (backgrounds, dimming layers) is stretched over the whole window.
+const STAGE := Vector2(1920, 1080)
+
+static func fill(c: Control) -> Control:
+	c.set_meta("fill", true)
+	return c
+
+static func fit_stage(root: Control) -> void:
+	var apply := func():
+		if not is_instance_valid(root) or not root.is_inside_tree():
+			return
+		var v := root.get_viewport_rect().size
+		var off := Vector2(maxf(0.0, (v.x - STAGE.x) / 2.0), maxf(0.0, (v.y - STAGE.y) / 2.0))
+		root.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		root.position = off
+		root.size = STAGE
+		_fill_all(root, v)
+	apply.call()
+	if not root.has_meta("stage_hooked"):
+		root.set_meta("stage_hooked", true)
+		root.get_viewport().size_changed.connect(apply)
+		root.child_entered_tree.connect(func(_n): apply.call_deferred())
+
+static func _fill_all(n: Node, v: Vector2) -> void:
+	for ch in n.get_children():
+		if ch is Control and ch.has_meta("fill"):
+			ch.set_anchors_preset(Control.PRESET_TOP_LEFT)
+			ch.global_position = Vector2.ZERO
+			ch.size = v
+		_fill_all(ch, v)

@@ -802,7 +802,8 @@ func fight_opts(id: String) -> Dictionary:
 		scale = 1.0
 	var o := {"mode": f[1], "element": c.element(), "form": c.form, "companions": 0, "situational": "none",
 		"realm": cs.realm_key, "life": true, "fight": kind, "hero_stats": stats, "enemy_scale": scale,
-		"no_boss": bool(f[4]), "combat_items": c.combat_items.duplicate(), "manuals": c.manuals.duplicate(true)}
+		"no_boss": bool(f[4]), "combat_items": c.combat_items.duplicate(), "manuals": c.manuals.duplicate(true),
+		"player_rl": [c.realm, c.layer]}
 	if kind == "event":
 		var enc_id: String = id.split(":")[1] if id.contains(":") else "rogue_toll"
 		var enc: Dictionary = CombatWorld.ENCOUNTERS.get(enc_id, {})

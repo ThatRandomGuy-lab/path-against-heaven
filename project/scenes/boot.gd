@@ -10,19 +10,19 @@ const MODES := [["map", "Hunt: Baishou Forest (Silvermane Wolf King)"], ["duel_r
 
 func _ready() -> void:
 	Controls.ensure()
-	var bg := ColorRect.new()
+	var bg: ColorRect = Ui.fill(ColorRect.new())
 	bg.color = Color(0.1, 0.1, 0.12)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	# M1b.1b: painted title screen
-	var art := TextureRect.new()
+	var art: TextureRect = Ui.fill(TextureRect.new())
 	if ResourceLoader.exists("res://art/ui/title_bg.jpg"):
 		art.texture = load("res://art/ui/title_bg.jpg")
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(art)
-	var shade := ColorRect.new()
+	var shade: ColorRect = Ui.fill(ColorRect.new())
 	shade.color = Color(0, 0, 0, 0.35)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
@@ -35,7 +35,7 @@ func _ready() -> void:
 	title.text = "逆天之路  Path Against Heaven"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_override("font", UiTheme.brush_font())
-	title.add_theme_font_size_override("font_size", 96)
+	title.add_theme_font_size_override("font_size", Ui.fs(96))
 	title.add_theme_color_override("font_color", Color(1, 0.93, 0.78))
 	title.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02, 0.9))
 	title.add_theme_constant_override("outline_size", 14)
@@ -43,7 +43,7 @@ func _ready() -> void:
 	var sub := Label.new()
 	sub.text = "M1b.1 · greybox build"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.add_theme_font_size_override("font_size", 24)
+	sub.add_theme_font_size_override("font_size", Ui.fs(24))
 	sub.add_theme_color_override("font_color", Color(0.95, 0.9, 0.8))
 	sub.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	sub.add_theme_constant_override("outline_size", 6)
@@ -58,7 +58,7 @@ func _ready() -> void:
 		var lb := Button.new()
 		lb.text = spec[0]
 		lb.custom_minimum_size = Vector2(300, 72)
-		lb.add_theme_font_size_override("font_size", 30)
+		lb.add_theme_font_size_override("font_size", Ui.fs(30))
 		lb.pressed.connect(spec[1])
 		life_row.add_child(lb)
 		if spec[0] == "Continue":
@@ -101,37 +101,38 @@ func _ready() -> void:
 	var start := Button.new()
 	start.text = "Start battle"
 	start.custom_minimum_size = Vector2(420, 72)
-	start.add_theme_font_size_override("font_size", 30)
+	start.add_theme_font_size_override("font_size", Ui.fs(30))
 	start.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	start.pressed.connect(_start)
 	sand_box.add_child(start)
 	var bench := Button.new()
 	bench.text = "World-sim benchmark"
 	bench.custom_minimum_size = Vector2(420, 52)
-	bench.add_theme_font_size_override("font_size", 22)
+	bench.add_theme_font_size_override("font_size", Ui.fs(22))
 	bench.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bench.pressed.connect(_bench)
 	sand_box.add_child(bench)
 	box.add_child(Ui.window_row(get_tree()))
 	out = Label.new()
 	out.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	out.add_theme_font_size_override("font_size", 24)
+	out.add_theme_font_size_override("font_size", Ui.fs(24))
 	box.add_child(out)
 	var help := Label.new()
 	help.text = "WASD move · mouse aim · LMB basic art · RMB/Q/E techniques · R divine art · F mystical ability · Space movement · Shift ward\n1-5 quick items · Tab swap loadout · T auto-battle · X (hold) run · F1/F2/F3 companion commands · G take over · L loadout · Esc pause menu"
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	help.add_theme_font_size_override("font_size", 19)
+	help.add_theme_font_size_override("font_size", Ui.fs(19))
 	help.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))
 	help.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	help.add_theme_constant_override("outline_size", 5)
 	box.add_child(help)
 	GameSettings.load_once()
+	Ui.fit_stage(self)
 	if not GameSettings.adult_asked:
 		_adult_prompt()
 
 ## M1b: asked once on first launch (Phase 7 §8). Adult content stays off unless the player opts in.
 func _adult_prompt() -> void:
-	var dim := ColorRect.new()
+	var dim: ColorRect = Ui.fill(ColorRect.new())
 	dim.color = Color(0, 0, 0, 0.75)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
@@ -163,7 +164,7 @@ func _adult_prompt() -> void:
 func _row(grid: GridContainer, label: String, items: Array, sel: int, cb: Callable) -> void:
 	var l := Label.new()
 	l.text = label
-	l.add_theme_font_size_override("font_size", 24)
+	l.add_theme_font_size_override("font_size", Ui.fs(24))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	l.custom_minimum_size = Vector2(380, 0)
 	grid.add_child(l)

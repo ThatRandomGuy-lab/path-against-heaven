@@ -32,18 +32,18 @@ var info: Label
 func _ready() -> void:
 	rng.randomize()
 	Controls.ensure()
-	var bg := ColorRect.new()
+	var bg: ColorRect = Ui.fill(ColorRect.new())
 	bg.color = Color(0.1, 0.1, 0.12)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	if ResourceLoader.exists("res://art/ui/create_bg.jpg"):
-		var art := TextureRect.new()
+		var art: TextureRect = Ui.fill(TextureRect.new())
 		art.texture = load("res://art/ui/create_bg.jpg")
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		add_child(art)
-		var shade := ColorRect.new()
+		var shade: ColorRect = Ui.fill(ColorRect.new())
 		shade.color = Color(0, 0, 0, 0.3)
 		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		add_child(shade)
@@ -64,7 +64,7 @@ func _ready() -> void:
 	name_edit = LineEdit.new()
 	name_edit.text = "Lin Mo"
 	name_edit.max_length = 24
-	name_edit.add_theme_font_size_override("font_size", 24)
+	name_edit.add_theme_font_size_override("font_size", Ui.fs(24))
 	lb.add_child(name_edit)
 	lb.add_child(Ui.label("Gender", 24))
 	lb.add_child(Ui.dropdown(["Male", "Female"], 0, func(i):
@@ -72,7 +72,7 @@ func _ready() -> void:
 		if i == 1 and name_edit.text == "Lin Mo": name_edit.text = "Lin Xue"
 		elif i == 0 and name_edit.text == "Lin Xue": name_edit.text = "Lin Mo", 410))
 	lb.add_child(Ui.label("Difficulty", 24))
-	var dl := Ui.label("Mortal: soft lifespan, gentler tribulations · Cultivator: hard lifespan · Heaven-Defier: permanent death, one ironman save", 15, Color(0.3, 0.25, 0.2))
+	var dl := Ui.label("Mortal: soft lifespan, gentler tribulations · Cultivator: hard lifespan · Heaven-Defier: permanent death, one ironman save", 15, Color(0.22, 0.16, 0.12))
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dl.custom_minimum_size = Vector2(410, 0)
 	lb.add_child(dl)
@@ -106,14 +106,14 @@ func _ready() -> void:
 	attr_label.fit_content = true
 	attr_label.scroll_active = false
 	attr_label.custom_minimum_size = Vector2(410, 0)
-	attr_label.add_theme_font_size_override("normal_font_size", 15)
+	attr_label.add_theme_font_size_override("normal_font_size", Ui.fs(15))
 	attr_label.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	lb.add_child(Ui.label("Birth attributes", 22))
 	lb.add_child(attr_label)
 	lb.add_theme_constant_override("separation", 6)
 	for ch in lb.get_children():
 		if ch is Label and (ch as Label).get_theme_font_size("font_size") >= 24:
-			(ch as Label).add_theme_font_size_override("font_size", 21)
+			(ch as Label).add_theme_font_size_override("font_size", Ui.fs(21))
 	# --- middle: origins
 	var mid := _panel(Vector2(550, 160), Vector2(480, 760))
 	var mb: VBoxContainer = mid.get_child(0)
@@ -127,7 +127,7 @@ func _ready() -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.custom_minimum_size = Vector2(420, 200)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", 20)
+		b.add_theme_font_size_override("font_size", Ui.fs(20))
 		b.pressed.connect(func(): _set_origin(o))
 		mb.add_child(b)
 		origin_btns[o] = b
@@ -173,7 +173,7 @@ func _ready() -> void:
 	choice_talent_box = HBoxContainer.new()
 	choice_talent_box.add_theme_constant_override("separation", 12)
 	rb.add_child(choice_talent_box)
-	info = Ui.label("", 17, Color(0.3, 0.25, 0.2))
+	info = Ui.label("", 17, Color(0.22, 0.16, 0.12))
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size = Vector2(760, 0)
 	rb.add_child(info)
@@ -181,18 +181,19 @@ func _ready() -> void:
 	var begin := Button.new()
 	begin.text = "Begin this life"
 	begin.custom_minimum_size = Vector2(420, 72)
-	begin.add_theme_font_size_override("font_size", 30)
+	begin.add_theme_font_size_override("font_size", Ui.fs(30))
 	begin.position = Vector2(1440, 960)
 	begin.pressed.connect(_begin)
 	add_child(begin)
 	var back := Button.new()
 	back.text = "Back"
 	back.custom_minimum_size = Vector2(200, 72)
-	back.add_theme_font_size_override("font_size", 26)
+	back.add_theme_font_size_override("font_size", Ui.fs(26))
 	back.position = Vector2(60, 960)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/boot.tscn"))
 	add_child(back)
 	_set_origin("mortal")
+	Ui.fit_stage(self)
 
 func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -210,7 +211,7 @@ func _small_btn(t: String, cb: Callable) -> Button:
 	var b := Ui.button(t, cb)
 	b.toggle_mode = false
 	b.custom_minimum_size = Vector2(0, 40)
-	b.add_theme_font_size_override("font_size", 18)
+	b.add_theme_font_size_override("font_size", Ui.fs(18))
 	return b
 
 func _set_origin(o: String) -> void:
@@ -308,7 +309,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 			cb.text = Talents.el_name(e)
 			cb.button_pressed = chosen.has(e)
 			cb.focus_mode = Control.FOCUS_NONE
-			cb.add_theme_font_size_override("font_size", 18)
+			cb.add_theme_font_size_override("font_size", Ui.fs(18))
 			cb.add_theme_color_override("font_color", Color(0.15, 0.1, 0.08))
 			cb.toggled.connect(func(on): _toggle(e, on))
 			choice_box.add_child(cb)
@@ -332,7 +333,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	var cells := []
 	for k in Attributes.LIST:
 		var v := float(attrs.get(k, 15.0)) + (5.0 if k == "fortune" and fate else 0.0)
-		var shown := Attributes.fortune_word(v) if k == "fortune" else "%d [color=#8a6a44]%s[/color]" % [roundi(v), Attributes.grade(v)]
+		var shown := Attributes.fortune_word(v) if k == "fortune" else "%d [color=#5e4426]%s[/color]" % [roundi(v), Attributes.grade(v)]
 		cells.append("[cell]%s [b]%s[/b]   [/cell]" % [Attributes.NAME[k].replace("Divine Sense", "Div. Sense").replace("Comprehension", "Compr."), shown])
 	attr_label.text = "[table=3]" + "".join(cells) + "[/table]"
 	var o: Dictionary = Cultivation.ORIGINS[origin]
@@ -441,12 +442,15 @@ class FateTablet extends Control:
 	var tex: Texture2D
 	var font: Font
 	var brush: Font
+	var emblem: Texture2D        # kept here: a texture loaded inside _draw is freed after it and draws white
 	func _ready() -> void:
 		tex = UiTheme.tex("fate_tablet")
 		font = UiTheme.body_font()
 		brush = UiTheme.brush_font()
 	func set_talent(d: Dictionary, flip: bool) -> void:
 		talent = d
+		var ip := "res://art/icons/talents/%s.png" % String(d.get("id", ""))
+		emblem = load(ip) if String(d.get("id", "")) != "" and ResourceLoader.exists(ip) else null
 		if flip:
 			t = 0.0
 		queue_redraw()
@@ -480,9 +484,8 @@ class FateTablet extends Control:
 			return
 		var d := Talents.data(kind, id)
 		var tc: Color = Talents.TIER_COL.get(d.tier, Color.WHITE)
-		var ip := "res://art/icons/talents/%s.png" % id
-		if ResourceLoader.exists(ip):   # the painted emblem in the tablet's top-right corner
-			draw_texture_rect(load(ip), Rect2(size.x - 78, 12, 64, 64), false)
+		if emblem:   # the painted emblem in the tablet's top-right corner
+			draw_texture_rect(emblem, Rect2(size.x - 78, 12, 64, 64), false)
 		draw_string(brush, Vector2(16, 76), String(d.cn), HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(d.col).lightened(0.25))
 		draw_string(font, Vector2(16, 104), String(d.name), HORIZONTAL_ALIGNMENT_LEFT, size.x - 24, 18, Color(1, 0.95, 0.85))
 		draw_rect(Rect2(16, 112, font.get_string_size(String(d.tier).capitalize(), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 12, 20), tc.lightened(0.1))
