@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-20 · **Overall:** ~62% (M1b built: world map, travel, places, caves, markets, 18 illustrated Ink events with the director, ambushes, Beast Tide, 18+ guard; awaiting your playtest; then M1b.2)
+**Last updated:** 2026-12-20 · **Overall:** ~62% (M1b playtested; M1b.1 polish pass designed, awaiting approval)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -91,8 +91,10 @@
 
 - 2026-12-20: M1b built (`DESIGN/M1b-report.md`): painted map (img2img over a layout sketch, 4 Buzz), 19 places, click-to-travel with 20% road passive, place hub with backdrops, seclude anywhere (open air ×3 risk), Quiet Rooms, per-town markets, peddler, sect training grounds, Ink event player + director (density setting, drought fix, repeat suppression, cooldowns, once-only), 18 illustrated events (WAI, 95 Buzz incl. rerolls), road ambush arena, Beast Tide + Spirit Spring world events, journal + Chronicle, 18+ first-launch prompt + toggle + age/consent guard (also: no adult events before the cultivator is 18). Ink build tool lints tags, conditions and the adult guard. Balance with travel: genius 25.8 / demonic 28.2 / mortal 60.3; 48–64 min per QC life.
 
+- 2026-12-20: M1b playtest (9 points): pity → +20%; foundation quality grades (cracked/flawed/standard/superior/perfect) from Dao heart & state, accumulated base, pills/items/place; affects power/HP, speed, later breakthroughs, lifespan; repair + rebuild; heart demon scaled by Dao heart + incense/Pure Heart Pill now; flying travel by treasure only; basic equipment now (character screen with equipment, stats, realm, manuals, companions); Chronicle moves to the character screen (milestones only), the tavern gives rumours/events; UI/HUD polish before the next phase: mix style (painted big screens, clean combat HUD), all screens, HUD extras (painted skill icons, minimap, enemy bars, battle log), Auto-battle button; art cap 1,000 Buzz ("don't skip on Buzz"). Draft: `DESIGN/12-m1b1-polish.md`.
+
 ## Open questions
-- M1b playtest feedback (then M1b.2: ruins, missions/bounties, Xuesha raids, ~10 events).
+- M1b.1 design (`DESIGN/12-m1b1-polish.md`) awaiting approval.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
