@@ -1,0 +1,766 @@
+{
+ "batch": "batch5b_talent_icons",
+ "buzz_cap": 800.0,
+ "jobs": [
+  {
+   "id": "TL-war_body",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93001,
+   "prompt": "game icon, symbolic emblem, an ancient bronze war drum wrapped in swirling orange battle qi, two crossed spears behind it, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-vajra",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93002,
+   "prompt": "game icon, symbolic emblem, a golden vajra thunderbolt emblem, diamond-hard, glowing with golden light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-medicine_king",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93003,
+   "prompt": "game icon, symbolic emblem, a glowing green spirit herb with jade leaves growing from a small bronze medicine cauldron, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-thunder_body",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93004,
+   "prompt": "game icon, symbolic emblem, a violet thunder seal sigil crackling with lightning arcs, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-tyrant",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93005,
+   "prompt": "game icon, symbolic emblem, a fierce crimson tiger head emblem made of red qi, cracked stone around it, raw power, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-immortal",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93006,
+   "prompt": "game icon, symbolic emblem, a pale celestial lotus of light floating on clouds, soft white-blue immortal glow, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-nine_yang",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93007,
+   "prompt": "game icon, symbolic emblem, a blazing golden-orange sun with nine flame rays, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-nine_yin",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93008,
+   "prompt": "game icon, symbolic emblem, a pale silver-blue crescent moon with nine icy rays and frost, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-sword_body",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93009,
+   "prompt": "game icon, symbolic emblem, a single upright glowing white sword surrounded by many thin lines of sword qi, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-fiend_body",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93010,
+   "prompt": "game icon, symbolic emblem, a dark crimson horned demonic sigil wreathed in black flame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-ethereal",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93011,
+   "prompt": "game icon, symbolic emblem, a translucent violet spirit butterfly made of soul light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-emperor",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93012,
+   "prompt": "game icon, symbolic emblem, a golden imperial crown emblem with a coiled dragon, radiating majestic golden light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-chaos_body",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93013,
+   "prompt": "game icon, symbolic emblem, a grey swirling chaos vortex with five colours tangled inside it, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-dao_embryo",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93014,
+   "prompt": "game icon, symbolic emblem, a glowing jade embryo of light inside a taiji yin-yang circle, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-severed_yin",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93015,
+   "prompt": "game icon, symbolic emblem, a frozen blue vein pattern cracking with ice, a dark cold aura, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-calamity_poison",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93016,
+   "prompt": "game icon, symbolic emblem, a dark green poison flower dripping venom inside a toxic purple haze, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-heaven_envied",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93017,
+   "prompt": "game icon, symbolic emblem, a golden heavenly eye in storm clouds glaring down with white lightning, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-burning_blood",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93018,
+   "prompt": "game icon, symbolic emblem, a single drop of burning blood wreathed in orange fire, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-nine_yin_sovereign",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93019,
+   "prompt": "game icon, symbolic emblem, a radiant silver crescent moon above an ice lotus, sovereign frost aura, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-poison_sovereign",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93020,
+   "prompt": "game icon, symbolic emblem, a jade-green crown wreathed in coiling poison mist, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-heaven_defying",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93021,
+   "prompt": "game icon, symbolic emblem, a cracked heavenly seal with golden light breaking through the cracks, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-golden_crow_blood",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93022,
+   "prompt": "game icon, symbolic emblem, a golden three-legged crow made of fire inside a blazing sun, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-jade_marrow",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93023,
+   "prompt": "game icon, symbolic emblem, a glowing jade-white bone resting in clear spirit water, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-kirin",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93024,
+   "prompt": "game icon, symbolic emblem, a golden qilin horn emblem among auspicious clouds, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-dragon_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93025,
+   "prompt": "game icon, symbolic emblem, a golden dragon spine bone glowing with a dragon-scale pattern, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-sword_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93026,
+   "prompt": "game icon, symbolic emblem, a white bone shaped like a sword blade glowing with sword intent, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-dao_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93027,
+   "prompt": "game icon, symbolic emblem, a pale bone carved with glowing golden dao runes, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-rebel_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93028,
+   "prompt": "game icon, symbolic emblem, a black bone cracked with red light, pointing defiantly up at a stormy sky, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-fiend_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93029,
+   "prompt": "game icon, symbolic emblem, a dark purple-black bone with glowing red demonic runes and black smoke, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-phoenix_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93030,
+   "prompt": "game icon, symbolic emblem, a fiery bone wrapped in phoenix feathers of flame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-immortal_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93031,
+   "prompt": "game icon, symbolic emblem, a luminous crystal bone glowing with soft white immortal light among clouds, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-supreme_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93032,
+   "prompt": "game icon, symbolic emblem, a radiant golden bone with one glowing supreme rune, majestic golden rays, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-spirit_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93033,
+   "prompt": "game icon, symbolic emblem, a glowing jade-green eye seeing swirling flows of qi, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-hawk_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93034,
+   "prompt": "game icon, symbolic emblem, a sharp golden hawk eye with keen focus lines, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-truth_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93035,
+   "prompt": "game icon, symbolic emblem, a clear white eye with a glowing white pupil dispelling purple mist, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-heaven_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93036,
+   "prompt": "game icon, symbolic emblem, a vertical golden third eye glowing inside a divine sigil, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-sun_moon",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93037,
+   "prompt": "game icon, symbolic emblem, two eyes side by side, one golden like the sun, one silver like the moon, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-fiend_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93038,
+   "prompt": "game icon, symbolic emblem, a crimson demonic slit-pupil eye surrounded by black smoke, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-double_pupil",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93039,
+   "prompt": "game icon, symbolic emblem, an eye with two pupils in one iris, glowing violet-white, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-annihilation_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93040,
+   "prompt": "game icon, symbolic emblem, a black and blood-red cracked eye radiating destructive dark red energy, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_frenzy",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93041,
+   "prompt": "game skill icon, an orange battle aura of rage around two crossed glowing blades, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_vajra",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93042,
+   "prompt": "game skill icon, a golden bell-shaped barrier of diamond light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_herb_heart",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93043,
+   "prompt": "game skill icon, green healing qi rising from a glowing spirit herb, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_thunder_step",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93044,
+   "prompt": "game skill icon, a trail of violet lightning bolts like footprints across the ground, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_roar",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93045,
+   "prompt": "game skill icon, a red shockwave ring with the shape of a roaring tiger's head in the qi, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_immortal_light",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93046,
+   "prompt": "game skill icon, a column of soft white healing light descending, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_blazing_sun",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93047,
+   "prompt": "game skill icon, a ring of fire circling around a blazing sun, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_frost_moon",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93048,
+   "prompt": "game skill icon, a ring of ice shards bursting outward under a crescent moon, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_sword_intent",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93049,
+   "prompt": "game skill icon, a sword glowing with a bright white aura of sword intent, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_fiend_form",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93050,
+   "prompt": "game skill icon, a crimson demonic aura with horns of dark smoke, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_soul_storm",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93051,
+   "prompt": "game skill icon, a storm of glowing violet soul needles, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_emperor_domain",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93052,
+   "prompt": "game skill icon, a golden imperial domain circle with dragon runes glowing on the ground, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_chaos_qi",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93053,
+   "prompt": "game skill icon, an explosion of five-coloured chaotic qi, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_dao_resonance",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93054,
+   "prompt": "game skill icon, a glowing taiji symbol with rippling rings of light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_yin_surge",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93055,
+   "prompt": "game skill icon, a pale blue frost wave bursting outward from a circle, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_miasma",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93056,
+   "prompt": "game skill icon, a cloud of toxic green miasma, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_rebuke",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93057,
+   "prompt": "game skill icon, a golden beam of heavenly light striking down from the clouds, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_blood_blaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93058,
+   "prompt": "game skill icon, flames of burning blood rising upward, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_jade_purity",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93059,
+   "prompt": "game skill icon, a jade-green protective shield bubble, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_kirin_blessing",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93060,
+   "prompt": "game skill icon, golden auspicious clouds shining around a qilin horn, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_dragon_claw",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93061,
+   "prompt": "game skill icon, a golden dragon claw slash, three glowing claw marks, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_bone_sword",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93062,
+   "prompt": "game skill icon, a white bone sword wave crescent, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_dao_seal",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93063,
+   "prompt": "game skill icon, a golden seal stamp pressing down with glowing runes, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_defy_heaven",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93064,
+   "prompt": "game skill icon, a red pillar of qi piercing upward through dark storm clouds, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_fiend_grip",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93065,
+   "prompt": "game skill icon, a dark crimson claw of shadow draining red essence, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_rebirth_flame",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93066,
+   "prompt": "game skill icon, a phoenix of fire rising from flames, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_immortal_aura",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93067,
+   "prompt": "game skill icon, a soft white-blue aura ring with floating motes of light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_supreme",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93068,
+   "prompt": "game skill icon, a giant golden rune palm print of light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_qi_sight",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93069,
+   "prompt": "game skill icon, a glowing green eye with glowing weak-point marks, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_hawk_lock",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93070,
+   "prompt": "game skill icon, a golden targeting reticle of light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_dispel_gaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93071,
+   "prompt": "game skill icon, white light shattering a purple barrier, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_heaven_gaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93072,
+   "prompt": "game skill icon, a golden beam shooting from a vertical third eye, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_sun_moon",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93073,
+   "prompt": "game skill icon, a cone of light that is half fire and half frost, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_terror_gaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93074,
+   "prompt": "game skill icon, a crimson eye casting a dark aura of fear, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_pupil_light",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93075,
+   "prompt": "game skill icon, a violet-white beam from an eye with two pupils, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_annihilation",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93076,
+   "prompt": "game skill icon, a dark red explosion of annihilating energy, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  }
+ ]
+}

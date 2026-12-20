@@ -117,9 +117,24 @@ static func get_theme() -> Theme:
 		t.set_stylebox("grabber_pressed", sb_name, grab_h)
 		t.set_stylebox("scroll", sb_name, track)
 	# sliders and number boxes
-	t.set_stylebox("slider", "HSlider", _flat(Color(0.25, 0.17, 0.12), Color(0.6, 0.45, 0.25), 6, 1, 0.0))
-	t.set_stylebox("grabber_area", "HSlider", _flat(Color(0.6, 0.2, 0.12), GOLD, 6, 1, 0.0))
-	t.set_stylebox("grabber_area_highlight", "HSlider", _flat(Color(0.75, 0.3, 0.15), GOLD, 6, 1, 0.0))
+	# M1b.2 (your bug 6): a thick dark track with a gold rim, a red filled part and a lacquer-seal grabber,
+	# so the slider stays readable on parchment
+	var s_track := _flat(Color(0.18, 0.12, 0.09), GOLD.darkened(0.15), 7, 2, 0.0)
+	s_track.content_margin_top = 7
+	s_track.content_margin_bottom = 7
+	t.set_stylebox("slider", "HSlider", s_track)
+	var filled := _flat(Color(0.62, 0.16, 0.1), GOLD, 7, 2, 0.0)
+	filled.content_margin_top = 7
+	filled.content_margin_bottom = 7
+	t.set_stylebox("grabber_area", "HSlider", filled)
+	var filled_h := filled.duplicate() as StyleBoxFlat
+	filled_h.bg_color = Color(0.78, 0.24, 0.12)
+	t.set_stylebox("grabber_area_highlight", "HSlider", filled_h)
+	var gt := tex("slider_grabber")
+	if gt:
+		t.set_icon("grabber", "HSlider", gt)
+		t.set_icon("grabber_disabled", "HSlider", gt)
+		t.set_icon("grabber_highlight", "HSlider", tex("slider_grabber_hi") if tex("slider_grabber_hi") else gt)
 	t.set_stylebox("normal", "LineEdit", _flat(Color(0.98, 0.95, 0.88), Color(0.45, 0.32, 0.2), 4, 2, 6.0))
 	t.set_color("font_color", "LineEdit", INK)
 	t.set_stylebox("panel", "TooltipPanel", _flat(Color(0.12, 0.09, 0.07, 0.95), GOLD, 6, 1, 8.0))

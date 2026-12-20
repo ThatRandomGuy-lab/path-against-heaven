@@ -184,6 +184,7 @@ func _build_actions() -> void:
 	if not cave.is_empty():
 		sec = ("Seclude in your cave (qi %.1f)" if String(cave.kind) == "own" else "Seclude in your Quiet Room (qi %.1f)") % life.density
 	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
+	cult.append(["练", "Train (body, sense, Dao, qi)", _open_training])
 	if S.has("inn") or not cave.is_empty():
 		cult.append(["歇", "Rest", _open_rest])
 	var here := []
@@ -256,14 +257,23 @@ func _refresh() -> void:
 	stat_box.add_child(Ui.label("Cultivation %d / %d%s" % [roundi(c.base), roundi(c.needed()), ("  · READY" if ready else ""), ], 22))
 	stat_box.add_child(Ui.label("Age %.1f · %d years left%s" % [c.age_years(), floori(c.years_left()), "  · DECLINING" if c.declining() else ""], 22,
 		Color(0.6, 0.1, 0.05) if c.years_left() < 10.0 else Color(0.15, 0.1, 0.08)))
-	var root_l := Ui.label("Root: " + Cultivation.root_name(c.root), 20)
+	var root_l := Ui.label("Root: " + Talents.root_name(c.root), 20)
 	root_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root_l.custom_minimum_size = Vector2(500, 0)
 	stat_box.add_child(root_l)
+	# M1b.2 talents (details on the Character screen, C)
+	var tl := []
+	for pair in c.talent_slots():
+		if not (pair[1] as Dictionary).is_empty():
+			tl.append(Talents.label(pair[0], pair[1]).split(" · ")[0])
+	stat_box.add_child(Ui.label("Talents: " + (", ".join(tl) if tl.size() > 0 else "none (an ordinary body)"), 20, Color(0.3, 0.18, 0.35)))
+	var doom := _doom_text()
+	if doom != "":
+		stat_box.add_child(Ui.label(doom, 20, Color(0.6, 0.1, 0.3)))
 	stat_box.add_child(Ui.label("Seclusion speed: %.2f base/day" % Cultivation.gain_per_day(c, life.density), 20))
 	if o.get("seed", false):
 		stat_box.add_child(Ui.label("The black seed: ×%.2f" % c.seed_mult, 20, Color(0.25, 0.2, 0.3)))
-	stat_box.add_child(Ui.label("Dao heart: %s" % ("steady" if c.dao_heart >= 1.0 else "unsettled"), 20))
+	stat_box.add_child(Ui.label("Dao Heart %d (%s) · Comprehension %d" % [roundi(c.attr("dao_heart")), Attributes.grade(c.attr("dao_heart")), roundi(c.attr("comprehension"))], 20))
 	if c.injury_days > 0.0:
 		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 20, Color(0.6, 0.1, 0.05)))
 	stat_box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 22))
@@ -346,6 +356,14 @@ func _open_seclusion() -> void:
 	sec_slider.custom_minimum_size = Vector2(900, 40)
 	sec_slider.value = log(sec_days) / log(36000.0)
 	dialog_box.add_child(sec_slider)
+	# tick labels under the log-scale slider (your bug 6: easier to read)
+	var ticks := Control.new()
+	ticks.custom_minimum_size = Vector2(900, 26)
+	dialog_box.add_child(ticks)
+	for tk in [[1.0, "1 day"], [30.0, "1 month"], [360.0, "1 year"], [3600.0, "10 years"], [36000.0, "100 years"]]:
+		var tl := Ui.label(tk[1], 18, Color(0.35, 0.22, 0.12))
+		tl.position = Vector2(clampf(900.0 * log(float(tk[0])) / log(36000.0) - 30.0, 0.0, 820.0), 0)
+		ticks.add_child(tl)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	dialog_box.add_child(row)
@@ -615,6 +633,39 @@ func _open_items() -> void:
 	for m in c.materials:
 		mats.append("%s ×%d" % [m, int(c.materials[m])])
 	_text("Beast materials: " + (", ".join(mats) + " (sell at the town market)" if mats.size() > 0 else "none"), 20)
+	_btn("Close", _close_dialog)
+
+# ---------------------------------------------------------------- M1b.2: training, curses
+func _doom_text() -> String:
+	var id := String(c.physique.get("id", ""))
+	if c.physique.get("hidden", false) or Talents.data("physique", id).get("tier", "") != "cursed":
+		return ""
+	match id:
+		"severed_yin": return "Curse: the yin cold kills you at 25 (%.1f years left)." % maxf(0.0, 25.0 - c.age_years())
+		"calamity_poison": return "Curse: poison erosion %d%% of max HP%s." % [roundi(100.0 * float(c.doom.get("erosion", 0.0))), " (sealed)" if c.day < float(c.doom.get("paused_until", -1.0)) else ""]
+		"heaven_envied": return "Curse: Heaven's jealousy waits at your Foundation tribulation."
+		"burning_blood": return "Curse: your blood burns your lifespan (−%d%%)." % (20 if c.doom.get("halved", false) else 40)
+	return ""
+
+func _open_training() -> void:
+	_open_dialog("Training")
+	_text("Spend months training instead of secluding. Passive cultivation continues at the road rate (20%%). Training and pills stop at your realm's cap (%d); events and talents can go beyond it." % roundi(Attributes.soft_cap(c.realm)), 20)
+	for kind in Life.TRAINING:
+		var t: Dictionary = Life.TRAINING[kind]
+		var cur := []
+		for k in t.attrs:
+			cur.append("%s %d" % [Attributes.NAME[k], roundi(c.attr(k))])
+		_text("%s — %s  (now: %s%s)" % [t.name, t.desc, ", ".join(cur), (", Tempering Bath Herbs ×%d" % int(c.items.get("tempering_herbs", 0))) if kind == "body" else ""], 20)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		dialog_box.add_child(row)
+		for m in [1, 3, 6]:
+			var b := Ui.button("%d month%s" % [m, "" if m == 1 else "s"], func():
+				var r := life.train(kind, m)
+				_refresh()
+				_message("Training", [r.text]))
+			b.custom_minimum_size = Vector2(180, 44)
+			row.add_child(b)
 	_btn("Close", _close_dialog)
 
 func _quick_name(id: String) -> String:

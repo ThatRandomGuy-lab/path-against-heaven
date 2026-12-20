@@ -58,9 +58,18 @@ static func roll(origin: String, rng: RandomNumberGenerator) -> Dictionary:
 static func soft_cap(realm: int) -> float:
 	return SOFT_CAP[clampi(realm, 0, 4)]
 
-## Dao heart factor (replaces the old 0.8–1.2 value): 15 → ×1.0, 48 → ×1.2, clamped 0.8–1.4.
+## Dao heart factor (replaces the old 0.8–1.2 value): 0 → ×0.8, 15 → ×1.0, 48 → ×1.2, clamped 0.8–1.4.
 static func dao_factor(dh: float) -> float:
-	return clampf(1.0 + (dh - AVG) * 0.006, 0.8, 1.4)
+	if dh < AVG:
+		return clampf(1.0 - (AVG - dh) * (0.2 / AVG), 0.8, 1.0)
+	return clampf(1.0 + (dh - AVG) * 0.006, 1.0, 1.4)
+
+## Every attribute at the average (tests and bots that need exact numbers).
+static func neutral() -> Dictionary:
+	var a := {}
+	for k in LIST:
+		a[k] = AVG
+	return a
 
 ## Per-point deltas used by the formulas (value − 15).
 static func d(v: float) -> float:

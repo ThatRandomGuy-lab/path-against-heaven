@@ -22,7 +22,7 @@ var pref_range := 380.0
 var dodge_chance := -1.0
 var aggro_r := 520.0
 var _close_in := 0.0            # M1b.2: spacing override to use a close-range talent skill
-var seek := false                # auto-battle walks to far enemies (difficulty probes)
+var seek := true                 # auto-battle walks on to far packs (M1b.2: your bug 7; was bots only)
 var leash := 1600.0
 var stress := false
 var target: Actor = null
@@ -100,8 +100,11 @@ func think(dt: float) -> void:
 			me.move = (me.home - me.position).normalized()
 			return
 	elif mode == "player" and not stress and dist > 1200.0:
-		if seek:   # probes / bots: walk on to the next pack instead of idling
+		if seek:   # walk on to the next pack instead of idling, steering around trees and rocks
 			me.move = (target.position - me.position).normalized()
+			var nudge: Vector2 = w.avoid_props(me.position, me.move, me.radius)
+			if nudge != Vector2.ZERO:
+				me.move = (me.move + nudge * 1.4).normalized()
 		return
 	me.aim = target.hit_center() + Vector2(rng.randf_range(-12, 12), rng.randf_range(-12, 12))
 	if stress:

@@ -159,3 +159,17 @@ for src, dst in [("KEY-title_1.jpg", "title_bg.jpg"), ("KEY-create_0.jpg", "crea
 paper.convert("RGB").save(os.path.join(OUT, "paper.jpg"), quality=90)
 raw("UI-ink_1.jpg").convert("RGB").resize((512, 512)).save(os.path.join(OUT, "ink.jpg"), quality=90)
 print("ui kit ->", os.path.relpath(OUT, ROOT), sorted(os.listdir(OUT)))
+
+# ---- M1b.2: slider grabber (a gold-rimmed lacquer seal) for the seclusion slider and every HSlider
+def grabber(size=40, hi=False):
+    S = size * 4
+    g = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(g)
+    d.ellipse((4, 4, S - 4, S - 4), fill=(212, 170, 80, 255))                      # gold rim
+    d.ellipse((S * 0.14, S * 0.14, S * 0.86, S * 0.86), fill=(150, 30, 20, 255) if not hi else (190, 50, 30, 255))
+    d.ellipse((S * 0.3, S * 0.3, S * 0.7, S * 0.7), outline=(240, 205, 120, 255), width=int(S * 0.05))
+    d.ellipse((S * 0.28, S * 0.2, S * 0.5, S * 0.36), fill=(255, 235, 200, 110))   # highlight
+    return g.resize((size, size), Image.LANCZOS)
+grabber().save(os.path.join(OUT, "slider_grabber.png"))
+grabber(hi=True).save(os.path.join(OUT, "slider_grabber_hi.png"))
+print("slider grabbers saved")

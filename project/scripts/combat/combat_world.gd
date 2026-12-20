@@ -184,6 +184,7 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 		hero.talent_skills = hs.get("skills", [])
 		hero.aura_col = hs.get("aura", Color(0, 0, 0, 0))
 		hero.set_meta("supreme", String(hs.get("supreme", "palm")))
+		hero.set_meta("inspect", float(hs.get("inspect", 15.0)))
 		hero.set_sword_count(int(hs.get("swords", 3)))
 		var ci: Dictionary = opts.get("combat_items", {})
 		for it in hero.items:
@@ -722,6 +723,8 @@ func _build_encounter(opts: Dictionary) -> void:
 			brains[a].aggro_all()
 			# M1b.2: demonic cultivators and puppets are impure (Light deals +30%)
 			a.impure = String(opts.get("region", "")) == "xuezhao" or String(opts.get("encounter", "")) == "puppets" or String(e[0]).contains("puppet")
+			if a.kind == "human":
+				_npc_talents(a)
 			i += 1
 
 func _make_ground() -> void:
@@ -1186,7 +1189,33 @@ func focus_target():
 	var t = nearest_target(player.aim, 0, 500.0)
 	return t if t else nearest_target(player.position, 0, 1200.0)
 
+## M1b.2: a human foe's root, physique, bone and divine sense (read by inspection; plundered in 2b).
+func _npc_talents(a: Actor) -> void:
+	var st := Talents.roll_set("npc", rng)
+	var lv := clampi(int(a.realm_tier) - 1, 0, 3)
+	for k in st:
+		if not (st[k] as Dictionary).is_empty():
+			st[k]["stage"] = lv
+			st[k]["hidden"] = false
+	st["root"] = Talents.roll_root("npc", rng)
+	st["ds"] = 10.0 + 12.0 * a.realm_tier + rng.randf_range(-5.0, 5.0)
+	a.set_meta("npc", st)
+
+## Inspection level of a foe for the hero: 2 everything, 1 realm only, 0 "???".
+func inspect_level(t: Actor) -> int:
+	if hero == null or not t.has_meta("npc"):
+		return 1
+	var mine := float(hero.get_meta("inspect", 15.0))
+	var theirs := float(t.get_meta("npc").get("ds", 15.0))
+	if mine >= theirs + 10.0 or mine >= 99.0:
+		return 2
+	return 1 if mine >= theirs - 10.0 else 0
+
+var hover_target: Actor = null
+
 func hud_target():
+	if hover_target and is_instance_valid(hover_target) and hover_target.alive():
+		return hover_target
 	if boss and boss.alive() and boss.aggro:
 		return boss
 	var t = focus_target()

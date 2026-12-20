@@ -30,7 +30,22 @@ func push_log(text: String, col: Color) -> void:
 	while log_lines.size() > 7:
 		log_lines.pop_front()
 
+func _hover() -> void:
+	if world == null or world.player == null:
+		return
+	var mp: Vector2 = world.get_global_mouse_position()
+	var best = null
+	var bd := 80.0
+	for a in world.hostile_actors(0):
+		if a.alive():
+			var d: float = a.hit_center().distance_to(mp)
+			if d < bd:
+				bd = d
+				best = a
+	world.hover_target = best
+
 func _process(dt: float) -> void:
+	_hover()
 	for l in log_lines:
 		l.t += dt
 	log_lines = log_lines.filter(func(l): return l.t < 14.0)
@@ -153,6 +168,23 @@ func _target_frame(t: Actor) -> void:
 	var tmax: float = t.max_hp if t.max_hp < 1e8 else 1.0
 	_bar(Rect2(1410, 80, 370, 18), t.hp / t.max_hp, HP_COL, true, t.shield / tmax, ("%d / %d" % [t.hp, t.max_hp]) if t.max_hp < 1e8 else "")
 	_statuses(Vector2(1770, 114), t, true)
+	# M1b.2: divine-sense inspection of a cultivator (hover a foe)
+	if t.has_meta("npc"):
+		var lvl: int = world.inspect_level(t)
+		var npc: Dictionary = t.get_meta("npc")
+		var lines := []
+		if lvl == 2:
+			lines.append("Root: " + Talents.root_name(npc.root))
+			for k in ["physique", "bone", "eye"]:
+				if not (npc[k] as Dictionary).is_empty():
+					lines.append("%s: %s" % [Talents.KIND_NAME[k], Talents.data(k, String(npc[k].id)).name])
+		elif lvl == 1:
+			lines.append("Your divine sense reads their realm, nothing deeper.")
+		else:
+			lines.append("??? Their divine sense is far stronger than yours.")
+		_panel(Rect2(1386, 132, 520, 18 + 22 * lines.size()), 10)
+		for i in lines.size():
+			_text(Vector2(1400, 152 + 22 * i), String(lines[i]), 15, Color(0.85, 0.8, 1.0) if lvl == 2 else DIM, HORIZONTAL_ALIGNMENT_LEFT, 496)
 
 ## Minimap: the whole ground, solid props, beasts and foes, loot, you; the camera view as a box.
 func _minimap(r: Rect2) -> void:

@@ -9,7 +9,8 @@ func check(c: bool, m: String) -> void:
 func mk(origin: String, seed_val := 7) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
-	var cv := Cultivator.create("Test", "male", origin, Cultivation.roll_root(origin, rng), "fate", "cultivator", "choose", rng)
+	var cv := Cultivator.create("Test", "male", origin, Cultivation.roll_root(origin, rng), "fate", "cultivator", "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	cv.attrs["fortune"] = 15.0
 	return Life.start_new(cv, seed_val, "test_m1b1")
 
 func peak(l: Life) -> void:
@@ -27,14 +28,13 @@ func _initialize() -> void:
 	# foundation quality: a rushed, injured, unsettled breakthrough vs a prepared one
 	var bad := mk("mortal", 2)
 	peak(bad)
-	bad.c.dao_heart = 0.85
+	bad.c.attrs["dao_heart"] = 2.0
 	bad.c.injury_days = 40.0
-	bad.c.fortune = 0
 	bad.apply_tribulation({"result": "victory"})
 	check(bad.c.foundation <= 1, "rushed, injured and unsettled: a %s foundation" % Cultivation.FOUNDATION[bad.c.foundation])
 	var good := mk("genius", 3)
 	peak(good)
-	good.c.dao_heart = 1.2
+	good.c.attrs["dao_heart"] = 15.0 + 0.2 / 0.006
 	good.c.base = good.c.needed() * 1.5
 	good.c.flags["tempering"] = true
 	good.c.caves["hermits_peak"] = {"qi": 1.5, "kind": "own", "until": -1.0}
@@ -43,7 +43,7 @@ func _initialize() -> void:
 	check(float(fc.score) >= 60.0, "a prepared breakthrough forecasts a high quality (%d: %s)" % [roundi(float(fc.score)), fc.text])
 	good.apply_tribulation({"result": "victory"})
 	check(good.c.foundation == 4 and not good.c.flags.has("tempering"), "overfull bar, steady heart, tempering pill and a qi-1.5 cave: Perfect Foundation")
-	check(is_equal_approx(good.c.lifespan(), 250.0 * 1.1), "a Perfect Foundation lives longer (%d years)" % roundi(good.c.lifespan()))
+	check(is_equal_approx(good.c.lifespan(), 250.0 * 1.1 * (1.0 + 0.004 * Attributes.d(good.c.attr("vitality")))), "a Perfect Foundation lives longer (%d years, with Vitality)" % roundi(good.c.lifespan()))
 	var std := mk("genius", 4)
 	std.c.realm = 2
 	std.c.layer = 0
@@ -69,21 +69,22 @@ func _initialize() -> void:
 	# heart demon
 	var lh := mk("genius", 5)
 	peak(lh)
-	lh.c.dao_heart = 0.8
-	check(is_equal_approx(lh.heart_demon_mult(), 1.25), "an unsettled Dao heart (0.8) feeds the heart demon ×1.25")
-	lh.c.dao_heart = 1.2
-	check(is_equal_approx(lh.heart_demon_mult(), 0.8), "a steady Dao heart (1.2) weakens it ×0.8")
+	lh.c.attrs["dao_heart"] = 0.0
+	check(is_equal_approx(lh.heart_demon_mult(), 1.25), "an unsettled Dao Heart (0) feeds the heart demon ×1.25")
+	lh.c.attrs["dao_heart"] = 15.0 + 0.2 / 0.006
+	check(is_equal_approx(lh.heart_demon_mult(), 0.8), "a steady Dao Heart (48) weakens it ×0.8")
 	lh.c.items["incense"] = 1
 	lh.use_item("incense")
 	check(is_equal_approx(lh.heart_demon_mult(), 0.8 * 0.85), "Heart-Calming Incense weakens it further")
 	var to := lh.tribulation_opts()
 	lh.c.flags.erase("incense")
-	lh.c.dao_heart = 1.0
+	lh.c.attrs["dao_heart"] = 15.0
 	var to2 := lh.tribulation_opts()
 	check(float(to.shadow_power) < float(to2.shadow_power) * 0.7, "the tribulation's heart demon follows the Dao heart and incense")
 	lh.c.items["pure_heart_pill"] = 1
+	var dh0 := lh.c.attr("dao_heart")
 	lh.use_item("pure_heart_pill")
-	check(is_equal_approx(lh.c.dao_heart, 1.05), "a Pure Heart Pill steadies the Dao heart (+0.05)")
+	check(is_equal_approx(lh.c.attr("dao_heart"), dh0 + 6.0), "a Pure Heart Pill steadies the Dao Heart (+6)")
 	# equipment
 	var le := mk("mortal", 6)
 	le.c.location = "qinghe_city"

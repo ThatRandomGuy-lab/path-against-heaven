@@ -5,7 +5,7 @@ extends Control
 
 signal changed
 
-const TABS := ["Overview", "Combat", "Equipment", "Arts", "Items", "Companions", "Chronicle"]
+const TABS := ["Overview", "Talents", "Combat", "Equipment", "Arts", "Items", "Companions", "Chronicle"]
 var life: Life
 var c: Cultivator
 var tab := "Overview"
@@ -58,7 +58,7 @@ func _ready() -> void:
 	right.add_child(tab_row)
 	for t in TABS:
 		var b := Ui.button(t, func(): _show(t))
-		b.custom_minimum_size = Vector2(166, 52)
+		b.custom_minimum_size = Vector2(145, 52)
 		tab_row.add_child(b)
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(1220, 820)
@@ -124,6 +124,7 @@ func _show(t: String) -> void:
 	_clear()
 	match t:
 		"Overview": _overview()
+		"Talents": _talents()
 		"Combat": _combat()
 		"Equipment": _equipment()
 		"Arts": _arts()
@@ -150,11 +151,34 @@ func _overview() -> void:
 	elif c.realm == 1:
 		var fc := life.foundation_forecast()
 		_t("If you built your Foundation now: %s (quality %d before fate: %s)." % [Cultivation.FOUNDATION[Cultivation.foundation_grade(fc.score)], roundi(fc.score), fc.text], 20, Color(0.3, 0.2, 0.45))
-	_t("Root: %s" % Cultivation.root_name(c.root))
+	_t("Root: %s" % Talents.root_name(c.root))
 	_t("Age %.1f of %d (%d years left)%s" % [c.age_years(), roundi(c.lifespan()), floori(c.years_left()), " · declining with age" if c.declining() else ""])
-	_t("Dao heart %.2f (%s) · heart demon at your next major breakthrough ×%.2f" % [c.dao_heart, "steady" if c.dao_heart >= 1.0 else "unsettled", life.heart_demon_mult()])
-	if c.fortune > 0:
-		_t("Heaven seems to smile on you.", 20, Color(0.45, 0.35, 0.1))
+	# M1b.2: the nine attributes
+	_h("Attributes")
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 18)
+	grid.add_theme_constant_override("v_separation", 4)
+	box.add_child(grid)
+	for k in Attributes.LIST:
+		var v := c.attr(k)
+		var nm := Ui.label("%s %s" % [Attributes.NAME[k], Attributes.CN[k]], 21, Color(0.3, 0.12, 0.08))
+		nm.custom_minimum_size = Vector2(260, 0)
+		nm.tooltip_text = Attributes.DESC[k]
+		nm.mouse_filter = Control.MOUSE_FILTER_PASS
+		grid.add_child(nm)
+		var base := float(c.attrs.get(k, 15.0))
+		var val := Ui.label(Attributes.fortune_word(v) if k == "fortune" else "%d  %s%s" % [roundi(v), Attributes.grade(v), "  (+%d talents/gear)" % roundi(v - base) if absf(v - base) >= 1.0 else ""], 21)
+		val.custom_minimum_size = Vector2(330, 0)
+		grid.add_child(val)
+		var ds := Ui.label(Attributes.DESC[k], 16, Color(0.4, 0.32, 0.24))
+		ds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ds.custom_minimum_size = Vector2(560, 0)
+		grid.add_child(ds)
+	_t("Training and pills stop at %d in this realm (events and talents can go beyond). Heart demon at your next major breakthrough ×%.2f." % [roundi(Attributes.soft_cap(c.realm)), life.heart_demon_mult()], 19, Color(0.35, 0.3, 0.25))
+	_h("Standing")
+	_t("Karma %+d · Heaven's attention %d · Impurity %d%s · Infamy %d" % [roundi(c.karma), roundi(c.heaven_attention), roundi(c.impurity),
+		" (breakthroughs −%d%%)" % roundi(0.3 * c.impurity) if c.impurity >= 1.0 else "", roundi(c.infamy)])
 	if c.injury_days > 0.0:
 		_t("Injured: %d days left (gains halved)." % ceili(c.injury_days), 21, Color(0.55, 0.1, 0.05))
 	_t("Seclusion here: qi %.1f · %.2f base/day" % [life.density, Cultivation.gain_per_day(c, life.density)])
@@ -167,6 +191,43 @@ func _overview() -> void:
 			continue
 		caves.append("%s (qi %.1f%s)" % [WorldMap.loc(id).name, float(cv.qi), ", rented" if String(cv.kind) == "rent" else ""])
 	_t("Your caves: " + ", ".join(caves))
+
+# ---------------------------------------------------------------- M1b.2: talents
+func _talents() -> void:
+	_h("Spiritual root · %s" % Talents.tier_name(c.root))
+	for b in Talents.root_bars(c.root):
+		var n := int(b[1])
+		_t("%-10s %s%s  %d" % [Talents.el_name(b[0]), "■".repeat(n / 10), "□".repeat(10 - n / 10), n], 22, Color(Arts.ELEMENTS[b[0]].col).darkened(0.35) if Arts.ELEMENTS.has(b[0]) else Color.BLACK)
+	var fused: Array = c.root.get("fused", [])
+	if not fused.is_empty():
+		_t("Mutated from %s. It counts as its parents for matching arts, at half the bonus." % " + ".join(fused.map(func(x): return Talents.el_name(x))), 19, Color(0.35, 0.3, 0.25))
+	_t("Seclusion speed from the root ×%.2f · you fight with %s · matching arts +%d%%, others −10%%." % [Talents.root_factor(c.root), Talents.el_name(c.element()),
+		roundi((Talents.match_mult(c.root, c.element()) - 1.0) * 100.0)], 20)
+	var keys := {"physique": "V", "bone": "B", "eye": "N"}
+	for pair in c.talent_slots():
+		var kind: String = pair[0]
+		var t: Dictionary = pair[1]
+		_h(Talents.KIND_NAME[kind])
+		if t.is_empty() or String(t.get("id", "")) == "":
+			_t("None. Bloodline treasures, events, the black seed or plunder may change that.", 20, Color(0.35, 0.3, 0.25))
+			continue
+		if t.get("hidden", false):
+			_t("??? Something sleeps in you that the sect's testers missed. It wakes at Foundation.", 20, Color(0.3, 0.2, 0.45))
+			continue
+		var d := Talents.data(kind, String(t.id))
+		var st := int(t.get("stage", 0))
+		_t("%s %s · %s · %s" % [d.name, d.cn, String(d.tier).capitalize(), Talents.STAGES[st]], 24, Color(d.col).darkened(0.45))
+		_t("Passives: " + String(d.txt[0]), 20)
+		var sk := Arts.tech(String(d.get("skill", "")))
+		if not sk.is_empty():
+			var how := "passive" if sk.kind == "passive" else "key %s, cooldown %ds" % [keys[kind], roundi(float(sk.cd))]
+			_t("Awakened skill: %s (%s) — %s" % [sk.name, how, "unlocked, level %d" % (st + int(d.get("skill_bonus", 0))) if st >= 1 else "wakes at Foundation"], 20, Color(0.25, 0.2, 0.4) if st >= 1 else Color(0.45, 0.4, 0.35))
+		if d.tier == "cursed":
+			_t("The curse: " + String(d.txt[1]), 20, Color(0.55, 0.1, 0.3))
+		elif d.txt.size() > 1:
+			_t("Great Perfection / Ultimate: " + String(d.txt[1]), 19, Color(0.35, 0.3, 0.25))
+		if kind == "bone" and String(t.id) == "supreme_bone":
+			_t("Your Supreme Technique: Supreme %s." % String(t.get("variant", "palm")).capitalize(), 19)
 
 func _combat() -> void:
 	var fo := life.fight_opts("hunt")
@@ -184,11 +245,21 @@ func _combat() -> void:
 	if c.declining(): parts.append("old age −10%")
 	if not parts.is_empty():
 		_t("From: " + ", ".join(parts), 19, Color(0.35, 0.3, 0.25))
-	_t("Qi 100 (+%.1f/s) · damage taken −%d%% · crit %d%% · movement %d" % [7.0 * (1.0 + float(gt.qi_regen)), roundi(float(gt.dr) * 100), roundi(float(gt.crit) * 100), roundi(330.0 * (1.0 + float(gt.move)))])
+	_t("Qi %d (+%.1f/s) · damage taken −%d%% · crit %d%% (×%.1f) · movement %d" % [roundi(100.0 * float(hs.get("qi_max", 1.0))), 7.0 * (1.0 + float(hs.qi_regen)),
+		roundi(float(hs.dr) * 100), roundi(float(hs.crit) * 100), 1.0 + float(hs.get("crit_dmg", 0.8)), roundi(330.0 * (1.0 + float(gt.move)))])
+	_t("Technique qi cost ×%.2f · cooldowns ×%.2f · divine sense pool ×%.2f · soul attacks ×%.2f · flying swords %d%s" % [float(hs.get("qi_cost", 1.0)),
+		float(hs.get("cd_mult", 1.0)), float(hs.get("ds_max", 1.0)), float(hs.get("soul", 1.0)), int(hs.get("swords", 3)),
+		" · HP regeneration %.1f%%/s" % (float(hs.regen) * 100.0) if float(hs.get("regen", 0.0)) > 0.0 else ""], 20)
+	var sk_names := []
+	for t in hs.get("skills", []):
+		if String(t[0]) != "":
+			sk_names.append("%s (level %d)" % [Arts.tech(String(t[0])).name, int(t[1])])
+	_t("Awakened skills on V / B / N: " + (", ".join(sk_names) if sk_names.size() > 0 else "none yet (talents wake at Foundation)"), 20, Color(0.25, 0.2, 0.4))
 	_t("Basic art: %s · %s — %d damage per hit, %.1f hits/s, range ≈ %d, %d projectile(s)." % [Arts.FORMS[c.form].name, el.name,
 		roundi(float(spec.dmg)), 1.0 / float(spec.interval), roundi(float(spec.speed) * float(spec.life)), int(spec.count)])
 	var fx := []
-	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal"]:
+	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal",
+			"poison_stack", "ground_burn", "pull", "confuse", "blind", "vs_impure", "cleanse", "pierce_def", "time_slow", "chaos"]:
 		if el.has(k): fx.append(k.replace("_", " "))
 	_t("Element %s on hit: %s." % [el.name, ", ".join(fx) if fx.size() > 0 else "none (pure qi)"])
 	_t("Dash stamina 3 (+0.9/s). Your shots hit harder against lower realms and weaker against higher ones.", 19, Color(0.35, 0.3, 0.25))

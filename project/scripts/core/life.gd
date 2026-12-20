@@ -865,6 +865,7 @@ func hero_stats() -> Dictionary:
 		"soul": 1.0 + 0.02 * Attributes.d(c.attr("soul")) + float(m.get("soul_atk", 0.0)),
 		"regen": float(m.get("regen", 0.0)) + 0.0002 * maxf(0.0, Attributes.d(c.attr("vitality"))),
 		"swords": swords, "skills": sk, "aura": aura, "supreme": String(c.bone.get("variant", "palm")),
+		"inspect": ds + float(m.get("inspect", 0.0)),
 		"mods": {"kill_power": m.get("kill_power", 0.0), "kill_cap": m.get("kill_cap", 0.0), "kb_res": m.get("kb_res", 0.0),
 			"burn_immune": m.get("burn_immune", 0.0), "chill_immune": m.get("chill_immune", 0.0), "poison_res": m.get("poison_res", 0.0),
 			"illusion_immune": m.get("illusion_immune", 0.0), "higher_realm": m.get("higher_realm", 0.0),

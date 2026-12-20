@@ -9,7 +9,7 @@ func mk(origin: String, difficulty := "cultivator", seed_val := 7) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
 	var root := Cultivation.roll_root(origin, rng)
-	var cv := Cultivator.create("Test", "male", origin, root, "fate", difficulty, "choose", rng)
+	var cv := Cultivator.create("Test", "male", origin, root, "fate", difficulty, "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
 	return Life.start_new(cv, seed_val, "test_life")
 
 func _initialize() -> void:
@@ -17,12 +17,13 @@ func _initialize() -> void:
 	var lm := mk("mortal")
 	var lg := mk("genius")
 	var ld := mk("demonic")
-	check(lm.c.root.elements.size() >= 4 and lm.c.root.purity == 0, "mortal: trash root of 4–5 elements")
-	check(lg.c.root.elements.size() == 1 and lg.c.root.purity == 4, "genius: Heaven-grade single root")
-	check(ld.c.root.elements == ["blood"], "demonic: Blood root")
+	check(lm.c.root.elements.size() >= 4 and int(Talents.best(lm.c.root)[1]) <= 30, "mortal: trash root of 4–5 elements")
+	check(lg.c.root.elements.size() == 1 and int(Talents.best(lg.c.root)[1]) >= 80, "genius: Heavenly single root")
+	check(not ld.c.root.elements.has("blood") and ld.c.flags.get("sutra_blood", false), "demonic: a normal root and the Blood Devouring Sutra")
 	check(lg.c.age_years() >= 15.0 and lg.c.age_years() < 17.0 and lg.c.realm == 1 and lg.c.layer == 1, "a life starts at 15–16, Qi Condensation 1")
-	check(lg.c.fortune == 1, "Fate root grants +1 hidden fortune")
-	check(Cultivation.gain_per_day(lg.c) > Cultivation.gain_per_day(ld.c) and Cultivation.gain_per_day(ld.c) > Cultivation.gain_per_day(lm.c), "seclusion speed: genius > demonic > mortal")
+	check(is_equal_approx(lg.c.fortune, 20.0), "Fate mode grants +5 hidden Fortune")
+	ld.c.root = {"elements": {"fire": 60, "wood": 40, "water": 30}, "fused": []}   # a typical Human root
+	check(Cultivation.gain_per_day(lg.c) > Cultivation.gain_per_day(ld.c) and Cultivation.gain_per_day(ld.c) > Cultivation.gain_per_day(lm.c), "seclusion speed: genius > a Human root > mortal")
 	check(is_equal_approx(lg.c.lifespan(), 120.0), "Qi Condensation lifespan 120 (classic)")
 	# seclusion
 	var age0 := lg.c.age_years()
@@ -74,7 +75,7 @@ func _initialize() -> void:
 	var to := lm.tribulation_opts()
 	check(to.mode == "tribulation" and to.trib_dmg == 1.0, "tribulation options")
 	var tl := lm.apply_fight({"fight": "tribulation", "result": "victory"})
-	check(lm.c.realm == 2 and lm.c.layer == 0 and is_equal_approx(lm.c.lifespan(), 250.0) and lm.c.heaven_attention > 0.0, "surviving the tribulation: Foundation, lifespan 250, Heaven notices")
+	check(lm.c.realm == 2 and lm.c.layer == 0 and is_equal_approx(lm.c.lifespan(), 250.0 * Cultivation.FOUNDATION_LIFE[lm.c.foundation] * (1.0 + 0.004 * Attributes.d(lm.c.attr("vitality")))) and lm.c.heaven_attention > 0.0, "surviving the tribulation: Foundation, lifespan 250 (× foundation, Vitality), Heaven notices")
 	var lh := mk("genius", "heaven", 11)
 	lh.c.layer = 15
 	lh.c.base = lh.c.needed()
