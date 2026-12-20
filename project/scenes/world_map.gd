@@ -153,7 +153,13 @@ func _show_place(id: String) -> void:
 		qi_line += "  ·  your %s here: %.1f" % ["cave" if cv.kind == "own" else "rented room", float(cv.qi)]
 	if id == "spirit_spring" and life.spring_flowing():
 		qi_line = "Qi density 2.0 (the spring runs with qi!)"
+	var pels := WorldMap.place_elements(id)
+	if not pels.is_empty():
+		qi_line += "  ·  element %s" % " + ".join(pels.map(func(e): return Talents.el_name(e)))
 	_txt(qi_line, 20, Color(0.2, 0.3, 0.45))
+	var hsp: Dictionary = life.world.get("hidden_spot", {})
+	if String(hsp.get("loc", "")) == id:
+		_txt("Your Spirit-Seeing Eye sees hidden qi here (until %s)." % Life.date_text(float(hsp.until)), 19, Color(0.15, 0.35, 0.2))
 	var svc := []
 	var S: Dictionary = L.services
 	if S.has("market"): svc.append(WorldMap.MARKETS[S.market].name)
@@ -279,10 +285,47 @@ func _leg_done() -> void:
 		return
 	# a travel event may fire on each leg (the director decides)
 	var ev := Director.pick(life, "travel", {"leg_to": leg_dest})
+	if ev != "" and String(c.eye.get("id", "")) == "hawk_eye" and String(Director.kind_of(ev)) == "ambush":
+		_hawk_choice(ev)   # Hawk-Spirit Eye: you see it coming
+		return
 	if ev != "":
 		events.play(life, ev, _after_event, "res://scenes/world_map.tscn")
 	else:
 		_next_leg()
+
+func _hawk_choice(ev: String) -> void:
+	var dim: ColorRect = Ui.fill(ColorRect.new())
+	dim.color = Color(0, 0, 0, 0.55)
+	add_child(dim)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Ui.parchment())
+	p.position = Vector2(560, 360)
+	p.custom_minimum_size = Vector2(800, 0)
+	add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	p.add_child(v)
+	v.add_child(Ui.label("Your Hawk-Spirit Eye", 30))
+	var t := Ui.label("Far ahead, where the road narrows, something glints in the brush: armed cultivators lying in wait. They have not seen you yet.", 22)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.custom_minimum_size = Vector2(740, 0)
+	v.add_child(t)
+	var close := func():
+		dim.queue_free()
+		p.queue_free()
+	var b1 := Ui.button("Take the long way round (+1 day)", func():
+		close.call()
+		life.pass_time(1.0, true, Cultivation.ROAD_RATE)
+		c.add_log("Saw an ambush coming and took a detour.")
+		_next_leg())
+	b1.toggle_mode = false
+	v.add_child(b1)
+	var b2 := Ui.button("Walk on and face them", func():
+		close.call()
+		events.play(life, ev, _after_event, "res://scenes/world_map.tscn"))
+	b2.toggle_mode = false
+	v.add_child(b2)
+	Ui.fit_stage(self)
 
 func _after_event() -> void:
 	_refresh_top()
@@ -393,6 +436,11 @@ class MapLayer extends Control:
 				ring = Color(1.0, 0.8, 0.25)
 			draw_circle(p2, rad + 3.0, ring)
 			draw_circle(p2, rad, fill)
+			if String(life.world.get("hidden_spot", {}).get("loc", "")) == id:   # Spirit-Seeing Eye: a glint of hidden qi
+				var tw := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)
+				for k in 4:
+					var dv := Vector2.RIGHT.rotated(k * PI / 2.0 + 0.4) * (rad + 10.0 + 4.0 * tw)
+					draw_line(p2 + dv * 0.7, p2 + dv * 1.25, Color(0.6, 1.0, 0.75, 0.9), 3.0)
 			var glyph: String = KIND_GLYPH.get(L.kind, "·")
 			draw_string(brush, p2 + Vector2(-10, 9), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.98, 0.95, 0.88))
 			var nm: String = L.name

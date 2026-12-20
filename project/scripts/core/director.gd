@@ -101,3 +101,7 @@ class CondBase extends RefCounted:
 		life = l
 	func flag(n: String) -> bool:
 		return bool(life.world.flags.get(n, false))
+
+## The kind of an event ("ambush", "fight", ...), from the events index.
+static func kind_of(id: String) -> String:
+	return String(index().get(id, {}).get("kind", ""))

@@ -98,6 +98,9 @@ func think(dt: float) -> void:
 				var hp_ = w.player
 				if hp_ and float(hp_.talent.get("awe", 0.0)) > 0.0 and me.realm_tier < hp_.realm_tier and me.kind != "boss" and rng.randf() < 0.25:
 					me.fear_t = 3.0
+				# True Dragon Bone: a quarter of the lesser beasts flee instead of fighting
+				if hp_ and String(hp_.talent.get("bone", "")) == "dragon_bone" and me.kind in ["beast", "swarm"] and me.realm_tier < hp_.realm_tier + 0.3 and rng.randf() < 0.25:
+					me.fear_t = 6.0
 			else:
 				return
 		if me.position.distance_to(me.home) > leash and dist > aggro_r * 1.5:

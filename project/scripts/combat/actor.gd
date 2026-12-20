@@ -175,6 +175,10 @@ var hp_regen := 0.0           # fraction of max HP per second
 var talent_skills: Array = [] # [[tech id, level] x3]: V physique, B bone, N eye
 var aura_col := Color(0, 0, 0, 0)
 var want_talent := -1
+var rage := 0.0               # Tyrant Body: fills from damage taken
+var rage_hits := 0
+var last_stand_used := false  # Sword Bone
+var _aura_t := 0.0
 var freeze_t := 0.0
 var armor_break_t := 0.0
 var stun_build := 0.0
@@ -238,6 +242,14 @@ func rebuild_basic() -> void:
 		basic_spec.fx["poison_stack"] = 1
 	if float(talent.get("range", 0.0)) > 0.0:
 		basic_spec["life"] = float(basic_spec.life) * (1.0 + float(talent.range))
+	# M1b.2b: five-element combos and talent passives on the basic attack
+	var combos: Array = talent.get("combos", [])
+	if combos.has("metal_water") and element == "water" and int(basic_spec.pierce) > 0:
+		basic_spec["pierce"] = int(basic_spec.pierce) + 1
+	if combos.has("water_wood") and basic_spec.fx.has("heal_on_hit"):
+		basic_spec.fx["heal_on_hit"] = float(basic_spec.fx.heal_on_hit) * 2.0
+	if String(talent.get("physique", "")) == "fiend_body":
+		basic_spec.fx["lifesteal"] = float(basic_spec.fx.get("lifesteal", 0.0)) + 0.05
 	if rig and rig.v2:
 		var sm: Dictionary = basic_spec.get("sprite_meta", {})
 		rig.set_weapon(String(sm.get("sprite", "")), String(basic_spec.form))
@@ -361,6 +373,14 @@ func _tick(dt: float) -> void:
 	if shield_t <= 0.0:
 		shield = 0.0
 	stun_build = maxf(0.0, stun_build - dt * 0.1)
+	if hero and alive():
+		_aura_t -= dt
+		var ph := String(talent.get("physique", ""))
+		if _aura_t <= 0.0 and ph in ["nine_yang", "nine_yin"]:
+			_aura_t = 1.0   # Nine Yang heat / Nine Yin chill around you
+			for f in world.hostile_actors(team):
+				if f.alive() and f.position.distance_to(position) < 150.0:
+					f.take_hit(4.0 * power, position, 0.0, {"burn": 3.0} if ph == "nine_yang" else {"slow": 1.0, "chill": 1}, self)
 	if hp_regen > 0.0 and alive() and hp < max_hp:
 		hp = minf(max_hp, hp + max_hp * hp_regen * dt)
 	if heal_left > 0.0:
@@ -503,6 +523,8 @@ func _casting() -> void:
 
 func _fire_basic() -> void:
 	basic_cd = basic_spec.interval / (1.0 + tb("atk_speed"))
+	if hero and String(talent.get("physique", "")) == "sword_body" and basic_spec.form in ["sword", "saber"] and (basic_hits + 1) % 10 == 0:
+		add_tbuf("intent", minf(3.0, tb("intent") + 1.0), 30.0)   # Innate Sword Body: sword-intent stacks
 	basic_hits += 1
 	if basic_spec.get("hp_cost", 0.0) > 0.0:
 		hp = maxf(1.0, hp - basic_spec.hp_cost)
@@ -753,6 +775,20 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 			amount *= 1.0 - float(talent.same_realm_dr)
 	if vuln_t > 0.0: amount *= 1.15
 	amount *= 1.0 - clampf(tb("dr"), 0.0, 0.9)
+	# M1b.2b: element resistance (your own elements −15%, the one that overcomes your main element +15%)
+	if hero and src is Actor:
+		if (talent.get("resist", []) as Array).has(src.element):
+			amount *= 0.85
+		elif (talent.get("weak", []) as Array).has(src.element):
+			amount *= 1.15
+		if String(talent.get("bone", "")) == "dragon_bone" and src.kind in ["beast", "swarm"] and src.realm_tier < realm_tier + 0.3:
+			amount *= 0.8   # True Dragon Bone: lesser beasts fear your blood
+		if String(talent.get("physique", "")) == "thunder_body" and (src.element == "lightning" or fx.has("chain")):
+			qi = minf(max_qi, qi + amount * 0.3)   # Thunder Body: lightning feeds you
+	if src is Actor and src.hero and src.rage_hits > 0:   # Tyrant Body: a rage blow
+		src.rage_hits -= 1
+		amount *= 1.3
+		if kind != "boss": stun_t = maxf(stun_t, 0.5)
 	var breach := armor_break_t > 0.0
 	if breach:
 		amount *= 1.2
@@ -793,7 +829,7 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 			5: fx["stun_build"] = 0.25
 	if fx.has("burn") and float(talent.get("burn_immune", 0.0)) <= 0.0:
 		burn_dps = fx.burn if burn_t <= 0.0 else maxf(burn_dps, fx.burn)
-		burn_t = 3.0
+		burn_t = 3.0 * (1.5 if src is Actor and (src.talent.get("combos", []) as Array).has("wood_fire") else 1.0)
 	if fx.has("slow"): slow_t = maxf(slow_t, fx.slow)
 	if fx.has("poison") and float(talent.get("poison_res", 0.0)) < 1.0:
 		poison_t = maxf(poison_t, fx.poison)
@@ -813,7 +849,9 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		src.burn_t = maxf(0.0, src.burn_t - 0.5)
 		src.poison_t = maxf(0.0, src.poison_t - 0.5)
 		src.slow_t = maxf(0.0, src.slow_t - 0.5)
-	if fx.has("armor_break"): armor_break_t = fx.armor_break
+	if fx.has("armor_break"): armor_break_t = float(fx.armor_break) * (2.0 if src is Actor and (src.talent.get("combos", []) as Array).has("earth_metal") else 1.0)
+	if src is Actor and src.hero and src.element == "earth" and (src.talent.get("combos", []) as Array).has("fire_earth") and world.rng.randf() < 0.2:
+		world.add_hazard(position, 60.0, 5.0 * src.power, 2.0, src, "magma")   # Fire feeds Earth
 	if fx.has("chill") and float(talent.get("chill_immune", 0.0)) <= 0.0:
 		chill += int(fx.chill)
 		if chill >= 5:
@@ -824,8 +862,9 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		if stun_build >= 1.0:
 			stun_build = 0.0
 			stun_t = 0.8
-	if fx.has("stun") and kind != "boss": stun_t = maxf(stun_t, fx.stun)
-	if not super_armor and knock > 0.0 and kind != "boss" and tb("unstoppable") <= 0.0:
+	var vajra := String(talent.get("physique", "")) == "vajra" and hp > max_hp * 0.5   # Vajra Body: unshakeable above half HP
+	if fx.has("stun") and kind != "boss" and not vajra: stun_t = maxf(stun_t, fx.stun)
+	if not super_armor and knock > 0.0 and kind != "boss" and tb("unstoppable") <= 0.0 and not vajra:
 		vel += (position - from).normalized() * knock * (2.0 if kind in ["beast", "swarm"] else 3.0) * (1.0 - clampf(float(talent.get("kb_res", 0.0)), 0.0, 1.0))
 		if amount >= max_hp * 0.08 and state in ["idle", "run", "attack"]:
 			hit_back = (from.x - position.x) * float(facing) < 0.0
@@ -838,6 +877,18 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		var col := Color(0.55, 0.12, 0.6) if team == 0 else (Color(0.9, 0.1, 0.05) if (crit or breach) else Color(0.78, 0.1, 0.08))
 		world.add_text(hit_center() + Vector2(world.rng.randf_range(-24, 24), -60), txt, col, 32 if crit else (24 if kind != "swarm" else 18))
 	world.hit_feedback(self, src, amount)
+	if hero and amount > 0.0:
+		if String(talent.get("physique", "")) == "tyrant" and rage_hits <= 0:
+			rage += amount / max_hp * 160.0
+			if rage >= 100.0:
+				rage = 0.0
+				rage_hits = 5
+				world.add_text(hit_center() + Vector2(0, -150), "Tyrant's rage!", Color(1, 0.35, 0.25), 28)
+		if String(talent.get("bone", "")) == "sword_bone" and not last_stand_used and hp > 0.0 and hp < max_hp * 0.3:
+			last_stand_used = true
+			add_tbuf("power", 2.0, 4.0)
+			world.add_glyph(hit_center() + Vector2(0, -80), "骨", Color(0.95, 0.95, 0.9))
+			world.add_text(hit_center() + Vector2(0, -150), "The bone sword emerges!", Color(0.95, 0.95, 0.9), 26)
 	if hp <= 0.0 and hero and _phoenix():
 		return amount
 	if hp <= 0.0:

@@ -138,6 +138,58 @@ func _initialize() -> void:
 	var missing := ids.filter(func(x): return not used.has(x))
 	for m in missing: print("   ", m, " ", debug.get(m, ""))
 	check(used.size() == ids.size(), "auto-battle used every awakened skill (%d / %d) %s" % [used.size(), ids.size(), str(missing)])
+	# ---- M1b.2b: root and talent functions (DESIGN/14 §4)
+	var f_lr := mk("demonic", 50, {"physique": {}, "bone": {}, "eye": {}})
+	f_lr.c.root = {"elements": {"wood": 80, "fire": 60, "earth": 40}, "fused": []}
+	check(Talents.cycle_combos(f_lr.c.root).has("wood_fire") and Talents.cycle_combos(f_lr.c.root).has("fire_earth"), "generating pairs give cycle combos")
+	check(Talents.clashes(f_lr.c.root) == 1, "Wood overcomes Earth: one clash")
+	f_lr.c.location = "forest_edge"
+	var f_pm_wood := f_lr.place_mult()
+	f_lr.c.location = "wanbao_city"
+	var f_pm_water := f_lr.place_mult()
+	check(f_pm_wood > 1.2 and f_pm_water < 1.0, "a Wood place speeds a Wood root (×%.2f); a Metal place (Metal overcomes Wood) slows it (×%.2f)" % [f_pm_wood, f_pm_water])
+	f_lr.c.basic_element = "fire"
+	check(f_lr.c.element() == "fire", "switch the basic attack to another element of your root")
+	f_lr.c.basic_element = "ice"
+	check(f_lr.c.element() == "wood", "elements outside your root are refused")
+	var hs2 := f_lr.hero_stats()
+	check((hs2.resist as Array).has("wood") and (hs2.weak as Array).has("metal"), "resist your elements; Metal overcomes your main Wood")
+	var f_le := mk("genius", 51, {"physique": {"id": "emperor", "stage": 1}, "bone": {}, "eye": {}})
+	var f_knelt := 0
+	for i in 40:
+		if not f_le.emperor_surrender("bandits").is_empty():
+			f_knelt += 1
+	check(f_knelt > 10 and f_le.emperor_surrender("tide").is_empty(), "the Emperor Physique makes human ambushers kneel (%d / 40), never beasts" % f_knelt)
+	var f_ld := mk("genius", 52, {"physique": {}, "bone": {"id": "dao_bone", "stage": 0}, "eye": {}})
+	f_ld.c.base = f_ld.c.needed()
+	f_ld.c.layer = 14
+	for i in 6:
+		f_ld.c.base = f_ld.c.needed()
+		var bb0 := f_ld.c.base
+		var rres := f_ld.minor_breakthrough()
+		if not rres.ok:
+			check(f_ld.c.base >= bb0, "Dao Bone: a failed breakthrough loses no base")
+			break
+	var f_lt := mk("genius", 53, {"physique": {"id": "thunder_body", "stage": 0}, "bone": {}, "eye": {}})
+	f_lt.c.layer = 15
+	f_lt.c.base = f_lt.c.needed()
+	f_lt.c.items["foundation_pill"] = 1
+	f_lt.apply_tribulation({"result": "victory"})
+	check(f_lt.c.realm == 2 and f_lt.c.base >= f_lt.c.needed() * 0.49, "Thunder Body: surviving the tribulation fills half the next bar")
+	var f_ls := mk("genius", 54, {"physique": {}, "bone": {}, "eye": {"id": "spirit_eye", "stage": 0}})
+	f_ls.pass_time(31.0)
+	var f_spot: Dictionary = f_ls.world.get("hidden_spot", {})
+	check(not f_spot.is_empty(), "the Spirit-Seeing Eye marks a hidden f_spot each month")
+	f_ls.c.location = String(f_spot.get("loc", f_ls.c.location))
+	check(f_ls.collect_hidden_spot() != "", "walking to the hidden f_spot collects it")
+	var f_lq := mk("mortal", 55, {"physique": {}, "bone": {}, "eye": {}})
+	f_lq.c.layer = 10
+	f_lq.c.base = f_lq.c.needed()
+	check(f_lq.can_major() and f_lq.can_minor(), "QC 10 with a full bar: Foundation or the next layer (your note 10)")
+	var f_fc := f_lq.foundation_forecast()
+	check(int(f_fc.cap) == 2, "at QC 10–11 the best foundation is Standard")
+	f_lq.c.layer = 15
+	check(int(f_lq.foundation_forecast().cap) == 4 and float(f_lq.foundation_forecast().score) >= float(f_fc.score) + 29.0, "QC 15: +30 quality and Perfect is possible")
 	# ---- saves: v5, old lives need a new game
 	var old := {"version": 4, "life": {"cultivator": {"name": "Old"}}, "characters": []}
 	var mig := SaveSystem.migrate(old)

@@ -150,9 +150,10 @@ static func minor_chance(c: Cultivator, density := 1.0) -> float:
 	return clampf(ch, 0.05, 0.95)
 
 ## Base gained per day of seclusion.
-static func gain_per_day(c: Cultivator, density := 1.0) -> float:
+static func gain_per_day(c: Cultivator, density := 1.0, place := 1.0) -> float:
 	var g := BASE_GAIN * c.art_rate * root_factor(c.root) * density * (1.0 + c.array_bonus) * c.dao_heart * c.seed_mult
 	g *= 1.0 + c.tmod("cult") + (c.tmod("cult_qc") if c.realm <= 1 else 0.0)
+	g *= place   # M1b.2b: place affinity (Life.place_mult)
 	if c.injury_days > 0:
 		g *= 0.5
 	if c.declining():

@@ -107,7 +107,7 @@ static func date_text(day: float) -> String:
 func pass_time(days: float, passive := true, rate := -1.0) -> bool:
 	if passive and c.alive:
 		var r := rate if rate >= 0.0 else (Cultivation.PASSIVE_RATE if not cave_here().is_empty() else Cultivation.ROAD_RATE)
-		var g := Cultivation.gain_per_day(c, density) * r * days
+		var g := Cultivation.gain_per_day(c, density, place_mult()) * r * days
 		c.base = minf(c.base + g, c.needed() * 1.5)
 		last_passive += g
 	c.day += days
@@ -241,6 +241,71 @@ func _world_month() -> void:
 	world["quiet"] = int(world.get("quiet", 0)) + 1   # months without an event (the director's drought fix)
 	World.month(self)
 	_doom_month()
+	_talent_month()
+
+# ---------------------------------------------------------------- M1b.2b: root and talent functions (DESIGN/14 §4)
+## Seclusion speed from the place's element: in your root ×(1 + 0.3 × purity), overcoming your main element ×0.85.
+func place_mult() -> float:
+	var els := WorldMap.place_elements(c.location)
+	if els.is_empty():
+		return 1.0
+	var pid := String(c.physique.get("id", ""))
+	var best := 0.0
+	for e in els:
+		best = maxf(best, Talents.purity_of(c.root, String(e)))
+	if pid == "chaos_body":
+		best = maxf(best, 60.0)   # every place counts as your element
+	var m := 1.0 + 0.3 * best / 100.0 if best > 0.0 else 1.0
+	var main := String(Talents.best(c.root)[0])
+	if best <= 0.0 and Talents.OVERCOMES.get(String(els[0]), "") == main:
+		m = 0.85
+	# talents that love certain places
+	var likes := {"nine_yang": ["fire"], "nine_yin": ["water", "ice"], "severed_yin": ["water", "ice"], "burning_blood": ["fire"],
+		"calamity_poison": ["poison"], "thunder_body": ["lightning"]}
+	for e in els:
+		if String(e) in likes.get(pid, []):
+			m *= 1.5 if pid == "calamity_poison" else 1.3
+			break
+	if String(c.eye.get("id", "")) == "sun_moon" and (els.has("fire") or els.has("water")):
+		m *= 1.2
+	return m
+
+## Base per day of seclusion here (with place affinity).
+func speed_here() -> float:
+	return Cultivation.gain_per_day(c, density, place_mult()) * (1.25 if c.tmod("qi_vortex") > 0.0 else 1.0)
+
+## Ancient Emperor Physique: lesser human ambushers may surrender before the fight. Returns result lines or [].
+func emperor_surrender(enc: String) -> Array:
+	if String(c.physique.get("id", "")) != "emperor" or not enc in ["rogue_toll", "bandits", "thief"]:
+		return []
+	if rng.randf() > (0.6 if int(c.physique.get("stage", 0)) >= 1 else 0.4):
+		return []
+	var stones := rng.randi_range(20, 60) * (1 + c.realm)
+	c.spirit_stones += stones
+	c.add_log("Under the pressure of your Emperor Physique, the ambushers knelt and gave up their pouch (%d stones)." % stones)
+	return ["Your bloodline's pressure falls on them like a mountain. They kneel before a single blow is struck and empty their pouches: +%d spirit stones." % stones]
+
+## Spirit-Seeing Eye: collect the month's hidden spot if you stand on it.
+func collect_hidden_spot() -> String:
+	var hs: Dictionary = world.get("hidden_spot", {})
+	if hs.is_empty() or String(hs.get("loc", "")) != c.location or c.day > float(hs.get("until", 0.0)):
+		return ""
+	world.erase("hidden_spot")
+	var r := rng.randi_range(0, 2)
+	var msg := ""
+	match r:
+		0:
+			var st := rng.randi_range(60, 160)
+			c.spirit_stones += st
+			msg = "Your Spirit-Seeing Eye follows a thread of qi to a cache under a stone: %d spirit stones." % st
+		1:
+			c.items["qi_gathering"] = int(c.items.get("qi_gathering", 0)) + 2
+			msg = "Your Spirit-Seeing Eye finds a ring of spirit grass: two Qi Gathering Pills' worth."
+		2:
+			c.items["enlightenment_tea"] = int(c.items.get("enlightenment_tea", 0)) + 1
+			msg = "Your Spirit-Seeing Eye finds an old tea bush on a ledge no one looks at: Enlightenment Tea."
+	c.add_log(msg)
+	return msg
 
 # ---------------------------------------------------------------- M1b.2: talents, curses, training
 ## Attribute growth on a minor breakthrough: +1 to two attributes (leaning on your art's form) and +0.5 Vitality.
@@ -304,6 +369,22 @@ func master_curse(text: String) -> String:
 	c._mods_key = ""
 	c.add_log("Mastered the %s: it becomes the %s." % [d.name, Talents.data("physique", to).name], true)
 	return text + " (%s → %s)" % [d.name, Talents.data("physique", to).name]
+
+## Monthly world functions of talents: Kirin Bone luck, Spirit-Seeing Eye hidden spots.
+func _talent_month() -> void:
+	if not c.alive:
+		return
+	if String(c.bone.get("id", "")) == "kirin" and rng.randf() < 1.0 / 12.0:
+		var st := rng.randi_range(80, 200)
+		c.spirit_stones += st
+		news.append("Kirin's luck: a grateful merchant, a lost purse, a hermit's gift; somehow %d spirit stones find their way to you." % st)
+		c.add_log("A fortunate encounter (Kirin Bone): +%d spirit stones." % st)
+	if String(c.eye.get("id", "")) == "spirit_eye" and not world.has("hidden_spot"):
+		var near := WorldMap.neighbors(c.location).map(func(e): return String(e[0])).filter(func(id): return WorldMap.LOCATIONS.has(id))
+		near.append(c.location)
+		var at := String(near[rng.randi_range(0, near.size() - 1)])
+		world["hidden_spot"] = {"loc": at, "until": c.day + 60.0}
+		news.append("Your Spirit-Seeing Eye catches a glint of hidden qi near %s. It will fade in two months." % WorldMap.loc(at).name)
 
 ## Monthly doom of a cursed physique.
 func _doom_month() -> void:
@@ -453,9 +534,10 @@ func price(id: String, store: String) -> int:
 	if Cultivation.QUICK_PRICES.has(id):
 		return int(round(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2 * mult)))
 	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})
+	var mk_k := 0.8 if String(c.physique.get("id", "")) == "medicine_king" else 1.0   # Medicine King: pill sense
 	if store == "sect":
-		return int(round(int(it.get("cost", 0)) * charm_mult()))
-	return int(round(int(it.get("market", 0)) * mult * charm_mult()))
+		return int(round(int(it.get("cost", 0)) * charm_mult() * mk_k))
+	return int(round(int(it.get("market", 0)) * mult * charm_mult() * mk_k))
 
 ## M1b.2 Charm: buy prices −0.3% per point above 15 (cap ±20%); sell prices the other way.
 func charm_mult(selling := false) -> float:
@@ -478,7 +560,7 @@ func seclude_step(days: float) -> Dictionary:
 	while left > 0.0001:
 		var step := minf(left, MONTH)
 		# gain for this slice (injury may end inside it; close enough at month resolution)
-		var g := Cultivation.gain_per_day(c, density) * step
+		var g := Cultivation.gain_per_day(c, density, place_mult()) * step * (1.25 if c.tmod("qi_vortex") > 0.0 else 1.0)   # Immortal Physique: qi vortex
 		var cap := c.needed() * 1.5
 		c.base = minf(c.base + g, cap)
 		out.gained += g
@@ -518,6 +600,8 @@ func _seclusion_event(months: float) -> Dictionary:
 				"insight":
 					var b := c.needed() * 0.3
 					c.base += b
+					if String(c.physique.get("id", "")) == "dao_embryo":   # Innate Dao Embryo: enlightenment
+						c.add_attr("comprehension", 1.0)
 					if Cultivation.ORIGINS[c.origin].get("seed", false):
 						c.seed_mult = minf(4.0, c.seed_mult + 0.15)
 					c.add_log("Insight during seclusion (+%d base)." % roundi(b))
@@ -562,8 +646,10 @@ func minor_breakthrough() -> Dictionary:
 		c.add_log("Broke through to %s." % c.label(), true)
 		autosave()
 		return {"ok": true, "chance": ch, "text": "Breakthrough! You reach %s.\n%s" % [c.label(), grew]}
-	c.base = maxf(0.0, c.base - c.needed() * 0.1)
-	c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 90.0) * (1.0 - clampf(c.tmod("injury"), 0.0, 0.8)))
+	if String(c.bone.get("id", "")) != "dao_bone":   # Dao Bone: a failure loses no base
+		c.base = maxf(0.0, c.base - c.needed() * 0.1)
+	if String(c.physique.get("id", "")) != "immortal":   # Immortal Physique: failures never injure
+		c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 90.0) * (1.0 - clampf(c.tmod("injury"), 0.0, 0.8)))
 	c.stats.failed_breakthroughs += 1
 	c.flags["bt_fails"] = int(c.flags.get("bt_fails", 0)) + 1
 	c.add_log("Breakthrough to the next layer failed; injured.")
@@ -603,7 +689,7 @@ func use_item(id: String) -> String:
 		return ""
 	match id:
 		"qi_gathering":
-			var b := c.needed() * 0.12
+			var b := c.needed() * 0.12 * (1.5 if String(c.physique.get("id", "")) == "medicine_king" else 1.0) * (1.0 + c.tmod("pill"))
 			c.base = minf(c.base + b, c.needed() * 1.5)
 			pass_time(1.0)
 			c.items[id] -= 1
@@ -854,6 +940,8 @@ func hero_stats() -> Dictionary:
 	var physical := c.form in ["sword", "saber", "spear", "fist", "palm"]
 	var match_m := Talents.match_mult(c.root, el, float(m.get("no_mismatch", 0.0)) > 0.0) / 1.15
 	var pw := match_m * (1.0 + float(m.get("power", 0.0)) + float(m.get("el_" + el, 0.0)) + float(m.get("form_" + c.form, 0.0)))
+	if String(c.bone.get("id", "")) == "rebel_bone":   # defiance: +1% per 10 attention (cap +25%)
+		pw *= 1.0 + minf(0.25, c.heaven_attention / 1000.0)
 	pw *= 1.0 + 0.004 * Attributes.d(c.attr("body" if physical else "qi_control"))
 	var erosion := float(c.doom.get("erosion", 0.0)) if String(c.physique.get("id", "")) == "calamity_poison" else 0.0
 	var hp := (1.0 + 0.01 * Attributes.d(c.attr("body")) + float(m.get("hp", 0.0))) * (1.0 - erosion)
@@ -870,14 +958,16 @@ func hero_stats() -> Dictionary:
 	return {"name": c.name, "power": maxf(0.3, pw), "hp": maxf(0.3, hp),
 		"dr": clampf(0.002 * Attributes.d(c.attr("body")), -0.1, 0.3) + float(m.get("dr", 0.0)),
 		"qi_regen": 0.01 * qc + float(m.get("qi_regen", 0.0)),
-		"crit": maxf(0.0, 0.001 * qc + 0.0005 * Attributes.d(c.fortune) + float(m.get("crit", 0.0))),
+		"crit": maxf(0.0, 0.001 * qc + 0.0005 * Attributes.d(c.fortune) + float(m.get("crit", 0.0)) + (0.05 if Talents.cycle_combos(c.root).has("earth_metal") else 0.0)),
 		"crit_dmg": 0.8 + float(m.get("crit_dmg", 0.0)),
 		"qi_max": 1.0 + float(m.get("qi", 0.0)),
-		"qi_cost": clampf(1.0 - 0.005 * qc, 0.7, 1.2),
+		"qi_cost": clampf(1.0 - 0.005 * qc, 0.7, 1.2) * (1.0 + 0.05 * Talents.clashes(c.root)),
 		"cd_mult": clampf(1.0 - 0.003 * qc, 0.8, 1.1),
 		"ds_max": clampf(1.0 + 0.02 * Attributes.d(ds), 0.6, 3.0),
-		"soul": 1.0 + 0.02 * Attributes.d(c.attr("soul")) + float(m.get("soul_atk", 0.0)),
+		"soul": (1.0 + 0.02 * Attributes.d(c.attr("soul")) + float(m.get("soul_atk", 0.0))) * (1.5 if String(c.physique.get("id", "")) == "ethereal" else 1.0),
 		"regen": float(m.get("regen", 0.0)) + 0.0002 * maxf(0.0, Attributes.d(c.attr("vitality"))),
+		"combos": Talents.cycle_combos(c.root), "clash": Talents.clashes(c.root),
+		"resist": Talents.root_set(c.root), "weak": [_overcomer(String(Talents.best(c.root)[0]))],
 		"swords": swords, "skills": sk, "aura": aura, "supreme": String(c.bone.get("variant", "palm")),
 		"inspect": ds + float(m.get("inspect", 0.0)),
 		"mods": {"kill_power": m.get("kill_power", 0.0), "kill_cap": m.get("kill_cap", 0.0), "kb_res": m.get("kb_res", 0.0),
@@ -885,7 +975,14 @@ func hero_stats() -> Dictionary:
 			"illusion_immune": m.get("illusion_immune", 0.0), "higher_realm": m.get("higher_realm", 0.0),
 			"same_realm_dr": m.get("same_realm_dr", 0.0), "range": m.get("range", 0.0), "far_crit": m.get("far_crit", 0.0),
 			"hit_poison": m.get("hit_poison", 0.0), "attention": c.heaven_attention,
-			"nirvana": 0.0 if c.flags.get("nirvana_used", false) else m.get("nirvana", 0.0), "awe": m.get("awe", 0.0)}}
+			"nirvana": 0.0 if c.flags.get("nirvana_used", false) else m.get("nirvana", 0.0), "awe": m.get("awe", 0.0),
+			"physique": String(c.physique.get("id", "")), "bone": String(c.bone.get("id", "")), "eye": String(c.eye.get("id", ""))}}
+
+func _overcomer(el: String) -> String:
+	for a in Talents.OVERCOMES:
+		if Talents.OVERCOMES[a] == el:
+			return a
+	return ""
 
 func tribulation_opts() -> Dictionary:
 	var o := fight_opts("spar")
@@ -939,7 +1036,10 @@ func apply_fight(r: Dictionary) -> Array:
 	if sp[0] == "king":   # each new king of the same ground teaches half as much as the last
 		danger *= pow(0.5, float(c.flags.get("king_kills_" + sp[1], 0)))
 	var base := c.needed() * share * clampf(k / 8.0, 0.25, 1.25) * danger * (1.0 if won else 0.35)   # M1a.2: 3 packs per hunt
-	base *= (1.4 if c.flags.get("sutra_blood", false) else 1.0) * (1.0 + c.tmod("insight")) * pow(0.6, _fatigue)
+	var war := String(c.physique.get("id", "")) == "war_body"   # Primordial War Body: battle cultivation
+	base *= (1.4 if c.flags.get("sutra_blood", false) else 1.0) * (1.0 + c.tmod("insight")) * (1.0 if war else pow(0.6, _fatigue))
+	if war and sp[0] == "king":
+		base *= 1.5
 	c.base = minf(c.base + base, c.needed() * 1.5)
 	var cores := int(r.get("cores", 0))
 	if World.tide_active(self) and sp[1] in ["baishou", "hills"] and sp[0] in ["hunt", "king"]:
@@ -951,6 +1051,19 @@ func apply_fight(r: Dictionary) -> Array:
 	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
 	if stones > 0:
 		lines.append("Spirit stones +%d (beast cores sold)" % stones)
+	# Double Pupils: copy the basic art of a cultivator you defeated
+	if won and String(c.eye.get("id", "")) == "double_pupil":
+		for t in r.get("kills", {}):
+			var ed: Dictionary = CombatWorld.ENEMIES.get(t, {})
+			if String(ed.get("kind", "")) in ["human", "boss"] and ed.has("form"):
+				var have := c.manuals.any(func(mm): return String(mm.form) == String(ed.form))
+				if not have:
+					var art := {"form": String(ed.form), "grade": "spirit", "affixes": [], "mastery": 5}
+					art["name"] = Arts.manual_name(String(ed.form), "spirit", c.element())
+					c.manuals.append(art)
+					lines.append("Your Double Pupils saw through the %s's art: you learned %s." % [ed.name, art.name])
+					c.add_log("Copied %s with the Double Pupils." % art.name, true)
+					break
 	for gid in r.get("gear", []):
 		c.gear[String(gid)] = int(c.gear.get(String(gid), 0)) + 1
 		lines.append("Equipment: %s (%s)" % [Gear.item_name(String(gid), c.form), Gear.describe(String(gid))])
@@ -1009,6 +1122,9 @@ func apply_tribulation(r: Dictionary) -> Array:
 		var gname: String = Cultivation.FOUNDATION[c.foundation]
 		for ln in grow_major():
 			lines.append(ln)
+		if String(c.physique.get("id", "")) == "thunder_body":
+			c.base = c.needed() * 0.5
+			lines.append("Your Thunder Body drinks the tribulation's lightning: half of your next bar is already full.")
 		c.add_log("Survived the Heavenly Tribulation: Foundation Establishment, a %s Foundation! Lifespan now %d." % [gname, roundi(c.lifespan())], true)
 		lines.append("You survive the Heavenly Tribulation and reach Foundation Establishment!")
 		lines.append("You have built a %s Foundation (quality %d: %s; fate %+d)." % [gname, roundi(score), fc.text, roundi(fate)])

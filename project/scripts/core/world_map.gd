@@ -98,6 +98,15 @@ const ROADS := [
 ]
 
 ## Town markets: what they stock and how they price (buy = what you pay, sell = what they pay for materials).
+## M1b.2b (your note 4): the element of each place (seclusion where it matches your root is faster).
+const PLACE_ELEMENTS := {"qingxu_sect": ["fire"], "qinghe_city": ["earth"], "willow_ferry": ["water"], "iron_tusk_hills": ["earth"],
+	"forest_edge": ["wood"], "hunters_camp": ["wood"], "spirit_spring": ["water", "wood"], "deep_forest": ["wood"],
+	"xuanji_sect": ["metal"], "beast_garden": ["wood"], "cloudmist_town": ["water"], "rockfall_ravine": ["earth"],
+	"thundercloud_cliffs": ["lightning", "metal"], "hermits_peak": ["wind", "wood"], "xuesha_sect": ["blood"], "blood_pens": ["blood"],
+	"puppet_village": ["dark"], "mistvenom_marsh": ["poison", "water"], "wanbao_city": ["metal"]}
+static func place_elements(id: String) -> Array:
+	return PLACE_ELEMENTS.get(id, [])
+
 const MARKETS := {
 	"qinghe": {"name": "Qinghe City market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tempering_herbs", "jade_face_pill"],
 		"gear": ["weapon_mortal", "robe_mortal"]},

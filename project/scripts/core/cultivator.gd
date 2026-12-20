@@ -15,6 +15,7 @@ var karma := 0.0                 # −100..+100 (demonic path, 2b)
 var impurity := 0.0              # 0..100
 var infamy := 0.0                # bounty heat
 var doom := {}                   # cursed physique state: erosion, paused_until, halved...
+var basic_element := ""          # M1b.2b: the element your basic attack uses ("" = your root's strongest / mutation)
 var difficulty := "cultivator"   # mortal | cultivator | heaven
 var death_mode := "choose"       # legacy | restart | choose
 var day := 0.0                   # calendar day (Liufang era)
@@ -122,6 +123,8 @@ func label() -> String:
 	return Cultivation.realm_label(realm, layer)
 
 func element() -> String:
+	if basic_element != "" and Talents.switchable(root, String(physique.get("id", "")) == "chaos_body").has(basic_element):
+		return basic_element
 	return Talents.combat_element(root)
 
 func add_log(text: String, milestone := false) -> void:
@@ -149,7 +152,7 @@ func to_dict() -> Dictionary:
 	var d := {}
 	for k in ["name", "gender", "origin", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
-			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom",
+			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
 			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "chronicle", "stats"]:
 		d[k] = get(k)
 	return d

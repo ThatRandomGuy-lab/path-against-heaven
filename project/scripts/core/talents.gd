@@ -153,6 +153,58 @@ static func match_mult(root: Dictionary, element: String, no_mismatch := false) 
 		return 1.18   # Chaos Body: every element matches at 60 purity
 	return 0.9
 
+# ---- M1b.2b (your note 4): the five-element cycle
+const GENERATES := {"wood": "fire", "fire": "earth", "earth": "metal", "metal": "water", "water": "wood"}
+const OVERCOMES := {"wood": "earth", "earth": "water", "water": "fire", "fire": "metal", "metal": "wood"}
+const COMBO_TEXT := {"wood_fire": "Wood feeds Fire: your burns last 50% longer", "fire_earth": "Fire feeds Earth: Earth hits leave burning ground",
+	"earth_metal": "Earth bears Metal: armour-break lasts twice as long, +5% crit", "metal_water": "Metal carries Water: Water shots pierce one more foe",
+	"water_wood": "Water nourishes Wood: Wood's heal-on-hit doubled"}
+
+## Every element the root counts as (its own elements, plus a mutation's parents; Chaos counts as all five).
+static func root_set(root: Dictionary) -> Array:
+	var out: Array = (root.get("elements", {}) as Dictionary).keys()
+	for p in root.get("fused", []):
+		if not out.has(p):
+			out.append(p)
+	return out
+
+static func cycle_combos(root: Dictionary) -> Array:
+	var st := root_set(root)
+	var out := []
+	for a in GENERATES:
+		if st.has(a) and st.has(GENERATES[a]):
+			out.append("%s_%s" % [a, GENERATES[a]])
+	return out
+
+static func clashes(root: Dictionary) -> int:
+	var st := root_set(root)
+	var n := 0
+	for a in OVERCOMES:
+		if st.has(a) and st.has(OVERCOMES[a]):
+			n += 1
+	return n
+
+## Purity the root has in an element (a mutation's parents at half its purity).
+static func purity_of(root: Dictionary, el: String) -> float:
+	var els: Dictionary = root.get("elements", {})
+	if els.has(el):
+		return float(els[el])
+	if els.has("chaos"):
+		return float(els.chaos)
+	var m := mutation(root)
+	if m != "" and el in root.get("fused", []):
+		return float(els[m]) * 0.5
+	return 0.0
+
+## Elements the cultivator may switch the basic attack to (Arts tab).
+static func switchable(root: Dictionary, chaos_body := false) -> Array:
+	var out: Array = (root.get("elements", {}) as Dictionary).keys().filter(func(e): return Arts.ELEMENTS.has(e))
+	if chaos_body:
+		for e in FIVE:
+			if not out.has(e):
+				out.append(e)
+	return out
+
 static func el_name(e: String) -> String:
 	return String(Arts.ELEMENTS[e].name) if Arts.ELEMENTS.has(e) else e.capitalize()
 
@@ -213,7 +265,7 @@ const PHYSIQUES := {
 		"mods": {"body": 8, "hp": 0.1, "kb_res": 0.3}, "gp": {"hp": 0.1, "kb_res": 0.7}, "skill": "tk_roar",
 		"txt": ["Body +8; HP +10%; knockback resistance 30%.", "HP +20%, unstoppable while attacking; Roar grants super armour."]},
 	"immortal": {"name": "Immortal Physique", "cn": "仙灵体", "tier": "rare", "col": Color(0.75, 0.95, 1.0),
-		"mods": {"cult": 0.15, "vitality": 6}, "gp": {"bt": 0.05}, "ult": {"life": 0.2}, "skill": "tk_immortal_light",
+		"mods": {"cult": 0.15, "vitality": 6, "qi_vortex": 1}, "gp": {"bt": 0.05}, "ult": {"life": 0.2}, "skill": "tk_immortal_light",
 		"txt": ["Cultivation speed ×1.15; Vitality +6.", "Breakthroughs +5%; lifespan +20%."]},
 	"nine_yang": {"name": "Nine Yang Physique", "cn": "九阳之体", "tier": "rare", "col": Color(1.0, 0.55, 0.15),
 		"mods": {"el_fire": 0.15, "regen": 0.004, "burn_immune": 1}, "gp": {"el_fire": 0.1}, "skill": "tk_blazing_sun",
@@ -237,7 +289,7 @@ const PHYSIQUES := {
 		"mods": {"no_mismatch": 1, "cult_qc": -0.15, "attention": 0.3}, "gp": {"cult": 0.25}, "skill": "tk_chaos_qi",
 		"txt": ["No element-mismatch penalty; every element matches at 60 purity; cultivation ×0.85 in QC; Heaven's attention ×1.3.", "The slow start becomes ×1.25; Chaos Domain."]},
 	"dao_embryo": {"name": "Innate Dao Embryo", "cn": "先天道胎", "tier": "legendary", "col": Color(0.9, 0.95, 0.75),
-		"mods": {"comprehension": 12, "mastery": 0.5, "insight_events": 0.5}, "gp": {"bt": 0.05}, "skill": "tk_dao_resonance",
+		"mods": {"comprehension": 12, "mastery": 1.0, "insight_events": 1.0}, "gp": {"bt": 0.05}, "skill": "tk_dao_resonance",
 		"txt": ["Comprehension +12; art mastery ×1.5; insight events more often.", "Breakthroughs +5%; Resonance lasts 12 s."]},
 	# ---- cursed (§13.2): huge power, a doom you must cure or master ----
 	"severed_yin": {"name": "Severed Yin Meridians", "cn": "九阴绝脉", "tier": "cursed", "col": Color(0.45, 0.65, 0.95),
@@ -273,7 +325,7 @@ const PHYSIQUES := {
 
 const BONES := {
 	"jade_marrow": {"name": "Jade Marrow Bone", "cn": "玉髓骨", "tier": "minor", "col": Color(0.6, 0.95, 0.8),
-		"mods": {"vitality": 6, "purge": 1.0, "charm": 4}, "gp": {"purge": 1.0}, "skill": "tk_jade_purity",
+		"mods": {"vitality": 6, "purge": 1.0, "charm": 4, "pill": 0.25}, "gp": {"purge": 1.0}, "skill": "tk_jade_purity",
 		"txt": ["Vitality +6; impurity purges ×2; Charm +4.", "×3 purges; immune to impurity from pills."]},
 	"kirin": {"name": "Kirin Bone", "cn": "麒麟骨", "tier": "minor", "col": Color(0.95, 0.75, 0.35),
 		"mods": {"fortune": 6, "loot": 0.15}, "gp": {"fortune": 4}, "skill": "tk_kirin_blessing",
@@ -370,6 +422,45 @@ const SKILLS := {
 	"tk_terror_gaze":    {"name": "Terror Gaze",       "glyph": "恐", "cd": 16.0, "range": 600.0, "kind": "cone",  "p": {"angle": 60.0, "fear": 2.0}},
 	"tk_pupil_light":    {"name": "Pupil Light",       "glyph": "重", "cd": 14.0, "range": 1000.0, "kind": "beam", "p": {"dmg": 70.0, "w": 40.0, "fx": {"pierce_def": 1.0}, "col": Color(0.95, 0.85, 1.0)}},
 	"tk_annihilation":   {"name": "Annihilation Gaze", "glyph": "灭", "cd": 30.0, "range": 800.0, "kind": "blast", "p": {"r": 260.0, "dmg": 90.0, "col": Color(0.6, 0.05, 0.1)}},
+}
+
+## M1b.2b (DESIGN/14 §4): each talent's unique function, shown on the Talents tab. [C] cultivation, [W] world,
+## [F] combat, [A] arts and crafts. "(arts phase)" / "(crafts phase)" / "(2c events)" mark parts that switch on later.
+const FUNCTIONS := {
+	"war_body": "[C] Battle cultivation: no fight-fatigue penalty on battle insight; +50% insight from beast kings.",
+	"vajra": "[F] Cannot be stunned or knocked back while above half HP. [A] Body forging costs half and failures never injure.",
+	"medicine_king": "[W] Pill sense: pills cost 20% less and Qi Gathering Pills give +50%. [A] Alchemy success (crafts phase).",
+	"thunder_body": "[C] Tribulation feast: surviving a tribulation fills half your next bar. [F] Lightning that hits you restores qi. Thundercloud Cliffs suit you (×1.3).",
+	"tyrant": "[F] Rage: taking damage fills a rage meter; full rage makes your next 5 hits stagger foes for +30%. [W] Intimidation options (2c events).",
+	"immortal": "[C] Qi vortex: seclusion pulls in 25% more qi, and failed minor breakthroughs never injure you.",
+	"nine_yang": "[F] A heat aura burns foes next to you. [C] Fire places ×1.3. [W] Harmony with a Nine Yin partner (companions phase, 18+).",
+	"nine_yin": "[F] A chill aura slows foes next to you. [C] Water places ×1.3. [W] Harmony with a Nine Yang partner (companions phase, 18+).",
+	"sword_body": "[F] Every 10 sword or saber hits grant a sword-intent stack (pierce + crit, up to 3). [A] Sword mastery ×2 (arts phase). [W] Sword marks in ruins (2c).",
+	"fiend_body": "[F] +5% lifesteal on every basic hit. [C] Devour and sacrifice yield more, with less impurity.",
+	"ethereal": "[F] Soul attacks ×1.5. [W] Sees spirits and scouts ruins (2c events).",
+	"emperor": "[W] Imperial presence: human ambushers may kneel and hand over their pouch instead of fighting (40%, 60% once awakened).",
+	"chaos_body": "[A] Switch your basic attack to any of the five elements. [C] Every place counts as your element.",
+	"dao_embryo": "[C] Enlightenment: insight events twice as common, each also +1 Comprehension. [A] Mastery ×2 (arts phase).",
+	"severed_yin": "[C] Water places ×1.3.", "calamity_poison": "[C] Poison places (the marsh) ×1.5.", "heaven_envied": "[C] Cultivates fast anywhere.",
+	"burning_blood": "[C] Fire places ×1.3.",
+	"jade_marrow": "[C] Purity: impurity purges ×2 and pills +25%. [A] Graft success +.",
+	"kirin": "[W] Auspicious: about once a year a fortunate encounter brings spirit stones. Loot +15%.",
+	"dragon_bone": "[W][F] Dragon might: lesser beasts deal −20% to you and a quarter of them flee. Beast kings may yield a core (2c).",
+	"sword_bone": "[F] Last stand: once per fight, below 30% HP, the bone sword emerges and you hit ×3 for 4 seconds.",
+	"dao_bone": "[C] A failed minor breakthrough loses no base; Dao Contemplation twice as effective.",
+	"rebel_bone": "[F] Defiance: +1% power per 10 Heaven's attention (up to +25%); weaker tribulation lightning. [W] Defy options (2c).",
+	"fiend_bone": "[A] Graft success +10%, impurity cap +30 (demonic path).",
+	"phoenix_bone": "[F] Rebirth Flame once per fight (awakened); Nirvana once per life.",
+	"immortal_bone": "[C] Ascension sense: +10 foundation quality at every major breakthrough.",
+	"supreme_bone": "[F] An innate Supreme Technique. [W] Bone diggers covet it.",
+	"spirit_eye": "[W] Qi sight: each month a hidden spot (stones, herbs, tea) glints near you on the map; go there to collect it.",
+	"hawk_eye": "[W] Sees ambushes on the road: you may take a detour (+1 day) instead. [F] Longer range.",
+	"truth_eye": "[W] Sees through lies and disguises (2c events). [F] Immune to illusions.",
+	"heaven_eye": "[W] Glimpse of fate: event choices hint at their outcome (2c events). Inspection +20.",
+	"sun_moon": "[F] Burning and freezing gaze. [C] Fire and Water places ×1.2.",
+	"fiend_eye": "[W] Weaker foes sometimes flee; intimidation options (2c).",
+	"double_pupil": "[F][A] Copy: after defeating a human cultivator you learn their basic art (their form).",
+	"annihilation_eye": "Implant only.",
 }
 
 const KINDS := {"physique": PHYSIQUES, "bone": BONES, "eye": EYES}

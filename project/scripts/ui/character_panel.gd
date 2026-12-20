@@ -199,7 +199,7 @@ func _overview() -> void:
 		" (breakthroughs −%d%%)" % roundi(0.3 * c.impurity) if c.impurity >= 1.0 else "", roundi(c.infamy)])
 	if c.injury_days > 0.0:
 		_t("Injured: %d days left (gains halved)." % ceili(c.injury_days), 21, Color(0.55, 0.1, 0.05))
-	_t("Seclusion here: qi %.1f · %.2f base/day" % [life.density, Cultivation.gain_per_day(c, life.density)])
+	_t("Seclusion here: qi %.1f · place ×%.2f · %.2f base/day" % [life.density, life.place_mult(), life.speed_here()])
 	_t("Spirit stones: %d" % c.spirit_stones)
 	_t("At %s, %s." % [WorldMap.loc(c.location).name, WorldMap.region_name(c.location)])
 	var caves := []
@@ -221,6 +221,16 @@ func _talents() -> void:
 		_t("Mutated from %s. It counts as its parents for matching arts, at half the bonus." % " + ".join(fused.map(func(x): return Talents.el_name(x))), 19, Color(0.24, 0.18, 0.13))
 	_t("Seclusion speed from the root ×%.2f · you fight with %s · matching arts +%d%%, others −10%%." % [Talents.root_factor(c.root), Talents.el_name(c.element()),
 		roundi((Talents.match_mult(c.root, c.element()) - 1.0) * 100.0)], 20)
+	# M1b.2b: the five-element cycle in your root
+	var combos := Talents.cycle_combos(c.root)
+	for cb in combos:
+		_t("Cycle combo · " + String(Talents.COMBO_TEXT[cb]) + ".", 20, Color(0.15, 0.25, 0.12))
+	var nclash := Talents.clashes(c.root)
+	if nclash > 0:
+		_t("Clashing elements in your root (%d): techniques cost +%d%% qi." % [nclash, 5 * nclash], 20, Color(0.45, 0.12, 0.08))
+	_t("You resist %s (−15%% damage); %s overcomes your %s (+15%% damage to you). Places of your elements speed seclusion: here ×%.2f." % [
+		", ".join(Talents.root_set(c.root).map(func(e): return Talents.el_name(e))), Talents.el_name(life._overcomer(String(Talents.best(c.root)[0]))),
+		Talents.el_name(String(Talents.best(c.root)[0])), life.place_mult()], 19, Color(0.22, 0.16, 0.12))
 	var keys := {"physique": "V", "bone": "B", "eye": "N"}
 	for pair in c.talent_slots():
 		var kind: String = pair[0]
@@ -246,6 +256,8 @@ func _talents() -> void:
 		nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		hr.add_child(nl)
 		_t("Passives: " + String(d.txt[0]), 20)
+		if Talents.FUNCTIONS.has(String(t.id)):
+			_t("Function: " + String(Talents.FUNCTIONS[String(t.id)]), 20, Color(0.15, 0.25, 0.12))
 		var sk := Arts.tech(String(d.get("skill", "")))
 		if not sk.is_empty():
 			var how := "passive" if sk.kind == "passive" else "key %s, cooldown %ds" % [keys[kind], roundi(float(sk.cd))]

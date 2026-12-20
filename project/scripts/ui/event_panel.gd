@@ -203,6 +203,12 @@ func _finish() -> void:
 		done_cb.call()
 
 func _start_fight(enc: String) -> void:
+	var kneel := life.emperor_surrender(enc)   # Ancient Emperor Physique: lesser ambushers may kneel
+	if not kneel.is_empty():
+		prose.append_text("[i]%s[/i]\n\n" % "\n".join(kneel))
+		story.variables_state.set_variable("won", true)
+		_continue()
+		return
 	if auto:
 		var won := life.rng.randf() < auto_win
 		var lines := life.apply_fight({"fight": "event:" + enc, "result": "victory" if won else "defeat", "kills": {},

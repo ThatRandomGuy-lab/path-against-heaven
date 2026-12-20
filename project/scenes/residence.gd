@@ -67,6 +67,9 @@ func _ready() -> void:
 		elif tree_root.has_meta("arrived"):
 			tree_root.remove_meta("arrived")
 			_news()
+			var hs := life.collect_hidden_spot()   # Spirit-Seeing Eye
+			if hs != "":
+				_message("A hidden spot", [hs])
 			_trigger.call_deferred("enter")
 
 # ---------------------------------------------------------------- layout
@@ -243,7 +246,9 @@ func _refresh() -> void:
 	var pp := "res://art/ui/portrait_hero.png"
 	portrait.texture = load(pp) if ResourceLoader.exists(pp) else load("res://art/frames/hero_sword/idle_00.png")
 	var cv := life.cave_here()
-	place_desc.text = "%s\nQi density %.1f%s." % [L.get("desc", ""), life.density,
+	var pels := WorldMap.place_elements(c.location)
+	place_desc.text = "%s\nQi density %.1f%s%s." % [L.get("desc", ""), life.density,
+		(" · element %s (your seclusion ×%.2f)" % [" + ".join(pels.map(func(e): return Talents.el_name(e))), life.place_mult()]) if not pels.is_empty() else "",
 		(" · your cave" if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
 	var kind := String(L.get("kind", "town"))
 	var bp := "res://art/backdrops/%s.jpg" % ("spot" if kind == "ruin" else kind)
@@ -354,7 +359,7 @@ func _open_seclusion() -> void:
 	_open_dialog("Seclusion")
 	var where := "Seal your cave and cultivate." if not life.open_air() else "Sit down in the open and cultivate. There is no cave to seal here: beasts, thieves and curious cultivators will interrupt you far more often."
 	_text("%s Seclusion is efficient but spends your lifespan (%d years left). Here: qi %.1f, %.2f base/day%s." % [
-		where, floori(c.years_left()), life.density, Cultivation.gain_per_day(c, life.density), " (injured: halved)" if c.injury_days > 0 else ""])
+		where, floori(c.years_left()), life.density, life.speed_here(), " (injured: halved)" if c.injury_days > 0 else ""])
 	if c.bar_full():
 		_text("Your cultivation bar is already full: break through first (Breakthrough).", 22, Color(0.5, 0.1, 0.05))
 	# slider: 1 day .. 100 years on a log scale
@@ -409,7 +414,7 @@ func _sec_sync_typed() -> void:
 	_sec_info()
 
 func _sec_info() -> void:
-	var est := Cultivation.gain_per_day(c, life.density) * sec_days
+	var est := life.speed_here() * sec_days
 	var age_after := c.age_years() + sec_days / Cultivation.DAYS_PER_YEAR
 	sec_info.text = "%s  →  ≈ +%d base   ·   age %.1f → %.1f%s" % [_dur_text(sec_days), roundi(est), c.age_years(), age_after,
 		"   ·   beyond your lifespan!" if age_after >= c.death_age() else ""]
@@ -968,6 +973,16 @@ func _open_art() -> void:
 			life.autosave()
 			_close_dialog())
 		b.disabled = f == c.form
+	# M1b.2b: switch your basic attack's element among your root's elements (the Chaos Body: any of the five)
+	var els := Talents.switchable(c.root, String(c.physique.get("id", "")) == "chaos_body")
+	if els.size() > 1:
+		_text("Element of your basic attack (from your root):", 21)
+		for e in els:
+			var eb := _btn("%s%s" % [Talents.el_name(e), "  (current)" if e == c.element() else ""], func():
+				c.basic_element = e
+				life.autosave()
+				_close_dialog())
+			eb.disabled = e == c.element()
 	_btn("Close", _close_dialog)
 
 # --- death

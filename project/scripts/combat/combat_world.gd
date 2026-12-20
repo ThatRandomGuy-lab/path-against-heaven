@@ -235,6 +235,7 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	a.fname = d.name
 	a.realm_name = d.realm
 	a.realm_tier = d.tier
+	a.element = String(d.get("element", BEAST_ELEMENT.get(String(d.rig), "none")))   # M1b.2b: elements for resistance
 	a.position = pos
 	entities.add_child(a)
 	a.setup(self, d.rig, d.scale, 1)
@@ -683,6 +684,7 @@ var look_id := ""   # M1b encounters: the region's look without a hunting ground
 
 ## M1b event fights. Each lists its enemies (or "home": two beasts from your home ground) and, for beasts,
 ## the hunting ground whose level they keep. Human foes scale to you (Life.fight_opts), never below the region.
+const BEAST_ELEMENT := {"wolf": "wood", "boar": "earth", "ape": "earth", "serpent": "poison", "hawk": "lightning"}
 const ENCOUNTERS := {
 	"rogue_toll": {"name": "Ambush · a rogue cultivator", "enemies": [["rogue", 1]]},
 	"bandits": {"name": "Ambush · bandit cultivators at the pass", "enemies": [["rogue", 2], ["caster", 1]]},
