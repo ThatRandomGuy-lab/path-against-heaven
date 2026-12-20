@@ -72,7 +72,12 @@
 
 - 2026-12-20: M0g built (`DESIGN/M0g-report.md`): 42 painted frames in game for the hero's sword clips; the rest on rig v2. M0g design approved and built (rig v2, keyframed flowing animation, chains, techniques, states, impact feedback). Preview review: far arm looked disconnected and off-colour (darkened copy), a foot vanished behind the other leg mid-run, weapons not truly gripped. Answer: frame-by-frame CG. Pilot: prompt-only frames fail (WAI makes reference sheets, poses ignore prompts, identity drifts); ControlNet is not served; **paint-over (img2img, strength 0.6) of rig renders works** (connected far arm, real grip, both legs). Decision: demo set now (sword chain, idle, run, hurt, dash = 42 frames at 12 fps, hilt-only sources, blade overlaid live so element blades still work), full frame sets for the final protagonist design in M2 (~270 frames ≈ 1,100 Buzz per design). Sword angles fixed (no lag on a held weapon).
 
+- 2026-12-20: M0g reviewed: "combat looks better now"; still a bit clunky here and there (to fix in the next phase). Budget raised to 20,000 Buzz. The 3 floating lines = the hero's orbiting flying swords (code-drawn placeholder). Next phase: M1a (question round started).
+
+- 2026-12-20: M1a question round: classic xianxia lifespans (QC 120 / FE 250 / CF 500 / NS 1000; Yan Shiqing → ~480), cave residence hub, time-lapse seclusion, 1–2 h per QC life, root by Fate roll (3 rerolls, +fortune) or free Choice within origin, shadow-self heart demon, fix all 4 clunky spots (painted↔rig, turning/start-stop, moving while attacking, hit reactions) + painted orbiting swords, full painted sets wait for M2. Draft: `DESIGN/10-m1a-cultivation-loop.md`.
+
 ## Open questions
+- M1a design (`DESIGN/10-m1a-cultivation-loop.md`) awaiting approval.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -91,7 +96,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: beta cap raised to ~6,500 Buzz at M0 (from 3,000), staged in batches. Spent so far on this project: 1,111 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames).
+- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: 1,111 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames).
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.

@@ -25,7 +25,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | M0e | Dissolving bodies, readable text, projectile per form × element, solid props | ✅ |
 | M0f | Painted loot icons + 70 painted projectile paths (Anima), pure-qi path | ✅ approved ("combat looks good for now") |
 | M0g | Animation pass: rig v2, flowing keyframed motion, 3-hit chains, technique animations, impact feedback, painted-frame demo (`DESIGN/M0g-report.md`) | ✅ built, awaiting review |
-| M1a | Cultivation life loop + greybox character creation (3 origins) | ⬜ question round after M0g |
+| M1a | Cultivation life loop + greybox character creation (3 origins) + animation polish (`DESIGN/10-m1a-cultivation-loop.md`) | 📝 design awaiting approval |
 | M1b+ | Remaining M1 core systems in playable sub-builds | ⬜ |
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
 
@@ -41,6 +41,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 - Per-preset protagonist CG variants (after the art pipeline is proven)
 - Painted enemy attack sprites (wolf claws, Moonfall crescent, hit impacts): with the monster art round
 - Optional rerolls: earth spell (reads as a golden drill), palm fan clutter at the cast
+- M2 note: appearance customization vs painted frame sets (each look needs its own frames) → propose appearance presets
 - Later realms 5–9 (Spirit Transformation → Dao Origin) and other worlds beyond Liufang
 - 4 more origins' casts (rival, villain, mentor) when those origins are added
 - Switch scenes from sensual-fade to fully explicit (your call, later)
