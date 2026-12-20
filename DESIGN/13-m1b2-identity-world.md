@@ -1,4 +1,4 @@
-# M1b.2: Cultivator identity + world content (⏳ awaiting your approval)
+# M1b.2: Cultivator identity + world content (✅ approved 2026-12-20, with the research additions in §13)
 
 From your M1b.1 playtest notes (1–8) and the question round of 2026-12-20. Your answers are marked **(you)**. Where you left a detail open I propose a value, marked *proposed*; change anything at approval.
 
@@ -414,9 +414,11 @@ Artifacts are bonded magic treasures, each with an active skill on **Z** or **C*
 | Full-body figures (male, female) | ~30 |
 | Test stone + fate tablets | ~30 |
 | 3 ruin backdrops + ~12 event illustrations | ~100 |
-| **Planned total** | **~1,810** |
+| §13: 8 eye + 4 cursed-physique icons, 12 skill icons | ~240 |
+| §13: 9 body-forging stage icons + 1 forging illustration | ~50 |
+| **Planned total** | **~2,100** |
 
-The remaining ~690 is reserve for rerolls.
+The remaining ~400 is reserve for rerolls.
 
 ---
 
@@ -431,6 +433,7 @@ The remaining ~690 is reserve for rerolls.
 | a.3 | 9 new combat elements: on-hit effects and projectile hookup | L |
 | a.4 | Physiques and bones: data, passives, awakening at breakthroughs | M |
 | a.5 | 24 awakened skills on V and B (auto-battle uses them), stage upgrades, auras | L |
+| a.5b | §13: special eyes (8, skills on N) and cursed physiques (4, doom clocks, cure routes) | M |
 | a.6 | Attributes: derived stats, effects in every formula, grade words, growth on breakthroughs | M |
 | a.7 | Training actions + attribute pills in stores | M |
 | a.8 | Creation: root-testing ceremony, fate tablets, separate rerolls, Choice mode | M |
@@ -449,7 +452,8 @@ The remaining ~690 is reserve for rerolls.
 | b.4 | The 3 demonic arts; Devour, Sacrifice (Xuesha pens), Plunder and graft, Soul Lamp escape | L |
 | b.5 | Karma, impurity, infamy: effects, purging, bounty-hunter ambushes, bone-digger events | M |
 | b.6 | Art: gear and artifact icons, figures, 4 demonic scene illustrations | M |
-| b.7 | Tests (graft, devour, karma, escape), demonic balance bot, builds, report | M |
+| b.6b | §13: body forging path (9 stages, materials, bath places, forged talents) | M |
+| b.7 | Tests (graft, devour, karma, escape, forging), demonic balance bot, builds, report | M |
 
 **Build 2c: world content** (size: L)
 
@@ -474,3 +478,81 @@ The remaining ~690 is reserve for rerolls.
 - **CF and NS stages** are designed and built, but only reachable through debug until those realms exist.
 - **Art consistency:** 63 new projectile paths in the Anima style. The approach is the same as M0f's, which you approved.
 - **Content:** sacrifice, plunder and body seizing are written as genre violence with consequences. No sexual content is in this phase; the 18+ and dark toggles and the age guard are unchanged.
+
+---
+
+## 13. Research additions (you: approved 2026-12-20)
+
+You asked me to check other series for root, bone and physique ideas. I looked at Martial Peak, Renegade Immortal, Apotheosis, Perfect World, Battle Through the Heavens, Against the Gods and Eternal Supreme. **You picked** special eyes, cursed physiques and body forging. Names below are our own: genre archetypes, not copies.
+
+**Placement (you):** eyes and cursed physiques go into **2a**, next to physiques and bones. Body forging goes into **2b**, with training and the paper doll.
+
+### 13.1 Special eyes (a third talent slot)
+- **Where the idea comes from:** an implanted eye (Martial Peak) and double pupils (Perfect World).
+- **Stages:** same as physiques. Dormant → Awakened (FE) → Great Perfection → Ultimate.
+- **Gaze skill key:** **N** (*proposed*), next to V and B.
+- **Rarity (*proposed*):** none 88%, minor 6%, rare 5%, legendary 1%.
+- **Getting one later:** an eye can be **implanted or stolen** with the Graft Canon in 2b, or given by an event (a dying cultivator's gift).
+
+| Eye | Tier | Dormant (passives) | Awakened gaze skill |
+|---|---|---|---|
+| Spirit-Seeing Eye 灵视之眼 | minor | sees qi flows: senses hidden treasure; +10 to inspection; reveals stealthy foes | **Qi Sight:** marks foes' weak points (+15% damage taken) for 6 s |
+| Hawk-Spirit Eye 鹰灵眼 | minor | +15% projectile range; +10% crit against far targets | **Hawk Lock:** your next 3 shots home in |
+| Truth-Seeing Eye 破妄之眼 | rare | immune to illusions; sees through disguises in events | **Dispel Gaze:** strips a foe's buffs, shields and stealth |
+| Heavenly Eye 天眼 (a third eye on the brow) | rare | Divine Sense +10; inspects as if DS +20 | **Heaven Gaze:** a piercing beam |
+| Sun-Moon Eyes 日月瞳 (one gold, one silver) | rare | Fire and Ice/Water arts +12% | **Sun-Moon Gaze:** burns and freezes in a cone |
+| Fiend Eye 魔眼 (demonic ×3 weight) | rare | demonic arts +10%; foes' morale −: weaker foes sometimes flee | **Terror Gaze:** foes in front are feared for 2 s |
+| Double Pupils 重瞳 | legendary | crit +10%; inspection always full; immune to illusions | **Pupil Light:** a beam that ignores defence |
+| Annihilation Eye 灭世魔瞳 (a dead god's eye; implant only, never born) | legendary | Soul attack +30%; **costs** impurity +1 per month unless Soul ≥ 40 | **Annihilation Gaze:** heavy area damage, long cooldown |
+
+### 13.2 Cursed physiques (a new tier)
+- **Where the idea comes from:** Battle Through the Heavens' poison body, and the classic "severed meridians" trope.
+- **What they are:** huge power with a **fatal flaw**.
+- **Odds:** they share the physique roll at **2%** (*proposed*). The physique roll becomes: none 70, minor 18, rare 8, cursed 2, legendary 2.
+- **Curable doom (you):**
+  - each curse has a **deadline**, and you die when it runs out unless you **cure** or **master** it;
+  - a mastered curse becomes a **legendary** physique;
+  - the countdown shows on the Talents panel, and rumours point to the cure.
+  - *Proposed:* on Mortal difficulty the doom cripples you instead of killing you (the physique is lost and you are badly injured).
+
+| Cursed physique | Power | Doom | Cure / mastery routes | Mastered form |
+|---|---|---|---|---|
+| Severed Yin Meridians 九阴绝脉 | Water and Ice arts +25%; Qi +25% | yin cold builds: **death at age 25** | a Sun-Flame Fruit (rare: peddler, Wanbao, ruins in 2c) · body forging stage 8, meridians (2b) | **Nine Yin Sovereign Body:** Qi +40%, freezing aura |
+| Calamity Poison Body 厄毒之体 | Poison arts +30%; your hits poison; poison immunity | poison erosion: **max HP −4% per year; death at 100%** (about 25 years) | Poison-Sealing Pills pause it for a year each · devour the Mistvenom serpent king's core (mastery) | **Poison Sovereign Body:** poison aura, no erosion |
+| Heaven-Envied Body 天妒之体 | cultivation speed ×1.3; all attributes +3 | Heaven's attention ×2; the first major tribulation adds a **Jealousy wave**, and failing it means death on every difficulty | **survive your Foundation tribulation** (mastery) | **Heaven-Defying Body:** attention ×0.8, tribulation damage −20% |
+| Burning Blood Body 焚血之体 | power +20%; Fire +15% | blood burns life: **lifespan −40%** | a Frost Spirit Jade (rare) halves it · body forging stage 6, blood (2b), masters it | **Golden Crow Blood Body:** power +30%, HP regeneration |
+
+### 13.3 Body forging path (2b)
+- **Where the idea comes from:** forging the body like an artifact (Apotheosis), and the forged golden skeleton and golden blood (Martial Peak).
+- **What it is:** a hub "Forge Body" action with **9 stages**. Each stage needs:
+  - beast materials (pelts, tusks, venom sacs, feathers, cores) and Tempering Herbs;
+  - a bath at a fitting place: flame, thunder at the Thundercloud Cliffs, beast blood, or a cold pool;
+  - **a pain check:** Body + Dao Heart + Vitality against the stage's difficulty. Failing costs weeks of injury, and the materials are lost.
+
+| Stage | Realm needed | Gain |
+|---|---|---|
+| 1 Skin · 2 Flesh · 3 Sinew | QC | Body +3 each; HP +4% each |
+| 4 Bone (**Golden Skeleton**) | FE | Body +4; damage taken −5%. **Counts as a minor bone if you have none**, otherwise your bone +1 stage |
+| 5 Marrow | FE | Vitality +4; HP regeneration |
+| 6 Blood (**Golden Blood**) | FE | Body +4; regeneration; **cures Burning Blood**. Counts as a minor physique if you have none |
+| 7 Organs · 8 Meridians · 9 Divine Body | CF+ | Stage 8 **cures Severed Yin Meridians**. Stage 9 counts as a legendary physique if you have none |
+
+This gives the talentless mortal a road to build what Heaven denied them.
+
+### 13.4 Parked in the backlog (you)
+- **Heavenly flames:** capture and refine rare natural flames (with M1c alchemy).
+- **Soul clone / avatar:** a second body (Nascent Soul).
+- **Restrictions craft:** seal and restriction arts (with formations).
+- **Reincarnation memories:** the mortal's past-life memories surface each realm, unlocking arts and attributes.
+
+Not picked this time: **ancient bloodlines with 1–9 stars**. They stay out unless you bring them back.
+
+### Sources
+- Martial Peak: [Yang Kai (fandom)](https://martial-peak-mp.fandom.com/wiki/Yang_Kai), [Yang Kai (Baidu)](https://baike.baidu.com/en/item/Yang%20Kai/653729)
+- Renegade Immortal: [Wang Lin cultivation (fandom)](https://renegade-immortal-xian-ni.fandom.com/wiki/Wang_Lin/Cultivation_Explanation), [Lore & wiki](https://renegadeimmortal.onrender.com/)
+- Apotheosis: [Luo Zheng's divine forge](https://foro3d.com/en/2026/january/luo-zhengs-divine-forge-in-apotheosis.html)
+- Perfect World: [Shi Yi (fandom)](https://perfect-world-novel.fandom.com/wiki/Shi_Yi)
+- Battle Through the Heavens: [Bloodlines and flames (fandom)](https://battle-through-the-heavens.fandom.com/wiki/Category:Bloodlines)
+- Against the Gods: [Baidu](https://baike.baidu.com/en/item/Against%20the%20Gods/978735)
+- Eternal Supreme: [MangaUpdates](https://www.mangaupdates.com/series.html?id=182943)
+
