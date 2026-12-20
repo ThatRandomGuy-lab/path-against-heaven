@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-20 · **Overall:** ~59% (M1a.1 playtested; M1a.2 fixes built; M1b design drafted, awaiting your approval)
+**Last updated:** 2026-12-20 · **Overall:** ~59% (M1a.2 fixes built; M1b approved, in progress)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -85,8 +85,10 @@
 - 2026-12-20: M1a.1 playtest: "all feel right" except (1) minor breakthroughs too punishing and (2) hunts too hard/long (QC6 took minutes in Baishou; died at lower levels). M1a.2 answers: +15% chance per failed attempt (resets on success), injury no longer lowers the chance; beast damage halved (kings unchanged); 3 packs on a 5/7-size map; insight per hunt kept. Side effect accepted ("accept faster lives"): FE at genius 24.6 / demonic 27.3 / mortal 51.9; balance targets moved. Probe: hunts cost the auto-battler 4–32% HP in 16–41 s. Builds `builds/path-against-heaven-m1a2-*`.
 - 2026-12-20: M1b question round: starter five regions (Qinghe, Yunmu, Xuezhao, Baishou, Wanbao); painted map, click to travel; grounds spread by theme; caves are places AND you can seclude anywhere (open air = far more interruptions); ~25 greybox Ink events with per-event painted art; all four encounter types (ambushes, ruins, missions/bounties, world events); ruins = event chain + 1–3 fights; shops in towns and sects; 18+ toggle + guard + 2 decline-able test scenes; split into M1b and M1b.2. Draft: `DESIGN/11-m1b-world-map-events.md`.
 
+- 2026-12-20: M1b design approved ("Approve, start building"): 20% passive cultivation on the road; a travelling peddler visits the cave now and then (basic pills/quick items at +30%, buys materials at −20%); all starting caves at qi 1.0. Building M1b.
+
 ## Open questions
-- M1b design (`DESIGN/11-m1b-world-map-events.md`) awaiting approval. Proposed defaults to confirm: 20% passive cultivation while travelling; starting caves at qi 1.0; cave market buttons removed (travel to shop).
+- None blocking. M1b in progress.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status

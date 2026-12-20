@@ -1,4 +1,4 @@
-# M1b: world map, travel, places and the event system (draft for your approval)
+# M1b: world map, travel, places and the event system (✅ approved 2026-12-20)
 
 **Built on:** the approved Phase 3 (world), Phase 6 (time and travel), Phase 7 (events, director, 18+ rules) and Phase 9 (M1 scope).
 **Your answers (question round, 2026-12-20)** are in the table below. Anything marked *proposed* is my default; change it at approval if you want.
@@ -40,7 +40,7 @@
   - Inside a region: 1–6 days a leg.
   - Between regions: 2–8 weeks.
   - Flying treasures shorten it later.
-- *Proposed:* on the road you cultivate passively at **20%** of seclusion speed (meditating while you walk). At the cave the rate stays 40%.
+- **On the road you cultivate passively at 20%** of seclusion speed (meditating while you walk; your choice). At the cave the rate stays 40%.
 
 ### Locations (greybox: 4–5 per region)
 
@@ -52,7 +52,7 @@
 | **Xuezhao Marsh** (demonic start) | FE – CF | Xuesha Sect: your inner-disciple cave (1.0), sect store · Puppet Village: dark market (0.7) · **Mistvenom Marsh** (hunting ground at the edge, 1.0) · Blood Altar (ruin, M1b.2) |
 | **Wanbao City** | all | Grand Market: biggest stock, best prices for materials; auctions later (0.6) · Quiet Rooms: rent a cultivation room (1.2) · Bounty Board (M1b.2) · Tavern: rumours (0.6) · Pleasure House (18+ test scene) |
 
-- **Starting caves are 1.0.** Cultivation was balanced on that, and the origin's advantage already sits in its root.
+- **Starting caves are 1.0** (confirmed). Cultivation was balanced on that, and the origin's advantage already sits in its root.
 - **Better places:**
   - Rented Quiet Rooms (1.2, stones per month).
   - Found caves (1.1–1.5, by events).
@@ -78,6 +78,7 @@
     - The Hunters' Camp buys materials at +15%.
     - Small towns have less stock.
   - The cave's market buttons are removed: you travel to shop.
+  - **A travelling peddler** (your choice) visits your cave now and then (about once every 2–4 months, for a few days). He sells a few basic pills and quick items at +30% prices, and buys materials at −20%.
 
 ## 4. Event system
 
