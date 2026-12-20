@@ -40,7 +40,8 @@ const HUB_ITEMS := {
 const QUICK_PRICES := {"pill_vitality": 15, "pill_qi": 15, "tal_edge": 20, "tal_bind": 20, "tal_meteor": 30}
 const SECT_OF := {"genius": "Xuanji Sect", "demonic": "Xuesha Sect"}   # disciples with store access (the mortal is a servant)
 const MATERIAL_PRICES := {"Spirit Wolf Pelt": 6, "Iron Tusk": 8, "Spirit Ape Hide": 10, "Venom Sac": 12, "Thunder Feather": 14}
-const PASSIVE_RATE := 0.4   # cultivation while simply living at the cave, vs. sealed seclusion
+const PASSIVE_RATE := 0.4
+const PITY_STEP := 0.15     # minor breakthrough: chance added per failed attempt in a row   # cultivation while simply living at the cave, vs. sealed seclusion
 
 # ---------------------------------------------------------------- roots
 static func root_factor(root: Dictionary) -> float:
@@ -112,8 +113,8 @@ static func minor_chance(c: Cultivator, density := 1.0) -> float:
 	ch += 0.15 if c.flags.get("layer_pill", false) else 0.0
 	ch += (c.dao_heart - 1.0) * 0.5 + (density - 1.0) * 0.05
 	ch += 0.02 * c.fortune
-	if c.injury_days > 0:
-		ch -= 0.15
+	# M1a.2: each failed attempt teaches you (+15% per failure, reset on success); injury no longer lowers it
+	ch += PITY_STEP * float(c.flags.get("bt_fails", 0))
 	return clampf(ch, 0.05, 0.95)
 
 ## Base gained per day of seclusion.

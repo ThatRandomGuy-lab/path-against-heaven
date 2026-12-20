@@ -194,6 +194,7 @@ func minor_breakthrough() -> Dictionary:
 	c.flags.erase("layer_pill")
 	pass_time(rng.randf_range(1.0, 3.0))
 	if rng.randf() < ch:
+		c.flags.erase("bt_fails")
 		var carry := maxf(0.0, c.base - c.needed())
 		c.layer += 1
 		c.base = carry
@@ -206,9 +207,10 @@ func minor_breakthrough() -> Dictionary:
 	c.base = maxf(0.0, c.base - c.needed() * 0.1)
 	c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 90.0))
 	c.stats.failed_breakthroughs += 1
+	c.flags["bt_fails"] = int(c.flags.get("bt_fails", 0)) + 1
 	c.add_log("Breakthrough to the next layer failed; injured.")
 	autosave()
-	return {"ok": false, "chance": ch, "text": "The breakthrough fails. Qi backlash injures you (gains halved while injured)."}
+	return {"ok": false, "chance": ch, "text": "The breakthrough fails. Qi backlash injures you (gains halved while injured).\nYou learned from it: next attempt +%d%%." % roundi(Cultivation.PITY_STEP * 100.0 * int(c.flags.bt_fails))}
 
 # ---------------------------------------------------------------- items / store
 ## Beast materials sell at the town market (and are kept for crafting later).
@@ -368,7 +370,7 @@ func apply_fight(r: Dictionary) -> Array:
 	var danger := danger_factor(sp[1]) if sp[0] in ["hunt", "king"] and CombatWorld.GROUNDS.has(sp[1]) else 1.0
 	if sp[0] == "king":   # each new king of the same ground teaches half as much as the last
 		danger *= pow(0.5, float(c.flags.get("king_kills_" + sp[1], 0)))
-	var base := c.needed() * share * clampf(k / 12.0, 0.25, 1.25) * danger * (1.0 if won else 0.35)
+	var base := c.needed() * share * clampf(k / 8.0, 0.25, 1.25) * danger * (1.0 if won else 0.35)   # M1a.2: 3 packs per hunt
 	base *= float(Cultivation.ORIGINS[c.origin].get("harvest", 1.0)) * pow(0.6, _fatigue)
 	c.base = minf(c.base + base, c.needed() * 1.5)
 	var stones := int(r.get("spirit_stones", 0)) + 20 * int(r.get("cores", 0))

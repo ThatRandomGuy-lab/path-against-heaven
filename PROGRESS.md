@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-20 · **Overall:** ~58% (M1a.1 built: hunting grounds, 4 new beasts, kings, materials, your 9 playtest fixes; awaiting your playtest; then M1b)
+**Last updated:** 2026-12-20 · **Overall:** ~59% (M1a.1 playtested; M1a.2 fixes built; M1b design drafted, awaiting your approval)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -82,8 +82,11 @@
 
 - 2026-12-20: M1a.1 approved and built (`DESIGN/M1a1-report.md`): Train → Hunt (5 hunting grounds with realm bands and mixed beast populations, a beast king per ground), Iron-hide Boar / Venom Serpent / Thunder Hawk / Stone-arm Spirit Ape on cut-out rigs (quad, body chain, bird, brute) with their behaviours (charge + self-stun, spit + poison puddles, dive + lightning, boulders + slam + enrage), beast materials (sell at the market; crafting later), kings respawn after a year with halving insight, beast damage now follows the ground (bug: it ignored scaling). Balance bot: genius 26.3 / demonic 31.5 / mortal 55.1; 55–68 min per QC life. 156 Buzz.
 
+- 2026-12-20: M1a.1 playtest: "all feel right" except (1) minor breakthroughs too punishing and (2) hunts too hard/long (QC6 took minutes in Baishou; died at lower levels). M1a.2 answers: +15% chance per failed attempt (resets on success), injury no longer lowers the chance; beast damage halved (kings unchanged); 3 packs on a 5/7-size map; insight per hunt kept. Side effect accepted ("accept faster lives"): FE at genius 24.6 / demonic 27.3 / mortal 51.9; balance targets moved. Probe: hunts cost the auto-battler 4–32% HP in 16–41 s. Builds `builds/path-against-heaven-m1a2-*`.
+- 2026-12-20: M1b question round: starter five regions (Qinghe, Yunmu, Xuezhao, Baishou, Wanbao); painted map, click to travel; grounds spread by theme; caves are places AND you can seclude anywhere (open air = far more interruptions); ~25 greybox Ink events with per-event painted art; all four encounter types (ambushes, ruins, missions/bounties, world events); ruins = event chain + 1–3 fights; shops in towns and sects; 18+ toggle + guard + 2 decline-able test scenes; split into M1b and M1b.2. Draft: `DESIGN/11-m1b-world-map-events.md`.
+
 ## Open questions
-- M1a.1 playtest feedback (then the M1b question round).
+- M1b design (`DESIGN/11-m1b-world-map-events.md`) awaiting approval. Proposed defaults to confirm: 20% passive cultivation while travelling; starting caves at qi 1.0; cave market buttons removed (travel to shop).
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -164,3 +167,10 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | r.9 Beast behaviours, kings, drops + materials, poison puddles | ✅ | difficulty probe `tests/probe_grounds.gd` |
 | r.10 Four new grounds: painted textures + prop sets | ✅ | 96 Buzz incl. rerolls; `art/props/{hills,ravine,marsh,cliffs}`, new "prop" recipe |
 | r.11 Balance bot, tests, builds, report | ✅ | 8 suites pass; `builds/path-against-heaven-m1a1-*`; `DESIGN/M1a1-report.md` |
+
+## M1a.2 status (playtest fixes)
+| Task | Status | Result |
+|---|---|---|
+| Breakthrough pity (+15% per failure, reset on success; no injury penalty on the chance) | ✅ | `Cultivation.minor_chance`, `Life.minor_breakthrough`, breakthrough dialog |
+| Easier, shorter hunts (beast damage ×0.5, 3 packs, 5/7 map) | ✅ | `CombatWorld.GROUNDS`, `_build_ground`; probe: 4–32% HP |
+| Balance targets moved (your call) and tests | ✅ | 8 suites pass; builds `builds/path-against-heaven-m1a2-*` |

@@ -142,6 +142,21 @@ func _initialize() -> void:
 	var hr: Dictionary = hw.life_result()
 	check(hr.kills.size() > 0, "kills are counted by type (%s)" % str(hr.kills))
 	hw.queue_free()
+	# ---- M1a.2: breakthrough pity, no chance penalty while injured
+	var lp := mk("genius", "cultivator", 41)
+	lp.c.layer = 6
+	var ch0 := Cultivation.minor_chance(lp.c)
+	lp.c.injury_days = 60.0
+	check(is_equal_approx(Cultivation.minor_chance(lp.c), ch0), "an injury no longer lowers the breakthrough chance")
+	lp.c.flags["bt_fails"] = 2
+	check(is_equal_approx(Cultivation.minor_chance(lp.c), minf(0.95, ch0 + 0.30)), "each failed attempt adds +15%% (%.0f%% → %.0f%%)" % [ch0 * 100, Cultivation.minor_chance(lp.c) * 100])
+	lp.c.base = lp.c.needed()
+	var tries := 0
+	while lp.c.layer == 6 and tries < 10:
+		lp.c.base = lp.c.needed()
+		lp.minor_breakthrough()
+		tries += 1
+	check(lp.c.layer == 7 and not lp.c.flags.has("bt_fails"), "the bonus resets after a success")
 	# ---- M1a.1: hunting grounds, beasts, kings, materials
 	var lq := mk("genius", "cultivator", 31)
 	var foh := lq.fight_opts("hunt:hills")

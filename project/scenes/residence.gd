@@ -429,7 +429,10 @@ func _open_breakthrough() -> void:
 	if life.can_minor():
 		var ch := Cultivation.minor_chance(c, life.density)
 		_text("Attempt to break through to the next layer. Chance %d%%%s." % [roundi(ch * 100), " (Layer-Crossing Pill active)" if c.flags.get("layer_pill", false) else ""])
-		_text("Failure costs 10% of the layer and injures you for 1–3 months.", 20)
+		var fails := int(c.flags.get("bt_fails", 0))
+		if fails > 0:
+			_text("Your %d failed attempt%s taught you: +%d%% included." % [fails, "" if fails == 1 else "s", roundi(Cultivation.PITY_STEP * 100.0 * fails)], 20, Color(0.2, 0.4, 0.2))
+		_text("Failure costs 10% of the layer and injures you for 1–3 months (gains halved), but each failure adds +15% to the next try.", 20)
 		_btn("Attempt (%d%%)" % roundi(ch * 100), func():
 			var res := life.minor_breakthrough()
 			_message("Breakthrough", [res.text]))
@@ -443,7 +446,8 @@ func _open_breakthrough() -> void:
 				life.autosave("tribulation")
 				get_tree().change_scene_to_file("res://scenes/combat.tscn"))
 		else:
-			_text("You have no Foundation Pill (Sect store: %d spirit stones)." % int(Cultivation.HUB_ITEMS.foundation_pill.cost), 22, Color(0.5, 0.1, 0.05))
+			var st := "sect" if life.has_sect_store() else "market"
+			_text("You have no Foundation Pill (%s: %d spirit stones)." % ["Sect store" if st == "sect" else "Town market", life.price("foundation_pill", st)], 22, Color(0.5, 0.1, 0.05))
 	else:
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
 	_btn("Close", _close_dialog)

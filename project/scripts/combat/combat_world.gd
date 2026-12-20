@@ -294,17 +294,20 @@ func _build_ground(opts: Dictionary) -> void:
 	_prop_set = look.set if FileAccess.file_exists("res://art/props/%s/props.json" % look.set) else "baishou"
 	title = "Hunt · %s" % g.name
 	zoom_target = 0.72
-	bounds = Rect2(0, 0, 4200, 2800)
+	# M1a.2: a smaller ground (5/7 of Baishou's old size) with 3 packs: a hunt takes about 1–2 minutes
+	var S := GROUND_SCALE
+	bounds = Rect2(0, 0, 4200 * S, 2800 * S)
+	path_pts = PATH.map(func(v): return v * S)
 	if not headless:
 		_make_ground()
-	_make_hero(Vector2(500, 1500), opts)
-	var lair := Vector2(3600, 850)
-	var spots := [Vector2(1550, 1100), Vector2(2450, 1650), Vector2(2950, 1150), Vector2(1900, 2050), Vector2(2600, 700)]
+	_make_hero(Vector2(500, 1500) * S, opts)
+	var lair := Vector2(3600, 850) * S
+	var spots := [Vector2(1550, 1100) * S, Vector2(2450, 1650) * S, Vector2(2950, 1150) * S]
 	var clear := spots.duplicate()
-	clear.append(Vector2(500, 1500))
+	clear.append(Vector2(500, 1500) * S)
 	clear.append(lair)
 	_ground_props(clear)
-	_scatter_decals(110, 34, [])
+	_scatter_decals(56, 17, [])
 	# packs: each spot rolls a beast type from the population mix (Baishou: mostly wolves, some boars and birds)
 	var total := 0
 	for e in g.pop:
@@ -338,30 +341,32 @@ func _ground_props(clear_zones: Array) -> void:
 	var big: Array = look.edge
 	var mid: Array = look.rock
 	var decal: Array = look.get("decal", [])
+	var W := bounds.size.x
+	var H := bounds.size.y
 	var x := 140.0
-	while x < 4200.0:
-		for yy in [rng.randf_range(70, 190), rng.randf_range(2640, 2760)]:
+	while x < W:
+		for yy in [rng.randf_range(70, 190), rng.randf_range(H - 160, H - 40)]:
 			add_prop(big[rng.randi_range(0, big.size() - 1)], Vector2(x + rng.randf_range(-80, 80), yy))
 		x += rng.randf_range(420, 600)
 	var y := 420.0
-	while y < 2500.0:
-		for xx in [rng.randf_range(60, 170), rng.randf_range(4030, 4140)]:
+	while y < H - 300.0:
+		for xx in [rng.randf_range(60, 170), rng.randf_range(W - 170, W - 60)]:
 			add_prop(big[rng.randi_range(0, big.size() - 1)], Vector2(xx, y + rng.randf_range(-80, 80)))
 		y += rng.randf_range(440, 600)
-	for c in [Vector2(800, 600), Vector2(1250, 2350), Vector2(3300, 2250)]:
+	for c in [Vector2(0.19, 0.21), Vector2(0.3, 0.84), Vector2(0.79, 0.8)]:
 		for k in 2:
-			add_prop(big[rng.randi_range(0, big.size() - 1)], c + Vector2(rng.randf_range(-150, 150), rng.randf_range(-70, 70)))
+			add_prop(big[rng.randi_range(0, big.size() - 1)], Vector2(c.x * W, c.y * H) + Vector2(rng.randf_range(-150, 150), rng.randf_range(-70, 70)))
 	var placed := 0
 	var tries := 0
-	while placed < 7 and tries < 400:
+	while placed < 5 and tries < 400:
 		tries += 1
-		var p := Vector2(rng.randf_range(400, 3800), rng.randf_range(400, 2400))
-		if clear_zones.any(func(z): return z.distance_to(p) < 420):
+		var p := Vector2(rng.randf_range(400, W - 400), rng.randf_range(400, H - 400))
+		if clear_zones.any(func(z): return z.distance_to(p) < 380):
 			continue
 		add_prop(mid[rng.randi_range(0, mid.size() - 1)], p)
 		placed += 1
-	for k in (5 if not decal.is_empty() else 0):
-		var p2 := Vector2(rng.randf_range(400, 3800), rng.randf_range(400, 2400))
+	for k in (3 if not decal.is_empty() else 0):
+		var p2 := Vector2(rng.randf_range(400, W - 400), rng.randf_range(400, H - 400))
 		add_prop(decal[rng.randi_range(0, decal.size() - 1)], p2)
 
 func _build_map(opts: Dictionary) -> void:
@@ -614,11 +619,13 @@ func _rock() -> String:
 	return ["rock1", "rock2", "ink_rock"][rng.randi_range(0, 2)]
 
 func _near_path(p: Vector2, d: float) -> bool:
-	for i in PATH.size() - 1:
-		if Geometry2D.get_closest_point_to_segment(p, PATH[i], PATH[i + 1]).distance_to(p) < d:
+	for i in path_pts.size() - 1:
+		if Geometry2D.get_closest_point_to_segment(p, path_pts[i], path_pts[i + 1]).distance_to(p) < d:
 			return true
 	return false
 
+const GROUND_SCALE := 5.0 / 7.0
+var path_pts: Array = PATH
 const PATH := [Vector2(300, 1550), Vector2(900, 1450), Vector2(1500, 1350), Vector2(2100, 1500), Vector2(2700, 1450), Vector2(3200, 1100), Vector2(3550, 850)]
 
 ## Per-ground look: painted detail texture, wash palette and prop set (M1a.1 hunting grounds).
@@ -668,9 +675,9 @@ func _make_ground() -> void:
 				var d := Vector2(dd.x, dd.y * 1.45).length() / arena_radius
 				im.set_pixel(xx, yy, Color(clampf(1.15 - d, 0, 1), 0, 0))
 	else:
-		for i in PATH.size() - 1:
-			var a: Vector2 = PATH[i] / 8.0
-			var b: Vector2 = PATH[i + 1] / 8.0
+		for i in path_pts.size() - 1:
+			var a: Vector2 = path_pts[i] / 8.0
+			var b: Vector2 = path_pts[i + 1] / 8.0
 			var steps := int(a.distance_to(b))
 			for s in steps:
 				var c := a.lerp(b, float(s) / steps)
@@ -1586,15 +1593,15 @@ const MAT_ICON := {"Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spi
 
 ## Hunting grounds (M1a.1): realm band, population mix, beast king. Beasts keep the ground's level (open world).
 const GROUNDS := {
-	"baishou": {"name": "Baishou Forest", "band": [1, 5], "hp": 0.9, "dmg": 2.5, "king": "wolf_king", "king_hp": 0.45, "king_dmg": 1.35,
+	"baishou": {"name": "Baishou Forest", "band": [1, 5], "hp": 0.9, "dmg": 1.25, "king": "wolf_king", "king_hp": 0.45, "king_dmg": 1.35,
 		"pop": [["wolf", 60], ["boar", 20], ["hawk", 10], ["serpent", 10]], "tint": Color(1, 1, 1)},
-	"hills": {"name": "Iron-Tusk Hills", "band": [4, 9], "hp": 1.0, "dmg": 2.6, "king": "boar_king", "king_hp": 1.0, "king_dmg": 2.2,
+	"hills": {"name": "Iron-Tusk Hills", "band": [4, 9], "hp": 1.0, "dmg": 1.3, "king": "boar_king", "king_hp": 1.0, "king_dmg": 2.2,
 		"pop": [["boar", 55], ["wolf", 20], ["ape", 15], ["hawk", 10]], "tint": Color(1.04, 0.98, 0.9)},
-	"ravine": {"name": "Rockfall Ravine", "band": [7, 12], "hp": 1.1, "dmg": 2.8, "king": "ape_king", "king_hp": 1.05, "king_dmg": 1.8,
+	"ravine": {"name": "Rockfall Ravine", "band": [7, 12], "hp": 1.1, "dmg": 1.4, "king": "ape_king", "king_hp": 1.05, "king_dmg": 1.8,
 		"pop": [["ape", 50], ["boar", 20], ["hawk", 15], ["serpent", 15]], "tint": Color(0.95, 0.94, 0.92)},
-	"marsh": {"name": "Mistvenom Marsh", "band": [10, 15], "hp": 1.15, "dmg": 2.2, "king": "serpent_queen", "king_hp": 1.05, "king_dmg": 1.4,
+	"marsh": {"name": "Mistvenom Marsh", "band": [10, 15], "hp": 1.15, "dmg": 1.1, "king": "serpent_queen", "king_hp": 1.05, "king_dmg": 1.4,
 		"pop": [["serpent", 55], ["ape", 15], ["hawk", 15], ["boar", 15]], "tint": Color(0.9, 1.0, 0.92)},
-	"cliffs": {"name": "Thundercloud Cliffs", "band": [14, 17], "hp": 1.25, "dmg": 2.5, "king": "hawk_lord", "king_hp": 1.15, "king_dmg": 1.5,
+	"cliffs": {"name": "Thundercloud Cliffs", "band": [14, 17], "hp": 1.25, "dmg": 1.25, "king": "hawk_lord", "king_hp": 1.15, "king_dmg": 1.5,
 		"pop": [["hawk", 50], ["ape", 25], ["serpent", 25]], "tint": Color(0.93, 0.95, 1.02)},
 }
 var ground_band := [1, 5]

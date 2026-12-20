@@ -26,8 +26,10 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | M0f | Painted loot icons + 70 painted projectile paths (Anima), pure-qi path | ✅ approved ("combat looks good for now") |
 | M0g | Animation pass: rig v2, flowing keyframed motion, 3-hit chains, technique animations, impact feedback, painted-frame demo (`DESIGN/M0g-report.md`) | ✅ reviewed ("combat looks better now") |
 | M1a | Cultivation life loop + greybox character creation (3 origins) + animation polish (`DESIGN/M1a-report.md`) | ✅ playtested |
-| M1a.1 | Playtest revisions: Hunt with 5 hunting grounds + kings, 4 new beasts on cut-out rigs, materials, market/sect store, loot magnet, combat stats, seclusion slider, passive cultivation (`DESIGN/M1a1-report.md`) | ✅ built, awaiting playtest |
-| M1b | World map + travel + locations (qi density) + Ink event player + director | ⬜ question round next |
+| M1a.1 | Playtest revisions: Hunt with 5 hunting grounds + kings, 4 new beasts on cut-out rigs, materials, market/sect store, loot magnet, combat stats, seclusion slider, passive cultivation (`DESIGN/M1a1-report.md`) | ✅ playtested ("all feel right") |
+| M1a.2 | Breakthrough pity, easier + shorter hunts | ✅ built |
+| M1b | Painted world map (starter five regions), click-to-travel, locations with qi density, caves + seclude anywhere, town markets, Ink event player + director + journal, travel ambushes, Beast Tide world event, 18+ toggle + guard + 2 test scenes, 16 illustrated events (`DESIGN/11-m1b-world-map-events.md`) | 📝 design awaiting approval |
+| M1b.2 | Ruins (event chain + fights), sect missions + Wanbao bounties, Xuesha raids, ~10 illustrated events | ⬜ after the M1b playtest |
 | M1c+ | Remaining M1 core systems (arts collection/loadouts, treasures, crafts, market, NPC tiers, karma/fortune, legacy, settings) in playable sub-builds | ⬜ |
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
 
