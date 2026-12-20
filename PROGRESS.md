@@ -105,9 +105,11 @@
 
 - 2026-12-20: M1b.2a built (`DESIGN/M1b2a-report.md`): five-element roots with per-element purity, 12 mutations by fusion / Heaven-born / Chaos, 9 new combat elements with painted paths, 14+4 physiques, 10 bones, 8 eyes with 3 awakenings and 36 skills on V/B/N, auras, curable dooms, 9 attributes in every formula, Train, attribute pills, root-testing ceremony with fate tablets and separate rerolls, Talents tab, inspection, slider and auto-battle fixes, save v5 (new game required). 13 suites pass; balance 25.1 / 30.4 / 55.4. 1,463 Buzz.
 
+- 2026-12-20: M1b.2a playtest (12 notes): bigger text (+20% + setting), expand to wide screens, dark ink on parchment, combat summary on Overview, centred "Continue", no duplicate window buttons, event foes scale with your realm, clean grounds, pity +25%; Foundation from QC10 (+6 quality per layer, grade caps 10–11 Standard / 12–13 Superior / 14–15 Perfect; accept faster, rushing costs quality); curse deadlines grow with realm; every root, physique, bone and eye gets unique functions in cultivation, world/events, combat and crafts. Design `DESIGN/14-m1b2a-playtest-talent-functions.md`, approved as one build (2b).
+
 ## Open questions
-- M1b.2a playtest feedback (then build 2b: paper doll, artifacts, demonic methods, body forging).
-- Proposed in 2a, please confirm: eyes get 1 Fate reroll; Choice mode allows minor talents only; Mortal difficulty cripples instead of killing on a cursed doom.
+- None blocking: build 2b in progress (playtest fixes + Foundation from QC10 + curses + talent functions + paper doll, artifacts, demonic path, body forging, bounty hunters).
+- Proposed in 2a, still to confirm at your next playtest: eyes get 1 Fate reroll; Choice mode allows minor talents only; Mortal difficulty cripples instead of killing on a cursed doom.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -231,7 +233,7 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | p.11 Icon art (22 skills/forms, 26 items/gear) | ✅ | `project/art/icons/`, `project/art/items/`, `tools/skill_icons.py`, `tools/icons/m1b1.json` |
 | p.12 Tests, builds, report | ✅ | 12 suites pass; `builds/path-against-heaven-m1b1-*`; `DESIGN/M1b1-report.md` |
 
-## M1b.2 status (identity + world content) · 2a built, awaiting playtest
+## M1b.2 status (identity + world content) · 2a playtested, 2b in progress
 | Task | Status | Result |
 |---|---|---|
 | a.1–a.2 Save v5 (new game required), talent data model, five-element roots with per-element purity, 12 mutations | ✅ | `scripts/core/talents.gd`, `cultivator.gd`, `save_system.gd` |
@@ -241,5 +243,5 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | a.8–a.10 Root-testing ceremony + fate tablets + separate rerolls; Talents tab; inspection; slider (bug 6); auto-battle seek (bug 7) | ✅ | `scenes/create.gd`, `character_panel.gd`, `combat_hud.gd`, `ui_theme.gd`, `brain2d.gd` |
 | a.11 Art: 63 projectile paths, 76 talent/skill icons (+13 rerolls), test stone, fate tablet, slider seal | ✅ | 1,463 Buzz; `project/art/fx/gen`, `project/art/icons/{talents,skills}`, `project/art/ui` |
 | a.12 Balance (by root tier), tests (13 suites), builds, report | ✅ | FE ages 25.1 / 30.4 / 55.4; hunts 6–25% HP; `builds/path-against-heaven-m1b2a-*`; `DESIGN/M1b2a-report.md` |
-| 2b: b.1–b.7 11-slot paper doll + artifacts, body forging, Spoils panel, demonic arts and methods, karma/impurity/infamy, bounty hunters, art | ⬜ | |
+| 2b: 2a playtest fixes, Foundation from QC10, curses, root + talent functions (DESIGN/14); b.1–b.7 11-slot paper doll + artifacts, body forging, Spoils panel, demonic arts and methods, karma/impurity/infamy, bounty hunters, art | ⏳ in progress | |
 | 2c: c.1–c.7 ruins, mission boards, bounty board, Xuesha raids, stat-gated events, art | ⬜ | |
