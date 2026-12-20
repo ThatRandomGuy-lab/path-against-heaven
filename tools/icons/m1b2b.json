@@ -1,0 +1,93 @@
+{
+ "out": "project/art/items",
+ "size": 128,
+ "icons": {
+  "art_bell": {
+   "source": "art/raw/batch6a_items_p1/IT3-art_bell_0.jpg"
+  },
+  "art_seal": {
+   "source": "art/raw/batch6a_items_p1/IT3-art_seal_0.jpg"
+  },
+  "belt_earth": {
+   "source": "art/raw/batch6a_items_p1/IT3-belt_earth_0.jpg"
+  },
+  "belt_mortal": {
+   "source": "art/raw/batch6a_items_p1/IT3-belt_mortal_0.jpg"
+  },
+  "belt_spirit": {
+   "source": "art/raw/batch6a_items_p1/IT3-belt_spirit_1.jpg"
+  },
+  "boots_earth": {
+   "source": "art/raw/batch6a_items_p1/IT3-boots_earth_0.jpg"
+  },
+  "boots_mortal": {
+   "source": "art/raw/batch6a_items_p1/IT3-boots_mortal_1.jpg"
+  },
+  "boots_spirit": {
+   "source": "art/raw/batch6a_items_p1/IT3-boots_spirit_0.jpg"
+  },
+  "head_earth": {
+   "source": "art/raw/batch6a_items_p1/IT3-head_earth_1.jpg"
+  },
+  "head_mortal": {
+   "source": "art/raw/batch6a_items_p1/IT3-head_mortal_1.jpg"
+  },
+  "head_spirit": {
+   "source": "art/raw/batch6a_items_p1/IT3-head_spirit_0.jpg"
+  },
+  "ring_charm": {
+   "source": "art/raw/batch6a_items_p1/IT3-ring_charm_1.jpg"
+  },
+  "ring_fortune": {
+   "source": "art/raw/batch6a_items_p1/IT3-ring_fortune_0.jpg"
+  },
+  "ring_mortal": {
+   "source": "art/raw/batch6a_items_p1/IT3-ring_mortal_1.jpg"
+  },
+  "art_banner": {
+   "source": "art/raw/batch6a_items_p2/IT3-art_banner_0.jpg"
+  },
+  "art_needles": {
+   "source": "art/raw/batch6a_items_p2/IT3-art_needles_0.jpg"
+  },
+  "art_pagoda": {
+   "source": "art/raw/batch6a_items_p2/IT3-art_pagoda_1.jpg"
+  },
+  "enlightenment_tea": {
+   "source": "art/raw/batch6a_items_p2/IT3-enlightenment_tea_1.jpg"
+  },
+  "frost_spirit_jade": {
+   "source": "art/raw/batch6a_items_p2/IT3-frost_spirit_jade_0.jpg"
+  },
+  "jade_face_pill": {
+   "source": "art/raw/batch6a_items_p2/IT3-jade_face_pill_0.jpg"
+  },
+  "longevity_fruit": {
+   "source": "art/raw/batch6a_items_p2/IT3-longevity_fruit_1.jpg"
+  },
+  "marrow_pill": {
+   "source": "art/raw/batch6a_items_p2/IT3-marrow_pill_1.jpg"
+  },
+  "poison_seal_pill": {
+   "source": "art/raw/batch6a_items_p2/IT3-poison_seal_pill_1.jpg"
+  },
+  "purification_pill": {
+   "source": "art/raw/batch6a_items_p2/IT3-purification_pill_0.jpg"
+  },
+  "qi_thread_pill": {
+   "source": "art/raw/batch6a_items_p2/IT3-qi_thread_pill_0.jpg"
+  },
+  "soul_jade": {
+   "source": "art/raw/batch6a_items_p2/IT3-soul_jade_0.jpg"
+  },
+  "soul_lamp": {
+   "source": "art/raw/batch6a_items_p2/IT3-soul_lamp_1.jpg"
+  },
+  "sun_flame_fruit": {
+   "source": "art/raw/batch6a_items_p2/IT3-sun_flame_fruit_0.jpg"
+  },
+  "tempering_herbs": {
+   "source": "art/raw/batch6a_items_p2/IT3-tempering_herbs_1.jpg"
+  }
+ }
+}

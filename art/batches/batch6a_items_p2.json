@@ -1,0 +1,166 @@
+{
+ "batch": "batch6a_items_p2",
+ "buzz_cap": 45,
+ "jobs": [
+  {
+   "id": "IT3-art_gourd",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96017,
+   "prompt": "game item icon, a single green calabash gourd artifact with a red cord and glowing mouth, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-art_pagoda",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96018,
+   "prompt": "game item icon, a single small seven-storey golden pagoda artifact, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-art_needles",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96019,
+   "prompt": "game item icon, a single small black lacquer box with silver needles fanning out of it, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-art_banner",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96020,
+   "prompt": "game item icon, a single small black soul banner on a bone pole with red runes and wisps of grey mist, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-enlightenment_tea",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96021,
+   "prompt": "game item icon, a single small celadon teacup of pale green tea with a glowing leaf, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-soul_jade",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96022,
+   "prompt": "game item icon, a single smooth violet soul-nourishing jade pendant glowing softly, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-tempering_herbs",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96023,
+   "prompt": "game item icon, a single bundle of dried red and brown medicinal herbs tied with string, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-jade_face_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96024,
+   "prompt": "game item icon, a single small pearly pink pill glowing softly, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-qi_thread_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96025,
+   "prompt": "game item icon, a single small silver pill with thin glowing blue threads around it, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-longevity_fruit",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96026,
+   "prompt": "game item icon, a single golden peach of longevity with two green leaves, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-purification_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96027,
+   "prompt": "game item icon, a single small pure white pill with a soft clear glow, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-sun_flame_fruit",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96028,
+   "prompt": "game item icon, a single fiery orange-red spirit fruit with small flames, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-poison_seal_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96029,
+   "prompt": "game item icon, a single dark green pill wrapped in a tiny yellow talisman paper seal, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-frost_spirit_jade",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96030,
+   "prompt": "game item icon, a single pale blue icy jade stone covered in frost, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-soul_lamp",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96031,
+   "prompt": "game item icon, a single small bronze oil lamp with a pale blue soul flame, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-marrow_pill",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96032,
+   "prompt": "game item icon, a single small bone-white pill with faint red veins, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  }
+ ]
+}

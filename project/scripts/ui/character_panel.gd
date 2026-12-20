@@ -305,36 +305,194 @@ func _combat() -> void:
 	_t("Dash stamina 3 (+0.9/s). Your shots hit harder against lower realms and weaker against higher ones.", 19, Color(0.24, 0.18, 0.13))
 
 func _equipment() -> void:
-	_h("Equipped")
-	for slot in Gear.SLOTS:
-		var id := String(c.equipped.get(slot, ""))
-		var r := _row()
-		var l := Ui.label("%s: %s" % [Gear.SLOT_NAME[slot], ("%s — %s" % [Gear.item_name(id, c.form), Gear.describe(id)]) if id != "" else "(empty)"], 21)
-		l.custom_minimum_size = Vector2(940, 0)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		r.add_child(l)
-		if id != "":
-			var b := _b("Unequip", func():
-				life.unequip(slot)
-				life.autosave()
-				_show("Equipment"), r)
-			b.custom_minimum_size = Vector2(200, 46)
-	if float(Gear.totals(c.equipped).travel) < 1.0:
-		_t("Flying: travel takes ×%.2f the days." % float(Gear.totals(c.equipped).travel), 20, Color(0.2, 0.35, 0.5))
-	_h("Your gear")
-	if c.gear.is_empty():
-		_t("You own no equipment yet. Town markets sell mortal and spirit gear; cultivators and beast kings drop it.", 20)
+	# M1b.2b paper doll (DESIGN/13 §5): slots around your figure, your bag on the right. Drag to equip or unequip,
+	# right-click for the quick way; hover to compare.
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	box.add_child(row)
+	var left := VBoxContainer.new()
+	left.add_theme_constant_override("separation", 8)
+	row.add_child(left)
+	var fig := TextureRect.new()
+	var fp := "res://art/ui/figure_%s.png" % ("f" if c.gender == "female" else "m")
+	fig.texture = load(fp) if ResourceLoader.exists(fp) else null
+	fig.custom_minimum_size = Vector2(260, 640)
+	fig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fig.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var right := VBoxContainer.new()
+	right.add_theme_constant_override("separation", 8)
+	for sl in ["head", "pendant", "robe", "belt", "boots"]:
+		left.add_child(_slot_box(sl))
+	row.add_child(fig)
+	row.add_child(right)
+	for sl in ["weapon", "ring1", "ring2", "artifact1", "artifact2", "flying"]:
+		right.add_child(_slot_box(sl))
+	# the bag
+	var bag_col := VBoxContainer.new()
+	bag_col.add_theme_constant_override("separation", 8)
+	row.add_child(bag_col)
+	bag_col.add_child(Ui.label("Your bag", 28, Color(0.35, 0.12, 0.08)))
+	var hint := Ui.label("Drag an item onto a slot to wear it, or a slot onto the bag to take it off. Right-click does the same. Hover to compare.", 16, Color(0.24, 0.18, 0.13))
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.custom_minimum_size = Vector2(420, 0)
+	bag_col.add_child(hint)
+	var bag := BagArea.new()
+	bag.panel = self
+	bag.custom_minimum_size = Vector2(430, 420)
+	bag_col.add_child(bag)
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	bag.add_child(grid)
+	var any := false
 	for id in c.gear:
-		var n := int(c.gear[id])
-		var worn: bool = c.equipped.values().has(id)
-		var it: Dictionary = Gear.ITEMS[id]
-		var b2 := _b("%s%s — %s · %s grade · %s%s" % [Gear.item_name(id, c.form), " ×%d" % n if n > 1 else "", Gear.SLOT_NAME[it.slot], String(it.grade).capitalize(),
-			Gear.describe(id), "   (worn)" if worn else "   → equip"], func():
-			life.equip(id)
-			life.autosave()
-			_show("Equipment"))
-		Ui.with_icon(b2, id)
-		b2.disabled = worn
+		var spare := int(c.gear[id]) - c.equipped.values().count(id)
+		for k in spare:
+			any = true
+			var cell := GearCell.new()
+			cell.panel = self
+			cell.gear_id = String(id)
+			cell.tooltip_text = _gear_tip(String(id))
+			grid.add_child(cell)
+	if not any:
+		var e := Ui.label("Empty. Town markets sell gear; cultivators and beast kings drop it.", 18, Color(0.24, 0.18, 0.13))
+		e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		e.custom_minimum_size = Vector2(420, 0)
+		grid.add_child(e)
+	var gt := Gear.totals(c.equipped)
+	var sums := []
+	for k in Attributes.LIST:
+		var ab := Gear.attr_bonus(c.equipped, k)
+		if ab > 0.0:
+			sums.append("%s +%d" % [Attributes.NAME[k], roundi(ab)])
+	var tot := Ui.label("Worn: power +%d%%, HP +%d%%, damage taken −%d%%, qi +%d%%, crit +%d%%, move +%d%%%s%s" % [roundi(float(gt.power) * 100), roundi(float(gt.hp) * 100),
+		roundi(float(gt.dr) * 100), roundi(float(gt.qi) * 100), roundi(float(gt.crit) * 100), roundi(float(gt.move) * 100),
+		(" · " + ", ".join(sums)) if not sums.is_empty() else "", (" · travel ×%.2f" % float(gt.travel)) if float(gt.travel) < 1.0 else ""], 18, Color(0.15, 0.25, 0.12))
+	tot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tot.custom_minimum_size = Vector2(420, 0)
+	bag_col.add_child(tot)
+
+func _slot_box(sl: String) -> Control:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 0)
+	var sb := SlotBox.new()
+	sb.panel = self
+	sb.slot = sl
+	sb.gear_id = String(c.equipped.get(sl, ""))
+	sb.locked = not life.slot_open(sl)
+	sb.tooltip_text = (_gear_tip(sb.gear_id) if sb.gear_id != "" else "%s: empty" % Gear.SLOT_NAME[sl]) if not sb.locked else "Opens at Foundation with Divine Sense %d (you have %d)." % [roundi(Gear.ARTIFACT2_DS), roundi(c.attr("divine_sense"))]
+	v.add_child(sb)
+	var l := Ui.label(Gear.SLOT_NAME[sl], 15, Color(0.3, 0.14, 0.08))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(98, 0)
+	v.add_child(l)
+	return v
+
+## Tooltip: the item, and what it changes against what you wear in that kind of slot.
+func _gear_tip(id: String) -> String:
+	if id == "":
+		return ""
+	var it: Dictionary = Gear.ITEMS[id]
+	var t := "%s · %s grade %s\n%s" % [Gear.item_name(id, c.form), String(it.grade).capitalize(), String(Gear.SLOT_NAME.get(it.slot, it.slot)).to_lower(), Gear.describe(id)]
+	var worn := Gear.slots_for(id).map(func(s): return String(c.equipped.get(s, ""))).filter(func(x): return x != "" and x != id)
+	if not worn.is_empty() and not c.equipped.values().has(id):
+		t += "\nReplaces %s: %s" % [Gear.item_name(String(worn[0]), c.form), Gear.describe(String(worn[0]))]
+	return t
+
+func gear_equip(id: String, sl := "") -> void:
+	if life.equip(id, sl):
+		life.autosave()
+	_show("Equipment")
+
+func gear_unequip(sl: String) -> void:
+	life.unequip(sl)
+	life.autosave()
+	_show("Equipment")
+
+## An equipment slot: shows what you wear; accepts drops of fitting gear; drag it out (or right-click) to take it off.
+class SlotBox extends Control:
+	var panel
+	var slot := ""
+	var gear_id := ""
+	var locked := false
+	var icon: Texture2D
+	func _ready() -> void:
+		custom_minimum_size = Vector2(98, 98)
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		if gear_id != "":
+			icon = Ui.item_icon(gear_id)
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		draw_rect(r, Color(0.14, 0.09, 0.06, 0.92) if not locked else Color(0.3, 0.27, 0.24, 0.8))
+		var gc: Color = Gear.GRADE_COL.get(String(Gear.ITEMS.get(gear_id, {}).get("grade", "")), Color(0.8, 0.62, 0.3))
+		draw_rect(r.grow(-2), gc if gear_id != "" else Color(0.8, 0.62, 0.3, 0.6), false, 3.0)
+		if icon:
+			draw_texture_rect(icon, r.grow(-10), false)
+		elif locked:
+			draw_string(UiTheme.brush_font(), Vector2(30, 64), "锁", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color(0.85, 0.8, 0.7))
+	func _get_drag_data(_at: Vector2):
+		if gear_id == "":
+			return null
+		var pv := TextureRect.new()
+		pv.texture = icon
+		pv.custom_minimum_size = Vector2(72, 72)
+		pv.size = Vector2(72, 72)
+		pv.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		set_drag_preview(pv)
+		return {"gear": gear_id, "from": slot}
+	func _can_drop_data(_at: Vector2, data) -> bool:
+		return not locked and data is Dictionary and data.has("gear") and Gear.slots_for(String(data.gear)).has(slot)
+	func _drop_data(_at: Vector2, data) -> void:
+		panel.gear_equip(String(data.gear), slot)
+	func _gui_input(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT and gear_id != "":
+			panel.gear_unequip(slot)
+
+## An item in the bag: drag it onto a slot (or right-click to wear it in the first fitting slot).
+class GearCell extends Control:
+	var panel
+	var gear_id := ""
+	var icon: Texture2D
+	func _ready() -> void:
+		custom_minimum_size = Vector2(96, 96)
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		icon = Ui.item_icon(gear_id)
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		draw_rect(r, Color(0.96, 0.92, 0.82, 0.9))
+		draw_rect(r.grow(-2), Gear.GRADE_COL.get(String(Gear.ITEMS[gear_id].grade), Color.GRAY), false, 3.0)
+		if icon:
+			draw_texture_rect(icon, r.grow(-8), false)
+		else:
+			draw_string(ThemeDB.fallback_font, Vector2(6, 50), Gear.item_name(gear_id).left(10), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.BLACK)
+	func _get_drag_data(_at: Vector2):
+		var pv := TextureRect.new()
+		pv.texture = icon
+		pv.custom_minimum_size = Vector2(72, 72)
+		pv.size = Vector2(72, 72)
+		pv.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		set_drag_preview(pv)
+		return {"gear": gear_id, "from": ""}
+	func _gui_input(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
+			panel.gear_equip(gear_id)
+
+## The bag as a drop target: drop a worn item here to take it off.
+class BagArea extends PanelContainer:
+	var panel
+	func _ready() -> void:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.85, 0.78, 0.62, 0.35)
+		sb.border_color = Color(0.6, 0.45, 0.25)
+		sb.set_border_width_all(2)
+		sb.set_content_margin_all(10)
+		add_theme_stylebox_override("panel", sb)
+		mouse_filter = Control.MOUSE_FILTER_STOP
+	func _can_drop_data(_at: Vector2, data) -> bool:
+		return data is Dictionary and String(data.get("from", "")) != ""
+	func _drop_data(_at: Vector2, data) -> void:
+		panel.gear_unequip(String(data.from))
 
 func _arts() -> void:
 	_h("Manuals")

@@ -422,6 +422,14 @@ const SKILLS := {
 	"tk_terror_gaze":    {"name": "Terror Gaze",       "glyph": "恐", "cd": 16.0, "range": 600.0, "kind": "cone",  "p": {"angle": 60.0, "fear": 2.0}},
 	"tk_pupil_light":    {"name": "Pupil Light",       "glyph": "重", "cd": 14.0, "range": 1000.0, "kind": "beam", "p": {"dmg": 70.0, "w": 40.0, "fx": {"pierce_def": 1.0}, "col": Color(0.95, 0.85, 1.0)}},
 	"tk_annihilation":   {"name": "Annihilation Gaze", "glyph": "灭", "cd": 30.0, "range": 800.0, "kind": "blast", "p": {"r": 260.0, "dmg": 90.0, "col": Color(0.6, 0.05, 0.1)}},
+	# M1b.2b artifacts (Z / C)
+	"tk_ar_bell":        {"name": "Purple-Gold Bell",  "glyph": "钟", "cd": 14.0, "range": 280.0, "kind": "shock", "p": {"r": 270.0, "dmg": 18.0, "fx": {"stun": 1.0}, "col": Color(0.75, 0.5, 1.0)}},
+	"tk_ar_mirror":      {"name": "Mirror of Reflection", "glyph": "镜", "cd": 16.0, "range": 0.0, "kind": "buff", "p": {"reflect": 1.0, "dur": 2.5}},
+	"tk_ar_seal":        {"name": "Mountain Seal",     "glyph": "山", "cd": 12.0, "range": 750.0, "kind": "blast", "p": {"r": 180.0, "dmg": 50.0, "fx": {"stun": 0.6}, "col": Color(0.7, 0.6, 0.45)}},
+	"tk_ar_gourd":       {"name": "Spirit-Swallowing Gourd", "glyph": "葫", "cd": 18.0, "range": 0.0, "kind": "buff", "p": {"absorb": 1.0, "dur": 3.0}},
+	"tk_ar_pagoda":      {"name": "Prison Pagoda",     "glyph": "塔", "cd": 20.0, "range": 700.0, "kind": "seal", "p": {"silence": 3.0, "stun": 3.0, "r": 120.0}},
+	"tk_ar_needles":     {"name": "Thousand Needles",  "glyph": "针", "cd": 8.0,  "range": 650.0, "kind": "fan", "p": {"n": 9, "spread": 70.0, "dmg": 9.0, "col": Color(0.85, 0.85, 0.9)}},
+	"tk_ar_banner":      {"name": "Soul Banner",       "glyph": "幡", "cd": 25.0, "range": 900.0, "kind": "summon", "p": {"n": 2}},
 }
 
 ## M1b.2b (DESIGN/14 §4): each talent's unique function, shown on the Talents tab. [C] cultivation, [W] world,

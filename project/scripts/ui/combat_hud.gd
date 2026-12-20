@@ -440,10 +440,10 @@ func _talent_bar(p: Actor) -> void:
 	var have := p.talent_skills.filter(func(t): return String(t[0]) != "")
 	if have.is_empty():
 		return
-	var keys := ["V", "B", "N"]
-	var x := 1312.0 - 3 * 70.0 - 6.0
-	_panel(Rect2(x - 10, 846, 3 * 70 + 14, 86), 12)
-	for i in 3:
+	var keys := ["V", "B", "N", "Z", "C"]
+	var x := 1312.0 - 5 * 70.0 - 6.0
+	_panel(Rect2(x - 10, 846, 5 * 70 + 14, 86), 12)
+	for i in 5:
 		var pos := Vector2(x + i * 70, 858)
 		var r := Rect2(pos, Vector2(60, 60))
 		var id := String(p.talent_skills[i][0]) if i < p.talent_skills.size() else ""
@@ -453,6 +453,8 @@ func _talent_bar(p: Actor) -> void:
 		_panel(r, 9, Color(0.02, 0.02, 0.02, 0.85), GOLD if ready else Color(0.35, 0.33, 0.3))
 		if id != "":
 			var icon := _tex("res://art/icons/skills/%s.png" % id)
+			if icon == null and id.begins_with("tk_ar_"):   # artifacts show their own item icon
+				icon = _tex("res://art/items/%s.png" % id.replace("tk_ar_", "art_"))
 			if icon:
 				draw_texture_rect(icon, r.grow(-4), false, Color.WHITE if ready else Color(0.45, 0.45, 0.45))
 			else:

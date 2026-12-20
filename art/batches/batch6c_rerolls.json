@@ -1,0 +1,54 @@
+{
+ "batch": "batch6c_rerolls",
+ "buzz_cap": 20,
+ "jobs": [
+  {
+   "id": "IT4-pendant_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96301,
+   "prompt": "game item icon, a single round carved wooden amulet with a taiji yin-yang symbol on a red cord, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, mouth, smile, creature, peace sign",
+   "mature": false
+  },
+  {
+   "id": "IT4-art_gourd",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96302,
+   "prompt": "game item icon, a single plain green calabash bottle gourd artifact with a red cord and a stopper, glowing faintly, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, mouth, smile, creature",
+   "mature": false
+  },
+  {
+   "id": "IT4-art_mirror",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96303,
+   "prompt": "game item icon, a single round antique bronze hand mirror artifact with an ornate engraved back, glowing silver, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, mouth, smile, creature, reflection of a face",
+   "mature": false
+  },
+  {
+   "id": "EV2-bounty_hunters",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96305,
+   "prompt": "three righteous sect disciples in white and blue robes with drawn swords blocking a narrow mountain road, stern expressions, pine trees, morning mist, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, letters, poster, signboard, writing, multiple views, split screen, comic"
+  },
+  {
+   "id": "EV2-graft",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96306,
+   "prompt": "1boy, adult man, cultivator in dark robes sitting cross-legged in a hidden cave, a glowing white bone floating above a jade altar before him, threads of red and gold qi linking it to his chest, jade knives and talismans, candlelight, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, cross, crucifix, christian, halo, multiple views, gore"
+  }
+ ]
+}

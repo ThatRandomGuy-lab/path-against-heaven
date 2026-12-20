@@ -1,0 +1,166 @@
+{
+ "batch": "batch6a_items_p1",
+ "buzz_cap": 45,
+ "jobs": [
+  {
+   "id": "IT3-head_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96001,
+   "prompt": "game item icon, a single simple wooden hairpin for a topknot, carved plain wood, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-head_spirit",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96002,
+   "prompt": "game item icon, a single small jade crown pin for a topknot, pale green jade with a silver band, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-head_earth",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96003,
+   "prompt": "game item icon, a single ornate golden topknot crown with tiny glowing star gems, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-belt_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96004,
+   "prompt": "game item icon, a single folded hemp cloth sash belt, plain undyed, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-belt_spirit",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96005,
+   "prompt": "game item icon, a single coiled blue cloud-silk belt with a jade buckle, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-belt_earth",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96006,
+   "prompt": "game item icon, a single coiled dark dragon-scale leather belt with a gold dragon buckle, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-boots_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96007,
+   "prompt": "game item icon, a single pair of simple black cloth boots, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-boots_spirit",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96008,
+   "prompt": "game item icon, a single pair of white cloud-pattern cultivator boots with faint blue glow, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-boots_earth",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96009,
+   "prompt": "game item icon, a single pair of jade-green boots with small wing ornaments and wind swirls, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-pendant_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96010,
+   "prompt": "game item icon, a single round wooden peace amulet on a red cord, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-ring_mortal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96011,
+   "prompt": "game item icon, a single plain copper ring, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-ring_charm",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96012,
+   "prompt": "game item icon, a single silver ring with a pink peach-blossom gem, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-ring_fortune",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96013,
+   "prompt": "game item icon, a single gold ring with a carved qilin and a small red gem, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-art_bell",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96014,
+   "prompt": "game item icon, a single small purple-gold bronze bell artifact with glowing runes, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-art_mirror",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96015,
+   "prompt": "game item icon, a single round bronze hand mirror artifact with a glowing silver face, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  },
+  {
+   "id": "IT3-art_seal",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 96016,
+   "prompt": "game item icon, a single heavy square stone seal artifact shaped like a small mountain, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature",
+   "mature": false
+  }
+ ]
+}

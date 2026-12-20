@@ -11,6 +11,7 @@ const KEYS := {
 	"cmd_focus": [KEY_F1], "cmd_guard": [KEY_F2], "cmd_fallback": [KEY_F3], "take_over": [KEY_G],
 	"pause": [KEY_ESCAPE], "loadout": [KEY_L],
 	"talent_v": [KEY_V], "talent_b": [KEY_B], "talent_n": [KEY_N],   # M1b.2: physique, bone, eye skills
+	"artifact_z": [KEY_Z], "artifact_c": [KEY_C],                      # M1b.2b: artifacts
 }
 const MOUSE := {"basic": MOUSE_BUTTON_LEFT, "tech_rmb": MOUSE_BUTTON_RIGHT}
 

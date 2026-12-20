@@ -740,7 +740,7 @@ func _open_store(store := "market") -> void:
 			gb.disabled = c.spirit_stones < gp
 	if store != "sect" and store != "peddler":
 		for gid in c.gear.keys():
-			var spare := int(c.gear[gid]) - (1 if c.equipped.values().has(gid) else 0)
+			var spare := int(c.gear[gid]) - c.equipped.values().count(gid)
 			if spare <= 0:
 				continue
 			var sp := int(round(int(Gear.ITEMS[gid].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0))))

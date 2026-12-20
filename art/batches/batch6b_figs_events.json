@@ -1,0 +1,78 @@
+{
+ "batch": "batch6b_figs_events",
+ "buzz_cap": 45,
+ "jobs": [
+  {
+   "id": "FIG-hero_m",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 96101,
+   "prompt": "1boy, solo, adult man, full body, standing straight, front view, arms relaxed at his sides, long black hair in a high topknot ponytail, sharp handsome face, calm expression, (light grey sleeveless chinese tunic:1.3), white high collar with black frog buttons, bare muscular arms, wide black belt with silver trim, loose dark grey trousers, black cloth boots, plain white background, full figure visible from head to feet",
+   "neg_extra": ", text, watermark, multiple views, cropped, close-up, portrait, upper body, black clothes, weapon, background scene, scenery",
+   "mature": false
+  },
+  {
+   "id": "FIG-hero_f",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 96102,
+   "prompt": "1girl, solo, adult woman, full body, standing straight, front view, arms relaxed at her sides, long black hair in a high topknot ponytail, beautiful sharp face, calm expression, (light grey sleeveless chinese tunic:1.3), white high collar with black frog buttons, wide black belt with silver trim, loose dark grey trousers, black cloth boots, plain white background, full figure visible from head to feet",
+   "neg_extra": ", text, watermark, multiple views, cropped, close-up, portrait, upper body, black clothes, weapon, background scene, scenery",
+   "mature": false
+  },
+  {
+   "id": "EV-devour",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96201,
+   "prompt": "1boy, adult man, demonic cultivator in dark red robes, crouching over a defeated rogue cultivator lying on a ruined mountain road at night, a stream of glowing red qi drawn from the fallen man into his open palm, eerie red light on his face, mist, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity"
+  },
+  {
+   "id": "EV-sacrifice",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96202,
+   "prompt": "a blood altar of black stone deep in a cave, glowing red runes carved around it, rows of red candles, hooded demonic cultivators in dark robes chanting, a red mist rising from the altar, dim cavern, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, people tied, corpse"
+  },
+  {
+   "id": "EV-graft",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96203,
+   "prompt": "1boy, adult man, cultivator sitting cross-legged in a hidden cave, a glowing white bone floating above a jade altar before him, threads of red and gold qi linking it to his chest, jade knives and talismans laid out, candlelight, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity"
+  },
+  {
+   "id": "EV-soul_lamp",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96204,
+   "prompt": "a single bronze lamp burning with a pale blue soul flame floating in darkness, a faint ghostly face inside the flame, yellow talismans circling it, dark shrine, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity"
+  },
+  {
+   "id": "EV-bounty_hunters",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96205,
+   "prompt": "three righteous sect disciples in white and blue robes with drawn swords blocking a narrow mountain road, a wanted poster nailed to a pine tree beside them, stern expressions, morning mist, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity"
+  },
+  {
+   "id": "EV-bone_digger",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 96206,
+   "prompt": "1boy, adult man, gaunt hooded bone digger in a dark forest at dusk, grinning, holding a curved jade knife, a sack of pale bones over his shoulder, glowing green eyes, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity"
+  }
+ ]
+}

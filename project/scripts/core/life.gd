@@ -174,15 +174,39 @@ func travel_mult() -> float:
 	return float(Gear.totals(c.equipped).travel)
 
 # ---------------------------------------------------------------- M1b.1: equipment
-func equip(id: String) -> bool:
-	if int(c.gear.get(id, 0)) <= 0 or not Gear.ITEMS.has(id):
+## M1b.2b: equip into a given slot, or the first free slot that fits (rings and artifacts have two).
+func equip(id: String, slot := "") -> bool:
+	if not Gear.ITEMS.has(id):
 		return false
-	var slot: String = Gear.ITEMS[id].slot
+	var owned := int(c.gear.get(id, 0))
+	var worn := c.equipped.values().count(id)
+	var fits := Gear.slots_for(id).filter(func(s): return slot_open(s))
+	if fits.is_empty():
+		return false
+	if slot == "":
+		var free := fits.filter(func(s): return String(c.equipped.get(s, "")) == "")
+		slot = String(free[0]) if not free.is_empty() else String(fits[0])
+	if not fits.has(slot):
+		return false
+	if String(c.equipped.get(slot, "")) != id and worn >= owned:
+		# all your copies are worn elsewhere: move one here
+		for s in c.equipped:
+			if String(c.equipped[s]) == id:
+				c.equipped[s] = ""
+				break
+	if owned <= 0:
+		return false
 	c.equipped[slot] = id
 	return true
 
 func unequip(slot: String) -> void:
 	c.equipped[slot] = ""
+
+## The second artifact slot opens at Foundation with Divine Sense 40.
+func slot_open(slot: String) -> bool:
+	if slot == "artifact2":
+		return c.realm >= 2 and c.attr("divine_sense") >= Gear.ARTIFACT2_DS
+	return true
 
 func gear_price(id: String, store: String) -> int:
 	var mk: Dictionary = WorldMap.MARKETS.get(store, {})
@@ -196,13 +220,13 @@ func buy_gear(id: String, store: String) -> bool:
 		return false
 	c.spirit_stones -= p
 	c.gear[id] = int(c.gear.get(id, 0)) + 1
-	if String(c.equipped.get(Gear.ITEMS[id].slot, "")) == "":
+	if Gear.slots_for(id).any(func(s): return slot_open(s) and String(c.equipped.get(s, "")) == ""):
 		equip(id)
 	return true
 
 ## Markets buy gear you are not wearing at 40% of its price.
 func sell_gear(id: String, store: String) -> int:
-	var spare := int(c.gear.get(id, 0)) - (1 if c.equipped.values().has(id) else 0)
+	var spare := int(c.gear.get(id, 0)) - c.equipped.values().count(id)
 	if spare <= 0 or not WorldMap.MARKETS.has(store) or store == "peddler":
 		return 0
 	var got := int(round(int(Gear.ITEMS[id].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0)) * charm_mult(true)))
@@ -951,7 +975,7 @@ func hero_stats() -> Dictionary:
 	if c.realm >= 2:
 		swords = maxi(3, 2 + int(ds / 25.0))
 	swords += int(m.get("swords", 0.0))
-	var sk := Talents.skills(c.talent_slots())
+	var sk := Talents.skills(c.talent_slots()) + Gear.artifact_skills(c.equipped, c.realm)   # V B N + Z C
 	var aura := Color(0, 0, 0, 0)
 	if int(c.physique.get("stage", 0)) >= 1:
 		aura = Talents.data("physique", String(c.physique.id)).get("col", aura)
@@ -960,7 +984,8 @@ func hero_stats() -> Dictionary:
 		"qi_regen": 0.01 * qc + float(m.get("qi_regen", 0.0)),
 		"crit": maxf(0.0, 0.001 * qc + 0.0005 * Attributes.d(c.fortune) + float(m.get("crit", 0.0)) + (0.05 if Talents.cycle_combos(c.root).has("earth_metal") else 0.0)),
 		"crit_dmg": 0.8 + float(m.get("crit_dmg", 0.0)),
-		"qi_max": 1.0 + float(m.get("qi", 0.0)),
+		"qi_max": 1.0 + float(m.get("qi", 0.0)) + float(Gear.totals(c.equipped).qi),
+		"stamina": float(Gear.totals(c.equipped).stamina),
 		"qi_cost": clampf(1.0 - 0.005 * qc, 0.7, 1.2) * (1.0 + 0.05 * Talents.clashes(c.root)),
 		"cd_mult": clampf(1.0 - 0.003 * qc, 0.8, 1.1),
 		"ds_max": clampf(1.0 + 0.02 * Attributes.d(ds), 0.6, 3.0),

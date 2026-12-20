@@ -190,6 +190,21 @@ func _initialize() -> void:
 	check(int(f_fc.cap) == 2, "at QC 10–11 the best foundation is Standard")
 	f_lq.c.layer = 15
 	check(int(f_lq.foundation_forecast().cap) == 4 and float(f_lq.foundation_forecast().score) >= float(f_fc.score) + 29.0, "QC 15: +30 quality and Perfect is possible")
+	# ---- M1b.2b: 11-slot gear, artifacts
+	var lg2 := mk("genius", 60, {"physique": {}, "bone": {}, "eye": {}})
+	lg2.c.gear = {"ring_charm": 1, "ring_fortune": 1, "art_bell": 1, "art_seal": 1, "head_spirit": 1}
+	check(lg2.equip("ring_charm") and lg2.equip("ring_fortune") and lg2.c.equipped.ring1 != "" and lg2.c.equipped.ring2 != "", "two rings fill both ring slots")
+	var ch0 := lg2.c.attr("charm")
+	check(ch0 >= float(lg2.c.attrs.charm) + 5.0, "a Peach-Blossom Ring adds Charm")
+	check(lg2.equip("art_bell") and not lg2.equip("art_seal", "artifact2"), "the second artifact slot is closed in Qi Condensation")
+	lg2.c.realm = 2
+	lg2.c.attrs["divine_sense"] = 45.0
+	check(lg2.equip("art_seal", "artifact2"), "at Foundation with Divine Sense 40 the second artifact slot opens")
+	var sk2: Array = lg2.hero_stats().skills
+	check(sk2.size() == 5 and String(sk2[3][0]) == "tk_ar_bell" and String(sk2[4][0]) == "tk_ar_seal", "artifact skills go on Z and C")
+	lg2.equip("head_spirit")
+	lg2.unequip("ring1")
+	check(lg2.c.equipped.ring1 == "", "unequip a slot")
 	# ---- saves: v5, old lives need a new game
 	var old := {"version": 4, "life": {"cultivator": {"name": "Old"}}, "characters": []}
 	var mig := SaveSystem.migrate(old)

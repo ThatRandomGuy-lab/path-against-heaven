@@ -109,15 +109,16 @@ static func place_elements(id: String) -> Array:
 
 const MARKETS := {
 	"qinghe": {"name": "Qinghe City market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tempering_herbs", "jade_face_pill"],
-		"gear": ["weapon_mortal", "robe_mortal"]},
+		"gear": ["weapon_mortal", "robe_mortal", "head_mortal", "belt_mortal", "boots_mortal", "pendant_mortal", "ring_mortal"]},
 	"camp": {"name": "Hunters' Camp trade fire", "buy": 1.15, "sell": 1.15, "stock": ["healing_pill", "pill_vitality", "tal_edge"],
-		"gear": ["robe_mortal"]},
+		"gear": ["robe_mortal", "boots_mortal", "belt_mortal"]},
 	"cloudmist": {"name": "Cloudmist market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor", "incense", "enlightenment_tea", "soul_jade", "tempering_herbs", "purification_pill"],
-		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "fly_wind"]},
+		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "fly_wind", "head_spirit", "belt_spirit", "boots_spirit", "ring_charm", "art_bell", "art_needles"]},
 	"puppet": {"name": "Puppet Village dark market", "buy": 0.95, "sell": 0.9, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_bind", "tal_meteor", "tempering_herbs", "poison_seal_pill", "purification_pill"],
-		"gear": ["weapon_mortal", "robe_mortal", "robe_spirit", "acc_tiger"]},
+		"gear": ["weapon_mortal", "robe_mortal", "robe_spirit", "acc_tiger", "art_banner", "art_seal", "boots_spirit"]},
 	"wanbao": {"name": "Wanbao Grand Market", "buy": 0.95, "sell": 1.25, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor", "tempering_pill", "mending_pill", "incense", "pure_heart_pill", "enlightenment_tea", "soul_jade", "jade_face_pill", "qi_thread_pill", "longevity_fruit", "purification_pill", "sun_flame_fruit", "frost_spirit_jade", "poison_seal_pill"],
-		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "acc_tiger", "acc_wind", "fly_wind", "fly_cloud"]},
+		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "acc_tiger", "acc_wind", "fly_wind", "fly_cloud",
+			"head_spirit", "belt_spirit", "boots_spirit", "ring_charm", "ring_fortune", "art_bell", "art_mirror", "art_seal", "art_needles", "head_earth", "art_gourd"]},
 	"peddler": {"name": "Travelling peddler", "buy": 1.3, "sell": 0.8, "stock": ["qi_gathering", "healing_pill", "pill_vitality", "pill_qi", "tal_edge"],
 		"gear": ["weapon_mortal"]},
 }

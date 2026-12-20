@@ -176,6 +176,7 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 		hero.crit_dmg = float(hs.get("crit_dmg", 0.8))
 		hero.max_qi *= float(hs.get("qi_max", 1.0)); hero.qi = hero.max_qi
 		hero.qi_cost_mult = float(hs.get("qi_cost", 1.0))
+		hero.stamina_regen *= 1.0 + float(hs.get("stamina", 0.0))
 		hero.cd_mult = float(hs.get("cd_mult", 1.0))
 		hero.max_ds *= float(hs.get("ds_max", 1.0)); hero.ds = hero.max_ds
 		hero.soul_mult = float(hs.get("soul", 1.0))
@@ -1024,7 +1025,10 @@ func _read_input(dt: float) -> void:
 	elif Input.is_action_just_pressed("tech_e"): p.want_tech = 2
 	p.want_divine = Input.is_action_just_pressed("divine")
 	p.want_mystic = Input.is_action_just_pressed("mystic")
-	p.want_talent = 0 if Input.is_action_just_pressed("talent_v") else (1 if Input.is_action_just_pressed("talent_b") else (2 if Input.is_action_just_pressed("talent_n") else -1))
+	p.want_talent = -1
+	for ti in 5:
+		if Input.is_action_just_pressed(["talent_v", "talent_b", "talent_n", "artifact_z", "artifact_c"][ti]):
+			p.want_talent = ti
 	p.want_move_art = Input.is_action_just_pressed("move_art")
 	p.ward_held = Input.is_action_pressed("ward")
 	p.want_swap = Input.is_action_just_pressed("swap")
@@ -1667,6 +1671,9 @@ func _talent_skill(a: Actor, id: String, aim: Vector2) -> void:
 					for b in _hostiles_in(a, t2.position, 180.0):
 						if b != t2:
 							b.take_hit(float(p.dmg) * 0.5 * k * a.power, a.position, 40.0, {}, a)
+		"summon":   # Soul Banner: wraiths fight beside you
+			for i in int(p.get("n", 2)) + (1 if lv >= 2 else 0):
+				spawn_summon(a, a.position + dir.rotated(0.6 * (i - 0.5)) * 90.0)
 		"supreme":
 			match String(a.get_meta("supreme", "palm")):
 				"light":

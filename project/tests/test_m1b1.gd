@@ -28,6 +28,8 @@ func _initialize() -> void:
 	# foundation quality: a rushed, injured, unsettled breakthrough vs a prepared one
 	var bad := mk("mortal", 2)
 	peak(bad)
+	bad.c.layer = 10   # rushed: the earliest layer Foundation allows (M1b.2b)
+	bad.c.base = bad.c.needed()
 	bad.c.attrs["dao_heart"] = 2.0
 	bad.c.injury_days = 40.0
 	bad.apply_tribulation({"result": "victory"})

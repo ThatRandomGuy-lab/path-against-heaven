@@ -752,6 +752,15 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		amount -= absorbed
 		qi = maxf(0.0, qi - absorbed * 0.3)
 		world.add_text(hit_center() + Vector2(30, -95), "Shield %d" % roundi(absorbed), Color(0.95, 0.95, 1.0), 20)
+	# M1b.2b artifacts: the Mirror of Reflection sends hits back; the Gourd swallows them and turns them into qi
+	if tb("reflect") > 0.0 and src is Actor and src != self and src.alive():
+		src.take_hit(amount * 0.6, position, 60.0, {}, self)
+		world.add_text(hit_center() + Vector2(0, -80), "Reflect", Color(0.85, 0.9, 1.0), 22)
+		return 0.0
+	if tb("absorb") > 0.0:
+		qi = minf(max_qi, qi + 8.0)
+		world.add_text(hit_center() + Vector2(0, -80), "Swallowed", Color(0.6, 1.0, 0.7), 20)
+		return 0.0
 	var crit := false
 	var cc: float = float(fx.get("crit", 0.0)) + (float(src.gear_crit) if src is Actor else 0.0)
 	if src is Actor:

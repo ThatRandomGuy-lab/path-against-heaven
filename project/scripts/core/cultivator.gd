@@ -46,7 +46,7 @@ var caves := {}                  # M1b: loc id -> {qi, kind: own|rent, until}
 var foundation := -1             # M1b.1: foundation grade 0..4 (Cultivation.FOUNDATION), -1 before Foundation
 var foundation_score := 0.0
 var gear := {}                   # M1b.1: owned equipment id -> count
-var equipped := {"weapon": "", "robe": "", "accessory": "", "flying": ""}
+var equipped := {"head": "", "robe": "", "belt": "", "boots": "", "weapon": "", "pendant": "", "ring1": "", "ring2": "", "artifact1": "", "artifact2": "", "flying": ""}
 var deviation_day := -100000.0   # last qi deviation (hurts the foundation if recent)
 var form := "sword"              # basic attack form
 var manuals: Array = []          # collected arts (combat manuals)
@@ -171,9 +171,10 @@ static func from_dict(d: Dictionary) -> Cultivator:
 		if t.has("stage"):
 			t["stage"] = int(t.stage)
 	c.foundation = int(c.foundation)
-	for slot in ["weapon", "robe", "accessory", "flying"]:
+	for slot in Gear.SLOTS:
 		if not c.equipped.has(slot):
 			c.equipped[slot] = ""
+	c.equipped.erase("accessory")
 	c.spirit_stones = int(c.spirit_stones)
 	return c
 
