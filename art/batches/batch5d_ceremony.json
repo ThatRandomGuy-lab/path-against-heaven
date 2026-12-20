@@ -1,0 +1,4 @@
+{"batch": "batch5d_ceremony", "buzz_cap": 12, "jobs": [
+ {"id": "CE-stone", "size": "landscape", "env": true, "quantity": 2, "seed": 95001, "prompt": "front view of the flat face of an ancient root-testing stone slab, dark grey-black polished spirit stone with faint silver veins, a thin carved bronze border around the edge, empty smooth centre, flat even lighting, seen straight on, chinese xianxia", "neg_extra": ", text, letters, watermark, people, person, perspective, landscape, scenery, objects on top", "mature": false},
+ {"id": "CE-tablet", "size": "portrait", "env": true, "quantity": 2, "seed": 95002, "prompt": "front view of the flat face of a vertical ancestral fate tablet, dark red-brown lacquered wood, a carved gold cloud-pattern border, a smooth empty centre panel, flat even lighting, seen straight on, chinese xianxia", "neg_extra": ", text, letters, watermark, people, person, perspective, landscape, scenery, writing, characters", "mature": false}
+]}

@@ -7,7 +7,7 @@ extends RefCounted
 
 # ================================================================ roots
 const FIVE := ["metal", "wood", "water", "fire", "earth"]
-const TIER_NAME := ["", "Heavenly root", "Earth root", "Human root", "Pseudo root", "Pseudo root (five-mixed)"]
+const TIER_NAME := ["", "Heavenly single root", "Earth-grade dual root", "Human-grade triple root", "Pseudo root of four elements", "Pseudo root of five elements"]
 const TIER_SPEED := [0.0, 2.0, 1.4, 1.0, 0.6, 0.45]
 ## Fusion mutations: [id, parents, chance when the root holds every parent]. Illusion (3 parents) is checked first.
 const FUSIONS := [
@@ -172,7 +172,7 @@ static func root_name(root: Dictionary) -> String:
 			how = "Heaven-born"
 		var rest := bars.filter(func(b): return b[0] != m).map(func(b): return "%s %d" % [el_name(b[0]), b[1]])
 		return "%s root %d (%s)%s" % [el_name(m), int(els[m]), how, (" + " + ", ".join(rest)) if rest.size() > 0 else ""]
-	return "%s (%s)" % [TIER_NAME[tier(root)], ", ".join(bars.map(func(b): return "%s %d" % [el_name(b[0]), b[1]]))]
+	return "%s: %s" % [TIER_NAME[tier(root)], ", ".join(bars.map(func(b): return "%s %d" % [el_name(b[0]), b[1]]))]
 
 static func tier_name(root: Dictionary) -> String:
 	var m := mutation(root)

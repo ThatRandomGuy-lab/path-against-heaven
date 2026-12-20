@@ -339,7 +339,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	var speed := Talents.root_factor(r) if valid else 0.0
 	var extra := "  · the black seed multiplies it as you grow" if o.get("seed", false) else ("  · Blood Devouring Sutra: +40% battle insight" if origin == "demonic" else "")
 	info.text = "%s\nOrigin limits: %s.  Seclusion speed ×%.2f%s\n%sSecret: %s" % [
-		Talents.root_name(r) + " · " + Talents.tier_name(r) if valid else "Pick %d–%d elements." % _choice_limits(),
+		(Talents.root_name(r) + (" · " + Talents.tier_name(r) if Talents.mutation(r) != "" else "")) if valid else "Pick %d–%d elements." % _choice_limits(),
 		o.limits, speed, extra,
 		"The sect's testers see nothing special in your body. Whatever you carry wakes at Foundation.\n" if origin == "mortal" else "",
 		o.secret]
@@ -461,6 +461,7 @@ class FateTablet extends Control:
 		var r := Rect2(Vector2((size.x - w) / 2.0, 0), Vector2(w, size.y))
 		if tex:
 			draw_texture_rect(tex, r, false)
+			draw_rect(r.grow(-10), Color(0.12, 0.04, 0.03, 0.55))   # keep the writing readable on the lacquer
 		else:
 			draw_rect(r, Color(0.32, 0.22, 0.14))
 			draw_rect(r, Color(0.8, 0.62, 0.3), false, 3.0)
@@ -479,6 +480,9 @@ class FateTablet extends Control:
 			return
 		var d := Talents.data(kind, id)
 		var tc: Color = Talents.TIER_COL.get(d.tier, Color.WHITE)
+		var ip := "res://art/icons/talents/%s.png" % id
+		if ResourceLoader.exists(ip):   # the painted emblem in the tablet's top-right corner
+			draw_texture_rect(load(ip), Rect2(size.x - 78, 12, 64, 64), false)
 		draw_string(brush, Vector2(16, 76), String(d.cn), HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(d.col).lightened(0.25))
 		draw_string(font, Vector2(16, 104), String(d.name), HORIZONTAL_ALIGNMENT_LEFT, size.x - 24, 18, Color(1, 0.95, 0.85))
 		draw_rect(Rect2(16, 112, font.get_string_size(String(d.tier).capitalize(), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 12, 20), tc.lightened(0.1))

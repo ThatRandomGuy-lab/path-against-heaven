@@ -10,6 +10,7 @@ func mk(origin: String, difficulty := "cultivator", seed_val := 7) -> Life:
 	rng.seed = seed_val
 	var root := Cultivation.roll_root(origin, rng)
 	var cv := Cultivator.create("Test", "male", origin, root, "fate", difficulty, "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	cv.attrs["fortune"] = 15.0   # exact loot numbers below (Fortune adds a little loot)
 	return Life.start_new(cv, seed_val, "test_life")
 
 func _initialize() -> void:
@@ -21,7 +22,10 @@ func _initialize() -> void:
 	check(lg.c.root.elements.size() == 1 and int(Talents.best(lg.c.root)[1]) >= 80, "genius: Heavenly single root")
 	check(not ld.c.root.elements.has("blood") and ld.c.flags.get("sutra_blood", false), "demonic: a normal root and the Blood Devouring Sutra")
 	check(lg.c.age_years() >= 15.0 and lg.c.age_years() < 17.0 and lg.c.realm == 1 and lg.c.layer == 1, "a life starts at 15–16, Qi Condensation 1")
-	check(is_equal_approx(lg.c.fortune, 20.0), "Fate mode grants +5 hidden Fortune")
+	var rf := RandomNumberGenerator.new()
+	rf.seed = 2
+	var fate_cv := Cultivator.create("F", "male", "genius", Cultivation.roll_root("genius", rf), "fate", "cultivator", "choose", rf, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	check(is_equal_approx(fate_cv.fortune, 20.0), "Fate mode grants +5 hidden Fortune")
 	ld.c.root = {"elements": {"fire": 60, "wood": 40, "water": 30}, "fused": []}   # a typical Human root
 	check(Cultivation.gain_per_day(lg.c) > Cultivation.gain_per_day(ld.c) and Cultivation.gain_per_day(ld.c) > Cultivation.gain_per_day(lm.c), "seclusion speed: genius > a Human root > mortal")
 	check(is_equal_approx(lg.c.lifespan(), 120.0), "Qi Condensation lifespan 120 (classic)")

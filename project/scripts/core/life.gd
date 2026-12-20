@@ -503,7 +503,7 @@ func _seclusion_event(months: float) -> Dictionary:
 	var dev := 0.007 * (2.0 if c.injury_days > 0.0 else 1.0) * (1.6 if c.dao_heart < 0.95 else 1.0)
 	# M1b: secluding in the open (no cave or room here) invites far more interruptions
 	var risk := WorldMap.OPEN_AIR_RISK if open_air() else 1.0
-	var table := [["insight", 0.015], ["deviation", dev], ["beast", 0.010 * risk], ["visitor", 0.005 * risk]]
+	var table := [["insight", 0.015 * (1.0 + c.tmod("insight_events"))], ["deviation", dev], ["beast", 0.010 * risk], ["visitor", 0.005 * risk]]
 	var acc := 0.0
 	for e in table:
 		acc += float(e[1]) * months
@@ -556,7 +556,7 @@ func minor_breakthrough() -> Dictionary:
 		autosave()
 		return {"ok": true, "chance": ch, "text": "Breakthrough! You reach %s.\n%s" % [c.label(), grew]}
 	c.base = maxf(0.0, c.base - c.needed() * 0.1)
-	c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 90.0))
+	c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 90.0) * (1.0 - clampf(c.tmod("injury"), 0.0, 0.8)))
 	c.stats.failed_breakthroughs += 1
 	c.flags["bt_fails"] = int(c.flags.get("bt_fails", 0)) + 1
 	c.add_log("Breakthrough to the next layer failed; injured.")
@@ -871,7 +871,7 @@ func hero_stats() -> Dictionary:
 			"illusion_immune": m.get("illusion_immune", 0.0), "higher_realm": m.get("higher_realm", 0.0),
 			"same_realm_dr": m.get("same_realm_dr", 0.0), "range": m.get("range", 0.0), "far_crit": m.get("far_crit", 0.0),
 			"hit_poison": m.get("hit_poison", 0.0), "attention": c.heaven_attention,
-			"nirvana": 0.0 if c.flags.get("nirvana_used", false) else m.get("nirvana", 0.0)}}
+			"nirvana": 0.0 if c.flags.get("nirvana_used", false) else m.get("nirvana", 0.0), "awe": m.get("awe", 0.0)}}
 
 func tribulation_opts() -> Dictionary:
 	var o := fight_opts("spar")
@@ -930,7 +930,7 @@ func apply_fight(r: Dictionary) -> Array:
 	var cores := int(r.get("cores", 0))
 	if World.tide_active(self) and sp[1] in ["baishou", "hills"] and sp[0] in ["hunt", "king"]:
 		cores *= 2   # the beast tide: double cores on the Qinghe border
-	var stones := int(r.get("spirit_stones", 0)) + 20 * cores
+	var stones := int(round((int(r.get("spirit_stones", 0)) + 20 * cores) * (1.0 + c.tmod("loot") + clampf(0.01 * Attributes.d(c.fortune), -0.15, 0.4))))
 	c.spirit_stones += stones
 	c.manuals = r.get("manuals", c.manuals)
 	c.combat_items = r.get("combat_items", c.combat_items)
@@ -957,7 +957,7 @@ func apply_fight(r: Dictionary) -> Array:
 			CombatWorld.ENEMIES[CombatWorld.GROUNDS[sp[1]].king].name, CombatWorld.GROUNDS[sp[1]].name])
 	var days := 0.25
 	if not won and result != "retreat":
-		var inj := rng.randf_range(30.0, 90.0)
+		var inj := rng.randf_range(30.0, 90.0) * (1.0 - clampf(c.tmod("injury"), 0.0, 0.8))
 		c.injury_days = maxf(c.injury_days, inj)
 		days += 3.0
 		lines.append("You are injured (%d days to recover; gains halved meanwhile)." % roundi(inj))

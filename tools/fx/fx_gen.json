@@ -607,6 +607,422 @@
    "lo": 16,
    "hi": 70,
    "width": 200
+  },
+  "combo_sword_poison": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_sword_poison_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_saber_poison": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_saber_poison_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_spear_poison": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spear_poison_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_fist_poison": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_fist_poison_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_palm_poison": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_palm_poison_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_finger_poison": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_finger_poison_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_spell_poison": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spell_poison_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 130,
+   "crop": [
+    355,
+    205,
+    460,
+    310
+   ],
+   "level": false
+  },
+  "combo_sword_magma": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_sword_magma_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320,
+   "flip": true
+  },
+  "combo_saber_magma": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_saber_magma_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_spear_magma": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_spear_magma_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_fist_magma": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_fist_magma_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_palm_magma": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_palm_magma_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220
+  },
+  "combo_finger_magma": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_finger_magma_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_spell_magma": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_spell_magma_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
+  },
+  "combo_sword_gravity": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_sword_gravity_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_saber_gravity": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_saber_gravity_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_spear_gravity": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spear_gravity_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_fist_gravity": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_fist_gravity_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_palm_gravity": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_palm_gravity_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_finger_gravity": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_finger_gravity_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280
+  },
+  "combo_spell_gravity": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spell_gravity_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
+  },
+  "combo_sword_illusion": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_sword_illusion_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_saber_illusion": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_saber_illusion_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_spear_illusion": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_spear_illusion_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340,
+   "flip": true
+  },
+  "combo_fist_illusion": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_fist_illusion_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_palm_illusion": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_palm_illusion_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220
+  },
+  "combo_finger_illusion": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_finger_illusion_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280
+  },
+  "combo_spell_illusion": {
+   "source": "art/raw/batch5a_fx_pilot/FXM-combo_spell_illusion_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
+  },
+  "combo_sword_dark": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_sword_dark_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320,
+   "flip": true
+  },
+  "combo_saber_dark": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_saber_dark_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_spear_dark": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spear_dark_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340,
+   "flip": true
+  },
+  "combo_fist_dark": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_fist_dark_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_palm_dark": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_palm_dark_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_finger_dark": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_finger_dark_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_spell_dark": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spell_dark_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
+  },
+  "combo_sword_light": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_sword_light_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320,
+   "flip": true
+  },
+  "combo_saber_light": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_saber_light_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_spear_light": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spear_light_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340,
+   "flip": true
+  },
+  "combo_fist_light": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_fist_light_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_palm_light": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_palm_light_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_finger_light": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_finger_light_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_spell_light": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spell_light_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200,
+   "flip": true
+  },
+  "combo_sword_space": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_sword_space_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320,
+   "flip": true
+  },
+  "combo_saber_space": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_saber_space_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_spear_space": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spear_space_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340,
+   "flip": true
+  },
+  "combo_fist_space": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_fist_space_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220
+  },
+  "combo_palm_space": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_palm_space_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220
+  },
+  "combo_finger_space": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_finger_space_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280
+  },
+  "combo_spell_space": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spell_space_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
+  },
+  "combo_sword_time": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_sword_time_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320,
+   "flip": true
+  },
+  "combo_saber_time": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_saber_time_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300
+  },
+  "combo_spear_time": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spear_time_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_fist_time": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_fist_time_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_palm_time": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_palm_time_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220,
+   "flip": true
+  },
+  "combo_finger_time": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_finger_time_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280,
+   "flip": true
+  },
+  "combo_spell_time": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spell_time_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
+  },
+  "combo_sword_chaos": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_sword_chaos_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 320
+  },
+  "combo_saber_chaos": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_saber_chaos_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 300,
+   "flip": true
+  },
+  "combo_spear_chaos": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spear_chaos_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 340
+  },
+  "combo_fist_chaos": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_fist_chaos_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220
+  },
+  "combo_palm_chaos": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_palm_chaos_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 220
+  },
+  "combo_finger_chaos": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_finger_chaos_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 280
+  },
+  "combo_spell_chaos": {
+   "source": "art/raw/batch5c_fx_mut/FXM-combo_spell_chaos_0.jpg",
+   "lo": 16,
+   "hi": 70,
+   "width": 200
   }
  }
 }

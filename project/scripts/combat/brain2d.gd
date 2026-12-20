@@ -94,6 +94,10 @@ func think(dt: float) -> void:
 			if dist < aggro_r or me.hp < me.max_hp:
 				me.aggro = true
 				_pack_aggro()
+				# M1b.2 Fiend Eye: weaker foes sometimes flee from your gaze
+				var hp_ = w.player
+				if hp_ and float(hp_.talent.get("awe", 0.0)) > 0.0 and me.realm_tier < hp_.realm_tier and me.kind != "boss" and rng.randf() < 0.25:
+					me.fear_t = 3.0
 			else:
 				return
 		if me.position.distance_to(me.home) > leash and dist > aggro_r * 1.5:

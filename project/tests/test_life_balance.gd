@@ -98,7 +98,7 @@ func live(origin: String, seed_val: int) -> Dictionary:
 					l.use_item("qi_gathering")
 				secs += go(l, WorldMap.start_location(l.c.origin))
 	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "alive": l.c.alive, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions,
-		"tier": Talents.tier_name(cv.root).split(" (")[0].replace("Pseudo root (five-mixed)", "Pseudo root")}
+		"tier": "Mutated root" if Talents.mutation(cv.root) != "" else ["", "Heavenly", "Earth-grade", "Human-grade", "Pseudo", "Pseudo"][Talents.tier(cv.root)] + " root"}
 
 func _initialize() -> void:
 	var report := []

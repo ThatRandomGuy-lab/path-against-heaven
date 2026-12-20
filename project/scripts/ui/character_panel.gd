@@ -216,7 +216,17 @@ func _talents() -> void:
 			continue
 		var d := Talents.data(kind, String(t.id))
 		var st := int(t.get("stage", 0))
-		_t("%s %s · %s · %s" % [d.name, d.cn, String(d.tier).capitalize(), Talents.STAGES[st]], 24, Color(d.col).darkened(0.68))
+		var hr := _row()
+		var ip := "res://art/icons/talents/%s.png" % String(t.id)
+		if ResourceLoader.exists(ip):
+			var ic := TextureRect.new()
+			ic.texture = load(ip)
+			ic.custom_minimum_size = Vector2(56, 56)
+			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			hr.add_child(ic)
+		var nl := Ui.label("%s %s · %s · %s" % [d.name, d.cn, String(d.tier).capitalize(), Talents.STAGES[st]], 24, Color(d.col).darkened(0.68))
+		nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hr.add_child(nl)
 		_t("Passives: " + String(d.txt[0]), 20)
 		var sk := Arts.tech(String(d.get("skill", "")))
 		if not sk.is_empty():
