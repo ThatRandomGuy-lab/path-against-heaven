@@ -78,8 +78,10 @@
 
 - 2026-12-20: M1a design approved and built (`DESIGN/M1a-report.md`): creation, cave residence, seclusion time-lapse, breakthroughs, store/pills, train fights at your realm, Foundation tribulation (lightning + shadow self), old age/death, save v3, animation polish, painted orbiting swords. Balance bot: FE ages genius 25.8 / demonic 28.9 / mortal 59.2; ~55–68 min per QC life.
 
+- 2026-12-20: M1a playtest: monsters-only training (humans only in special events/ruins/world events); NPCs drop their actual inventory; town market for all + sect store for disciples by origin; auto-collect loot; Q/E/R/F unlocked for beta (unlock-by-manual later); combat stats panel; seclusion slider/typed duration; passive cultivation at the cave whenever days pass (40%); seclusion pace OK. New beasts: Iron-hide Boar, Venom Serpent, Thunder Hawk, Stone-arm Spirit Ape (cut-out rigs per body type), own hunting grounds with mixed populations, realm bands; beast drops stay cores + stones. Draft: `DESIGN/10b-m1a1-revisions.md`.
+
 ## Open questions
-- M1a playtest feedback pending.
+- M1a.1 revision design (`DESIGN/10b-m1a1-revisions.md`) awaiting approval.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
