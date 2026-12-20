@@ -172,6 +172,19 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 		hero.qi_regen *= 1.0 + float(hs.get("qi_regen", 0.0))
 		hero.speed *= 1.0 + float(hs.get("move", 0.0))
 		hero.gear_crit = float(hs.get("crit", 0.0))
+		# M1b.2 attributes and talents
+		hero.crit_dmg = float(hs.get("crit_dmg", 0.8))
+		hero.max_qi *= float(hs.get("qi_max", 1.0)); hero.qi = hero.max_qi
+		hero.qi_cost_mult = float(hs.get("qi_cost", 1.0))
+		hero.cd_mult = float(hs.get("cd_mult", 1.0))
+		hero.max_ds *= float(hs.get("ds_max", 1.0)); hero.ds = hero.max_ds
+		hero.soul_mult = float(hs.get("soul", 1.0))
+		hero.hp_regen = float(hs.get("regen", 0.0))
+		hero.talent = hs.get("mods", {})
+		hero.talent_skills = hs.get("skills", [])
+		hero.aura_col = hs.get("aura", Color(0, 0, 0, 0))
+		hero.set_meta("supreme", String(hs.get("supreme", "palm")))
+		hero.set_sword_count(int(hs.get("swords", 3)))
 		var ci: Dictionary = opts.get("combat_items", {})
 		for it in hero.items:
 			it.count = int(ci.get(it.id, 0))
@@ -477,8 +490,11 @@ func _build_tribulation(opts: Dictionary) -> void:
 	trib_next = 1.2
 	message.emit("Heavenly Tribulation descends. Endure three waves of lightning.", Color(0.85, 0.85, 1.0))
 
+func _trib_waves() -> int:
+	return 4 if life_opts.get("jealousy", false) else 3   # M1b.2: the Heaven-Envied Body's Jealousy wave
+
 func _step_tribulation(dt: float) -> void:
-	if trib_phase < 0 or trib_phase >= 3:
+	if trib_phase < 0 or trib_phase >= _trib_waves():
 		return
 	trib_t += dt
 	trib_next -= dt
@@ -486,19 +502,19 @@ func _step_tribulation(dt: float) -> void:
 	if trib_next <= 0.0 and hero.alive():
 		# one telegraphed bolt aimed at the cultivator (dodge it) + scattered bolts that deny ground; denser each wave.
 		# Tuned so a typical player ends the three waves at roughly a third of their health.
-		var n := 1 + trib_phase
-		var dmg: float = hero.max_hp * 0.05 * float(life_opts.get("trib_dmg", 1.0))
+		var n := 1 + mini(trib_phase, 3)
+		var dmg: float = hero.max_hp * 0.05 * float(life_opts.get("trib_dmg", 1.0)) * (1.4 if trib_phase >= 3 else 1.0)
 		for k in n:
 			var off := Vector2.ZERO
 			if k > 0:
 				off = Vector2.RIGHT.rotated(rng.randf() * TAU) * rng.randf_range(150.0, 420.0) * Vector2(1.0, 0.65)
 			strike(heaven, hero.position + off, 90.0, dmg, Color(0.8, 0.85, 1.0), 0.8, {"stun": 0.25}, 140.0, true)
-		trib_next = [1.2, 1.0, 0.8][trib_phase] * rng.randf_range(0.85, 1.15)
+		trib_next = [1.2, 1.0, 0.8, 0.7][mini(trib_phase, 3)] * rng.randf_range(0.85, 1.15)
 	if trib_t >= wave_len:
 		trib_t = 0.0
 		trib_phase += 1
-		if trib_phase < 3:
-			message.emit("Wave %d." % (trib_phase + 1), Color(0.85, 0.85, 1.0))
+		if trib_phase < _trib_waves():
+			message.emit("Wave %d." % (trib_phase + 1) if trib_phase < 3 else "Heaven's jealousy: a fourth wave, gold and white, aimed only at you.", Color(0.85, 0.85, 1.0) if trib_phase < 3 else Color(1.0, 0.9, 0.5))
 			shake(0.3, 10.0)
 		else:
 			_spawn_shadow()
@@ -543,6 +559,11 @@ func _spit(a: Actor, at: Vector2, L: float, extra_delay := 0.0) -> void:
 	strike(a, at, 70.0, 9.0 * L, Color(0.45, 0.9, 0.3), t, {"poison": 3.0}, 40.0)
 	hazards.append({"pos": at, "r": 85.0, "t": 0.0, "life": 4.0, "dps": 5.0 * L, "team": a.team, "owner": a, "delay": t, "tick": 0.0})
 
+## M1b.2: a burning (magma) or poison pool on the ground.
+func add_hazard(at: Vector2, r: float, dps: float, life: float, owner, kind := "poison") -> void:
+	var team: int = owner.team if owner is Actor else 1
+	hazards.append({"pos": at, "r": r, "t": 0.0, "life": life, "dps": dps, "team": team, "owner": owner, "delay": 0.0, "tick": 0.0, "kind": kind})
+
 func _step_hazards(dt: float) -> void:
 	var keep: Array = []
 	for hz in hazards:
@@ -556,7 +577,7 @@ func _step_hazards(dt: float) -> void:
 			hz.tick = 0.5
 			for b in actors:
 				if b.team != hz.team and b.alive() and b.position.distance_to(hz.pos) < hz.r:
-					b.take_hit(hz.dps * 0.5, hz.pos, 0.0, {"poison": 2.0}, hz.owner if is_instance_valid(hz.owner) else null)
+					b.take_hit(hz.dps * 0.5, hz.pos, 0.0, {"burn": 3.0} if hz.get("kind", "") == "magma" else {"poison": 2.0}, hz.owner if is_instance_valid(hz.owner) else null)
 		if hz.t < hz.life:
 			keep.append(hz)
 	hazards = keep
@@ -699,6 +720,8 @@ func _build_encounter(opts: Dictionary) -> void:
 			var p := arena_center + Vector2(380 + 90 * (i % 3), -200 + 160 * (i % 4))
 			var a := spawn_enemy(String(e[0]), clamp_to_walkable(p, 40.0), 0)
 			brains[a].aggro_all()
+			# M1b.2: demonic cultivators and puppets are impure (Light deals +30%)
+			a.impure = String(opts.get("region", "")) == "xuezhao" or String(opts.get("encounter", "")) == "puppets" or String(e[0]).contains("puppet")
 			i += 1
 
 func _make_ground() -> void:
@@ -925,6 +948,7 @@ func life_result() -> Dictionary:
 		for it in hero.items:
 			items[it.id] = int(it.count)
 	return {"fight": life_opts.get("fight", ""), "result": result, "kills": kills_by_type.duplicate(),
+		"nirvana_used": get_meta("nirvana_used", false),
 		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs, "materials": materials.duplicate(), "gear": gear_loot.duplicate(),
 		"manuals": hero.manuals.duplicate(true) if hero else [], "combat_items": items,
 		"hp_frac": (hero.hp / hero.max_hp) if hero and hero.max_hp > 0.0 else 0.0, "elapsed": elapsed}
@@ -943,7 +967,7 @@ func _check_end() -> void:
 		return
 	if mode == "stress":
 		return
-	if mode == "tribulation" and trib_phase < 3:
+	if mode == "tribulation" and trib_phase < _trib_waves():
 		return
 	for a in actors:
 		if a.team != 0 and a.alive() and a.kind != "swarm":
@@ -992,6 +1016,7 @@ func _read_input(dt: float) -> void:
 	elif Input.is_action_just_pressed("tech_e"): p.want_tech = 2
 	p.want_divine = Input.is_action_just_pressed("divine")
 	p.want_mystic = Input.is_action_just_pressed("mystic")
+	p.want_talent = 0 if Input.is_action_just_pressed("talent_v") else (1 if Input.is_action_just_pressed("talent_b") else (2 if Input.is_action_just_pressed("talent_n") else -1))
 	p.want_move_art = Input.is_action_just_pressed("move_art")
 	p.ward_held = Input.is_action_pressed("ward")
 	p.want_swap = Input.is_action_just_pressed("swap")
@@ -1205,18 +1230,37 @@ func fire_basic(a: Actor, aim: Vector2) -> void:
 	var knock: float = s.knock
 	if int(s.get("combo_knock", 0)) > 0 and a.basic_hits % int(s.combo_knock) == 0:
 		knock *= 4.0
+	# M1b.2 talent buffs on basic attacks: Sword Intent (pierce + crit), Hawk Lock (homing)
+	var bfx: Dictionary = s.fx
+	var pierce := int(s.pierce)
+	if a.tb("intent") > 0.0 or a.tb("homing") > 0.0:
+		bfx = bfx.duplicate()
+		if a.tb("intent") > 0.0:
+			bfx["crit"] = 1.0
+			pierce = -1
+			a.tbuf.intent[0] = a.tb("intent") - 1.0
+			if a.tb("intent") <= 0.0: a.tbuf.erase("intent")
+		if a.tb("homing") > 0.0:
+			bfx["homing"] = 1.0
+			a.tbuf.homing[0] = a.tb("homing") - 1.0
+			if a.tb("homing") <= 0.0: a.tbuf.erase("homing")
+	if a.tb("lifesteal") > 0.0:
+		if bfx == s.fx: bfx = bfx.duplicate()
+		bfx["lifesteal"] = float(bfx.get("lifesteal", 0.0)) + a.tb("lifesteal")
 	for i in n:
 		var ang := 0.0 if n == 1 else -spread / 2.0 + spread * i / (n - 1)
 		var d := dir.rotated(ang)
-		var m := {"fx": s.fx, "owner": a, "knock": knock, "angle": d.angle(), "basic": true, "trail": a.element}
+		var m := {"fx": bfx, "owner": a, "knock": knock, "angle": d.angle(), "basic": true, "trail": a.element}
 		m.merge(s.get("sprite_meta", {}))
 		if m.has("aura"):
 			m.erase("trail")   # the painted streak replaces the procedural puffs
 		bullets.spawn(origin + d * (float(s.offset) + 10.0), d * float(s.speed), float(s.radius), float(s.dmg) * _buff(a),
-			a.team, int(s.shape), _col(a.team, s.col), float(s.life), int(s.pierce), m)
+			a.team, int(s.shape), _col(a.team, s.col), float(s.life), pierce, m)
 
 func shoot(a: Actor, from: Vector2, dir: Vector2, speed: float, r: float, dmg: float, shp: int, c: Color, lf: float,
 		prc := 1, fx := {}, knock := 50.0, dl := 0.0, trn := 0.0, extra := {}) -> void:
+	if a.blind_t > 0.0:   # blinded (Dark): shots stray
+		dir = dir.rotated(rng.randf_range(-0.35, 0.35))
 	var m := {"fx": fx, "owner": a, "knock": knock, "angle": dir.angle()}
 	m.merge(extra)
 	bullets.spawn(from, dir * speed, r, dmg * _buff(a), a.team, shp, _col(a.team, c), lf, prc, m, dl, trn)
@@ -1246,6 +1290,9 @@ func _tr(e: String) -> Dictionary:
 	return {"trail": e}
 
 func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
+	if id.begins_with("tk_"):
+		_talent_skill(a, id, aim)
+		return
 	if id in ["slam", "stomp", "moon_spiral", "spiral", "howl_wave"]:
 		shake(0.3, 12.0)
 		add_dust(a.position, 2.2)
@@ -1438,6 +1485,157 @@ func spawn_summon(owner: Actor, pos: Vector2) -> void:
 	brains[s] = b
 	add_text(s.hit_center() + Vector2(0, -60), "Spirit wolf answers!", Color(0.7, 0.95, 1.0), 22)
 
+# ------------------------------------------------------------------ M1b.2: awakened talent skills (V / B / N)
+func _talent_level(a: Actor, id: String) -> int:
+	for t in a.talent_skills:
+		if String(t[0]) == id:
+			return int(t[1])
+	return 1
+
+func _hostiles_in(a: Actor, at: Vector2, r: float) -> Array:
+	return hostile_actors(a.team).filter(func(b): return b.alive() and b.position.distance_to(at) < r)
+
+func _talent_skill(a: Actor, id: String, aim: Vector2) -> void:
+	var d := Arts.tech(id)
+	var p: Dictionary = d.get("p", {})
+	var lv := _talent_level(a, id)
+	var k := 1.0 + 0.25 * float(lv - 1)
+	var o := a.hit_center()
+	var dir := (aim - o).normalized()
+	if dir == Vector2.ZERO:
+		dir = Vector2(a.facing, 0)
+	var col: Color = p.get("col", Color(1.0, 0.85, 0.4))
+	add_glyph(o + Vector2(0, -90), String(d.get("glyph", "")), col.darkened(0.2))
+	add_text(o + Vector2(0, -150), String(d.name), Color(0.95, 0.85, 0.5), 24)
+	match String(d.kind):
+		"buff":
+			var dur := float(p.get("dur", 6.0)) * (1.0 + 0.15 * float(lv - 1))
+			for key in p:
+				if key in ["dur", "hp_cost"]:
+					continue
+				var v := float(p[key])
+				if key in ["power", "dr", "lifesteal", "atk_speed", "cd_rate", "crit"]:
+					v *= k
+				if key == "defy":   # Rebel Bone: the more attention you carry, the stronger you hit
+					key = "power"
+					v = clampf(0.1 + 0.002 * float(a.talent.get("attention", 0.0)), 0.1, 0.45) * k
+				a.add_tbuf(key, v, dur)
+			if float(p.get("hp_cost", 0.0)) > 0.0 and lv < 2:
+				a.hp = maxf(1.0, a.hp - a.max_hp * float(p.hp_cost))
+			if id == "tk_roar" and lv >= 3:
+				a.add_tbuf("unstoppable", 1.0, 2.0)
+			add_ring(a.position, 120.0, col)
+		"heal":
+			a.heal_left += a.max_hp * float(p.get("pct", 0.2)) * k
+			if p.has("qi"):
+				a.qi = minf(a.max_qi, a.qi + float(p.qi) * k)
+			if p.get("cleanse", false):
+				for v in ["burn_t", "poison_t", "slow_t", "root_t", "blind_t", "timeslow_t", "weak_t"]:
+					a.set(v, 0.0)
+				a.chill = 0
+			if p.has("shield"):
+				a.shield = maxf(a.shield, float(p.shield) * k * a.power)
+				a.shield_t = 6.0
+			add_ring(a.position, 140.0, Color(0.6, 1.0, 0.7))
+		"shock":
+			strike(a, a.position, float(p.r), float(p.dmg) * k * a.power, col, 0.05, p.get("fx", {}), 260.0, bool(p.get("bolt", false)))
+			if p.has("weaken"):
+				for b in _hostiles_in(a, a.position, float(p.r)):
+					b.weak_t = float(p.weaken)
+			add_ring(a.position, float(p.r), col)
+			shake(0.2, 8.0)
+		"strike":
+			strike(a, a.position + dir * float(p.get("at", 120.0)), float(p.r), float(p.dmg) * k * a.power, col, 0.1, p.get("fx", {}), float(p.get("knock", 200.0)))
+			add_ring(a.position + dir * float(p.get("at", 120.0)), float(p.r), col)
+		"blast":
+			strike(a, aim, float(p.r) * (1.0 + 0.1 * float(lv - 1)), float(p.dmg) * k * a.power, col, 0.45, p.get("fx", {}), 300.0, false)
+			add_ring(aim, float(p.r), col)
+			shake(0.3, 12.0)
+		"ring":
+			var n := int(p.get("n", 12))
+			for i in n:
+				var dd := Vector2.RIGHT.rotated(TAU * i / n)
+				shoot(a, o, dd, 620.0, 16.0, float(p.dmg) * k * a.power, Arts.Shape.SHARD, col, 0.55, 2, p.get("fx", {}), 60.0)
+			add_ring(a.position, 300.0, col)
+		"fan":
+			_fan(a, dir, int(p.get("n", 3)), float(p.get("spread", 20.0)), 1300.0, 22.0, float(p.dmg) * k * a.power, Arts.Shape.SWORD if id == "tk_bone_sword" else Arts.Shape.ORB, col, 0.7, p.get("fx", {}), -1 if id == "tk_bone_sword" else 1, "")
+		"volley":
+			for i in int(p.get("n", 6)):
+				var dd := dir.rotated(rng.randf_range(-0.9, 0.9))
+				var dmg := float(p.dmg) * k * a.power * (a.soul_mult if p.get("soul", false) else 1.0)
+				shoot(a, o + dd * 40.0, dd, 700.0, 14.0, dmg, Arts.Shape.NEEDLE, col, 1.6, 1, p.get("fx", {}), 20.0, i * 0.05)
+		"beam":
+			var w := float(p.get("w", 30.0)) * (1.0 + 0.15 * float(lv - 1))
+			shoot(a, o, dir, 2600.0, w, float(p.dmg) * k * a.power * (a.soul_mult if id == "tk_pupil_light" else 1.0), Arts.Shape.NEEDLE, col, 0.4, -1, p.get("fx", {}), 120.0)
+			add_beam(o, o + dir * float(d.get("range", 900.0)), w, col)
+		"cone":
+			var ang := deg_to_rad(float(p.get("angle", 45.0)))
+			for b in _hostiles_in(a, a.position, float(d.get("range", 600.0))):
+				if absf(dir.angle_to((b.position - a.position).normalized())) > ang:
+					continue
+				if p.has("vuln"): b.vuln_t = float(p.vuln) * k
+				if p.has("fear") and b.kind != "boss": b.fear_t = float(p.fear) + 0.5 * float(lv - 1)
+				if p.get("dispel", false):
+					b.shield = 0.0
+					b.buff_t = 0.0
+					b.tbuf.clear()
+					if lv >= 2: b.silence_t = 2.0
+				if p.has("stun") and b.kind != "boss": b.stun_t = maxf(b.stun_t, float(p.stun))
+				add_ring(b.position, 50.0, col)
+			add_beam(o, o + dir * float(d.get("range", 600.0)), 60.0, Color(col, 0.5))
+		"zone":
+			emitters.append({"owner": a, "type": "zone", "t": 0.0, "dur": float(p.dur) * (1.0 + 0.15 * float(lv - 1)), "rate": 0.25, "acc": 0.0,
+				"pos": a.position, "r": float(p.r) * (1.0 + 0.1 * float(lv - 1)), "slow": float(p.slow), "col": col})
+		"aura":
+			emitters.append({"owner": a, "type": "aura", "t": 0.0, "dur": float(p.dur), "rate": 0.5, "acc": 0.0,
+				"r": float(p.r), "dps": float(p.dps) * k * a.power, "fx": p.get("fx", {}), "col": col})
+		"aura_heal":
+			emitters.append({"owner": a, "type": "aura_heal", "t": 0.0, "dur": float(p.dur) * k, "rate": 0.5, "acc": 0.0,
+				"r": float(p.r), "hp": float(p.hp), "qi": float(p.qi), "col": col})
+		"seal":
+			var t = nearest_target(aim, a.team, 300.0)
+			if t == null:
+				t = nearest_target(a.position, a.team, float(d.get("range", 700.0)))
+			if t:
+				var hit: Array = [t] if lv < 2 else _hostiles_in(a, t.position, float(p.r))
+				for b in hit:
+					b.silence_t = float(p.silence)
+					if b.kind != "boss": b.stun_t = maxf(b.stun_t, float(p.stun))
+					add_ring(b.position, 70.0, Color(0.9, 0.95, 0.7))
+		"drain":
+			var t2 = nearest_target(a.position, a.team, float(d.get("range", 500.0)))
+			if t2:
+				var got: float = t2.take_hit(float(p.dmg) * k * a.power, a.position, 60.0, {}, a)
+				a.hp = minf(a.max_hp, a.hp + got)
+				a.qi = minf(a.max_qi, a.qi + float(p.get("qi", 0.0)))
+				add_beam(a.hit_center(), t2.hit_center(), 14.0, Color(0.6, 0.1, 0.2))
+				if lv >= 2:
+					for b in _hostiles_in(a, t2.position, 180.0):
+						if b != t2:
+							b.take_hit(float(p.dmg) * 0.5 * k * a.power, a.position, 40.0, {}, a)
+		"supreme":
+			match String(a.get_meta("supreme", "palm")):
+				"light":
+					shoot(a, o, dir, 2600.0, 40.0, float(p.dmg) * k * a.power, Arts.Shape.NEEDLE, Color(1.0, 0.95, 0.7), 0.4, -1, {"pierce_def": 0.5}, 150.0)
+					add_beam(o, o + dir * 900.0, 40.0, Color(1.0, 0.95, 0.7))
+				"seal":
+					strike(a, aim, 160.0, float(p.dmg) * 0.8 * k * a.power, Color(1.0, 0.85, 0.4), 0.4, {"stun": 1.2}, 300.0)
+					add_ring(aim, 160.0, Color(1.0, 0.85, 0.4))
+				_:
+					strike(a, aim, 200.0, float(p.dmg) * k * a.power, Color(1.0, 0.9, 0.55), 0.35, {}, 420.0)
+					add_ring(aim, 200.0, Color(1.0, 0.9, 0.55))
+			shake(0.25, 10.0)
+
+func add_ring(at: Vector2, r: float, col: Color) -> void:
+	if headless:
+		return
+	fx.append({"type": "ring", "pos": at, "r": r, "col": col, "t": 0.0, "life": 0.45})
+
+func add_beam(a_pt: Vector2, b_pt: Vector2, w: float, col: Color) -> void:
+	if headless:
+		return
+	fx.append({"type": "beam", "a": a_pt, "b": b_pt, "w": w, "col": col, "t": 0.0, "life": 0.35})
+
 func _step_emitters(dt: float) -> void:
 	var keep: Array = []
 	for e in emitters:
@@ -1454,6 +1652,23 @@ func _step_emitters(dt: float) -> void:
 					for k in e.arms:
 						var d := Vector2.RIGHT.rotated(e.angle + TAU * k / e.arms)
 						shoot(a, a.hit_center(), d, 280.0, 14.0, 10.0, e.get("shape", Arts.Shape.DROP), e.get("col", Color(0.95, 0.15, 0.3)), 5.0, 1, {}, 40.0)
+				"aura":   # M1b.2: damage around the owner (Blazing Sun, Calamity Miasma)
+					for b in _hostiles_in(a, a.position, float(e.r)):
+						b.take_hit(float(e.dps) * float(e.rate), a.position, 0.0, e.fx, a)
+					add_ring(a.position, float(e.r), e.col)
+				"aura_heal":   # Immortal Aura: you and allies regenerate
+					for m in party:
+						if m.alive() and m.position.distance_to(a.position) < float(e.r):
+							m.hp = minf(m.max_hp, m.hp + m.max_hp * float(e.hp) * float(e.rate))
+							m.qi = minf(m.max_qi, m.qi + float(e.qi) * float(e.rate))
+					if int(e.t / e.rate) % 2 == 0:
+						add_ring(a.position, float(e.r), e.col)
+				"zone":   # Emperor's Domain: foes inside are slowed and take +15%
+					for b in _hostiles_in(a, e.pos, float(e.r)):
+						b.slow_t = maxf(b.slow_t, 0.4)
+						b.vuln_t = maxf(b.vuln_t, 0.4)
+					if int(e.t / e.rate) % 3 == 0:
+						add_ring(e.pos, float(e.r), e.col)
 				"storm":
 					var start := a.hit_center() + Vector2(rng.randf_range(-160, 160), rng.randf_range(-140, 40))
 					var tgt: Vector2 = e.aim + Vector2(rng.randf_range(-90, 90), rng.randf_range(-60, 60))
@@ -1830,12 +2045,13 @@ class HazardLayer extends Node2D:
 				continue
 			var life_k: float = clampf(hz.t / 0.25, 0, 1) * clampf((hz.life - hz.t) / 0.6, 0, 1)
 			draw_set_transform(hz.pos, 0, Vector2(1, 0.5))
-			draw_circle(Vector2.ZERO, hz.r, Color(0.28, 0.55, 0.16, 0.38 * life_k))
-			draw_circle(Vector2.ZERO, hz.r * 0.72, Color(0.42, 0.78, 0.22, 0.32 * life_k))
+			var magma: bool = hz.get("kind", "") == "magma"
+			draw_circle(Vector2.ZERO, hz.r, (Color(0.55, 0.12, 0.02) if magma else Color(0.28, 0.55, 0.16)) * Color(1, 1, 1, 0.38 * life_k))
+			draw_circle(Vector2.ZERO, hz.r * 0.72, (Color(1.0, 0.45, 0.08) if magma else Color(0.42, 0.78, 0.22)) * Color(1, 1, 1, 0.32 * life_k))
 			for k in 4:
 				var ang: float = k * 1.7 + hz.t * 0.6
 				var rr: float = 6.0 + 5.0 * absf(sin(hz.t * 3.0 + k))
-				draw_circle(Vector2(cos(ang), sin(ang)) * hz.r * 0.45, rr, Color(0.7, 0.95, 0.45, 0.5 * life_k))
+				draw_circle(Vector2(cos(ang), sin(ang)) * hz.r * 0.45, rr, (Color(1.0, 0.8, 0.3) if magma else Color(0.7, 0.95, 0.45)) * Color(1, 1, 1, 0.5 * life_k))
 			draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 class FxLayer extends Node2D:
@@ -1950,6 +2166,15 @@ class FxLayer extends Node2D:
 					draw_circle(e.pos, 10.0 + 26.0 * (1.0 - a), Color(e.col, 0.5 * a))
 				"arc":
 					draw_line(e.a, e.b, Color(0.8, 0.8, 1.0, a), 4.0)
+				"ring":
+					var rr: float = e.r * (0.6 + 0.4 * (1.0 - a))
+					draw_set_transform(e.pos, 0, Vector2(1, 0.5))
+					draw_arc(Vector2.ZERO, rr, 0, TAU, 48, Color(e.col, 0.75 * a), 6.0)
+					draw_circle(Vector2.ZERO, rr, Color(e.col, 0.12 * a))
+					draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+				"beam":
+					draw_line(e.a, e.b, Color(e.col, 0.35 * a), e.w * 1.6)
+					draw_line(e.a, e.b, Color(e.col.lightened(0.5), 0.9 * a), e.w * 0.45)
 				"puff":
 					# ink dissolving into the air
 					for k in 6:

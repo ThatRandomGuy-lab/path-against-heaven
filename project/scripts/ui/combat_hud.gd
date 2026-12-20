@@ -236,6 +236,7 @@ func _draw() -> void:
 		_skill_box(Vector2(x0 + i * 88, 952), slots[i], p)
 	_util_box(Vector2(x0 + 6 * 88 + 26, 960), "Space", Arts.tech(lo.get("move", "")).get("short", "Move"), p.stamina, p.max_stamina, true)
 	_util_box(Vector2(x0 + 6 * 88 + 26 + 76, 960), "Shift", "Ward", p.qi, p.max_qi, false, p.warding())
+	_talent_bar(p)
 	_quick_items()
 	_log_panel()
 	_companions(p)
@@ -368,6 +369,38 @@ func _skill_box(pos: Vector2, s: Array, p: Actor) -> void:
 	var lines := _wrap(name, 12)
 	for i in lines.size():
 		_text(pos + Vector2(-8, 94 + i * 14), lines[i], 12, TEXT if ready else DIM, HORIZONTAL_ALIGNMENT_CENTER, 92)
+
+## M1b.2: awakened physique / bone / eye skills (V / B / N), above the right end of the skill bar.
+func _talent_bar(p: Actor) -> void:
+	var have := p.talent_skills.filter(func(t): return String(t[0]) != "")
+	if have.is_empty():
+		return
+	var keys := ["V", "B", "N"]
+	var x := 1312.0 - 3 * 70.0 - 6.0
+	_panel(Rect2(x - 10, 846, 3 * 70 + 14, 86), 12)
+	for i in 3:
+		var pos := Vector2(x + i * 70, 858)
+		var r := Rect2(pos, Vector2(60, 60))
+		var id := String(p.talent_skills[i][0]) if i < p.talent_skills.size() else ""
+		var d := Arts.tech(id)
+		var passive := String(d.get("kind", "")) == "passive"
+		var ready := id != "" and (passive or p.tech_ready(id))
+		_panel(r, 9, Color(0.02, 0.02, 0.02, 0.85), GOLD if ready else Color(0.35, 0.33, 0.3))
+		if id != "":
+			var icon := _tex("res://art/icons/skills/%s.png" % id)
+			if icon:
+				draw_texture_rect(icon, r.grow(-4), false, Color.WHITE if ready else Color(0.45, 0.45, 0.45))
+			else:
+				draw_string(brush, pos + Vector2(12, 44), String(d.get("glyph", "?")), HORIZONTAL_ALIGNMENT_LEFT, -1, 36, Color(1, 0.88, 0.55) if ready else Color(0.5, 0.5, 0.5))
+			var cd: float = p.cds.get(id, 0.0)
+			if cd > 0.0:
+				_sweep(r.grow(-4), cd / maxf(0.01, float(d.get("cd", 1.0)) * p.cd_mult), Color(0, 0, 0, 0.62))
+				_text(pos + Vector2(0, 38), "%.0f" % cd, 16, TEXT, HORIZONTAL_ALIGNMENT_CENTER, 60)
+			if passive:
+				_text(pos + Vector2(0, 74), "passive", 10, DIM, HORIZONTAL_ALIGNMENT_CENTER, 60)
+		var kw := _font().get_string_size(keys[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 10
+		_panel(Rect2(pos + Vector2(-4, -8), Vector2(kw, 18)), 6, Color(0.1, 0.08, 0.05, 0.95), GOLD)
+		draw_string(_font(), pos + Vector2(1, 6), keys[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, GOLD)
 
 ## Radial cooldown: darkens the remaining fraction clockwise from the top.
 func _sweep(r: Rect2, frac: float, col: Color) -> void:

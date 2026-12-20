@@ -76,7 +76,7 @@ func autosave(why := "") -> void:
 
 static func load_life(p_slot: String) -> Life:
 	var d := SaveSystem.load_slot(p_slot)
-	if d.is_empty() or not d.has("life") or (d["life"] as Dictionary).is_empty():
+	if d.is_empty() or not d.has("life") or (d["life"] as Dictionary).is_empty() or d["life"].has("incompatible"):
 		return null
 	var l := from_dict(d["life"], p_slot)
 	current = l
@@ -88,7 +88,7 @@ static func list_lives() -> Array:
 		var d := SaveSystem.load_slot(s)
 		if d.has("life") and not (d["life"] as Dictionary).is_empty():
 			var cv: Dictionary = d["life"].get("cultivator", {})
-			out.append({"slot": s, "name": cv.get("name", "?"), "alive": cv.get("alive", true),
+			out.append({"slot": s, "name": cv.get("name", "?"), "alive": cv.get("alive", true), "incompatible": d["life"].has("incompatible"),
 				"realm": Cultivation.realm_label(int(cv.get("realm", 1)), int(cv.get("layer", 1))),
 				"age": (float(cv.get("day", 0.0)) - float(cv.get("birth_day", 0.0))) / Cultivation.DAYS_PER_YEAR})
 	return out
@@ -188,7 +188,7 @@ func gear_price(id: String, store: String) -> int:
 	var mk: Dictionary = WorldMap.MARKETS.get(store, {})
 	if not (mk.get("gear", []) as Array).has(id):
 		return 0
-	return int(round(int(Gear.ITEMS[id].price) * float(mk.get("buy", 1.0))))
+	return int(round(int(Gear.ITEMS[id].price) * float(mk.get("buy", 1.0)) * charm_mult()))
 
 func buy_gear(id: String, store: String) -> bool:
 	var p := gear_price(id, store)
@@ -205,7 +205,7 @@ func sell_gear(id: String, store: String) -> int:
 	var spare := int(c.gear.get(id, 0)) - (1 if c.equipped.values().has(id) else 0)
 	if spare <= 0 or not WorldMap.MARKETS.has(store) or store == "peddler":
 		return 0
-	var got := int(round(int(Gear.ITEMS[id].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0))))
+	var got := int(round(int(Gear.ITEMS[id].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0)) * charm_mult(true)))
 	c.gear[id] = int(c.gear[id]) - 1
 	if int(c.gear[id]) <= 0:
 		c.gear.erase(id)
@@ -240,6 +240,136 @@ func _world_month() -> void:
 	world.peddler = pd
 	world["quiet"] = int(world.get("quiet", 0)) + 1   # months without an event (the director's drought fix)
 	World.month(self)
+	_doom_month()
+
+# ---------------------------------------------------------------- M1b.2: talents, curses, training
+## Attribute growth on a minor breakthrough: +1 to two attributes (leaning on your art's form) and +0.5 Vitality.
+func grow_minor() -> String:
+	var pool := ["comprehension", "body", "divine_sense", "dao_heart", "soul", "qi_control", "body" if c.form in ["sword", "saber", "spear", "fist", "palm"] else "qi_control"]
+	var got := []
+	for i in 2:
+		var k: String = pool[rng.randi_range(0, pool.size() - 1)]
+		c.add_attr(k, 1.0)
+		got.append("%s +1" % Attributes.NAME[k])
+	c.add_attr("vitality", 0.5)
+	return "Your body and spirit grow: " + ", ".join(got) + ", Vitality +0.5."
+
+## Foundation: Body +6, Soul +6, Divine Sense +10 (it fully opens), +3 to the rest; talents awaken.
+func grow_major() -> Array:
+	var lines := []
+	for k in Attributes.LIST:
+		c.add_attr(k, {"body": 6.0, "soul": 6.0, "divine_sense": 10.0}.get(k, 3.0))
+	lines.append("Foundation remakes you: Body +6, Soul +6, Divine Sense +10 (it fully opens), every other attribute +3.")
+	lines.append_array(awaken())
+	if String(c.physique.get("id", "")) == "heaven_envied":
+		lines.append(master_curse("You lived through Heaven's jealousy. The flaw in your body closes; what is left defies Heaven."))
+	return lines
+
+## Raise physique, bone and eye to the stage your realm allows; reveal hidden ones (the mortal's).
+func awaken() -> Array:
+	var lines := []
+	var st := Talents.stage_for_realm(c.realm)
+	for pair in c.talent_slots():
+		var t: Dictionary = pair[1]
+		if t.is_empty() or String(t.get("id", "")) == "":
+			continue
+		var d := Talents.data(pair[0], String(t.id))
+		if t.get("hidden", false):
+			t["hidden"] = false
+			lines.append("Something the sect's testers missed wakes in you: %s %s!" % [d.name, d.cn])
+			c.add_log("Revealed: %s %s." % [d.name, d.cn], true)
+		if int(t.get("stage", 0)) < st:
+			t["stage"] = st
+			var sk := Arts.tech(String(d.get("skill", "")))
+			lines.append("Your %s reaches %s%s." % [d.name, Talents.STAGES[st], (": %s unlocked (%s)" % [sk.get("name", "?"), {"physique": "V", "bone": "B", "eye": "N"}[pair[0]]]) if st == 1 and not sk.is_empty() else ""])
+			c.add_log("%s: %s." % [d.name, Talents.STAGES[st]], true)
+	c._mods_key = ""
+	return lines
+
+## Cure and master a cursed physique: it becomes its legendary mastered form.
+func master_curse(text: String) -> String:
+	var id := String(c.physique.get("id", ""))
+	var d := Talents.data("physique", id)
+	if d.get("tier", "") != "cursed":
+		return ""
+	var to := String(d.mastered)
+	c.physique = {"id": to, "stage": int(c.physique.get("stage", 0)), "hidden": false}
+	c.doom = {}
+	c._mods_key = ""
+	c.add_log("Mastered the %s: it becomes the %s." % [d.name, Talents.data("physique", to).name], true)
+	return text + " (%s → %s)" % [d.name, Talents.data("physique", to).name]
+
+## Monthly doom of a cursed physique.
+func _doom_month() -> void:
+	var id := String(c.physique.get("id", ""))
+	if not c.alive or id == "" or Talents.data("physique", id).get("tier", "") != "cursed":
+		return
+	if c.physique.get("hidden", false):
+		return   # the mortal's hidden curse still works on you, but its signs only show once revealed
+	match id:
+		"severed_yin":
+			var left := 25.0 - c.age_years()
+			if left <= 0.0:
+				_doom_strike("Severed Yin Meridians: the yin cold reached your heart")
+			elif left < 3.0 and not c.doom.get("warned_%d" % int(left), false):
+				c.doom["warned_%d" % int(left)] = true
+				news.append("Frost forms on your skin at night. The Severed Yin Meridians give you about %d more year%s. Rumour says a Sun-Flame Fruit can burn the cold away." % [ceili(left), "" if ceili(left) == 1 else "s"])
+		"calamity_poison":
+			if c.day >= float(c.doom.get("paused_until", -1.0)):
+				c.doom["erosion"] = float(c.doom.get("erosion", 0.0)) + 0.04 / 12.0
+			if float(c.doom.get("erosion", 0.0)) >= 1.0:
+				_doom_strike("the Calamity Poison Body: the poison ate you from within")
+
+func _doom_strike(cause: String) -> void:
+	if c.difficulty == "mortal":
+		# Mortal difficulty: the doom cripples instead of killing (the physique is lost)
+		c.add_log("The curse breaks your body instead of ending you: the %s is gone." % Talents.data("physique", String(c.physique.id)).name, true)
+		c.physique = {}
+		c.doom = {}
+		c._mods_key = ""
+		c.injury_days = maxf(c.injury_days, 180.0)
+		news.append("The curse breaks over you. You live, crippled for half a year, your cursed physique burned away.")
+		return
+	die(cause)
+
+## Training actions (hub "Train"): spend days to raise attributes; passive cultivation runs at the road rate.
+const TRAINING := {
+	"body": {"name": "Body Tempering", "attrs": {"body": 1.0}, "desc": "Body (HP, physical damage, defence). Tempering Bath Herbs double it; 10% chance of a minor injury per month."},
+	"sense": {"name": "Divine-Sense Meditation", "attrs": {"divine_sense": 0.7, "soul": 0.5}, "desc": "Divine Sense and Soul."},
+	"dao": {"name": "Dao Contemplation", "attrs": {"comprehension": 0.6, "dao_heart": 0.6}, "desc": "Comprehension and Dao Heart. Better at sects, quiet rooms and the Spirit Spring (qi ≥ 1.2); purges a little impurity."},
+	"qi": {"name": "Qi Circulation", "attrs": {"qi_control": 1.0}, "desc": "Qi Control (technique cost, qi regeneration, crit)."},
+}
+func train(kind: String, months: int) -> Dictionary:
+	var t: Dictionary = TRAINING[kind]
+	var gains := {}
+	var injured := false
+	var place := 1.5 if kind == "dao" and (density >= 1.2 or String(here().get("kind", "")) == "sect") else 1.0
+	var comp := 1.0 + 0.01 * Attributes.d(c.attr("comprehension"))
+	for i in months:
+		var herb := 1.0
+		if kind == "body" and int(c.items.get("tempering_herbs", 0)) > 0:
+			c.items["tempering_herbs"] = int(c.items.tempering_herbs) - 1
+			herb = 2.0
+		for k in t.attrs:
+			var g := c.add_attr(k, float(t.attrs[k]) * herb * place * comp, true)
+			gains[k] = float(gains.get(k, 0.0)) + g
+		if kind == "dao" and c.impurity > 0.0:
+			c.impurity = maxf(0.0, c.impurity - 1.0 * (1.0 + c.tmod("purge")))
+		if kind == "body" and rng.randf() < 0.1:
+			injured = true
+			c.injury_days = maxf(c.injury_days, 15.0)
+		if not pass_time(MONTH, true, Cultivation.ROAD_RATE):
+			break
+	var parts := []
+	for k in gains:
+		parts.append("%s +%.1f" % [Attributes.NAME[k], float(gains[k])])
+	var capped := gains.values().all(func(v): return float(v) < 0.05)
+	var text := "%s, %d month%s: %s." % [t.name, months, "" if months == 1 else "s", ", ".join(parts) if not capped else "nothing more to gain at this realm (training cap %d)" % roundi(Attributes.soft_cap(c.realm))]
+	if injured:
+		text += " You pushed too hard: a minor injury (15 days)."
+	c.add_log(text)
+	autosave()
+	return {"text": text, "gains": gains}
 
 func add_rumour(text: String) -> void:
 	world.rumours.append([c.day, text])
@@ -318,8 +448,13 @@ func price(id: String, store: String) -> int:
 		return int(round(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2 * mult)))
 	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})
 	if store == "sect":
-		return int(it.get("cost", 0))
-	return int(round(int(it.get("market", 0)) * mult))
+		return int(round(int(it.get("cost", 0)) * charm_mult()))
+	return int(round(int(it.get("market", 0)) * mult * charm_mult()))
+
+## M1b.2 Charm: buy prices −0.3% per point above 15 (cap ±20%); sell prices the other way.
+func charm_mult(selling := false) -> float:
+	var k := clampf(0.003 * Attributes.d(c.attr("charm")), -0.2, 0.2)
+	return 1.0 + k if selling else 1.0 - k
 
 func _check_old_age() -> bool:
 	if c.age_years() >= c.death_age():
@@ -416,9 +551,10 @@ func minor_breakthrough() -> Dictionary:
 		c.stats.breakthroughs += 1
 		if Cultivation.ORIGINS[c.origin].get("seed", false):
 			c.seed_mult = minf(4.0, c.seed_mult + 0.04)
+		var grew := grow_minor()
 		c.add_log("Broke through to %s." % c.label(), true)
 		autosave()
-		return {"ok": true, "chance": ch, "text": "Breakthrough! You reach %s." % c.label()}
+		return {"ok": true, "chance": ch, "text": "Breakthrough! You reach %s.\n%s" % [c.label(), grew]}
 	c.base = maxf(0.0, c.base - c.needed() * 0.1)
 	c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 90.0))
 	c.stats.failed_breakthroughs += 1
@@ -434,7 +570,7 @@ func sell_material(name: String, n := -1, store := "market") -> int:
 	var k := have if n < 0 else mini(n, have)
 	if k <= 0:
 		return 0
-	var each := int(round(int(Cultivation.MATERIAL_PRICES.get(name, 3)) * float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0))))
+	var each := int(round(int(Cultivation.MATERIAL_PRICES.get(name, 3)) * float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0)) * charm_mult(true)))
 	var got := k * each
 	c.materials[name] = have - k
 	if int(c.materials[name]) <= 0:
@@ -492,19 +628,52 @@ func use_item(id: String) -> String:
 			c.flags["incense"] = true
 			c.items[id] -= 1
 			return "The incense smoke steadies your heart: your next heart demon will be 15% weaker."
-		"pure_heart_pill":
-			if c.dao_heart >= 1.2:
-				return "Your Dao heart is already as steady as it can be."
-			c.dao_heart = minf(1.2, c.dao_heart + 0.05)
+		"purification_pill":
+			if c.impurity <= 0.0:
+				return "There is no foreign qi in you to purge."
+			var before := c.impurity
+			c.impurity = maxf(0.0, c.impurity - 20.0 * (1.0 + c.tmod("purge")) * (1.0 + c.tmod("pill")))
 			c.items[id] -= 1
-			return "A clear coolness washes through you: Dao heart %.2f." % c.dao_heart
+			return "Black sweat beads on your skin: impurity %d → %d." % [roundi(before), roundi(c.impurity)]
+		"sun_flame_fruit":
+			if String(c.physique.get("id", "")) != "severed_yin":
+				return "Its fierce yang fire would only scorch you. Keep it for someone with sealed yin meridians."
+			c.items[id] -= 1
+			return master_curse("The Sun-Flame Fruit floods your frozen meridians with yang fire. The yin cold breaks, and obeys you.")
+		"poison_seal_pill":
+			if String(c.physique.get("id", "")) != "calamity_poison":
+				return "You have no calamity poison to seal."
+			c.items[id] -= 1
+			c.doom["paused_until"] = maxf(c.day, float(c.doom.get("paused_until", c.day))) + Cultivation.DAYS_PER_YEAR
+			return "The seal settles over your poisoned meridians: the erosion stops for a year."
+		"frost_spirit_jade":
+			if String(c.physique.get("id", "")) != "burning_blood" or c.doom.get("halved", false):
+				return "Its cold would do nothing for you now."
+			c.items[id] -= 1
+			c.doom["halved"] = true
+			return "The jade's cold quiets your burning blood. Lifespan now %d years." % roundi(c.lifespan())
+		"tempering_herbs":
+			return "Used by Body Tempering (Train): twice the gain per session."
+	if Cultivation.ATTR_PILLS.has(id):
+		var gains := []
+		var mult := 1.0 + c.tmod("pill")
+		for k in Cultivation.ATTR_PILLS[id]:
+			var got := c.add_attr(k, float(Cultivation.ATTR_PILLS[id][k]) * mult, true)
+			if got > 0.01:
+				gains.append("%s +%.1f" % [Attributes.NAME[k], got])
+		if gains.is_empty():
+			return "Your body takes nothing more from it at this realm (training cap %d)." % roundi(Attributes.soft_cap(c.realm))
+		c.items[id] -= 1
+		return "You refine the %s: %s." % [Cultivation.HUB_ITEMS[id].name, ", ".join(gains)]
 	return ""
 
 # ---------------------------------------------------------------- M1b.1: foundation quality
 ## What your foundation would be if you broke through now (before fate): {score, parts: [[label, points]], text}.
 func foundation_forecast() -> Dictionary:
 	var parts := []
-	parts.append(["Dao heart %.2f" % c.dao_heart, (c.dao_heart - 1.0) * 100.0])
+	parts.append(["Dao Heart %d" % roundi(c.attr("dao_heart")), clampf((c.dao_heart - 1.0) * 100.0, -20.0, 25.0)])
+	if c.impurity >= 1.0:
+		parts.append(["impurity %d" % roundi(c.impurity), -0.3 * c.impurity])
 	if c.injury_days > 0.0:
 		parts.append(["injured", -15.0])
 	if c.declining():
@@ -533,7 +702,7 @@ func shatter_foundation() -> bool:
 	c.layer = Cultivation.QC_LAYERS
 	c.base = 0.0
 	c.foundation = -1
-	c.dao_heart = maxf(0.8, c.dao_heart - 0.05)
+	c.add_attr("dao_heart", -8.0)
 	c.add_log("Shattered a %s Foundation to rebuild it. Back to the peak of Qi Condensation." % old, true)
 	pass_time(Cultivation.DAYS_PER_YEAR)
 	autosave()
@@ -618,9 +787,15 @@ func fight_opts(id: String) -> Dictionary:
 	var inj := 0.85 if c.injury_days > 0.0 else 1.0
 	var fnd: float = Cultivation.FOUNDATION_POWER[c.foundation] if c.realm >= 2 and c.foundation >= 0 else 1.0
 	var gt := Gear.totals(c.equipped)
-	var stats := {"name": c.name, "power": float(cs.power) * decline * inj * fnd * (1.0 + float(gt.power)),
-		"hp": float(cs.hp) * decline * fnd * (1.0 + float(gt.hp)), "tier": cs.tier, "realm_name": c.label(),
-		"dr": float(gt.dr), "qi_regen": float(gt.qi_regen), "crit": float(gt.crit), "move": float(gt.move)}
+	var stats := hero_stats()
+	stats["power"] = float(stats.power) * float(cs.power) * decline * inj * fnd * (1.0 + float(gt.power))
+	stats["hp"] = float(stats.hp) * float(cs.hp) * decline * fnd * (1.0 + float(gt.hp))
+	stats["tier"] = cs.tier
+	stats["realm_name"] = c.label()
+	stats["dr"] = minf(0.6, float(gt.dr) + float(stats.dr))
+	stats["qi_regen"] = float(gt.qi_regen) + float(stats.qi_regen)
+	stats["crit"] = float(gt.crit) + float(stats.crit)
+	stats["move"] = float(gt.move)
 	# enemies are tuned around a Foundation Early fighter; scale them to this cultivator
 	var scale := float(f[3]) * (float(cs.power) / 1.0)
 	if kind == "elder":
@@ -657,24 +832,68 @@ func fight_opts(id: String) -> Dictionary:
 		o["enemy_scale"] = float(g.hp)      # open world: the ground's beasts keep their level (see CombatWorld.GROUNDS)
 	return o
 
+## M1b.2: what attributes and talents add to a fight (multipliers relative to an average cultivator).
+## Also used by the character screen's Combat tab.
+func hero_stats() -> Dictionary:
+	var m := c.tmods()
+	var el := c.element()
+	var physical := c.form in ["sword", "saber", "spear", "fist", "palm"]
+	var match_m := Talents.match_mult(c.root, el, float(m.get("no_mismatch", 0.0)) > 0.0) / 1.15
+	var pw := match_m * (1.0 + float(m.get("power", 0.0)) + float(m.get("el_" + el, 0.0)) + float(m.get("form_" + c.form, 0.0)))
+	pw *= 1.0 + 0.004 * Attributes.d(c.attr("body" if physical else "qi_control"))
+	var erosion := float(c.doom.get("erosion", 0.0)) if String(c.physique.get("id", "")) == "calamity_poison" else 0.0
+	var hp := (1.0 + 0.01 * Attributes.d(c.attr("body")) + float(m.get("hp", 0.0))) * (1.0 - erosion)
+	var qc := Attributes.d(c.attr("qi_control"))
+	var ds := c.attr("divine_sense")
+	var swords := 3
+	if c.realm >= 2:
+		swords = maxi(3, 2 + int(ds / 25.0))
+	swords += int(m.get("swords", 0.0))
+	var sk := Talents.skills(c.talent_slots())
+	var aura := Color(0, 0, 0, 0)
+	if int(c.physique.get("stage", 0)) >= 1:
+		aura = Talents.data("physique", String(c.physique.id)).get("col", aura)
+	return {"name": c.name, "power": maxf(0.3, pw), "hp": maxf(0.3, hp),
+		"dr": clampf(0.002 * Attributes.d(c.attr("body")), -0.1, 0.3) + float(m.get("dr", 0.0)),
+		"qi_regen": 0.01 * qc + float(m.get("qi_regen", 0.0)),
+		"crit": maxf(0.0, 0.001 * qc + 0.0005 * Attributes.d(c.fortune) + float(m.get("crit", 0.0))),
+		"crit_dmg": 0.8 + float(m.get("crit_dmg", 0.0)),
+		"qi_max": 1.0 + float(m.get("qi", 0.0)),
+		"qi_cost": clampf(1.0 - 0.005 * qc, 0.7, 1.2),
+		"cd_mult": clampf(1.0 - 0.003 * qc, 0.8, 1.1),
+		"ds_max": clampf(1.0 + 0.02 * Attributes.d(ds), 0.6, 3.0),
+		"soul": 1.0 + 0.02 * Attributes.d(c.attr("soul")) + float(m.get("soul_atk", 0.0)),
+		"regen": float(m.get("regen", 0.0)) + 0.0002 * maxf(0.0, Attributes.d(c.attr("vitality"))),
+		"swords": swords, "skills": sk, "aura": aura, "supreme": String(c.bone.get("variant", "palm")),
+		"mods": {"kill_power": m.get("kill_power", 0.0), "kill_cap": m.get("kill_cap", 0.0), "kb_res": m.get("kb_res", 0.0),
+			"burn_immune": m.get("burn_immune", 0.0), "chill_immune": m.get("chill_immune", 0.0), "poison_res": m.get("poison_res", 0.0),
+			"illusion_immune": m.get("illusion_immune", 0.0), "higher_realm": m.get("higher_realm", 0.0),
+			"same_realm_dr": m.get("same_realm_dr", 0.0), "range": m.get("range", 0.0), "far_crit": m.get("far_crit", 0.0),
+			"hit_poison": m.get("hit_poison", 0.0), "attention": c.heaven_attention,
+			"nirvana": 0.0 if c.flags.get("nirvana_used", false) else m.get("nirvana", 0.0)}}
+
 func tribulation_opts() -> Dictionary:
 	var o := fight_opts("spar")
 	var dmg := {"mortal": 0.7, "cultivator": 1.0, "heaven": 1.3}
 	o["mode"] = "tribulation"
 	o["fight"] = "tribulation"
 	o["enemy_scale"] = 1.0
-	o["trib_dmg"] = float(dmg.get(c.difficulty, 1.0))
+	o["trib_dmg"] = float(dmg.get(c.difficulty, 1.0)) * maxf(0.3, 1.0 - c.tmod("trib") - c.tmod("trib_bt"))
+	# M1b.2: the Heaven-Envied Body draws an extra Jealousy wave on its first major tribulation
+	o["jealousy"] = String(c.physique.get("id", "")) == "heaven_envied"
 	o["shadow_power"] = 0.85 if c.difficulty == "mortal" else (0.95 if c.difficulty == "cultivator" else 1.05)
 	o["shadow_hp"] = 0.8 if c.difficulty == "mortal" else 1.0
 	# M1b.1: the heart demon feeds on an unsettled Dao heart; incense calms it
 	var hd := heart_demon_mult()
 	o["shadow_power"] = float(o.shadow_power) * hd
-	o["shadow_hp"] = float(o.shadow_hp) * hd
+	o["shadow_hp"] = float(o.shadow_hp) * hd * clampf(1.0 - 0.008 * Attributes.d(c.attr("soul")), 0.7, 1.3)   # Soul: you cut it deeper
 	return o
 
 ## Heart demon multiplier for your next major breakthrough (Dao heart, incense).
 func heart_demon_mult() -> float:
-	return Cultivation.heart_demon_factor(c.dao_heart) * (0.85 if c.flags.get("incense", false) else 1.0)
+	var m := Cultivation.heart_demon_factor(c.dao_heart) * (0.85 if c.flags.get("incense", false) else 1.0)
+	m *= (1.0 - c.tmod("demon")) * (1.0 + 0.005 * c.impurity)   # M1b.2: talents, impurity
+	return m
 
 ## Apply a fight's outcome. Returns lines for the result panel.
 func apply_fight(r: Dictionary) -> Array:
@@ -684,6 +903,9 @@ func apply_fight(r: Dictionary) -> Array:
 		return apply_tribulation(r)
 	var result: String = r.get("result", "retreat")
 	var won := result == "victory"
+	if r.get("nirvana_used", false):
+		c.flags["nirvana_used"] = true
+		c.add_log("Died in battle and rose again from the Phoenix Bone's fire (Nirvana: once per life).", true)
 	c.stats.fights += 1
 	if won:
 		c.stats.wins += 1
@@ -702,7 +924,7 @@ func apply_fight(r: Dictionary) -> Array:
 	if sp[0] == "king":   # each new king of the same ground teaches half as much as the last
 		danger *= pow(0.5, float(c.flags.get("king_kills_" + sp[1], 0)))
 	var base := c.needed() * share * clampf(k / 8.0, 0.25, 1.25) * danger * (1.0 if won else 0.35)   # M1a.2: 3 packs per hunt
-	base *= float(Cultivation.ORIGINS[c.origin].get("harvest", 1.0)) * pow(0.6, _fatigue)
+	base *= (1.4 if c.flags.get("sutra_blood", false) else 1.0) * (1.0 + c.tmod("insight")) * pow(0.6, _fatigue)
 	c.base = minf(c.base + base, c.needed() * 1.5)
 	var cores := int(r.get("cores", 0))
 	if World.tide_active(self) and sp[1] in ["baishou", "hills"] and sp[0] in ["hunt", "king"]:
@@ -759,7 +981,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 	if r.get("result", "") == "victory":
 		# M1b.1: the foundation's quality is set by your state at this moment (before the bar resets)
 		var fc := foundation_forecast()
-		var fate := rng.randf_range(-10.0, 10.0) + 2.0 * float(c.fortune)
+		var fate := rng.randf_range(-10.0, 10.0) + 0.5 * Attributes.d(c.fortune)
 		var score: float = float(fc.score) + fate
 		c.flags.erase("tempering")
 		c.realm = 2
@@ -770,6 +992,8 @@ func apply_tribulation(r: Dictionary) -> Array:
 		if Cultivation.ORIGINS[c.origin].get("seed", false):
 			c.seed_mult = minf(4.0, c.seed_mult + 1.0)
 		var gname: String = Cultivation.FOUNDATION[c.foundation]
+		for ln in grow_major():
+			lines.append(ln)
 		c.add_log("Survived the Heavenly Tribulation: Foundation Establishment, a %s Foundation! Lifespan now %d." % [gname, roundi(c.lifespan())], true)
 		lines.append("You survive the Heavenly Tribulation and reach Foundation Establishment!")
 		lines.append("You have built a %s Foundation (quality %d: %s; fate %+d)." % [gname, roundi(score), fc.text, roundi(fate)])
@@ -806,6 +1030,10 @@ func apply_tribulation(r: Dictionary) -> Array:
 			pass_time(5.0 * Cultivation.DAYS_PER_YEAR)
 			c.injury_days = 180.0
 			lines.append("You crawl out of the scorched ground alive. Five years lost.")
+	if String(c.physique.get("id", "")) == "heaven_envied" and c.difficulty != "mortal":
+		die("Heaven's jealousy: the Heaven-Envied Body could not outlive its first tribulation")
+		lines.append("Heaven's jealous lightning finds the flaw in your body. It does not miss twice.")
+		return lines
 	c.add_log("Failed the Foundation tribulation.", true)
 	if c.alive:
 		autosave()

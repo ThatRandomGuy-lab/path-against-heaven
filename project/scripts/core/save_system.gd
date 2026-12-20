@@ -3,7 +3,7 @@ extends RefCounted
 ## M0.9: versioned JSON saves in user://saves/, with migrations.
 ## Layout: { version, meta, world, characters[] }; world + character list supports legacy continuation.
 
-const VERSION := 4
+const VERSION := 5
 const DIR := "user://saves/"
 
 ## Each migration takes a save dict at version N and returns it at N+1.
@@ -28,6 +28,15 @@ static var MIGRATIONS := {
 			life["world"] = {}
 		d["life"] = life
 		d["version"] = 4
+		return d,
+	4: func(d: Dictionary) -> Dictionary:
+		# v5 (M1b.2): new roots, talents and attributes. You chose "new game required": the life is kept on disk
+		# but marked so Continue refuses it and explains why.
+		var life: Dictionary = d.get("life", {})
+		if not life.is_empty():
+			life["incompatible"] = "M1b.1"
+		d["life"] = life
+		d["version"] = 5
 		return d,
 }
 

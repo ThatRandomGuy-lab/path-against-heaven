@@ -1,0 +1,145 @@
+extends SceneTree
+## M1b.2a: five-element roots and mutations, physiques / bones / eyes, cursed physiques, the nine attributes,
+## training, pills, awakening, every awakened skill in a headless fight, and the v5 save rule.
+var fails := 0
+func check(c: bool, m: String) -> void:
+	if c: print("PASS ", m)
+	else: fails += 1; print("FAIL ", m)
+
+func mk(origin: String, seed_val := 7, talents := {}) -> Life:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var cv := Cultivator.create("Test", "male", origin, Talents.roll_root(origin, rng), "fate", "cultivator", "choose", rng, talents)
+	return Life.start_new(cv, seed_val, "test_talents")
+
+func _initialize() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	# ---- roots
+	var ok_m := true
+	var ok_g := true
+	var muts := 0
+	var chaos := 0
+	for i in 20000:
+		var rm := Talents.roll_root("mortal", rng)
+		var els: Dictionary = rm.elements
+		if els.size() < 4 or els.values().any(func(p): return int(p) < 5 or int(p) > 30) or Talents.mutation(rm) != "":
+			ok_m = false
+		var rg := Talents.roll_root("genius", rng)
+		if (rg.elements as Dictionary).size() != 1 or int(Talents.best(rg)[1]) < 80:
+			ok_g = false
+		var rd := Talents.roll_root("demonic", rng)
+		if Talents.mutation(rd) != "":
+			muts += 1
+		if Talents.mutation(rd) == "chaos":
+			chaos += 1
+	check(ok_m, "mortal: 4–5 elements, purity 5–30, never mutated at creation")
+	check(ok_g, "genius: one element (or mutation), purity 80+")
+	check(muts > 600 and muts < 1500, "demonic: about 5%% mutated roots (%d / 20000)" % muts)
+	var lightning := {"elements": {"metal": 30, "lightning": 78}, "fused": ["earth", "water"]}
+	check(Talents.combat_element(lightning) == "lightning", "a mutation is the element you fight with")
+	check(Talents.match_mult(lightning, "earth") > 1.0 and Talents.match_mult(lightning, "earth") < Talents.match_mult(lightning, "lightning"), "a mutation counts as its parents at half the bonus")
+	check(is_equal_approx(Talents.match_mult(lightning, "fire"), 0.9), "unrelated elements take −10%")
+	check(Talents.match_mult(lightning, "fire", true) > 1.1, "the Chaos Body has no mismatch penalty")
+	check(Talents.root_name(lightning).contains("fused from Earth + Water"), "root name shows the fusion")
+	check(Talents.root_factor({"elements": {"fire": 90}, "fused": []}) > Talents.root_factor({"elements": {"fire": 90, "wood": 40, "water": 20}, "fused": []}) * 1.8, "a Heavenly root is about twice a Human root")
+	# ---- talents: rolls and the genius guarantee
+	var genius_ok := true
+	for i in 300:
+		var st := Talents.roll_set("genius", rng)
+		if not Talents.is_rare_plus("physique", st.physique) and not Talents.is_rare_plus("bone", st.bone):
+			genius_ok = false
+	check(genius_ok, "the genius always has a rare-or-better physique or bone")
+	var lm := mk("mortal", 5, {"physique": {"id": "tyrant", "stage": 0, "hidden": true}, "bone": {}, "eye": {}})
+	check(Talents.label("physique", lm.c.physique).contains("???"), "the mortal's physique is hidden until Foundation")
+	check(lm.c.attr("body") >= float(lm.c.attrs.body) + 8.0, "hidden talents still work (Tyrant: Body +8)")
+	# ---- attributes
+	var lg := mk("genius", 9, {"physique": {}, "bone": {}, "eye": {}})
+	for k in Attributes.LIST:
+		var v := float(lg.c.attrs[k])
+		if v < 8.0 or v > 35.0:
+			check(false, "birth attribute %s in range (%.0f)" % [k, v])
+	check(float(lg.c.attrs.fortune) >= 13.0, "Fate mode adds +5 Fortune")
+	check(Attributes.grade(36.0) == "Excellent" and Attributes.fortune_word(50.0) == "Heaven-favoured", "grade words")
+	var hd0 := lg.heart_demon_mult()
+	lg.c.attrs["dao_heart"] = 48.0
+	check(is_equal_approx(lg.c.dao_heart, Attributes.dao_factor(48.0)) and lg.heart_demon_mult() < hd0, "Dao Heart sets the old Dao heart factor and weakens the heart demon")
+	var p0 := lg.price("healing_pill", "qinghe")
+	lg.c.attrs["charm"] = 45.0
+	check(lg.price("healing_pill", "qinghe") < p0, "Charm lowers prices")
+	# ---- pills and training
+	var lt := mk("mortal", 11, {"physique": {}, "bone": {}, "eye": {}})
+	lt.c.items["enlightenment_tea"] = 1
+	var cmp0 := lt.c.attr("comprehension")
+	lt.use_item("enlightenment_tea")
+	check(is_equal_approx(lt.c.attr("comprehension"), cmp0 + 2.0), "Enlightenment Tea: Comprehension +2")
+	var b0 := lt.c.attr("body")
+	var tr := lt.train("body", 3)
+	check(lt.c.attr("body") > b0 + 1.5, "Body Tempering raises Body (%s)" % tr.text)
+	lt.c.attrs["body"] = 40.0
+	var tr2 := lt.train("body", 1)
+	check(lt.c.attrs.body <= 40.0 + 0.01, "training stops at the realm's soft cap (QC 35)")
+	# ---- awakening at Foundation
+	var la := mk("mortal", 12, {"physique": {"id": "tyrant", "stage": 0, "hidden": true}, "bone": {"id": "dragon_bone", "stage": 0}, "eye": {"id": "heaven_eye", "stage": 0}})
+	la.c.realm = 2
+	var lines := la.awaken()
+	check(int(la.c.physique.stage) == 1 and not la.c.physique.hidden, "Foundation awakens and reveals the physique")
+	check(Talents.skills(la.c.talent_slots())[0][0] == "tk_roar" and lines.size() >= 3, "awakened skills unlock on V / B / N")
+	# ---- curses
+	var ly := mk("genius", 13, {"physique": {"id": "severed_yin", "stage": 0}, "bone": {}, "eye": {}})
+	ly.c.birth_day = ly.c.day - 24.9 * Cultivation.DAYS_PER_YEAR
+	ly.pass_time(90.0)
+	check(not ly.c.alive and ly.c.cause_of_death.contains("Severed Yin"), "Severed Yin Meridians kill at 25")
+	var ly2 := mk("genius", 14, {"physique": {"id": "severed_yin", "stage": 0}, "bone": {}, "eye": {}})
+	ly2.c.items["sun_flame_fruit"] = 1
+	ly2.use_item("sun_flame_fruit")
+	check(String(ly2.c.physique.id) == "nine_yin_sovereign", "a Sun-Flame Fruit masters it (Nine Yin Sovereign Body)")
+	var lp := mk("demonic", 15, {"physique": {"id": "calamity_poison", "stage": 0}, "bone": {}, "eye": {}})
+	lp.pass_time(Cultivation.DAYS_PER_YEAR * 2.0)
+	check(float(lp.c.doom.get("erosion", 0.0)) > 0.06 and float(lp.hero_stats().hp) < 0.95, "Calamity Poison erodes max HP")
+	var lb := mk("demonic", 16, {"physique": {"id": "burning_blood", "stage": 0}, "bone": {}, "eye": {}})
+	check(lb.c.lifespan() < Cultivation.lifespan(1) * 0.7, "Burning Blood takes 40% of the lifespan")
+	var lh := mk("genius", 17, {"physique": {"id": "heaven_envied", "stage": 0}, "bone": {}, "eye": {}})
+	check(lh.tribulation_opts().get("jealousy", false), "the Heaven-Envied Body draws a Jealousy wave")
+	# ---- every awakened skill in a headless fight
+	var used := {}
+	var ids: Array = Talents.SKILLS.keys()
+	var errors := 0
+	var debug := {}
+	for i in range(0, ids.size(), 3):
+		var l := mk("genius", 20 + i, {"physique": {}, "bone": {}, "eye": {}})
+		l.c.realm = 2
+		l.c.layer = 0
+		var o := l.fight_opts("king:cliffs")
+		var sk := []
+		for j in 3:
+			sk.append([String(ids[(i + j) % ids.size()]), 2])
+		o.hero_stats["skills"] = sk
+		o["headless"] = true
+		o["seed"] = 30 + i
+		var w := CombatWorld.new()
+		root.add_child(w)
+		w.setup("map", o)
+		w.player_auto = true
+		w.player_brain.seek = true
+		w.hero.hp = w.hero.max_hp * 0.45   # hurt, so the healing skills have a reason to fire
+		w.simulate(40.0)
+		for j in 3:
+			var id := String(sk[j][0])
+			if Arts.tech(id).kind == "passive" or w.hero.cds.has(id):
+				used[id] = true
+			else:
+				debug[id] = "kills %d result %s elapsed %.0f" % [w.hero.stats.kills, w.result, w.elapsed]
+		w.queue_free()
+	var missing := ids.filter(func(x): return not used.has(x))
+	for m in missing: print("   ", m, " ", debug.get(m, ""))
+	check(used.size() == ids.size(), "auto-battle used every awakened skill (%d / %d) %s" % [used.size(), ids.size(), str(missing)])
+	# ---- saves: v5, old lives need a new game
+	var old := {"version": 4, "life": {"cultivator": {"name": "Old"}}, "characters": []}
+	var mig := SaveSystem.migrate(old)
+	check(int(mig.version) == 5 and mig.life.has("incompatible"), "M1b.1 saves are marked: new game required")
+	var d := mk("genius", 40).to_dict()
+	var back := Life.from_dict(d, "test_talents")
+	check(back.c.physique == mk("genius", 40).c.physique and float(back.c.attrs.body) == float(mk("genius", 40).c.attrs.body), "talents and attributes survive a save")
+	print("RESULT ", "OK" if fails == 0 else "%d FAILED" % fails)
+	quit(1 if fails > 0 else 0)

@@ -21,6 +21,7 @@ var rng := RandomNumberGenerator.new()
 var pref_range := 380.0
 var dodge_chance := -1.0
 var aggro_r := 520.0
+var _close_in := 0.0            # M1b.2: spacing override to use a close-range talent skill
 var seek := false                # auto-battle walks to far enemies (difficulty probes)
 var leash := 1600.0
 var stress := false
@@ -58,6 +59,7 @@ func _clear() -> void:
 	me.want_item = -1
 	me.want_swap = false
 	me.want_enemy_tech = ""
+	me.want_talent = -1
 
 func think(dt: float) -> void:
 	_clear()
@@ -71,6 +73,13 @@ func think(dt: float) -> void:
 		_strafe_t = rng.randf_range(1.0, 2.2)
 		_strafe = -_strafe if rng.randf() < 0.7 else _strafe
 	var w = me.world
+	# M1b.2: feared foes run from the hero; confused ones wander and forget their target
+	if me.fear_t > 0.0 and w.player and w.player != me:
+		me.move = (me.position - w.player.position).normalized()
+		return
+	if me.confuse_t > 0.0:
+		me.move = Vector2.RIGHT.rotated(rng.randf() * TAU) if rng.randf() < 0.2 else me.move
+		return
 	target = _pick_target()
 	# companions with nothing to fight follow the controlled character
 	if target == null:
@@ -151,8 +160,23 @@ func think(dt: float) -> void:
 				continue
 			_press(key)
 			break
+		# M1b.2: awakened talent skills (V / B / N) when they make sense
+		if mode == "player" and me.want_tech < 0 and not me.want_divine and not me.want_mystic:
+			for i in me.talent_skills.size():
+				var tid := String(me.talent_skills[i][0])
+				if tid == "" or not me.tech_ready(tid):
+					continue
+				var td := Arts.tech(tid)
+				if _talent_sensible(td, dist):
+					me.want_talent = i
+					break
+				if String(td.get("kind", "")) in ["shock", "aura", "ring", "zone", "strike"]:
+					_close_in = float(td.get("range", 260.0)) * 0.7   # step in to use a close-range talent
 	# 5. spacing + strafe (companion commands change spacing)
 	var want: float = pref_range * (p.range_mult if mode != "enemy" else 1.0)
+	if _close_in > 0.0:
+		want = minf(want, _close_in)
+		_close_in = 0.0
 	if mode == "companion" and me.command == "fallback":
 		want *= 1.6
 	var mv := Vector2.ZERO
@@ -328,6 +352,15 @@ func _press(key: String) -> void:
 		"t0": me.want_tech = 0
 		"t1": me.want_tech = 1
 		"t2": me.want_tech = 2
+
+func _talent_sensible(d: Dictionary, dist: float) -> bool:
+	match String(d.get("kind", "")):
+		"passive": return false
+		"heal": return me.hp < me.max_hp * 0.55
+		"buff": return dist < 700.0
+		"shock", "aura", "ring", "zone": return dist < float(d.get("range", 300.0)) + 40.0
+		"aura_heal": return me.hp < me.max_hp * 0.8
+	return dist <= float(d.get("range", 600.0))
 
 func sensible(id: String, d: Dictionary, dist: float, t) -> bool:
 	match id:

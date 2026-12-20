@@ -62,7 +62,15 @@ func _ready() -> void:
 		lb.pressed.connect(spec[1])
 		life_row.add_child(lb)
 		if spec[0] == "Continue":
-			lb.disabled = Life.list_lives().filter(func(x): return x.alive).is_empty()
+			lb.disabled = Life.list_lives().filter(func(x): return x.alive and not x.incompatible).is_empty()
+	# M1b.2: saves from before the new roots and attributes cannot continue (your call: new game required)
+	if not Life.list_lives().filter(func(x): return x.alive and x.incompatible).is_empty():
+		var note := Ui.label("Your saved life was made before the new root, talent and attribute rules (M1b.2). Start a new life to play them; the old save is kept, not deleted.", 20, Color(0.95, 0.85, 0.6))
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.custom_minimum_size = Vector2(900, 0)
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		note.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		box.add_child(note)
 	var sand := Button.new()
 	sand.text = "Combat sandbox ▾"
 	sand.custom_minimum_size = Vector2(300, 48)
@@ -162,7 +170,7 @@ func _row(grid: GridContainer, label: String, items: Array, sel: int, cb: Callab
 	grid.add_child(Ui.dropdown(items, sel, cb, 560))
 
 func _continue() -> void:
-	var lives := Life.list_lives().filter(func(x): return x.alive)
+	var lives := Life.list_lives().filter(func(x): return x.alive and not x.incompatible)
 	if lives.is_empty():
 		return
 	var l := Life.load_life(lives[0].slot)

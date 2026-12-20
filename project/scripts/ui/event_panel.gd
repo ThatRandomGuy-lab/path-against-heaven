@@ -277,7 +277,7 @@ func _x_gain_cave(loc, qi):
 	return true
 
 func _x_dao(delta):
-	life.c.dao_heart = clampf(life.c.dao_heart + float(delta), 0.8, 1.2)
+	life.c.add_attr("dao_heart", float(delta) * 160.0)   # M1b.2: the old ±0.05 steps are ±8 Dao Heart
 	return true
 
 func _x_spring_flow(days):

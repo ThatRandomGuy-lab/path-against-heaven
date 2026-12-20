@@ -58,3 +58,12 @@ static func totals(equipped: Dictionary) -> Dictionary:
 			else:
 				t[k] = float(t[k]) + float(st[k])
 	return t
+
+## M1b.2: attribute bonuses from equipped gear (the 11-slot gear of build 2b adds these; none yet).
+static func attr_bonus(equipped: Dictionary, k: String) -> float:
+	var t := 0.0
+	for slot in equipped:
+		var id := String(equipped[slot])
+		if id != "" and ITEMS.has(id):
+			t += float(ITEMS[id].get("attrs", {}).get(k, 0.0))
+	return t

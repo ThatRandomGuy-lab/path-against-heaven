@@ -10,6 +10,7 @@ const KEYS := {
 	"swap": [KEY_TAB], "auto_toggle": [KEY_T], "flee": [KEY_X],
 	"cmd_focus": [KEY_F1], "cmd_guard": [KEY_F2], "cmd_fallback": [KEY_F3], "take_over": [KEY_G],
 	"pause": [KEY_ESCAPE], "loadout": [KEY_L],
+	"talent_v": [KEY_V], "talent_b": [KEY_B], "talent_n": [KEY_N],   # M1b.2: physique, bone, eye skills
 }
 const MOUSE := {"basic": MOUSE_BUTTON_LEFT, "tech_rmb": MOUSE_BUTTON_RIGHT}
 

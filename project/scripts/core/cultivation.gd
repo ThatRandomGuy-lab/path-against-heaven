@@ -8,25 +8,23 @@ const SHORT := ["Mortal", "QC", "FE", "CF", "NS"]
 const LIFESPAN := [80, 120, 250, 500, 1000]          # classic xianxia (M1a decision)
 const STAGES := ["Early", "Middle", "Late", "Peak"]
 const QC_LAYERS := 15
-const PURITY := ["Trash", "Low", "Mid", "High", "Heaven"]
-const PURITY_F := [0.4, 0.7, 1.0, 1.5, 2.5]
-const FIVE := ["metal", "wood", "water", "fire", "earth"]
+const FIVE := Talents.FIVE
 const DAYS_PER_YEAR := 360.0
 const BASE_GAIN := 1.0                               # base per day at factor 1.0
 
 const ORIGINS := {
-	"mortal": {"name": "Talentless Mortal", "start": "Qingxu Sect servant", "elements": [4, 5], "purity": 0,
+	"mortal": {"name": "Talentless Mortal", "start": "Qingxu Sect servant", "limits": "4–5 elements, purity 5–30, no mutation",
 		"blurb": "A servant with a trash root of mixed elements. Everyone has given up on you. The black seed has not.",
 		"secret": "A reincarnation of someone important from the Jiuchong era; memories surface each realm.",
 		"seed": true, "stones": 20, "harvest": 1.0},
-	"genius": {"name": "Sect Genius", "start": "Xuanji Sect golden disciple", "elements": [1, 1], "purity": 4,
-		"blurb": "A Heaven-grade single root and the sect's hope. Every elder watches you, and not all of them kindly.",
+	"genius": {"name": "Sect Genius", "start": "Xuanji Sect golden disciple", "limits": "a single element, purity 80–100, mutations ×6",
+		"blurb": "A Heavenly single root and the sect's hope. Every elder watches you, and not all of them kindly.",
 		"secret": "A vessel: Patriarch Qin Wuya means to take your body at Nascent Soul.",
 		"seed": false, "stones": 120, "harvest": 1.0},
-	"demonic": {"name": "Demonic Cultivator", "start": "Xuesha Sect inner disciple", "elements": [1, 1], "purity": 3,
-		"blurb": "A corrupted Blood root. You grow strongest by taking from those you defeat (+40% battle insight).",
+	"demonic": {"name": "Demonic Cultivator", "start": "Xuesha Sect inner disciple", "limits": "fully random: 1–5 elements, purity 5–100",
+		"blurb": "A Xuesha inner disciple. Your root is whatever Heaven gave you; your appetite is your own. The Blood Devouring Sutra feeds on those you defeat (+40% battle insight).",
 		"secret": "A puppet core: you died years ago; Sect Master Ku Rong revived you with a counterfeit soul.",
-		"seed": false, "stones": 60, "harvest": 1.4, "fixed": ["blood"]},
+		"seed": false, "stones": 60, "harvest": 1.0},
 }
 
 ## Hub items (used at the residence). Combat quick items keep their ids from Arts.ITEMS.
@@ -40,8 +38,24 @@ const HUB_ITEMS := {
 	"tempering_pill": {"name": "Foundation-Tempering Pill", "cost": 400, "market": 520, "desc": "Taken before your Foundation breakthrough: a sturdier foundation (+15 to its quality)."},
 	"mending_pill": {"name": "Foundation-Mending Pill", "cost": 0, "market": 1500, "desc": "Raises your foundation one grade (up to Superior). Rare."},
 	"incense": {"name": "Heart-Calming Incense", "cost": 120, "market": 140, "desc": "Lit before a major breakthrough: your heart demon is 15% weaker."},
-	"pure_heart_pill": {"name": "Pure Heart Pill", "cost": 300, "market": 360, "desc": "+0.05 Dao heart, permanently (up to 1.2)."},
+	"pure_heart_pill": {"name": "Pure Heart Pill", "cost": 300, "market": 360, "desc": "Dao Heart +6, permanently (up to your realm's training cap)."},
+	# M1b.2: attribute pills (capped by your realm's soft cap) and training aids
+	"enlightenment_tea": {"name": "Enlightenment Tea", "cost": 260, "market": 320, "desc": "Comprehension +2."},
+	"soul_jade": {"name": "Soul-Nourishing Jade", "cost": 280, "market": 340, "desc": "Soul +2, Divine Sense +1."},
+	"tempering_herbs": {"name": "Tempering Bath Herbs", "cost": 60, "market": 80, "desc": "Used by Body Tempering: twice the gain per session."},
+	"jade_face_pill": {"name": "Jade-Face Pill", "cost": 220, "market": 260, "desc": "Charm +2."},
+	"qi_thread_pill": {"name": "Qi-Thread Pill", "cost": 240, "market": 300, "desc": "Qi Control +2."},
+	"longevity_fruit": {"name": "Longevity Fruit", "cost": 0, "market": 900, "desc": "Vitality +3 (lifespan, recovery)."},
+	"purification_pill": {"name": "Purification Pill", "cost": 180, "market": 220, "desc": "Impurity −20."},
+	# M1b.2: cures for cursed physiques
+	"sun_flame_fruit": {"name": "Sun-Flame Fruit", "cost": 0, "market": 3200, "desc": "Pure yang fire: cures Severed Yin Meridians and masters them."},
+	"poison_seal_pill": {"name": "Poison-Sealing Pill", "cost": 0, "market": 400, "desc": "Pauses a Calamity Poison Body's erosion for a year."},
+	"frost_spirit_jade": {"name": "Frost Spirit Jade", "cost": 0, "market": 1800, "desc": "Cools burning blood: halves the Burning Blood Body's lifespan loss."},
 }
+## M1b.2: which attribute pill raises what.
+const ATTR_PILLS := {"pure_heart_pill": {"dao_heart": 6.0}, "enlightenment_tea": {"comprehension": 2.0},
+	"soul_jade": {"soul": 2.0, "divine_sense": 1.0}, "jade_face_pill": {"charm": 2.0}, "qi_thread_pill": {"qi_control": 2.0},
+	"longevity_fruit": {"vitality": 3.0}}
 ## M1b.1 foundation quality: five grades, set when you build your Foundation (Dao heart and state, accumulated base,
 ## pills, items and place). Effects in Foundation: power/HP, cultivation speed, breakthrough chances, lifespan.
 const FOUNDATION := ["Cracked", "Flawed", "Standard", "Superior", "Perfect"]
@@ -69,40 +83,18 @@ const PASSIVE_RATE := 0.4
 const ROAD_RATE := 0.2      # M1b: passive cultivation on the road and away from your caves (your call)
 const PITY_STEP := 0.2      # minor breakthrough: chance added per failed attempt in a row (M1b.1: +20%)
 
-# ---------------------------------------------------------------- roots
+# ---------------------------------------------------------------- roots (M1b.2: see Talents)
 static func root_factor(root: Dictionary) -> float:
-	var n: int = (root.get("elements", []) as Array).size()
-	var mix := 0.6 if n >= 4 else (0.8 if n >= 2 else 1.0)
-	return PURITY_F[clampi(int(root.get("purity", 2)), 0, 4)] * mix
+	return Talents.root_factor(root)
 
 static func root_name(root: Dictionary) -> String:
-	var els: Array = root.get("elements", [])
-	var names := els.map(func(e): return Arts.ELEMENTS[e].name if Arts.ELEMENTS.has(e) else String(e))
-	return "%s %s root (%s)" % [PURITY[int(root.get("purity", 2))], "single" if els.size() == 1 else "%d-element" % els.size(), ", ".join(names)]
+	return Talents.root_name(root)
 
-## Random root within an origin's limits.
 static func roll_root(origin: String, rng: RandomNumberGenerator) -> Dictionary:
-	var o: Dictionary = ORIGINS[origin]
-	if o.has("fixed"):
-		return {"elements": (o.fixed as Array).duplicate(), "purity": int(o.purity)}
-	var lo: int = o.elements[0]
-	var hi: int = o.elements[1]
-	var n := rng.randi_range(lo, hi)
-	var pool: Array = FIVE.duplicate()
-	var els := []
-	for i in n:
-		var k := rng.randi_range(0, pool.size() - 1)
-		els.append(pool[k])
-		pool.remove_at(k)
-	var pur := int(o.purity)
-	if origin == "genius" and rng.randf() < 0.25:
-		els = [["lightning", "ice", "wind"][rng.randi_range(0, 2)]]   # rare variant Heaven roots
-	return {"elements": els, "purity": pur}
+	return Talents.roll_root(origin, rng)
 
-## The element the cultivator fights with (first element of the root).
 static func combat_element(root: Dictionary) -> String:
-	var els: Array = root.get("elements", ["fire"])
-	return String(els[0]) if els.size() > 0 else "fire"
+	return Talents.combat_element(root)
 
 # ---------------------------------------------------------------- realms
 static func lifespan(realm: int) -> float:
@@ -138,7 +130,9 @@ static func minor_chance(c: Cultivator, density := 1.0) -> float:
 	var ch := (0.75 - 0.03 * c.layer) if c.realm == 1 else (0.55 - 0.06 * c.layer)
 	ch += 0.15 if c.flags.get("layer_pill", false) else 0.0
 	ch += (c.dao_heart - 1.0) * 0.5 + (density - 1.0) * 0.05
-	ch += 0.02 * c.fortune
+	# M1b.2: attributes and talents
+	ch += 0.002 * Attributes.d(c.attr("comprehension")) + 0.001 * Attributes.d(c.fortune)
+	ch += c.tmod("bt") - 0.003 * c.impurity
 	# M1a.2: each failed attempt teaches you (+15% per failure, reset on success); injury no longer lowers it
 	ch += PITY_STEP * float(c.flags.get("bt_fails", 0))
 	if c.realm >= 2 and c.foundation >= 0:
@@ -148,6 +142,7 @@ static func minor_chance(c: Cultivator, density := 1.0) -> float:
 ## Base gained per day of seclusion.
 static func gain_per_day(c: Cultivator, density := 1.0) -> float:
 	var g := BASE_GAIN * c.art_rate * root_factor(c.root) * density * (1.0 + c.array_bonus) * c.dao_heart * c.seed_mult
+	g *= 1.0 + c.tmod("cult") + (c.tmod("cult_qc") if c.realm <= 1 else 0.0)
 	if c.injury_days > 0:
 		g *= 0.5
 	if c.declining():

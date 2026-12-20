@@ -153,6 +153,28 @@ var burn_t := 0.0
 var burn_dps := 0.0
 var poison_t := 0.0
 var chill := 0
+# M1b.2: new element states and talent effects
+var poison_stacks := 0
+var confuse_t := 0.0
+var blind_t := 0.0
+var timeslow_t := 0.0
+var fear_t := 0.0
+var vuln_t := 0.0             # takes +15% damage (Qi Sight, Emperor's Domain)
+var weak_t := 0.0             # deals −15% damage (Tyrant's Roar)
+var silence_t := 0.0          # cannot use techniques (Dao Seal)
+var impure := false           # demonic, puppet, undead foes (Light deals more)
+var talent := {}              # hero only: mods from physique/bone/eye (hero_stats.mods)
+var tbuf := {}                # talent buffs: key -> [value, time left]
+var crit_dmg := 0.8           # crit multiplier bonus (1 + this)
+var kill_stacks := 0
+var revived := false
+var qi_cost_mult := 1.0
+var cd_mult := 1.0
+var soul_mult := 1.0
+var hp_regen := 0.0           # fraction of max HP per second
+var talent_skills: Array = [] # [[tech id, level] x3]: V physique, B bone, N eye
+var aura_col := Color(0, 0, 0, 0)
+var want_talent := -1
 var freeze_t := 0.0
 var armor_break_t := 0.0
 var stun_build := 0.0
@@ -210,6 +232,12 @@ func rebuild_basic() -> void:
 	var lo := loadout()
 	var art: Dictionary = lo.get("basic", {"form": "spell", "affixes": [], "mastery": 5})
 	basic_spec = Arts.basic_spec(art.get("form", "spell"), element, art, power)
+	# M1b.2 talents: Calamity Poison hits poison; Hawk-Spirit Eye reaches further
+	if float(talent.get("hit_poison", 0.0)) > 0.0:
+		basic_spec.fx["poison"] = 3.0
+		basic_spec.fx["poison_stack"] = 1
+	if float(talent.get("range", 0.0)) > 0.0:
+		basic_spec["life"] = float(basic_spec.life) * (1.0 + float(talent.range))
 	if rig and rig.v2:
 		var sm: Dictionary = basic_spec.get("sprite_meta", {})
 		rig.set_weapon(String(sm.get("sprite", "")), String(basic_spec.form))
@@ -233,13 +261,22 @@ func tech_ready(id: String) -> bool:
 	var d := Arts.tech(id)
 	if d.is_empty():
 		return false
+	if silence_t > 0.0 and d.slot != "move":
+		return false
 	if d.slot == "divine":
 		return divine_charge >= 100.0
 	if d.slot == "mystic" and not mystic_unlocked():
 		return false
 	if id == "swords" and (swords.is_empty() or swords.all(func(s): return s.out > 0.0)):
 		return false
-	return cds.get(id, 0.0) <= 0.0 and qi >= d.get("qi", 0) and ds >= d.get("ds", 0)
+	return cds.get(id, 0.0) <= 0.0 and qi >= d.get("qi", 0) * qi_cost_mult and ds >= d.get("ds", 0)
+
+## Active talent buff value (0 when not active).
+func tb(k: String) -> float:
+	return float(tbuf[k][0]) if tbuf.has(k) else 0.0
+
+func add_tbuf(k: String, v: float, dur: float) -> void:
+	tbuf[k] = [v, dur]
 
 func add_charge(v: float) -> void:
 	divine_charge = minf(100.0, divine_charge + v)
@@ -303,19 +340,29 @@ func _tick(dt: float) -> void:
 		qi = minf(max_qi, qi + qr * dt)
 	ds = minf(max_ds, ds + ds_regen * dt)
 	stamina = minf(max_stamina, stamina + stamina_regen * dt)
+	var cd_rate := (0.5 if timeslow_t > 0.0 else 1.0) * (1.0 + tb("cd_rate")) * (1.15 if hero and element == "time" else 1.0)
 	for k in cds.keys():
-		cds[k] = maxf(0.0, cds[k] - dt)
+		cds[k] = maxf(0.0, cds[k] - dt * cd_rate)
 	basic_cd = maxf(0.0, basic_cd - dt)
 	swap_cd = maxf(0.0, swap_cd - dt)
 	item_cd = maxf(0.0, item_cd - dt)
 	combo_t = maxf(0.0, combo_t - dt)
 	if combo_t <= 0.0:
 		combo_n = 0
-	for v in ["iframes", "stun_t", "slow_t", "root_t", "burn_t", "poison_t", "freeze_t", "armor_break_t", "shield_t", "buff_t", "flash_t"]:
+	for v in ["iframes", "stun_t", "slow_t", "root_t", "burn_t", "poison_t", "freeze_t", "armor_break_t", "shield_t", "buff_t", "flash_t",
+			"confuse_t", "blind_t", "timeslow_t", "fear_t", "vuln_t", "weak_t", "silence_t"]:
 		set(v, maxf(0.0, get(v) - dt))
+	if poison_t <= 0.0:
+		poison_stacks = 0
+	for k in tbuf.keys():
+		tbuf[k][1] = float(tbuf[k][1]) - dt
+		if float(tbuf[k][1]) <= 0.0:
+			tbuf.erase(k)
 	if shield_t <= 0.0:
 		shield = 0.0
 	stun_build = maxf(0.0, stun_build - dt * 0.1)
+	if hp_regen > 0.0 and alive() and hp < max_hp:
+		hp = minf(max_hp, hp + max_hp * hp_regen * dt)
 	if heal_left > 0.0:
 		var h := minf(heal_left, 40.0 * dt)
 		heal_left -= h
@@ -325,7 +372,7 @@ func _tick(dt: float) -> void:
 		_dot_tick -= 0.5
 		var dot := 0.0
 		if burn_t > 0.0: dot += burn_dps * 0.5
-		if poison_t > 0.0: dot += 3.0 * 0.5
+		if poison_t > 0.0: dot += 3.0 * 0.5 * maxf(1.0, float(poison_stacks)) * (1.0 - clampf(float(talent.get("poison_res", 0.0)), 0.0, 1.0))
 		if dot > 0.0 and alive():
 			hp -= dot
 			stats.taken += dot
@@ -370,6 +417,11 @@ func _intents() -> void:
 		if tech_ready(id):
 			_start_cast(id, "cast")
 			return
+	if want_talent >= 0 and want_talent < talent_skills.size():
+		var tid := String(talent_skills[want_talent][0])
+		if tid != "" and tech_ready(tid) and String(Arts.tech(tid).get("kind", "")) != "passive":
+			_start_cast(tid, "cast")
+			return
 	if want_enemy_tech != "" and tech_ready(want_enemy_tech):
 		_start_cast(want_enemy_tech, "cast")
 		return
@@ -403,9 +455,15 @@ func _movement_art() -> void:
 	var dir := move.normalized() if move.length() > 0.1 else (aim - position).normalized()
 	if dir == Vector2.ZERO:
 		dir = Vector2(facing, 0)
-	blinked = id == "blink" and qi >= 6
-	if id == "blink" and qi >= 6:
-		qi -= 6
+	var space := hero and element == "space"
+	blinked = (id == "blink" and qi >= 6) or space
+	if hero and element == "illusion":   # a mirror image: nearby foes lose track of you
+		for f in world.hostile_actors(team):
+			if f.position.distance_to(position) < 300.0 and f.kind != "boss":
+				f.confuse_t = maxf(f.confuse_t, 1.0)
+	if space or (id == "blink" and qi >= 6):
+		if not space:
+			qi -= 6
 		world.add_afterimage(self)
 		position = world.clamp_to_walkable(position + dir * 300.0, radius)
 		iframes = 0.25
@@ -418,10 +476,10 @@ func _movement_art() -> void:
 
 func _start_cast(id: String, st: String) -> void:
 	var d := Arts.tech(id)
-	qi -= d.get("qi", 0)
+	qi -= d.get("qi", 0) * qi_cost_mult
 	ds -= d.get("ds", 0)
 	if d.get("cd", 0.0) > 0.0:
-		cds[id] = d.cd
+		cds[id] = d.cd * cd_mult
 	_cast_id = id
 	_cast_aim = aim
 	_cast_done = false
@@ -444,7 +502,7 @@ func _casting() -> void:
 			world.cast_tech(self, _cast_id, _cast_aim)
 
 func _fire_basic() -> void:
-	basic_cd = basic_spec.interval
+	basic_cd = basic_spec.interval / (1.0 + tb("atk_speed"))
 	basic_hits += 1
 	if basic_spec.get("hp_cost", 0.0) > 0.0:
 		hp = maxf(1.0, hp - basic_spec.hp_cost)
@@ -674,14 +732,32 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		world.add_text(hit_center() + Vector2(30, -95), "Shield %d" % roundi(absorbed), Color(0.95, 0.95, 1.0), 20)
 	var crit := false
 	var cc: float = float(fx.get("crit", 0.0)) + (float(src.gear_crit) if src is Actor else 0.0)
+	if src is Actor:
+		cc += src.tb("crit")
+		if float(src.talent.get("far_crit", 0.0)) > 0.0 and src.position.distance_to(position) > 450.0:
+			cc += float(src.talent.far_crit)
 	if cc > 0.0 and world.rng.randf() < cc:
-		amount *= 1.8
+		amount *= 1.0 + (float(src.crit_dmg) if src is Actor else 0.8)
 		crit = true
+	# M1b.2 talents and elements
+	if src is Actor:
+		if src.weak_t > 0.0: amount *= 0.85
+		amount *= 1.0 + src.tb("power")
+		if src.kill_stacks > 0:   # Primordial War Body: each kill in this fight
+			amount *= 1.0 + minf(float(src.talent.get("kill_power", 0.0)) * src.kill_stacks, float(src.talent.get("kill_cap", 0.0)))
+		if float(src.talent.get("higher_realm", 0.0)) > 0.0 and realm_tier > src.realm_tier + 0.2:
+			amount *= 1.0 + float(src.talent.higher_realm)
+		if impure and fx.has("vs_impure"):
+			amount *= 1.0 + float(fx.vs_impure)
+		if float(talent.get("same_realm_dr", 0.0)) > 0.0 and absf(src.realm_tier - realm_tier) < 0.3:
+			amount *= 1.0 - float(talent.same_realm_dr)
+	if vuln_t > 0.0: amount *= 1.15
+	amount *= 1.0 - clampf(tb("dr"), 0.0, 0.9)
 	var breach := armor_break_t > 0.0
 	if breach:
 		amount *= 1.2
 	elif armor > 0.0:
-		amount *= 1.0 - armor
+		amount *= 1.0 - armor * (1.0 - float(fx.get("pierce_def", 0.0)))
 	if fx.get("vs_disabled", 0.0) > 0.0 and disabled():
 		amount *= 1.0 + fx.vs_disabled
 	if shield > 0.0:
@@ -702,13 +778,43 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		world.message.emit("%s flies into a rage!" % fname, Color(1, 0.5, 0.4))
 	if team == 0:
 		add_charge(amount * 0.35)
-	if fx.has("burn"):
+	if fx.has("chaos") or (src is Actor and src.tb("chaos") > 0.0) or (src is Actor and src.tb("burn_hits") > 0.0 and not fx.has("burn")):
+		if src is Actor and src.tb("burn_hits") > 0.0 and src.tb("chaos") <= 0.0 and not fx.has("chaos"):
+			fx = fx.duplicate()
+			fx["burn"] = 4.0
+	if fx.has("chaos") or (src is Actor and src.tb("chaos") > 0.0):   # Chaos: every hit carries a random element's effect
+		fx = fx.duplicate()
+		match world.rng.randi_range(0, 5):
+			0: fx["burn"] = 4.0
+			1: fx["slow"] = 1.5
+			2: fx["poison"] = 3.0
+			3: fx["chill"] = 1
+			4: fx["armor_break"] = 2.0
+			5: fx["stun_build"] = 0.25
+	if fx.has("burn") and float(talent.get("burn_immune", 0.0)) <= 0.0:
 		burn_dps = fx.burn if burn_t <= 0.0 else maxf(burn_dps, fx.burn)
 		burn_t = 3.0
 	if fx.has("slow"): slow_t = maxf(slow_t, fx.slow)
-	if fx.has("poison"): poison_t = maxf(poison_t, fx.poison)
+	if fx.has("poison") and float(talent.get("poison_res", 0.0)) < 1.0:
+		poison_t = maxf(poison_t, fx.poison)
+		if fx.has("poison_stack"):
+			poison_stacks = mini(5, poison_stacks + 1)
+	if fx.has("blind"): blind_t = maxf(blind_t, fx.blind)
+	if fx.has("time_slow"):
+		timeslow_t = maxf(timeslow_t, fx.time_slow)
+		slow_t = maxf(slow_t, fx.time_slow * 0.5)
+	if fx.has("confuse") and kind != "boss" and float(talent.get("illusion_immune", 0.0)) <= 0.0 and world.rng.randf() < float(fx.confuse):
+		confuse_t = 1.5
+	if fx.has("pull") and kind != "boss" and src is Actor:
+		vel += (src.position - position).normalized() * 260.0
+	if fx.has("ground_burn") and world.rng.randf() < 0.25:
+		world.add_hazard(position, 70.0, 6.0 * (float(src.power) if src is Actor else 1.0), 2.5, src, "magma")
+	if fx.has("cleanse") and src is Actor:
+		src.burn_t = maxf(0.0, src.burn_t - 0.5)
+		src.poison_t = maxf(0.0, src.poison_t - 0.5)
+		src.slow_t = maxf(0.0, src.slow_t - 0.5)
 	if fx.has("armor_break"): armor_break_t = fx.armor_break
-	if fx.has("chill"):
+	if fx.has("chill") and float(talent.get("chill_immune", 0.0)) <= 0.0:
 		chill += int(fx.chill)
 		if chill >= 5:
 			chill = 0
@@ -719,8 +825,8 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 			stun_build = 0.0
 			stun_t = 0.8
 	if fx.has("stun") and kind != "boss": stun_t = maxf(stun_t, fx.stun)
-	if not super_armor and knock > 0.0 and kind != "boss":
-		vel += (position - from).normalized() * knock * (2.0 if kind in ["beast", "swarm"] else 3.0)
+	if not super_armor and knock > 0.0 and kind != "boss" and tb("unstoppable") <= 0.0:
+		vel += (position - from).normalized() * knock * (2.0 if kind in ["beast", "swarm"] else 3.0) * (1.0 - clampf(float(talent.get("kb_res", 0.0)), 0.0, 1.0))
 		if amount >= max_hp * 0.08 and state in ["idle", "run", "attack"]:
 			hit_back = (from.x - position.x) * float(facing) < 0.0
 			hurt_heavy = amount >= max_hp * 0.15
@@ -732,11 +838,38 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		var col := Color(0.55, 0.12, 0.6) if team == 0 else (Color(0.9, 0.1, 0.05) if (crit or breach) else Color(0.78, 0.1, 0.08))
 		world.add_text(hit_center() + Vector2(world.rng.randf_range(-24, 24), -60), txt, col, 32 if crit else (24 if kind != "swarm" else 18))
 	world.hit_feedback(self, src, amount)
+	if hp <= 0.0 and hero and _phoenix():
+		return amount
 	if hp <= 0.0:
 		_die()
 		if src and src is Actor:
 			src.stats.kills += 1
+			src.kill_stacks += 1
 	return amount
+
+## M1b.2 Phoenix Bone: Rebirth Flame (awakened, once per fight) or Nirvana (dormant, once per life).
+func _phoenix() -> bool:
+	var lv := 0
+	for t in talent_skills:
+		if String(t[0]) == "tk_rebirth_flame":
+			lv = int(t[1])
+	var pct := 0.0
+	if lv >= 1 and not revived:
+		revived = true
+		pct = 0.5 if lv >= 3 else 0.3
+	elif float(talent.get("nirvana", 0.0)) > 0.0 and not world.get_meta("nirvana_used", false):
+		world.set_meta("nirvana_used", true)
+		pct = 0.5
+	if pct <= 0.0:
+		return false
+	hp = max_hp * pct
+	iframes = 1.5
+	burn_t = 0.0
+	poison_t = 0.0
+	world.add_glyph(hit_center() + Vector2(0, -80), "凤", Color(1.0, 0.45, 0.15))
+	world.add_text(hit_center() + Vector2(0, -150), "Rebirth Flame", Color(1.0, 0.6, 0.2), 28)
+	world.add_ring(position, 260.0, Color(1.0, 0.5, 0.15))
+	return true
 
 func _die() -> void:
 	hp = 0.0
@@ -745,6 +878,13 @@ func _die() -> void:
 	world.on_death(self)
 
 func _draw() -> void:
+	if aura_col.a > 0.0 and alive():
+		# M1b.2: an awakened physique glows under you
+		var pulse := 0.5 + 0.5 * sin(clock * 2.4)
+		draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.42))
+		draw_circle(Vector2.ZERO, radius * 2.6, Color(aura_col, 0.10 + 0.06 * pulse))
+		draw_arc(Vector2.ZERO, radius * (2.2 + 0.3 * pulse), 0, TAU, 40, Color(aura_col, 0.45), 3.0)
+		draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	var sh := 1.4 if kind != "swarm" else 1.1
 	draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.35))
 	draw_circle(Vector2.ZERO, radius * sh, Color(0, 0, 0, 0.3 if not ghost else 0.15))

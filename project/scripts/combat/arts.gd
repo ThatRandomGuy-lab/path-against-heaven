@@ -27,6 +27,16 @@ const ELEMENTS := {
 	"ice":       {"name": "Ice",       "col": Color(0.7, 0.95, 1.0),  "chill": 1},
 	"wind":      {"name": "Wind",      "col": Color(0.7, 1.0, 0.85),  "speed_mult": 1.3, "knock_mult": 1.4},
 	"blood":     {"name": "Blood",     "col": Color(0.85, 0.1, 0.2),  "lifesteal": 0.15, "hp_cost": 1.0},
+	# M1b.2 mutated roots (DESIGN/13 §1.2)
+	"poison":    {"name": "Poison",    "col": Color(0.45, 0.85, 0.2),  "poison": 4.0, "poison_stack": 1},
+	"magma":     {"name": "Magma",     "col": Color(1.0, 0.35, 0.05),  "burn": 4.0, "armor_break": 2.0, "ground_burn": 1},
+	"gravity":   {"name": "Gravity",   "col": Color(0.55, 0.45, 0.8),  "pull": 1, "slow": 1.0, "stun_build": 0.25},
+	"illusion":  {"name": "Illusion",  "col": Color(0.9, 0.7, 1.0),   "confuse": 0.15, "decoy": 1},
+	"dark":      {"name": "Dark",      "col": Color(0.35, 0.2, 0.45),  "lifesteal": 0.08, "blind": 2.0},
+	"light":     {"name": "Light",     "col": Color(1.0, 0.95, 0.7),   "vs_impure": 0.3, "cleanse": 1},
+	"space":     {"name": "Space",     "col": Color(0.5, 0.75, 1.0),   "pierce_def": 0.3, "space_blink": 1},
+	"time":      {"name": "Time",      "col": Color(0.95, 0.85, 0.55), "time_slow": 1.5},
+	"chaos":     {"name": "Chaos",     "col": Color(0.6, 0.6, 0.62),   "chaos": 1},
 	# no spiritual-root element: a pure martial path (sword only, fist only...) fighting with raw qi
 	"none":      {"name": "Pure Qi",   "col": Color(0.82, 0.9, 1.0)},
 }
@@ -100,7 +110,9 @@ const ITEMS := [
 const FORM_SHAPE := {"sword": Shape.SWORD, "saber": Shape.SABER, "spear": Shape.SPEAR, "fist": Shape.FIST,
 	"palm": Shape.PALM, "finger": Shape.NEEDLE}
 const SPELL_SHAPE := {"fire": Shape.ORB, "water": Shape.DROP, "lightning": Shape.BOLT, "ice": Shape.SHARD,
-	"wind": Shape.CRESCENT, "earth": Shape.ROCK, "wood": Shape.LEAF, "metal": Shape.SHARD, "blood": Shape.DROP}
+	"wind": Shape.CRESCENT, "earth": Shape.ROCK, "wood": Shape.LEAF, "metal": Shape.SHARD, "blood": Shape.DROP,
+	"poison": Shape.DROP, "magma": Shape.ROCK, "gravity": Shape.ORB, "illusion": Shape.CRESCENT, "dark": Shape.ORB,
+	"light": Shape.NEEDLE, "space": Shape.CRESCENT, "time": Shape.ORB, "chaos": Shape.ORB}
 ## trail: texture (flame / spark / mist / leaf), additive?, colour
 const TRAILS := {
 	"fire": ["flame", true, Color(1.0, 0.5, 0.12)], "lightning": ["spark", true, Color(0.8, 0.75, 1.0)],
@@ -109,6 +121,11 @@ const TRAILS := {
 	"water": ["mist", false, Color(0.35, 0.6, 0.95)], "earth": ["mist", false, Color(0.5, 0.42, 0.3)],
 	"blood": ["mist", false, Color(0.55, 0.04, 0.1)], "wood": ["leaf", false, Color(0.35, 0.65, 0.25)],
 	"moon": ["mist", true, Color(0.55, 0.6, 1.0)],
+	"poison": ["mist", false, Color(0.35, 0.7, 0.15)], "magma": ["flame", true, Color(1.0, 0.35, 0.05)],
+	"gravity": ["mist", false, Color(0.4, 0.3, 0.6)], "illusion": ["mist", true, Color(0.9, 0.7, 1.0)],
+	"dark": ["mist", false, Color(0.2, 0.1, 0.3)], "light": ["spark", true, Color(1.0, 0.95, 0.7)],
+	"space": ["spark", true, Color(0.5, 0.75, 1.0)], "time": ["spark", true, Color(0.95, 0.85, 0.55)],
+	"chaos": ["mist", true, Color(0.75, 0.75, 0.8)],
 }
 
 ## Painted effect sprites (res://art/fx/gen): weapon per form, streak per element, projectile per spell element.
@@ -150,8 +167,21 @@ static func shape_for(form: String, element: String) -> int:
 		return SPELL_SHAPE.get(element, Shape.ORB)
 	return FORM_SHAPE[form]
 
+static var _talent_tech := {}
 static func tech(id: String) -> Dictionary:
-	return TECH.get(id, {})
+	if TECH.has(id):
+		return TECH[id]
+	if id.begins_with("tk_"):   # M1b.2 awakened talent skills (V / B / N)
+		if not _talent_tech.has(id) and Talents.SKILLS.has(id):
+			var d: Dictionary = (Talents.SKILLS[id] as Dictionary).duplicate()
+			d["slot"] = "talent"
+			d["short"] = String(d.name).split(" ")[-1]
+			d["qi"] = 0
+			d["ds"] = 0
+			d["cast"] = 0.15 if d.kind != "passive" else 0.0
+			_talent_tech[id] = d
+		return _talent_tech.get(id, {})
+	return {}
 
 ## Build the basic-attack shot spec from form + element + affixes (+ mastery gating).
 static func basic_spec(form: String, element: String, art: Dictionary, power: float) -> Dictionary:
@@ -163,7 +193,8 @@ static func basic_spec(form: String, element: String, art: Dictionary, power: fl
 		"knock": f.knock, "offset": f.get("offset", 0.0), "col": e.col, "fx": {}, "combo_knock": f.get("combo_knock", 0),
 	}
 	# element on-hit behaviour
-	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal"]:
+	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal",
+			"poison_stack", "ground_burn", "pull", "confuse", "decoy", "blind", "vs_impure", "cleanse", "pierce_def", "space_blink", "time_slow", "chaos"]:
 		if e.has(k):
 			s.fx[k] = e[k]
 	s.knock *= e.get("knock_mult", 1.0)
