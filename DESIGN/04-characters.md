@@ -39,7 +39,7 @@ Ages and realms follow the age-by-realm rule. **Full agency:** neglected compani
 | **Lan Qiao** ♀ | 26 | FE Early | Haisha League, Piaodao | Pirate captain; wild, loud, loyal to her crew, hates sects | Freedom |
 | **Mo Chen** ♂ | 30 | Core Formation Early (suppressed) | Liufang Gate | Exiled swordsman from a greater world; quiet, haunted | Mystery / redemption |
 | **Tuoba Lie** ♂ | 33 | FE Late | Tuoba clan, Tiexue | Clan war-heir; brash, honourable, warm | Loyalty / sacrifice |
-| **Yan Shiqing** ♂ | 210 (looks ~30) | Core Formation Peak, lifespan nearly over | Xuanfeng Peaks | Hermit alchemist; gentle, wry | Time / mortality |
+| **Yan Shiqing** ♂ | ~480 (looks ~30) | Core Formation Peak, lifespan nearly over (classic lifespans, M1a) | Xuanfeng Peaks | Hermit alchemist; gentle, wry | Time / mortality |
 | **Ye Wuhen** ♂ | 35 | FE Peak | Yinshou, Wanbao | Assassin sent to kill you who doesn't; morally grey, possessive | Corruption / seduction |
 
 Origin flavours their first meeting (e.g. Bai Ruxue is your senior sister as the sect genius; she's a stranger or an enemy for the demonic cultivator).

@@ -18,7 +18,7 @@ func _initialize() -> void:
 	w.camera.zoom = Vector2(1.7, 1.7)
 	var f := 0
 	var plan := []   # [frame_from, action]
-	for i in 330:
+	for i in 380:
 		h.aim = foe.hit_center()
 		h.move = Vector2.ZERO
 		if i in [36, 62, 88]:
@@ -31,7 +31,11 @@ func _initialize() -> void:
 		if i == 201:
 			h.want_move_art = false
 		if i == 250:
-			h.take_hit(30.0, h.position + Vector2(120, -40), 120.0, {}, foe)
+			h.take_hit(80.0, h.position + Vector2(120, -40), 160.0, {}, foe)
+		if i >= 300 and i < 320:
+			h.move = Vector2(-1, 0)   # turn around and run back
+		if i == 340:
+			h._start_cast("fan", "cast")
 		w.step(1.0 / 60.0)
 		w.camera.position = h.position + Vector2(140, -80)
 		await process_frame

@@ -51,7 +51,11 @@ func _ready() -> void:
 		if i == 1 and name_edit.text == "Lin Mo": name_edit.text = "Lin Xue"
 		elif i == 0 and name_edit.text == "Lin Xue": name_edit.text = "Lin Mo", 460))
 	lb.add_child(Ui.label("Difficulty", 24))
-	lb.add_child(Ui.dropdown(["Mortal (soft lifespan, gentler tribulations)", "Cultivator (main: hard lifespan)", "Heaven-Defier (permanent death, one ironman save)"], 1, func(i):
+	var dl := Ui.label("Mortal: soft lifespan, gentler tribulations · Cultivator: hard lifespan · Heaven-Defier: permanent death, one ironman save", 17, Color(0.3, 0.25, 0.2))
+	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dl.custom_minimum_size = Vector2(460, 0)
+	lb.add_child(dl)
+	lb.add_child(Ui.dropdown(["Mortal", "Cultivator (main)", "Heaven-Defier"], 1, func(i):
 		difficulty = ["mortal", "cultivator", "heaven"][i]
 		death_row.disabled = difficulty != "cultivator"
 		_refresh(), 460))
@@ -71,7 +75,7 @@ func _ready() -> void:
 			if first_free < 0: first_free = k
 		else:
 			var x: Dictionary = found[0]
-			slot_names.append("Slot %d — %s, %s (%s)%s" % [k + 1, x.name, x.realm, "alive" if x.alive else "dead", " · will be overwritten" if x.alive else ""])
+			slot_names.append("Slot %d — %s, %s%s" % [k + 1, x.name, x.realm, " (overwrite!)" if x.alive else " (dead)"])
 			if first_free < 0 and not x.alive: first_free = k
 	if first_free < 0: first_free = 2
 	slot = "life%d" % (first_free + 1)
@@ -95,9 +99,11 @@ func _ready() -> void:
 		origin_btns[o] = b
 	# --- right: root
 	var right := _panel(Vector2(1260, 160), Vector2(580, 760))
+	right.clip_contents = true
 	var rb: VBoxContainer = right.get_child(0)
 	rb.add_child(Ui.label("Spiritual root", 30))
-	rb.add_child(Ui.dropdown(["Fate — rolled within your origin (3 rerolls, +1 hidden fortune)", "Choice — pick within your origin's limits (no fortune bonus)"], 0, func(i):
+	rb.add_child(Ui.label("Fate: rolled within your origin, 3 rerolls, +1 hidden fortune.\nChoice: pick within your origin's limits, no fortune bonus.", 18, Color(0.3, 0.25, 0.2)))
+	rb.add_child(Ui.dropdown(["Fate (rolled)", "Choice (pick)"], 0, func(i):
 		root_mode = "fate" if i == 0 else "choice"
 		_refresh(), 520))
 	fate_box = VBoxContainer.new()
@@ -110,7 +116,7 @@ func _ready() -> void:
 	rb.add_child(choice_box)
 	root_label = Ui.label("", 24)
 	root_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	root_label.custom_minimum_size = Vector2(520, 0)
+	root_label.custom_minimum_size = Vector2(530, 0)
 	rb.add_child(root_label)
 	info = Ui.label("", 19, Color(0.3, 0.25, 0.2))
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

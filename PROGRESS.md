@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~52% (M0g built: rig v2, flowing animation, impact feedback, painted-frame demo; awaiting your review; then M1a)
+**Last updated:** 2026-12-19 · **Overall:** ~56% (M1a complete: cultivation life loop playable; awaiting your playtest; then M1b)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -76,8 +76,10 @@
 
 - 2026-12-20: M1a question round: classic xianxia lifespans (QC 120 / FE 250 / CF 500 / NS 1000; Yan Shiqing → ~480), cave residence hub, time-lapse seclusion, 1–2 h per QC life, root by Fate roll (3 rerolls, +fortune) or free Choice within origin, shadow-self heart demon, fix all 4 clunky spots (painted↔rig, turning/start-stop, moving while attacking, hit reactions) + painted orbiting swords, full painted sets wait for M2. Draft: `DESIGN/10-m1a-cultivation-loop.md`.
 
+- 2026-12-20: M1a design approved and built (`DESIGN/M1a-report.md`): creation, cave residence, seclusion time-lapse, breakthroughs, store/pills, train fights at your realm, Foundation tribulation (lightning + shadow self), old age/death, save v3, animation polish, painted orbiting swords. Balance bot: FE ages genius 25.8 / demonic 28.9 / mortal 59.2; ~55–68 min per QC life.
+
 ## Open questions
-- M1a design (`DESIGN/10-m1a-cultivation-loop.md`) awaiting approval.
+- M1a playtest feedback pending.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -130,3 +132,16 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | g.8 Hit-stop, screen shake (+ pause-menu toggle), swing arcs, afterimages + dust | ✅ | real-time only; determinism test passes |
 | g.11 Painted-frame demo (42 frames, paint-over) | ✅ | 168 Buzz; `project/art/frames/hero_sword/`, `tools/frame_cut.py`, frame player in `actor.gd` |
 | g.9–g.10 Review, tests, builds, `M0g-report.md` | ✅ | builds `builds/path-against-heaven-m0g-*`; awaiting your review |
+
+## M1a status (cultivation life loop)
+| Task | Status | Result |
+|---|---|---|
+| a.1–a.2 Cultivator, calendar, lifespan, cultivation rules, save v3 | ✅ | `scripts/core/cultivator.gd`, `cultivation.gd`, `life.gd`, `save_system.gd` |
+| a.3 Character creation (origins, Fate/Choice root, difficulty, death mode, slots) | ✅ | `scenes/create.gd` |
+| a.4–a.6 Cave residence, seclusion time-lapse + interruptions, breakthroughs, store/pills | ✅ | `scenes/residence.gd` |
+| a.7 Train fights at your realm, rewards, fatigue, injuries | ✅ | life mode in `combat_world.gd` / `combat.gd` |
+| a.8 Foundation Pill + tribulation arena (3 lightning waves + shadow self) + outcomes | ✅ | |
+| a.9 Old age, decline, death screen, death modes (legacy stub) | ✅ | |
+| a.10 Animation polish (dissolve, flip-turn, lean/skid, leg speed, legs under attacks, heavy stagger, painted orbiting swords) | ✅ | |
+| a.11 Balance bot | ✅ | `tests/test_life_balance.gd` (all targets pass) |
+| a.12 Tests, builds, report | ✅ | 8 suites pass; `builds/path-against-heaven-m1a-*` |

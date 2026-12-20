@@ -98,6 +98,16 @@ func _frame_for(mv: String, t: float) -> Texture2D:
 		_frame_tex[key] = load(path) if ResourceLoader.exists(path) else null
 	return _frame_tex[key]
 var arc: Node2D = null       # swing-arc drawer (child after the rig, so it draws on top)
+# --- M1a animation polish (visual only) ---
+var _paint_a := 0.0          # painted-frame dissolve 0..1
+var _turn_t := 0.0           # flip-turn progress timer
+var _last_facing := -1
+var _lean_t := 0.0           # run start lean
+var _skid_t := 0.0           # run stop skid
+var _prev_state := ""
+var _run_phase := 0.0        # leg cycle time, advanced by actual movement speed
+var hurt_heavy := false
+var hurt_t0 := -10.0
 var combo_n := 0
 var combo_t := 0.0
 var command := "focus"          # companions: focus | guard | fallback
@@ -458,7 +468,10 @@ func _move(dt: float) -> void:
 	var can := state in ["idle", "run", "attack", "ward"] and not disabled() and root_t <= 0.0
 	var mv := Vector2.ZERO
 	if can and move.length() > 0.05:
-		mv = move.limit_length(1.0) * spd * (0.65 if state == "attack" else 1.0)
+		var atk_mult := 0.65
+		if state == "attack" and frame_spr != null and frame_spr.visible and clock - atk_t0 < 0.2:
+			atk_mult = 0.3   # painted strike frames can't run their legs: plant the feet instead of gliding
+		mv = move.limit_length(1.0) * spd * (atk_mult if state == "attack" else 1.0)
 	vel = vel.move_toward(Vector2.ZERO, 5200.0 * dt) if state != "dash" else vel
 	if state == "dash" and state_t >= state_dur * 0.8:
 		vel *= 0.5
@@ -493,13 +506,34 @@ func _view() -> void:
 
 ## M0g: pick the move for the current state and drive the keyframed rig.
 func _view_v2() -> void:
+	# flip-turn: squash through zero width instead of an instant mirror
+	if facing != _last_facing:
+		_last_facing = facing
+		_turn_t = 0.09
+	_turn_t = maxf(0.0, _turn_t - _dt)
+	rig.turn_k = absf(1.0 - 2.0 * (_turn_t / 0.09)) if _turn_t > 0.0 else 1.0
+	rig.set_facing(facing)
+	# run start lean / stop skid (+ dust)
+	if state == "run" and _prev_state == "idle":
+		_lean_t = 0.16
+	elif state == "idle" and _prev_state == "run":
+		_skid_t = 0.2
+		if world and not world.headless and rig.v2:
+			world.add_dust(position + Vector2(-facing * 10.0, 0.0), 0.6)
+	_prev_state = state
+	_lean_t = maxf(0.0, _lean_t - _dt)
+	_skid_t = maxf(0.0, _skid_t - _dt)
+	var moving_speed := (move.limit_length(1.0) * speed).length() if state in ["run", "attack", "cast", "ult"] else 0.0
+	_run_phase += _dt * clampf(moving_speed / 330.0, 0.0, 1.6)
 	var mv := "idle"
 	var t := state_t
 	var prog := state_t / state_dur if state_dur > 0.0 else 0.0
 	match state:
 		"dead": mv = "death"
 		"stun": mv = "stun"
-		"hit": mv = "hurt"
+		"hit":
+			mv = "hurt_heavy" if hurt_heavy else "hurt"
+			t = clock - hurt_t0
 		"dash": mv = "blink" if blinked else "dash"
 		"ward": mv = "ward"
 		"attack":
@@ -516,8 +550,14 @@ func _view_v2() -> void:
 		if clock - atk_t0 < al:
 			mv = atk_move
 			t = clock - atk_t0
-	if mv in ["idle", "run", "stun", "ward"]:
+	# a heavy stagger plays its full recovery once control returns
+	if state == "idle" and hurt_heavy and clock - hurt_t0 < 0.6:
+		mv = "hurt_heavy"
+		t = clock - hurt_t0
+	if mv in ["idle", "stun", "ward"]:
 		t = clock
+	if mv == "run":
+		t = _run_phase
 	var origin := hit_center()
 	var pitch := 0.0
 	if mv.begins_with("atk_") or mv.begins_with("tech_") or mv.begins_with("item_"):
@@ -529,12 +569,14 @@ func _view_v2() -> void:
 			item_anim = ""
 	var stance: String = String(basic_spec.get("form", "")) if not basic_spec.is_empty() else ""
 	var painted_mv := frame_spr != null and _frame_for(mv, t) != null
-	rig.animate({"move": mv, "t": t, "prog": prog, "stance": stance, "no_blend": painted_mv, "vx": vel.x + move.x * speed * (1.0 if state == "run" else 0.0),
+	var legs := _run_phase if moving_speed > 40.0 and (mv.begins_with("atk_") or mv.begins_with("tech_")) else -1.0
+	rig.animate({"move": mv, "t": t, "prog": prog, "stance": stance, "no_blend": painted_mv, "legs_run": legs,
+		"lean": _lean_t / 0.16, "skid": _skid_t / 0.2, "vx": vel.x + move.x * speed * (1.0 if state == "run" else 0.0),
 		"facing": facing, "pitch": pitch, "hit_back": hit_back, "flee": hero and bool(world.fleeing),
 		"overlay": item_anim, "overlay_t": item_anim_t}, _dt)
 	_show_frame(mv, t)
 	rig.flash(flash_t / 0.12 if flash_t > 0.0 else 0.0)
-	var a := 0.5 if iframes > 0.0 else (0.68 if ghost else 1.0)
+	var a := 0.78 if iframes > 0.0 else (0.68 if ghost else 1.0)
 	rig.modulate.a = a
 	if freeze_t > 0.0:
 		rig.modulate = Color(0.6, 0.85, 1.3, a)
@@ -549,15 +591,29 @@ func _show_frame(mv: String, t: float) -> void:
 		return
 	var tex := _frame_for(mv, t)
 	var painted := tex != null
-	frame_spr.visible = painted
-	rig.set_body_visible(not painted)
-	rig.set_weapon_part("blade" if painted else "full")
-	if painted:
-		frame_spr.texture = tex
+	# 0.1 s cross-dissolve between painted frames and the cut-out rig (no art-style pop)
+	_paint_a = move_toward(_paint_a, 1.0 if painted else 0.0, _dt / 0.1)
+	frame_spr.visible = _paint_a > 0.01
+	frame_spr.self_modulate.a = _paint_a
+	rig.set_body_alpha(1.0 - _paint_a)
+	rig.set_weapon_part("blade" if _paint_a > 0.5 else "full")
+	if painted or frame_spr.visible:
+		if painted:
+			frame_spr.texture = tex
 		var k: float = rig.scale.y / float(frameset.get("scale", 0.78))
 		var anc: Array = frameset.get("anchor", [360, 1186])
 		frame_spr.offset = Vector2(-float(anc[0]), -float(anc[1]))
-		frame_spr.scale = Vector2(k * (1.0 if facing == 1 else -1.0), k)   # frames are painted facing right
+		frame_spr.scale = Vector2(k * (1.0 if facing == 1 else -1.0) * maxf(rig.turn_k, 0.08), k)   # painted facing right
+
+var _orbit_cache: Texture2D = null
+var _orbit_key := ""
+func _orbit_tex() -> Texture2D:
+	var key := "combo_sword_%s" % element
+	if key != _orbit_key:
+		_orbit_key = key
+		var path := "res://art/fx/gen/%s.png" % key
+		_orbit_cache = load(path) if ResourceLoader.exists(path) else null
+	return _orbit_cache
 
 ## Posed look for afterimages: painted frame (if showing) + the live rig parts.
 func snapshot() -> Array:
@@ -653,6 +709,8 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		vel += (position - from).normalized() * knock * (2.0 if kind in ["beast", "swarm"] else 3.0)
 		if amount >= max_hp * 0.08 and state in ["idle", "run", "attack"]:
 			hit_back = (from.x - position.x) * float(facing) < 0.0
+			hurt_heavy = amount >= max_hp * 0.15
+			hurt_t0 = clock
 			_enter("hit", 0.18)
 	if amount >= 0.5:
 		var txt := ("Breach -%d" if breach else "-%d") % roundi(amount)
@@ -693,13 +751,26 @@ func _draw() -> void:
 			draw_circle(Vector2(px, top - 10), 5, s[1])
 			px += 12
 	var c := Vector2(0, -body_h * 0.5)
+	var stex := _orbit_tex()
 	for s in swords:
 		if s.out > 0.0:
 			continue
 		var p := c + Vector2(cos(s.angle), sin(s.angle) * 0.45) * 70.0
 		var d := Vector2(cos(s.angle + PI / 2), sin(s.angle + PI / 2) * 0.45).normalized()
-		draw_line(p - d * 18, p + d * 18, Color(0.75, 0.95, 1.0, 0.95), 3.0)
-		draw_circle(p - d * 18, 3.0, Color(0.95, 0.8, 0.4))
+		if stex:
+			# painted spirit sword (the M0f sprite in your element), pointing along the orbit, with a faint trail
+			var ln := 62.0
+			var hh := ln * float(stex.get_height()) / float(stex.get_width())
+			for k in 3:
+				var back: float = s.angle - 0.18 * (k + 1)
+				var pb: Vector2 = c + Vector2(cos(back), sin(back) * 0.45) * 70.0
+				draw_circle(pb, 4.0 - k, Color(Arts.ELEMENTS.get(element, Arts.ELEMENTS["none"]).col, 0.18 - k * 0.05))
+			draw_set_transform(p, d.angle(), Vector2.ONE)
+			draw_texture_rect(stex, Rect2(-ln * 0.5, -hh * 0.5, ln, hh), false)
+			draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+		else:
+			draw_line(p - d * 18, p + d * 18, Color(0.75, 0.95, 1.0, 0.95), 3.0)
+			draw_circle(p - d * 18, 3.0, Color(0.95, 0.8, 0.4))
 	if shield > 0.0:
 		draw_arc(c, 90.0, 0, TAU, 40, Color(0.5, 0.85, 1, 0.3 + 0.4 * minf(1.0, shield / 80.0)), 4.0)
 	if warding():

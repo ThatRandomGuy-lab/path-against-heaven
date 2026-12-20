@@ -157,6 +157,26 @@ func animate(ctx: Dictionary, dt: float) -> void:
 	var pose := {}
 	RigAnim.sample(mv, t, float(ctx.get("prog", 0.0)), String(ctx.get("stance", "")), pose)
 	var md2: Dictionary = RigAnim.MOVES.get(mv, {})
+	# legs keep running under an attack or cast while the fighter moves (no gliding)
+	var legs_t: float = float(ctx.get("legs_run", -1.0))
+	if legs_t >= 0.0 and (mv.begins_with("atk_") or mv.begins_with("tech_")):
+		var lp := {}
+		RigAnim.sample("run", legs_t, 0.0, String(ctx.get("stance", "")), lp)
+		for j in ["tf", "sf", "tb", "sb"]:
+			pose[j] = lp[j]
+		pose["py"] = float(pose["py"]) + float(lp["py"]) * 0.5
+	# start-run lean and stop skid (additive, short)
+	var lean: float = float(ctx.get("lean", 0.0))
+	if lean > 0.0:
+		pose["ch"] = float(pose["ch"]) - 9.0 * lean
+		pose["fx"] = float(pose["fx"]) + 10.0 * lean
+	var skid: float = float(ctx.get("skid", 0.0))
+	if skid > 0.0:
+		pose["ch"] = float(pose["ch"]) + 8.0 * skid
+		pose["tb"] = float(pose["tb"]) + 22.0 * skid
+		pose["sb"] = float(pose["sb"]) - 10.0 * skid
+		pose["tf"] = float(pose["tf"]) - 16.0 * skid
+		pose["py"] = float(pose["py"]) - 12.0 * skid
 	var pitch: float = clampf(float(ctx.get("pitch", 0.0)), -50.0, 50.0)
 	for j in md2.get("aim", []):
 		pose[j] = float(pose[j]) + pitch
@@ -280,9 +300,19 @@ func _springs(p: Dictionary, ctx: Dictionary, dt: float) -> void:
 		st[0] = clampf(st[0] + st[1] * dt, -float(sp[3]), float(sp[3]))
 		bones[b].rotation = deg_to_rad(st[0])
 
+var turn_k := 1.0   # 0..1 width during a flip-turn (1 = normal)
+
 func set_facing(dir: int) -> void:
 	facing = dir
-	scale.x = absf(scale.y) * (1.0 if dir == -1 else -1.0)
+	scale.x = absf(scale.y) * (1.0 if dir == -1 else -1.0) * maxf(turn_k, 0.08)
+
+## Painted-frame cross-dissolve: fade the cut-out body (not the weapon) in or out.
+func set_body_alpha(a: float) -> void:
+	for b in bones:
+		for c in bones[b].get_children():
+			if c is Sprite2D:
+				c.visible = a > 0.01
+				c.self_modulate.a = a
 
 func flash(amount: float) -> void:
 	# hit flash: push colours towards white

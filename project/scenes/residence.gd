@@ -10,6 +10,7 @@ var bar_label: Label
 var top_label: Label
 var log_box: RichTextLabel
 var dialog: PanelContainer
+var dim: ColorRect
 var dialog_box: VBoxContainer
 var bt_btn: Button
 # time-lapse
@@ -78,6 +79,7 @@ func _build() -> void:
 	mv.add_child(log_box)
 	# right: actions
 	var right := _panel(Vector2(1440, 90), Vector2(420, 900))
+	right.clip_contents = true
 	var rv := VBoxContainer.new()
 	rv.add_theme_constant_override("separation", 14)
 	right.add_child(rv)
@@ -92,8 +94,15 @@ func _build() -> void:
 		rv.add_child(b)
 		if spec[0] == "Breakthrough":
 			bt_btn = b
-	rv.add_child(Ui.window_row(get_tree(), Color(0.15, 0.1, 0.08)))
-	# modal dialog
+	var wr := Ui.window_row(get_tree(), Color(0.85, 0.82, 0.75))
+	wr.position = Vector2(1180, 22)
+	add_child(wr)
+	# modal dialog over a dimmed screen
+	dim = ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.55)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.visible = false
+	add_child(dim)
 	dialog = PanelContainer.new()
 	dialog.add_theme_stylebox_override("panel", Ui.parchment())
 	dialog.position = Vector2(460, 170)
@@ -162,9 +171,11 @@ func _open_dialog(title: String) -> void:
 		ch.queue_free()
 	dialog_box.add_child(Ui.label(title, 34))
 	dialog.visible = true
+	dim.visible = true
 
 func _close_dialog() -> void:
 	dialog.visible = false
+	dim.visible = false
 	lapse_on = false
 	_refresh()
 
@@ -173,6 +184,8 @@ func _btn(t: String, cb: Callable, parent: Node = null) -> Button:
 	b.toggle_mode = false
 	b.custom_minimum_size = Vector2(0, 58)
 	b.add_theme_font_size_override("font_size", 22)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	(parent if parent else dialog_box).add_child(b)
 	return b
 
