@@ -88,6 +88,15 @@
   },
   "tempering_herbs": {
    "source": "art/raw/batch6a_items_p2/IT3-tempering_herbs_1.jpg"
+  },
+  "art_gourd": {
+   "source": "art/raw/batch6c_rerolls/IT4-art_gourd_1.jpg"
+  },
+  "art_mirror": {
+   "source": "art/raw/batch6c_rerolls/IT4-art_mirror_0.jpg"
+  },
+  "pendant_mortal": {
+   "source": "art/raw/batch6c_rerolls/IT4-pendant_mortal_1.jpg"
   }
  }
 }

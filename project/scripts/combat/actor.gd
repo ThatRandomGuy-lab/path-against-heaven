@@ -786,6 +786,8 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 	amount *= 1.0 - clampf(tb("dr"), 0.0, 0.9)
 	# M1b.2b: element resistance (your own elements −15%, the one that overcomes your main element +15%)
 	if hero and src is Actor:
+		if src.element == "light" and float(talent.get("karma", 0.0)) < 0.0:   # Light judges the wicked
+			amount *= 1.0 - 0.002 * float(talent.karma)
 		if (talent.get("resist", []) as Array).has(src.element):
 			amount *= 0.85
 		elif (talent.get("weak", []) as Array).has(src.element):

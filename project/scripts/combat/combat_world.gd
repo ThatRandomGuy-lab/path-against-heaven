@@ -68,6 +68,8 @@ const ENEMIES := {
 	"rogue":      {"name": "Rogue Disciple", "realm": "Qi Condensation 12", "tier": 1.75, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
 	"caster":     {"name": "Tide Adept", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 150.0, "speed": 270.0, "radius": 28.0, "element": "water", "form": "spell", "techs": ["mines", "ring8"], "range": 480.0, "dodge": 0.45, "level": 1.3, "tint": Color(0.7, 0.85, 1.1)},
 	"elder":      {"name": "Rogue Elder", "realm": "Core Formation 1", "tier": 3.0, "rig": "m_v2", "scale": 0.25, "kind": "boss", "hp": 2600.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
+	"hunter":     {"name": "Bounty Hunter", "realm": "Qi Condensation 10", "tier": 1.75, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 190.0, "speed": 300.0, "radius": 28.0, "element": "metal", "form": "sword", "techs": ["fan3"], "range": 380.0, "dodge": 0.4, "level": 1.1, "tint": Color(0.92, 0.96, 1.12)},
+	"digger":     {"name": "Bone Digger", "realm": "Qi Condensation 12", "tier": 1.9, "rig": "m_v2", "scale": 0.18, "kind": "human", "hp": 320.0, "speed": 300.0, "radius": 30.0, "element": "poison", "form": "finger", "techs": ["fan7"], "range": 420.0, "dodge": 0.35, "level": 1.3, "tint": Color(0.7, 0.85, 0.7)},
 	"rival":      {"name": "Rival Disciple", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 420.0, "speed": 330.0, "radius": 28.0, "element": "lightning", "form": "finger", "techs": [], "range": 420.0, "dodge": 0.6, "level": 1.0, "tint": Color(0.85, 0.85, 1.15), "swords": 1},
 }
 
@@ -696,6 +698,8 @@ const ENCOUNTERS := {
 	"curious_beast": {"name": "A beast at your seclusion", "enemies": "home"},
 	"puppets": {"name": "Puppet Village · the master's puppets", "enemies": [["rogue", 2]]},
 	"elder_test": {"name": "Xuanji Sect · the elder's test", "enemies": [["caster", 1]]},
+	"hunters": {"name": "Bounty hunters on the road", "enemies": [["hunter", 3]]},
+	"bone_digger": {"name": "The bone digger", "enemies": [["digger", 1]]},
 }
 const REGION_LOOK := {"qinghe": "hills", "baishou": "baishou", "yunmu": "ravine", "xuezhao": "marsh", "wanbao": "hills"}
 
@@ -957,7 +961,7 @@ func life_result() -> Dictionary:
 		for it in hero.items:
 			items[it.id] = int(it.count)
 	return {"fight": life_opts.get("fight", ""), "result": result, "kills": kills_by_type.duplicate(),
-		"nirvana_used": get_meta("nirvana_used", false),
+		"nirvana_used": get_meta("nirvana_used", false), "defeated": defeated.duplicate(true),
 		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs, "materials": materials.duplicate(), "gear": gear_loot.duplicate(),
 		"manuals": hero.manuals.duplicate(true) if hero else [], "combat_items": items,
 		"hp_frac": (hero.hp / hero.max_hp) if hero and hero.max_hp > 0.0 else 0.0, "elapsed": elapsed}
@@ -1200,7 +1204,7 @@ func focus_target():
 
 ## M1b.2b (your note 9): event and ambush foes take their realm from yours (within the region's range),
 ## never a fixed "Foundation Establishment 1" in front of a Qi Condensation 3 player.
-const FOE_OFFSET := {"rogue": [-1, 1], "caster": [0, 2], "rival": [0, 2], "puppet": [-1, 1]}
+const FOE_OFFSET := {"rogue": [-1, 1], "caster": [0, 2], "rival": [0, 2], "puppet": [-1, 1], "hunter": [0, 1], "digger": [1, 2]}
 func _relabel_by_player(a: Actor, type: String, opts: Dictionary) -> void:
 	var prl: Array = opts.get("player_rl", [])
 	if prl.size() < 2:
@@ -1217,6 +1221,9 @@ func _relabel_by_player(a: Actor, type: String, opts: Dictionary) -> void:
 		var st := clampi(pl + rng.randi_range(int(off[0]), int(off[1])), 0, 3)
 		a.realm_name = Cultivation.realm_label(pr, st)
 		a.realm_tier = float(Cultivation.combat_stats(pr, st).tier)
+		a.set_meta("rl", [pr, st])
+		return
+	a.set_meta("rl", [1, int(a.realm_name.get_slice(" ", 2)) if a.realm_name.begins_with("Qi Condensation") else 10])
 
 ## M1b.2: a human foe's root, physique, bone and divine sense (read by inspection; plundered in 2b).
 func _npc_talents(a: Actor) -> void:
@@ -1241,6 +1248,7 @@ func inspect_level(t: Actor) -> int:
 	return 1 if mine >= theirs - 10.0 else 0
 
 var hover_target: Actor = null
+var defeated: Array = []
 
 func hud_target():
 	if hover_target and is_instance_valid(hover_target) and hover_target.alive():
@@ -1875,6 +1883,9 @@ func on_death(a: Actor) -> void:
 		return
 	var type: String = a.get_meta("type", "")
 	kills_by_type[type] = int(kills_by_type.get(type, 0)) + 1
+	if a.has_meta("npc"):   # M1b.2b: a defeated cultivator for the Spoils panel
+		var rl: Array = a.get_meta("rl", [1, 10])
+		defeated.append({"type": type, "name": a.fname, "realm": int(rl[0]), "layer": int(rl[1]), "realm_name": a.realm_name, "npc": a.get_meta("npc")})
 	if type != "cub":
 		message.emit("%s defeated." % a.fname, Color(1, 0.85, 0.6))
 	var at := a.position

@@ -51,6 +51,12 @@ const HUB_ITEMS := {
 	"sun_flame_fruit": {"name": "Sun-Flame Fruit", "cost": 0, "market": 3200, "desc": "Pure yang fire: cures Severed Yin Meridians and masters them."},
 	"poison_seal_pill": {"name": "Poison-Sealing Pill", "cost": 0, "market": 400, "desc": "Pauses a Calamity Poison Body's erosion for a year."},
 	"frost_spirit_jade": {"name": "Frost Spirit Jade", "cost": 0, "market": 1800, "desc": "Cools burning blood: halves the Burning Blood Body's lifespan loss."},
+	# M1b.2b demonic path (Puppet Village dark market; the Xuesha store for its disciples)
+	"blood_sutra": {"name": "Blood Devouring Sutra", "cost": 0, "market": 1500, "desc": "A demonic art: devour defeated cultivators, sacrifice captives; +40% battle insight."},
+	"graft_canon": {"name": "Heaven-Stealing Graft Canon", "cost": 2400, "market": 3200, "desc": "A demonic art: plunder a root, physique, bone or eyes and graft it into yourself."},
+	"lamp_scroll": {"name": "Soul-Transfer Lamp Art", "cost": 4200, "market": 6000, "desc": "A demonic art: with a Soul Lamp and a captive, escape death into the captive's body (needs Soul 50)."},
+	"soul_lamp": {"name": "Soul Lamp", "cost": 600, "market": 800, "desc": "Prepared for the Soul-Transfer Lamp Art. Burns once."},
+	"marrow_pill": {"name": "Marrow-Setting Pill", "cost": 240, "market": 320, "desc": "Taken before a graft: +15% success."},
 }
 ## M1b.2: which attribute pill raises what.
 const ATTR_PILLS := {"pure_heart_pill": {"dao_heart": 6.0}, "enlightenment_tea": {"comprehension": 2.0},

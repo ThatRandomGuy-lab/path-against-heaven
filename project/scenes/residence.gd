@@ -70,6 +70,8 @@ func _ready() -> void:
 			var hs := life.collect_hidden_spot()   # Spirit-Seeing Eye
 			if hs != "":
 				_message("A hidden spot", [hs])
+			elif life.world.has("spoils"):
+				_open_spoils.call_deferred()   # spoils from a fight on the road
 			_trigger.call_deferred("enter")
 
 # ---------------------------------------------------------------- layout
@@ -212,6 +214,8 @@ func _build_actions() -> void:
 		here.append(["货", "The peddler's cart (a few days only)", func(): _open_store("peddler")])
 	if S.has("rooms"):
 		here.append(["房", "Quiet Rooms (rent, qi %.1f)" % WorldMap.ROOM_QI, _open_rooms])
+	if c.location in ["xuesha_sect", "blood_pens"] and Demonic.knows(c, "sutra_blood"):
+		here.append(["血", "Blood altar (%d captive%s)" % [Demonic.captives(c).size(), "" if Demonic.captives(c).size() == 1 else "s"], _open_altar])
 	if S.has("tavern"):
 		here.append(["酒", "Tavern: drink and listen", _open_tavern])
 	GameSettings.load_once()
@@ -342,7 +346,10 @@ func _message(title: String, lines: Array) -> void:
 	_open_dialog(title)
 	for ln in lines:
 		_text(String(ln))
-	_btn("Continue", _close_dialog)
+	_btn("Continue", func():
+		_close_dialog()
+		if life.world.has("spoils") and c.alive:   # M1b.2b: spoils come after the battle report
+			_open_spoils())
 
 # --- seclusion
 var sec_days := 360.0
@@ -664,6 +671,59 @@ func _doom_text() -> String:
 		"burning_blood": return "Curse: your blood burns your lifespan (−%d%%)." % roundi(100.0 * float(Talents.BURN_LOSS[clampi(c.realm, 0, 4)]) * (0.5 if c.doom.get("halved", false) else 1.0))
 	return ""
 
+# ---------------------------------------------------------------- M1b.2b: the demonic path
+func _open_altar() -> void:
+	_open_dialog("The blood altar")
+	_text("Black stone, red runes, candles that never go out. The Blood Devouring Sutra turns an offering into cultivation: a mortal is a small burst (30% of a layer), a cultivator about a whole layer. Each offering costs karma (−15 for a mortal, −10 for a cultivator), impurity +12, Heaven's attention and infamy.", 20)
+	var cap := Demonic.captives(c)
+	if cap.is_empty():
+		_text("You hold no captives. Capture defeated cultivators with a Binding Talisman, or buy a mortal at the Puppet Village dark market.", 20, Color(0.45, 0.12, 0.08))
+	for i in cap.size():
+		var v: Dictionary = cap[i]
+		var label := "Offer %s%s" % [String(v.get("name", "a captive")), (" (%s)" % Cultivation.realm_label(int(v.realm), int(v.layer))) if String(v.kind) == "cultivator" else ""]
+		_btn(label, func():
+			var msg := Demonic.sacrifice(life, i)
+			_refresh()
+			_message("The blood altar", [msg]))
+	_btn("Close", _close_dialog)
+
+func _open_spoils() -> void:
+	if not life.world.has("spoils"):
+		return
+	var list: Array = life.world.spoils
+	if list.is_empty():
+		life.world.erase("spoils")
+		return
+	var d: Dictionary = list[0]
+	_open_dialog("Spoils of battle")
+	var lvl := 2 if c.attr("divine_sense") + c.tmod("inspect") >= float(d.npc.get("ds", 15.0)) + 10.0 else 1
+	_text("%s (%s) lies defeated before you%s." % [d.name, d.realm_name, (" · %d more after this" % (list.size() - 1)) if list.size() > 1 else ""], 22)
+	if lvl == 2:
+		var have := []
+		for part in Demonic.parts(d):
+			have.append("%s: %s" % ["Root" if part == "root" else Talents.KIND_NAME[part], Demonic.part_name(d, part)])
+		_text("Your divine sense reads them: " + " · ".join(have), 19, Color(0.24, 0.13, 0.38))
+	else:
+		_text("Their talents are hidden from your divine sense.", 19, Color(0.24, 0.18, 0.13))
+	var done := func(msg: String):
+		list.pop_front()
+		if list.is_empty():
+			life.world.erase("spoils")
+		life.autosave()
+		_refresh()
+		_message("Spoils of battle", [msg])
+	_btn("Spare them (karma +3)", func(): done.call(Demonic.spare(life, d)))
+	_btn("Kill them", func(): done.call(Demonic.kill(life, d)))
+	var bc := _btn("Capture them (a Binding Talisman; you have %d)" % int(c.combat_items.get("tal_bind", 0)), func(): done.call(Demonic.capture(life, d)))
+	bc.disabled = not Demonic.can_capture(life)
+	if Demonic.knows(c, "sutra_blood"):
+		_btn("Devour their cultivation (+%d base; impurity, karma −5, infamy)" % roundi(0.35 * Cultivation.base_needed(int(d.realm), int(d.layer))), func(): done.call(Demonic.devour(life, d)))
+	if Demonic.knows(c, "canon_graft"):
+		var ch := Demonic.graft_chance(life, d)
+		for part in Demonic.parts(d):
+			var nm := Demonic.part_name(d, part) if lvl == 2 else "their %s (unseen)" % ("root" if part == "root" else Talents.KIND_NAME[part].to_lower())
+			_btn("Plunder and graft %s (%d%%; karma −20, injury on failure)" % [nm, roundi(ch * 100)], func(): done.call(Demonic.plunder(life, d, part)))
+
 func _open_training() -> void:
 	_open_dialog("Training")
 	_text("Spend months training instead of secluding. Passive cultivation continues at the road rate (20%%). Training and pills stop at your realm's cap (%d); events and talents can go beyond it." % roundi(Attributes.soft_cap(c.realm)), 20)
@@ -725,6 +785,18 @@ func _open_store(store := "market") -> void:
 				_open_store(store))
 		Ui.with_icon(b2, q)
 		b2.disabled = c.spirit_stones < p2
+	# M1b.2b: the dark market sells mortal captives to those who know the Blood Devouring Sutra
+	if store == "puppet" and Demonic.knows(c, "sutra_blood"):
+		var cp := 120
+		var cb := _btn("Buy a mortal captive — %d stones (for the blood altar; you hold %d)" % [cp, Demonic.captives(c).size()], func():
+			if c.spirit_stones >= cp:
+				c.spirit_stones -= cp
+				c.flags["captives"] = Demonic.captives(c) + [{"kind": "mortal", "name": "a mortal captive", "realm": 0, "layer": 0}]
+				Demonic.karma(life, -3.0)
+				c.add_log("Bought a mortal captive at the Puppet Village dark market.")
+				_refresh()
+				_open_store(store))
+		cb.disabled = c.spirit_stones < cp
 	var gear_list: Array = WorldMap.MARKETS.get(store, {}).get("gear", []) if store != "sect" else []
 	if not gear_list.is_empty():
 		_text("Equipment:", 22)
@@ -915,6 +987,8 @@ func _play_event(id: String) -> void:
 	events.play(life, id, _after_event, "res://scenes/residence.tscn")
 
 func _after_event() -> void:
+	if life.world.has("spoils") and c.alive:
+		_open_spoils.call_deferred()
 	_refresh()
 	if not c.alive:
 		_death_screen()

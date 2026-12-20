@@ -21,6 +21,8 @@ EXTERNAL dao(delta)
 EXTERNAL spring_flow(days)
 EXTERNAL defend_ferry()
 EXTERNAL adult_ok(a, b)
+EXTERNAL infamy(n)
+EXTERNAL lose_talent()
 
 VAR realm = 1
 VAR layer = 1

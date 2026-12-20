@@ -8,7 +8,7 @@ extends RefCounted
 const BASE_CHANCE := {"travel": 0.3, "enter": 0.3, "rest": 0.35, "tavern": 0.4, "seclusion": 1.0, "month": 0.0, "service": 1.0}
 const DENSITY := {"calm": 0.6, "normal": 1.0, "eventful": 1.5}
 const COND_NAMES := ["realm", "layer", "ladder", "origin", "location", "region", "stones", "age", "injured", "tide",
-	"tide_rumour", "spring", "male", "sect", "open_air", "mortal", "genius", "demonic"]
+	"tide_rumour", "spring", "male", "sect", "open_air", "mortal", "genius", "demonic", "infamy", "karma", "impurity"]
 static var _index := {}
 
 static func index() -> Dictionary:
@@ -90,7 +90,7 @@ static func cond_ok(l: Life, cond: String) -> bool:
 	var vals := [l.c.realm, l.c.layer, l.ladder(), l.c.origin, l.c.location, String(l.here().get("region", "")),
 		l.c.spirit_stones, l.c.age_years(), l.c.injury_days > 0.0, World.tide_active(l), World.tide_rumoured(l),
 		l.spring_flowing(), l.c.gender == "male", String(Cultivation.SECT_OF.get(l.c.origin, "")), l.open_air(),
-		"mortal", "genius", "demonic"]
+		"mortal", "genius", "demonic", l.c.infamy, l.c.karma, l.c.impurity]
 	var r = e.execute(vals, CondBase.new(l), false)
 	return not e.has_execute_failed() and bool(r)
 
@@ -101,6 +101,18 @@ class CondBase extends RefCounted:
 		life = l
 	func flag(n: String) -> bool:
 		return bool(life.world.flags.get(n, false))
+	## M1b.2b: a talent of yours by id ("truth_eye", "emperor"...), and whether you carry a rare-or-better one.
+	func talent(id: String) -> bool:
+		for k in ["physique", "bone", "eye"]:
+			if String((life.c.get(k) as Dictionary).get("id", "")) == id:
+				return true
+		return false
+	func rare_talent() -> bool:
+		for k in ["physique", "bone"]:
+			var t: Dictionary = life.c.get(k)
+			if not t.get("hidden", false) and Talents.is_rare_plus(k, t):
+				return true
+		return false
 
 ## The kind of an event ("ambush", "fight", ...), from the events index.
 static func kind_of(id: String) -> String:

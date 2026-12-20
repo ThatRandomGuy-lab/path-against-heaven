@@ -266,6 +266,7 @@ func _world_month() -> void:
 	World.month(self)
 	_doom_month()
 	_talent_month()
+	Demonic.month(self)
 
 # ---------------------------------------------------------------- M1b.2b: root and talent functions (DESIGN/14 §4)
 ## Seclusion speed from the place's element: in your root ×(1 + 0.3 × purity), overcoming your main element ×0.85.
@@ -559,6 +560,10 @@ func price(id: String, store: String) -> int:
 		return int(round(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2 * mult)))
 	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})
 	var mk_k := 0.8 if String(c.physique.get("id", "")) == "medicine_king" else 1.0   # Medicine King: pill sense
+	if store == "sect" and c.karma < -40.0 and c.origin != "demonic":
+		return 0   # M1b.2b: a righteous sect will not sell to the wicked
+	if store == "sect" and id in ["blood_sutra", "graft_canon", "lamp_scroll", "soul_lamp", "marrow_pill"] and c.origin != "demonic":
+		return 0   # demonic wares: only the Xuesha store (and the dark market)
 	if store == "sect":
 		return int(round(int(it.get("cost", 0)) * charm_mult() * mk_k))
 	return int(round(int(it.get("market", 0)) * mult * charm_mult() * mk_k))
@@ -675,6 +680,12 @@ func minor_breakthrough() -> Dictionary:
 	if String(c.physique.get("id", "")) != "immortal":   # Immortal Physique: failures never injure
 		c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 90.0) * (1.0 - clampf(c.tmod("injury"), 0.0, 0.8)))
 	c.stats.failed_breakthroughs += 1
+	# M1b.2b: heavy impurity can turn a failed breakthrough into a qi deviation
+	if c.impurity > 40.0 and rng.randf() < (c.impurity - 40.0) / 100.0:
+		c.base = maxf(0.0, c.base - c.needed() * 0.3)
+		c.injury_days = maxf(c.injury_days, 120.0)
+		c.deviation_day = c.day
+		c.add_log("Qi deviation: the foreign qi in your meridians turned on you.", true)
 	c.flags["bt_fails"] = int(c.flags.get("bt_fails", 0)) + 1
 	c.add_log("Breakthrough to the next layer failed; injured.")
 	autosave()
@@ -771,6 +782,17 @@ func use_item(id: String) -> String:
 			return "The jade's cold quiets your burning blood. Lifespan now %d years." % roundi(c.lifespan())
 		"tempering_herbs":
 			return "Used by Body Tempering (Train): twice the gain per session."
+		"blood_sutra", "graft_canon", "lamp_scroll":   # M1b.2b demonic arts
+			var art: String = {"blood_sutra": "sutra_blood", "graft_canon": "canon_graft", "lamp_scroll": "lamp_art"}[id]
+			if c.flags.get(art, false):
+				return "You already know the %s." % Demonic.ARTS[art].name
+			c.flags[art] = true
+			c.items[id] -= 1
+			Demonic.karma(self, -5.0)
+			c.add_log("Learned the %s." % Demonic.ARTS[art].name, true)
+			return "You commit the %s to memory and burn the pages. It unlocks: %s." % [Demonic.ARTS[art].name, Demonic.ARTS[art].unlocks]
+		"soul_lamp", "marrow_pill":
+			return "Kept for its purpose (%s)." % ("the Soul-Transfer Lamp Art" if id == "soul_lamp" else "grafts: +15% success")
 	if Cultivation.ATTR_PILLS.has(id):
 		var gains := []
 		var mult := 1.0 + c.tmod("pill")
@@ -936,6 +958,8 @@ func fight_opts(id: String) -> Dictionary:
 		o["region"] = region
 		# human foes scale to you, but never below the region's danger
 		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0)))
+		if enc_id == "hunters":   # M1b.2b: the bigger the bounty, the better the hunters
+			o["enemy_scale"] = float(o.enemy_scale) * (1.0 + c.infamy / 150.0)
 		var enemies = enc.get("enemies", [])
 		if typeof(enemies) == TYPE_STRING:   # "home": two beasts from your home ground's mix
 			var hg := home_ground()
@@ -1001,7 +1025,8 @@ func hero_stats() -> Dictionary:
 			"same_realm_dr": m.get("same_realm_dr", 0.0), "range": m.get("range", 0.0), "far_crit": m.get("far_crit", 0.0),
 			"hit_poison": m.get("hit_poison", 0.0), "attention": c.heaven_attention,
 			"nirvana": 0.0 if c.flags.get("nirvana_used", false) else m.get("nirvana", 0.0), "awe": m.get("awe", 0.0),
-			"physique": String(c.physique.get("id", "")), "bone": String(c.bone.get("id", "")), "eye": String(c.eye.get("id", ""))}}
+			"physique": String(c.physique.get("id", "")), "bone": String(c.bone.get("id", "")), "eye": String(c.eye.get("id", "")),
+			"karma": c.karma}}
 
 func _overcomer(el: String) -> String:
 	for a in Talents.OVERCOMES:
@@ -1030,6 +1055,7 @@ func tribulation_opts() -> Dictionary:
 func heart_demon_mult() -> float:
 	var m := Cultivation.heart_demon_factor(c.dao_heart) * (0.85 if c.flags.get("incense", false) else 1.0)
 	m *= (1.0 - c.tmod("demon")) * (1.0 + 0.005 * c.impurity)   # M1b.2: talents, impurity
+	m *= 1.0 + 0.003 * maxf(0.0, -c.karma)   # M1b.2b: your victims' faces in the heart demon
 	return m
 
 ## Apply a fight's outcome. Returns lines for the result panel.
@@ -1040,6 +1066,8 @@ func apply_fight(r: Dictionary) -> Array:
 		return apply_tribulation(r)
 	var result: String = r.get("result", "retreat")
 	var won := result == "victory"
+	if won and not (r.get("defeated", []) as Array).is_empty():
+		world["spoils"] = r.defeated   # M1b.2b: the Spoils panel opens next
 	if r.get("nirvana_used", false):
 		c.flags["nirvana_used"] = true
 		c.add_log("Died in battle and rose again from the Phoenix Bone's fire (Nirvana: once per life).", true)
@@ -1198,6 +1226,9 @@ func apply_tribulation(r: Dictionary) -> Array:
 # ---------------------------------------------------------------- death
 func die(cause: String) -> void:
 	if not c.alive:
+		return
+	if Demonic.try_soul_escape(self, cause):   # M1b.2b: the Soul-Transfer Lamp
+		autosave()
 		return
 	c.alive = false
 	c.cause_of_death = cause

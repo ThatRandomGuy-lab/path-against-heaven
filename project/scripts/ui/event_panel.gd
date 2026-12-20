@@ -106,7 +106,7 @@ func resume(l: Life, result: Dictionary, done: Callable) -> void:
 func _load_story() -> void:
 	story = InkStory.new(FileAccess.get_file_as_string("res://ink/events.ink.json"))
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
-			"gain_cave", "dao", "spring_flow", "defend_ferry"]:
+			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
 	story.bind_external_function("adult_ok", self, "_x_adult_ok", true)
@@ -281,6 +281,24 @@ func _x_gain_cave(loc, qi):
 	life.c.caves[String(loc)] = {"qi": float(qi), "kind": "own", "until": -1.0}
 	life.c.add_log("You now hold a cave at %s (qi %.1f)." % [WorldMap.loc(String(loc)).get("name", loc), float(qi)], true)
 	return true
+
+## M1b.2b: infamy changes; the bone digger takes your best rare physique or bone (it goes on the bounty board in 2c).
+func _x_infamy(delta):
+	Demonic.add_infamy(life, float(delta))
+	return true
+
+func _x_lose_talent():
+	for k in ["bone", "physique"]:
+		var t: Dictionary = life.c.get(k)
+		if Talents.is_rare_plus(k, t):
+			var nm := String(Talents.data(k, String(t.id)).name)
+			life.world.flags["bone_thief"] = true
+			life.world["stolen_talent"] = {"kind": k, "talent": t.duplicate()}
+			life.c.set(k, {})
+			life.c._mods_key = ""
+			life.c.add_log("The bone digger cut out your %s." % nm, true)
+			return nm
+	return ""
 
 func _x_dao(delta):
 	life.c.add_attr("dao_heart", float(delta) * 160.0)   # M1b.2: the old ±0.05 steps are ±8 Dao Heart
