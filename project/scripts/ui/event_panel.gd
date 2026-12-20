@@ -256,7 +256,7 @@ func _x_chance(p):
 	return life.rng.randf() < float(p)
 
 func _x_log(text):
-	life.c.add_log(String(text))
+	life.c.add_log(String(text), true)   # deeds from events are Chronicle milestones
 	return true
 
 func _x_goto(loc):
@@ -266,7 +266,7 @@ func _x_goto(loc):
 
 func _x_gain_cave(loc, qi):
 	life.c.caves[String(loc)] = {"qi": float(qi), "kind": "own", "until": -1.0}
-	life.c.add_log("You now hold a cave at %s (qi %.1f)." % [WorldMap.loc(String(loc)).get("name", loc), float(qi)])
+	life.c.add_log("You now hold a cave at %s (qi %.1f)." % [WorldMap.loc(String(loc)).get("name", loc), float(qi)], true)
 	return true
 
 func _x_dao(delta):

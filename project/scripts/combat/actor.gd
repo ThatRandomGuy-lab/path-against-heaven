@@ -27,6 +27,7 @@ var hp := 300.0
 var max_qi := 100.0
 var qi := 100.0
 var qi_regen := 7.0
+var gear_crit := 0.0             # M1b.1: crit chance from equipment
 var max_stamina := 3.0
 var stamina := 3.0
 var stamina_regen := 0.9
@@ -672,7 +673,8 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 		qi = maxf(0.0, qi - absorbed * 0.3)
 		world.add_text(hit_center() + Vector2(30, -95), "Shield %d" % roundi(absorbed), Color(0.95, 0.95, 1.0), 20)
 	var crit := false
-	if fx.get("crit", 0.0) > 0.0 and world.rng.randf() < fx.crit:
+	var cc: float = float(fx.get("crit", 0.0)) + (float(src.gear_crit) if src is Actor else 0.0)
+	if cc > 0.0 and world.rng.randf() < cc:
 		amount *= 1.8
 		crit = true
 	var breach := armor_break_t > 0.0

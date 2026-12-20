@@ -5,7 +5,7 @@ extends RefCounted
 ## setting, then pick one. Events live in res://ink/events.ink.json; their tags in res://ink/events_index.json.
 
 ## Chance that a trigger fires an event at all (before density and the drought fix).
-const BASE_CHANCE := {"travel": 0.3, "enter": 0.3, "rest": 0.35, "tavern": 1.0, "seclusion": 1.0, "month": 0.0, "service": 1.0}
+const BASE_CHANCE := {"travel": 0.3, "enter": 0.3, "rest": 0.35, "tavern": 0.4, "seclusion": 1.0, "month": 0.0, "service": 1.0}
 const DENSITY := {"calm": 0.6, "normal": 1.0, "eventful": 1.5}
 const COND_NAMES := ["realm", "layer", "ladder", "origin", "location", "region", "stones", "age", "injured", "tide",
 	"tide_rumour", "spring", "male", "sect", "open_air", "mortal", "genius", "demonic"]

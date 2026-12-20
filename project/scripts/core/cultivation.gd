@@ -36,13 +36,38 @@ const HUB_ITEMS := {
 	"layer_pill": {"name": "Layer-Crossing Pill", "cost": 40, "market": 0, "desc": "+15% to your next minor breakthrough (sect recipe)."},
 	"healing_pill": {"name": "Meridian Healing Pill", "cost": 50, "market": 60, "desc": "Cures an injury at once."},
 	"foundation_pill": {"name": "Foundation Pill", "cost": 300, "market": 480, "desc": "Required to attempt Foundation Establishment (tribulation)."},
+	# M1b.1: foundation quality and the heart demon
+	"tempering_pill": {"name": "Foundation-Tempering Pill", "cost": 400, "market": 520, "desc": "Taken before your Foundation breakthrough: a sturdier foundation (+15 to its quality)."},
+	"mending_pill": {"name": "Foundation-Mending Pill", "cost": 0, "market": 1500, "desc": "Raises your foundation one grade (up to Superior). Rare."},
+	"incense": {"name": "Heart-Calming Incense", "cost": 120, "market": 140, "desc": "Lit before a major breakthrough: your heart demon is 15% weaker."},
+	"pure_heart_pill": {"name": "Pure Heart Pill", "cost": 300, "market": 360, "desc": "+0.05 Dao heart, permanently (up to 1.2)."},
 }
+## M1b.1 foundation quality: five grades, set when you build your Foundation (Dao heart and state, accumulated base,
+## pills, items and place). Effects in Foundation: power/HP, cultivation speed, breakthrough chances, lifespan.
+const FOUNDATION := ["Cracked", "Flawed", "Standard", "Superior", "Perfect"]
+const FOUNDATION_POWER := [0.8, 0.9, 1.0, 1.1, 1.2]
+const FOUNDATION_SPEED := [0.8, 0.9, 1.0, 1.15, 1.3]
+const FOUNDATION_BT := [-0.15, -0.07, 0.0, 0.07, 0.15]
+const FOUNDATION_LIFE := [0.9, 0.95, 1.0, 1.05, 1.1]
+
+static func foundation_grade(score: float) -> int:
+	if score < -15.0: return 0
+	if score < 0.0: return 1
+	if score < 20.0: return 2
+	if score < 40.0: return 3
+	return 4
+
+## Heart demon strength from the Dao heart: 0.8 → ×1.25, 1.0 → ×1.0, 1.2 → ×0.8.
+static func heart_demon_factor(dao: float) -> float:
+	if dao <= 1.0:
+		return lerpf(1.25, 1.0, clampf((dao - 0.8) / 0.2, 0.0, 1.0))
+	return lerpf(1.0, 0.8, clampf((dao - 1.0) / 0.2, 0.0, 1.0))
 const QUICK_PRICES := {"pill_vitality": 15, "pill_qi": 15, "tal_edge": 20, "tal_bind": 20, "tal_meteor": 30}
 const SECT_OF := {"genius": "Xuanji Sect", "demonic": "Xuesha Sect"}   # disciples with store access (the mortal is a servant)
 const MATERIAL_PRICES := {"Spirit Wolf Pelt": 6, "Iron Tusk": 8, "Spirit Ape Hide": 10, "Venom Sac": 12, "Thunder Feather": 14}
 const PASSIVE_RATE := 0.4
 const ROAD_RATE := 0.2      # M1b: passive cultivation on the road and away from your caves (your call)
-const PITY_STEP := 0.15     # minor breakthrough: chance added per failed attempt in a row   # cultivation while simply living at the cave, vs. sealed seclusion
+const PITY_STEP := 0.2      # minor breakthrough: chance added per failed attempt in a row (M1b.1: +20%)
 
 # ---------------------------------------------------------------- roots
 static func root_factor(root: Dictionary) -> float:
@@ -116,6 +141,8 @@ static func minor_chance(c: Cultivator, density := 1.0) -> float:
 	ch += 0.02 * c.fortune
 	# M1a.2: each failed attempt teaches you (+15% per failure, reset on success); injury no longer lowers it
 	ch += PITY_STEP * float(c.flags.get("bt_fails", 0))
+	if c.realm >= 2 and c.foundation >= 0:
+		ch += FOUNDATION_BT[c.foundation]   # M1b.1: foundation quality
 	return clampf(ch, 0.05, 0.95)
 
 ## Base gained per day of seclusion.
@@ -125,4 +152,6 @@ static func gain_per_day(c: Cultivator, density := 1.0) -> float:
 		g *= 0.5
 	if c.declining():
 		g *= 0.7
+	if c.realm >= 2 and c.foundation >= 0:
+		g *= FOUNDATION_SPEED[c.foundation]
 	return g

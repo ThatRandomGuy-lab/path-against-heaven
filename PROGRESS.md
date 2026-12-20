@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-20 · **Overall:** ~62% (M1b playtested; M1b.1 polish pass designed, awaiting approval)
+**Last updated:** 2026-12-20 · **Overall:** ~64% (M1b.1a systems built; M1b.1b UI/HUD polish + art in progress)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -93,8 +93,12 @@
 
 - 2026-12-20: M1b playtest (9 points): pity → +20%; foundation quality grades (cracked/flawed/standard/superior/perfect) from Dao heart & state, accumulated base, pills/items/place; affects power/HP, speed, later breakthroughs, lifespan; repair + rebuild; heart demon scaled by Dao heart + incense/Pure Heart Pill now; flying travel by treasure only; basic equipment now (character screen with equipment, stats, realm, manuals, companions); Chronicle moves to the character screen (milestones only), the tavern gives rumours/events; UI/HUD polish before the next phase: mix style (painted big screens, clean combat HUD), all screens, HUD extras (painted skill icons, minimap, enemy bars, battle log), Auto-battle button; art cap 1,000 Buzz ("don't skip on Buzz"). Draft: `DESIGN/12-m1b1-polish.md`.
 
+- 2026-12-20: M1b.1 approved ("Approve, start building"), delivered as two builds (M1b.1a systems, M1b.1b UI/HUD polish + art); foundation numbers as proposed.
+
+- 2026-12-20: M1b.1a built (`DESIGN/M1b1a-report.md`): pity +20%, foundation quality (5 grades, forecast on the breakthrough screen, mending pill, shatter and rebuild), heart demon scaled by Dao heart + incense + Pure Heart Pill, basic equipment (4 slots, 3 grades, stock per town, drops, selling), flying treasures (×0.5 / ×0.33 travel days), character screen (7 tabs, C), tavern rumours from world state, milestone-only Chronicle, clickable Auto-battle button. 12 suites pass; balance 25.8 / 27.6 / 60.0.
+
 ## Open questions
-- M1b.1 design (`DESIGN/12-m1b1-polish.md`) awaiting approval.
+- None blocking. M1b.1b (UI/HUD polish + art) in progress.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -199,3 +203,17 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | b.11 18 events in Ink + build/lint tool | ✅ | `project/ink/events/*.ink`, `tools/inkc/ink_build.js` |
 | b.12 Art: map, 18 illustrations, 7 backdrops | ✅ | 99 Buzz; `project/art/events`, `project/art/backdrops` |
 | b.13 Balance bot with travel, tests, builds, report | ✅ | 11 suites pass; `builds/path-against-heaven-m1b-*`; `DESIGN/M1b-report.md` |
+
+## M1b.1 status (systems + UI/HUD polish)
+| Task | Status | Result |
+|---|---|---|
+| p.1 Pity +20% | ✅ | `Cultivation.PITY_STEP` |
+| p.2 Foundation quality (grades, effects, forecast, mending, shatter/rebuild) | ✅ | `cultivation.gd`, `life.gd` |
+| p.3 Heart demon (Dao heart, incense, Pure Heart Pill) | ✅ | `Life.heart_demon_mult`, `tribulation_opts` |
+| p.4 Basic equipment (slots, stats into combat, stock, drops, selling) | ✅ | `scripts/core/gear.gd` |
+| p.5 Flying treasures and travel speed | ✅ | `Life.travel_mult`, map |
+| p.6 Character screen (7 tabs) | ✅ | `scripts/ui/character_panel.gd` |
+| p.7 Tavern rumours, milestone Chronicle | ✅ | `Life.tavern_rumours`, `Cultivator.chronicle` |
+| Auto-battle button (your point 3) | ✅ | `scenes/combat.gd` |
+| M1b.1a tests, build, report | ✅ | `tests/test_m1b1.gd`; `builds/path-against-heaven-m1b1a-*` |
+| p.8–p.12 UI/HUD polish + art (M1b.1b) | 🔨 | in progress |

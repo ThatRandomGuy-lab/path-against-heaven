@@ -63,6 +63,8 @@ static func from_dict(d: Dictionary, p_slot: String) -> Life:
 	# M1a saves: put the cultivator in its origin's starting cave
 	if l.c.location == "" or not WorldMap.LOCATIONS.has(l.c.location):
 		l.c.location = WorldMap.start_location(l.c.origin)
+	if l.c.chronicle.is_empty() and not l.c.log.is_empty():
+		l.c.rebuild_chronicle()   # saves from before M1b.1
 	if l.c.caves.is_empty():
 		l.c.caves = {WorldMap.start_location(l.c.origin): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	return l
@@ -163,9 +165,52 @@ func travel_leg(to: String) -> bool:
 			days = int(e[1])
 	if days <= 0:
 		return false
-	var alive_after := pass_time(float(days), true, Cultivation.ROAD_RATE)
+	var alive_after := pass_time(float(days) * travel_mult(), true, Cultivation.ROAD_RATE)
 	c.location = to
 	return alive_after
+
+## M1b.1: travel days are multiplied by your best flying treasure (×1 on foot).
+func travel_mult() -> float:
+	return float(Gear.totals(c.equipped).travel)
+
+# ---------------------------------------------------------------- M1b.1: equipment
+func equip(id: String) -> bool:
+	if int(c.gear.get(id, 0)) <= 0 or not Gear.ITEMS.has(id):
+		return false
+	var slot: String = Gear.ITEMS[id].slot
+	c.equipped[slot] = id
+	return true
+
+func unequip(slot: String) -> void:
+	c.equipped[slot] = ""
+
+func gear_price(id: String, store: String) -> int:
+	var mk: Dictionary = WorldMap.MARKETS.get(store, {})
+	if not (mk.get("gear", []) as Array).has(id):
+		return 0
+	return int(round(int(Gear.ITEMS[id].price) * float(mk.get("buy", 1.0))))
+
+func buy_gear(id: String, store: String) -> bool:
+	var p := gear_price(id, store)
+	if p <= 0 or c.spirit_stones < p:
+		return false
+	c.spirit_stones -= p
+	c.gear[id] = int(c.gear.get(id, 0)) + 1
+	if String(c.equipped.get(Gear.ITEMS[id].slot, "")) == "":
+		equip(id)
+	return true
+
+## Markets buy gear you are not wearing at 40% of its price.
+func sell_gear(id: String, store: String) -> int:
+	var spare := int(c.gear.get(id, 0)) - (1 if c.equipped.values().has(id) else 0)
+	if spare <= 0 or not WorldMap.MARKETS.has(store) or store == "peddler":
+		return 0
+	var got := int(round(int(Gear.ITEMS[id].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0))))
+	c.gear[id] = int(c.gear[id]) - 1
+	if int(c.gear[id]) <= 0:
+		c.gear.erase(id)
+	c.spirit_stones += got
+	return got
 
 func market_here() -> String:
 	return String(here().get("services", {}).get("market", ""))
@@ -201,6 +246,50 @@ func add_rumour(text: String) -> void:
 	if world.rumours.size() > 60:
 		world.rumours.pop_front()
 	news.append("Rumour: " + text)
+
+## M1b.1 tavern: a drink (3 stones) buys 1–2 rumours you have not heard lately, drawn from the world's state.
+func tavern_rumours() -> Array:
+	var pool := []
+	var tide := String(world.tide.get("stage", ""))
+	if tide == "rumour":
+		pool.append("Hunters swear the Baishou beasts are massing. The Qinghe border will bleed soon.")
+	elif tide == "active":
+		pool.append("The Beast Tide is on the Qinghe border. Hunters there are getting rich on cores, and Willow Ferry begs for swords.")
+	else:
+		pool.append("Old hunters say a beast tide comes out of Baishou every few years. It has been quiet. Too quiet, some say.")
+	if spring_flowing():
+		pool.append("The hidden Spirit Spring in Baishou runs with qi right now. Cultivate there while it lasts.")
+	else:
+		pool.append("Ma Ju at the Hunters' Camp knows how to wake the Spirit Spring, for a price.")
+	for g in ["baishou", "hills", "ravine", "marsh", "cliffs"]:
+		var gd: Dictionary = CombatWorld.GROUNDS[g]
+		var kn: String = CombatWorld.ENEMIES[gd.king].name
+		if king_alive(g):
+			pool.append("The %s still rules %s. Nobody who went after it this season came back whole." % [kn, gd.name])
+		else:
+			pool.append("Someone slew the %s! A new king will claim %s within the year." % [kn, gd.name])
+	pool.append_array([
+		"Wanbao's Grand Market pays a quarter more for beast materials than anywhere else.",
+		"Cloudmist and Wanbao sell Wind-Riding Swords: a cultivator who can fly halves every journey.",
+		"A Foundation-Mending Pill sits in a Wanbao display case. They say it costs as much as a small sect.",
+		"A caravan guard swears the old shrine north of Qinghe City glows at night.",
+		"Somewhere in the Yunmu Mountains an old cave abode has collapsed, and things are crawling out of it.",
+		"The Xuesha Sect is buying medicine by the cartload. Nobody buys that much medicine for nothing.",
+		"A Foundation built with an overfull dantian is sturdier. Patient cultivators wait before the tribulation.",
+		"Heart-Calming Incense makes the heart demon weaker. Sect stores sell it, and so does Wanbao.",
+	])
+	var recent := {}
+	for r in world.rumours:
+		if c.day - float(r[0]) < 90.0:
+			recent[String(r[1])] = true
+	var fresh := pool.filter(func(t): return not recent.has(t))
+	var out := []
+	for i in mini(1 + (1 if rng.randf() < 0.5 else 0), fresh.size()):
+		var k := rng.randi_range(0, fresh.size() - 1)
+		out.append(fresh[k])
+		world.rumours.append([c.day, fresh[k]])
+		fresh.remove_at(k)
+	return out
 
 func take_news() -> Array:
 	var n := news.duplicate()
@@ -296,6 +385,7 @@ func _seclusion_event(months: float) -> Dictionary:
 					c.base = maxf(0.0, c.base - c.needed() * 0.1)
 					c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 60.0))
 					c.add_log("Qi deviation: injured.")
+					c.deviation_day = c.day
 					return {"id": "deviation", "text": "Qi deviation! Your meridians tear (injured, gains halved).", "stop": false}
 				"beast":
 					c.add_log("A spirit beast attacked the cave; seclusion broken.")
@@ -326,7 +416,7 @@ func minor_breakthrough() -> Dictionary:
 		c.stats.breakthroughs += 1
 		if Cultivation.ORIGINS[c.origin].get("seed", false):
 			c.seed_mult = minf(4.0, c.seed_mult + 0.04)
-		c.add_log("Broke through to %s." % c.label())
+		c.add_log("Broke through to %s." % c.label(), true)
 		autosave()
 		return {"ok": true, "chance": ch, "text": "Breakthrough! You reach %s." % c.label()}
 	c.base = maxf(0.0, c.base - c.needed() * 0.1)
@@ -383,7 +473,71 @@ func use_item(id: String) -> String:
 			c.injury_days = 0.0
 			c.items[id] -= 1
 			return "Your meridians knit together. Injury cured."
+		"tempering_pill":
+			if c.realm >= 2:
+				return "Your foundation is already built."
+			c.flags["tempering"] = true
+			c.items[id] -= 1
+			return "Fire and iron settle in your dantian: your coming foundation will be sturdier (+15 quality)."
+		"mending_pill":
+			if c.realm < 2 or c.foundation < 0:
+				return "You have no foundation to mend yet."
+			if c.foundation >= 3:
+				return "The pill can do no more for a foundation this good."
+			c.foundation += 1
+			c.items[id] -= 1
+			c.add_log("Mended the foundation: now %s." % Cultivation.FOUNDATION[c.foundation], true)
+			return "Cracks close in your foundation: it is now %s." % Cultivation.FOUNDATION[c.foundation]
+		"incense":
+			c.flags["incense"] = true
+			c.items[id] -= 1
+			return "The incense smoke steadies your heart: your next heart demon will be 15% weaker."
+		"pure_heart_pill":
+			if c.dao_heart >= 1.2:
+				return "Your Dao heart is already as steady as it can be."
+			c.dao_heart = minf(1.2, c.dao_heart + 0.05)
+			c.items[id] -= 1
+			return "A clear coolness washes through you: Dao heart %.2f." % c.dao_heart
 	return ""
+
+# ---------------------------------------------------------------- M1b.1: foundation quality
+## What your foundation would be if you broke through now (before fate): {score, parts: [[label, points]], text}.
+func foundation_forecast() -> Dictionary:
+	var parts := []
+	parts.append(["Dao heart %.2f" % c.dao_heart, (c.dao_heart - 1.0) * 100.0])
+	if c.injury_days > 0.0:
+		parts.append(["injured", -15.0])
+	if c.declining():
+		parts.append(["old age", -15.0])
+	if c.day - c.deviation_day < Cultivation.DAYS_PER_YEAR:
+		parts.append(["recent qi deviation", -10.0])
+	var fill := clampf((c.base / c.needed() - 1.0) / 0.5, 0.0, 1.0)
+	parts.append(["bar %d%%" % roundi(minf(c.base / c.needed(), 1.5) * 100.0), fill * 25.0])
+	if c.flags.get("tempering", false):
+		parts.append(["Foundation-Tempering Pill", 15.0])
+	parts.append(["qi %.1f here" % density, (density - 1.0) * 20.0])
+	var score := 0.0
+	var txt := []
+	for p in parts:
+		score += float(p[1])
+		if absf(float(p[1])) >= 0.5:
+			txt.append("%s %+d" % [p[0], roundi(float(p[1]))])
+	return {"score": score, "parts": parts, "text": ", ".join(txt) if not txt.is_empty() else "nothing special"}
+
+## Shatter your foundation and rebuild it (at your own cave): back to Qi Condensation 15, a year lost, Dao heart −0.05.
+func shatter_foundation() -> bool:
+	if c.realm != 2 or String(cave_here().get("kind", "")) != "own":
+		return false
+	var old: String = Cultivation.FOUNDATION[maxi(c.foundation, 0)]
+	c.realm = 1
+	c.layer = Cultivation.QC_LAYERS
+	c.base = 0.0
+	c.foundation = -1
+	c.dao_heart = maxf(0.8, c.dao_heart - 0.05)
+	c.add_log("Shattered a %s Foundation to rebuild it. Back to the peak of Qi Condensation." % old, true)
+	pass_time(Cultivation.DAYS_PER_YEAR)
+	autosave()
+	return true
 
 # ---------------------------------------------------------------- fights
 ## "hunt:hills" -> ["hunt", "hills"]; a bare "hunt"/"king" means Baishou Forest.
@@ -462,8 +616,11 @@ func fight_opts(id: String) -> Dictionary:
 	var cs := Cultivation.combat_stats(c.realm, c.layer)
 	var decline := 0.9 if c.declining() else 1.0
 	var inj := 0.85 if c.injury_days > 0.0 else 1.0
-	var stats := {"name": c.name, "power": float(cs.power) * decline * inj, "hp": float(cs.hp) * decline,
-		"tier": cs.tier, "realm_name": c.label()}
+	var fnd: float = Cultivation.FOUNDATION_POWER[c.foundation] if c.realm >= 2 and c.foundation >= 0 else 1.0
+	var gt := Gear.totals(c.equipped)
+	var stats := {"name": c.name, "power": float(cs.power) * decline * inj * fnd * (1.0 + float(gt.power)),
+		"hp": float(cs.hp) * decline * fnd * (1.0 + float(gt.hp)), "tier": cs.tier, "realm_name": c.label(),
+		"dr": float(gt.dr), "qi_regen": float(gt.qi_regen), "crit": float(gt.crit), "move": float(gt.move)}
 	# enemies are tuned around a Foundation Early fighter; scale them to this cultivator
 	var scale := float(f[3]) * (float(cs.power) / 1.0)
 	if kind == "elder":
@@ -509,7 +666,15 @@ func tribulation_opts() -> Dictionary:
 	o["trib_dmg"] = float(dmg.get(c.difficulty, 1.0))
 	o["shadow_power"] = 0.85 if c.difficulty == "mortal" else (0.95 if c.difficulty == "cultivator" else 1.05)
 	o["shadow_hp"] = 0.8 if c.difficulty == "mortal" else 1.0
+	# M1b.1: the heart demon feeds on an unsettled Dao heart; incense calms it
+	var hd := heart_demon_mult()
+	o["shadow_power"] = float(o.shadow_power) * hd
+	o["shadow_hp"] = float(o.shadow_hp) * hd
 	return o
+
+## Heart demon multiplier for your next major breakthrough (Dao heart, incense).
+func heart_demon_mult() -> float:
+	return Cultivation.heart_demon_factor(c.dao_heart) * (0.85 if c.flags.get("incense", false) else 1.0)
 
 ## Apply a fight's outcome. Returns lines for the result panel.
 func apply_fight(r: Dictionary) -> Array:
@@ -549,6 +714,9 @@ func apply_fight(r: Dictionary) -> Array:
 	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
 	if stones > 0:
 		lines.append("Spirit stones +%d (beast cores sold)" % stones)
+	for gid in r.get("gear", []):
+		c.gear[String(gid)] = int(c.gear.get(String(gid), 0)) + 1
+		lines.append("Equipment: %s (%s)" % [Gear.item_name(String(gid), c.form), Gear.describe(String(gid))])
 	var mats: Dictionary = r.get("materials", {})
 	if not mats.is_empty():
 		var got := []
@@ -561,6 +729,7 @@ func apply_fight(r: Dictionary) -> Array:
 	if sp[0] == "king" and won and CombatWorld.GROUNDS.has(sp[1]):
 		c.flags["king_slain_" + sp[1]] = c.day
 		c.flags["king_kills_" + sp[1]] = int(c.flags.get("king_kills_" + sp[1], 0)) + 1
+		c.add_log("Slew the %s." % CombatWorld.ENEMIES[CombatWorld.GROUNDS[sp[1]].king].name, true)
 		lines.append("The %s is slain. A new king will claim %s in about a year." % [
 			CombatWorld.ENEMIES[CombatWorld.GROUNDS[sp[1]].king].name, CombatWorld.GROUNDS[sp[1]].name])
 	var days := 0.25
@@ -585,14 +754,28 @@ func apply_tribulation(r: Dictionary) -> Array:
 	c.stats.tribulations += 1
 	c.items["foundation_pill"] = maxi(0, int(c.items.get("foundation_pill", 0)) - 1)
 	c.heaven_attention += 10.0
+	var incense_used: bool = c.flags.get("incense", false)
+	c.flags.erase("incense")
 	if r.get("result", "") == "victory":
+		# M1b.1: the foundation's quality is set by your state at this moment (before the bar resets)
+		var fc := foundation_forecast()
+		var fate := rng.randf_range(-10.0, 10.0) + 2.0 * float(c.fortune)
+		var score: float = float(fc.score) + fate
+		c.flags.erase("tempering")
 		c.realm = 2
 		c.layer = 0
 		c.base = 0.0
+		c.foundation = Cultivation.foundation_grade(score)
+		c.foundation_score = score
 		if Cultivation.ORIGINS[c.origin].get("seed", false):
 			c.seed_mult = minf(4.0, c.seed_mult + 1.0)
-		c.add_log("Survived the Heavenly Tribulation: Foundation Establishment! Lifespan now %d." % roundi(c.lifespan()))
+		var gname: String = Cultivation.FOUNDATION[c.foundation]
+		c.add_log("Survived the Heavenly Tribulation: Foundation Establishment, a %s Foundation! Lifespan now %d." % [gname, roundi(c.lifespan())], true)
 		lines.append("You survive the Heavenly Tribulation and reach Foundation Establishment!")
+		lines.append("You have built a %s Foundation (quality %d: %s; fate %+d)." % [gname, roundi(score), fc.text, roundi(fate)])
+		lines.append("In Foundation: power and HP ×%.2f, cultivation ×%.2f, breakthroughs %+d%%, lifespan ×%.2f." % [
+			Cultivation.FOUNDATION_POWER[c.foundation], Cultivation.FOUNDATION_SPEED[c.foundation],
+			roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100), Cultivation.FOUNDATION_LIFE[c.foundation]])
 		lines.append("Your lifespan extends to %d years. Heaven has noticed you." % roundi(c.lifespan()))
 		pass_time(7.0)
 		autosave()
@@ -623,7 +806,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 			pass_time(5.0 * Cultivation.DAYS_PER_YEAR)
 			c.injury_days = 180.0
 			lines.append("You crawl out of the scorched ground alive. Five years lost.")
-	c.add_log("Failed the Foundation tribulation.")
+	c.add_log("Failed the Foundation tribulation.", true)
 	if c.alive:
 		autosave()
 	return lines
@@ -634,5 +817,5 @@ func die(cause: String) -> void:
 		return
 	c.alive = false
 	c.cause_of_death = cause
-	c.add_log("Died: %s." % cause)
+	c.add_log("Died: %s." % cause, true)
 	autosave()

@@ -26,6 +26,25 @@ func _ready() -> void:
 	ui.add_child(loadout_panel)
 	ai_panel = AiPanel.new()
 	ui.add_child(ai_panel)
+	# M1b.1: a clickable Auto-battle toggle (T still works)
+	var auto_btn := Button.new()
+	auto_btn.toggle_mode = true
+	auto_btn.focus_mode = Control.FOCUS_NONE
+	auto_btn.position = Vector2(1560, 935)
+	auto_btn.custom_minimum_size = Vector2(230, 52)
+	auto_btn.add_theme_font_size_override("font_size", 20)
+	auto_btn.text = "Auto-battle: Off  (T)"
+	auto_btn.toggled.connect(func(on):
+		world.player_auto = on
+		world.add_text(world.player.hit_center() + Vector2(0, -120), "Auto-battle ON" if on else "Manual", Color(1, 0.9, 0.5), 24))
+	ui.add_child(auto_btn)
+	var sync := Timer.new()
+	sync.wait_time = 0.15
+	sync.autostart = true
+	sync.timeout.connect(func():
+		auto_btn.set_pressed_no_signal(world.player_auto)
+		auto_btn.text = "Auto-battle: %s  (T)" % ("On" if world.player_auto else "Off"))
+	add_child(sync)
 	pause_menu = PauseMenu.new()
 	ui.add_child(pause_menu)
 	pause_menu.open_loadout.connect(func(): loadout_panel.open(world))

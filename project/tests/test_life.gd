@@ -149,7 +149,7 @@ func _initialize() -> void:
 	lp.c.injury_days = 60.0
 	check(is_equal_approx(Cultivation.minor_chance(lp.c), ch0), "an injury no longer lowers the breakthrough chance")
 	lp.c.flags["bt_fails"] = 2
-	check(is_equal_approx(Cultivation.minor_chance(lp.c), minf(0.95, ch0 + 0.30)), "each failed attempt adds +15%% (%.0f%% → %.0f%%)" % [ch0 * 100, Cultivation.minor_chance(lp.c) * 100])
+	check(is_equal_approx(Cultivation.minor_chance(lp.c), minf(0.95, ch0 + 0.40)), "each failed attempt adds +20%% (%.0f%% → %.0f%%)" % [ch0 * 100, Cultivation.minor_chance(lp.c) * 100])
 	lp.c.base = lp.c.needed()
 	var tries := 0
 	while lp.c.layer == 6 and tries < 10:

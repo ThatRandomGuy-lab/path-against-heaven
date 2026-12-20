@@ -26,6 +26,11 @@ var combat_items := {}           # quick items carried into fights: id -> count
 var materials := {}              # beast materials: name -> count (sell at the market; crafting later)
 var location := ""               # M1b: where you are on the map (WorldMap.LOCATIONS id)
 var caves := {}                  # M1b: loc id -> {qi, kind: own|rent, until}
+var foundation := -1             # M1b.1: foundation grade 0..4 (Cultivation.FOUNDATION), -1 before Foundation
+var foundation_score := 0.0
+var gear := {}                   # M1b.1: owned equipment id -> count
+var equipped := {"weapon": "", "robe": "", "accessory": "", "flying": ""}
+var deviation_day := -100000.0   # last qi deviation (hurts the foundation if recent)
 var form := "sword"              # basic attack form
 var manuals: Array = []          # collected arts (combat manuals)
 var heaven_attention := 0.0
@@ -33,13 +38,17 @@ var alive := true
 var cause_of_death := ""
 var flags := {}
 var log: Array = []              # [day, text]
+var chronicle: Array = []        # M1b.1: milestones only [day, text]
 var stats := {"fights": 0, "wins": 0, "seclusion_days": 0.0, "breakthroughs": 0, "failed_breakthroughs": 0, "tribulations": 0}
 
 func age_years() -> float:
 	return (day - birth_day) / Cultivation.DAYS_PER_YEAR
 
 func lifespan() -> float:
-	return Cultivation.lifespan(realm)
+	var ls := Cultivation.lifespan(realm)
+	if realm >= 2 and foundation >= 0:
+		ls *= Cultivation.FOUNDATION_LIFE[foundation]
+	return ls
 
 func years_left() -> float:
 	return lifespan() - age_years()
@@ -63,16 +72,32 @@ func label() -> String:
 func element() -> String:
 	return Cultivation.combat_element(root)
 
-func add_log(text: String) -> void:
+func add_log(text: String, milestone := false) -> void:
 	log.append([day, text])
 	if log.size() > 400:
 		log.pop_front()
+	if milestone:   # M1b.1: the Chronicle keeps only milestones
+		chronicle.append([day, text])
+		if chronicle.size() > 300:
+			chronicle.pop_front()
+
+## Old saves: rebuild the Chronicle from the log's milestone lines.
+func rebuild_chronicle() -> void:
+	var keys := ["Broke through", "Survived the Heavenly", "Foundation", "Killed", "Held the barricade", "Fought for Willow",
+		"Won a cave", "Ate a seven-leaf", "Took a seven-leaf", "Woke the Spirit", "Passed Elder", "Dreamed of the nine",
+		"Spent a night", "Shared a fire", "Cut through", "Broke a puppet", "slain", "tribulation", "Born"]
+	chronicle.clear()
+	for e in log:
+		for k in keys:
+			if String(e[1]).contains(k):
+				chronicle.append([e[0], e[1]])
+				break
 
 func to_dict() -> Dictionary:
 	var d := {}
 	for k in ["name", "gender", "origin", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_mult", "art_rate", "array_bonus", "dao_heart", "injury_days", "spirit_stones",
-			"items", "combat_items", "materials", "location", "caves", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "stats"]:
+			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "chronicle", "stats"]:
 		d[k] = get(k)
 	return d
 
@@ -84,6 +109,10 @@ static func from_dict(d: Dictionary) -> Cultivator:
 	c.realm = int(c.realm)
 	c.layer = int(c.layer)
 	c.fortune = int(c.fortune)
+	c.foundation = int(c.foundation)
+	for slot in ["weapon", "robe", "accessory", "flying"]:
+		if not c.equipped.has(slot):
+			c.equipped[slot] = ""
 	c.spirit_stones = int(c.spirit_stones)
 	return c
 
@@ -112,6 +141,6 @@ static func create(p_name: String, p_gender: String, p_origin: String, p_root: D
 	c.manuals = [art]
 	c.location = WorldMap.start_location(p_origin)
 	c.caves = {c.location: {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
-	c.add_log("Born %d years before the story begins. %s, %s." % [roundi(start_age), o.name, o.start])
+	c.add_log("Born %d years before the story begins. %s, %s." % [roundi(start_age), o.name, o.start], true)
 	c.add_log("Spiritual root: %s." % Cultivation.root_name(p_root))
 	return c

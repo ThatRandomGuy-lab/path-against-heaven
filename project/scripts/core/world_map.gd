@@ -99,12 +99,18 @@ const ROADS := [
 
 ## Town markets: what they stock and how they price (buy = what you pay, sell = what they pay for materials).
 const MARKETS := {
-	"qinghe": {"name": "Qinghe City market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind"]},
-	"camp": {"name": "Hunters' Camp trade fire", "buy": 1.15, "sell": 1.15, "stock": ["healing_pill", "pill_vitality", "tal_edge"]},
-	"cloudmist": {"name": "Cloudmist market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor"]},
-	"puppet": {"name": "Puppet Village dark market", "buy": 0.95, "sell": 0.9, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_bind", "tal_meteor"]},
-	"wanbao": {"name": "Wanbao Grand Market", "buy": 0.95, "sell": 1.25, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor"]},
-	"peddler": {"name": "Travelling peddler", "buy": 1.3, "sell": 0.8, "stock": ["qi_gathering", "healing_pill", "pill_vitality", "pill_qi", "tal_edge"]},
+	"qinghe": {"name": "Qinghe City market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind"],
+		"gear": ["weapon_mortal", "robe_mortal"]},
+	"camp": {"name": "Hunters' Camp trade fire", "buy": 1.15, "sell": 1.15, "stock": ["healing_pill", "pill_vitality", "tal_edge"],
+		"gear": ["robe_mortal"]},
+	"cloudmist": {"name": "Cloudmist market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor", "incense"],
+		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "fly_wind"]},
+	"puppet": {"name": "Puppet Village dark market", "buy": 0.95, "sell": 0.9, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_bind", "tal_meteor"],
+		"gear": ["weapon_mortal", "robe_mortal", "robe_spirit", "acc_tiger"]},
+	"wanbao": {"name": "Wanbao Grand Market", "buy": 0.95, "sell": 1.25, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor", "tempering_pill", "mending_pill", "incense", "pure_heart_pill"],
+		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "acc_tiger", "acc_wind", "fly_wind", "fly_cloud"]},
+	"peddler": {"name": "Travelling peddler", "buy": 1.3, "sell": 0.8, "stock": ["qi_gathering", "healing_pill", "pill_vitality", "pill_qi", "tal_edge"],
+		"gear": ["weapon_mortal"]},
 }
 
 const ROOM_QI := 1.2          # Wanbao Quiet Rooms

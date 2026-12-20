@@ -16,6 +16,7 @@ var toast: Label
 var toast_t := 0.0
 var selected := ""
 var events: EventPanel
+var char_panel: CharacterPanel
 # travel animation
 var travelling := false
 var leg_from := Vector2.ZERO
@@ -86,6 +87,13 @@ func _build() -> void:
 	add_child(wr)
 	events = EventPanel.new()
 	add_child(events)
+	char_panel = CharacterPanel.new()
+	add_child(char_panel)
+	var cb := Ui.button("Character (C)", func(): if not travelling: char_panel.open(life))
+	cb.toggle_mode = false
+	cb.position = Vector2(860, 22)
+	cb.custom_minimum_size = Vector2(220, 48)
+	add_child(cb)
 	_refresh_top()
 
 func _refresh_top() -> void:
@@ -178,11 +186,19 @@ func _show_place(id: String) -> void:
 			var names := []
 			for p in rt.path:
 				names.append(WorldMap.loc(p).name)
-			_txt("Route: %d days · %s" % [int(rt.days), " → ".join(names)], 19)
-			_txt("You age %.2f years on the road and cultivate at %d%% while walking." % [float(rt.days) / Cultivation.DAYS_PER_YEAR, roundi(Cultivation.ROAD_RATE * 100)], 18, Color(0.35, 0.3, 0.25))
-			_btn("Travel there (%d days)" % int(rt.days), func(): _travel_to(id))
+			var tm := life.travel_mult()
+			var days := float(rt.days) * tm
+			var dtext := ("%s days flying (%d walking)" % [_days(days), int(rt.days)]) if tm < 1.0 else "%d days" % int(rt.days)
+			_txt("Route: %s · %s" % [dtext, " → ".join(names)], 19)
+			_txt("You age %.2f years on the road and cultivate at %d%% while %s." % [days / Cultivation.DAYS_PER_YEAR, roundi(Cultivation.ROAD_RATE * 100), "flying" if tm < 1.0 else "walking"], 18, Color(0.35, 0.3, 0.25))
+			if tm >= 1.0:
+				_txt("A flying treasure (Wind-Riding Sword: Cloudmist, Wanbao) would halve the journey.", 17, Color(0.35, 0.3, 0.25))
+			_btn("%s there (%s days)" % ["Fly" if tm < 1.0 else "Travel", _days(days)], func(): _travel_to(id))
 	if id != c.location:
 		_btn("Back to %s" % WorldMap.loc(c.location).name, func(): _show_place(c.location))
+
+func _days(d: float) -> String:
+	return ("%d" % roundi(d)) if absf(d - roundf(d)) < 0.05 else "%.1f" % d
 
 func _band_text(band: Array) -> String:
 	var hi := int(band[1])
@@ -221,13 +237,18 @@ func _next_leg() -> void:
 			days = int(e[1])
 	leg_from = map_pos(c.location)
 	leg_to = map_pos(nxt)
-	leg_dur = clampf(0.12 * days, 0.45, 2.4)
+	leg_dur = clampf(0.12 * days * life.travel_mult(), 0.45, 2.4)
 	leg_t = 0.0
 	leg_dest = nxt
 	travelling = true
 	_clear_side()
 	_txt("On the road…", 30)
-	_txt("To %s (%d days)." % [WorldMap.loc(nxt).name, days], 21)
+	_txt("To %s (%s days%s)." % [WorldMap.loc(nxt).name, _days(days * life.travel_mult()), ", flying" if life.travel_mult() < 1.0 else ""], 21)
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not travelling and not events.visible and not char_panel.visible:
+		char_panel.open(life)
+		get_viewport().set_input_as_handled()
 
 func _process(delta: float) -> void:
 	if toast_t > 0.0:

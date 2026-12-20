@@ -167,6 +167,11 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 		hero.max_hp = float(hs.hp); hero.hp = hero.max_hp
 		hero.realm_tier = float(hs.tier)
 		hero.realm_name = String(hs.realm_name)
+		# M1b.1 equipment: robe damage reduction, pendant qi regen, ring crit, anklet speed
+		hero.armor = float(hs.get("dr", 0.0))
+		hero.qi_regen *= 1.0 + float(hs.get("qi_regen", 0.0))
+		hero.speed *= 1.0 + float(hs.get("move", 0.0))
+		hero.gear_crit = float(hs.get("crit", 0.0))
 		var ci: Dictionary = opts.get("combat_items", {})
 		for it in hero.items:
 			it.count = int(ci.get(it.id, 0))
@@ -271,10 +276,10 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 
 ## M1a.1: a cultivator carries real things, and drops exactly those (no random loot rolls).
 const NPC_KIT := {
-	"rogue": {"grade": "spirit", "stones": [15, 35], "items": [["pill_vitality", 1], ["tal_edge", 1]], "herbs": 0},
-	"caster": {"grade": "earth", "stones": [25, 45], "items": [["pill_qi", 2], ["tal_bind", 1]], "herbs": 1},
-	"rival": {"grade": "earth", "stones": [40, 70], "items": [["pill_vitality", 2], ["tal_meteor", 1]], "herbs": 0},
-	"elder": {"grade": "heaven", "stones": [180, 260], "items": [["pill_vitality", 3], ["tal_meteor", 2], ["pill_qi", 2]], "herbs": 3},
+	"rogue": {"grade": "spirit", "stones": [15, 35], "items": [["pill_vitality", 1], ["tal_edge", 1]], "herbs": 0, "gear": [["weapon_mortal", 0.2], ["robe_mortal", 0.15]]},
+	"caster": {"grade": "earth", "stones": [25, 45], "items": [["pill_qi", 2], ["tal_bind", 1]], "herbs": 1, "gear": [["acc_jade", 0.2], ["robe_spirit", 0.1]]},
+	"rival": {"grade": "earth", "stones": [40, 70], "items": [["pill_vitality", 2], ["tal_meteor", 1]], "herbs": 0, "gear": [["weapon_spirit", 0.4]]},
+	"elder": {"grade": "heaven", "stones": [180, 260], "items": [["pill_vitality", 3], ["tal_meteor", 2], ["pill_qi", 2]], "herbs": 3, "gear": [["robe_earth", 0.5], ["acc_tiger_e", 0.5]]},
 }
 func _make_inventory(type: String, d: Dictionary) -> Dictionary:
 	var kit: Dictionary = NPC_KIT.get(type, {"grade": "mortal", "stones": [5, 15], "items": [], "herbs": 0})
@@ -283,7 +288,11 @@ func _make_inventory(type: String, d: Dictionary) -> Dictionary:
 	var art := {"form": form, "grade": grade, "affixes": Affixes.roll(grade, rng), "mastery": 5}
 	art["name"] = Arts.manual_name(form, grade, d.get("element", "fire"))
 	var st: Array = kit.stones
-	return {"manual": art, "stones": rng.randi_range(int(st[0]), int(st[1])), "items": (kit.items as Array).duplicate(true), "herbs": int(kit.herbs)}
+	var gear := []
+	for g in kit.get("gear", []):
+		if rng.randf() < float(g[1]):
+			gear.append(String(g[0]))
+	return {"manual": art, "stones": rng.randi_range(int(st[0]), int(st[1])), "items": (kit.items as Array).duplicate(true), "herbs": int(kit.herbs), "gear": gear}
 
 ## M1a.1 hunting ground: mixed beast packs drawn from the ground's population, its king in the lair.
 ## The life loop uses these; the sandbox keeps the hand-placed Baishou map with human fighters.
@@ -916,7 +925,7 @@ func life_result() -> Dictionary:
 		for it in hero.items:
 			items[it.id] = int(it.count)
 	return {"fight": life_opts.get("fight", ""), "result": result, "kills": kills_by_type.duplicate(),
-		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs, "materials": materials.duplicate(),
+		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs, "materials": materials.duplicate(), "gear": gear_loot.duplicate(),
 		"manuals": hero.manuals.duplicate(true) if hero else [], "combat_items": items,
 		"hp_frac": (hero.hp / hero.max_hp) if hero and hero.max_hp > 0.0 else 0.0, "elapsed": elapsed}
 
@@ -1606,6 +1615,8 @@ func on_death(a: Actor) -> void:
 				_drop(at, {"kind": "item", "icon": "vitality_pill" if String(it[0]).begins_with("pill") else "talisman", "grade": "spirit", "item": it[0]})
 		if int(inv.get("herbs", 0)) > 0:
 			_drop(at, {"kind": "herb", "icon": "spirit_herb", "grade": "spirit", "count": int(inv.herbs)})
+		for gid in inv.get("gear", []):
+			_drop(at, {"kind": "gear", "icon": "gear_" + String(Gear.ITEMS[gid].slot), "grade": String(Gear.ITEMS[gid].grade), "id": gid})
 	else:
 		# beasts: cores and spirit stones (your choice for M1a.1)
 		var bd: Dictionary = BEAST_DROPS.get(type, {"stones": 2, "core": 0.3})
@@ -1614,6 +1625,9 @@ func on_death(a: Actor) -> void:
 		if rng.randf() < float(bd.core):
 			var king: bool = a.kind == "boss"
 			_drop(at, {"kind": "core", "icon": "beast_core", "grade": "earth" if king else "spirit", "name": "%s Core" % a.fname})
+		if a.kind == "boss" and rng.randf() < 0.3:   # M1b.1: kings may drop an earth-grade piece
+			var gid2: String = Gear.EARTH_DROPS[rng.randi_range(0, Gear.EARTH_DROPS.size() - 1)]
+			_drop(at, {"kind": "gear", "icon": "gear_" + String(Gear.ITEMS[gid2].slot), "grade": "earth", "id": gid2})
 		if bd.has("mat") and rng.randf() < float(bd.mat[1]):
 			var mname: String = bd.mat[0]
 			for k in int(bd.mat[2]):
@@ -1706,6 +1720,7 @@ var spirit_stones := 0
 var beast_cores: Array = []
 var spirit_herbs := 0
 var materials := {}
+var gear_loot: Array = []
 
 func _step_loot(dt: float) -> void:
 	var keep: Array = []
@@ -1744,6 +1759,9 @@ func _pick(l: Dictionary) -> void:
 		"core":
 			beast_cores.append(l.name)
 			message.emit("Obtained: %s" % l.name, col)
+		"gear":
+			gear_loot.append(String(l.id))
+			message.emit("Obtained: %s (equipment)" % Gear.item_name(String(l.id), hero.basic_spec.get("form", "sword") if hero else "sword"), col)
 		"material":
 			materials[l.name] = int(materials.get(l.name, 0)) + int(l.count)
 			message.emit("Obtained: %s (material, %d)" % [l.name, materials[l.name]], col)

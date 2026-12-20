@@ -19,6 +19,7 @@ var place_title: Label
 var place_desc: Label
 var place_img: TextureRect
 var events: EventPanel
+var char_panel: CharacterPanel
 # time-lapse
 var lapse_days_left := 0.0
 var lapse_rate := 0.0          # days per second
@@ -141,6 +142,9 @@ func _build() -> void:
 	sc.add_child(dialog_box)
 	events = EventPanel.new()
 	add_child(events)
+	char_panel = CharacterPanel.new()
+	add_child(char_panel)
+	char_panel.changed.connect(_refresh)
 
 func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -178,9 +182,8 @@ func _build_actions() -> void:
 		acts.append(["House of Drifting Lanterns (18+)", func(): _play_event("pleasure_house")])
 	if S.has("inn") or not cave.is_empty():
 		acts.append(["Rest", _open_rest])
-	acts.append_array([["Breakthrough", _open_breakthrough], ["Pills & items", _open_items], ["Combat stats", _open_stats],
-		["Basic art", _open_art], ["Journal", _open_journal], ["World map · travel", _to_map], ["Settings", _open_settings],
-		["Save & return to menu", _to_menu]])
+	acts.append_array([["Breakthrough", _open_breakthrough], ["Character (C)", _open_character], ["Journal", _open_journal],
+		["World map · travel", _to_map], ["Settings", _open_settings], ["Save & return to menu", _to_menu]])
 	for spec in acts:
 		var b := Ui.button(spec[0], spec[1])
 		b.toggle_mode = false
@@ -505,7 +508,9 @@ func _open_breakthrough() -> void:
 		var fails := int(c.flags.get("bt_fails", 0))
 		if fails > 0:
 			_text("Your %d failed attempt%s taught you: +%d%% included." % [fails, "" if fails == 1 else "s", roundi(Cultivation.PITY_STEP * 100.0 * fails)], 20, Color(0.2, 0.4, 0.2))
-		_text("Failure costs 10% of the layer and injures you for 1–3 months (gains halved), but each failure adds +15% to the next try.", 20)
+		if c.foundation >= 0:
+			_text("Your %s Foundation: %+d%% to this chance." % [Cultivation.FOUNDATION[c.foundation], roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100)], 20, Color(0.3, 0.2, 0.45))
+		_text("Failure costs 10% of the layer and injures you for 1–3 months (gains halved), but each failure adds +20% to the next try.", 20)
 		_btn("Attempt (%d%%)" % roundi(ch * 100), func():
 			var res := life.minor_breakthrough()
 			_message("Breakthrough", [res.text]))
@@ -513,6 +518,13 @@ func _open_breakthrough() -> void:
 		var has_pill := int(c.items.get("foundation_pill", 0)) > 0
 		_text("You stand at the peak of Qi Condensation. To build your Foundation you must swallow a Foundation Pill and face the Heavenly Tribulation: three waves of lightning, then your own heart demon.")
 		_text("On %s difficulty a failure %s." % [c.difficulty.capitalize(), {"mortal": "injures you and costs 1–3 years", "cultivator": "severely injures you, costs 3–10 years and may crack your cultivation", "heaven": "can kill you"}[c.difficulty]], 20)
+		# M1b.1: the foundation you would build now, and the heart demon you would face
+		var fc := life.foundation_forecast()
+		var g := Cultivation.foundation_grade(float(fc.score))
+		_text("Your foundation, if built now: %s (quality %d before fate ±10). %s." % [Cultivation.FOUNDATION[g], roundi(float(fc.score)), String(fc.text).capitalize()], 21, Color(0.3, 0.2, 0.45))
+		_text("Better: wait until your bar overfills (up to 150%), steady your Dao heart, take a Foundation-Tempering Pill, break through somewhere with dense qi, and never while injured.", 19, Color(0.35, 0.3, 0.25))
+		var hd := life.heart_demon_mult()
+		_text("Your heart demon will be ×%.2f as strong (Dao heart %.2f%s)." % [hd, c.dao_heart, ", incense lit" if c.flags.get("incense", false) else ""], 21, Color(0.45, 0.1, 0.1) if hd > 1.0 else Color(0.2, 0.35, 0.2))
 		if has_pill:
 			_btn("Swallow the Foundation Pill and face the tribulation", func():
 				get_tree().root.set_meta("combat_opts", life.tribulation_opts())
@@ -522,7 +534,23 @@ func _open_breakthrough() -> void:
 			_text("You have no Foundation Pill. %s" % ("Your sect store sells it for %d stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao %d stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
 	else:
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
+	if c.realm >= 2 and c.foundation >= 0:
+		_text("Your foundation: %s." % Cultivation.FOUNDATION[c.foundation], 21, Color(0.3, 0.2, 0.45))
+		if String(life.cave_here().get("kind", "")) == "own":
+			_btn("Shatter your foundation and rebuild it…", _confirm_shatter)
+		else:
+			_text("Shattering and rebuilding a foundation can only be done in your own cave.", 19, Color(0.35, 0.3, 0.25))
 	_btn("Close", _close_dialog)
+
+func _confirm_shatter() -> void:
+	_open_dialog("Shatter your foundation?")
+	_text("You will fall back to the peak of Qi Condensation with an empty bar, lose a year recovering, and your Dao heart will weaken (−0.05). To rise again you need a new Foundation Pill and the Heavenly Tribulation, and the new foundation's quality is rolled again.", 22)
+	_btn("Shatter it", func():
+		if life.shatter_foundation():
+			_message("Foundation shattered", ["Your foundation breaks like ice in spring. A year later you rise from your cave at the peak of Qi Condensation, emptied, ready to build again."])
+		else:
+			_close_dialog())
+	_btn("No", _open_breakthrough)
 
 # --- items and store
 func _open_items() -> void:
@@ -592,6 +620,29 @@ func _open_store(store := "market") -> void:
 				_refresh()
 				_open_store(store))
 		b2.disabled = c.spirit_stones < p2
+	var gear_list: Array = WorldMap.MARKETS.get(store, {}).get("gear", []) if store != "sect" else []
+	if not gear_list.is_empty():
+		_text("Equipment:", 22)
+		for gid in gear_list:
+			var gp := life.gear_price(gid, store)
+			var own := int(c.gear.get(gid, 0))
+			var gb := _btn("Buy %s — %d stones: %s%s" % [Gear.item_name(gid, c.form), gp, Gear.describe(gid), "  (you own %d)" % own if own > 0 else ""], func():
+				if life.buy_gear(gid, store):
+					life.autosave()
+					_refresh()
+					_open_store(store))
+			gb.disabled = c.spirit_stones < gp
+	if store != "sect" and store != "peddler":
+		for gid in c.gear.keys():
+			var spare := int(c.gear[gid]) - (1 if c.equipped.values().has(gid) else 0)
+			if spare <= 0:
+				continue
+			var sp := int(round(int(Gear.ITEMS[gid].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0))))
+			_btn("Sell spare %s — %d stones" % [Gear.item_name(gid, c.form), sp], func():
+				life.sell_gear(gid, store)
+				life.autosave()
+				_refresh()
+				_open_store(store))
 	if store == "peddler":
 		_text("The peddler charges extra for carrying it all the way out here, and pays less for your materials.", 19, Color(0.35, 0.3, 0.25))
 	elif store != "sect" and life.has_sect_store():
@@ -615,11 +666,27 @@ func _open_rooms() -> void:
 	_btn("Close", _close_dialog)
 
 func _open_tavern() -> void:
+	_open_dialog("Tavern · %s" % life.here().get("name", ""))
+	if c.spirit_stones < 3:
+		_text("You cannot afford even a cup of the cheap wine. The tavern keeper looks through you.", 21)
+		_btn("Leave", _close_dialog)
+		return
+	c.spirit_stones -= 3
+	_text("You buy a jar of wine (3 stones) and listen.", 21, Color(0.35, 0.3, 0.25))
+	var heard := life.tavern_rumours()
+	if heard.is_empty():
+		_text("Nothing you haven't heard already.", 21)
+	for h in heard:
+		_text("· " + String(h), 21)
+	if World.tide_active(life):
+		_text("Everyone talks about the Beast Tide on the Qinghe border.", 20, Color(0.5, 0.25, 0.05))
 	var ev := Director.pick(life, "tavern")
 	if ev != "":
-		_play_event(ev)
-		return
-	_open_journal()
+		_btn("Something catches your attention…", func():
+			_close_dialog()
+			_play_event(ev))
+	_btn("Leave", _close_dialog)
+	life.autosave()
 
 func _open_rest() -> void:
 	_open_dialog("Rest")
@@ -656,8 +723,7 @@ func _open_journal() -> void:
 		_text("Now: the Baishou Beast Tide floods the Qinghe border.", 21, Color(0.5, 0.25, 0.05))
 	_text("Missions", 28)
 	_text("No missions yet. (Sect mission boards and the Wanbao bounty board arrive in M1b.2.)", 20, Color(0.35, 0.3, 0.25))
-	_text("Chronicle", 28)
-	_text(_chronicle(), 20)
+	_text("Your Chronicle is in the character screen (C).", 19, Color(0.35, 0.3, 0.25))
 	_btn("Close", _close_dialog)
 
 ## Your life as a short chronicle: the log's milestones, grouped by year of age.
@@ -710,6 +776,16 @@ func _open_settings() -> void:
 		GameSettings.save()
 		_open_settings())
 	_btn("Close", _close_dialog)
+
+func _open_character(start := "Overview") -> void:
+	if not c.alive:
+		return
+	char_panel.open(life, start)
+
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not events.visible and not dialog.visible:
+		_open_character()
+		get_viewport().set_input_as_handled()
 
 func _to_map() -> void:
 	life.autosave()

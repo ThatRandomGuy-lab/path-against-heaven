@@ -1,4 +1,4 @@
-# M1b.1: systems revisions and UI/HUD polish (draft for your approval)
+# M1b.1: systems revisions and UI/HUD polish (✅ approved 2026-12-20: two builds, numbers as proposed)
 
 From your M1b playtest. Your answers from the question round are marked **(you)**. Where you left a detail open I propose a default, marked *proposed*; change anything at approval.
 

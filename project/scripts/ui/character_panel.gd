@@ -1,0 +1,309 @@
+class_name CharacterPanel
+extends Control
+## M1b.1 character screen (C): Overview · Combat · Equipment · Arts · Items · Companions · Chronicle.
+## Opens over the place hub or the map; `changed` fires when something about you changed (equip, pills, art).
+
+signal changed
+
+const TABS := ["Overview", "Combat", "Equipment", "Arts", "Items", "Companions", "Chronicle"]
+var life: Life
+var c: Cultivator
+var tab := "Overview"
+var tab_row: HBoxContainer
+var box: VBoxContainer
+var title_l: Label
+var portrait: TextureRect
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = false
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(dim)
+	var panel := PanelContainer.new()
+	var sb := Ui.parchment()
+	sb.bg_color.a = 1.0
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.position = Vector2(120, 60)
+	panel.custom_minimum_size = Vector2(1680, 960)
+	panel.size = Vector2(1680, 960)
+	add_child(panel)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 26)
+	panel.add_child(hb)
+	var left := VBoxContainer.new()
+	left.custom_minimum_size = Vector2(380, 0)
+	left.add_theme_constant_override("separation", 10)
+	hb.add_child(left)
+	portrait = TextureRect.new()
+	portrait.custom_minimum_size = Vector2(380, 560)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	left.add_child(portrait)
+	title_l = Ui.label("", 30)
+	title_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title_l.custom_minimum_size = Vector2(380, 0)
+	left.add_child(title_l)
+	var close := Ui.button("Close (C)", close_panel)
+	close.toggle_mode = false
+	close.custom_minimum_size = Vector2(380, 56)
+	left.add_child(close)
+	var right := VBoxContainer.new()
+	right.add_theme_constant_override("separation", 12)
+	right.custom_minimum_size = Vector2(1220, 0)
+	hb.add_child(right)
+	tab_row = HBoxContainer.new()
+	tab_row.add_theme_constant_override("separation", 8)
+	right.add_child(tab_row)
+	for t in TABS:
+		var b := Ui.button(t, func(): _show(t))
+		b.custom_minimum_size = Vector2(166, 52)
+		tab_row.add_child(b)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(1220, 820)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	right.add_child(sc)
+	box = VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	box.custom_minimum_size = Vector2(1190, 0)
+	sc.add_child(box)
+
+func open(l: Life, start_tab := "Overview") -> void:
+	life = l
+	c = l.c
+	var pp := "res://art/ui/portrait_hero.png"
+	portrait.texture = load(pp) if ResourceLoader.exists(pp) else load("res://art/frames/hero_sword/idle_00.png") if ResourceLoader.exists("res://art/frames/hero_sword/idle_00.png") else null
+	visible = true
+	_show(start_tab)
+
+func close_panel() -> void:
+	visible = false
+	changed.emit()
+
+func _unhandled_input(e: InputEvent) -> void:
+	if visible and e is InputEventKey and e.pressed and not e.echo and (e.keycode == KEY_C or e.keycode == KEY_ESCAPE):
+		close_panel()
+		get_viewport().set_input_as_handled()
+
+# ---------------------------------------------------------------- helpers
+func _clear() -> void:
+	for ch in box.get_children():
+		ch.queue_free()
+
+func _h(t: String) -> void:
+	box.add_child(Ui.label(t, 28, Color(0.35, 0.12, 0.08)))
+
+func _t(t: String, size := 21, col := Color(0.15, 0.1, 0.08)) -> Label:
+	var l := Ui.label(t, size, col)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(1180, 0)
+	box.add_child(l)
+	return l
+
+func _b(t: String, cb: Callable, parent: Node = null) -> Button:
+	var b := Ui.button(t, cb)
+	b.toggle_mode = false
+	b.custom_minimum_size = Vector2(0, 50)
+	b.add_theme_font_size_override("font_size", 19)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	(parent if parent else box).add_child(b)
+	return b
+
+func _row() -> HBoxContainer:
+	var r := HBoxContainer.new()
+	r.add_theme_constant_override("separation", 12)
+	box.add_child(r)
+	return r
+
+func _show(t: String) -> void:
+	tab = t
+	for b in tab_row.get_children():
+		(b as Button).set_pressed_no_signal(b.text == t)
+	title_l.text = "%s\n%s%s" % [c.name, c.label(), ("\n%s Foundation" % Cultivation.FOUNDATION[c.foundation]) if c.foundation >= 0 else ""]
+	_clear()
+	match t:
+		"Overview": _overview()
+		"Combat": _combat()
+		"Equipment": _equipment()
+		"Arts": _arts()
+		"Items": _items()
+		"Companions": _companions()
+		"Chronicle": _chronicle()
+
+# ---------------------------------------------------------------- tabs
+func _overview() -> void:
+	var o: Dictionary = Cultivation.ORIGINS[c.origin]
+	_h("%s · %s" % [o.name, "male" if c.gender == "male" else "female"])
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size = Vector2(1100, 30)
+	bar.max_value = 1.0
+	bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
+	bar.show_percentage = false
+	box.add_child(bar)
+	_t("%s · cultivation %d / %d%s" % [c.label(), roundi(c.base), roundi(c.needed()), "  · READY to break through" if c.bar_full() else ""])
+	if c.foundation >= 0:
+		var g := c.foundation
+		_t("%s Foundation (quality %d): power and HP ×%.2f · cultivation ×%.2f · breakthroughs %+d%% · lifespan ×%.2f" % [
+			Cultivation.FOUNDATION[g], roundi(c.foundation_score), Cultivation.FOUNDATION_POWER[g], Cultivation.FOUNDATION_SPEED[g],
+			roundi(Cultivation.FOUNDATION_BT[g] * 100), Cultivation.FOUNDATION_LIFE[g]], 21, Color(0.3, 0.2, 0.45))
+	elif c.realm == 1:
+		var fc := life.foundation_forecast()
+		_t("If you built your Foundation now: %s (quality %d before fate: %s)." % [Cultivation.FOUNDATION[Cultivation.foundation_grade(fc.score)], roundi(fc.score), fc.text], 20, Color(0.3, 0.2, 0.45))
+	_t("Root: %s" % Cultivation.root_name(c.root))
+	_t("Age %.1f of %d (%d years left)%s" % [c.age_years(), roundi(c.lifespan()), floori(c.years_left()), " · declining with age" if c.declining() else ""])
+	_t("Dao heart %.2f (%s) · heart demon at your next major breakthrough ×%.2f" % [c.dao_heart, "steady" if c.dao_heart >= 1.0 else "unsettled", life.heart_demon_mult()])
+	if c.fortune > 0:
+		_t("Heaven seems to smile on you.", 20, Color(0.45, 0.35, 0.1))
+	if c.injury_days > 0.0:
+		_t("Injured: %d days left (gains halved)." % ceili(c.injury_days), 21, Color(0.55, 0.1, 0.05))
+	_t("Seclusion here: qi %.1f · %.2f base/day" % [life.density, Cultivation.gain_per_day(c, life.density)])
+	_t("Spirit stones: %d" % c.spirit_stones)
+	_t("At %s, %s." % [WorldMap.loc(c.location).name, WorldMap.region_name(c.location)])
+	var caves := []
+	for id in c.caves:
+		var cv: Dictionary = c.caves[id]
+		if String(cv.kind) == "rent" and c.day > float(cv.until):
+			continue
+		caves.append("%s (qi %.1f%s)" % [WorldMap.loc(id).name, float(cv.qi), ", rented" if String(cv.kind) == "rent" else ""])
+	_t("Your caves: " + ", ".join(caves))
+
+func _combat() -> void:
+	var fo := life.fight_opts("hunt")
+	var hs: Dictionary = fo.hero_stats
+	var spec := Arts.basic_spec(c.form, c.element(), {"affixes": [], "mastery": 5}, float(hs.power))
+	var gt := Gear.totals(c.equipped)
+	var el: Dictionary = Arts.ELEMENTS[c.element()]
+	_h("In battle")
+	_t("HP %d · Power ×%.2f · Realm tier %.2f" % [roundi(float(hs.hp)), float(hs.power), float(hs.tier)])
+	var parts := []
+	if c.foundation >= 0: parts.append("%s Foundation ×%.2f" % [Cultivation.FOUNDATION[c.foundation], Cultivation.FOUNDATION_POWER[c.foundation]])
+	if float(gt.power) > 0.0: parts.append("weapon +%d%% power" % roundi(float(gt.power) * 100))
+	if float(gt.hp) > 0.0: parts.append("robe +%d%% HP" % roundi(float(gt.hp) * 100))
+	if c.injury_days > 0.0: parts.append("injured −15% power")
+	if c.declining(): parts.append("old age −10%")
+	if not parts.is_empty():
+		_t("From: " + ", ".join(parts), 19, Color(0.35, 0.3, 0.25))
+	_t("Qi 100 (+%.1f/s) · damage taken −%d%% · crit %d%% · movement %d" % [7.0 * (1.0 + float(gt.qi_regen)), roundi(float(gt.dr) * 100), roundi(float(gt.crit) * 100), roundi(330.0 * (1.0 + float(gt.move)))])
+	_t("Basic art: %s · %s — %d damage per hit, %.1f hits/s, range ≈ %d, %d projectile(s)." % [Arts.FORMS[c.form].name, el.name,
+		roundi(float(spec.dmg)), 1.0 / float(spec.interval), roundi(float(spec.speed) * float(spec.life)), int(spec.count)])
+	var fx := []
+	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal"]:
+		if el.has(k): fx.append(k.replace("_", " "))
+	_t("Element %s on hit: %s." % [el.name, ", ".join(fx) if fx.size() > 0 else "none (pure qi)"])
+	_t("Dash stamina 3 (+0.9/s). Your shots hit harder against lower realms and weaker against higher ones.", 19, Color(0.35, 0.3, 0.25))
+
+func _equipment() -> void:
+	_h("Equipped")
+	for slot in Gear.SLOTS:
+		var id := String(c.equipped.get(slot, ""))
+		var r := _row()
+		var l := Ui.label("%s: %s" % [Gear.SLOT_NAME[slot], ("%s — %s" % [Gear.item_name(id, c.form), Gear.describe(id)]) if id != "" else "(empty)"], 21)
+		l.custom_minimum_size = Vector2(940, 0)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		r.add_child(l)
+		if id != "":
+			var b := _b("Unequip", func():
+				life.unequip(slot)
+				life.autosave()
+				_show("Equipment"), r)
+			b.custom_minimum_size = Vector2(200, 46)
+	if float(Gear.totals(c.equipped).travel) < 1.0:
+		_t("Flying: travel takes ×%.2f the days." % float(Gear.totals(c.equipped).travel), 20, Color(0.2, 0.35, 0.5))
+	_h("Your gear")
+	if c.gear.is_empty():
+		_t("You own no equipment yet. Town markets sell mortal and spirit gear; cultivators and beast kings drop it.", 20)
+	for id in c.gear:
+		var n := int(c.gear[id])
+		var worn: bool = c.equipped.values().has(id)
+		var it: Dictionary = Gear.ITEMS[id]
+		var b2 := _b("%s%s — %s · %s grade · %s%s" % [Gear.item_name(id, c.form), " ×%d" % n if n > 1 else "", Gear.SLOT_NAME[it.slot], String(it.grade).capitalize(),
+			Gear.describe(id), "   (worn)" if worn else "   → equip"], func():
+			life.equip(id)
+			life.autosave()
+			_show("Equipment"))
+		b2.disabled = worn
+
+func _arts() -> void:
+	_h("Manuals")
+	for m in c.manuals:
+		var aff := Affixes.describe(m.get("affixes", []), int(m.get("mastery", 5))) if m.has("affixes") else ""
+		_t("%s — %s form, %s grade%s" % [m.get("name", "Manual"), Arts.FORMS[m.form].name, String(m.get("grade", "mortal")).capitalize(),
+			("\n    " + aff) if aff != "" else ""], 20)
+	_h("Basic art (your normal attack)")
+	var forms := []
+	for m in c.manuals:
+		if not String(m.form) in forms:
+			forms.append(String(m.form))
+	for f in forms:
+		var b := _b("%s%s" % [Arts.FORMS[f].name, "  (current)" if f == c.form else ""], func():
+			c.form = f
+			life.autosave()
+			_show("Arts"))
+		b.disabled = f == c.form
+	_t("The full arts collection, mastery and loadouts arrive in a later block.", 19, Color(0.35, 0.3, 0.25))
+
+func _items() -> void:
+	_h("Pills and items")
+	var any := false
+	for id in Cultivation.HUB_ITEMS:
+		var n := int(c.items.get(id, 0))
+		if n <= 0:
+			continue
+		any = true
+		var it: Dictionary = Cultivation.HUB_ITEMS[id]
+		if id == "foundation_pill":
+			_t("%s ×%d — swallowed at the tribulation." % [it.name, n])
+			continue
+		_b("Use %s (×%d): %s" % [it.name, n, it.desc], func():
+			var msg := life.use_item(id)
+			life.autosave()
+			_show("Items")
+			_t(msg, 21, Color(0.2, 0.35, 0.2)))
+	if not any:
+		_t("No pills. Markets in towns sell them.", 20)
+	var active := []
+	if c.flags.get("layer_pill", false): active.append("Layer-Crossing Pill (+15% next breakthrough)")
+	if c.flags.get("tempering", false): active.append("Foundation-Tempering Pill (+15 foundation quality)")
+	if c.flags.get("incense", false): active.append("Heart-Calming Incense (heart demon −15%)")
+	if not active.is_empty():
+		_t("Active: " + ", ".join(active), 20, Color(0.2, 0.35, 0.2))
+	_h("Carried into battle (quick slots 1–5)")
+	var quick := []
+	for id in c.combat_items:
+		if int(c.combat_items[id]) > 0:
+			var nm := String(id)
+			for it in Arts.ITEMS:
+				if it.id == id:
+					nm = it.name
+			quick.append("%s ×%d" % [nm, int(c.combat_items[id])])
+	_t(", ".join(quick) if not quick.is_empty() else "Nothing.")
+	_h("Beast materials")
+	var mats := []
+	for m in c.materials:
+		mats.append("%s ×%d" % [m, int(c.materials[m])])
+	_t(", ".join(mats) + " (sell at a market)" if not mats.is_empty() else "None.")
+
+func _companions() -> void:
+	_h("Companions")
+	_t("You travel alone. Companions will join you through events, bonds and sect life in a later block; they will appear here with their realm, mood and gear.", 21)
+
+func _chronicle() -> void:
+	_h("Chronicle")
+	if c.chronicle.is_empty():
+		_t("Your story has only begun.")
+		return
+	var last := -1
+	for e in c.chronicle:
+		var age := floori((float(e[0]) - c.birth_day) / Cultivation.DAYS_PER_YEAR)
+		if age != last:
+			_t("In your %d%s year" % [age, _ord(age)], 22, Color(0.35, 0.12, 0.08))
+			last = age
+		_t("    %s" % e[1], 20)
+
+func _ord(n: int) -> String:
+	if n % 100 in [11, 12, 13]:
+		return "th"
+	return {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
