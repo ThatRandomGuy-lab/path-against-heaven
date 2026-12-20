@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~50% (M0f complete: painted loot + all 70 painted projectile paths; awaiting your playtest)
+**Last updated:** 2026-12-19 · **Overall:** ~50% (M0f approved ("combat looks good"); M0g animation pass designed, awaiting approval; then M1)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -68,7 +68,10 @@
 
 - 2026-12-19: M0f done: painted loot icons (10) and all 70 painted projectile paths (6 forms × 9 elements, 6 form-only, 10 spells) in the Anima glowing-weapon style; 710 Buzz this pass, 863 project total. `DESIGN/M0f-report.md`.
 
+- 2026-12-20: M0f playtest: combat approved for now; characters look stiff when attacking/casting. Next-phase decisions: M0g animation pass first (rig v2 with hands/elbows, held weapons, hair+sash+apron springs, hip twist; smooth and flowing style; 3-hit chain per form; technique animations per type; idle/run/hurt/death/dash/ward/flee; hit-stop, screen shake with toggle, swing arcs, afterimages+dust; GIF previews; beasts later). Then M1 with the cultivation life loop first, delivered as playable sub-builds, with greybox character creation for all 3 origins. Draft: `DESIGN/06d-animation-m0g.md`.
+
 ## Open questions
+- M0g design (`DESIGN/06d-animation-m0g.md`) awaiting approval.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status

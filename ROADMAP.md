@@ -23,9 +23,11 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | M0b–M0c | Top-down ToI combat, duel layout, companions, auto-battle | ✅ |
 | M0d | Aimed attacks only, invited allies, clean ground, window/menu | ✅ |
 | M0e | Dissolving bodies, readable text, projectile per form × element, solid props | ✅ |
-| M0f | Painted loot icons + 70 painted projectile paths (Anima), pure-qi path | ✅ awaiting playtest (`DESIGN/M0f-report.md`) |
-| Next | Character art round (hero, rival, elder, wolves; enemy attack sprites) | ⬜ question round first |
-| Then | M1 core systems (after the combat prototype is approved) | ⬜ |
+| M0f | Painted loot icons + 70 painted projectile paths (Anima), pure-qi path | ✅ approved ("combat looks good for now") |
+| M0g | Animation pass: rig v2, flowing keyframed motion, 3-hit chains, technique animations, impact feedback (`DESIGN/06d-animation-m0g.md`) | 📝 design awaiting approval |
+| M1a | Cultivation life loop + greybox character creation (3 origins) | ⬜ question round after M0g |
+| M1b+ | Remaining M1 core systems in playable sub-builds | ⬜ |
+| M2 | Character art round (hero, rival, elder, cast; beasts + enemy attack sprites) cut to rig v2 | ⬜ |
 
 ## Ideas / Backlog
 - Android port (set aside 2026-12-19; Godot export + touch pad from M0 kept in git history)
