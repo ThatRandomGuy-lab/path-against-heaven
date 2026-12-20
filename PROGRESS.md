@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-20 · **Overall:** ~66% (M1b.1 built: systems + painted UI/HUD polish; awaiting your playtest; then M1b.2)
+**Last updated:** 2026-12-20 · **Overall:** ~61% (M1b.1 playtested. M1b.2 grew: cultivator identity merged in, 3 builds; design awaiting your approval. The % fell because scope grew, not because work was lost.)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -99,8 +99,10 @@
 
 - 2026-12-20: M1b.1b built (`DESIGN/M1b1-report.md`): painted UI theme (paper panels in lacquered-wood frames, wood buttons, EB Garamond + brush headings), title + creation art, new hub layout (portrait card, big backdrop, grouped seal tiles), item icons on all item buttons, framed event art, map legend, settings in the pause menu; combat HUD rework (portrait, painted skill icons with cooldown sweeps, minimap, battle log, target frame, bars + realm badges over every foe, styled Auto button). Icon pilot chose Anima for skills. 391 Buzz (cap 1,000). Wind Anklets became Feather Charms (art kept producing feet).
 
+- 2026-12-20: M1b.1 playtest (8 notes): demonic and every origin use normal five-element roots; mutated roots (Lightning, Ice, Wind, Dark, Light, Poison, Space, Time + Magma, Gravity, Illusion, Chaos from research) by parent-element fusion; 14 physiques + 10 bones with passives and 3 awakenings; Extended 9 attributes (Comprehension, Body, Divine Sense, Dao Heart, Fortune, Charm, Soul, Qi Control, Vitality) shown as numbers + grade words; demonic methods (devour, blood sacrifice, root/bone plunder, body seizing) open to any origin, costs karma + impurity + attention + bounty hunters, no dark gate; 11-slot drag-and-drop paper doll; slider contrast and auto-battle seek bugs. Merged into M1b.2 (3 builds 2a/2b/2c, ≤2,500 Buzz, separate rerolls 3/2/2, new game required). Design: `DESIGN/13-m1b2-identity-world.md`.
+
 ## Open questions
-- M1b.1 playtest feedback (then M1b.2: ruins, missions/bounties, Xuesha raids, ~10 events).
+- Approve `DESIGN/13-m1b2-identity-world.md` (M1b.2: identity systems + world content, 3 builds). Flagged: Illusion root needs Fire as a third parent (Wind already uses Water + Wood).
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -223,3 +225,10 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | p.10 Hub/map/events/dialogs/menus/creation reskin | ✅ | `residence.gd`, `world_map.gd`, `event_panel.gd`, `boot.gd`, `create.gd`, `pause_menu.gd` |
 | p.11 Icon art (22 skills/forms, 26 items/gear) | ✅ | `project/art/icons/`, `project/art/items/`, `tools/skill_icons.py`, `tools/icons/m1b1.json` |
 | p.12 Tests, builds, report | ✅ | 12 suites pass; `builds/path-against-heaven-m1b1-*`; `DESIGN/M1b1-report.md` |
+
+## M1b.2 status (identity + world content) · design awaiting approval
+| Task | Status | Result |
+|---|---|---|
+| 2a: a.1–a.12 save v5, roots + mutations, 9 new elements, physiques/bones + skills + auras, attributes, training, creation ceremony, character screen + inspection, bug fixes 6–7, art, balance | ⬜ | |
+| 2b: b.1–b.7 11-slot paper doll + artifacts, Spoils panel, demonic arts and methods, karma/impurity/infamy, bounty hunters, art | ⬜ | |
+| 2c: c.1–c.7 ruins, mission boards, bounty board, Xuesha raids, stat-gated events, art | ⬜ | |

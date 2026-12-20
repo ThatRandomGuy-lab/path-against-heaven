@@ -29,12 +29,16 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | M1a.1 | Playtest revisions: Hunt with 5 hunting grounds + kings, 4 new beasts on cut-out rigs, materials, market/sect store, loot magnet, combat stats, seclusion slider, passive cultivation (`DESIGN/M1a1-report.md`) | ✅ playtested ("all feel right") |
 | M1a.2 | Breakthrough pity, easier + shorter hunts | ✅ built (included in M1b) |
 | M1b | Painted world map (starter five regions), click-to-travel, locations with qi density, caves + seclude anywhere, town markets, Ink event player + director + journal, travel ambushes, Beast Tide world event, 18+ toggle + guard + 2 test scenes, 16 illustrated events (`DESIGN/11-m1b-world-map-events.md`, `DESIGN/M1b-report.md`) | ✅ playtested |
-| M1b.1 | Foundation quality, heart demon by Dao heart + items, flying treasures, basic equipment, character screen, tavern/Chronicle, full UI/HUD polish (`DESIGN/12-m1b1-polish.md`, `DESIGN/M1b1-report.md`) | ✅ built, awaiting playtest |
-| M1b.2 | Ruins (event chain + fights), sect missions + Wanbao bounties, Xuesha raids, ~10 illustrated events | ⬜ after M1b.1 |
+| M1b.1 | Foundation quality, heart demon by Dao heart + items, flying treasures, basic equipment, character screen, tavern/Chronicle, full UI/HUD polish (`DESIGN/12-m1b1-polish.md`, `DESIGN/M1b1-report.md`) | ✅ playtested (8 notes → M1b.2) |
+| M1b.2 | **Cultivator identity + world content** (`DESIGN/13-m1b2-identity-world.md`), three builds: **2a** five-element roots with per-element purity, 12 mutated roots, 14 physiques + 10 bones (3 awakenings, skills, auras), 9 attributes, training, root-testing ceremony, inspection, bug fixes · **2b** 11-slot paper doll + artifacts, demonic methods (devour, sacrifice, plunder, body seizing), karma/impurity/infamy, bounty hunters · **2c** ruins, mission boards, bounty board, Xuesha raids, ~16 events, stat-gated options | ⏳ design awaiting approval |
 | M1c+ | Remaining M1 core systems (arts collection/loadouts, treasures, crafts, market, NPC tiers, karma/fortune, legacy, settings) in playable sub-builds | ⬜ |
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
 
 ## Ideas / Backlog
+- Special eyes as a third talent slot (e.g. double pupils), after physiques/bones settle
+- Voluntary body seizing at Nascent Soul (the death escape comes in M1b.2b)
+- The black seed mutating the mortal's root (story beat; the only road to Chaos for the mortal)
+- Rebindable keys for the new V/B/Z/C skills
 - Android port (set aside 2026-12-19; Godot export + touch pad from M0 kept in git history)
 - Gamepad support
 - Character LoRAs if tag consistency drifts; AI-generated music
