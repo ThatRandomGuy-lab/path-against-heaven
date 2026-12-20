@@ -992,7 +992,8 @@ func hero_stats() -> Dictionary:
 		pw *= 1.0 + minf(0.25, c.heaven_attention / 1000.0)
 	pw *= 1.0 + 0.004 * Attributes.d(c.attr("body" if physical else "qi_control"))
 	var erosion := float(c.doom.get("erosion", 0.0)) if String(c.physique.get("id", "")) == "calamity_poison" else 0.0
-	var hp := (1.0 + 0.01 * Attributes.d(c.attr("body")) + float(m.get("hp", 0.0))) * (1.0 - erosion)
+	var fb := Forging.combat_bonus(c)   # M1b.2b: body forging
+	var hp := (1.0 + 0.01 * Attributes.d(c.attr("body")) + float(m.get("hp", 0.0)) + float(fb.hp)) * (1.0 - erosion)
 	var qc := Attributes.d(c.attr("qi_control"))
 	var ds := c.attr("divine_sense")
 	var swords := 3
@@ -1004,7 +1005,7 @@ func hero_stats() -> Dictionary:
 	if int(c.physique.get("stage", 0)) >= 1:
 		aura = Talents.data("physique", String(c.physique.id)).get("col", aura)
 	return {"name": c.name, "power": maxf(0.3, pw), "hp": maxf(0.3, hp),
-		"dr": clampf(0.002 * Attributes.d(c.attr("body")), -0.1, 0.3) + float(m.get("dr", 0.0)),
+		"dr": clampf(0.002 * Attributes.d(c.attr("body")), -0.1, 0.3) + float(m.get("dr", 0.0)) + float(fb.dr),
 		"qi_regen": 0.01 * qc + float(m.get("qi_regen", 0.0)),
 		"crit": maxf(0.0, 0.001 * qc + 0.0005 * Attributes.d(c.fortune) + float(m.get("crit", 0.0)) + (0.05 if Talents.cycle_combos(c.root).has("earth_metal") else 0.0)),
 		"crit_dmg": 0.8 + float(m.get("crit_dmg", 0.0)),
@@ -1014,7 +1015,7 @@ func hero_stats() -> Dictionary:
 		"cd_mult": clampf(1.0 - 0.003 * qc, 0.8, 1.1),
 		"ds_max": clampf(1.0 + 0.02 * Attributes.d(ds), 0.6, 3.0),
 		"soul": (1.0 + 0.02 * Attributes.d(c.attr("soul")) + float(m.get("soul_atk", 0.0))) * (1.5 if String(c.physique.get("id", "")) == "ethereal" else 1.0),
-		"regen": float(m.get("regen", 0.0)) + 0.0002 * maxf(0.0, Attributes.d(c.attr("vitality"))),
+		"regen": float(m.get("regen", 0.0)) + 0.0002 * maxf(0.0, Attributes.d(c.attr("vitality"))) + float(fb.regen),
 		"combos": Talents.cycle_combos(c.root), "clash": Talents.clashes(c.root),
 		"resist": Talents.root_set(c.root), "weak": [_overcomer(String(Talents.best(c.root)[0]))],
 		"swords": swords, "skills": sk, "aura": aura, "supreme": String(c.bone.get("variant", "palm")),

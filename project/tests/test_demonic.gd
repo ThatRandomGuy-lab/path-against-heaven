@@ -108,5 +108,71 @@ func _initialize() -> void:
 	lb.c.bone = {}
 	lb.c.physique = {}
 	check(not Director.cond_ok(lb, "rare_talent()"), "nothing rare, no bone digger")
+	# --- body forging (DESIGN/13 §13.3) ---
+	var flg := mk("genius", 21)
+	flg.c.physique = {}
+	flg.c.bone = {}
+	flg.c.location = "qingxu_sect"
+	check(Forging.stage(flg.c) == 0 and Forging.blocker(flg).contains("beast-blood bath"), "forging starts at stage 0 and asks for the right bath")
+	flg.c.location = "hunters_camp"
+	check(Forging.blocker(flg).contains("Spirit Wolf Pelt"), "forging needs beast materials")
+	flg.c.materials["Spirit Wolf Pelt"] = 3
+	flg.c.items["tempering_herbs"] = 1
+	for k in ["body", "dao_heart", "vitality"]:
+		flg.c.attrs[k] = 40.0
+	var g_hp0: float = flg.hero_stats().hp
+	var g_b0 := flg.c.attr("body")
+	check(Forging.blocker(flg) == "" and Forging.chance(flg.c, Forging.next_stage(flg.c)) >= 0.9, "with materials, herbs and a strong body the Skin stage is likely")
+	var g_msg := Forging.attempt(flg)
+	check(Forging.stage(flg.c) == 1 and flg.c.attr("body") > g_b0 and not flg.c.materials.has("Spirit Wolf Pelt") and int(flg.c.items.get("tempering_herbs", 0)) == 0, "a passed stage adds Body and spends the materials (%s)" % g_msg)
+	check(flg.hero_stats().hp > g_hp0, "forging raises combat HP")
+	# failure: weak body, spent materials, injury
+	var flw := mk("mortal", 22)
+	flw.c.physique = {}
+	flw.c.location = "hunters_camp"
+	flw.c.materials["Spirit Wolf Pelt"] = 3
+	flw.c.items["tempering_herbs"] = 1
+	for k in ["body", "dao_heart", "vitality"]:
+		flw.c.attrs[k] = 5.0
+	Forging.attempt(flw)
+	check(Forging.stage(flw.c) == 0 and flw.c.injury_days >= 20.0 and not flw.c.materials.has("Spirit Wolf Pelt"), "a failed stage spends the materials and injures")
+	# Vajra Body: half cost, never injured
+	var flv := mk("genius", 23)
+	flv.c.physique = {"id": "vajra", "stage": 0, "hidden": false}
+	flv.c.location = "hunters_camp"
+	var g_cost := Forging.cost(flv.c, Forging.STAGES[0])
+	check(int(g_cost["Spirit Wolf Pelt"]) == 2 and int(g_cost["Tempering Bath Herbs"]) == 1, "the Vajra Body forges at half cost")
+	flv.c.materials["Spirit Wolf Pelt"] = 2
+	flv.c.items["tempering_herbs"] = 1
+	for k in ["body", "dao_heart", "vitality"]:
+		flv.c.attrs[k] = 5.0
+	flv.c.injury_days = 0.0
+	Forging.attempt(flv)
+	check(Forging.stage(flv.c) == 0 and flv.c.injury_days == 0.0, "a Vajra Body is never injured by a failed stage")
+	# realm gate and the Golden Skeleton
+	flg.c.flags["forge_stage"] = 3
+	flg.c.location = "thundercloud_cliffs"
+	flg.c.materials["Iron Tusk"] = 4
+	flg.c.materials["Spirit Ape Hide"] = 4
+	flg.c.items["tempering_herbs"] = 3
+	check(Forging.blocker(flg).contains("Foundation"), "the Bone stage needs Foundation Establishment")
+	flg.c.realm = 2
+	flg.c.layer = 1
+	for k in ["body", "dao_heart", "vitality"]:
+		flg.c.attrs[k] = 60.0
+	Forging.attempt(flg)
+	check(Forging.stage(flg.c) == 4 and String(flg.c.bone.get("id", "")) == "golden_skeleton", "the Bone stage grows a Golden Skeleton when you had no bone")
+	# Golden Blood masters Burning Blood
+	flg.c.flags["forge_stage"] = 5
+	flg.c.physique = {"id": "burning_blood", "stage": 1, "hidden": false}
+	flg.c.location = "qingxu_sect"
+	flg.c.materials["Thunder Feather"] = 4
+	flg.c.materials["Venom Sac"] = 2
+	flg.c.items["tempering_herbs"] = 4
+	Forging.attempt(flg)
+	check(Forging.stage(flg.c) == 6 and String(flg.c.physique.id) == "golden_crow_blood", "Golden Blood masters the Burning Blood curse")
+	var g_fb := Forging.combat_bonus(flg.c)
+	check(float(g_fb.dr) >= 0.05 and float(g_fb.regen) >= 0.002, "forged stages add damage reduction and regeneration")
+	check(not Talents.choices("bone").has("golden_skeleton") and Talents.FUNCTIONS.has("divine_body"), "forged talents are never rolled or chosen, and have function text")
 	print("RESULT ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(1 if fails > 0 else 0)

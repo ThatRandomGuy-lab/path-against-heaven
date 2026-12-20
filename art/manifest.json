@@ -5722,5 +5722,2983 @@
     "seed": null
    }
   ]
+ },
+ "FXM-combo_sword_magma": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220203758637-aglk",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91301,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing molten orange-red like lava, black cooling crust cracks with bright magma showing through, a few glowing embers, a thin faint smoky trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_sword_magma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_magma": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220203818929-s0jm",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91302,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing molten orange-red like lava, black cooling crust cracks with bright magma showing through, a few glowing embers, a thin faint smoky trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_saber_magma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_magma": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220203845299-apod",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91303,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing molten orange-red like lava, black cooling crust cracks with bright magma showing through, a few glowing embers, a thin faint smoky trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_spear_magma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_magma": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220203902242-o93l",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91304,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing molten orange-red like lava, black cooling crust cracks with bright magma showing through, a few glowing embers, a thin faint smoky trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_fist_magma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_magma": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220203926049-6o96",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91305,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing molten orange-red like lava, black cooling crust cracks with bright magma showing through, a few glowing embers, a thin faint smoky trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_palm_magma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_magma": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220203934343-dq8w",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91306,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing molten orange-red like lava, black cooling crust cracks with bright magma showing through, a few glowing embers, a thin faint smoky trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_finger_magma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_magma": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220203952884-nr70",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91307,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, magma magic, a single molten lava rock projectile, black crust cracked with glowing orange magma, embers streaming behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_spell_magma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_sword_illusion": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220204010410-7ra3",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91308,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade shimmering soft lilac and pearl, two faint translucent mirror-image copies drifting beside it, a thin faint iridescent mist trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_sword_illusion_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_illusion": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220204036390-wg0w",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91309,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade shimmering soft lilac and pearl, two faint translucent mirror-image copies drifting beside it, a thin faint iridescent mist trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_saber_illusion_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_illusion": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220204055491-s3az",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91310,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead shimmering soft lilac and pearl, two faint translucent mirror-image copies drifting beside it, a thin faint iridescent mist trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_spear_illusion_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_illusion": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220204114999-u487",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91311,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, shimmering soft lilac and pearl, two faint translucent mirror-image copies drifting beside it, a thin faint iridescent mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_fist_illusion_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_illusion": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220204133212-rlcv",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91312,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, shimmering soft lilac and pearl, two faint translucent mirror-image copies drifting beside it, a thin faint iridescent mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_palm_illusion_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_illusion": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220204159984-4ccd",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91313,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, shimmering soft lilac and pearl, two faint translucent mirror-image copies drifting beside it, a thin faint iridescent mist trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_finger_illusion_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_illusion": {
+  "batch": "batch5a_fx_pilot",
+  "workflow": "1744820-20261220204207995-e578",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91314,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, illusion magic, a single shimmering lilac crescent of mist with two faint mirror copies, iridescent sparkles. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5a_fx_pilot/FXM-combo_spell_illusion_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_sword_poison": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204401889-e5e1",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91301,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing toxic acid green, a few dripping green venom drops and a faint sickly green haze along it, a thin faint green trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_sword_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_poison": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204419842-2d1a",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91302,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing toxic acid green, a few dripping green venom drops and a faint sickly green haze along it, a thin faint green trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_saber_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_poison": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204445109-grw0",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91303,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing toxic acid green, a few dripping green venom drops and a faint sickly green haze along it, a thin faint green trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spear_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_poison": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204500561-aaq7",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91304,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing toxic acid green, a few dripping green venom drops and a faint sickly green haze along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_fist_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_poison": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204507714-o8nx",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91305,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing toxic acid green, a few dripping green venom drops and a faint sickly green haze along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_palm_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_poison": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204514324-zye9",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91306,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing toxic acid green, a few dripping green venom drops and a faint sickly green haze along it, a thin faint green trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_finger_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CE-stone": {
+  "batch": "batch5d_ceremony",
+  "workflow": "1744820-20261220204538704-daku",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 95001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, front view of the flat face of an ancient root-testing stone slab, dark grey-black polished spirit stone with faint silver veins, a thin carved bronze border around the edge, empty smooth centre, flat even lighting, seen straight on, chinese xianxia",
+  "images": [
+   {
+    "path": "art/raw/batch5d_ceremony/CE-stone_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch5d_ceremony/CE-stone_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_poison": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204541372-2i0b",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91307,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, poison magic, a single orb of swirling toxic green venom, bubbling, a short dripping green tail behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spell_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CE-tablet": {
+  "batch": "batch5d_ceremony",
+  "workflow": "1744820-20261220204552988-bw5k",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 95002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, front view of the flat face of a vertical ancestral fate tablet, dark red-brown lacquered wood, a carved gold cloud-pattern border, a smooth empty centre panel, flat even lighting, seen straight on, chinese xianxia",
+  "images": [
+   {
+    "path": "art/raw/batch5d_ceremony/CE-tablet_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch5d_ceremony/CE-tablet_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_sword_gravity": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204606184-vbr0",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91308,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade wrapped in a dark violet distortion, a faint warped ring of bent light around it, tiny dust motes pulled inward, a thin faint purple trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_sword_gravity_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CE-tablet2": {
+  "batch": "batch5e_tablet",
+  "workflow": "1744820-20261220204624235-1r0h",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 95102,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, front view of a plain vertical wooden plaque, dark red-brown lacquered wood with fine grain, a thin carved gold cloud-pattern border, a large plain empty flat centre panel with nothing on it, flat even lighting, seen straight on",
+  "images": [
+   {
+    "path": "art/raw/batch5e_tablet/CE-tablet2_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch5e_tablet/CE-tablet2_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_gravity": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204623892-p87x",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91309,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade wrapped in a dark violet distortion, a faint warped ring of bent light around it, tiny dust motes pulled inward, a thin faint purple trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_saber_gravity_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_gravity": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204641462-t8qx",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91310,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead wrapped in a dark violet distortion, a faint warped ring of bent light around it, tiny dust motes pulled inward, a thin faint purple trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spear_gravity_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_gravity": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204658541-ct0p",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91311,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, wrapped in a dark violet distortion, a faint warped ring of bent light around it, tiny dust motes pulled inward, a thin faint purple trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_fist_gravity_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_gravity": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204707927-4gfg",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91312,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, wrapped in a dark violet distortion, a faint warped ring of bent light around it, tiny dust motes pulled inward, a thin faint purple trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_palm_gravity_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_gravity": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204714563-pl5z",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91313,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, wrapped in a dark violet distortion, a faint warped ring of bent light around it, tiny dust motes pulled inward, a thin faint purple trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_finger_gravity_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_gravity": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204731440-vfm6",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91314,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, gravity magic, a single small dark violet sphere warping the light around it, a ring of bent light, tiny dust pulled into it. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spell_gravity_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_sword_dark": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204751429-4iwk",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91315,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade wreathed in thin black smoke with a dim violet edge, glowing deep purple-black, a thin faint shadowy trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_sword_dark_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_dark": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204808868-vvpq",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91316,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade wreathed in thin black smoke with a dim violet edge, glowing deep purple-black, a thin faint shadowy trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_saber_dark_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_dark": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204827949-qv54",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91317,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead wreathed in thin black smoke with a dim violet edge, glowing deep purple-black, a thin faint shadowy trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spear_dark_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_dark": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204844517-3q7b",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91318,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, wreathed in thin black smoke with a dim violet edge, glowing deep purple-black, a thin faint shadowy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_fist_dark_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_dark": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204900827-94zu",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91319,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, wreathed in thin black smoke with a dim violet edge, glowing deep purple-black, a thin faint shadowy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_palm_dark_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_dark": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204908353-usit",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91320,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, wreathed in thin black smoke with a dim violet edge, glowing deep purple-black, a thin faint shadowy trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_finger_dark_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_dark": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204932692-nsjh",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91321,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, dark magic, a single orb of black shadow with a deep violet rim, thin black smoke tail behind it to the left. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spell_dark_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_sword_light": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204939331-06vy",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91322,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade radiant with pure white-gold holy light, small rays of light shining from it, a thin faint golden-white trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_sword_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_light": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204945664-m5kg",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91323,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade radiant with pure white-gold holy light, small rays of light shining from it, a thin faint golden-white trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_saber_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_light": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220204952814-g72j",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91324,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead radiant with pure white-gold holy light, small rays of light shining from it, a thin faint golden-white trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spear_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_light": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205012518-b9ly",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91325,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, radiant with pure white-gold holy light, small rays of light shining from it, a thin faint golden-white trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_fist_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_light": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205028899-a9h0",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91326,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, radiant with pure white-gold holy light, small rays of light shining from it, a thin faint golden-white trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_palm_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_light": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205044869-i9ux",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91327,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, radiant with pure white-gold holy light, small rays of light shining from it, a thin faint golden-white trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_finger_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_light": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205102272-o08p",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91328,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, light magic, a single spear of pure white-gold holy light, small rays shining from it. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spell_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_sword_space": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205121393-ywqq",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91329,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade edged with a thin rift of starry deep blue void, a few tiny stars inside the rift, a thin faint blue-white trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_sword_space_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_space": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205138541-9l7i",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91330,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade edged with a thin rift of starry deep blue void, a few tiny stars inside the rift, a thin faint blue-white trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_saber_space_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_space": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205146085-skpw",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91331,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead edged with a thin rift of starry deep blue void, a few tiny stars inside the rift, a thin faint blue-white trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spear_space_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_space": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205202431-itqs",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91332,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, edged with a thin rift of starry deep blue void, a few tiny stars inside the rift, a thin faint blue-white trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_fist_space_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-war_body": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205214501-0nja",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93001,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, an ancient bronze war drum wrapped in swirling orange battle qi, two crossed spears behind it, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-war_body_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_space": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205226803-bq3q",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91333,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, edged with a thin rift of starry deep blue void, a few tiny stars inside the rift, a thin faint blue-white trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_palm_space_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-vajra": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205241032-b3ec",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93002,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a golden vajra thunderbolt emblem, diamond-hard, glowing with golden light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-vajra_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_space": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205248036-euyv",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91334,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, edged with a thin rift of starry deep blue void, a few tiny stars inside the rift, a thin faint blue-white trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_finger_space_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-medicine_king": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205303929-kj22",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93003,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a glowing green spirit herb with jade leaves growing from a small bronze medicine cauldron, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-medicine_king_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_space": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205307352-wbky",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91335,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, space magic, a single crescent-shaped rift of starry deep blue void cutting through the air, tiny stars inside. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spell_space_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_sword_time": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205338976-4rs9",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91336,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade glowing pale gold, a faint translucent clock-face ring of golden runes around it, a thin faint amber trail of afterimages behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_sword_time_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-thunder_body": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205323982-p4tu",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93004,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a violet thunder seal sigil crackling with lightning arcs, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-thunder_body_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_time": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205355878-06hu",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91337,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade glowing pale gold, a faint translucent clock-face ring of golden runes around it, a thin faint amber trail of afterimages behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_saber_time_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-tyrant": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205358291-3px9",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93005,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a fierce crimson tiger head emblem made of red qi, cracked stone around it, raw power, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-tyrant_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_time": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205404347-vq9v",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91338,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead glowing pale gold, a faint translucent clock-face ring of golden runes around it, a thin faint amber trail of afterimages behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spear_time_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-immortal": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205416757-9fa9",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93006,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a pale celestial lotus of light floating on clouds, soft white-blue immortal glow, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-immortal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_time": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205420286-e85m",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91339,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, glowing pale gold, a faint translucent clock-face ring of golden runes around it, a thin faint amber trail of afterimages behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_fist_time_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-nine_yang": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205441515-0k2q",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93007,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a blazing golden-orange sun with nine flame rays, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-nine_yang_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_time": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205449021-4c8k",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91340,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, glowing pale gold, a faint translucent clock-face ring of golden runes around it, a thin faint amber trail of afterimages behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_palm_time_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-nine_yin": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205501102-7na4",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93008,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a pale silver-blue crescent moon with nine icy rays and frost, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-nine_yin_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_time": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205517406-mwdt",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91341,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, glowing pale gold, a faint translucent clock-face ring of golden runes around it, a thin faint amber trail of afterimages behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_finger_time_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-sword_body": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205524789-mw52",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93009,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a single upright glowing white sword surrounded by many thin lines of sword qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-sword_body_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_time": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205535366-nn8z",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91342,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, time magic, a single golden orb inside a ring of glowing clock runes, faint amber afterimages behind it. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spell_time_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-fiend_body": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205543021-bznz",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93010,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a dark crimson horned demonic sigil wreathed in black flame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-fiend_body_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_sword_chaos": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205600719-rbk3",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91343,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying swords, a single detailed flying chinese jian sword, straight double-edged blade, ornate bronze crossguard, wrapped grip, round pommel with a short red tassel, the blade swirling with mixed grey and iridescent five-colour qi, red green blue gold and white wisps tangled together, a thin faint grey trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_sword_chaos_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-ethereal": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205603037-378z",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93011,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a translucent violet spirit butterfly made of soul light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-ethereal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_saber_chaos": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205619519-jx03",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91344,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying sabers, a single detailed flying chinese dao saber, broad curved single-edged blade, round bronze guard, wrapped grip, ring pommel with a short red tassel, the blade swirling with mixed grey and iridescent five-colour qi, red green blue gold and white wisps tangled together, a thin faint grey trail behind it, the hilt and guard clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_saber_chaos_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-emperor": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205626166-9fte",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93012,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a golden imperial crown emblem with a coiled dragon, radiating majestic golden light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-emperor_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-chaos_body": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205645614-x68s",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93013,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a grey swirling chaos vortex with five colours tangled inside it, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-chaos_body_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spear_chaos": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205641771-3azt",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91345,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, flying spear, a single detailed flying chinese spear, long wooden shaft, leaf-shaped steel spearhead, red horsehair tassel below the head, the spearhead swirling with mixed grey and iridescent five-colour qi, red green blue gold and white wisps tangled together, a thin faint grey trail behind it, the shaft and tassel clearly visible and not glowing, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spear_chaos_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_fist_chaos": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205707283-668n",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91346,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single translucent glowing fist made of qi energy punching forward, swirling with mixed grey and iridescent five-colour qi, red green blue gold and white wisps tangled together, a thin faint grey trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_fist_chaos_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-dao_embryo": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205705138-c6nr",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93014,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a glowing jade embryo of light inside a taiji yin-yang circle, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-dao_embryo_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_palm_chaos": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205724198-kmqb",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91347,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single large translucent open palm print made of qi energy pushing forward, swirling with mixed grey and iridescent five-colour qi, red green blue gold and white wisps tangled together, a thin faint grey trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_palm_chaos_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-severed_yin": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205724660-6lk9",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93015,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a frozen blue vein pattern cracking with ice, a dark cold aura, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-severed_yin_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_finger_chaos": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205750855-s4sa",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91348,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, martial arts qi, a single thin needle-like piercing ray of finger qi, a bright narrow beam with a sharp tip, swirling with mixed grey and iridescent five-colour qi, red green blue gold and white wisps tangled together, a thin faint grey trail behind it, the shape clearly readable. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_finger_chaos_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-calamity_poison": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205752017-e8y4",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93016,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a dark green poison flower dripping venom inside a toxic purple haze, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-calamity_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FXM-combo_spell_chaos": {
+  "batch": "batch5c_fx_mut",
+  "workflow": "1744820-20261220205808022-186i",
+  "status": "succeeded",
+  "buzz": 9.0,
+  "seed": 91349,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, chaos magic, a single grey orb of swirling five-colour primordial qi, red green blue gold and white wisps tangled inside. Game skill effect sprite: the object alone, centered, on a plain pure black background, horizontal, pointing to the right, no people.",
+  "images": [
+   {
+    "path": "art/raw/batch5c_fx_mut/FXM-combo_spell_chaos_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-heaven_envied": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205812777-7ztg",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93017,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a golden heavenly eye in storm clouds glaring down with white lightning, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-heaven_envied_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-burning_blood": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205842429-si9u",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93018,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a single drop of burning blood wreathed in orange fire, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-burning_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-nine_yin_sovereign": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205908389-8eik",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93019,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a radiant silver crescent moon above an ice lotus, sovereign frost aura, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-nine_yin_sovereign_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-poison_sovereign": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205935234-autq",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93020,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a jade-green crown wreathed in coiling poison mist, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-poison_sovereign_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-heaven_defying": {
+  "batch": "batch5b_talent_icons",
+  "workflow": "1744820-20261220205955451-nwvo",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93021,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a cracked heavenly seal with golden light breaking through the cracks, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_talent_icons/TL-heaven_defying_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-jade_marrow": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210029279-hrn4",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93023,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a glowing jade-white bone resting in clear spirit water, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TL-jade_marrow_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-kirin": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210029766-miiy",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93024,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a golden qilin horn emblem among auspicious clouds, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TL-kirin_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-golden_crow_blood": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210029673-5nyo",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93022,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a golden three-legged crow made of fire inside a blazing sun, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TL-golden_crow_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-sword_bone": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210048023-aama",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93026,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a white bone shaped like a sword blade glowing with sword intent, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TL-sword_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-dao_bone": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210056246-fdpu",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93027,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a pale bone carved with glowing golden dao runes, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TL-dao_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-dragon_bone": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210057239-6kcm",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93025,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a golden dragon spine bone glowing with a dragon-scale pattern, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TL-dragon_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-fiend_bone": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210107077-xrku",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93029,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a dark purple-black bone with glowing red demonic runes and black smoke, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TL-fiend_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-phoenix_bone": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210115261-tkgu",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93030,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a fiery bone wrapped in phoenix feathers of flame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TL-phoenix_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-rebel_bone": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210125046-82c7",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93028,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a black bone cracked with red light, pointing defiantly up at a stormy sky, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TL-rebel_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-supreme_bone": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210130913-nntd",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93032,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a radiant golden bone with one glowing supreme rune, majestic golden rays, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TL-supreme_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-spirit_eye": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210135205-10ti",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93033,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a glowing jade-green eye seeing swirling flows of qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TL-spirit_eye_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-immortal_bone": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210146326-196d",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93031,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a luminous crystal bone glowing with soft white immortal light among clouds, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TL-immortal_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-truth_eye": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210149818-ql68",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93035,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a clear white eye with a glowing white pupil dispelling purple mist, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TL-truth_eye_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-heaven_eye": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210157329-cj34",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93036,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a vertical golden third eye glowing inside a divine sigil, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TL-heaven_eye_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-hawk_eye": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210206807-z2gl",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93034,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a sharp golden hawk eye with keen focus lines, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TL-hawk_eye_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-fiend_eye": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210209326-nh0m",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93038,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a crimson demonic slit-pupil eye surrounded by black smoke, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TL-fiend_eye_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_frenzy": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210228436-m0cm",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93041,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, an orange battle aura of rage around two crossed glowing blades, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_frenzy_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-sun_moon": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210225026-5q2y",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93037,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, two eyes side by side, one golden like the sun, one silver like the moon, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TL-sun_moon_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-double_pupil": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210220117-6asi",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93039,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, an eye with two pupils in one iris, glowing violet-white, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TL-double_pupil_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_thunder_step": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210249479-b0yj",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93044,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a trail of violet lightning bolts like footprints across the ground, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_thunder_step_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_vajra": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210255328-sdw2",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93042,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a golden bell-shaped barrier of diamond light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_vajra_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL-annihilation_eye": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210250199-mzq5",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93040,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a black and blood-red cracked eye radiating destructive dark red energy, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TL-annihilation_eye_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_blazing_sun": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210257583-w2ww",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93047,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a ring of fire circling around a blazing sun, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_blazing_sun_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_herb_heart": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210308531-4amf",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93043,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, green healing qi rising from a glowing spirit herb, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_herb_heart_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_roar": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210303846-07lo",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93045,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a red shockwave ring with the shape of a roaring tiger's head in the qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_roar_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_fiend_form": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210316822-cg84",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93050,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a crimson demonic aura with horns of dark smoke, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_fiend_form_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_immortal_light": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210331400-jxee",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93046,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a column of soft white healing light descending, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_immortal_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_frost_moon": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210333670-apbw",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93048,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a ring of ice shards bursting outward under a crescent moon, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_frost_moon_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_chaos_qi": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210336150-00aj",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93053,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, an explosion of five-coloured chaotic qi, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_chaos_qi_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_sword_intent": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210349824-o473",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93049,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a sword glowing with a bright white aura of sword intent, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_sword_intent_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_miasma": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210354155-szwl",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93056,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a cloud of toxic green miasma, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_miasma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_soul_storm": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210352733-idd3",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93051,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a storm of glowing violet soul needles, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_soul_storm_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_emperor_domain": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210359265-ii14",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93052,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a golden imperial domain circle with dragon runes glowing on the ground, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_emperor_domain_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_jade_purity": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210411996-m7q9",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93059,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a jade-green protective shield bubble, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_jade_purity_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_dao_resonance": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210412565-6ti5",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93054,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a glowing taiji symbol with rippling rings of light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_dao_resonance_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_yin_surge": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210426744-cow1",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93055,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a pale blue frost wave bursting outward from a circle, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_yin_surge_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_bone_sword": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210430605-h4tn",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93062,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a white bone sword wave crescent, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_bone_sword_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_blood_blaze": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210446675-o9k7",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93058,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, flames of burning blood rising upward, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_blood_blaze_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_rebuke": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210432948-n7jb",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93057,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a golden beam of heavenly light striking down from the clouds, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_rebuke_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_fiend_grip": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210449919-hgrg",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93065,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a dark crimson claw of shadow draining red essence, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_fiend_grip_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_dragon_claw": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210456905-9ihy",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93061,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a golden dragon claw slash, three glowing claw marks, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_dragon_claw_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_kirin_blessing": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210503604-vpio",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93060,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, golden auspicious clouds shining around a qilin horn, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_kirin_blessing_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_defy_heaven": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210516232-4puy",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93064,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a red pillar of qi piercing upward through dark storm clouds, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_defy_heaven_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_supreme": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210510556-3ur1",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93068,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a giant golden rune palm print of light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_supreme_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_dao_seal": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210524093-u2ws",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93063,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a golden seal stamp pressing down with glowing runes, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_dao_seal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_immortal_aura": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210534972-58bq",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93067,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a soft white-blue aura ring with floating motes of light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_immortal_aura_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_dispel_gaze": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210541936-j1gn",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93071,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, white light shattering a purple barrier, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_dispel_gaze_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_rebirth_flame": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210551343-k2uw",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93066,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a phoenix of fire rising from flames, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_rebirth_flame_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_hawk_lock": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210601186-2zsr",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93070,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a golden targeting reticle of light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_hawk_lock_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_terror_gaze": {
+  "batch": "batch5b_icons_p2",
+  "workflow": "1744820-20261220210609619-axuc",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93074,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a crimson eye casting a dark aura of fear, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p2/TS-tk_terror_gaze_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_qi_sight": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210617827-mx9d",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93069,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a glowing green eye with glowing weak-point marks, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_qi_sight_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_sun_moon": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210628410-ze1z",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93073,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a cone of light that is half fire and half frost, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_sun_moon_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_heaven_gaze": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210641149-rbv4",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93072,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a golden beam shooting from a vertical third eye, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_heaven_gaze_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_annihilation": {
+  "batch": "batch5b_icons_p1",
+  "workflow": "1744820-20261220210652384-zpd9",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93076,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a dark red explosion of annihilating energy, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p1/TS-tk_annihilation_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS-tk_pupil_light": {
+  "batch": "batch5b_icons_p3",
+  "workflow": "1744820-20261220210709569-mvce",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 93075,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a violet-white beam from an eye with two pupils, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5b_icons_p3/TS-tk_pupil_light_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL2-calamity_poison": {
+  "batch": "batch5f_icon_reroll_p1",
+  "workflow": "1744820-20261220210759938-8zx4",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94501,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large dark green poison lotus dripping venom, toxic purple haze swirling around it, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p1/TL2-calamity_poison_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL2-chaos_body": {
+  "batch": "batch5f_icon_reroll_p2",
+  "workflow": "1744820-20261220210759916-t2cc",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94502,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large grey chaos vortex with five colours of qi tangled inside it, red green blue gold and white, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p2/TL2-chaos_body_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL2-dragon_bone": {
+  "batch": "batch5f_icon_reroll_p1",
+  "workflow": "1744820-20261220210819882-75vb",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94503,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large golden dragon spine bone glowing, dragon-scale pattern and golden qi, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p1/TL2-dragon_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL2-rebel_bone": {
+  "batch": "batch5f_icon_reroll_p2",
+  "workflow": "1744820-20261220210820092-itp5",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94504,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large black bone cracked with glowing red light, held upright against a stormy sky with lightning, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p2/TL2-rebel_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL2-fiend_bone": {
+  "batch": "batch5f_icon_reroll_p1",
+  "workflow": "1744820-20261220210837912-0tmo",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94505,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large dark purple-black bone covered in glowing red demonic runes with black smoke, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p1/TL2-fiend_bone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL2-annihilation_eye": {
+  "batch": "batch5f_icon_reroll_p2",
+  "workflow": "1744820-20261220210839067-5rz4",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94506,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large black and blood-red cracked eye radiating destructive dark red energy, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p2/TL2-annihilation_eye_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS2-tk_chaos_qi": {
+  "batch": "batch5f_icon_reroll_p2",
+  "workflow": "1744820-20261220210900623-9ztj",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94508,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a large explosion of five-coloured chaotic qi, red green blue gold and white swirling, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p2/TS2-tk_chaos_qi_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS2-tk_annihilation": {
+  "batch": "batch5f_icon_reroll_p1",
+  "workflow": "1744820-20261220210857017-cidr",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94507,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a large dark red explosion of annihilating energy with black cracks, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p1/TS2-tk_annihilation_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS2-tk_dao_seal": {
+  "batch": "batch5f_icon_reroll_p1",
+  "workflow": "1744820-20261220210925994-lxpj",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94509,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a large golden square seal stamp pressing down with glowing dao runes, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p1/TS2-tk_dao_seal_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS2-tk_dragon_claw": {
+  "batch": "batch5f_icon_reroll_p2",
+  "workflow": "1744820-20261220210925112-icbx",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94510,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, three large golden dragon claw slash marks tearing through the air, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p2/TS2-tk_dragon_claw_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS2-tk_fiend_form": {
+  "batch": "batch5f_icon_reroll_p1",
+  "workflow": "1744820-20261220210945716-oer3",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94511,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a large crimson demonic aura with two horns of dark smoke and red eyes, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p1/TS2-tk_fiend_form_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS2-tk_terror_gaze": {
+  "batch": "batch5f_icon_reroll_p2",
+  "workflow": "1744820-20261220210952132-k71f",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94512,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a large crimson eye casting a dark wave of fear, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p2/TS2-tk_terror_gaze_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TS2-tk_miasma": {
+  "batch": "batch5f_icon_reroll_p1",
+  "workflow": "1744820-20261220211005477-2n4c",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 94513,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game skill icon, a large swirling cloud of toxic green miasma with skull-shaped wisps, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch5f_icon_reroll_p1/TS2-tk_miasma_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-art_gourd": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222234099-41rn",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96017,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single green calabash gourd artifact with a red cord and glowing mouth, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-art_gourd_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-art_gourd_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FIG-hero_m": {
+  "batch": "batch6b_figs_events",
+  "workflow": "1744820-20261220222233366-1dv8",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 96101,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, solo, adult man, full body, standing straight, front view, arms relaxed at his sides, long black hair in a high topknot ponytail, sharp handsome face, calm expression, (light grey sleeveless chinese tunic:1.3), white high collar with black frog buttons, bare muscular arms, wide black belt with silver trim, loose dark grey trousers, black cloth boots, plain white background, full figure visible from head to feet",
+  "images": [
+   {
+    "path": "art/raw/batch6b_figs_events/FIG-hero_m_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6b_figs_events/FIG-hero_m_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-head_mortal": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222233540-3i7s",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single simple wooden hairpin for a topknot, carved plain wood, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-head_mortal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-head_mortal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-art_pagoda": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222245980-pewd",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96018,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small seven-storey golden pagoda artifact, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-art_pagoda_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-art_pagoda_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-art_needles": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222258545-hj3v",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96019,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small black lacquer box with silver needles fanning out of it, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-art_needles_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-art_needles_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-head_spirit": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222249889-dwzl",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small jade crown pin for a topknot, pale green jade with a silver band, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-head_spirit_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-head_spirit_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FIG-hero_f": {
+  "batch": "batch6b_figs_events",
+  "workflow": "1744820-20261220222247265-618s",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 96102,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1girl, solo, adult woman, full body, standing straight, front view, arms relaxed at her sides, long black hair in a high topknot ponytail, beautiful sharp face, calm expression, (light grey sleeveless chinese tunic:1.3), white high collar with black frog buttons, wide black belt with silver trim, loose dark grey trousers, black cloth boots, plain white background, full figure visible from head to feet",
+  "images": [
+   {
+    "path": "art/raw/batch6b_figs_events/FIG-hero_f_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6b_figs_events/FIG-hero_f_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-art_banner": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222305402-dryd",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96020,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small black soul banner on a bone pole with red runes and wisps of grey mist, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-art_banner_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-art_banner_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-enlightenment_tea": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222312164-fe1u",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96021,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small celadon teacup of pale green tea with a glowing leaf, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-enlightenment_tea_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-enlightenment_tea_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-head_earth": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222306839-qq3y",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96003,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single ornate golden topknot crown with tiny glowing star gems, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-head_earth_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-head_earth_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-devour": {
+  "batch": "batch6b_figs_events",
+  "workflow": "1744820-20261220222311158-6sse",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96201,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, adult man, demonic cultivator in dark red robes, crouching over a defeated rogue cultivator lying on a ruined mountain road at night, a stream of glowing red qi drawn from the fallen man into his open palm, eerie red light on his face, mist, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch6b_figs_events/EV-devour_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-belt_mortal": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222325841-trzj",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96004,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single folded hemp cloth sash belt, plain undyed, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-belt_mortal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-belt_mortal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-soul_jade": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222326174-2f99",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96022,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single smooth violet soul-nourishing jade pendant glowing softly, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-soul_jade_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-soul_jade_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-belt_spirit": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222335835-8il3",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96005,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single coiled blue cloud-silk belt with a jade buckle, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-belt_spirit_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-belt_spirit_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-sacrifice": {
+  "batch": "batch6b_figs_events",
+  "workflow": "1744820-20261220222330929-codz",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96202,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, a blood altar of black stone deep in a cave, glowing red runes carved around it, rows of red candles, hooded demonic cultivators in dark robes chanting, a red mist rising from the altar, dim cavern, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch6b_figs_events/EV-sacrifice_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-tempering_herbs": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222337278-relh",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96023,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single bundle of dried red and brown medicinal herbs tied with string, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-tempering_herbs_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-tempering_herbs_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-graft": {
+  "batch": "batch6b_figs_events",
+  "workflow": "1744820-20261220222344852-elxm",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96203,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, adult man, cultivator sitting cross-legged in a hidden cave, a glowing white bone floating above a jade altar before him, threads of red and gold qi linking it to his chest, jade knives and talismans laid out, candlelight, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch6b_figs_events/EV-graft_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-belt_earth": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222341787-nxt5",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96006,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single coiled dark dragon-scale leather belt with a gold dragon buckle, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-belt_earth_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-belt_earth_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-jade_face_pill": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222350535-km7n",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96024,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small pearly pink pill glowing softly, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-jade_face_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-jade_face_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-soul_lamp": {
+  "batch": "batch6b_figs_events",
+  "workflow": "1744820-20261220222356808-87e8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96204,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, a single bronze lamp burning with a pale blue soul flame floating in darkness, a faint ghostly face inside the flame, yellow talismans circling it, dark shrine, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch6b_figs_events/EV-soul_lamp_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-boots_mortal": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222359858-7984",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96007,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single pair of simple black cloth boots, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-boots_mortal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-boots_mortal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-qi_thread_pill": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222401453-vvnd",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96025,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small silver pill with thin glowing blue threads around it, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-qi_thread_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-qi_thread_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-bounty_hunters": {
+  "batch": "batch6b_figs_events",
+  "workflow": "1744820-20261220222408077-8g3z",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96205,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, three righteous sect disciples in white and blue robes with drawn swords blocking a narrow mountain road, a wanted poster nailed to a pine tree beside them, stern expressions, morning mist, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch6b_figs_events/EV-bounty_hunters_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-boots_spirit": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222410423-t3do",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96008,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single pair of white cloud-pattern cultivator boots with faint blue glow, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-boots_spirit_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-boots_spirit_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-longevity_fruit": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222412094-u1iy",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96026,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single golden peach of longevity with two green leaves, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-longevity_fruit_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-longevity_fruit_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-boots_earth": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222421425-7g3w",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96009,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single pair of jade-green boots with small wing ornaments and wind swirls, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-boots_earth_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-boots_earth_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-purification_pill": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222422884-wbuc",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96027,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small pure white pill with a soft clear glow, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-purification_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-purification_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-pendant_mortal": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222428022-5dwg",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96010,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single round wooden peace amulet on a red cord, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-pendant_mortal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-pendant_mortal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-bone_digger": {
+  "batch": "batch6b_figs_events",
+  "workflow": "1744820-20261220222419722-z7qv",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96206,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, adult man, gaunt hooded bone digger in a dark forest at dusk, grinning, holding a curved jade knife, a sack of pale bones over his shoulder, glowing green eyes, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch6b_figs_events/EV-bone_digger_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-sun_flame_fruit": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222432959-md06",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96028,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single fiery orange-red spirit fruit with small flames, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-sun_flame_fruit_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-sun_flame_fruit_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-ring_mortal": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222434521-0tnh",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96011,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single plain copper ring, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-ring_mortal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-ring_mortal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-poison_seal_pill": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222442706-3wgv",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96029,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single dark green pill wrapped in a tiny yellow talisman paper seal, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-poison_seal_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-poison_seal_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-ring_charm": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222445454-nmr5",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96012,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single silver ring with a pink peach-blossom gem, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-ring_charm_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-ring_charm_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-frost_spirit_jade": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222449425-sdxu",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96030,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single pale blue icy jade stone covered in frost, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-frost_spirit_jade_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-frost_spirit_jade_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-ring_fortune": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222452870-0f7u",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96013,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single gold ring with a carved qilin and a small red gem, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-ring_fortune_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-ring_fortune_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-soul_lamp": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222504584-em3a",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96031,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small bronze oil lamp with a pale blue soul flame, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-soul_lamp_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-soul_lamp_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-art_bell": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222504567-pkkz",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96014,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small purple-gold bronze bell artifact with glowing runes, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-art_bell_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-art_bell_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-marrow_pill": {
+  "batch": "batch6a_items_p2",
+  "workflow": "1744820-20261220222515612-m929",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96032,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single small bone-white pill with faint red veins, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-marrow_pill_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p2/IT3-marrow_pill_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-art_mirror": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222523301-s6qq",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96015,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single round bronze hand mirror artifact with a glowing silver face, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-art_mirror_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-art_mirror_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT3-art_seal": {
+  "batch": "batch6a_items_p1",
+  "workflow": "1744820-20261220222530511-u9ft",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96016,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single heavy square stone seal artifact shaped like a small mountain, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-art_seal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6a_items_p1/IT3-art_seal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT4-pendant_mortal": {
+  "batch": "batch6c_rerolls",
+  "workflow": "1744820-20261220234141874-j0hd",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96301,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single round carved wooden amulet with a taiji yin-yang symbol on a red cord, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6c_rerolls/IT4-pendant_mortal_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6c_rerolls/IT4-pendant_mortal_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT4-art_gourd": {
+  "batch": "batch6c_rerolls",
+  "workflow": "1744820-20261220234201650-pqdz",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96302,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single plain green calabash bottle gourd artifact with a red cord and a stopper, glowing faintly, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6c_rerolls/IT4-art_gourd_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6c_rerolls/IT4-art_gourd_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "IT4-art_mirror": {
+  "batch": "batch6c_rerolls",
+  "workflow": "1744820-20261220234212853-bfbz",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 96303,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single round antique bronze hand mirror artifact with an ornate engraved back, glowing silver, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch6c_rerolls/IT4-art_mirror_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6c_rerolls/IT4-art_mirror_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV2-bounty_hunters": {
+  "batch": "batch6c_rerolls",
+  "workflow": "1744820-20261220234219753-d1au",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96305,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, three righteous sect disciples in white and blue robes with drawn swords blocking a narrow mountain road, stern expressions, pine trees, morning mist, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch6c_rerolls/EV2-bounty_hunters_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV2-graft": {
+  "batch": "batch6c_rerolls",
+  "workflow": "1744820-20261220234231847-irbi",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 96306,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, adult man, cultivator in dark robes sitting cross-legged in a hidden cave, a glowing white bone floating above a jade altar before him, threads of red and gold qi linking it to his chest, jade knives and talismans, candlelight, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch6c_rerolls/EV2-graft_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FIG2-hero_f": {
+  "batch": "batch6d_fig_f",
+  "workflow": "1744820-20261220235027488-lkdu",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 96401,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1girl, solo, adult woman, full body, standing straight, front view, arms relaxed at her sides, long black hair in a high topknot ponytail, beautiful face, calm serene expression, closed mouth, (light grey sleeveless chinese tunic:1.3), white high collar with black frog buttons, wide black belt with silver trim, loose dark grey trousers, black cloth boots, plain white background, full figure visible from head to feet",
+  "images": [
+   {
+    "path": "art/raw/batch6d_fig_f/FIG2-hero_f_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6d_fig_f/FIG2-hero_f_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

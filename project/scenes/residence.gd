@@ -200,6 +200,7 @@ func _build_actions() -> void:
 		sec = ("Seclude in your cave (qi %.1f)" if String(cave.kind) == "own" else "Seclude in your Quiet Room (qi %.1f)") % life.density
 	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
 	cult.append(["练", "Train (body, sense, Dao, qi)", _open_training])
+	cult.append(["锻", "Forge body (stage %d / 9)" % Forging.stage(c), _open_forging])
 	if S.has("inn") or not cave.is_empty():
 		cult.append(["歇", "Rest", _open_rest])
 	var here := []
@@ -723,6 +724,37 @@ func _open_spoils() -> void:
 		for part in Demonic.parts(d):
 			var nm := Demonic.part_name(d, part) if lvl == 2 else "their %s (unseen)" % ("root" if part == "root" else Talents.KIND_NAME[part].to_lower())
 			_btn("Plunder and graft %s (%d%%; karma −20, injury on failure)" % [nm, roundi(ch * 100)], func(): done.call(Demonic.plunder(life, d, part)))
+
+func _open_forging() -> void:
+	_open_dialog("Body forging")
+	var s := Forging.stage(c)
+	_text("Forge your body like an artifact: nine stages of baths and pain. Each stage needs beast materials, Tempering Bath Herbs and the right bath; then Body + Dao Heart + Vitality must outlast the pain (your root's elements help in matching baths). A month per attempt; failure costs the materials and weeks of injury. Forged so far: %d / 9%s." % [s,
+		(" (" + ", ".join(Forging.STAGES.slice(0, s).map(func(x): return String(x.name))) + ")") if s > 0 else ""], 20)
+	var st := Forging.next_stage(c)
+	if st.is_empty():
+		_text("Your body is fully forged.", 22, Color(0.15, 0.25, 0.12))
+	else:
+		var need := Forging.cost(c, st)
+		var parts := []
+		for m in need:
+			var have := int(c.items.get("tempering_herbs", 0)) if m == "Tempering Bath Herbs" else int(c.materials.get(m, 0))
+			parts.append("%s %d/%d" % [m, have, int(need[m])])
+		_text("Next: the %s stage (%s). Needs %s, %s, and a %s at %s." % [st.name, Cultivation.REALMS[int(st.realm)], ", ".join(parts), "your realm" if c.realm >= int(st.realm) else "a higher realm",
+			Forging.BATHS[st.bath].name, Forging.BATHS[st.bath].where], 20)
+		var gains := []
+		for k in st.attrs:
+			gains.append("%s +%d" % [Attributes.NAME[k], int(st.attrs[k])])
+		_text("It gives: %s%s%s%s." % [", ".join(gains), (", HP +%d%%" % roundi(float(st.hp) * 100)) if st.has("hp") else "", (", damage taken −%d%%" % roundi(float(st.dr) * 100)) if st.has("dr") else "",
+			{"golden_skeleton": ", a Golden Skeleton", "golden_blood": ", Golden Blood (masters the Burning Blood curse)", "meridians": ", forged meridians (master Severed Yin)", "divine_body": ", a Forged Divine Body"}.get(String(st.get("special", "")), "")], 20, Color(0.15, 0.25, 0.12))
+		var why := Forging.blocker(life)
+		if why != "":
+			_text(why, 21, Color(0.5, 0.1, 0.05))
+		else:
+			_btn("Forge the %s stage (%d%% to endure it)" % [st.name, roundi(Forging.chance(c, st) * 100)], func():
+				var msg := Forging.attempt(life)
+				_refresh()
+				_message("Body forging", [msg]))
+	_btn("Close", _close_dialog)
 
 func _open_training() -> void:
 	_open_dialog("Training")

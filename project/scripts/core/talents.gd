@@ -318,12 +318,22 @@ const PHYSIQUES := {
 	"heaven_defying": {"name": "Heaven-Defying Body", "cn": "逆天之体", "tier": "mastered", "col": Color(1.0, 0.95, 0.65),
 		"mods": {"cult": 0.3, "all_attr": 3, "attention": -0.2, "trib": 0.2}, "skill": "tk_rebuke", "skill_bonus": 1,
 		"txt": ["Attention ×0.8; tribulation damage −20%; cultivation ×1.3.", "Mastered from the Heaven-Envied Body."]},
+	# M1b.2b forged by body forging (never rolled)
+	"golden_blood": {"name": "Golden Blood", "cn": "金血", "tier": "forged", "col": Color(0.95, 0.75, 0.25),
+		"mods": {"hp": 0.08, "regen": 0.002}, "skill": "tk_frenzy",
+		"txt": ["HP +8%; HP regeneration.", "Forged at the blood stage of body forging."]},
+	"divine_body": {"name": "Forged Divine Body", "cn": "神体", "tier": "forged", "col": Color(1.0, 0.85, 0.4),
+		"mods": {"body": 10, "hp": 0.15, "dr": 0.08}, "skill": "tk_vajra", "skill_bonus": 1,
+		"txt": ["Body +10; HP +15%; damage taken −8%.", "The ninth stage of body forging."]},
 	"golden_crow_blood": {"name": "Golden Crow Blood Body", "cn": "金乌血体", "tier": "mastered", "col": Color(1.0, 0.7, 0.2),
 		"mods": {"power": 0.3, "el_fire": 0.15, "regen": 0.004}, "skill": "tk_blood_blaze", "skill_bonus": 1,
 		"txt": ["Power +30%; HP regeneration.", "Mastered from the Burning Blood Body."]},
 }
 
 const BONES := {
+	"golden_skeleton": {"name": "Golden Skeleton", "cn": "金骨", "tier": "forged", "col": Color(0.95, 0.8, 0.35),
+		"mods": {"body": 4, "dr": 0.04}, "skill": "tk_dragon_claw",
+		"txt": ["Body +4; damage taken −4%.", "Forged at the bone stage of body forging."]},
 	"jade_marrow": {"name": "Jade Marrow Bone", "cn": "玉髓骨", "tier": "minor", "col": Color(0.6, 0.95, 0.8),
 		"mods": {"vitality": 6, "purge": 1.0, "charm": 4, "pill": 0.25}, "gp": {"purge": 1.0}, "skill": "tk_jade_purity",
 		"txt": ["Vitality +6; impurity purges ×2; Charm +4.", "×3 purges; immune to impurity from pills."]},
@@ -451,6 +461,9 @@ const FUNCTIONS := {
 	"dao_embryo": "[C] Enlightenment: insight events twice as common, each also +1 Comprehension. [A] Mastery ×2 (arts phase).",
 	"severed_yin": "[C] Water places ×1.3.", "calamity_poison": "[C] Poison places (the marsh) ×1.5.", "heaven_envied": "[C] Cultivates fast anywhere.",
 	"burning_blood": "[C] Fire places ×1.3.",
+	"golden_skeleton": "[F] Forged bone: Body +4, damage taken −4%; Dragon Claw talent skill.",
+	"golden_blood": "[F] Forged blood: HP +8% and steady regeneration; masters the Burning Blood curse when forged over it.",
+	"divine_body": "[F] Forged Divine Body: Body +10, HP +15%, damage taken −8%; Vajra skill +1 rank.",
 	"jade_marrow": "[C] Purity: impurity purges ×2 and pills +25%. [A] Graft success +.",
 	"kirin": "[W] Auspicious: about once a year a fortunate encounter brings spirit stones. Loot +15%.",
 	"dragon_bone": "[W][F] Dragon might: lesser beasts deal −20% to you and a quarter of them flee. Beast kings may yield a core (2c).",
@@ -475,7 +488,7 @@ const KINDS := {"physique": PHYSIQUES, "bone": BONES, "eye": EYES}
 const KIND_NAME := {"physique": "Physique", "bone": "Bone", "eye": "Eyes"}
 const STAGES := ["Dormant", "Awakened", "Great Perfection", "Ultimate"]
 const TIER_COL := {"minor": Color(0.35, 0.55, 0.35), "rare": Color(0.25, 0.4, 0.7), "legendary": Color(0.75, 0.55, 0.1),
-	"cursed": Color(0.55, 0.1, 0.45), "mastered": Color(0.75, 0.55, 0.1)}
+	"cursed": Color(0.55, 0.1, 0.45), "mastered": Color(0.75, 0.55, 0.1), "forged": Color(0.6, 0.45, 0.2)}
 
 ## M1b.2b (your note 7): curse deadlines grow with your realm.
 const YIN_DEADLINE := [40.0, 40.0, 100.0, 220.0, 450.0]
