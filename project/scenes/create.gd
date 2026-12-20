@@ -72,7 +72,7 @@ func _ready() -> void:
 		if i == 1 and name_edit.text == "Lin Mo": name_edit.text = "Lin Xue"
 		elif i == 0 and name_edit.text == "Lin Xue": name_edit.text = "Lin Mo", 410))
 	lb.add_child(Ui.label("Difficulty", 24))
-	var dl := Ui.label("Mortal: soft lifespan, gentler tribulations · Cultivator: hard lifespan · Heaven-Defier: permanent death, one ironman save", 17, Color(0.3, 0.25, 0.2))
+	var dl := Ui.label("Mortal: soft lifespan, gentler tribulations · Cultivator: hard lifespan · Heaven-Defier: permanent death, one ironman save", 15, Color(0.3, 0.25, 0.2))
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dl.custom_minimum_size = Vector2(410, 0)
 	lb.add_child(dl)
@@ -106,10 +106,14 @@ func _ready() -> void:
 	attr_label.fit_content = true
 	attr_label.scroll_active = false
 	attr_label.custom_minimum_size = Vector2(410, 0)
-	attr_label.add_theme_font_size_override("normal_font_size", 18)
+	attr_label.add_theme_font_size_override("normal_font_size", 15)
 	attr_label.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
-	lb.add_child(Ui.label("Birth attributes", 24))
+	lb.add_child(Ui.label("Birth attributes", 22))
 	lb.add_child(attr_label)
+	lb.add_theme_constant_override("separation", 6)
+	for ch in lb.get_children():
+		if ch is Label and (ch as Label).get_theme_font_size("font_size") >= 24:
+			(ch as Label).add_theme_font_size_override("font_size", 21)
 	# --- middle: origins
 	var mid := _panel(Vector2(550, 160), Vector2(480, 760))
 	var mb: VBoxContainer = mid.get_child(0)
@@ -325,12 +329,12 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	for k in tablets:
 		(tablets[k] as FateTablet).set_talent(tl[k], flip == "" or flip == k)
 	# attributes
-	var lines := []
+	var cells := []
 	for k in Attributes.LIST:
 		var v := float(attrs.get(k, 15.0)) + (5.0 if k == "fortune" and fate else 0.0)
-		var shown := Attributes.fortune_word(v) if k == "fortune" else "%d %s" % [roundi(v), Attributes.grade(v)]
-		lines.append("%s [color=#6b4a2a]%s[/color]" % [Attributes.NAME[k], shown])
-	attr_label.text = "  ·  ".join(lines)
+		var shown := Attributes.fortune_word(v) if k == "fortune" else "%d [color=#8a6a44]%s[/color]" % [roundi(v), Attributes.grade(v)]
+		cells.append("[cell]%s [b]%s[/b]   [/cell]" % [Attributes.NAME[k].replace("Divine Sense", "Div. Sense").replace("Comprehension", "Compr."), shown])
+	attr_label.text = "[table=3]" + "".join(cells) + "[/table]"
 	var o: Dictionary = Cultivation.ORIGINS[origin]
 	var speed := Talents.root_factor(r) if valid else 0.0
 	var extra := "  · the black seed multiplies it as you grow" if o.get("seed", false) else ("  · Blood Devouring Sutra: +40% battle insight" if origin == "demonic" else "")

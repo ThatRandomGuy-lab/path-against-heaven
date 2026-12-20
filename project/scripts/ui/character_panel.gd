@@ -197,7 +197,7 @@ func _talents() -> void:
 	_h("Spiritual root · %s" % Talents.tier_name(c.root))
 	for b in Talents.root_bars(c.root):
 		var n := int(b[1])
-		_t("%-10s %s%s  %d" % [Talents.el_name(b[0]), "■".repeat(n / 10), "□".repeat(10 - n / 10), n], 22, Color(Arts.ELEMENTS[b[0]].col).darkened(0.35) if Arts.ELEMENTS.has(b[0]) else Color.BLACK)
+		_t("%-10s %s%s  %d" % [Talents.el_name(b[0]), "■".repeat(n / 10), "□".repeat(10 - n / 10), n], 22, Color(Arts.ELEMENTS[b[0]].col).darkened(0.6) if Arts.ELEMENTS.has(b[0]) else Color.BLACK)
 	var fused: Array = c.root.get("fused", [])
 	if not fused.is_empty():
 		_t("Mutated from %s. It counts as its parents for matching arts, at half the bonus." % " + ".join(fused.map(func(x): return Talents.el_name(x))), 19, Color(0.35, 0.3, 0.25))
@@ -216,7 +216,7 @@ func _talents() -> void:
 			continue
 		var d := Talents.data(kind, String(t.id))
 		var st := int(t.get("stage", 0))
-		_t("%s %s · %s · %s" % [d.name, d.cn, String(d.tier).capitalize(), Talents.STAGES[st]], 24, Color(d.col).darkened(0.45))
+		_t("%s %s · %s · %s" % [d.name, d.cn, String(d.tier).capitalize(), Talents.STAGES[st]], 24, Color(d.col).darkened(0.68))
 		_t("Passives: " + String(d.txt[0]), 20)
 		var sk := Arts.tech(String(d.get("skill", "")))
 		if not sk.is_empty():

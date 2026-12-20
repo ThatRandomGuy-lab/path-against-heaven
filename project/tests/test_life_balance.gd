@@ -97,7 +97,8 @@ func live(origin: String, seed_val: int) -> Dictionary:
 					l.buy("qi_gathering", "qinghe")
 					l.use_item("qi_gathering")
 				secs += go(l, WorldMap.start_location(l.c.origin))
-	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "alive": l.c.alive, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions}
+	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "alive": l.c.alive, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions,
+		"tier": Talents.tier_name(cv.root).split(" (")[0].replace("Pseudo root (five-mixed)", "Pseudo root")}
 
 func _initialize() -> void:
 	var report := []
@@ -125,7 +126,22 @@ func _initialize() -> void:
 	check(res.mortal[0] >= 12 and res.mortal[1] >= 46.0 and res.mortal[1] <= 90.0, "mortal reaches Foundation around 50–75 in most lives (%d/20, %.1f)" % [res.mortal[0], res.mortal[1]])
 	for o in res:
 		check(res[o][2] >= 45.0 and res[o][2] <= 130.0, "%s: one Qi Condensation life ≈ 1–2 hours of play (%.0f min)" % [o, res[o][2]])
+	# M1b.2: the demonic root is fully random, so report its pace by root tier (40 more lives)
+	var by_tier := {}
+	for k in 40:
+		var r := live("demonic", 5000 + k * 53)
+		var tname: String = r.tier if not String(r.tier).begins_with("Mutated") else "Mutated root"
+		if not by_tier.has(tname):
+			by_tier[tname] = []
+		by_tier[tname].append(r.age if r.fe else 999.0)
+	for tname in by_tier:
+		var a: Array = by_tier[tname]
+		a.sort()
+		var line := "demonic, %s: %d lives, median Foundation age %s" % [tname, a.size(), "%.1f" % a[a.size() / 2] if a[a.size() / 2] < 900.0 else "never"]
+		report.append(line)
+		print("INFO ", line)
 	var f := FileAccess.open("user://balance_report.txt", FileAccess.WRITE)
+	report.append("")
 	f.store_string("\n".join(report))
 	f.close()
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)

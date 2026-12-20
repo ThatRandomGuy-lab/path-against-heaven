@@ -171,20 +171,27 @@ func _target_frame(t: Actor) -> void:
 	# M1b.2: divine-sense inspection of a cultivator (hover a foe)
 	if t.has_meta("npc"):
 		var lvl: int = world.inspect_level(t)
-		var npc: Dictionary = t.get_meta("npc")
-		var lines := []
-		if lvl == 2:
-			lines.append("Root: " + Talents.root_name(npc.root))
-			for k in ["physique", "bone", "eye"]:
-				if not (npc[k] as Dictionary).is_empty():
-					lines.append("%s: %s" % [Talents.KIND_NAME[k], Talents.data(k, String(npc[k].id)).name])
-		elif lvl == 1:
-			lines.append("Your divine sense reads their realm, nothing deeper.")
-		else:
-			lines.append("??? Their divine sense is far stronger than yours.")
+		var lines := _inspect_lines(t)
 		_panel(Rect2(1386, 132, 520, 18 + 22 * lines.size()), 10)
 		for i in lines.size():
 			_text(Vector2(1400, 152 + 22 * i), String(lines[i]), 15, Color(0.85, 0.8, 1.0) if lvl == 2 else DIM, HORIZONTAL_ALIGNMENT_LEFT, 496)
+
+func _inspect_lines(t: Actor) -> Array:
+	var lvl: int = world.inspect_level(t)
+	var npc: Dictionary = t.get_meta("npc")
+	var lines := []
+	if lvl == 2:
+		var b := Talents.best(npc.root)
+		var m := Talents.mutation(npc.root)
+		lines.append("Root: %s · %s %d" % [Talents.tier_name(npc.root).replace(" (rare)", "").replace(" (very rare)", ""), Talents.el_name(m if m != "" else String(b[0])), int(npc.root.elements[m]) if m != "" else int(b[1])])
+		for k in ["physique", "bone", "eye"]:
+			if not (npc[k] as Dictionary).is_empty():
+				lines.append("%s: %s" % [Talents.KIND_NAME[k], Talents.data(k, String(npc[k].id)).name])
+	elif lvl == 1:
+		lines.append("Your divine sense reads their realm, nothing deeper.")
+	else:
+		lines.append("??? Their divine sense is far stronger than yours.")
+	return lines
 
 ## Minimap: the whole ground, solid props, beasts and foes, loot, you; the camera view as a box.
 func _minimap(r: Rect2) -> void:
@@ -249,7 +256,10 @@ func _draw() -> void:
 	if t:
 		_target_frame(t)
 	if world.mode in ["map", "encounter"]:
-		_minimap(Rect2(1704, 146 if t else 30, 200, 134))
+		var my := 146.0 if t else 30.0
+		if t and t.has_meta("npc"):
+			my += 18.0 + 22.0 * _inspect_lines(t).size() + 8.0   # below the inspection panel
+		_minimap(Rect2(1704, my, 200, 134))
 	# title + timer
 	var title_w := maxf(_font().get_string_size(world.title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 40, 180)
 	_panel(Rect2(960 - title_w / 2, 12, title_w, 56), 14)
