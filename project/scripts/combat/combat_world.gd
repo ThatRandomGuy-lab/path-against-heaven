@@ -135,6 +135,7 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 	hero.items = Arts.ITEMS.duplicate(true)
 	hero.set_sword_count(3)
 	hero.rebuild_basic()
+	hero.use_frames("hero_sword", "sword")   # M0g painted-frame demo (sword form only)
 	actors.append(hero)
 	party.append(hero)
 	var b := Brain2D.new(hero, "player", "balanced", rng.randi())
@@ -1287,7 +1288,7 @@ func add_afterimage(a: Actor) -> void:
 	if a.rig and a.rig.v2:
 		# ink afterimage: a snapshot of the posed figure that fades in the element colour
 		var col: Color = Arts.ELEMENTS.get(a.element, Arts.ELEMENTS["none"]).col
-		fx.append({"type": "ghost", "parts": a.rig.snapshot(), "t": 0.0, "life": 0.3, "col": col})
+		fx.append({"type": "ghost", "parts": a.snapshot(), "t": 0.0, "life": 0.3, "col": col})
 		return
 	fx.append({"type": "after", "pos": a.position, "t": 0.0, "life": 0.25, "h": a.body_h, "r": a.radius})
 

@@ -81,6 +81,37 @@ var _weapon_spr: Sprite2D = null
 const WEAPON := {   # length in rig px, grip point as a fraction of the sprite width from the hilt end
 	"sword": [560.0, 0.12], "saber": [520.0, 0.13], "spear": [1250.0, 0.30]}
 const FIST := Vector2(-22.0, 40.0)   # fist centre relative to the wrist pivot (rig px)
+const GUARD := {"sword": 0.24, "saber": 0.22, "spear": 0.62}   # sprite width fraction where the hilt ends
+var _weapon_form := ""
+
+## "full" | "hilt" (paint-over sources: the painted hand grips a handle) | "blade" (overlay on painted frames)
+func set_weapon_part(part: String) -> void:
+	if _weapon_spr == null or _weapon_spr.texture == null:
+		return
+	var w: float = _weapon_spr.texture.get_width()
+	var h: float = _weapon_spr.texture.get_height()
+	var g: float = float(GUARD.get(_weapon_form, 0.24)) * w
+	match part:
+		"hilt":
+			_weapon_spr.region_enabled = true
+			_weapon_spr.region_rect = Rect2(0, 0, g, h)
+		"blade":
+			_weapon_spr.region_enabled = true
+			_weapon_spr.region_rect = Rect2(g, 0, w - g, h)
+		_:
+			_weapon_spr.region_enabled = false
+	# keep the grip point fixed whichever part is shown
+	var spec: Array = WEAPON.get(_weapon_form, [560.0, 0.12])
+	var sc: float = _weapon_spr.scale.x
+	var x0: float = -float(spec[1]) * w * sc + (g * sc if part == "blade" else 0.0)
+	_weapon_spr.position = Vector2(x0, -h * sc * 0.5)
+
+## Painted-frame mode: hide the cut-out body but keep animating it (weapon blade + swing trail stay live).
+func set_body_visible(vis: bool) -> void:
+	for b in bones:
+		for c in bones[b].get_children():
+			if c is Sprite2D:
+				c.visible = vis
 
 ## Held weapon for sword/saber/spear users (the same painted sprite as their projectile). "" = bare hands.
 func set_weapon(sprite_name: String, form: String) -> void:
@@ -100,6 +131,7 @@ func set_weapon(sprite_name: String, form: String) -> void:
 		_weapon.visible = false
 		return
 	var tex: Texture2D = load(path)
+	_weapon_form = form
 	var spec: Array = WEAPON[form]
 	var sc: float = float(spec[0]) / float(tex.get_width())
 	_weapon_spr.texture = tex
@@ -118,7 +150,8 @@ func animate(ctx: Dictionary, dt: float) -> void:
 		_from = _pose.duplicate()
 		_fade_t = 0.0
 		var md: Dictionary = RigAnim.MOVES.get(mv, {})
-		_fade_len = float(md.get("blend", 0.1))
+		# painted frames switch instantly; the hidden rig must match them (blade stays in the painted fist)
+		_fade_len = 0.0 if bool(ctx.get("no_blend", false)) else float(md.get("blend", 0.1))
 		_move = mv
 	_move_t = t
 	var pose := {}

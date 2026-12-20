@@ -143,6 +143,8 @@ func step(dt: float) -> void:
 		if turn[i] != 0.0:
 			vel[i] = vel[i].rotated(turn[i] * dt)
 		var m: Dictionary = meta[i]
+		if m.has("sprite"):
+			m["age"] = float(m.get("age", 0.0)) + dt   # visual only (emerge fade)
 		if m.has("fx") and m.fx.has("homing"):
 			var tgt = world.nearest_target(pos[i], team[i], 700.0)
 			if tgt:
@@ -251,6 +253,9 @@ func _update_render() -> void:
 			# keep the painting's "up" up when flying leftward (hands, tassels), never upside-down;
 			# thin needles get a minimum thickness so they stay visible
 			var flip_y := -1.0 if dirv.x < 0.0 else 1.0
+			# fade in over the first stretch of flight: the painted weapon emerges from the caster
+			var age: float = float(m.get("age", 0.0))
+			c.a *= clampf(age / 0.07, 0.15, 1.0)
 			var th := maxf(ln / asp, r)
 			_put_sprite(spr, 2 if t == 1 else 1, Transform2D(ang, Vector2(ln, th * flip_y), 0.0, ctr), Color(1, 1, 1, c.a))
 			continue

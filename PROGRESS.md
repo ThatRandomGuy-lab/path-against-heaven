@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~50% (M0f approved ("combat looks good"); M0g animation pass designed, awaiting approval; then M1)
+**Last updated:** 2026-12-19 · **Overall:** ~52% (M0g built: rig v2, flowing animation, impact feedback, painted-frame demo; awaiting your review; then M1a)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -70,8 +70,9 @@
 
 - 2026-12-20: M0f playtest: combat approved for now; characters look stiff when attacking/casting. Next-phase decisions: M0g animation pass first (rig v2 with hands/elbows, held weapons, hair+sash+apron springs, hip twist; smooth and flowing style; 3-hit chain per form; technique animations per type; idle/run/hurt/death/dash/ward/flee; hit-stop, screen shake with toggle, swing arcs, afterimages+dust; GIF previews; beasts later). Then M1 with the cultivation life loop first, delivered as playable sub-builds, with greybox character creation for all 3 origins. Draft: `DESIGN/06d-animation-m0g.md`.
 
+- 2026-12-20: M0g built (`DESIGN/M0g-report.md`): 42 painted frames in game for the hero's sword clips; the rest on rig v2. M0g design approved and built (rig v2, keyframed flowing animation, chains, techniques, states, impact feedback). Preview review: far arm looked disconnected and off-colour (darkened copy), a foot vanished behind the other leg mid-run, weapons not truly gripped. Answer: frame-by-frame CG. Pilot: prompt-only frames fail (WAI makes reference sheets, poses ignore prompts, identity drifts); ControlNet is not served; **paint-over (img2img, strength 0.6) of rig renders works** (connected far arm, real grip, both legs). Decision: demo set now (sword chain, idle, run, hurt, dash = 42 frames at 12 fps, hilt-only sources, blade overlaid live so element blades still work), full frame sets for the final protagonist design in M2 (~270 frames ≈ 1,100 Buzz per design). Sword angles fixed (no lag on a held weapon).
+
 ## Open questions
-- M0g design (`DESIGN/06d-animation-m0g.md`) awaiting approval.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -90,7 +91,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: beta cap raised to ~6,500 Buzz at M0 (from 3,000), staged in batches. Spent so far on this project: 863 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb).
+- Art budget: beta cap raised to ~6,500 Buzz at M0 (from 3,000), staged in batches. Spent so far on this project: 1,111 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames).
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.
@@ -114,3 +115,13 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | f.7b Stage 2: body arts (fist/palm/finger × 10, 29 sprites, cap 290) | ✅ | 288 Buzz incl. 3 rerolls; sprites keep 'up' up when flying left; needles get a minimum thickness |
 | f.7c Stage 3: spells (9 sprites, cap 90) | ✅ | 90 Buzz incl. 1 reroll; orb spells padded + solid |
 | f.8 Verify all 70 paths in game, builds, `DESIGN/M0f-report.md`, commit | ✅ | `builds/path-against-heaven-m0f-*`; 6 suites pass |
+
+## M0g status (animation pass)
+| Task | Status | Result |
+|---|---|---|
+| g.1 Rig v2 (16 parts: pelvis/chest split, hands, hair/sash/apron, back arm, weapon socket) | ✅ | `tools/rigs/m_v2.json`, slicer: dark masks, subtract+inpaint, copies, attach points |
+| g.2–g.4 Keyframed Catmull-Rom library, overlapping action, cross-fades, springs, held weapons | ✅ | `scripts/combat/rig_anim.gd`, `cutout_rig.gd` |
+| g.5–g.7 3-hit chains ×7 forms, 8 technique types + items, all states | ✅ | GIF previews in `art/anim_previews/` |
+| g.8 Hit-stop, screen shake (+ pause-menu toggle), swing arcs, afterimages + dust | ✅ | real-time only; determinism test passes |
+| g.11 Painted-frame demo (42 frames, paint-over) | ✅ | 168 Buzz; `project/art/frames/hero_sword/`, `tools/frame_cut.py`, frame player in `actor.gd` |
+| g.9–g.10 Review, tests, builds, `M0g-report.md` | ✅ | builds `builds/path-against-heaven-m0g-*`; awaiting your review |

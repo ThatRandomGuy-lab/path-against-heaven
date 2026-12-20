@@ -197,6 +197,40 @@ func _initialize() -> void:
 	wt.fire_basic(wt.hero, wt.hero.aim)
 	check(wt.bullets.meta[wt.bullets.count - 1].get("trail", "") == "fire", "fire + sword projectiles carry a flame trail")
 	wt.queue_free()
+	# 11b. M0g animation: every form chain + technique has a move; chains cycle and reset; feedback is real-time only
+	var all_moves := true
+	for f in ["sword", "saber", "spear", "fist", "palm", "finger", "spell"]:
+		for i in 3:
+			all_moves = all_moves and RigAnim.has_move("atk_%s_%d" % [f, i])
+	check(all_moves, "every form has its 3-hit animation chain")
+	var techs_ok := true
+	for id in Arts.TECH:
+		if Arts.TECH[id].get("slot", "") != "enemy" or id in RigAnim.TECH_MOVE:
+			techs_ok = techs_ok and RigAnim.has_move(RigAnim.tech_move(id))
+	check(techs_ok, "every human technique maps to an animation")
+	var sampled := true
+	var buf := {}
+	for mv in RigAnim.MOVES:
+		for tt in [0.0, 0.1, 0.33, 0.9]:
+			RigAnim.sample(mv, tt, tt, "sword", buf)
+			for j in RigAnim.JOINTS:
+				sampled = sampled and buf.has(j) and is_finite(float(buf[j]))
+	check(sampled, "every move samples to finite joint values")
+	var wc := world("duel_rival", 21)
+	var hc: Actor = wc.hero
+	var seq := []
+	for k in 4:
+		hc.basic_cd = 0.0
+		hc._fire_basic()
+		seq.append(hc.chain_idx)
+		steps(wc, 0.45)
+	steps(wc, 1.0)
+	hc.basic_cd = 0.0
+	hc._fire_basic()
+	check(seq == [0, 1, 2, 0] and hc.chain_idx == 0, "basic attacks cycle a 3-hit chain and reset after a pause (%s)" % str(seq))
+	wc.hit_feedback(wc.actors[1], hc, 80.0)
+	check(wc.hitstop_t == 0.0 and wc.shake_t == 0.0, "hit-stop and screen shake never run in headless simulations")
+	wc.queue_free()
 	# 12. determinism
 	var a1 := world("duel_rival", 42); a1.player_auto = true; var r1 := a1.simulate(150.0); var t1 := a1.elapsed; a1.queue_free()
 	var a2 := world("duel_rival", 42); a2.player_auto = true; var r2 := a2.simulate(150.0); var t2 := a2.elapsed; a2.queue_free()

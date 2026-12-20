@@ -56,6 +56,47 @@ var item_anim_t := 0.0
 var hit_back := false       # last hit came from behind
 var blinked := false        # last movement art was a blink
 var _ghost_t := 0.0
+# --- painted frames (M0g demo: hero, sword form) ---
+var frameset := {}            # frames.json of the set in use ({} = cut-out rig only)
+var frameset_dir := ""
+var frame_form := ""          # the basic form the painted set was drawn for
+var _frame_tex := {}          # "clip_NN" -> Texture2D (lazy)
+var frame_spr: Sprite2D = null
+
+## Use a painted frame set (art/frames/<set>/) for the clips it contains, while the basic form matches.
+func use_frames(set_name: String, form: String) -> void:
+	var dir := "res://art/frames/%s/" % set_name
+	if not FileAccess.file_exists(dir + "frames.json"):
+		return
+	frameset = JSON.parse_string(FileAccess.get_file_as_string(dir + "frames.json"))
+	frameset_dir = dir
+	frame_form = form
+	if frame_spr == null:
+		frame_spr = Sprite2D.new()
+		frame_spr.centered = false
+		add_child(frame_spr)
+		move_child(frame_spr, 0)   # behind the rig: the live blade overlay draws on top
+		frame_spr.visible = false
+
+func _frame_for(mv: String, t: float) -> Texture2D:
+	if frameset.is_empty() or String(basic_spec.get("form", "")) != frame_form:
+		return null
+	var clips: Dictionary = frameset.get("clips", {})
+	if not clips.has(mv):
+		return null
+	var c: Dictionary = clips[mv]
+	var n: int = int(c["n"])
+	var loop_len: float = float(c.get("loop", 0.0))
+	var idx: int
+	if loop_len > 0.0:
+		idx = int(fposmod(t, loop_len) / loop_len * n) % n
+	else:
+		idx = mini(int(t * float(frameset.get("fps", 12.0))), n - 1)
+	var key := "%s_%02d" % [mv, idx]
+	if not _frame_tex.has(key):
+		var path := frameset_dir + key + ".png"
+		_frame_tex[key] = load(path) if ResourceLoader.exists(path) else null
+	return _frame_tex[key]
 var arc: Node2D = null       # swing-arc drawer (child after the rig, so it draws on top)
 var combo_n := 0
 var combo_t := 0.0
@@ -203,6 +244,8 @@ func step(dt: float) -> void:
 	if state == "dead":
 		if rig.v2:
 			rig.animate({"move": "death", "t": state_t, "facing": facing}, dt)
+			if frame_spr and frame_spr.visible:
+				_show_frame("death", state_t)
 		else:
 			rig.pose("dead", clock, state_t)
 		# dissolve: fall, then fade out and leave the field (no bodies left on screen)
@@ -485,17 +528,43 @@ func _view_v2() -> void:
 		if item_anim_t > float(RigAnim.MOVES[item_anim]["len"]):
 			item_anim = ""
 	var stance: String = String(basic_spec.get("form", "")) if not basic_spec.is_empty() else ""
-	rig.animate({"move": mv, "t": t, "prog": prog, "stance": stance, "vx": vel.x + move.x * speed * (1.0 if state == "run" else 0.0),
+	var painted_mv := frame_spr != null and _frame_for(mv, t) != null
+	rig.animate({"move": mv, "t": t, "prog": prog, "stance": stance, "no_blend": painted_mv, "vx": vel.x + move.x * speed * (1.0 if state == "run" else 0.0),
 		"facing": facing, "pitch": pitch, "hit_back": hit_back, "flee": hero and bool(world.fleeing),
 		"overlay": item_anim, "overlay_t": item_anim_t}, _dt)
+	_show_frame(mv, t)
 	rig.flash(flash_t / 0.12 if flash_t > 0.0 else 0.0)
 	var a := 0.5 if iframes > 0.0 else (0.68 if ghost else 1.0)
 	rig.modulate.a = a
 	if freeze_t > 0.0:
 		rig.modulate = Color(0.6, 0.85, 1.3, a)
+	if frame_spr and frame_spr.visible:
+		frame_spr.modulate = rig.modulate
 	if arc:
 		arc.queue_redraw()
 	queue_redraw()
+
+func _show_frame(mv: String, t: float) -> void:
+	if frame_spr == null:
+		return
+	var tex := _frame_for(mv, t)
+	var painted := tex != null
+	frame_spr.visible = painted
+	rig.set_body_visible(not painted)
+	rig.set_weapon_part("blade" if painted else "full")
+	if painted:
+		frame_spr.texture = tex
+		var k: float = rig.scale.y / float(frameset.get("scale", 0.78))
+		var anc: Array = frameset.get("anchor", [360, 1186])
+		frame_spr.offset = Vector2(-float(anc[0]), -float(anc[1]))
+		frame_spr.scale = Vector2(k * (1.0 if facing == 1 else -1.0), k)   # frames are painted facing right
+
+## Posed look for afterimages: painted frame (if showing) + the live rig parts.
+func snapshot() -> Array:
+	var out: Array = rig.snapshot()
+	if frame_spr and frame_spr.visible and frame_spr.texture:
+		out.push_front([frame_spr.texture, frame_spr.get_global_transform(), frame_spr.offset])
+	return out
 
 ## Ink-brush smear along the weapon tip / striking fist path, in the element colour.
 class SwingArc extends Node2D:
