@@ -1,0 +1,66 @@
+{
+ "batch": "batch5f_icon_reroll_p2",
+ "buzz_cap": 65.0,
+ "jobs": [
+  {
+   "id": "TL2-chaos_body",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94502,
+   "prompt": "game icon, symbolic emblem, a large grey chaos vortex with five colours of qi tangled inside it, red green blue gold and white, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TL2-rebel_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94504,
+   "prompt": "game icon, symbolic emblem, a large black bone cracked with glowing red light, held upright against a stormy sky with lightning, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TL2-annihilation_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94506,
+   "prompt": "game icon, symbolic emblem, a large black and blood-red cracked eye radiating destructive dark red energy, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TS2-tk_chaos_qi",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94508,
+   "prompt": "game skill icon, a large explosion of five-coloured chaotic qi, red green blue gold and white swirling, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TS2-tk_dragon_claw",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94510,
+   "prompt": "game skill icon, three large golden dragon claw slash marks tearing through the air, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TS2-tk_terror_gaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94512,
+   "prompt": "game skill icon, a large crimson eye casting a dark wave of fear, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  }
+ ]
+}

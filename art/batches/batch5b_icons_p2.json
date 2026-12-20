@@ -1,0 +1,186 @@
+{
+ "batch": "batch5b_icons_p2",
+ "buzz_cap": 185.0,
+ "jobs": [
+  {
+   "id": "TL-jade_marrow",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93023,
+   "prompt": "game icon, symbolic emblem, a glowing jade-white bone resting in clear spirit water, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-sword_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93026,
+   "prompt": "game icon, symbolic emblem, a white bone shaped like a sword blade glowing with sword intent, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-fiend_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93029,
+   "prompt": "game icon, symbolic emblem, a dark purple-black bone with glowing red demonic runes and black smoke, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-supreme_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93032,
+   "prompt": "game icon, symbolic emblem, a radiant golden bone with one glowing supreme rune, majestic golden rays, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-truth_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93035,
+   "prompt": "game icon, symbolic emblem, a clear white eye with a glowing white pupil dispelling purple mist, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-fiend_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93038,
+   "prompt": "game icon, symbolic emblem, a crimson demonic slit-pupil eye surrounded by black smoke, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_frenzy",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93041,
+   "prompt": "game skill icon, an orange battle aura of rage around two crossed glowing blades, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_thunder_step",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93044,
+   "prompt": "game skill icon, a trail of violet lightning bolts like footprints across the ground, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_blazing_sun",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93047,
+   "prompt": "game skill icon, a ring of fire circling around a blazing sun, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_fiend_form",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93050,
+   "prompt": "game skill icon, a crimson demonic aura with horns of dark smoke, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_chaos_qi",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93053,
+   "prompt": "game skill icon, an explosion of five-coloured chaotic qi, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_miasma",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93056,
+   "prompt": "game skill icon, a cloud of toxic green miasma, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_jade_purity",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93059,
+   "prompt": "game skill icon, a jade-green protective shield bubble, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_bone_sword",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93062,
+   "prompt": "game skill icon, a white bone sword wave crescent, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_fiend_grip",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93065,
+   "prompt": "game skill icon, a dark crimson claw of shadow draining red essence, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_supreme",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93068,
+   "prompt": "game skill icon, a giant golden rune palm print of light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_dispel_gaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93071,
+   "prompt": "game skill icon, white light shattering a purple barrier, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_terror_gaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93074,
+   "prompt": "game skill icon, a crimson eye casting a dark aura of fear, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  }
+ ]
+}

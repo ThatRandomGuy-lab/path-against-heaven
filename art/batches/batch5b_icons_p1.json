@@ -1,0 +1,196 @@
+{
+ "batch": "batch5b_icons_p1",
+ "buzz_cap": 195.0,
+ "jobs": [
+  {
+   "id": "TL-golden_crow_blood",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93022,
+   "prompt": "game icon, symbolic emblem, a golden three-legged crow made of fire inside a blazing sun, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-dragon_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93025,
+   "prompt": "game icon, symbolic emblem, a golden dragon spine bone glowing with a dragon-scale pattern, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-rebel_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93028,
+   "prompt": "game icon, symbolic emblem, a black bone cracked with red light, pointing defiantly up at a stormy sky, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-immortal_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93031,
+   "prompt": "game icon, symbolic emblem, a luminous crystal bone glowing with soft white immortal light among clouds, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-hawk_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93034,
+   "prompt": "game icon, symbolic emblem, a sharp golden hawk eye with keen focus lines, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-sun_moon",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93037,
+   "prompt": "game icon, symbolic emblem, two eyes side by side, one golden like the sun, one silver like the moon, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-annihilation_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93040,
+   "prompt": "game icon, symbolic emblem, a black and blood-red cracked eye radiating destructive dark red energy, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_herb_heart",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93043,
+   "prompt": "game skill icon, green healing qi rising from a glowing spirit herb, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_immortal_light",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93046,
+   "prompt": "game skill icon, a column of soft white healing light descending, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_sword_intent",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93049,
+   "prompt": "game skill icon, a sword glowing with a bright white aura of sword intent, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_emperor_domain",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93052,
+   "prompt": "game skill icon, a golden imperial domain circle with dragon runes glowing on the ground, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_yin_surge",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93055,
+   "prompt": "game skill icon, a pale blue frost wave bursting outward from a circle, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_blood_blaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93058,
+   "prompt": "game skill icon, flames of burning blood rising upward, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_dragon_claw",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93061,
+   "prompt": "game skill icon, a golden dragon claw slash, three glowing claw marks, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_defy_heaven",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93064,
+   "prompt": "game skill icon, a red pillar of qi piercing upward through dark storm clouds, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_immortal_aura",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93067,
+   "prompt": "game skill icon, a soft white-blue aura ring with floating motes of light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_hawk_lock",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93070,
+   "prompt": "game skill icon, a golden targeting reticle of light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_sun_moon",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93073,
+   "prompt": "game skill icon, a cone of light that is half fire and half frost, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_annihilation",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93076,
+   "prompt": "game skill icon, a dark red explosion of annihilating energy, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  }
+ ]
+}

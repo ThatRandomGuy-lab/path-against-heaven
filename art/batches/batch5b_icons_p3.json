@@ -1,0 +1,186 @@
+{
+ "batch": "batch5b_icons_p3",
+ "buzz_cap": 185.0,
+ "jobs": [
+  {
+   "id": "TL-kirin",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93024,
+   "prompt": "game icon, symbolic emblem, a golden qilin horn emblem among auspicious clouds, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-dao_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93027,
+   "prompt": "game icon, symbolic emblem, a pale bone carved with glowing golden dao runes, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-phoenix_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93030,
+   "prompt": "game icon, symbolic emblem, a fiery bone wrapped in phoenix feathers of flame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-spirit_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93033,
+   "prompt": "game icon, symbolic emblem, a glowing jade-green eye seeing swirling flows of qi, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-heaven_eye",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93036,
+   "prompt": "game icon, symbolic emblem, a vertical golden third eye glowing inside a divine sigil, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TL-double_pupil",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93039,
+   "prompt": "game icon, symbolic emblem, an eye with two pupils in one iris, glowing violet-white, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_vajra",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93042,
+   "prompt": "game skill icon, a golden bell-shaped barrier of diamond light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_roar",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93045,
+   "prompt": "game skill icon, a red shockwave ring with the shape of a roaring tiger's head in the qi, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_frost_moon",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93048,
+   "prompt": "game skill icon, a ring of ice shards bursting outward under a crescent moon, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_soul_storm",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93051,
+   "prompt": "game skill icon, a storm of glowing violet soul needles, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_dao_resonance",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93054,
+   "prompt": "game skill icon, a glowing taiji symbol with rippling rings of light, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_rebuke",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93057,
+   "prompt": "game skill icon, a golden beam of heavenly light striking down from the clouds, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_kirin_blessing",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93060,
+   "prompt": "game skill icon, golden auspicious clouds shining around a qilin horn, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_dao_seal",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93063,
+   "prompt": "game skill icon, a golden seal stamp pressing down with glowing runes, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_rebirth_flame",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93066,
+   "prompt": "game skill icon, a phoenix of fire rising from flames, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_qi_sight",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93069,
+   "prompt": "game skill icon, a glowing green eye with glowing weak-point marks, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_heaven_gaze",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93072,
+   "prompt": "game skill icon, a golden beam shooting from a vertical third eye, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  },
+  {
+   "id": "TS-tk_pupil_light",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 93075,
+   "prompt": "game skill icon, a violet-white beam from an eye with two pupils, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters"
+  }
+ ]
+}

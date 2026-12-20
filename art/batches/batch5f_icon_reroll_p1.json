@@ -1,0 +1,76 @@
+{
+ "batch": "batch5f_icon_reroll_p1",
+ "buzz_cap": 75.0,
+ "jobs": [
+  {
+   "id": "TL2-calamity_poison",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94501,
+   "prompt": "game icon, symbolic emblem, a large dark green poison lotus dripping venom, toxic purple haze swirling around it, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TL2-dragon_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94503,
+   "prompt": "game icon, symbolic emblem, a large golden dragon spine bone glowing, dragon-scale pattern and golden qi, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TL2-fiend_bone",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94505,
+   "prompt": "game icon, symbolic emblem, a large dark purple-black bone covered in glowing red demonic runes with black smoke, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TS2-tk_annihilation",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94507,
+   "prompt": "game skill icon, a large dark red explosion of annihilating energy with black cracks, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TS2-tk_dao_seal",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94509,
+   "prompt": "game skill icon, a large golden square seal stamp pressing down with glowing dao runes, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TS2-tk_fiend_form",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94511,
+   "prompt": "game skill icon, a large crimson demonic aura with two horns of dark smoke and red eyes, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TS2-tk_miasma",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 94513,
+   "prompt": "game skill icon, a large swirling cloud of toxic green miasma with skull-shaped wisps, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, body, hands, text, letters, tiny, small, empty space"
+  }
+ ]
+}

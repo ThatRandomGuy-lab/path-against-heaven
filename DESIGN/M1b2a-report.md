@@ -1,6 +1,6 @@
 # M1b.2a report: cultivator identity (build 1 of 3)
 
-**Status:** built; all 13 test suites pass.
+**Status:** built; all 13 test suites pass, including the new `test_talents.gd`.
 **Design:** `DESIGN/13-m1b2-identity-world.md` (approved), including the research additions in §13.
 **Next:** build 2b (paper-doll equipment, artifacts, demonic methods, body forging), after your playtest.
 
@@ -121,12 +121,17 @@ Old M1b.1 saves cannot continue, as you chose. The title screen says so; the fil
 
 **Hunts:** auto-battle loses 6–25% HP per hunt (target 4–32%); kings are unchanged.
 
-## Art
-To be filled in once the batches finish:
-- 63 new projectile paths (9 elements × 7 forms);
-- 40 talent emblems and 36 skill icons;
-- the test stone and the fate tablet;
-- the slider seal.
+## Art (1,463 Buzz this build; the M1b.2 cap is 2,500, so about 1,040 is left for 2b and 2c)
+
+| Art | Buzz |
+|---|---|
+| **63 painted projectile paths** for the nine new elements (Anima, the same style as the M0f set), cut and turned to fly right | 567 |
+| **40 talent emblems + 36 awakened-skill icons** (Anima); 13 weak ones rerolled to be bolder | 890 |
+| **Root-testing stone + fate tablet** (one tablet reroll to remove carved faces) | 6 |
+| Slider seal | drawn by script, free |
+| Element swatches on the stone | drawn in code, free |
+
+Note: I split the icon batch into three parallel runs to save about 40 minutes. One job may have been in flight when the first run stopped, so up to about 10 Buzz may be unlogged.
 
 ## For your playtest
 1. Make a few new lives: try **Fate rerolls** and **Choice** mode, and watch the root stone and fate tablets.
