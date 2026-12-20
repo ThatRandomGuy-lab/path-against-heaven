@@ -1,0 +1,287 @@
+class_name EventPanel
+extends Control
+## M1b event player (Phase 7 §1): an illustration, novel-style prose and 2–4 choices.
+## Gated choices are written in Ink as "§lock:<hint>§<label>" and shown greyed out with the hint.
+## Tags on a line: `# fight: <encounter>` hands off to a real fight and resumes the story afterwards
+## (the Ink variable `won` tells it how the fight went); `# cg: <id>` swaps the illustration.
+
+var life: Life
+var story
+var event_id := ""
+var done_cb: Callable
+var return_scene := "res://scenes/residence.tscn"
+var dim: ColorRect
+var img: TextureRect
+var title_l: Label
+var prose: RichTextLabel
+var choices_box: VBoxContainer
+var auto := false        # tests and bots: fights resolve at once (won by chance), no scene change
+var auto_win := 0.7
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = false
+	if not get_tree().root.has_node("__InkRuntime"):
+		var rt = load("res://addons/inkgd/ink_runtime.gd").new()
+		get_tree().root.add_child.call_deferred(rt)
+	dim = ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.62)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(dim)
+	var panel := PanelContainer.new()
+	var sb := Ui.parchment()
+	sb.bg_color.a = 1.0
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.position = Vector2(140, 70)
+	panel.custom_minimum_size = Vector2(1640, 940)
+	panel.size = Vector2(1640, 940)
+	add_child(panel)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 26)
+	panel.add_child(hb)
+	img = TextureRect.new()
+	img.custom_minimum_size = Vector2(620, 890)
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	img.clip_contents = true
+	hb.add_child(img)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 12)
+	vb.custom_minimum_size = Vector2(930, 890)
+	hb.add_child(vb)
+	title_l = Ui.label("", 34)
+	vb.add_child(title_l)
+	prose = RichTextLabel.new()
+	prose.bbcode_enabled = true
+	prose.custom_minimum_size = Vector2(930, 560)
+	prose.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	prose.add_theme_font_size_override("normal_font_size", 23)
+	prose.add_theme_font_size_override("italics_font_size", 22)
+	prose.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
+	prose.scroll_following = true
+	vb.add_child(prose)
+	choices_box = VBoxContainer.new()
+	choices_box.add_theme_constant_override("separation", 10)
+	vb.add_child(choices_box)
+
+# ---------------------------------------------------------------- playing
+func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.tscn") -> void:
+	life = l
+	event_id = id
+	done_cb = done
+	return_scene = ret
+	_load_story()
+	story.choose_path_string(id)
+	_open()
+	_continue()
+
+## Back from a fight an event started: apply the fight, then carry on from the saved story state.
+func resume(l: Life, result: Dictionary, done: Callable) -> void:
+	life = l
+	done_cb = done
+	var pe: Dictionary = life.world.get("pending_event", {})
+	life.world.erase("pending_event")
+	event_id = String(pe.get("id", ""))
+	return_scene = String(pe.get("return", "res://scenes/residence.tscn"))
+	var lines := life.apply_fight(result)
+	_load_story()
+	story.state.load_json(String(pe.get("state", "")))
+	story.variables_state.set_variable("won", String(result.get("result", "")) == "victory")
+	_open()
+	prose.append_text("[color=#5a3a20][i]%s[/i][/color]\n\n" % "\n".join(lines))
+	if not life.c.alive:
+		_end_button()
+		return
+	_continue()
+
+func _load_story() -> void:
+	story = InkStory.new(FileAccess.get_file_as_string("res://ink/events.ink.json"))
+	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
+			"gain_cave", "dao", "spring_flow", "defend_ferry"]:
+		story.bind_external_function(f, self, "_x_" + f, false)
+	story.bind_external_function("flag", self, "_x_flag", true)
+	story.bind_external_function("adult_ok", self, "_x_adult_ok", true)
+	var c := life.c
+	var vs = story.variables_state
+	GameSettings.load_once()
+	for kv in [["realm", c.realm], ["layer", c.layer], ["ladder", int(life.ladder())], ["origin", c.origin],
+			["location", c.location], ["region", String(life.here().get("region", ""))], ["stones", c.spirit_stones],
+			["age", int(c.age_years())], ["injured", c.injury_days > 0.0], ["tide", World.tide_active(life)],
+			["toggle18", GameSettings.adult], ["name", c.name], ["male", c.gender == "male"],
+			["sect", String(Cultivation.SECT_OF.get(c.origin, "Qingxu Sect"))], ["won", false], ["open_air", life.open_air()],
+			["spring", life.spring_flowing()]]:
+		vs.set_variable(kv[0], kv[1])
+
+func _open() -> void:
+	var meta: Dictionary = Director.index().get(event_id, {})
+	title_l.text = String(meta.get("title", "An encounter"))
+	_set_cg(String(meta.get("cg", "")))
+	prose.clear()
+	for ch in choices_box.get_children():
+		ch.queue_free()
+	visible = true
+
+func _set_cg(cg: String) -> void:
+	var p := "res://art/events/%s.jpg" % cg
+	if cg != "" and ResourceLoader.exists(p):
+		img.texture = load(p)
+		return
+	var kind := String(life.here().get("kind", "town"))
+	var bp := "res://art/backdrops/%s.jpg" % kind
+	img.texture = load(bp) if ResourceLoader.exists(bp) else null
+
+func _continue() -> void:
+	while story.can_continue:
+		var line: String = story.continue_story()
+		var fight := ""
+		for t in story.current_tags:
+			var kv := String(t).split(":", true, 1)
+			var k := kv[0].strip_edges()
+			var v := kv[1].strip_edges() if kv.size() > 1 else ""
+			match k:
+				"cg": _set_cg(v)
+				"fight": fight = v
+		if line.strip_edges() != "":
+			prose.append_text(line.strip_edges() + "\n\n")
+		if fight != "":
+			_start_fight(fight)
+			return
+	_show_choices()
+
+func _show_choices() -> void:
+	for ch in choices_box.get_children():
+		ch.queue_free()
+	var chs: Array = story.current_choices
+	if chs.is_empty():
+		_end_button()
+		return
+	for ch in chs:
+		var t: String = ch.text
+		var idx: int = ch.index
+		if t.begins_with("§lock:"):
+			var parts := t.substr(6).split("§", true, 1)
+			var b := _choice_button("%s   (%s)" % [parts[1] if parts.size() > 1 else "", parts[0]], func(): pass)
+			b.disabled = true
+		else:
+			_choice_button(t, func(): _choose(idx, t))
+
+func _choice_button(t: String, cb: Callable) -> Button:
+	var b := Ui.button(t, cb)
+	b.toggle_mode = false
+	b.custom_minimum_size = Vector2(930, 56)
+	b.add_theme_font_size_override("font_size", 21)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	choices_box.add_child(b)
+	return b
+
+func _choose(idx: int, t: String) -> void:
+	prose.append_text("[i][color=#6b2a18]» %s[/color][/i]\n\n" % t)
+	for ch in choices_box.get_children():
+		ch.queue_free()
+	story.choose_choice_index(idx)
+	_continue()
+
+func _end_button() -> void:
+	for ch in choices_box.get_children():
+		ch.queue_free()
+	_choice_button("Continue", _finish)
+
+func _finish() -> void:
+	visible = false
+	life.autosave()
+	if done_cb.is_valid():
+		done_cb.call()
+
+func _start_fight(enc: String) -> void:
+	if auto:
+		var won := life.rng.randf() < auto_win
+		var lines := life.apply_fight({"fight": "event:" + enc, "result": "victory" if won else "defeat", "kills": {},
+			"spirit_stones": 0, "cores": 0, "hp_frac": 0.5 if won else 0.0})
+		prose.append_text("[i]%s[/i]\n\n" % "\n".join(lines))
+		story.variables_state.set_variable("won", won)
+		_continue()
+		return
+	life.world["pending_event"] = {"id": event_id, "state": story.state.to_json(), "return": return_scene}
+	life.autosave()
+	var tr := get_tree().root
+	tr.set_meta("combat_opts", life.fight_opts("event:" + enc))
+	tr.set_meta("return_scene", return_scene)
+	get_tree().change_scene_to_file("res://scenes/combat.tscn")
+
+# ---------------------------------------------------------------- Ink externals (they change the life)
+func _x_money(n):
+	life.c.spirit_stones = maxi(0, life.c.spirit_stones + int(n))
+	return life.c.spirit_stones
+
+func _x_give(item, n):
+	var id := String(item)
+	if Cultivation.QUICK_PRICES.has(id):
+		life.c.combat_items[id] = int(life.c.combat_items.get(id, 0)) + int(n)
+	else:
+		life.c.items[id] = int(life.c.items.get(id, 0)) + int(n)
+	return true
+
+func _x_mat(name, n):
+	life.c.materials[String(name)] = int(life.c.materials.get(String(name), 0)) + int(n)
+	return true
+
+func _x_insight(frac):
+	var b: float = life.c.needed() * float(frac)
+	life.c.base = minf(life.c.base + b, life.c.needed() * 1.5)
+	return roundi(b)
+
+func _x_injure(days):
+	life.c.injury_days = maxf(life.c.injury_days, float(days))
+	return true
+
+func _x_wait(days):
+	life.pass_time(float(days))
+	return life.c.alive
+
+func _x_setflag(name):
+	life.world.flags[String(name)] = true
+	return true
+
+func _x_flag(name):
+	return bool(life.world.flags.get(String(name), false))
+
+func _x_rumour(text):
+	life.add_rumour(String(text))
+	return true
+
+func _x_chance(p):
+	return life.rng.randf() < float(p)
+
+func _x_log(text):
+	life.c.add_log(String(text))
+	return true
+
+func _x_goto(loc):
+	if WorldMap.LOCATIONS.has(String(loc)):
+		life.c.location = String(loc)
+	return true
+
+func _x_gain_cave(loc, qi):
+	life.c.caves[String(loc)] = {"qi": float(qi), "kind": "own", "until": -1.0}
+	life.c.add_log("You now hold a cave at %s (qi %.1f)." % [WorldMap.loc(String(loc)).get("name", loc), float(qi)])
+	return true
+
+func _x_dao(delta):
+	life.c.dao_heart = clampf(life.c.dao_heart + float(delta), 0.8, 1.2)
+	return true
+
+func _x_spring_flow(days):
+	life.world.flags["spring_until"] = life.c.day + float(days)
+	return true
+
+func _x_defend_ferry():
+	life.world.flags["ferry_defended_%d" % (int(life.world.tide.get("count", 0)) + 1)] = true
+	return true
+
+## The age/consent guard (Phase 7 §8): every participant 18+, and the 18+ toggle on.
+func _x_adult_ok(a, b):
+	GameSettings.load_once()
+	return GameSettings.adult and int(a) >= 18 and int(b) >= 18

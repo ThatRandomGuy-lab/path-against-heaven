@@ -1,0 +1,30 @@
+{
+ "batch": "batch3a_map",
+ "buzz_cap": 12,
+ "jobs": [
+  {
+   "id": "MAP-a",
+   "size": "landscape",
+   "env": true,
+   "quantity": 2,
+   "seed": 94000,
+   "init_image": "art/map/layout.png",
+   "strength": 0.7,
+   "prompt": "top-down fantasy world map, traditional chinese ink wash painting on aged rice paper, seen from directly above, a dense dark green forest in the north-west, a snowy mountain range with cloud-wrapped peaks in the north-east, a dark blood-red marsh with murky pools in the south-east, green farmland and ochre hills in the south-west, a river winding from the mountains past a small walled city in the centre down to the south, the sea along the east coast, misty faded edges, painterly brushwork, muted colours, no text",
+   "neg_extra": ", text, letters, labels, legend, compass rose, grid, frame, border, perspective, horizon, sky, people, buildings close-up",
+   "mature": false
+  },
+  {
+   "id": "MAP-b",
+   "size": "landscape",
+   "env": true,
+   "quantity": 2,
+   "seed": 94100,
+   "init_image": "art/map/layout.png",
+   "strength": 0.8,
+   "prompt": "top-down fantasy world map, traditional chinese ink wash painting on aged rice paper, seen from directly above, a dense dark green forest in the north-west, a snowy mountain range with cloud-wrapped peaks in the north-east, a dark blood-red marsh with murky pools in the south-east, green farmland and ochre hills in the south-west, a river winding from the mountains past a small walled city in the centre down to the south, the sea along the east coast, misty faded edges, painterly brushwork, muted colours, no text",
+   "neg_extra": ", text, letters, labels, legend, compass rose, grid, frame, border, perspective, horizon, sky, people, buildings close-up",
+   "mature": false
+  }
+ ]
+}

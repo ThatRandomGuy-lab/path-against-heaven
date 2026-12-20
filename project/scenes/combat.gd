@@ -66,7 +66,11 @@ func _to_residence(retreat := false) -> void:
 	if retreat and world.running:
 		r["result"] = "retreat"
 	get_tree().root.set_meta("combat_result", r)
-	get_tree().change_scene_to_file("res://scenes/residence.tscn")
+	# M1b: fights started from the map (travel events) return to the map; the rest to the place you are at
+	var back := String(get_tree().root.get_meta("return_scene", "res://scenes/residence.tscn"))
+	if get_tree().root.has_meta("return_scene"):
+		get_tree().root.remove_meta("return_scene")
+	get_tree().change_scene_to_file(back)
 
 func _menu() -> void:
 	get_tree().paused = false

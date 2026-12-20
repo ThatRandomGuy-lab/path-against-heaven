@@ -1,0 +1,131 @@
+extends SceneTree
+## M1b: the event index, the director, and every event played many times by a random-choice bot
+## (coverage: no dead ends, no runaway loops, locked choices never taken, the 18+ guard holds).
+var fails := 0
+
+func check(c: bool, m: String) -> void:
+	if c: print("PASS ", m)
+	else: fails += 1; print("FAIL ", m)
+
+func mk(origin: String, seed_val := 7) -> Life:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var cv := Cultivator.create("Test", "male", origin, Cultivation.roll_root(origin, rng), "fate", "cultivator", "choose", rng)
+	return Life.start_new(cv, seed_val, "test_events")
+
+func _press(panel: EventPanel, prefix: String) -> void:
+	for b in panel.choices_box.get_children():
+		if b is Button and not b.is_queued_for_deletion() and String(b.text).begins_with(prefix):
+			b.pressed.emit()
+			return
+
+func _initialize() -> void:
+	var rt = load("res://addons/inkgd/ink_runtime.gd").new()
+	root.add_child(rt)
+	await process_frame
+	GameSettings.load_once()
+	var idx := Director.index()
+	check(idx.size() >= 16, "the event index holds the M1b events (%d)" % idx.size())
+	var triggers := {}
+	var no_cg := []
+	for id in idx:
+		triggers[String(idx[id].trigger)] = true
+		if String(idx[id].cg) == "":
+			no_cg.append(id)
+	check(triggers.has("travel") and triggers.has("enter") and triggers.has("rest") and triggers.has("tavern") and triggers.has("seclusion"), "every trigger has events (%s)" % str(triggers.keys()))
+	check(no_cg.is_empty(), "every event names its illustration")
+	# play every event 10 times with random choices
+	var panel := EventPanel.new()
+	panel.auto = true
+	root.add_child(panel)
+	await process_frame
+	var stuck := []
+	var locked_taken := 0
+	var plays := 0
+	var origins := ["mortal", "genius", "demonic"]
+	for id in idx:
+		for k in 10:
+			var l := mk(origins[k % 3], 50 + k)
+			l.c.spirit_stones = [0, 25, 200][k % 3]
+			l.c.layer = [1, 6, 12][k % 3]
+			var loc := String(idx[id].location)
+			if loc != "":
+				l.c.location = loc
+			var done := [false]
+			panel.play(l, id, func(): done[0] = true)
+			var steps := 0
+			while not done[0] and steps < 40:
+				steps += 1
+				var btns := panel.choices_box.get_children().filter(func(b): return b is Button and not b.is_queued_for_deletion())
+				var live := btns.filter(func(b): return not b.disabled)
+				for b in btns:
+					if b.disabled and not String(b.text).contains("("):
+						locked_taken += 1
+				if live.is_empty():
+					break
+				live[l.rng.randi_range(0, live.size() - 1)].pressed.emit()
+			plays += 1
+			if not done[0]:
+				stuck.append(id)
+	check(stuck.is_empty(), "%d random plays end cleanly (stuck: %s)" % [plays, str(stuck)])
+	check(locked_taken == 0, "locked choices always show their reason")
+	# the 18+ guard: toggle off → the adult knot is skipped with neutral text; the director never picks adult events
+	GameSettings.adult = false
+	var la := mk("genius", 9)
+	la.c.location = "wanbao_city"
+	la.c.spirit_stones = 100
+	var adult_text := ""
+	panel.play(la, "pleasure_house", func(): pass)
+	_press(panel, "Ask whether")
+	adult_text = panel.prose.get_parsed_text()
+	check(adult_text.contains("refills your cup instead") and not adult_text.contains("sandalwood"), "18+ off: the adult scene is skipped with neutral text")
+	var any_adult := false
+	for t in ["travel", "service", "enter", "tavern"]:
+		for cnd in Director.candidates(la, t):
+			if bool(idx[cnd[0]].adult):
+				any_adult = true
+	check(not any_adult, "18+ off: the director never offers adult events")
+	GameSettings.adult = true
+	check(la.c.age_years() < 18.0, "a new cultivator is %.1f years old" % la.c.age_years())
+	panel.play(la, "pleasure_house", func(): pass)
+	_press(panel, "Ask whether")
+	check(not panel.prose.get_parsed_text().contains("I would like that"), "18+ on but you are under 18: the guard blocks the scene")
+	la.c.birth_day -= 4.0 * Cultivation.DAYS_PER_YEAR
+	panel.play(la, "pleasure_house", func(): pass)
+	_press(panel, "Ask whether")
+	check(panel.prose.get_parsed_text().contains("I would like that"), "18+ on and both adults: the scene plays")
+	var ly := mk("mortal", 21)
+	var young_adult := false
+	for t in ["travel", "service"]:
+		for cnd in Director.candidates(ly, t):
+			if bool(idx[cnd[0]].adult):
+				young_adult = true
+	check(not young_adult, "18+ on: the director never offers adult events to a cultivator under 18")
+	GameSettings.adult = false
+	# the director: place, conditions, cooldowns, once
+	var ld := mk("mortal", 11)
+	ld.c.location = "willow_ferry"
+	var ids := Director.candidates(ld, "enter").map(func(x): return x[0])
+	check(ids.has("village_boars") and not ids.has("tide_ferry"), "Willow Ferry: boars in quiet times (%s)" % str(ids))
+	ld.world.tide = {"stage": "active", "end": ld.c.day + 30.0}
+	ids = Director.candidates(ld, "enter").map(func(x): return x[0])
+	check(ids.has("tide_ferry") and not ids.has("village_boars"), "during the Beast Tide, Willow Ferry begs for defenders")
+	Director.record(ld, "tide_ferry")
+	ids = Director.candidates(ld, "enter").map(func(x): return x[0])
+	check(not ids.has("tide_ferry"), "an event rests for its cooldown after it fires")
+	var lg := mk("genius", 12)
+	lg.c.location = "xuanji_sect"
+	check(Director.candidates(lg, "enter").map(func(x): return x[0]).has("elder_test"), "the genius meets Elder Mo at Xuanji")
+	Director.record(lg, "elder_test")
+	check(not Director.candidates(lg, "enter").map(func(x): return x[0]).has("elder_test"), "once-only events never repeat")
+	var lm := mk("mortal", 13)
+	lm.c.location = "xuanji_sect"
+	check(not Director.candidates(lm, "enter").map(func(x): return x[0]).has("elder_test"), "conditions filter events (only the genius is tested)")
+	var lo := mk("mortal", 14)
+	lo.c.location = "willow_ferry"
+	check(Director.candidates(lo, "seclusion").map(func(x): return x[0]).has("open_thief"), "open-air seclusion can draw a thief")
+	lo.c.location = "qingxu_sect"
+	check(not Director.candidates(lo, "seclusion").map(func(x): return x[0]).has("open_thief"), "a sealed cave keeps thieves out")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_events.json"))
+	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
+	quit(fails)

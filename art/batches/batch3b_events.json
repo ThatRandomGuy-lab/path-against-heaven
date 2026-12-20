@@ -1,0 +1,238 @@
+{
+ "batch": "batch3b_events",
+ "buzz_cap": 95,
+ "jobs": [
+  {
+   "id": "EV-ferry_toll",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95001,
+   "prompt": "1boy, old man, elderly ferryman, wrinkled face, thin white beard, conical straw hat, patched grey robe, splicing a rope with his hands, sitting at the stern of an old wooden ferry boat, misty river at dawn, weeping willows, small chinese fishing village pier in the background, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-village_boars",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95002,
+   "prompt": "1boy, middle-aged man, chinese village headman, holding a straw hat against his chest, mud on his trousers, worried pleading expression, looking at viewer, farming village gate, trampled millet field behind him, two huge black boars with iron-grey hide in the far field, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-tide_ferry",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95003,
+   "prompt": "multiple boys, villagers holding fishing spears behind a barricade of carts and overturned boats, river village at dusk, red sky, smoke rising, packs of spirit wolves and black boars charging out of a dark forest across the river, a thunder hawk in the sky, battle, wide shot, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-black_seed",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95004,
+   "prompt": "1boy, adult man in long black robes seen from behind, standing alone at the top of a colossal stone staircase of nine ruined temple terraces, black qi swirling like smoke, dark starry sky, giant pale moon, dreamlike, surreal, ominous, from below, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-herb_guardian",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95005,
+   "prompt": "no humans, a glowing pale blue spirit herb with seven silver-veined leaves growing in a mossy hollow of a split ancient oak, a huge silver-grey wolf sleeping curled around the hollow, two wolves dozing nearby, dark forest, soft light rays, fireflies, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-hunters_tale",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95006,
+   "prompt": "1girl, adult woman, mature female, one-eyed huntress with a leather eyepatch, scar on cheek, fur-lined cloak, laughing while telling a story beside a big campfire, rough hunters sitting around the fire in the background, iron cauldron with antlers, pine forest at night, warm firelight, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-elder_test",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95007,
+   "prompt": "1boy, elderly man, sect elder in white and gold daoist robes, long white beard, hands hidden in his sleeves, polite smile, narrowed eyes, standing on a terrace of white jade above a sea of clouds, mountain peaks with pavilions, 1girl, adult woman attendant in water-blue robes standing behind him with glowing water around her hands, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-hermit_chess",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95008,
+   "prompt": "1boy, old hermit in a patched grey robe, long grey hair, sitting cross-legged at a stone go board with black and white stones, under a twisted ancient pine on a mountain summit, sea of clouds below, calm, serene, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-puppet_offer",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95009,
+   "prompt": "1boy, mysterious man wearing a red lacquered mask and dark red robes, sitting behind a table covered with glass jars containing strange moving shapes, creepy marsh village square, villagers with blank empty eyes standing behind him, red lanterns, fog, dark atmosphere, eerie, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-pickpocket",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95010,
+   "prompt": "1boy, adult man, young man with a handsome scholar's face in ragged beggar clothes, sly smile, one hand raised, crowded night market street in a huge chinese fantasy city, thousands of glowing hanging lanterns, stalls selling flying swords and caged crickets, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-ambush_toll",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95011,
+   "prompt": "1boy, adult man, scruffy rogue cultivator in a faded grey robe, messy topknot, stubble, sitting on a boulder eating a peach, a sword lying across his knees, smirking, narrow dusty mountain road squeezed between two large boulders, afternoon light, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-ambush_bandits",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95012,
+   "prompt": "2boys, 1girl, bandit cultivators ambushing at a rocky mountain pass, two men in mismatched leather and iron armour with drawn swords, a woman in dark robes with water flowing around her hands, a glowing net of blue qi stretched across the path, dust, dramatic, menacing, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-open_beast",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95013,
+   "prompt": "no humans, a large spirit wolf with glowing yellow eyes stalking out of the dark at night, sniffing the air, forest clearing, moonlight, faint blue qi motes floating in the air, ominous, tense, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-open_thief",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95014,
+   "prompt": "1boy, adult man, thief in dark clothes and a cloth mask, crouching and reaching for a coin pouch, sneaking, night, moonlit roadside campsite, embers of a dying fire, tense, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-tavern_gossip",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95015,
+   "prompt": "multiple boys, multiple girls, crowded chinese fantasy tavern interior, travellers and cultivators drinking at wooden tables, wine jars, hanging lanterns, a drunk caravan guard telling a story, lively, warm light, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-pleasure_house",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95016,
+   "prompt": "1girl, adult woman, mature female, 27 years old, beautiful elegant courtesan in layered violet silk hanfu, hair ornaments and hairpins, gentle knowing smile, pouring tea, sitting beside a guqin, luxurious room with red silk curtains and paper lanterns, a black pond with floating lanterns outside the window, night, romantic atmosphere, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-road_cultivator",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95017,
+   "prompt": "no humans, a small campfire beside a country road at dusk, a hare roasting on a spit, a sword in a sharkskin sheath leaning against a log, a folded blanket, first stars in a purple sky, quiet landscape, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "EV-sect_summons",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 95018,
+   "prompt": "no humans, a glowing paper crane unfolding itself on the stone floor of a dark meditation cave, sealed stone door, candlelight, incense smoke, mysterious, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic panels, frame, border"
+  },
+  {
+   "id": "BG-sect",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 95101,
+   "prompt": "a chinese cultivation sect on a misty mountain, temple halls and pavilions on terraces, stone stairs, pine trees, clouds, wide view, no people",
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border",
+   "mature": false
+  },
+  {
+   "id": "BG-town",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 95102,
+   "prompt": "a chinese market town street with tiled roofs, shop signs and lanterns, mountains in the distance, afternoon, wide view, no people",
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border",
+   "mature": false
+  },
+  {
+   "id": "BG-city",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 95103,
+   "prompt": "a great walled chinese fantasy city by a river, thousands of rooftops, pagodas, lanterns, bustling, evening, wide view, no people",
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border",
+   "mature": false
+  },
+  {
+   "id": "BG-village",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 95104,
+   "prompt": "a small chinese fishing village on a misty river, wooden houses on stilts, a ferry boat, willow trees, dawn, wide view, no people",
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border",
+   "mature": false
+  },
+  {
+   "id": "BG-camp",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 95105,
+   "prompt": "a hunters' camp in a pine forest clearing, tents, drying hides, a big fire pit, smoke, evening, wide view, no people",
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border",
+   "mature": false
+  },
+  {
+   "id": "BG-ground",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 95106,
+   "prompt": "wild hunting grounds, a forest clearing with tall grass and old trees, beast tracks, mist, morning light, wide view, no people",
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border",
+   "mature": false
+  },
+  {
+   "id": "BG-spot",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 95107,
+   "prompt": "a mystical hidden spring among giant tree roots, glowing water, moss, faint spirit light, quiet, wide view, no people",
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border",
+   "mature": false
+  }
+ ]
+}

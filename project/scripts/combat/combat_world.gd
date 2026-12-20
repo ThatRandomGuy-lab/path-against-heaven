@@ -124,6 +124,7 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 		"duel_elder": _build_duel(opts, "elder")
 		"stress": _build_stress(opts)
 		"tribulation": _build_tribulation(opts)
+		"encounter": _build_encounter(opts)
 	_add_companions(int(opts.get("companions", 0)) if mode != "stress" else 0)
 	situational = opts.get("situational", "none")
 	if camera:
@@ -254,7 +255,7 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 		a.rig.hover = float(d.fly) / maxf(a.rig.scale.y, 0.01)
 	if d.get("enrage", false):
 		a.set_meta("enrage", true)
-	if String(d.realm) == "" or (ground_id != "" and d.kind in ["beast", "swarm", "boss"]):
+	if String(d.realm) == "" or (ground_id != "" and d.kind in ["beast", "swarm", "boss"]) or (mode == "encounter" and d.kind == "human"):
 		var band: Array = ground_band
 		var lay := (int(band[1]) + 1) if d.kind == "boss" else rng.randi_range(int(band[0]), int(band[1]))
 		a.realm_name = ("Qi Condensation %d" % mini(lay, 15)) if lay <= 15 else ("Foundation %s" % ["Early", "Middle", "Late", "Peak"][mini(lay - 16, 3)])
@@ -327,7 +328,7 @@ func _build_ground(opts: Dictionary) -> void:
 			spawn_enemy(type, clamp_to_walkable(spots[i] + Vector2(rng.randf_range(-130, 130), rng.randf_range(-90, 90)), 40.0), i)
 		if type == "wolf" and rng.randf() < 0.5:
 			spawn_enemy("wolf_alpha", clamp_to_walkable(spots[i] + Vector2(90, -60), 40.0), i)
-	if opts.get("no_boss", false):
+	if opts.get("no_boss", false) or String(g.king) == "":
 		return
 	boss = spawn_enemy(g.king, lair, 9)
 	brains[boss].leash = 1000.0
@@ -637,10 +638,59 @@ const GROUND_LOOK := {
 		"edge": ["dead1", "dead2", "pillar1", "pillar2"], "rock": ["boulder1", "boulder2", "rubble1", "rubble2", "pillar1"]},
 	"marsh": {"tex": "marsh_mud", "set": "marsh", "paper": Color(0.76, 0.8, 0.72), "green": Color(0.62, 0.7, 0.58), "dark": Color(0.55, 0.6, 0.54), "path": Color(0.66, 0.64, 0.52),
 		"edge": ["swamp_tree1", "swamp_tree2", "reeds1", "reeds2", "baishou/ink_vine"], "rock": ["reeds1", "reeds2", "baishou/ink_rock"], "decal": ["pool1", "pool2"]},
+	"beast_garden": {"tex": "cliffs_stone", "set": "cliffs", "paper": Color(0.84, 0.87, 0.8), "green": Color(0.72, 0.8, 0.68), "dark": Color(0.68, 0.72, 0.66), "path": Color(0.8, 0.78, 0.7),
+		"edge": ["cliff_pine", "baishou/ink_pine2", "baishou/ink_broad", "crag2"], "rock": ["shard1", "shard2", "baishou/rock1"]},
+	"blood_pens": {"tex": "marsh_mud", "set": "marsh", "paper": Color(0.8, 0.74, 0.7), "green": Color(0.68, 0.6, 0.56), "dark": Color(0.58, 0.5, 0.48), "path": Color(0.7, 0.6, 0.52),
+		"edge": ["swamp_tree1", "swamp_tree2", "reeds1", "baishou/ink_vine"], "rock": ["reeds2", "ravine/boulder2", "baishou/ink_rock"], "decal": ["pool1"]},
 	"cliffs": {"tex": "cliffs_stone", "set": "cliffs", "paper": Color(0.86, 0.87, 0.88), "green": Color(0.76, 0.8, 0.8), "dark": Color(0.7, 0.72, 0.76), "path": Color(0.8, 0.79, 0.75),
 		"edge": ["cliff_pine", "crag1", "crag2", "baishou/ink_pine2"], "rock": ["shard1", "shard2", "crag1", "ravine/boulder1"]},
 }
 var ground_id := ""
+var look_id := ""   # M1b encounters: the region's look without a hunting ground's stats
+
+## M1b event fights. Each lists its enemies (or "home": two beasts from your home ground) and, for beasts,
+## the hunting ground whose level they keep. Human foes scale to you (Life.fight_opts), never below the region.
+const ENCOUNTERS := {
+	"rogue_toll": {"name": "Ambush · a rogue cultivator", "enemies": [["rogue", 1]]},
+	"bandits": {"name": "Ambush · bandit cultivators at the pass", "enemies": [["rogue", 2], ["caster", 1]]},
+	"thief": {"name": "A thief in the night", "enemies": [["rogue", 1]]},
+	"village_boars": {"name": "Willow Ferry · boars in the fields", "ground": "hills", "enemies": [["boar", 2]]},
+	"herb_guardian": {"name": "Baishou · the herb's guardian", "ground": "baishou", "enemies": [["wolf_alpha", 1], ["wolf", 2]]},
+	"tide": {"name": "Beast Tide · the defence of Willow Ferry", "ground": "baishou", "enemies": [["wolf", 4], ["boar", 2], ["hawk", 1], ["wolf_alpha", 1]]},
+	"curious_beast": {"name": "A beast at your seclusion", "enemies": "home"},
+	"puppets": {"name": "Puppet Village · the master's puppets", "enemies": [["rogue", 2]]},
+	"elder_test": {"name": "Xuanji Sect · the elder's test", "enemies": [["caster", 1]]},
+}
+const REGION_LOOK := {"qinghe": "hills", "baishou": "baishou", "yunmu": "ravine", "xuezhao": "marsh", "wanbao": "hills"}
+
+func _build_encounter(opts: Dictionary) -> void:
+	var enc: Dictionary = ENCOUNTERS.get(String(opts.get("encounter", "")), ENCOUNTERS.rogue_toll)
+	ground_id = String(opts.get("ground", ""))
+	look_id = ground_id if ground_id != "" else String(REGION_LOOK.get(String(opts.get("region", "qinghe")), "baishou"))
+	ground_band = opts.get("band", [1, 5])
+	var look: Dictionary = GROUND_LOOK.get(look_id, GROUND_LOOK.baishou)
+	_prop_set = look.set if FileAccess.file_exists("res://art/props/%s/props.json" % look.set) else "baishou"
+	title = enc.name
+	zoom_target = 0.95
+	bounds = Rect2(0, 0, 2600, 1700)
+	arena_center = Vector2(1300, 870)
+	arena_radius = 760.0
+	if not headless:
+		_make_ground()
+	var save_gid := ground_id
+	ground_id = look_id   # props of the region
+	_ground_props([arena_center, arena_center + Vector2(-500, 0), arena_center + Vector2(450, 0)])
+	ground_id = save_gid
+	_scatter_decals(30, 12, [[arena_center, arena_radius * 0.5]])
+	_make_hero(arena_center + Vector2(-500, 0), opts)
+	var list: Array = opts.get("enemies", [])
+	var i := 0
+	for e in list:
+		for k in int(e[1]):
+			var p := arena_center + Vector2(380 + 90 * (i % 3), -200 + 160 * (i % 4))
+			var a := spawn_enemy(String(e[0]), clamp_to_walkable(p, 40.0), 0)
+			brains[a].aggro_all()
+			i += 1
 
 func _make_ground() -> void:
 	var rect := ColorRect.new()
@@ -650,6 +700,8 @@ func _make_ground() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/ground.gdshader")
 	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
+	if look_id != "":
+		look = GROUND_LOOK.get(look_id, GROUND_LOOK.baishou)
 	var tex_path := "res://art/ground/%s.jpg" % look.tex
 	mat.set_shader_parameter("detail_tex", load(tex_path if ResourceLoader.exists(tex_path) else "res://art/ground/ink_earth.jpg"))
 	for k in [["paper", "paper"], ["green", "wash_green"], ["dark", "wash_dark"], ["path", "path_col"]]:
@@ -1603,6 +1655,11 @@ const GROUNDS := {
 		"pop": [["serpent", 55], ["ape", 15], ["hawk", 15], ["boar", 15]], "tint": Color(0.9, 1.0, 0.92)},
 	"cliffs": {"name": "Thundercloud Cliffs", "band": [14, 17], "hp": 1.25, "dmg": 1.25, "king": "hawk_lord", "king_hp": 1.15, "king_dmg": 1.5,
 		"pop": [["hawk", 50], ["ape", 25], ["serpent", 25]], "tint": Color(0.93, 0.95, 1.02)},
+	# M1b: sect training grounds (QC 1–6, sect members only, no king): early hunts for the genius and the demonic
+	"beast_garden": {"name": "Xuanji Beast Garden", "band": [1, 6], "hp": 0.75, "dmg": 1.0, "king": "", "king_hp": 1.0, "king_dmg": 1.0,
+		"pop": [["boar", 45], ["hawk", 30], ["ape", 25]], "tint": Color(1, 1, 1), "members": "genius"},
+	"blood_pens": {"name": "Xuesha Blood Pens", "band": [1, 6], "hp": 0.75, "dmg": 1.0, "king": "", "king_hp": 1.0, "king_dmg": 1.0,
+		"pop": [["serpent", 45], ["wolf", 35], ["boar", 20]], "tint": Color(1, 1, 1), "members": "demonic"},
 }
 var ground_band := [1, 5]
 var hazards: Array = []   # poison puddles: {pos, r, t, life, dps, team, owner, delay, tick}

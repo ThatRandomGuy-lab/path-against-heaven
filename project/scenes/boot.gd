@@ -19,7 +19,7 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 16)
 	add_child(box)
 	var title := Label.new()
-	title.text = "Path Against Heaven\nM1a — cultivation life loop (greybox)"
+	title.text = "Path Against Heaven\nM1b — world map, travel and events (greybox)"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 52)
 	box.add_child(title)
@@ -81,6 +81,40 @@ func _ready() -> void:
 	help.add_theme_font_size_override("font_size", 19)
 	help.modulate = Color(1, 1, 1, 0.65)
 	box.add_child(help)
+	GameSettings.load_once()
+	if not GameSettings.adult_asked:
+		_adult_prompt()
+
+## M1b: asked once on first launch (Phase 7 §8). Adult content stays off unless the player opts in.
+func _adult_prompt() -> void:
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.75)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(dim)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Ui.parchment())
+	p.position = Vector2(460, 260)
+	p.custom_minimum_size = Vector2(1000, 480)
+	add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 16)
+	p.add_child(v)
+	v.add_child(Ui.label("Adult content (18+)", 38))
+	var t := Ui.label("Path Against Heaven is made for adults. Some optional events contain sexual content between adult characters (every character in them is 18 or older, every scene is consensual, and you can always decline).\n\nAre you 18 or older, and do you want these scenes enabled? You can change this any time in Settings.", 22)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.custom_minimum_size = Vector2(940, 0)
+	v.add_child(t)
+	for spec in [["I am 18 or older: enable 18+ content", true], ["Keep 18+ content off", false]]:
+		var on: bool = spec[1]
+		var b := Ui.button(spec[0], func():
+			GameSettings.adult = on
+			GameSettings.adult_asked = true
+			GameSettings.save()
+			dim.queue_free()
+			p.queue_free())
+		b.toggle_mode = false
+		b.custom_minimum_size = Vector2(0, 64)
+		v.add_child(b)
 
 func _row(grid: GridContainer, label: String, items: Array, sel: int, cb: Callable) -> void:
 	var l := Label.new()
@@ -95,8 +129,9 @@ func _continue() -> void:
 	var lives := Life.list_lives().filter(func(x): return x.alive)
 	if lives.is_empty():
 		return
-	Life.load_life(lives[0].slot)
-	get_tree().change_scene_to_file("res://scenes/residence.tscn")
+	var l := Life.load_life(lives[0].slot)
+	# a journey saved on the road continues on the map
+	get_tree().change_scene_to_file("res://scenes/world_map.tscn" if l and l.world.has("travel") else "res://scenes/residence.tscn")
 
 func _start() -> void:
 	get_tree().root.set_meta("combat_opts", opts.duplicate())

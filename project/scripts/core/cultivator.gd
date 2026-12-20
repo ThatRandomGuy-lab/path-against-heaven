@@ -24,6 +24,8 @@ var spirit_stones := 0
 var items := {}                  # hub items: id -> count
 var combat_items := {}           # quick items carried into fights: id -> count
 var materials := {}              # beast materials: name -> count (sell at the market; crafting later)
+var location := ""               # M1b: where you are on the map (WorldMap.LOCATIONS id)
+var caves := {}                  # M1b: loc id -> {qi, kind: own|rent, until}
 var form := "sword"              # basic attack form
 var manuals: Array = []          # collected arts (combat manuals)
 var heaven_attention := 0.0
@@ -70,7 +72,7 @@ func to_dict() -> Dictionary:
 	var d := {}
 	for k in ["name", "gender", "origin", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_mult", "art_rate", "array_bonus", "dao_heart", "injury_days", "spirit_stones",
-			"items", "combat_items", "materials", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "stats"]:
+			"items", "combat_items", "materials", "location", "caves", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "stats"]:
 		d[k] = get(k)
 	return d
 
@@ -108,6 +110,8 @@ static func create(p_name: String, p_gender: String, p_origin: String, p_root: D
 	var art := {"form": "sword", "grade": "mortal", "affixes": [], "mastery": 5}
 	art["name"] = Arts.manual_name("sword", "mortal", c.element())
 	c.manuals = [art]
+	c.location = WorldMap.start_location(p_origin)
+	c.caves = {c.location: {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	c.add_log("Born %d years before the story begins. %s, %s." % [roundi(start_age), o.name, o.start])
 	c.add_log("Spiritual root: %s." % Cultivation.root_name(p_root))
 	return c

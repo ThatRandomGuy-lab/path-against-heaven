@@ -1,6 +1,7 @@
 extends Control
-## M1a cave residence (greybox): character panel · calendar + life log · actions (seclude, train, breakthrough,
-## pills, store, basic art, save). Seclusion plays as a skippable time-lapse.
+## The place hub (M1a cave residence, M1b any place on the map): character panel · the place + life log ·
+## the actions this place offers (seclude, hunt, market, sect store, rooms, tavern, rest, travel...).
+## Seclusion plays as a skippable time-lapse; events play in the event panel.
 
 var life: Life
 var c: Cultivator
@@ -13,6 +14,11 @@ var dialog: PanelContainer
 var dim: ColorRect
 var dialog_box: VBoxContainer
 var bt_btn: Button
+var act_box: VBoxContainer
+var place_title: Label
+var place_desc: Label
+var place_img: TextureRect
+var events: EventPanel
 # time-lapse
 var lapse_days_left := 0.0
 var lapse_rate := 0.0          # days per second
@@ -41,6 +47,10 @@ func _ready() -> void:
 	if tree_root.has_meta("combat_result"):
 		var r: Dictionary = tree_root.get_meta("combat_result")
 		tree_root.remove_meta("combat_result")
+		if life.world.has("pending_event"):
+			_refresh()
+			events.resume.call_deferred(life, r, _after_event)
+			return
 		var lines := life.apply_fight(r)
 		_refresh()
 		if not c.alive:
@@ -51,6 +61,10 @@ func _ready() -> void:
 		_refresh()
 		if not c.alive:
 			_death_screen()
+		elif tree_root.has_meta("arrived"):
+			tree_root.remove_meta("arrived")
+			_news()
+			_trigger.call_deferred("enter")
 
 # ---------------------------------------------------------------- layout
 func _build() -> void:
@@ -70,9 +84,21 @@ func _build() -> void:
 	var mid := _panel(Vector2(650, 90), Vector2(760, 900))
 	var mv := VBoxContainer.new()
 	mid.add_child(mv)
-	mv.add_child(Ui.label("Your cave residence · Life log", 28))
+	place_title = Ui.label("", 30)
+	mv.add_child(place_title)
+	place_desc = Ui.label("", 19, Color(0.3, 0.24, 0.18))
+	place_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	place_desc.custom_minimum_size = Vector2(700, 0)
+	mv.add_child(place_desc)
+	place_img = TextureRect.new()
+	place_img.custom_minimum_size = Vector2(700, 280)
+	place_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	place_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	place_img.clip_contents = true
+	mv.add_child(place_img)
+	mv.add_child(Ui.label("Life log", 24))
 	log_box = RichTextLabel.new()
-	log_box.custom_minimum_size = Vector2(700, 800)
+	log_box.custom_minimum_size = Vector2(700, 400)
 	log_box.add_theme_font_size_override("normal_font_size", 20)
 	log_box.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	log_box.scroll_following = true
@@ -81,22 +107,16 @@ func _build() -> void:
 	var right := _panel(Vector2(1440, 90), Vector2(420, 900))
 	right.clip_contents = true
 	var rv := VBoxContainer.new()
-	rv.add_theme_constant_override("separation", 14)
+	rv.add_theme_constant_override("separation", 10)
 	right.add_child(rv)
 	rv.add_child(Ui.label("Actions", 30))
-	var acts := [["Seclude (cultivate)", _open_seclusion], ["Hunt (beasts)", _open_train], ["Breakthrough", _open_breakthrough],
-			["Pills & items", _open_items], ["Town market", func(): _open_store("market")]]
-	if life.has_sect_store():
-		acts.append(["Sect store · %s" % Cultivation.SECT_OF[c.origin], func(): _open_store("sect")])
-	acts.append_array([["Combat stats", _open_stats], ["Basic art", _open_art], ["Save & return to menu", _to_menu]])
-	for spec in acts:
-		var b := Ui.button(spec[0], spec[1])
-		b.toggle_mode = false
-		b.custom_minimum_size = Vector2(370, 64)
-		b.add_theme_font_size_override("font_size", 23)
-		rv.add_child(b)
-		if spec[0] == "Breakthrough":
-			bt_btn = b
+	var asc := ScrollContainer.new()
+	asc.custom_minimum_size = Vector2(380, 800)
+	asc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rv.add_child(asc)
+	act_box = VBoxContainer.new()
+	act_box.add_theme_constant_override("separation", 9)
+	asc.add_child(act_box)
 	var wr := Ui.window_row(get_tree(), Color(0.85, 0.82, 0.75))
 	wr.position = Vector2(1180, 22)
 	add_child(wr)
@@ -119,6 +139,8 @@ func _build() -> void:
 	dialog_box.add_theme_constant_override("separation", 12)
 	dialog_box.custom_minimum_size = Vector2(930, 0)
 	sc.add_child(dialog_box)
+	events = EventPanel.new()
+	add_child(events)
 
 func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -129,8 +151,59 @@ func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
 	add_child(p)
 	return p
 
+func _build_actions() -> void:
+	for ch in act_box.get_children():
+		ch.queue_free()
+	var S: Dictionary = life.here().get("services", {})
+	var cave := life.cave_here()
+	var sec := "Seclude in the open (qi %.1f, risky)" % life.density
+	if not cave.is_empty():
+		sec = ("Seclude in your cave (qi %.1f)" if String(cave.kind) == "own" else "Seclude in your Quiet Room (qi %.1f)") % life.density
+	var acts := [[sec, _open_seclusion]]
+	var g := WorldMap.ground_at(c.location)
+	if g != "":
+		acts.append(["Hunt · %s" % CombatWorld.GROUNDS[g].name, func(): _open_ground(g)])
+	if S.has("market"):
+		acts.append([String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
+	if life.sect_store_here():
+		acts.append(["Sect store · %s" % Cultivation.SECT_OF[c.origin], func(): _open_store("sect")])
+	if life.peddler_here():
+		acts.append(["The peddler's cart (a few days only)", func(): _open_store("peddler")])
+	if S.has("rooms"):
+		acts.append(["Quiet Rooms (rent, qi %.1f)" % WorldMap.ROOM_QI, _open_rooms])
+	if S.has("tavern"):
+		acts.append(["Tavern: drink and listen", _open_tavern])
+	GameSettings.load_once()
+	if S.has("pleasure") and GameSettings.adult and c.age_years() >= 18.0:
+		acts.append(["House of Drifting Lanterns (18+)", func(): _play_event("pleasure_house")])
+	if S.has("inn") or not cave.is_empty():
+		acts.append(["Rest", _open_rest])
+	acts.append_array([["Breakthrough", _open_breakthrough], ["Pills & items", _open_items], ["Combat stats", _open_stats],
+		["Basic art", _open_art], ["Journal", _open_journal], ["World map · travel", _to_map], ["Settings", _open_settings],
+		["Save & return to menu", _to_menu]])
+	for spec in acts:
+		var b := Ui.button(spec[0], spec[1])
+		b.toggle_mode = false
+		b.custom_minimum_size = Vector2(360, 54)
+		b.add_theme_font_size_override("font_size", 20)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		act_box.add_child(b)
+		if spec[0] == "Breakthrough":
+			bt_btn = b
+
 func _refresh() -> void:
-	top_label.text = "%s   ·   Age %d / lifespan %d   ·   %s" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan()), c.name]
+	var L := life.here()
+	top_label.text = "%s   ·   Age %d / lifespan %d" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan())]
+	var rn := WorldMap.region_name(c.location)
+	place_title.text = String(L.get("name", "")) + ("" if rn == String(L.get("name", "")) else " · " + rn)
+	var cv := life.cave_here()
+	place_desc.text = "%s\nQi density %.1f%s." % [L.get("desc", ""), life.density,
+		(" · your cave" if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
+	var kind := String(L.get("kind", "town"))
+	var bp := "res://art/backdrops/%s.jpg" % ("spot" if kind == "ruin" else kind)
+	place_img.texture = load(bp) if ResourceLoader.exists(bp) else null
+	place_img.visible = place_img.texture != null
+	_build_actions()
 	for ch in stat_box.get_children():
 		ch.queue_free()
 	var o: Dictionary = Cultivation.ORIGINS[c.origin]
@@ -163,7 +236,7 @@ func _refresh() -> void:
 	stat_box.add_child(Ui.label("Combat: HP %d · Power ×%.2f · %d dmg/hit (Combat stats)" % [roundi(cn.hp), cn.power, roundi(float(cn.spec.dmg))], 20, Color(0.25, 0.2, 0.35)))
 	var pg := life.take_passive()
 	if pg >= 1.0:
-		c.add_log("Living at the cave: +%d base (passive cultivation)." % roundi(pg))
+		c.add_log("Passive cultivation: +%d base." % roundi(pg))
 	stat_box.add_child(Ui.label("Basic art: %s · element %s" % [Arts.FORMS[c.form].name, Arts.ELEMENTS[c.element()].name], 20))
 	stat_box.add_child(Ui.label("Difficulty: %s" % {"mortal": "Mortal", "cultivator": "Cultivator", "heaven": "Heaven-Defier"}[c.difficulty], 20))
 	if peak and c.realm == 1:
@@ -222,8 +295,9 @@ func _open_seclusion() -> void:
 	if not c.alive:
 		return
 	_open_dialog("Seclusion")
-	_text("Seal your cave and cultivate. Seclusion is efficient but spends your lifespan (%d years left). Sealed: %.2f base/day (living at the cave without sealing: %d%%)%s." % [
-		floori(c.years_left()), Cultivation.gain_per_day(c, life.density), roundi(Cultivation.PASSIVE_RATE * 100), " (injured: halved)" if c.injury_days > 0 else ""])
+	var where := "Seal your cave and cultivate." if not life.open_air() else "Sit down in the open and cultivate. There is no cave to seal here: beasts, thieves and curious cultivators will interrupt you far more often."
+	_text("%s Seclusion is efficient but spends your lifespan (%d years left). Here: qi %.1f, %.2f base/day%s." % [
+		where, floori(c.years_left()), life.density, Cultivation.gain_per_day(c, life.density), " (injured: halved)" if c.injury_days > 0 else ""])
 	if c.bar_full():
 		_text("Your cultivation bar is already full: break through first (Breakthrough).", 22, Color(0.5, 0.1, 0.05))
 	# slider: 1 day .. 100 years on a log scale
@@ -252,7 +326,7 @@ func _open_seclusion() -> void:
 		sec_days = clampf(round(pow(36000.0, v)), 1.0, 36000.0)
 		_sec_sync_typed())
 	sec_num.value_changed.connect(func(_v): _sec_from_typed())
-	var go := _btn("Seal the cave", func(): _start_lapse(sec_days))
+	var go := _btn("Seal the cave" if not life.open_air() else "Begin seclusion in the open", func(): _start_lapse(sec_days))
 	go.custom_minimum_size = Vector2(0, 66)
 	_btn("Cancel", _close_dialog)
 
@@ -308,6 +382,9 @@ func _lapse_advance(days: float) -> void:
 	lapse_gain += float(r.gained)
 	for e in r.events:
 		lapse_events.append_text("· %s — %s\n" % [Life.date_text(c.day), e])
+	for n in life.take_news():
+		lapse_events.append_text("· %s — %s\n" % [Life.date_text(c.day), n])
+		c.add_log(String(n))
 	lapse_label.text = "%s\nAge %.1f   ·   %s   ·   %d / %d base   ·   %s secluded" % [Life.date_text(c.day), c.age_years(), c.label(),
 		roundi(c.base), roundi(c.needed()), _dur_text(lapse_total)]
 	match String(r.stop):
@@ -323,7 +400,7 @@ func _lapse_advance(days: float) -> void:
 			_lapse_end("Your cultivation reaches the peak of %s. Foundation needs a Foundation Pill and the Heavenly Tribulation." % Cultivation.REALMS[c.realm])
 			return
 		"event":
-			_lapse_end("Your seclusion is interrupted.", String(r.event_id) == "beast")
+			_lapse_end("Your seclusion is interrupted.", String(r.event_id) in ["beast", "visitor"])
 			return
 	if lapse_days_left <= 0.0001:
 		_lapse_end("You complete your seclusion.")
@@ -364,8 +441,14 @@ func _lapse_end(why: String, beast := false) -> void:
 			ch.queue_free()
 	lapse_events.append_text("\n%s\n%s secluded · +%d base · aged %.1f → %.1f\n" % [why, _dur_text(lapse_total), roundi(lapse_gain), lapse_start_age, c.age_years()])
 	if beast:
-		_btn("Fight the beast", func(): _start_fight("hunt:" + life.home_ground()))
-	_btn("Return to the cave", _close_dialog)
+		var ev := Director.pick(life, "seclusion")
+		if ev != "":
+			_btn("See what disturbs you", func():
+				_close_dialog()
+				_play_event(ev))
+			return
+		_btn("Fight the beast", func(): _start_fight("event:curious_beast"))
+	_btn("Return", _close_dialog)
 
 func _dur_text(days: float) -> String:
 	if days >= 360.0:
@@ -381,40 +464,30 @@ func _band_text(band: Array) -> String:
 	var hi := int(band[1])
 	return "Qi Condensation %d–%s" % [int(band[0]), ("%d" % hi) if hi <= 15 else "Foundation"]
 
-func _open_train() -> void:
-	if not c.alive:
-		return
-	_open_dialog("Hunt · choose a hunting ground")
-	_text("Beasts keep the level of their ground: hunt anywhere, but danger is the limit. Battle brings insight (cultivation base), spirit stones, beast cores and materials. Grounds far below you teach little; fighting again within a month gives less insight.", 19)
-	var you := life.ladder()
-	for g in CombatWorld.GROUNDS:
-		var gd: Dictionary = CombatWorld.GROUNDS[g]
-		var band: Array = gd.band
-		var main := []
-		for e in gd.pop:
-			if int(e[1]) >= 15:
-				main.append(POP_NAMES.get(e[0], e[0]))
-		var risk := "your level" if you >= float(band[0]) and you <= float(band[1]) else ("below you: little insight" if you > float(band[1]) else "DANGEROUS: above your realm")
-		_btn("%s  (%s, %s) — %s" % [gd.name, _band_text(band), risk, ", ".join(main)], func(): _open_ground(g))
-	_btn("Cancel", _close_dialog)
-
 func _open_ground(g: String) -> void:
 	var gd: Dictionary = CombatWorld.GROUNDS[g]
 	var band: Array = gd.band
 	_open_dialog("%s · %s" % [gd.name, _band_text(band)])
+	if not life.ground_open(g):
+		_text("Only %s disciples may hunt here." % Cultivation.SECT_OF.get(String(gd.members), "sect"), 22, Color(0.5, 0.1, 0.05))
+		_btn("Close", _close_dialog)
+		return
 	var mix := []
 	for e in gd.pop:
 		mix.append("%s %d%%" % [POP_NAMES.get(e[0], e[0]), int(e[1])])
 	_text("Beasts here: " + ", ".join(mix) + ".", 20)
 	_text("Insight here: ×%.2f of normal for your realm." % life.danger_factor(g), 19, Color(0.35, 0.3, 0.25))
-	_btn("Hunt — beast packs across the ground (the king stays in its lair)", func(): _start_fight("hunt:" + g))
-	var king: Dictionary = CombatWorld.ENEMIES[gd.king]
-	if life.king_alive(g):
-		_btn("Challenge the %s — very hard: the king and its packs" % king.name, func(): _start_fight("king:" + g))
-	else:
-		var kb := _btn("The %s is slain — a new king rises in about %s" % [king.name, _dur_text(life.king_back_in(g))], func(): pass)
-		kb.disabled = true
-	_btn("Back", _open_train)
+	if World.tide_active(life) and g in ["baishou", "hills"]:
+		_text("The Beast Tide is on: hunts here yield double cores.", 20, Color(0.5, 0.25, 0.05))
+	_btn("Hunt — beast packs across the ground%s" % ("" if String(gd.king) == "" else " (the king stays in its lair)"), func(): _start_fight("hunt:" + g))
+	if String(gd.king) != "":
+		var king: Dictionary = CombatWorld.ENEMIES[gd.king]
+		if life.king_alive(g):
+			_btn("Challenge the %s — very hard: the king and its packs" % king.name, func(): _start_fight("king:" + g))
+		else:
+			var kb := _btn("The %s is slain — a new king rises in about %s" % [king.name, _dur_text(life.king_back_in(g))], func(): pass)
+			kb.disabled = true
+	_btn("Close", _close_dialog)
 
 func _start_fight(id: String) -> void:
 	get_tree().root.set_meta("combat_opts", life.fight_opts(id))
@@ -446,8 +519,7 @@ func _open_breakthrough() -> void:
 				life.autosave("tribulation")
 				get_tree().change_scene_to_file("res://scenes/combat.tscn"))
 		else:
-			var st := "sect" if life.has_sect_store() else "market"
-			_text("You have no Foundation Pill (%s: %d spirit stones)." % ["Sect store" if st == "sect" else "Town market", life.price("foundation_pill", st)], 22, Color(0.5, 0.1, 0.05))
+			_text("You have no Foundation Pill. %s" % ("Your sect store sells it for %d stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao %d stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
 	else:
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
 	_btn("Close", _close_dialog)
@@ -470,7 +542,7 @@ func _open_items() -> void:
 			_refresh()
 			_message("Pills & items", [msg]))
 	if not any:
-		_text("You have no pills. Visit the sect store.")
+		_text("You have no pills. Markets in towns sell them.")
 	var quick := []
 	for id in c.combat_items:
 		if int(c.combat_items[id]) > 0:
@@ -489,15 +561,16 @@ func _quick_name(id: String) -> String:
 	return id
 
 func _open_store(store := "market") -> void:
-	var title := "Town market" if store == "market" else "Sect store · %s (disciple prices)" % Cultivation.SECT_OF.get(c.origin, "")
+	var title := "Sect store · %s (disciple prices)" % Cultivation.SECT_OF.get(c.origin, "") if store == "sect" else String(WorldMap.MARKETS.get(store, {}).get("name", "Market"))
 	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
-	if store == "market" and not c.materials.is_empty():
-		_text("Sell beast materials (kept for crafting later if you hold on to them):", 20)
+	if store != "sect" and not c.materials.is_empty():
+		var mult := float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0))
+		_text("Sell beast materials%s:" % ("" if is_equal_approx(mult, 1.0) else " (they pay ×%.2f here)" % mult), 20)
 		for m in c.materials.keys():
 			var n := int(c.materials[m])
-			var each := int(Cultivation.MATERIAL_PRICES.get(m, 3))
+			var each := int(round(int(Cultivation.MATERIAL_PRICES.get(m, 3)) * mult))
 			_btn("Sell %s ×%d — %d stones each (%d)" % [m, n, each, n * each], func():
-				life.sell_material(m)
+				life.sell_material(m, -1, store)
 				_refresh()
 				_open_store(store))
 	for id in Cultivation.HUB_ITEMS:
@@ -512,16 +585,155 @@ func _open_store(store := "market") -> void:
 		b.disabled = c.spirit_stones < p
 	for q in Cultivation.QUICK_PRICES:
 		var p2 := life.price(q, store)
+		if p2 <= 0:
+			continue
 		var b2 := _btn("Buy %s — %d stones (battle quick item)" % [_quick_name(q), p2], func():
 			if life.buy(q, store):
 				_refresh()
 				_open_store(store))
 		b2.disabled = c.spirit_stones < p2
-	if store == "market" and life.has_sect_store():
+	if store == "peddler":
+		_text("The peddler charges extra for carrying it all the way out here, and pays less for your materials.", 19, Color(0.35, 0.3, 0.25))
+	elif store != "sect" and life.has_sect_store():
 		_text("Your sect store sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.35, 0.3, 0.25))
-	elif store == "market":
-		_text("As a sect servant you have no access to the Qingxu store: Foundation Pills cost far more out here.", 19, Color(0.35, 0.3, 0.25))
 	_btn("Close", _close_dialog)
+
+# --- M1b: rooms, tavern, rest, journal, settings, travel, events
+func _open_rooms() -> void:
+	_open_dialog("Quiet Rooms · Wanbao City")
+	_text("A sealed room above the Grand Market with a small spirit-gathering array: qi %.1f, and nobody disturbs you. %d spirit stones a month." % [WorldMap.ROOM_QI, WorldMap.ROOM_RENT], 21)
+	var cv: Dictionary = c.caves.get("wanbao_city", {})
+	if String(cv.get("kind", "")) == "rent" and c.day < float(cv.until):
+		_text("Your room is paid until %s." % Life.date_text(float(cv.until)), 20, Color(0.2, 0.35, 0.2))
+	for m in [1, 3, 6, 12]:
+		var cost: int = WorldMap.ROOM_RENT * m
+		var b := _btn("Rent %d month%s — %d stones" % [m, "" if m == 1 else "s", cost], func():
+			if life.rent_room(m):
+				life.autosave()
+				_close_dialog())
+		b.disabled = c.spirit_stones < cost
+	_btn("Close", _close_dialog)
+
+func _open_tavern() -> void:
+	var ev := Director.pick(life, "tavern")
+	if ev != "":
+		_play_event(ev)
+		return
+	_open_journal()
+
+func _open_rest() -> void:
+	_open_dialog("Rest")
+	_text("Rest heals injuries; your cultivation keeps turning slowly (%d%% at a cave or room you hold, %d%% elsewhere)." % [roundi(Cultivation.PASSIVE_RATE * 100), roundi(Cultivation.ROAD_RATE * 100)], 21)
+	if c.injury_days > 0.0:
+		_text("Injured: %d days left." % ceili(c.injury_days), 21, Color(0.5, 0.1, 0.05))
+	var opts := [["Rest 3 days", 3.0], ["Rest a month", 30.0]]
+	if c.injury_days > 0.0:
+		opts.append(["Rest until healed (%d days)" % ceili(c.injury_days), ceilf(c.injury_days)])
+	for o in opts:
+		var days: float = o[1]
+		_btn(o[0], func():
+			_close_dialog()
+			var alive_after := life.pass_time(days)
+			c.add_log("Rested %s." % _dur_text(days))
+			life.autosave()
+			_refresh()
+			if not alive_after:
+				_death_screen()
+				return
+			_news()
+			_trigger("rest"))
+	_btn("Cancel", _close_dialog)
+
+func _open_journal() -> void:
+	_open_dialog("Journal")
+	_text("Rumours", 28)
+	var rs: Array = life.world.get("rumours", [])
+	if rs.is_empty():
+		_text("You have heard nothing worth repeating yet. Taverns are where tongues loosen.", 20)
+	for i in range(rs.size() - 1, maxi(-1, rs.size() - 13), -1):
+		_text("· %s — %s" % [Life.date_text(float(rs[i][0])), rs[i][1]], 20)
+	if World.tide_active(life):
+		_text("Now: the Baishou Beast Tide floods the Qinghe border.", 21, Color(0.5, 0.25, 0.05))
+	_text("Missions", 28)
+	_text("No missions yet. (Sect mission boards and the Wanbao bounty board arrive in M1b.2.)", 20, Color(0.35, 0.3, 0.25))
+	_text("Chronicle", 28)
+	_text(_chronicle(), 20)
+	_btn("Close", _close_dialog)
+
+## Your life as a short chronicle: the log's milestones, grouped by year of age.
+func _chronicle() -> String:
+	var keys := ["Broke through", "Survived", "Foundation", "Killed", "Held", "Fought for", "Won a cave", "Ate", "Took", "Woke",
+		"Passed", "Dreamed", "Spent a night", "Shared", "Cut through", "Broke a puppet", "slain", "Rented", "Arrived at"]
+	var out := []
+	var last_age := -1
+	for e in c.log:
+		var t: String = e[1]
+		var hit := false
+		for k in keys:
+			if t.contains(k):
+				hit = true
+				break
+		if not hit:
+			continue
+		var age := floori((float(e[0]) - c.birth_day) / Cultivation.DAYS_PER_YEAR)
+		if age != last_age:
+			out.append("In your %d%s year: %s" % [age, _ordinal(age), t])
+			last_age = age
+		else:
+			out.append("    %s" % t)
+	if out.size() > 40:
+		out = out.slice(out.size() - 40)
+	return "\n".join(out) if not out.is_empty() else "Your story has only begun."
+
+func _ordinal(n: int) -> String:
+	if n % 100 in [11, 12, 13]:
+		return "th"
+	return {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+
+func _open_settings() -> void:
+	GameSettings.load_once()
+	_open_dialog("Settings")
+	_btn("18+ content: %s" % ("On" if GameSettings.adult else "Off"), func():
+		GameSettings.adult = not GameSettings.adult
+		GameSettings.adult_asked = true
+		GameSettings.save()
+		_open_settings())
+	_text("Adult scenes involve adults only, with consent, and you can always decline. With 18+ off they are skipped.", 18, Color(0.35, 0.3, 0.25))
+	var dens := ["calm", "normal", "eventful"]
+	_btn("Event density: %s" % GameSettings.event_density.capitalize(), func():
+		GameSettings.event_density = dens[(dens.find(GameSettings.event_density) + 1) % 3]
+		GameSettings.save()
+		_open_settings())
+	_text("Calm ×0.6 · Normal ×1 · Eventful ×1.5 events.", 18, Color(0.35, 0.3, 0.25))
+	_btn("Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off"), func():
+		GameSettings.screen_shake = not GameSettings.screen_shake
+		GameSettings.save()
+		_open_settings())
+	_btn("Close", _close_dialog)
+
+func _to_map() -> void:
+	life.autosave()
+	get_tree().change_scene_to_file("res://scenes/world_map.tscn")
+
+func _play_event(id: String) -> void:
+	events.play(life, id, _after_event, "res://scenes/residence.tscn")
+
+func _after_event() -> void:
+	_refresh()
+	if not c.alive:
+		_death_screen()
+
+## Ask the director for an event at this place (entering, resting).
+func _trigger(trigger: String) -> void:
+	var ev := Director.pick(life, trigger)
+	if ev != "":
+		_play_event(ev)
+
+## World news since the last look (rumours, the peddler, world events) goes to the log.
+func _news() -> void:
+	for n in life.take_news():
+		c.add_log(String(n))
+	_refresh()
 
 ## Combat stats: what your realm, root and condition mean in a fight.
 func _combat_numbers() -> Dictionary:

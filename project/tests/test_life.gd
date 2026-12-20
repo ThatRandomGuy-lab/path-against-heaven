@@ -164,6 +164,8 @@ func _initialize() -> void:
 	var humans := 0
 	var types := {}
 	for g in CombatWorld.GROUNDS:
+		if String(CombatWorld.GROUNDS[g].king) == "":
+			continue   # sect training grounds have no king
 		var o := lq.fight_opts("king:" + g)
 		o["headless"] = true
 		o["seed"] = 4
@@ -181,7 +183,10 @@ func _initialize() -> void:
 	check(types.has("boar") and types.has("ape") and types.has("serpent") and types.has("hawk"), "all four new beasts roam the grounds (%s)" % str(types.keys()))
 	lq.c.layer = 3
 	check(lq.danger_factor("hills") > lq.danger_factor("baishou") and lq.danger_factor("baishou") >= 1.0, "higher grounds teach more, lower ones less")
-	check(lq.home_ground() == "baishou", "a Qi Condensation 3 cultivator's ground is Baishou Forest")
+	check(lq.home_ground() == "beast_garden", "a Qi Condensation 3 genius hunts in the sect's Beast Garden (near home)")
+	var lmq := mk("mortal", "cultivator", 32)
+	lmq.c.layer = 3
+	check(lmq.home_ground() == "baishou", "a Qi Condensation 3 mortal hunts at Baishou Forest Edge")
 	lq.c.layer = 10
 	check(lq.home_ground() == "ravine", "at layer 10 it is Rockfall Ravine")
 	check(lq.king_alive("hills"), "the Boar King lives until slain")

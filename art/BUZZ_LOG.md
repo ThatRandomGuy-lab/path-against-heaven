@@ -270,3 +270,10 @@
 | 2026-12-20 05:52 | batch2d_icons_reroll | ICONM3-mat_tusk | 2.0 | succeeded |
 | 2026-12-20 05:52 | batch2d_icons_reroll | ICONM3-mat_pelt | 2.0 | succeeded |
 | 2026-12-20 05:53 | batch2d_icons_reroll | ICONM3-mat_hide | 2.0 | succeeded |
+| 2026-12-20 11:41 | batch3a_map | MAP-a | 2.0 | succeeded |
+| 2026-12-20 11:41 | batch3a_map | MAP-b | 2.0 | succeeded |
+| 2026-12-20 11:59 | batch3b_events | EV-ferry_toll | 4.0 | succeeded |
+| 2026-12-20 11:59 | batch3b_events | EV-village_boars | 4.0 | succeeded |
+| 2026-12-20 12:00 | batch3b_events | EV-tide_ferry | 4.0 | succeeded |
+| 2026-12-20 12:00 | batch3b_events | EV-black_seed | 4.0 | succeeded |
+| 2026-12-20 12:00 | batch3b_events | EV-herb_guardian | 4.0 | succeeded |

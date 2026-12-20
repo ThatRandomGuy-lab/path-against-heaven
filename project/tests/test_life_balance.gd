@@ -13,6 +13,17 @@ const SEC_SECLUDE := 22.0     # per seclusion (dialog + time-lapse)
 const SEC_BREAK := 8.0
 const SEC_TRIB := 240.0
 const SEC_MISC := 10.0        # store / items visits
+const SEC_LEG := 4.0          # M1b: one road leg on the map
+
+## M1b: walk the roads (the calendar runs; 20% passive cultivation on the way). Returns real seconds spent.
+func go(l: Life, dest: String) -> float:
+	var rt := WorldMap.route(l.c.location, dest)
+	var secs := 0.0
+	for i in range(1, rt.get("path", []).size()):
+		if not l.travel_leg(rt.path[i]):
+			break
+		secs += SEC_LEG
+	return secs
 
 func live(origin: String, seed_val: int) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
@@ -34,10 +45,13 @@ func live(origin: String, seed_val: int) -> Dictionary:
 				var won := rng.randf() < 0.75
 				l.apply_fight({"fight": "tribulation", "result": "victory" if won else "defeat"})
 				continue
-			var store := "sect" if l.has_sect_store() else "market"
+			# M1b: disciples buy at their sect; the mortal walks to the Qinghe City market
+			var store := "sect" if l.has_sect_store() else "qinghe"
 			if l.c.spirit_stones >= l.price("foundation_pill", store):
+				if store == "qinghe":
+					secs += go(l, "qinghe_city")
 				l.buy("foundation_pill", store)
-				secs += SEC_MISC
+				secs += SEC_MISC + go(l, WorldMap.start_location(l.c.origin))
 				continue
 		elif l.can_minor():
 			if int(l.c.items.get("layer_pill", 0)) > 0:
@@ -48,8 +62,11 @@ func live(origin: String, seed_val: int) -> Dictionary:
 		if l.c.injury_days > 60.0 and int(l.c.items.get("healing_pill", 0)) > 0:
 			l.use_item("healing_pill")
 		# alternate: a hunt at the ground that suits you (or its king, once you outgrow it), then a seclusion
-		if turn % 2 == 0 and l.c.injury_days <= 0.0:
-			var g := l.home_ground()
+		var hg := l.home_ground()
+		var far := int(WorldMap.route(WorldMap.start_location(l.c.origin), Life.ground_location(hg)).get("days", 0)) > 20
+		if turn % 2 == 0 and l.c.injury_days <= 0.0 and (not far or rng.randf() < 0.5):
+			var g := hg
+			secs += go(l, Life.ground_location(g))
 			var gd: Dictionary = CombatWorld.GROUNDS[g]
 			var king := l.ladder() >= float(gd.band[1]) - 1.0 and l.king_alive(g) and rng.randf() < 0.5
 			var won := rng.randf() < (0.6 if king else 0.88)
@@ -62,7 +79,7 @@ func live(origin: String, seed_val: int) -> Dictionary:
 				"spirit_stones": (250 if king else 40) if won else 0, "cores": 3 if won else 0, "manuals": l.c.manuals,
 				"combat_items": l.c.combat_items, "hp_frac": 0.5 if won else 0.0})
 			fights += 1
-			secs += SEC_FIGHT * (1.5 if king else 1.0)
+			secs += SEC_FIGHT * (1.5 if king else 1.0) + go(l, WorldMap.start_location(l.c.origin))
 		else:
 			# a typical player: a few months of seclusion between fights (fights are the fun part)
 			var years := 1.5 if Cultivation.root_factor(l.c.root) < 0.5 else 0.34
@@ -70,9 +87,16 @@ func live(origin: String, seed_val: int) -> Dictionary:
 			seclusions += 1
 			secs += SEC_SECLUDE
 			# a careful player tops up qi pills once the Foundation Pill money is safe
-			if l.c.spirit_stones > l.price("foundation_pill", "sect" if l.has_sect_store() else "market") + 80:
-				l.buy("qi_gathering", "sect" if l.has_sect_store() else "market")
+			if l.has_sect_store() and l.c.spirit_stones > l.price("foundation_pill", "sect") + 80:
+				l.buy("qi_gathering", "sect")
 				l.use_item("qi_gathering")
+			elif not l.has_sect_store() and l.c.spirit_stones > l.price("foundation_pill", "qinghe") + 120:
+				# the mortal walks to Qinghe City now and then to stock up on qi pills
+				secs += go(l, "qinghe_city") + SEC_MISC
+				while l.c.spirit_stones > l.price("foundation_pill", "qinghe") + 30:
+					l.buy("qi_gathering", "qinghe")
+					l.use_item("qi_gathering")
+				secs += go(l, WorldMap.start_location(l.c.origin))
 	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "alive": l.c.alive, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions}
 
 func _initialize() -> void:

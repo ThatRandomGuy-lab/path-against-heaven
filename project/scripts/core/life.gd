@@ -8,7 +8,13 @@ static var current: Life = null
 var c: Cultivator
 var rng := RandomNumberGenerator.new()
 var slot := "life1"
-var density := 1.0               # qi density of the residence (sect caves / spirit veins come with the map)
+## Qi density where you are (M1b): your cave or rented room if you have one here, else the place itself.
+var density: float:
+	get:
+		return density_here()
+## M1b world state: event use/cooldowns, director memory, rumours, world events, the peddler, news for the UI.
+var world := {"used": {}, "last": {}, "quiet": 0, "rumours": [], "tide": {}, "peddler": {}, "flags": {}, "tick": 0.0, "kinds": []}
+var news: Array = []             # world news since the UI last read it (rumours, peddler, world events)
 var _fight_fatigue_day := -1000.0
 var _fatigue := 0                # consecutive fights within a month: diminishing battle insight
 
@@ -18,6 +24,7 @@ const FIGHTS := {
 	# Human fights (spar, elder) are kept for events, ruins and world events (M1b) and the combat sandbox.
 	"hunt": ["Hunt", "map", 0.08, 1.0, true],
 	"king": ["Challenge the beast king", "map", 0.25, 1.0, false],
+	"event": ["Fight", "encounter", 0.05, 0.85, true],   # M1b: fights started by events ("event:<encounter>")
 	"spar": ["Spar with the rival disciple", "duel_rival", 0.12, 1.0, false],
 	"elder": ["Life-and-death duel: the rogue elder", "duel_elder", 1.0, 1.0, false],
 }
@@ -25,6 +32,9 @@ const KILL_BASE := {"cub": 0.2, "wolf": 1.0, "wolf_alpha": 2.5, "boar": 1.3, "ap
 	"rogue": 3.0, "caster": 3.5, "rival": 14.0, "elder": 30.0,
 	"wolf_king": 30.0, "boar_king": 30.0, "ape_king": 32.0, "serpent_queen": 34.0, "hawk_lord": 36.0}
 const MONTH := 30.0
+## M1b: how dangerous human foes are in each region (hero power at the region's typical realm)
+const REGION_POWER := {"qinghe": 0.62, "baishou": 0.6, "wanbao": 0.0, "yunmu": 0.85, "xuezhao": 1.05}
+const REGION_BAND := {"qinghe": [1, 8], "baishou": [1, 8], "wanbao": [1, 15], "yunmu": [8, 16], "xuezhao": [14, 19]}
 
 # ---------------------------------------------------------------- creation / saves
 static func start_new(cv: Cultivator, seed_val: int, p_slot := "life1") -> Life:
@@ -37,17 +47,24 @@ static func start_new(cv: Cultivator, seed_val: int, p_slot := "life1") -> Life:
 	return l
 
 func to_dict() -> Dictionary:
-	return {"cultivator": c.to_dict(), "rng_state": str(rng.state), "density": density,
+	return {"cultivator": c.to_dict(), "rng_state": str(rng.state), "world": world,
 		"fatigue": _fatigue, "fatigue_day": _fight_fatigue_day}
 
 static func from_dict(d: Dictionary, p_slot: String) -> Life:
 	var l := Life.new()
 	l.c = Cultivator.from_dict(d.get("cultivator", {}))
 	l.rng.state = int(String(d.get("rng_state", "1")))
-	l.density = float(d.get("density", 1.0))
 	l._fatigue = int(d.get("fatigue", 0))
 	l._fight_fatigue_day = float(d.get("fatigue_day", -1000.0))
 	l.slot = p_slot
+	var w: Dictionary = d.get("world", {})
+	for k in w:
+		l.world[k] = w[k]
+	# M1a saves: put the cultivator in its origin's starting cave
+	if l.c.location == "" or not WorldMap.LOCATIONS.has(l.c.location):
+		l.c.location = WorldMap.start_location(l.c.origin)
+	if l.c.caves.is_empty():
+		l.c.caves = {WorldMap.start_location(l.c.origin): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	return l
 
 ## Heaven-Defier keeps one ironman save written on every autosave; others autosave to their slot.
@@ -84,15 +101,111 @@ static func date_text(day: float) -> String:
 	return "Liufang Year %d, %s, day %d" % [y, seasons[m], int(fposmod(rem, MONTH)) + 1]
 
 ## Spend time outside seclusion (fights, rest, travel). Returns false if the cultivator died of old age.
-func pass_time(days: float, passive := true) -> bool:
-	# living at the cave cultivates on its own (not while away fighting)
+## Passive cultivation: 40% at a cave or room you hold here, 20% anywhere else (on the road, in towns).
+func pass_time(days: float, passive := true, rate := -1.0) -> bool:
 	if passive and c.alive:
-		var g := Cultivation.gain_per_day(c, density) * Cultivation.PASSIVE_RATE * days
+		var r := rate if rate >= 0.0 else (Cultivation.PASSIVE_RATE if not cave_here().is_empty() else Cultivation.ROAD_RATE)
+		var g := Cultivation.gain_per_day(c, density) * r * days
 		c.base = minf(c.base + g, c.needed() * 1.5)
 		last_passive += g
 	c.day += days
 	c.injury_days = maxf(0.0, c.injury_days - days)
+	_world_time(days)
 	return _check_old_age()
+
+# ---------------------------------------------------------------- M1b: places, caves, markets, world tick
+func here() -> Dictionary:
+	return WorldMap.loc(c.location)
+
+## The cave or rented room you hold at your current location ({} if none, or the rent ran out).
+func cave_here() -> Dictionary:
+	var cv: Dictionary = c.caves.get(c.location, {})
+	if cv.is_empty():
+		return {}
+	if String(cv.get("kind", "own")) == "rent" and c.day > float(cv.get("until", 0.0)):
+		return {}
+	return cv
+
+func density_here() -> float:
+	if c == null:
+		return 1.0
+	var cv := cave_here()
+	if not cv.is_empty():
+		return float(cv.get("qi", 1.0))
+	var q := float(here().get("qi", 1.0))
+	if c.location == "spirit_spring" and spring_flowing():
+		q = 2.0
+	return q
+
+func spring_flowing() -> bool:
+	return c.day < float(world.flags.get("spring_until", -1.0))
+
+## Seclusion outside a cave or room: same speed, but interruptions ×3.
+func open_air() -> bool:
+	return cave_here().is_empty()
+
+func rent_room(months: int) -> bool:
+	var cost := WorldMap.ROOM_RENT * months
+	if c.location != "wanbao_city" or c.spirit_stones < cost:
+		return false
+	c.spirit_stones -= cost
+	var cv: Dictionary = c.caves.get("wanbao_city", {})
+	var start := maxf(c.day, float(cv.get("until", c.day))) if String(cv.get("kind", "")) == "rent" else c.day
+	c.caves["wanbao_city"] = {"qi": WorldMap.ROOM_QI, "kind": "rent", "until": start + 30.0 * months}
+	c.add_log("Rented a Quiet Room in Wanbao City for %d month%s." % [months, "" if months == 1 else "s"])
+	return true
+
+## Travel one road leg (the map screen walks the route leg by leg so events can fire between them).
+func travel_leg(to: String) -> bool:
+	var days := 0
+	for e in WorldMap.neighbors(c.location):
+		if e[0] == to:
+			days = int(e[1])
+	if days <= 0:
+		return false
+	var alive_after := pass_time(float(days), true, Cultivation.ROAD_RATE)
+	c.location = to
+	return alive_after
+
+func market_here() -> String:
+	return String(here().get("services", {}).get("market", ""))
+
+func sect_store_here() -> bool:
+	return has_sect_store() and String(here().get("services", {}).get("sect", "")) == String(Cultivation.SECT_OF[c.origin])
+
+func peddler_here() -> bool:
+	return c.location == WorldMap.start_location(c.origin) and c.day < float(world.peddler.get("until", -1.0))
+
+## World clock: rumours, world events and the peddler advance month by month.
+func _world_time(days: float) -> void:
+	world.tick = float(world.tick) + days
+	while float(world.tick) >= MONTH:
+		world.tick = float(world.tick) - MONTH
+		_world_month()
+
+func _world_month() -> void:
+	# the travelling peddler visits your starting cave every 2–4 months, for 5 days
+	var pd: Dictionary = world.peddler
+	if not pd.has("next"):
+		pd["next"] = c.day + rng.randf_range(60.0, 120.0)
+	if c.day >= float(pd.next):
+		pd["until"] = c.day + 5.0
+		pd["next"] = c.day + rng.randf_range(60.0, 120.0)
+		news.append("A travelling peddler has set up his cart at your cave for a few days.")
+	world.peddler = pd
+	world["quiet"] = int(world.get("quiet", 0)) + 1   # months without an event (the director's drought fix)
+	World.month(self)
+
+func add_rumour(text: String) -> void:
+	world.rumours.append([c.day, text])
+	if world.rumours.size() > 60:
+		world.rumours.pop_front()
+	news.append("Rumour: " + text)
+
+func take_news() -> Array:
+	var n := news.duplicate()
+	news.clear()
+	return n
 
 var last_passive := 0.0   # passive base gained since the UI last read it
 
@@ -104,11 +217,20 @@ func take_passive() -> float:
 func has_sect_store() -> bool:
 	return Cultivation.SECT_OF.has(c.origin)
 
+## Price at a store: "sect" (disciple prices) or a market id from WorldMap.MARKETS ("market" = a plain town market).
 func price(id: String, store: String) -> int:
+	var mk: Dictionary = WorldMap.MARKETS.get(store, {})
+	if store != "sect" and not mk.is_empty() and not (mk.stock as Array).has(id):
+		return 0
+	var mult := float(mk.get("buy", 1.0))
+	if store == "qinghe" and World.tide_active(self):
+		mult *= 1.2   # the beast tide drives Qinghe prices up
 	if Cultivation.QUICK_PRICES.has(id):
-		return int(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2))
+		return int(round(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2 * mult)))
 	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})
-	return int(it.get("cost" if store == "sect" else "market", 0))
+	if store == "sect":
+		return int(it.get("cost", 0))
+	return int(round(int(it.get("market", 0)) * mult))
 
 func _check_old_age() -> bool:
 	if c.age_years() >= c.death_age():
@@ -133,6 +255,7 @@ func seclude_step(days: float) -> Dictionary:
 		c.day += step
 		c.injury_days = maxf(0.0, c.injury_days - step)
 		c.stats.seclusion_days += step
+		_world_time(step)
 		out.days += step
 		left -= step
 		if not _check_old_age():
@@ -154,7 +277,9 @@ func seclude_step(days: float) -> Dictionary:
 func _seclusion_event(months: float) -> Dictionary:
 	var r := rng.randf()
 	var dev := 0.007 * (2.0 if c.injury_days > 0.0 else 1.0) * (1.6 if c.dao_heart < 0.95 else 1.0)
-	var table := [["insight", 0.015], ["deviation", dev], ["beast", 0.010], ["visitor", 0.005]]
+	# M1b: secluding in the open (no cave or room here) invites far more interruptions
+	var risk := WorldMap.OPEN_AIR_RISK if open_air() else 1.0
+	var table := [["insight", 0.015], ["deviation", dev], ["beast", 0.010 * risk], ["visitor", 0.005 * risk]]
 	var acc := 0.0
 	for e in table:
 		acc += float(e[1]) * months
@@ -214,12 +339,13 @@ func minor_breakthrough() -> Dictionary:
 
 # ---------------------------------------------------------------- items / store
 ## Beast materials sell at the town market (and are kept for crafting later).
-func sell_material(name: String, n := -1) -> int:
+func sell_material(name: String, n := -1, store := "market") -> int:
 	var have := int(c.materials.get(name, 0))
 	var k := have if n < 0 else mini(n, have)
 	if k <= 0:
 		return 0
-	var got := k * int(Cultivation.MATERIAL_PRICES.get(name, 3))
+	var each := int(round(int(Cultivation.MATERIAL_PRICES.get(name, 3)) * float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0))))
+	var got := k * each
 	c.materials[name] = have - k
 	if int(c.materials[name]) <= 0:
 		c.materials.erase(name)
@@ -268,6 +394,8 @@ static func split_fight(id: String) -> Array:
 static func fight_label(id: String) -> String:
 	var sp := split_fight(id)
 	var kind: String = sp[0]
+	if kind == "event":
+		return String(CombatWorld.ENCOUNTERS.get(id.get_slice(":", 1), {}).get("name", "A fight"))
 	if kind == "hunt" or kind == "king":
 		var g: Dictionary = CombatWorld.GROUNDS.get(sp[1], CombatWorld.GROUNDS.baishou)
 		if kind == "hunt":
@@ -287,25 +415,41 @@ func danger_factor(ground: String) -> float:
 	var mid := (float(band[0]) + float(band[1])) * 0.5
 	return clampf(1.0 + (mid - ladder()) * 0.08, 0.3, 1.4)
 
-## The ground that suits you now: your realm inside its band, nearest its middle
-## (a beast that disturbs your seclusion comes from here).
+## The ground that suits you now: your realm inside its band, near its middle, and near your home cave
+## (M1b: travel days count; a beast that disturbs your seclusion comes from here).
 func home_ground() -> String:
 	var best := "baishou"
 	var best_d := 1e9
 	var you := ladder()
+	var home := WorldMap.start_location(c.origin)
 	for g in CombatWorld.GROUNDS:
 		var band: Array = CombatWorld.GROUNDS[g].band
-		if you < float(band[0]):
+		if you < float(band[0]) or not ground_open(g):
 			continue
-		var d := absf(you - (float(band[0]) + float(band[1])) * 0.5) + (0.0 if you <= float(band[1]) else 100.0)
+		var rt := WorldMap.route(home, ground_location(g))
+		var days := float(rt.get("days", 999))
+		var d := 3.0 * absf(you - (float(band[0]) + float(band[1])) * 0.5) + days + (0.0 if you <= float(band[1]) else 100.0)
 		if d < best_d:
 			best_d = d
 			best = g
 	return best
 
+static func ground_location(g: String) -> String:
+	for id in WorldMap.LOCATIONS:
+		if WorldMap.ground_at(id) == g:
+			return id
+	return ""
+
+## Sect training grounds admit only their own disciples.
+func ground_open(ground: String) -> bool:
+	var m := String(CombatWorld.GROUNDS[ground].get("members", ""))
+	return m == "" or m == c.origin
+
 ## A slain beast king is replaced after about a year.
 const KING_RESPAWN := 360.0
 func king_alive(ground: String) -> bool:
+	if String(CombatWorld.GROUNDS[ground].king) == "":
+		return false
 	return c.day - float(c.flags.get("king_slain_" + ground, -1e9)) >= KING_RESPAWN
 
 func king_back_in(ground: String) -> float:
@@ -327,6 +471,28 @@ func fight_opts(id: String) -> Dictionary:
 	var o := {"mode": f[1], "element": c.element(), "form": c.form, "companions": 0, "situational": "none",
 		"realm": cs.realm_key, "life": true, "fight": kind, "hero_stats": stats, "enemy_scale": scale,
 		"no_boss": bool(f[4]), "combat_items": c.combat_items.duplicate(), "manuals": c.manuals.duplicate(true)}
+	if kind == "event":
+		var enc_id: String = id.split(":")[1] if id.contains(":") else "rogue_toll"
+		var enc: Dictionary = CombatWorld.ENCOUNTERS.get(enc_id, {})
+		var region := String(here().get("region", "qinghe"))
+		o["fight"] = "event:" + enc_id
+		o["encounter"] = enc_id
+		o["region"] = region
+		# human foes scale to you, but never below the region's danger
+		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0)))
+		var enemies = enc.get("enemies", [])
+		if typeof(enemies) == TYPE_STRING:   # "home": two beasts from your home ground's mix
+			var hg := home_ground()
+			var pop: Array = CombatWorld.GROUNDS[hg].pop
+			enemies = [[String(pop[0][0]), 1], [String(pop[mini(1, pop.size() - 1)][0]), 1]]
+			o["ground"] = hg
+		elif enc.has("ground"):
+			o["ground"] = enc.ground
+		o["enemies"] = enemies
+		var gid := String(o.get("ground", ""))
+		o["band"] = CombatWorld.GROUNDS[gid].band if gid != "" else REGION_BAND.get(region, [1, 8])
+		o.erase("king_scale")
+		return o
 	if kind == "hunt" or kind == "king":
 		var g: Dictionary = CombatWorld.GROUNDS[sp[1]]
 		o["fight"] = "%s:%s" % [kind, sp[1]]
@@ -373,7 +539,10 @@ func apply_fight(r: Dictionary) -> Array:
 	var base := c.needed() * share * clampf(k / 8.0, 0.25, 1.25) * danger * (1.0 if won else 0.35)   # M1a.2: 3 packs per hunt
 	base *= float(Cultivation.ORIGINS[c.origin].get("harvest", 1.0)) * pow(0.6, _fatigue)
 	c.base = minf(c.base + base, c.needed() * 1.5)
-	var stones := int(r.get("spirit_stones", 0)) + 20 * int(r.get("cores", 0))
+	var cores := int(r.get("cores", 0))
+	if World.tide_active(self) and sp[1] in ["baishou", "hills"] and sp[0] in ["hunt", "king"]:
+		cores *= 2   # the beast tide: double cores on the Qinghe border
+	var stones := int(r.get("spirit_stones", 0)) + 20 * cores
 	c.spirit_stones += stones
 	c.manuals = r.get("manuals", c.manuals)
 	c.combat_items = r.get("combat_items", c.combat_items)

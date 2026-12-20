@@ -1,0 +1,43 @@
+// M1b events. Built by tools/inkc/ink_build.js into ink/events.ink.json + ink/events_index.json.
+// Every event knot starts with tags: id (= knot name), title, trigger, region/location, weight, cond, once,
+// cooldown (days), cg (illustration), kind, adult. Sub-knots are named <id>_<part>.
+// Gated choice: "§lock:<why>§<label>" is shown greyed out with the reason.
+// A line tagged `# fight: <encounter>` starts a real fight; afterwards `won` says how it went.
+
+EXTERNAL money(n)
+EXTERNAL give(item, n)
+EXTERNAL mat(name, n)
+EXTERNAL insight(frac)
+EXTERNAL injure(days)
+EXTERNAL wait(days)
+EXTERNAL setflag(name)
+EXTERNAL flag(name)
+EXTERNAL rumour(text)
+EXTERNAL chance(p)
+EXTERNAL log(text)
+EXTERNAL goto(loc)
+EXTERNAL gain_cave(loc, qi)
+EXTERNAL dao(delta)
+EXTERNAL spring_flow(days)
+EXTERNAL defend_ferry()
+EXTERNAL adult_ok(a, b)
+
+VAR realm = 1
+VAR layer = 1
+VAR ladder = 1
+VAR origin = "mortal"
+VAR location = ""
+VAR region = ""
+VAR stones = 0
+VAR age = 16
+VAR injured = false
+VAR tide = false
+VAR toggle18 = false
+VAR name = "Lin Mo"
+VAR male = true
+VAR sect = "Qingxu Sect"
+VAR won = false
+VAR open_air = false
+VAR spring = false
+
+-> END

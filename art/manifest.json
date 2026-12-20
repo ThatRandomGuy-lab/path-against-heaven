@@ -3980,5 +3980,111 @@
     "seed": null
    }
   ]
+ },
+ "MAP-a": {
+  "batch": "batch3a_map",
+  "workflow": "1744820-20261220114053468-5nsv",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 94000,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, top-down fantasy world map, traditional chinese ink wash painting on aged rice paper, seen from directly above, a dense dark green forest in the north-west, a snowy mountain range with cloud-wrapped peaks in the north-east, a dark blood-red marsh with murky pools in the south-east, green farmland and ochre hills in the south-west, a river winding from the mountains past a small walled city in the centre down to the south, the sea along the east coast, misty faded edges, painterly brushwork, muted colours, no text",
+  "images": [
+   {
+    "path": "art/raw/batch3a_map/MAP-a_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch3a_map/MAP-a_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "MAP-b": {
+  "batch": "batch3a_map",
+  "workflow": "1744820-20261220114117559-bibu",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 94100,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, top-down fantasy world map, traditional chinese ink wash painting on aged rice paper, seen from directly above, a dense dark green forest in the north-west, a snowy mountain range with cloud-wrapped peaks in the north-east, a dark blood-red marsh with murky pools in the south-east, green farmland and ochre hills in the south-west, a river winding from the mountains past a small walled city in the centre down to the south, the sea along the east coast, misty faded edges, painterly brushwork, muted colours, no text",
+  "images": [
+   {
+    "path": "art/raw/batch3a_map/MAP-b_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch3a_map/MAP-b_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-ferry_toll": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220115920597-liv6",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95001,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, old man, elderly ferryman, wrinkled face, thin white beard, conical straw hat, patched grey robe, splicing a rope with his hands, sitting at the stern of an old wooden ferry boat, misty river at dawn, weeping willows, small chinese fishing village pier in the background, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-ferry_toll_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-village_boars": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220115934204-13f9",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95002,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, middle-aged man, chinese village headman, holding a straw hat against his chest, mud on his trousers, worried pleading expression, looking at viewer, farming village gate, trampled millet field behind him, two huge black boars with iron-grey hide in the far field, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-village_boars_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-tide_ferry": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220115942711-q8qh",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95003,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, multiple boys, villagers holding fishing spears behind a barricade of carts and overturned boats, river village at dusk, red sky, smoke rising, packs of spirit wolves and black boars charging out of a dark forest across the river, a thunder hawk in the sky, battle, wide shot, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-tide_ferry_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-black_seed": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120005059-3omp",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95004,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1boy, adult man in long black robes seen from behind, standing alone at the top of a colossal stone staircase of nine ruined temple terraces, black qi swirling like smoke, dark starry sky, giant pale moon, dreamlike, surreal, ominous, from below, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-black_seed_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "EV-herb_guardian": {
+  "batch": "batch3b_events",
+  "workflow": "1744820-20261220120015710-au8v",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 95005,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, no humans, a glowing pale blue spirit herb with seven silver-veined leaves growing in a mossy hollow of a split ancient oak, a huge silver-grey wolf sleeping curled around the hollow, two wolves dozing nearby, dark forest, soft light rays, fireflies, detailed background, atmospheric lighting, illustration",
+  "images": [
+   {
+    "path": "art/raw/batch3b_events/EV-herb_guardian_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

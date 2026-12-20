@@ -1,0 +1,387 @@
+extends Control
+## M1b world map: the painted eastern Liufang map with roads, places and your token.
+## Click a place to see it; travel walks the road leg by leg while the calendar runs (events can fire per leg).
+
+const MAP_RECT := Rect2(30, 96, 1360, 930)
+const KIND_GLYPH := {"sect": "宗", "town": "镇", "city": "城", "village": "村", "camp": "营", "ground": "猎", "spot": "灵", "ruin": "墟"}
+const KIND_COL := {"sect": Color(0.55, 0.16, 0.12), "town": Color(0.42, 0.32, 0.2), "city": Color(0.62, 0.48, 0.12),
+	"village": Color(0.45, 0.38, 0.26), "camp": Color(0.36, 0.3, 0.2), "ground": Color(0.22, 0.32, 0.18), "spot": Color(0.2, 0.42, 0.5), "ruin": Color(0.3, 0.28, 0.3)}
+
+var life: Life
+var c: Cultivator
+var layer: MapLayer
+var side: VBoxContainer
+var top_label: Label
+var toast: Label
+var toast_t := 0.0
+var selected := ""
+var events: EventPanel
+# travel animation
+var travelling := false
+var leg_from := Vector2.ZERO
+var leg_to := Vector2.ZERO
+var leg_t := 0.0
+var leg_dur := 1.0
+var leg_dest := ""
+
+func _ready() -> void:
+	Controls.ensure()
+	life = Life.current
+	if life == null:
+		get_tree().change_scene_to_file.call_deferred("res://scenes/residence.tscn")
+		return
+	c = life.c
+	_build()
+	selected = c.location
+	_show_place(selected)
+	# back from a fight that a travel event started: finish the event, then walk on
+	var tr := get_tree().root
+	if tr.has_meta("combat_result") and life.world.has("pending_event"):
+		var r: Dictionary = tr.get_meta("combat_result")
+		tr.remove_meta("combat_result")
+		events.resume(life, r, _after_event)
+	elif life.world.has("travel"):
+		_next_leg()
+
+func _build() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color(0.12, 0.11, 0.1)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	top_label = Ui.label("", 26, Color(0.95, 0.92, 0.85))
+	top_label.position = Vector2(34, 30)
+	add_child(top_label)
+	var tex := TextureRect.new()
+	tex.texture = load("res://art/map/liufang_east.jpg")
+	tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tex.stretch_mode = TextureRect.STRETCH_SCALE
+	tex.position = MAP_RECT.position
+	tex.size = MAP_RECT.size
+	add_child(tex)
+	layer = MapLayer.new()
+	layer.screen = self
+	layer.position = MAP_RECT.position
+	layer.size = MAP_RECT.size
+	add_child(layer)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Ui.parchment())
+	panel.position = Vector2(1410, 96)
+	panel.custom_minimum_size = Vector2(480, 930)
+	panel.size = Vector2(480, 930)
+	add_child(panel)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(436, 886)
+	panel.add_child(sc)
+	side = VBoxContainer.new()
+	side.add_theme_constant_override("separation", 10)
+	side.custom_minimum_size = Vector2(420, 0)
+	sc.add_child(side)
+	toast = Ui.label("", 22, Color(1, 0.95, 0.8))
+	toast.position = Vector2(60, 980)
+	toast.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	toast.add_theme_constant_override("outline_size", 6)
+	add_child(toast)
+	var wr := Ui.window_row(get_tree(), Color(0.85, 0.82, 0.75))
+	wr.position = Vector2(1180, 22)
+	add_child(wr)
+	events = EventPanel.new()
+	add_child(events)
+	_refresh_top()
+
+func _refresh_top() -> void:
+	top_label.text = "%s   ·   Age %d   ·   %s, %s" % [Life.date_text(c.day), floori(c.age_years()),
+		WorldMap.loc(c.location).name, WorldMap.region_name(c.location)]
+
+func map_pos(id: String) -> Vector2:
+	var p: Vector2 = WorldMap.loc(id).pos
+	return Vector2(p.x * MAP_RECT.size.x, p.y * MAP_RECT.size.y)
+
+func _say(t: String) -> void:
+	toast.text = t
+	toast_t = 6.0
+
+# ---------------------------------------------------------------- side panel
+func _clear_side() -> void:
+	for ch in side.get_children():
+		ch.queue_free()
+
+func _txt(t: String, size := 20, col := Color(0.15, 0.1, 0.08)) -> Label:
+	var l := Ui.label(t, size, col)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(420, 0)
+	side.add_child(l)
+	return l
+
+func _btn(t: String, cb: Callable) -> Button:
+	var b := Ui.button(t, cb)
+	b.toggle_mode = false
+	b.custom_minimum_size = Vector2(420, 56)
+	b.add_theme_font_size_override("font_size", 21)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	side.add_child(b)
+	return b
+
+## Danger of a hunting ground for you: "level" | "below" | "danger".
+func ground_risk(g: String) -> String:
+	var band: Array = CombatWorld.GROUNDS[g].band
+	var you := life.ladder()
+	if you > float(band[1]):
+		return "below"
+	if you < float(band[0]):
+		return "danger"
+	return "level"
+
+func _show_place(id: String) -> void:
+	selected = id
+	layer.queue_redraw()
+	_clear_side()
+	var L: Dictionary = WorldMap.loc(id)
+	var R: Dictionary = WorldMap.REGIONS[L.region]
+	_txt(L.name, 32)
+	_txt("%s (%s) · %s" % [R.name, R.zh, String(L.kind).capitalize()], 19, Color(0.35, 0.28, 0.2))
+	_txt(L.desc, 20)
+	var cv: Dictionary = c.caves.get(id, {})
+	var qi_line := "Qi density %.1f" % float(L.qi)
+	if not cv.is_empty():
+		qi_line += "  ·  your %s here: %.1f" % ["cave" if cv.kind == "own" else "rented room", float(cv.qi)]
+	if id == "spirit_spring" and life.spring_flowing():
+		qi_line = "Qi density 2.0 (the spring runs with qi!)"
+	_txt(qi_line, 20, Color(0.2, 0.3, 0.45))
+	var svc := []
+	var S: Dictionary = L.services
+	if S.has("market"): svc.append(WorldMap.MARKETS[S.market].name)
+	if S.has("sect"): svc.append("%s%s" % [S.sect, " (your sect store)" if Cultivation.SECT_OF.get(c.origin, "") == S.sect else ""])
+	if S.has("rooms"): svc.append("Quiet Rooms for rent (qi %.1f)" % WorldMap.ROOM_QI)
+	if S.has("tavern"): svc.append("tavern (rumours)")
+	if S.has("inn"): svc.append("inn (rest)")
+	if S.has("pleasure"): svc.append("pleasure house")
+	if not svc.is_empty():
+		_txt("Here: " + ", ".join(svc), 19)
+	var g := WorldMap.ground_at(id)
+	if g != "":
+		var gd: Dictionary = CombatWorld.GROUNDS[g]
+		var risk := ground_risk(g)
+		_txt("Hunting ground · %s · %s" % [_band_text(gd.band), {"level": "your level", "below": "below you: little insight", "danger": "DANGEROUS: above your realm"}[risk]], 20,
+			{"level": Color(0.15, 0.4, 0.15), "below": Color(0.4, 0.38, 0.35), "danger": Color(0.6, 0.1, 0.05)}[risk])
+		if not life.ground_open(g):
+			_txt("Only %s disciples may hunt here." % Cultivation.SECT_OF.get(String(gd.members), "sect"), 19, Color(0.5, 0.1, 0.05))
+	if L.has("closed"):
+		_txt(L.closed, 20, Color(0.5, 0.1, 0.05))
+	if id == c.location:
+		_txt("You are here.", 22, Color(0.35, 0.12, 0.08))
+		_btn("Enter %s" % L.name, _enter_here)
+	elif not L.has("closed") and not travelling:
+		var rt := WorldMap.route(c.location, id)
+		if rt.is_empty():
+			_txt("No road leads there.", 20)
+		else:
+			var names := []
+			for p in rt.path:
+				names.append(WorldMap.loc(p).name)
+			_txt("Route: %d days · %s" % [int(rt.days), " → ".join(names)], 19)
+			_txt("You age %.2f years on the road and cultivate at %d%% while walking." % [float(rt.days) / Cultivation.DAYS_PER_YEAR, roundi(Cultivation.ROAD_RATE * 100)], 18, Color(0.35, 0.3, 0.25))
+			_btn("Travel there (%d days)" % int(rt.days), func(): _travel_to(id))
+	if id != c.location:
+		_btn("Back to %s" % WorldMap.loc(c.location).name, func(): _show_place(c.location))
+
+func _band_text(band: Array) -> String:
+	var hi := int(band[1])
+	return "Qi Condensation %d–%s" % [int(band[0]), ("%d" % hi) if hi <= 15 else "Foundation"]
+
+func _enter_here() -> void:
+	if travelling:
+		return
+	life.autosave()
+	get_tree().change_scene_to_file("res://scenes/residence.tscn")
+
+# ---------------------------------------------------------------- travel
+func _travel_to(dest: String) -> void:
+	var rt := WorldMap.route(c.location, dest)
+	if rt.is_empty():
+		return
+	var path: Array = rt.path.slice(1)
+	life.world["travel"] = {"path": path, "dest": dest}
+	c.add_log("Set out for %s (%d days)." % [WorldMap.loc(dest).name, int(rt.days)])
+	_next_leg()
+
+func _next_leg() -> void:
+	if not c.alive:
+		life.world.erase("travel")
+		get_tree().change_scene_to_file("res://scenes/residence.tscn")
+		return
+	var tv: Dictionary = life.world.get("travel", {})
+	var path: Array = tv.get("path", [])
+	if path.is_empty():
+		_arrive()
+		return
+	var nxt: String = path[0]
+	var days := 0
+	for e in WorldMap.neighbors(c.location):
+		if e[0] == nxt:
+			days = int(e[1])
+	leg_from = map_pos(c.location)
+	leg_to = map_pos(nxt)
+	leg_dur = clampf(0.12 * days, 0.45, 2.4)
+	leg_t = 0.0
+	leg_dest = nxt
+	travelling = true
+	_clear_side()
+	_txt("On the road…", 30)
+	_txt("To %s (%d days)." % [WorldMap.loc(nxt).name, days], 21)
+
+func _process(delta: float) -> void:
+	if toast_t > 0.0:
+		toast_t -= delta
+		if toast_t <= 0.0:
+			toast.text = ""
+	if not travelling:
+		return
+	leg_t += delta
+	layer.queue_redraw()
+	if leg_t >= leg_dur:
+		travelling = false
+		_leg_done()
+
+func _leg_done() -> void:
+	var tv: Dictionary = life.world.travel
+	var path: Array = tv.path
+	var alive_after := life.travel_leg(leg_dest)
+	path.pop_front()
+	tv["path"] = path
+	life.world["travel"] = tv
+	_refresh_top()
+	layer.queue_redraw()
+	var news := life.take_news()
+	if not news.is_empty():
+		_say(" · ".join(news))
+	if not alive_after:
+		_next_leg()
+		return
+	# a travel event may fire on each leg (the director decides)
+	var ev := Director.pick(life, "travel", {"leg_to": leg_dest})
+	if ev != "":
+		events.play(life, ev, _after_event, "res://scenes/world_map.tscn")
+	else:
+		_next_leg()
+
+func _after_event() -> void:
+	_refresh_top()
+	if not c.alive:
+		life.world.erase("travel")
+		get_tree().change_scene_to_file("res://scenes/residence.tscn")
+		return
+	_next_leg()
+
+func _arrive() -> void:
+	var tv: Dictionary = life.world.get("travel", {})
+	life.world.erase("travel")
+	c.add_log("Arrived at %s." % WorldMap.loc(c.location).name)
+	life.autosave()
+	get_tree().root.set_meta("arrived", String(tv.get("dest", c.location)))
+	get_tree().change_scene_to_file("res://scenes/residence.tscn")
+
+func token_pos() -> Vector2:
+	if travelling:
+		var k := clampf(leg_t / leg_dur, 0.0, 1.0)
+		return leg_from.lerp(leg_to, k * k * (3.0 - 2.0 * k))
+	return map_pos(c.location)
+
+# ---------------------------------------------------------------- drawing + input
+class MapLayer extends Control:
+	var screen
+	var hover := ""
+	var font: Font
+	var brush: Font
+
+	func _ready() -> void:
+		font = ThemeDB.fallback_font
+		brush = load("res://fonts/MaShanZheng-Regular.ttf")
+		mouse_filter = Control.MOUSE_FILTER_STOP
+
+	func _hit(p: Vector2) -> String:
+		var best := ""
+		var bd := 30.0
+		for id in WorldMap.LOCATIONS:
+			var d: float = screen.map_pos(id).distance_to(p)
+			if d < bd:
+				bd = d
+				best = id
+		return best
+
+	func _gui_input(e: InputEvent) -> void:
+		if e is InputEventMouseMotion:
+			var h := _hit(e.position)
+			if h != hover:
+				hover = h
+				queue_redraw()
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not screen.travelling:
+			var h2 := _hit(e.position)
+			if h2 != "":
+				screen._show_place(h2)
+
+	func _draw() -> void:
+		var life: Life = screen.life
+		# region names (brush) and the regions still in the mist
+		for rid in WorldMap.REGIONS:
+			var R: Dictionary = WorldMap.REGIONS[rid]
+			var p := Vector2(R.label.x * size.x, R.label.y * size.y)
+			var t := "%s %s" % [R.zh, R.name]
+			var w := brush.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x
+			draw_string_outline(brush, p - Vector2(w / 2.0, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, 6, Color(0.95, 0.92, 0.84, 0.75))
+			draw_string(brush, p - Vector2(w / 2.0, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(0.2, 0.14, 0.1, 0.85))
+		for m in WorldMap.MIST:
+			var mp := Vector2(m[1].x * size.x, m[1].y * size.y)
+			var mt := "%s (unexplored)" % m[0]
+			var mw := font.get_string_size(mt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+			draw_string(font, mp - Vector2(mw / 2.0, 0), mt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.35, 0.33, 0.3, 0.75))
+		# roads: ink lines; long roads dashed
+		var route: Array = []
+		if not screen.travelling and screen.selected != "" and screen.selected != life.c.location:
+			route = WorldMap.route(life.c.location, screen.selected).get("path", [])
+		elif life.world.has("travel"):
+			route = [life.c.location] + Array(life.world.travel.get("path", []))
+		for r in WorldMap.ROADS:
+			var a: Vector2 = screen.map_pos(r[0])
+			var b: Vector2 = screen.map_pos(r[1])
+			var on_route := false
+			for i in route.size() - 1:
+				if (route[i] == r[0] and route[i + 1] == r[1]) or (route[i] == r[1] and route[i + 1] == r[0]):
+					on_route = true
+			var col := Color(0.62, 0.1, 0.06, 0.9) if on_route else Color(0.22, 0.16, 0.1, 0.55)
+			var wdt := 4.0 if on_route else 2.5
+			if int(r[2]) >= 10:
+				draw_dashed_line(a, b, col, wdt, 12.0)
+			else:
+				draw_line(a, b, col, wdt, true)
+			var mid := (a + b) / 2.0
+			var dt := "%dd" % int(r[2])
+			draw_string_outline(font, mid + Vector2(4, -4), dt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 4, Color(0.95, 0.92, 0.84, 0.8))
+			draw_string(font, mid + Vector2(4, -4), dt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.3, 0.22, 0.15))
+		# places
+		for id in WorldMap.LOCATIONS:
+			var L: Dictionary = WorldMap.LOCATIONS[id]
+			var p2: Vector2 = screen.map_pos(id)
+			var rad := 17.0 if (id == hover or id == screen.selected) else 14.0
+			var fill: Color = KIND_COL.get(L.kind, Color(0.3, 0.3, 0.3))
+			if L.has("closed"):
+				fill = Color(0.25, 0.25, 0.25)
+			var ring := Color(0.95, 0.9, 0.78)
+			var g := WorldMap.ground_at(id)
+			if g != "":
+				ring = {"level": Color(0.45, 0.85, 0.4), "below": Color(0.7, 0.7, 0.68), "danger": Color(0.95, 0.25, 0.15)}[screen.ground_risk(g)]
+			if life.c.caves.has(id):
+				ring = Color(1.0, 0.8, 0.25)
+			draw_circle(p2, rad + 3.0, ring)
+			draw_circle(p2, rad, fill)
+			var glyph: String = KIND_GLYPH.get(L.kind, "·")
+			draw_string(brush, p2 + Vector2(-10, 9), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.98, 0.95, 0.88))
+			var nm: String = L.name
+			var nw := font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+			draw_string_outline(font, p2 + Vector2(-nw / 2.0, rad + 20), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 5, Color(0.95, 0.92, 0.84, 0.9))
+			draw_string(font, p2 + Vector2(-nw / 2.0, rad + 20), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.15, 0.1, 0.07))
+		# your token: a red seal
+		var tp: Vector2 = screen.token_pos() + Vector2(0, -34)
+		draw_rect(Rect2(tp - Vector2(16, 16), Vector2(32, 32)), Color(0.72, 0.1, 0.07))
+		draw_rect(Rect2(tp - Vector2(16, 16), Vector2(32, 32)), Color(0.98, 0.9, 0.8), false, 2.0)
+		draw_string(brush, tp + Vector2(-12, 10), "我", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.98, 0.92, 0.85))
+		draw_line(tp + Vector2(0, 16), screen.token_pos() + Vector2(0, -16), Color(0.72, 0.1, 0.07), 3.0)

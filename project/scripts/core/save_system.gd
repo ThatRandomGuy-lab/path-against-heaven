@@ -3,7 +3,7 @@ extends RefCounted
 ## M0.9: versioned JSON saves in user://saves/, with migrations.
 ## Layout: { version, meta, world, characters[] }; world + character list supports legacy continuation.
 
-const VERSION := 3
+const VERSION := 4
 const DIR := "user://saves/"
 
 ## Each migration takes a save dict at version N and returns it at N+1.
@@ -19,6 +19,15 @@ static var MIGRATIONS := {
 		if not d.has("life"):
 			d["life"] = {}
 		d["version"] = 3
+		return d,
+	3: func(d: Dictionary) -> Dictionary:
+		# v4 (M1b): the life gets a world section (events, rumours, world events, peddler); the cultivator a map
+		# location and caves (filled in from the origin by Life.from_dict).
+		var life: Dictionary = d.get("life", {})
+		if not life.is_empty() and not life.has("world"):
+			life["world"] = {}
+		d["life"] = life
+		d["version"] = 4
 		return d,
 }
 

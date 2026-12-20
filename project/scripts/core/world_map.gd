@@ -1,0 +1,173 @@
+class_name WorldMap
+extends RefCounted
+## M1b: the eastern Liufang map (starter five regions): regions, locations, roads, qi density, services.
+## Positions are normalized (0..1) on the painted map, so the art can change without touching the data.
+
+const REGIONS := {
+	"qinghe": {"name": "Qinghe Kingdom", "zh": "清河国", "band": "Qi Condensation 1–8", "stance": "Protected", "label": Vector2(0.25, 0.9)},
+	"baishou": {"name": "Baishou Forest", "zh": "百兽林", "band": "Qi Condensation – Core Formation", "stance": "No mortals", "label": Vector2(0.2, 0.12)},
+	"yunmu": {"name": "Yunmu Mountains", "zh": "云幕山", "band": "Qi Condensation 8 – Foundation", "stance": "Tribute", "label": Vector2(0.72, 0.06)},
+	"xuezhao": {"name": "Xuezhao Marsh", "zh": "血沼", "band": "Foundation – Core Formation", "stance": "Enslaved", "label": Vector2(0.77, 0.93)},
+	"wanbao": {"name": "Wanbao City", "zh": "万宝城", "band": "all realms", "stance": "Indifferent", "label": Vector2(0.67, 0.5)},
+}
+
+## Regions still in the mist (later content): shown on the map edge, not reachable.
+const MIST := [
+	["Tiexue Plains", Vector2(0.09, 0.6)], ["Piaodao Sea", Vector2(0.9, 0.56)], ["Haigu Desert", Vector2(0.45, 0.03)],
+	["Xuanfeng Peaks", Vector2(0.88, 0.035)], ["Liufang Gate", Vector2(0.5, 0.97)],
+]
+
+## kind: sect | town | city | village | camp | ground | spot | ruin
+## services: cave (start cave of an origin), market (id in MARKETS), sect (sect name), ground (CombatWorld ground),
+##           rooms (rent), tavern, inn (rest), pleasure, board
+const LOCATIONS := {
+	# --- Qinghe Kingdom (mortal start)
+	"qingxu_sect": {"name": "Qingxu Sect", "region": "qinghe", "kind": "sect", "pos": Vector2(0.21, 0.71), "qi": 0.9,
+		"services": {"cave": "mortal", "sect": "Qingxu Sect"},
+		"desc": "A small, poor, righteous sect on a terraced hill. Your servant's hut leans against the herb garden wall."},
+	"qinghe_city": {"name": "Qinghe City", "region": "qinghe", "kind": "town", "pos": Vector2(0.33, 0.77), "qi": 0.6,
+		"services": {"market": "qinghe", "inn": true, "tavern": true},
+		"desc": "The river capital of a mortal kingdom. Cultivators are rare here and treated like lords."},
+	"willow_ferry": {"name": "Willow Ferry", "region": "qinghe", "kind": "village", "pos": Vector2(0.42, 0.66), "qi": 0.7,
+		"services": {"inn": true},
+		"desc": "A fishing village where the ferry crosses towards Wanbao City."},
+	"iron_tusk_hills": {"name": "Iron-Tusk Hills", "region": "qinghe", "kind": "ground", "pos": Vector2(0.12, 0.84), "qi": 0.9,
+		"services": {"ground": "hills"},
+		"desc": "Dry ochre hills where iron-hide boars dig for roots."},
+	# --- Baishou Forest
+	"forest_edge": {"name": "Baishou Forest Edge", "region": "baishou", "kind": "ground", "pos": Vector2(0.3, 0.47), "qi": 1.0,
+		"services": {"ground": "baishou"},
+		"desc": "The outer woods of the hundred-beast forest. Spirit wolves run in packs here."},
+	"hunters_camp": {"name": "Hunters' Camp", "region": "baishou", "kind": "camp", "pos": Vector2(0.2, 0.37), "qi": 0.8,
+		"services": {"market": "camp", "inn": true, "tavern": true},
+		"desc": "Mortal and cultivator hunters trade pelts, tusks and cores around a smoky fire."},
+	"spirit_spring": {"name": "Spirit Spring", "region": "baishou", "kind": "spot", "pos": Vector2(0.11, 0.27), "qi": 1.1,
+		"services": {},
+		"desc": "A hidden spring. Most years it is only cold water. Some years it runs with spirit qi."},
+	"deep_forest": {"name": "Deep Forest", "region": "baishou", "kind": "ground", "pos": Vector2(0.27, 0.2), "qi": 1.4,
+		"services": {}, "closed": "Beasts of Foundation and Core Formation rule here. Beyond your realm (later content).",
+		"desc": "Trees older than sects. Nobody returns from here without a Foundation."},
+	# --- Yunmu Mountains (genius start)
+	"xuanji_sect": {"name": "Xuanji Sect", "region": "yunmu", "kind": "sect", "pos": Vector2(0.7, 0.22), "qi": 1.0,
+		"services": {"cave": "genius", "sect": "Xuanji Sect"},
+		"desc": "The strongest mid-tier sect: jade halls on cloud-wrapped peaks, and elders who smile too much."},
+	"beast_garden": {"name": "Xuanji Beast Garden", "region": "yunmu", "kind": "ground", "pos": Vector2(0.77, 0.3), "qi": 1.0,
+		"services": {"ground": "beast_garden"}, "members": "genius",
+		"desc": "A walled valley where the sect keeps young beasts for its disciples to train on."},
+	"cloudmist_town": {"name": "Cloudmist Town", "region": "yunmu", "kind": "town", "pos": Vector2(0.62, 0.36), "qi": 0.7,
+		"services": {"market": "cloudmist", "inn": true, "tavern": true},
+		"desc": "A tribute town at the foot of the sect mountains. Its market answers to Xuanji."},
+	"rockfall_ravine": {"name": "Rockfall Ravine", "region": "yunmu", "kind": "ground", "pos": Vector2(0.55, 0.22), "qi": 1.0,
+		"services": {"ground": "ravine"},
+		"desc": "A narrow gorge of falling stone where spirit apes hurl boulders at intruders."},
+	"thundercloud_cliffs": {"name": "Thundercloud Cliffs", "region": "yunmu", "kind": "ground", "pos": Vector2(0.84, 0.13), "qi": 1.2,
+		"services": {"ground": "cliffs"},
+		"desc": "Sheer peaks above the clouds. Thunder hawks nest where the lightning falls."},
+	"hermits_peak": {"name": "Hermit's Peak", "region": "yunmu", "kind": "spot", "pos": Vector2(0.88, 0.32), "qi": 1.2,
+		"services": {},
+		"desc": "A lonely peak with an old pine and a stone chessboard."},
+	# --- Xuezhao Marsh (demonic start)
+	"xuesha_sect": {"name": "Xuesha Sect", "region": "xuezhao", "kind": "sect", "pos": Vector2(0.79, 0.79), "qi": 1.0,
+		"services": {"cave": "demonic", "sect": "Xuesha Sect"},
+		"desc": "The Blood Fiend Sect: red stone halls over the marsh, and puppets at every door."},
+	"blood_pens": {"name": "Xuesha Blood Pens", "region": "xuezhao", "kind": "ground", "pos": Vector2(0.88, 0.72), "qi": 1.0,
+		"services": {"ground": "blood_pens"}, "members": "demonic",
+		"desc": "Pits where the sect breeds beasts to feed its disciples' blood arts."},
+	"puppet_village": {"name": "Puppet Village", "region": "xuezhao", "kind": "town", "pos": Vector2(0.67, 0.7), "qi": 0.7,
+		"services": {"market": "puppet", "tavern": true, "inn": true},
+		"desc": "Villagers with empty eyes keep the stalls. Their masters keep the prices."},
+	"mistvenom_marsh": {"name": "Mistvenom Marsh", "region": "xuezhao", "kind": "ground", "pos": Vector2(0.61, 0.85), "qi": 1.0,
+		"services": {"ground": "marsh"},
+		"desc": "The poisoned edge of the blood marsh, where venom serpents coil under the lotus."},
+	# --- Wanbao City
+	"wanbao_city": {"name": "Wanbao City", "region": "wanbao", "kind": "city", "pos": Vector2(0.52, 0.56), "qi": 0.6,
+		"services": {"market": "wanbao", "rooms": true, "tavern": true, "inn": true, "pleasure": true},
+		"desc": "The lawless free city of ten thousand treasures. Anything is for sale, and everyone is watching."},
+}
+
+const ROADS := [
+	["qingxu_sect", "qinghe_city", 2], ["qinghe_city", "willow_ferry", 2], ["qingxu_sect", "iron_tusk_hills", 3],
+	["qinghe_city", "iron_tusk_hills", 3], ["qingxu_sect", "forest_edge", 6], ["willow_ferry", "forest_edge", 5],
+	["forest_edge", "hunters_camp", 2], ["hunters_camp", "spirit_spring", 3], ["forest_edge", "deep_forest", 4],
+	["willow_ferry", "wanbao_city", 10], ["wanbao_city", "cloudmist_town", 21], ["hunters_camp", "rockfall_ravine", 26],
+	["cloudmist_town", "xuanji_sect", 3], ["cloudmist_town", "rockfall_ravine", 3], ["xuanji_sect", "rockfall_ravine", 2],
+	["xuanji_sect", "beast_garden", 1], ["xuanji_sect", "thundercloud_cliffs", 4], ["thundercloud_cliffs", "hermits_peak", 3],
+	["cloudmist_town", "hermits_peak", 5],
+	["wanbao_city", "puppet_village", 18], ["puppet_village", "xuesha_sect", 3], ["puppet_village", "mistvenom_marsh", 3],
+	["xuesha_sect", "mistvenom_marsh", 4], ["xuesha_sect", "blood_pens", 1],
+]
+
+## Town markets: what they stock and how they price (buy = what you pay, sell = what they pay for materials).
+const MARKETS := {
+	"qinghe": {"name": "Qinghe City market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind"]},
+	"camp": {"name": "Hunters' Camp trade fire", "buy": 1.15, "sell": 1.15, "stock": ["healing_pill", "pill_vitality", "tal_edge"]},
+	"cloudmist": {"name": "Cloudmist market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor"]},
+	"puppet": {"name": "Puppet Village dark market", "buy": 0.95, "sell": 0.9, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_bind", "tal_meteor"]},
+	"wanbao": {"name": "Wanbao Grand Market", "buy": 0.95, "sell": 1.25, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor"]},
+	"peddler": {"name": "Travelling peddler", "buy": 1.3, "sell": 0.8, "stock": ["qi_gathering", "healing_pill", "pill_vitality", "pill_qi", "tal_edge"]},
+}
+
+const ROOM_QI := 1.2          # Wanbao Quiet Rooms
+const ROOM_RENT := 40         # spirit stones per month
+const START_CAVE_QI := 1.0    # every origin's starting cave (your call: the pace was balanced on it)
+const OPEN_AIR_RISK := 3.0    # seclusion outside a cave: interruptions ×3
+
+static func start_location(origin: String) -> String:
+	for id in LOCATIONS:
+		if String(LOCATIONS[id].services.get("cave", "")) == origin:
+			return id
+	return "qingxu_sect"
+
+static func loc(id: String) -> Dictionary:
+	return LOCATIONS.get(id, {})
+
+static func neighbors(id: String) -> Array:
+	var out := []
+	for r in ROADS:
+		if r[0] == id:
+			out.append([r[1], int(r[2])])
+		elif r[1] == id:
+			out.append([r[0], int(r[2])])
+	return out
+
+## Shortest route by days (Dijkstra). Returns {path: [ids from `from` to `to`], days} or {} if unreachable.
+static func route(from: String, to: String) -> Dictionary:
+	if from == to:
+		return {"path": [from], "days": 0}
+	var dist := {from: 0}
+	var prev := {}
+	var open := [from]
+	var done := {}
+	while not open.is_empty():
+		var best := ""
+		for n in open:
+			if best == "" or int(dist[n]) < int(dist[best]):
+				best = n
+		open.erase(best)
+		if best == to:
+			break
+		done[best] = true
+		for e in neighbors(best):
+			var nb: String = e[0]
+			# closed places can be looked at but not passed through or entered
+			if done.has(nb) or (LOCATIONS[nb].has("closed") and nb != to):
+				continue
+			var d := int(dist[best]) + int(e[1])
+			if not dist.has(nb) or d < int(dist[nb]):
+				dist[nb] = d
+				prev[nb] = best
+				if not open.has(nb):
+					open.append(nb)
+	if not dist.has(to):
+		return {}
+	var path := [to]
+	while path[0] != from:
+		path.push_front(prev[path[0]])
+	return {"path": path, "days": int(dist[to])}
+
+static func region_name(id: String) -> String:
+	return String(REGIONS.get(String(LOCATIONS.get(id, {}).get("region", "")), {}).get("name", "?"))
+
+## The hunting ground at a location ("" if none).
+static func ground_at(id: String) -> String:
+	return String(LOCATIONS.get(id, {}).get("services", {}).get("ground", ""))

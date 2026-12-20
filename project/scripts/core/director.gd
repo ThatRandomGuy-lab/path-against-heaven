@@ -1,0 +1,103 @@
+class_name Director
+extends RefCounted
+## M1b storyteller director (Phase 7 §2): filter events by trigger, place and conditions, multiply by weight,
+## raise interesting events after quiet months, suppress repeats of the same kind, respect the event-density
+## setting, then pick one. Events live in res://ink/events.ink.json; their tags in res://ink/events_index.json.
+
+## Chance that a trigger fires an event at all (before density and the drought fix).
+const BASE_CHANCE := {"travel": 0.3, "enter": 0.3, "rest": 0.35, "tavern": 1.0, "seclusion": 1.0, "month": 0.0, "service": 1.0}
+const DENSITY := {"calm": 0.6, "normal": 1.0, "eventful": 1.5}
+const COND_NAMES := ["realm", "layer", "ladder", "origin", "location", "region", "stones", "age", "injured", "tide",
+	"tide_rumour", "spring", "male", "sect", "open_air", "mortal", "genius", "demonic"]
+static var _index := {}
+
+static func index() -> Dictionary:
+	if _index.is_empty():
+		var t := FileAccess.get_file_as_string("res://ink/events_index.json") if FileAccess.file_exists("res://ink/events_index.json") else ""
+		var d = JSON.parse_string(t) if t != "" else null
+		_index = d.events if d is Dictionary else {}
+	return _index
+
+## Every event this trigger could fire right now: [[id, weight], ...].
+static func candidates(l: Life, trigger: String) -> Array:
+	GameSettings.load_once()
+	var out := []
+	var region := String(l.here().get("region", ""))
+	var recent: Array = l.world.get("kinds", [])
+	for id in index():
+		var e: Dictionary = _index[id]
+		if String(e.trigger) != trigger:
+			continue
+		if String(e.region) != "" and String(e.region) != region:
+			continue
+		if String(e.location) != "" and String(e.location) != l.c.location:
+			continue
+		if bool(e.once) and int(l.world.used.get(id, 0)) > 0:
+			continue
+		if float(e.cooldown) > 0.0 and l.world.last.has(id) and l.c.day - float(l.world.last[id]) < float(e.cooldown):
+			continue
+		# adult events: the 18+ toggle must be on and the cultivator an adult (the scene's own guard checks everyone again)
+		if bool(e.adult) and (not GameSettings.adult or l.c.age_years() < 18.0):
+			continue
+		if bool(e.dark) and not GameSettings.dark:
+			continue
+		if not cond_ok(l, String(e.cond)):
+			continue
+		var w := float(e.weight)
+		if recent.has(String(e.kind)):
+			w *= 0.35   # repeat suppression: the same kind of event just happened
+		out.append([id, w])
+	return out
+
+static func pick(l: Life, trigger: String, _ctx := {}) -> String:
+	GameSettings.load_once()
+	var ch := float(BASE_CHANCE.get(trigger, 0.3)) * float(DENSITY.get(GameSettings.event_density, 1.0))
+	ch *= 1.0 + 0.08 * minf(float(l.world.get("quiet", 0)), 10.0)   # drought fix: quiet months raise the odds
+	if ch < 1.0 and l.rng.randf() >= ch:
+		return ""
+	var cands := candidates(l, trigger)
+	if cands.is_empty():
+		return ""
+	var total := 0.0
+	for cnd in cands:
+		total += float(cnd[1])
+	var r := l.rng.randf() * total
+	for cnd in cands:
+		r -= float(cnd[1])
+		if r <= 0.0:
+			record(l, String(cnd[0]))
+			return String(cnd[0])
+	record(l, String(cands[-1][0]))
+	return String(cands[-1][0])
+
+static func record(l: Life, id: String) -> void:
+	l.world.used[id] = int(l.world.used.get(id, 0)) + 1
+	l.world.last[id] = l.c.day
+	var kinds: Array = l.world.get("kinds", [])
+	kinds.append(String(index().get(id, {}).get("kind", "place")))
+	while kinds.size() > 3:
+		kinds.pop_front()
+	l.world["kinds"] = kinds
+	l.world["quiet"] = 0
+
+static func cond_ok(l: Life, cond: String) -> bool:
+	if cond.strip_edges() == "":
+		return true
+	var e := Expression.new()
+	if e.parse(cond, COND_NAMES) != OK:
+		push_warning("event cond does not parse: " + cond)
+		return false
+	var vals := [l.c.realm, l.c.layer, l.ladder(), l.c.origin, l.c.location, String(l.here().get("region", "")),
+		l.c.spirit_stones, l.c.age_years(), l.c.injury_days > 0.0, World.tide_active(l), World.tide_rumoured(l),
+		l.spring_flowing(), l.c.gender == "male", String(Cultivation.SECT_OF.get(l.c.origin, "")), l.open_air(),
+		"mortal", "genius", "demonic"]
+	var r = e.execute(vals, CondBase.new(l), false)
+	return not e.has_execute_failed() and bool(r)
+
+## Functions an event condition may call: flag("name").
+class CondBase extends RefCounted:
+	var life: Life
+	func _init(l: Life) -> void:
+		life = l
+	func flag(n: String) -> bool:
+		return bool(life.world.flags.get(n, false))
