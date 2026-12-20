@@ -1,0 +1,70 @@
+{
+ "name": "hawk",
+ "facing": "left",
+ "parts": {
+  "body": {
+   "parent": null,
+   "z": 0,
+   "pivot": [
+    330,
+    560
+   ],
+   "origin": [
+    128,
+    327
+   ],
+   "size": [
+    381,
+    482
+   ]
+  },
+  "wing_far": {
+   "parent": "body",
+   "z": -1,
+   "pivot": [
+    307,
+    400
+   ],
+   "origin": [
+    216,
+    32
+   ],
+   "size": [
+    233,
+    404
+   ]
+  },
+  "wing_near": {
+   "parent": "body",
+   "z": 1,
+   "pivot": [
+    440,
+    440
+   ],
+   "origin": [
+    395,
+    20
+   ],
+   "size": [
+    491,
+    546
+   ]
+  },
+  "tail": {
+   "parent": "body",
+   "z": -2,
+   "pivot": [
+    440,
+    640
+   ],
+   "origin": [
+    425,
+    595
+   ],
+   "size": [
+    564,
+    211
+   ]
+  }
+ }
+}

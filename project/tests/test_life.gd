@@ -142,6 +142,72 @@ func _initialize() -> void:
 	var hr: Dictionary = hw.life_result()
 	check(hr.kills.size() > 0, "kills are counted by type (%s)" % str(hr.kills))
 	hw.queue_free()
+	# ---- M1a.1: hunting grounds, beasts, kings, materials
+	var lq := mk("genius", "cultivator", 31)
+	var foh := lq.fight_opts("hunt:hills")
+	check(foh.ground == "hills" and foh.no_boss and foh.fight == "hunt:hills", "hunts take a hunting ground")
+	var humans := 0
+	var types := {}
+	for g in CombatWorld.GROUNDS:
+		var o := lq.fight_opts("king:" + g)
+		o["headless"] = true
+		o["seed"] = 4
+		var gw := CombatWorld.new()
+		root.add_child(gw)
+		gw.setup("map", o)
+		for a in gw.actors:
+			if a.team != 0:
+				types[a.get_meta("type")] = true
+				if a.kind == "human":
+					humans += 1
+		check(gw.boss != null and gw.boss.get_meta("type") == CombatWorld.GROUNDS[g].king, "%s: its king waits in the lair" % CombatWorld.GROUNDS[g].name)
+		gw.queue_free()
+	check(humans == 0, "hunting grounds hold beasts only (cultivators come with events)")
+	check(types.has("boar") and types.has("ape") and types.has("serpent") and types.has("hawk"), "all four new beasts roam the grounds (%s)" % str(types.keys()))
+	lq.c.layer = 3
+	check(lq.danger_factor("hills") > lq.danger_factor("baishou") and lq.danger_factor("baishou") >= 1.0, "higher grounds teach more, lower ones less")
+	check(lq.home_ground() == "baishou", "a Qi Condensation 3 cultivator's ground is Baishou Forest")
+	lq.c.layer = 10
+	check(lq.home_ground() == "ravine", "at layer 10 it is Rockfall Ravine")
+	check(lq.king_alive("hills"), "the Boar King lives until slain")
+	var st1 := lq.c.spirit_stones
+	lq.apply_fight({"fight": "king:hills", "result": "victory", "kills": {"boar_king": 1, "boar": 4}, "spirit_stones": 200, "cores": 1,
+		"materials": {"Iron Tusk": 5}, "manuals": lq.c.manuals, "combat_items": lq.c.combat_items, "hp_frac": 0.4})
+	check(not lq.king_alive("hills") and lq.king_back_in("hills") > 300.0, "a slain king is gone for about a year")
+	check(int(lq.c.materials.get("Iron Tusk", 0)) == 5, "beast materials go to the pouch")
+	var got := lq.sell_material("Iron Tusk")
+	check(got == 5 * int(Cultivation.MATERIAL_PRICES["Iron Tusk"]) and not lq.c.materials.has("Iron Tusk") and lq.c.spirit_stones == st1 + 220 + got, "materials sell at the market")
+	lq.pass_time(370.0)
+	check(lq.king_alive("hills"), "a new king claims the ground after a year")
+	# beast behaviours
+	var bo := lq.fight_opts("hunt:ravine")
+	bo["headless"] = true
+	bo["seed"] = 9
+	var bw := CombatWorld.new()
+	root.add_child(bw)
+	bw.setup("map", bo)
+	var boar := bw.spawn_enemy("boar", Vector2(900, 1500), 7)
+	var hp0 := boar.hp
+	boar.take_hit(100.0, boar.position + Vector2(-50, 0), 0.0, {}, bw.hero)
+	check(hp0 - boar.hp < 90.0, "the iron-hide boar shrugs off a quarter of the damage (%.0f of 100)" % (hp0 - boar.hp))
+	var ape := bw.spawn_enemy("ape", Vector2(900, 1300), 7)
+	ape.take_hit(ape.max_hp * 0.75, ape.position + Vector2(-50, 0), 0.0, {}, bw.hero)
+	check(ape.enraged and ape.speed > float(CombatWorld.ENEMIES.ape.speed), "the spirit ape enrages below 30% HP")
+	var hawk := bw.spawn_enemy("hawk", Vector2(900, 1100), 7)
+	check(hawk.fly_h > 0.0 and hawk.hit_center().y < hawk.position.y - hawk.fly_h, "the thunder hawk flies above its shadow")
+	var sn := bw.spawn_enemy("serpent", Vector2(900, 1700), 7)
+	bw.cast_tech(sn, "spit", bw.hero.position)
+	check(bw.hazards.size() == 1, "venom spit leaves a poison puddle")
+	for i in 60:
+		bw.step(1.0 / 60.0)
+	bw.hazards[0].delay = 0.0
+	var hhp := bw.hero.hp
+	bw.hero.position = bw.hazards[0].pos
+	for i in 90:
+		bw.hero.position = bw.hazards[0].pos
+		bw._step_hazards(1.0 / 60.0)
+	check(bw.hero.hp < hhp, "standing in the puddle poisons you")
+	bw.queue_free()
 	# screens compile and build
 	for sc in ["res://scenes/create.tscn", "res://scenes/residence.tscn", "res://scenes/boot.tscn"]:
 		var ps: PackedScene = load(sc)

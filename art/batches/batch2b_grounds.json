@@ -1,0 +1,251 @@
+{
+ "batch": "batch2b_grounds",
+ "buzz_cap": 70,
+ "jobs": [
+  {
+   "id": "GR-hills-tex",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91000,
+   "prompt": "seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, dry ochre hillside earth with sparse yellowed grass and small stones, monochrome grey ink with a faint warm ochre wash, soft brush strokes, flat even lighting, uniform detail",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped, objects",
+   "mature": false
+  },
+  {
+   "id": "GR-hills-pine",
+   "size": "por15",
+   "recipe": "tree15",
+   "quantity": 2,
+   "seed": 91001,
+   "prompt": "a single complete tree, windswept hillside pine leaning to one side with sparse layered needle clouds and a twisted trunk, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+   "mature": false
+  },
+  {
+   "id": "GR-hills-shrub",
+   "size": "por15",
+   "recipe": "tree15",
+   "quantity": 2,
+   "seed": 91002,
+   "prompt": "a single complete tree, small wild hawthorn tree with autumn orange and red leaves and a short gnarled trunk, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+   "mature": false
+  },
+  {
+   "id": "GR-hills-boulder",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91003,
+   "prompt": "game asset, one large round weathered sandstone boulder with dry yellow grass at its base, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-hills-spire",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 91004,
+   "prompt": "game asset, one tall jagged ochre rock outcrop like a broken tusk with a few dry grass tufts, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-ravine-tex",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91100,
+   "prompt": "seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, grey gravel and cracked flat stone slabs of a rocky ravine floor, monochrome grey ink with a faint cool grey-blue wash, soft brush strokes, flat even lighting, uniform detail",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped, objects",
+   "mature": false
+  },
+  {
+   "id": "GR-ravine-dead",
+   "size": "por15",
+   "recipe": "tree15",
+   "quantity": 2,
+   "seed": 91101,
+   "prompt": "a single complete tree, dead tree with bare twisted grey branches and no leaves, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+   "mature": false
+  },
+  {
+   "id": "GR-ravine-pillar",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 91102,
+   "prompt": "game asset, one tall narrow craggy grey stone pillar with cracks and a little moss, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-ravine-rubble",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91103,
+   "prompt": "game asset, a low pile of fallen grey boulders and broken rubble, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-ravine-boulder",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91104,
+   "prompt": "game asset, one big cracked grey granite boulder with a split down the middle, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-marsh-tex",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91200,
+   "prompt": "seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, dark wet mossy marsh mud with small puddles and duckweed, monochrome grey ink with a faint murky green wash, soft brush strokes, flat even lighting, uniform detail",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped, objects",
+   "mature": false
+  },
+  {
+   "id": "GR-marsh-tree",
+   "size": "por15",
+   "recipe": "tree15",
+   "quantity": 2,
+   "seed": 91201,
+   "prompt": "a single complete tree, gnarled swamp tree with hanging moss and exposed tangled roots, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+   "mature": false
+  },
+  {
+   "id": "GR-marsh-reeds",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 91202,
+   "prompt": "game asset, one cluster of tall marsh reeds and cattails, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-marsh-pool",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91203,
+   "prompt": "game asset, seen from directly above, a small murky green swamp pool with lily pads and reeds at the edge, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-marsh-rock",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91204,
+   "prompt": "game asset, one low mossy green stone half sunk in mud with small reeds, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-cliffs-tex",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91300,
+   "prompt": "seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, pale grey mountain stone with thin cracks, small patches of moss and faint mist, monochrome grey ink with a faint cool blue-grey wash, soft brush strokes, flat even lighting, uniform detail",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped, objects",
+   "mature": false
+  },
+  {
+   "id": "GR-cliffs-pine",
+   "size": "por15",
+   "recipe": "tree15",
+   "quantity": 2,
+   "seed": 91301,
+   "prompt": "a single complete tree, ancient huangshan pine growing out of a rock with a flat layered canopy, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+   "mature": false
+  },
+  {
+   "id": "GR-cliffs-crag",
+   "size": "portrait",
+   "env": true,
+   "quantity": 2,
+   "seed": 91302,
+   "prompt": "game asset, one tall sharp grey mountain crag with a tiny pine on top, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-cliffs-stone",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91303,
+   "prompt": "game asset, one flat-topped grey cliff stone with moss and a few small ferns, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "GR-cliffs-shard",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91304,
+   "prompt": "game asset, a cluster of sharp pale grey standing stone shards, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+   "neg_extra": ", photo, 3d render, perspective, horizon, sky, frame, border, cropped",
+   "mature": false
+  },
+  {
+   "id": "ICONM-mat_pelt",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91400,
+   "prompt": "game item icon, a single folded silver-grey spirit wolf pelt with soft fur, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped",
+   "mature": false
+  },
+  {
+   "id": "ICONM-mat_tusk",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91401,
+   "prompt": "game item icon, a single curved ivory boar tusk with an iron-grey sheen at the root, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped",
+   "mature": false
+  },
+  {
+   "id": "ICONM-mat_hide",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91402,
+   "prompt": "game item icon, a single rolled brown spirit ape hide with stone-grey fur, tied with a cord, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped",
+   "mature": false
+  },
+  {
+   "id": "ICONM-mat_venom",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91403,
+   "prompt": "game item icon, a single translucent green venom sac glowing faintly, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped",
+   "mature": false
+  },
+  {
+   "id": "ICONM-mat_feather",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 91404,
+   "prompt": "game item icon, a single long blue-violet feather crackling with tiny lightning sparks, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped",
+   "mature": false
+  }
+ ]
+}

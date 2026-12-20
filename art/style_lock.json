@@ -105,6 +105,13 @@
    },
    "prefix": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, ",
    "neg": "worst quality, low quality, blurry, bad anatomy, watermark, text, signature, frame, border, person, people, character, man, woman, hands, face, landscape, scenery, clouds, sky, ground"
+  },
+  "prop": {
+   "model": "urn:air:sdxl:checkpoint:civitai:112902@354657",
+   "steps": 6,
+   "cfgScale": 2,
+   "prefix": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, ",
+   "neg": "landscape, scenery, background, horizon, mountains, sky, clouds, water, river, field, meadow, ground plane, multiple objects, frame, border, text, watermark, signature, photo, 3d render, people, person, animal"
   }
  },
  "_note4": "2026-12-19: recipes added for user-supplied models: ink15 (SD1.5 DreamShaper 8 + Chinese Ink Painting LoRA), tree15 (+ Game tree LoRA), icon (Game icon Institute XL, 2dguofeng style)."

@@ -1,0 +1,145 @@
+{
+ "batch": "batch2c_grounds_reroll",
+ "buzz_cap": 40,
+ "jobs": [
+  {
+   "id": "GR2-hills-boulder",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92001,
+   "prompt": "one round weathered ochre sandstone boulder with a few dry grass tufts at its base, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-hills-spire",
+   "size": "portrait",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92002,
+   "prompt": "one tall jagged ochre rock pillar shaped like a broken tusk, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-hills-shrub",
+   "size": "portrait",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92003,
+   "prompt": "one small wild hawthorn bush with orange and red autumn leaves, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-cliffs-crag",
+   "size": "portrait",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92004,
+   "prompt": "one sharp grey rock spire with a tiny pine tree growing on top, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-cliffs-stone",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92005,
+   "prompt": "one flat-topped grey stone block with green moss and small ferns, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-cliffs-shard",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92006,
+   "prompt": "a small cluster of three sharp pale grey standing stones, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-marsh-reeds",
+   "size": "portrait",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92007,
+   "prompt": "one small clump of tall green reeds and brown cattails, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-marsh-rock",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92008,
+   "prompt": "one low rounded stone covered in green moss, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-marsh-pool",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92009,
+   "prompt": "a small round murky green pond with lily pads, seen from directly above, top-down view, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-ravine-rubble",
+   "size": "square",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92010,
+   "prompt": "a small pile of broken grey rocks and pebbles, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "GR2-ravine-pillar",
+   "size": "portrait",
+   "recipe": "prop",
+   "quantity": 2,
+   "seed": 92011,
+   "prompt": "one tall narrow cracked grey stone pillar with a little moss on top, full object visible with white space around it",
+   "mature": false
+  },
+  {
+   "id": "ICONM2-mat_pelt",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 92101,
+   "prompt": "game item icon, a single rolled silver-grey fur hide tied with a leather cord, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, head, skull, creature, monster, animal, portrait",
+   "mature": false
+  },
+  {
+   "id": "ICONM2-mat_tusk",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 92102,
+   "prompt": "game item icon, a single curved ivory tusk, one long horn-shaped tooth lying on its side, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, head, skull, creature, monster, animal, portrait",
+   "mature": false
+  },
+  {
+   "id": "ICONM2-mat_hide",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 92103,
+   "prompt": "game item icon, a single folded brown leather hide with shaggy dark fur, tied with a cord, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, head, skull, creature, monster, animal, portrait",
+   "mature": false
+  },
+  {
+   "id": "ICONM2-mat_venom",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 92104,
+   "prompt": "game item icon, a single round translucent green pouch filled with glowing green liquid, an alchemy ingredient, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, head, skull, creature, monster, animal, portrait",
+   "mature": false
+  }
+ ]
+}

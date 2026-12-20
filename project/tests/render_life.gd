@@ -36,5 +36,10 @@ func _initialize() -> void:
 	await _shot("store")
 	rs._open_train()
 	await _shot("train")
+	rs._open_ground("hills")
+	await _shot("ground")
+	life.c.materials = {"Iron Tusk": 3, "Venom Sac": 2}
+	rs._open_store()
+	await _shot("store_sell")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/shot_tmp.json"))
 	quit()

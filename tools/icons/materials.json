@@ -1,0 +1,77 @@
+{
+ "out": "project/art/items",
+ "size": 128,
+ "icons": {
+  "mat_feather": {
+   "source": "art/raw/batch2b_grounds/ICONM-mat_feather_0.jpg"
+  },
+  "mat_venom": {
+   "source": "art/raw/batch2c_grounds_reroll/ICONM2-mat_venom_0.jpg"
+  },
+  "mat_hide": {
+   "source": "art/raw/batch2d_icons_reroll/ICONM3-mat_hide_1.jpg"
+  },
+  "mat_pelt": {
+   "source": "art/raw/batch2d_icons_reroll/ICONM3-mat_pelt_0.jpg",
+   "tol": 45,
+   "step": 6
+  },
+  "mat_tusk": {
+   "source": "art/raw/batch2b_grounds/ICONM-mat_tusk_1.jpg",
+   "keep_poly": [
+    [
+     398,
+     52
+    ],
+    [
+     330,
+     120
+    ],
+    [
+     265,
+     230
+    ],
+    [
+     240,
+     330
+    ],
+    [
+     250,
+     400
+    ],
+    [
+     290,
+     430
+    ],
+    [
+     350,
+     425
+    ],
+    [
+     410,
+     395
+    ],
+    [
+     425,
+     345
+    ],
+    [
+     345,
+     330
+    ],
+    [
+     330,
+     260
+    ],
+    [
+     360,
+     160
+    ],
+    [
+     398,
+     60
+    ]
+   ]
+  }
+ }
+}

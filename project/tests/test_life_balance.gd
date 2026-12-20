@@ -46,16 +46,22 @@ func live(origin: String, seed_val: int) -> Dictionary:
 			continue
 		if l.c.injury_days > 60.0 and int(l.c.items.get("healing_pill", 0)) > 0:
 			l.use_item("healing_pill")
-		# alternate: a fight, then a seclusion long enough to absorb it (no fatigue farming)
+		# alternate: a hunt at the ground that suits you (or its king, once you outgrow it), then a seclusion
 		if turn % 2 == 0 and l.c.injury_days <= 0.0:
-			var spar := rng.randf() < 0.35
-			var won := rng.randf() < (0.7 if spar else 0.88)
-			var kills := {"rival": 1} if spar else {"wolf": 6, "wolf_alpha": 1, "rogue": 1, "caster": 1}
-			l.apply_fight({"fight": "spar" if spar else "hunt", "result": "victory" if won else "defeat", "kills": kills if won else {},
-				"spirit_stones": (50 if spar else 40) if won else 0, "cores": 0 if spar else 2, "manuals": l.c.manuals,
-				"combat_items": l.c.combat_items, "hp_frac": 0.6 if won else 0.0})
+			var g := l.home_ground()
+			var gd: Dictionary = CombatWorld.GROUNDS[g]
+			var king := l.ladder() >= float(gd.band[1]) - 1.0 and l.king_alive(g) and rng.randf() < 0.5
+			var won := rng.randf() < (0.6 if king else 0.88)
+			var kills := {}
+			for e in gd.pop:   # ~10 beasts in the ground's mix
+				kills[e[0]] = roundi(10.0 * float(e[1]) / 100.0)
+			if king:
+				kills[gd.king] = 1
+			l.apply_fight({"fight": ("king:" if king else "hunt:") + g, "result": "victory" if won else "defeat", "kills": kills if won else {},
+				"spirit_stones": (250 if king else 40) if won else 0, "cores": 3 if won else 0, "manuals": l.c.manuals,
+				"combat_items": l.c.combat_items, "hp_frac": 0.5 if won else 0.0})
 			fights += 1
-			secs += SEC_FIGHT
+			secs += SEC_FIGHT * (1.5 if king else 1.0)
 		else:
 			# a typical player: a few months of seclusion between fights (fights are the fun part)
 			var years := 1.5 if Cultivation.root_factor(l.c.root) < 0.5 else 0.34

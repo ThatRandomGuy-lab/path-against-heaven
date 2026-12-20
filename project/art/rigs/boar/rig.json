@@ -1,0 +1,118 @@
+{
+ "name": "boar",
+ "facing": "left",
+ "parts": {
+  "body": {
+   "parent": null,
+   "z": 0,
+   "pivot": [
+    680,
+    430
+   ],
+   "origin": [
+    297,
+    57
+   ],
+   "size": [
+    736,
+    547
+   ]
+  },
+  "head": {
+   "parent": "body",
+   "z": 2,
+   "pivot": [
+    360,
+    300
+   ],
+   "origin": [
+    72,
+    17
+   ],
+   "size": [
+    344,
+    389
+   ]
+  },
+  "leg_f_far": {
+   "parent": "body",
+   "z": -1,
+   "pivot": [
+    440,
+    540
+   ],
+   "origin": [
+    297,
+    512
+   ],
+   "size": [
+    202,
+    276
+   ]
+  },
+  "leg_f_near": {
+   "parent": "body",
+   "z": 1,
+   "pivot": [
+    560,
+    555
+   ],
+   "origin": [
+    437,
+    532
+   ],
+   "size": [
+    198,
+    252
+   ]
+  },
+  "leg_b_near": {
+   "parent": "body",
+   "z": 1,
+   "pivot": [
+    800,
+    540
+   ],
+   "origin": [
+    707,
+    512
+   ],
+   "size": [
+    169,
+    278
+   ]
+  },
+  "leg_b_far": {
+   "parent": "body",
+   "z": -1,
+   "pivot": [
+    972,
+    540
+   ],
+   "origin": [
+    905,
+    512
+   ],
+   "size": [
+    151,
+    276
+   ]
+  },
+  "tail": {
+   "parent": "body",
+   "z": -2,
+   "pivot": [
+    1010,
+    330
+   ],
+   "origin": [
+    1001,
+    345
+   ],
+   "size": [
+    205,
+    405
+   ]
+  }
+ }
+}

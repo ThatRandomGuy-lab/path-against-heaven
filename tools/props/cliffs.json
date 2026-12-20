@@ -1,0 +1,52 @@
+{
+ "set": "cliffs",
+ "props": {
+  "cliff_pine": {
+   "source": "art/raw/batch2b_grounds/GR-cliffs-pine_0.jpg",
+   "height": 540,
+   "radius": 40,
+   "clear_all_light": true,
+   "fade_top": 60,
+   "erode": 1,
+   "tol": 35,
+   "erase": [
+    [
+     400,
+     330,
+     512,
+     768
+    ],
+    [
+     345,
+     560,
+     512,
+     768
+    ]
+   ]
+  },
+  "crag1": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-cliffs-crag_0.jpg",
+   "height": 420,
+   "radius": 56,
+   "tol": 10
+  },
+  "crag2": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-cliffs-crag_1.jpg",
+   "height": 440,
+   "radius": 56,
+   "tol": 10
+  },
+  "shard1": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-cliffs-shard_0.jpg",
+   "height": 200,
+   "radius": 70,
+   "tol": 15
+  },
+  "shard2": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-cliffs-shard_1.jpg",
+   "height": 210,
+   "radius": 72,
+   "tol": 12
+  }
+ }
+}

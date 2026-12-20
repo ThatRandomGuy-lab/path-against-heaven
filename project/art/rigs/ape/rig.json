@@ -1,0 +1,102 @@
+{
+ "name": "ape",
+ "facing": "left",
+ "parts": {
+  "torso": {
+   "parent": null,
+   "z": 0,
+   "pivot": [
+    432,
+    760
+   ],
+   "origin": [
+    249,
+    247
+   ],
+   "size": [
+    357,
+    597
+   ]
+  },
+  "head": {
+   "parent": "torso",
+   "z": 2,
+   "pivot": [
+    332,
+    330
+   ],
+   "origin": [
+    248,
+    142
+   ],
+   "size": [
+    139,
+    224
+   ]
+  },
+  "arm_far": {
+   "parent": "torso",
+   "z": -1,
+   "pivot": [
+    580,
+    372
+   ],
+   "origin": [
+    429,
+    315
+   ],
+   "size": [
+    259,
+    601
+   ]
+  },
+  "arm_near": {
+   "parent": "torso",
+   "z": 3,
+   "pivot": [
+    302,
+    420
+   ],
+   "origin": [
+    107,
+    386
+   ],
+   "size": [
+    251,
+    590
+   ]
+  },
+  "leg_far": {
+   "parent": "torso",
+   "z": -2,
+   "pivot": [
+    532,
+    840
+   ],
+   "origin": [
+    447,
+    815
+   ],
+   "size": [
+    171,
+    321
+   ]
+  },
+  "leg_near": {
+   "parent": "torso",
+   "z": 1,
+   "pivot": [
+    352,
+    820
+   ],
+   "origin": [
+    178,
+    795
+   ],
+   "size": [
+    260,
+    336
+   ]
+  }
+ }
+}

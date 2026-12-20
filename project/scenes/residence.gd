@@ -364,7 +364,7 @@ func _lapse_end(why: String, beast := false) -> void:
 			ch.queue_free()
 	lapse_events.append_text("\n%s\n%s secluded · +%d base · aged %.1f → %.1f\n" % [why, _dur_text(lapse_total), roundi(lapse_gain), lapse_start_age, c.age_years()])
 	if beast:
-		_btn("Fight the beast", func(): _start_fight("hunt"))
+		_btn("Fight the beast", func(): _start_fight("hunt:" + life.home_ground()))
 	_btn("Return to the cave", _close_dialog)
 
 func _dur_text(days: float) -> String:
@@ -374,17 +374,47 @@ func _dur_text(days: float) -> String:
 		return "%d months" % roundi(days / 30.0)
 	return "%d days" % roundi(days)
 
-# --- train
+# --- hunt (M1a.1: beasts only; cultivators appear in events, ruins and world events)
+const POP_NAMES := {"wolf": "spirit wolves", "boar": "iron-hide boars", "ape": "stone-arm apes", "serpent": "venom serpents", "hawk": "thunder hawks"}
+
+func _band_text(band: Array) -> String:
+	var hi := int(band[1])
+	return "Qi Condensation %d–%s" % [int(band[0]), ("%d" % hi) if hi <= 15 else "Foundation"]
+
 func _open_train() -> void:
 	if not c.alive:
 		return
-	_open_dialog("Train · choose a fight")
-	_text("Battle brings insight (cultivation base), spirit stones and loot, at the risk of injury. Fighting again within a month gives less insight.", 20)
-	var notes := {"hunt": "Easy. Wolves scaled to you.", "spar": "Medium. The rival matches your strength.",
-		"king": "Very hard: a Foundation Peak beast king (with its pack).", "elder": "Deadly: a Core Formation elder."}
-	for id in ["hunt", "spar", "king", "elder"]:
-		_btn("%s — %s" % [Life.FIGHTS[id][0], notes[id]], func(): _start_fight(id))
+	_open_dialog("Hunt · choose a hunting ground")
+	_text("Beasts keep the level of their ground: hunt anywhere, but danger is the limit. Battle brings insight (cultivation base), spirit stones, beast cores and materials. Grounds far below you teach little; fighting again within a month gives less insight.", 19)
+	var you := life.ladder()
+	for g in CombatWorld.GROUNDS:
+		var gd: Dictionary = CombatWorld.GROUNDS[g]
+		var band: Array = gd.band
+		var main := []
+		for e in gd.pop:
+			if int(e[1]) >= 15:
+				main.append(POP_NAMES.get(e[0], e[0]))
+		var risk := "your level" if you >= float(band[0]) and you <= float(band[1]) else ("below you: little insight" if you > float(band[1]) else "DANGEROUS: above your realm")
+		_btn("%s  (%s, %s) — %s" % [gd.name, _band_text(band), risk, ", ".join(main)], func(): _open_ground(g))
 	_btn("Cancel", _close_dialog)
+
+func _open_ground(g: String) -> void:
+	var gd: Dictionary = CombatWorld.GROUNDS[g]
+	var band: Array = gd.band
+	_open_dialog("%s · %s" % [gd.name, _band_text(band)])
+	var mix := []
+	for e in gd.pop:
+		mix.append("%s %d%%" % [POP_NAMES.get(e[0], e[0]), int(e[1])])
+	_text("Beasts here: " + ", ".join(mix) + ".", 20)
+	_text("Insight here: ×%.2f of normal for your realm." % life.danger_factor(g), 19, Color(0.35, 0.3, 0.25))
+	_btn("Hunt — beast packs across the ground (the king stays in its lair)", func(): _start_fight("hunt:" + g))
+	var king: Dictionary = CombatWorld.ENEMIES[gd.king]
+	if life.king_alive(g):
+		_btn("Challenge the %s — very hard: the king and its packs" % king.name, func(): _start_fight("king:" + g))
+	else:
+		var kb := _btn("The %s is slain — a new king rises in about %s" % [king.name, _dur_text(life.king_back_in(g))], func(): pass)
+		kb.disabled = true
+	_btn("Back", _open_train)
 
 func _start_fight(id: String) -> void:
 	get_tree().root.set_meta("combat_opts", life.fight_opts(id))
@@ -442,6 +472,10 @@ func _open_items() -> void:
 		if int(c.combat_items[id]) > 0:
 			quick.append("%s ×%d" % [_quick_name(id), c.combat_items[id]])
 	_text("Carried into battle (quick slots 1–5): " + (", ".join(quick) if quick.size() > 0 else "nothing"), 20)
+	var mats := []
+	for m in c.materials:
+		mats.append("%s ×%d" % [m, int(c.materials[m])])
+	_text("Beast materials: " + (", ".join(mats) + " (sell at the town market)" if mats.size() > 0 else "none"), 20)
 	_btn("Close", _close_dialog)
 
 func _quick_name(id: String) -> String:
@@ -453,6 +487,15 @@ func _quick_name(id: String) -> String:
 func _open_store(store := "market") -> void:
 	var title := "Town market" if store == "market" else "Sect store · %s (disciple prices)" % Cultivation.SECT_OF.get(c.origin, "")
 	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
+	if store == "market" and not c.materials.is_empty():
+		_text("Sell beast materials (kept for crafting later if you hold on to them):", 20)
+		for m in c.materials.keys():
+			var n := int(c.materials[m])
+			var each := int(Cultivation.MATERIAL_PRICES.get(m, 3))
+			_btn("Sell %s ×%d — %d stones each (%d)" % [m, n, each, n * each], func():
+				life.sell_material(m)
+				_refresh()
+				_open_store(store))
 	for id in Cultivation.HUB_ITEMS:
 		var it: Dictionary = Cultivation.HUB_ITEMS[id]
 		var p := life.price(id, store)

@@ -1,0 +1,59 @@
+{
+ "set": "ravine",
+ "props": {
+  "dead1": {
+   "source": "art/raw/batch2b_grounds/GR-ravine-dead_0.jpg",
+   "height": 500,
+   "radius": 36,
+   "clear_all_light": true,
+   "fade_top": 60,
+   "erode": 1,
+   "tol": 35
+  },
+  "dead2": {
+   "source": "art/raw/batch2b_grounds/GR-ravine-dead_1.jpg",
+   "height": 520,
+   "radius": 36,
+   "clear_all_light": true,
+   "fade_top": 60,
+   "erode": 1,
+   "tol": 35
+  },
+  "pillar1": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-ravine-pillar_0.jpg",
+   "height": 360,
+   "radius": 48,
+   "tol": 24
+  },
+  "pillar2": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-ravine-pillar_1.jpg",
+   "height": 380,
+   "radius": 48,
+   "tol": 24
+  },
+  "boulder1": {
+   "source": "art/raw/batch2b_grounds/GR-ravine-boulder_0.jpg",
+   "height": 170,
+   "radius": 70,
+   "tol": 26
+  },
+  "boulder2": {
+   "source": "art/raw/batch2b_grounds/GR-ravine-boulder_1.jpg",
+   "height": 180,
+   "radius": 66,
+   "tol": 20
+  },
+  "rubble1": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-ravine-rubble_0.jpg",
+   "height": 110,
+   "radius": 60,
+   "tol": 10
+  },
+  "rubble2": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-ravine-rubble_1.jpg",
+   "height": 100,
+   "radius": 56,
+   "tol": 10
+  }
+ }
+}

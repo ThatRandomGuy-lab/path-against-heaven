@@ -45,6 +45,42 @@ def remove_bg(im, tol):
     return im
 
 
+def _border_median(im):
+    px = im.load()
+    w, h = im.size
+    bs = [px[x, 0][:3] for x in range(0, w, 4)] + [px[x, h - 1][:3] for x in range(0, w, 4)]
+    bs += [px[0, y][:3] for y in range(0, h, 4)] + [px[w - 1, y][:3] for y in range(0, h, 4)]
+    return tuple(sorted(c[i] for c in bs)[len(bs) // 2] for i in range(3))
+
+
+def _bg_pockets(im, bgc, dist, min_area):
+    """Enclosed background pockets (between legs, under a belly): large connected regions of the backdrop colour."""
+    px = im.load()
+    w, h = im.size
+    seen = bytearray(w * h)
+    def bgish(c):
+        return c[3] > 40 and abs(c[0] - bgc[0]) + abs(c[1] - bgc[1]) + abs(c[2] - bgc[2]) < dist and max(c[:3]) - min(c[:3]) < 16
+    for y0 in range(0, h, 2):
+        for x0 in range(0, w, 2):
+            if seen[y0 * w + x0] or not bgish(px[x0, y0]):
+                continue
+            comp = [(x0, y0)]
+            seen[y0 * w + x0] = 1
+            i = 0
+            while i < len(comp):
+                x, y = comp[i]
+                i += 1
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < w and 0 <= ny < h and not seen[ny * w + nx] and bgish(px[nx, ny]):
+                        seen[ny * w + nx] = 1
+                        comp.append((nx, ny))
+            if len(comp) >= min_area:
+                for x, y in comp:
+                    c = px[x, y]
+                    px[x, y] = (c[0], c[1], c[2], 0)
+    return im
+
+
 def subtract(layer, mask, fill):
     hole = mask.point(lambda v: 255 if v > 90 else 0)
     a = layer.getchannel("A")
@@ -98,7 +134,22 @@ def main(spec_path):
     bgc = src.getpixel((2, 2))
     for poly in spec.get("erase", []):
         ImageDraw.Draw(src).polygon([tuple(v) for v in poly], fill=bgc)
-    src = remove_bg(src, spec.get("bg_tolerance", 30))
+    if spec.get("matte") == "wand":
+        # gradient-following matte (grey gradients, white feathers with dark outlines): see tools/frame_cut.py
+        sys.path.insert(0, os.path.dirname(__file__))
+        from icon_cut import wand
+        from frame_cut import white_pass, unmix_white
+        bgc0 = _border_median(src)
+        src = wand(src, spec.get("wand_tol", 70), spec.get("wand_step", 9))
+        if spec.get("pockets", False):
+            src = _bg_pockets(src, bgc0, spec.get("pocket_dist", 30), spec.get("pocket_area", 300))
+        src = white_pass(src, spec.get("white_lo", 236))
+        if spec.get("light_pockets"):
+            from frame_cut import white_pockets
+            src = white_pockets(src, spec.get("light_pockets"), 90)
+        src = unmix_white(src)
+    else:
+        src = remove_bg(src, spec.get("bg_tolerance", 30))
     # enclosed background pockets the flood fill cannot reach: clear light pixels inside these polygons
     for poly in spec.get("clear", []):
         m = Image.new("L", src.size, 0)

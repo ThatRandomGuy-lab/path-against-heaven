@@ -1,0 +1,67 @@
+{
+ "cliff_pine": {
+  "size": [
+   326,
+   540
+  ],
+  "anchor": [
+   163.0,
+   540
+  ],
+  "radius": 40,
+  "solid": true,
+  "decal": false
+ },
+ "crag1": {
+  "size": [
+   209,
+   420
+  ],
+  "anchor": [
+   104.5,
+   420
+  ],
+  "radius": 56,
+  "solid": true,
+  "decal": false
+ },
+ "crag2": {
+  "size": [
+   250,
+   440
+  ],
+  "anchor": [
+   125.0,
+   440
+  ],
+  "radius": 56,
+  "solid": true,
+  "decal": false
+ },
+ "shard1": {
+  "size": [
+   294,
+   200
+  ],
+  "anchor": [
+   147.0,
+   200
+  ],
+  "radius": 70,
+  "solid": true,
+  "decal": false
+ },
+ "shard2": {
+  "size": [
+   292,
+   210
+  ],
+  "anchor": [
+   146.0,
+   210
+  ],
+  "radius": 72,
+  "solid": true,
+  "decal": false
+ }
+}

@@ -14,12 +14,16 @@ var _fatigue := 0                # consecutive fights within a month: diminishin
 
 const FIGHTS := {
 	# id: [label, combat mode, base share of the current layer, enemy scale vs. you, no_boss]
-	"hunt": ["Hunt spirit wolves in Baishou Forest", "map", 0.08, 0.85, true],
+	# Hunts take a ground: "hunt:<ground>" / "king:<ground>" (CombatWorld.GROUNDS). Beasts keep the ground's level.
+	# Human fights (spar, elder) are kept for events, ruins and world events (M1b) and the combat sandbox.
+	"hunt": ["Hunt", "map", 0.08, 1.0, true],
+	"king": ["Challenge the beast king", "map", 0.25, 1.0, false],
 	"spar": ["Spar with the rival disciple", "duel_rival", 0.12, 1.0, false],
-	"king": ["Hunt the Silvermane Wolf King", "map", 0.6, 1.0, false],
 	"elder": ["Life-and-death duel: the rogue elder", "duel_elder", 1.0, 1.0, false],
 }
-const KILL_BASE := {"cub": 0.2, "wolf": 1.0, "wolf_alpha": 2.5, "rogue": 3.0, "caster": 3.5, "rival": 14.0, "elder": 30.0, "wolf_king": 30.0}
+const KILL_BASE := {"cub": 0.2, "wolf": 1.0, "wolf_alpha": 2.5, "boar": 1.3, "ape": 1.6, "serpent": 1.5, "hawk": 1.7,
+	"rogue": 3.0, "caster": 3.5, "rival": 14.0, "elder": 30.0,
+	"wolf_king": 30.0, "boar_king": 30.0, "ape_king": 32.0, "serpent_queen": 34.0, "hawk_lord": 36.0}
 const MONTH := 30.0
 
 # ---------------------------------------------------------------- creation / saves
@@ -207,6 +211,19 @@ func minor_breakthrough() -> Dictionary:
 	return {"ok": false, "chance": ch, "text": "The breakthrough fails. Qi backlash injures you (gains halved while injured)."}
 
 # ---------------------------------------------------------------- items / store
+## Beast materials sell at the town market (and are kept for crafting later).
+func sell_material(name: String, n := -1) -> int:
+	var have := int(c.materials.get(name, 0))
+	var k := have if n < 0 else mini(n, have)
+	if k <= 0:
+		return 0
+	var got := k * int(Cultivation.MATERIAL_PRICES.get(name, 3))
+	c.materials[name] = have - k
+	if int(c.materials[name]) <= 0:
+		c.materials.erase(name)
+	c.spirit_stones += got
+	return got
+
 func buy(id: String, store := "market") -> bool:
 	if store == "sect" and not has_sect_store():
 		return false
@@ -241,8 +258,61 @@ func use_item(id: String) -> String:
 	return ""
 
 # ---------------------------------------------------------------- fights
+## "hunt:hills" -> ["hunt", "hills"]; a bare "hunt"/"king" means Baishou Forest.
+static func split_fight(id: String) -> Array:
+	var p := id.split(":")
+	return [p[0], p[1] if p.size() > 1 else "baishou"]
+
+static func fight_label(id: String) -> String:
+	var sp := split_fight(id)
+	var kind: String = sp[0]
+	if kind == "hunt" or kind == "king":
+		var g: Dictionary = CombatWorld.GROUNDS.get(sp[1], CombatWorld.GROUNDS.baishou)
+		if kind == "hunt":
+			return "Hunt in %s" % g.name
+		return "Challenge the %s" % CombatWorld.ENEMIES[g.king].name
+	return String(FIGHTS.get(kind, ["Fight"])[0])
+
+## Your place on the realm ladder: QC layers 1..15, then Foundation Early..Peak = 16..19.
+func ladder() -> float:
+	if c.realm <= 1:
+		return float(c.layer)
+	return 15.0 + float(c.realm - 2) * 4.0 + float(c.layer) + 1.0
+
+## Hunting below your realm teaches little; above it, more (and it is more dangerous).
+func danger_factor(ground: String) -> float:
+	var band: Array = CombatWorld.GROUNDS[ground].band
+	var mid := (float(band[0]) + float(band[1])) * 0.5
+	return clampf(1.0 + (mid - ladder()) * 0.08, 0.3, 1.4)
+
+## The ground that suits you now: your realm inside its band, nearest its middle
+## (a beast that disturbs your seclusion comes from here).
+func home_ground() -> String:
+	var best := "baishou"
+	var best_d := 1e9
+	var you := ladder()
+	for g in CombatWorld.GROUNDS:
+		var band: Array = CombatWorld.GROUNDS[g].band
+		if you < float(band[0]):
+			continue
+		var d := absf(you - (float(band[0]) + float(band[1])) * 0.5) + (0.0 if you <= float(band[1]) else 100.0)
+		if d < best_d:
+			best_d = d
+			best = g
+	return best
+
+## A slain beast king is replaced after about a year.
+const KING_RESPAWN := 360.0
+func king_alive(ground: String) -> bool:
+	return c.day - float(c.flags.get("king_slain_" + ground, -1e9)) >= KING_RESPAWN
+
+func king_back_in(ground: String) -> float:
+	return maxf(0.0, KING_RESPAWN - (c.day - float(c.flags.get("king_slain_" + ground, -1e9))))
+
 func fight_opts(id: String) -> Dictionary:
-	var f: Array = FIGHTS[id]
+	var sp := split_fight(id)
+	var kind: String = sp[0]
+	var f: Array = FIGHTS[kind]
 	var cs := Cultivation.combat_stats(c.realm, c.layer)
 	var decline := 0.9 if c.declining() else 1.0
 	var inj := 0.85 if c.injury_days > 0.0 else 1.0
@@ -250,11 +320,17 @@ func fight_opts(id: String) -> Dictionary:
 		"tier": cs.tier, "realm_name": c.label()}
 	# enemies are tuned around a Foundation Early fighter; scale them to this cultivator
 	var scale := float(f[3]) * (float(cs.power) / 1.0)
-	if id in ["king", "elder"]:
+	if kind == "elder":
 		scale = 1.0
-	return {"mode": f[1], "element": c.element(), "form": c.form, "companions": 0, "situational": "none",
-		"realm": cs.realm_key, "life": true, "fight": id, "hero_stats": stats, "enemy_scale": scale,
+	var o := {"mode": f[1], "element": c.element(), "form": c.form, "companions": 0, "situational": "none",
+		"realm": cs.realm_key, "life": true, "fight": kind, "hero_stats": stats, "enemy_scale": scale,
 		"no_boss": bool(f[4]), "combat_items": c.combat_items.duplicate(), "manuals": c.manuals.duplicate(true)}
+	if kind == "hunt" or kind == "king":
+		var g: Dictionary = CombatWorld.GROUNDS[sp[1]]
+		o["fight"] = "%s:%s" % [kind, sp[1]]
+		o["ground"] = sp[1]
+		o["enemy_scale"] = float(g.hp)      # open world: the ground's beasts keep their level (see CombatWorld.GROUNDS)
+	return o
 
 func tribulation_opts() -> Dictionary:
 	var o := fight_opts("spar")
@@ -287,8 +363,12 @@ func apply_fight(r: Dictionary) -> Array:
 	var k := 0.0
 	for t in r.get("kills", {}):
 		k += float(KILL_BASE.get(t, 0.5)) * int(r.kills[t])
-	var share: float = float(FIGHTS.get(id, ["", "", 0.15])[2])
-	var base := c.needed() * share * clampf(k / 12.0, 0.25, 1.25) * (1.0 if won else 0.35)
+	var sp := split_fight(id)
+	var share: float = float(FIGHTS.get(sp[0], ["", "", 0.15])[2])
+	var danger := danger_factor(sp[1]) if sp[0] in ["hunt", "king"] and CombatWorld.GROUNDS.has(sp[1]) else 1.0
+	if sp[0] == "king":   # each new king of the same ground teaches half as much as the last
+		danger *= pow(0.5, float(c.flags.get("king_kills_" + sp[1], 0)))
+	var base := c.needed() * share * clampf(k / 12.0, 0.25, 1.25) * danger * (1.0 if won else 0.35)
 	base *= float(Cultivation.ORIGINS[c.origin].get("harvest", 1.0)) * pow(0.6, _fatigue)
 	c.base = minf(c.base + base, c.needed() * 1.5)
 	var stones := int(r.get("spirit_stones", 0)) + 20 * int(r.get("cores", 0))
@@ -298,6 +378,20 @@ func apply_fight(r: Dictionary) -> Array:
 	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
 	if stones > 0:
 		lines.append("Spirit stones +%d (beast cores sold)" % stones)
+	var mats: Dictionary = r.get("materials", {})
+	if not mats.is_empty():
+		var got := []
+		for m in mats:
+			c.materials[m] = int(c.materials.get(m, 0)) + int(mats[m])
+			got.append("%s ×%d" % [m, int(mats[m])])
+		lines.append("Materials: " + ", ".join(got) + " (sell at the market, or keep for crafting)")
+	if danger < 0.75:
+		lines.append("These beasts are far below you: little insight here.")
+	if sp[0] == "king" and won and CombatWorld.GROUNDS.has(sp[1]):
+		c.flags["king_slain_" + sp[1]] = c.day
+		c.flags["king_kills_" + sp[1]] = int(c.flags.get("king_kills_" + sp[1], 0)) + 1
+		lines.append("The %s is slain. A new king will claim %s in about a year." % [
+			CombatWorld.ENEMIES[CombatWorld.GROUNDS[sp[1]].king].name, CombatWorld.GROUNDS[sp[1]].name])
 	var days := 0.25
 	if not won and result != "retreat":
 		var inj := rng.randf_range(30.0, 90.0)
@@ -307,7 +401,7 @@ func apply_fight(r: Dictionary) -> Array:
 	elif float(r.get("hp_frac", 1.0)) < 0.3:
 		c.injury_days = maxf(c.injury_days, 15.0)
 		lines.append("Badly hurt: 15 days of light injury.")
-	c.add_log("%s: %s." % [String(FIGHTS.get(id, ["Fight"])[0]), result])
+	c.add_log("%s: %s." % [fight_label(id), result])
 	var alive_after := pass_time(0.25, false)   # the hunt itself: away from the cave
 	if alive_after and days > 0.25:
 		alive_after = pass_time(days - 0.25)

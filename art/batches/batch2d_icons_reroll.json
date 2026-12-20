@@ -1,0 +1,36 @@
+{
+ "batch": "batch2d_icons_reroll",
+ "buzz_cap": 10,
+ "jobs": [
+  {
+   "id": "ICONM3-mat_tusk",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 93001,
+   "prompt": "game item icon, a single curved ivory fang lying diagonally, one long pointed tooth with an iron-grey root, alchemy material, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, head, skull, horns, bull, creature, monster, animal, portrait, carpet, rug, texture, ring, donut",
+   "mature": false
+  },
+  {
+   "id": "ICONM3-mat_pelt",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 93002,
+   "prompt": "game item icon, a single rolled-up bundle of silver-grey fur hide tied with two leather straps, a fur bedroll, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, head, skull, horns, bull, creature, monster, animal, portrait, carpet, rug, texture, ring, donut",
+   "mature": false
+  },
+  {
+   "id": "ICONM3-mat_hide",
+   "size": "square",
+   "env": true,
+   "quantity": 2,
+   "seed": 93003,
+   "prompt": "game item icon, a single rolled-up bundle of thick brown leather hide tied with rope, a leather bedroll, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, eyes, head, skull, horns, bull, creature, monster, animal, portrait, carpet, rug, texture, ring, donut",
+   "mature": false
+  }
+ ]
+}

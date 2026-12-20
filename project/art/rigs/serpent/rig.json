@@ -1,0 +1,23 @@
+{
+ "name": "serpent",
+ "type": "serpent",
+ "facing": "left",
+ "head": {
+  "size": [
+   271,
+   121
+  ],
+  "neck": [
+   253,
+   75.02
+  ]
+ },
+ "body": {
+  "size": [
+   75,
+   86
+  ]
+ },
+ "segments": 16,
+ "length": 780
+}

@@ -23,6 +23,7 @@ var injury_days := 0.0
 var spirit_stones := 0
 var items := {}                  # hub items: id -> count
 var combat_items := {}           # quick items carried into fights: id -> count
+var materials := {}              # beast materials: name -> count (sell at the market; crafting later)
 var form := "sword"              # basic attack form
 var manuals: Array = []          # collected arts (combat manuals)
 var heaven_attention := 0.0
@@ -69,7 +70,7 @@ func to_dict() -> Dictionary:
 	var d := {}
 	for k in ["name", "gender", "origin", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_mult", "art_rate", "array_bonus", "dao_heart", "injury_days", "spirit_stones",
-			"items", "combat_items", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "stats"]:
+			"items", "combat_items", "materials", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "stats"]:
 		d[k] = get(k)
 	return d
 

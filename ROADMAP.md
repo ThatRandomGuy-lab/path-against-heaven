@@ -24,8 +24,9 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | M0d | Aimed attacks only, invited allies, clean ground, window/menu | ✅ |
 | M0e | Dissolving bodies, readable text, projectile per form × element, solid props | ✅ |
 | M0f | Painted loot icons + 70 painted projectile paths (Anima), pure-qi path | ✅ approved ("combat looks good for now") |
-| M0g | Animation pass: rig v2, flowing keyframed motion, 3-hit chains, technique animations, impact feedback, painted-frame demo (`DESIGN/M0g-report.md`) | ✅ built, awaiting review |
-| M1a | Cultivation life loop + greybox character creation (3 origins) + animation polish (`DESIGN/M1a-report.md`) | ✅ built, awaiting playtest |
+| M0g | Animation pass: rig v2, flowing keyframed motion, 3-hit chains, technique animations, impact feedback, painted-frame demo (`DESIGN/M0g-report.md`) | ✅ reviewed ("combat looks better now") |
+| M1a | Cultivation life loop + greybox character creation (3 origins) + animation polish (`DESIGN/M1a-report.md`) | ✅ playtested |
+| M1a.1 | Playtest revisions: Hunt with 5 hunting grounds + kings, 4 new beasts on cut-out rigs, materials, market/sect store, loot magnet, combat stats, seclusion slider, passive cultivation (`DESIGN/M1a1-report.md`) | ✅ built, awaiting playtest |
 | M1b | World map + travel + locations (qi density) + Ink event player + director | ⬜ question round next |
 | M1c+ | Remaining M1 core systems (arts collection/loadouts, treasures, crafts, market, NPC tiers, karma/fortune, legacy, settings) in playable sub-builds | ⬜ |
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
@@ -40,7 +41,10 @@ Plan-first process: every phase is a question round, then a written design doc, 
 - Fate of the Jiuchong Sect Master; the full purpose of the seed (sequel)
 - 4 more origins after launch: massacre survivor, fallen genius, demonic-path orphan, Heaven-chosen Dao
 - Per-preset protagonist CG variants (after the art pipeline is proven)
-- Painted enemy attack sprites (wolf claws, Moonfall crescent, hit impacts): with the monster art round
+- Painted enemy attack sprites (wolf claws, Moonfall crescent, hit impacts, boar charge dust, venom glob, boulder): with the monster art round
+- Skill slots Q/E/R/F unlocked by learning manuals (unlocked for beta, your M1a note)
+- Crafting with beast materials (tusks, venom sacs, feathers, hides, pelts): with M1c crafts
+- Reroll the Thundercloud Cliffs ground texture if it reads too busy
 - Optional rerolls: earth spell (reads as a golden drill), palm fan clutter at the cast
 - M2 note: appearance customization vs painted frame sets (each look needs its own frames) → propose appearance presets
 - Later realms 5–9 (Spirit Transformation → Dao Origin) and other worlds beyond Liufang

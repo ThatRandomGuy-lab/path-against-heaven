@@ -1,0 +1,33 @@
+{
+ "set": "hills",
+ "props": {
+  "hill_pine": {
+   "source": "art/raw/batch2b_grounds/GR-hills-pine_0.jpg",
+   "height": 540,
+   "radius": 40,
+   "clear_all_light": true,
+   "fade_top": 60,
+   "erode": 1,
+   "tol": 35
+  },
+  "hill_shrub": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-hills-shrub_1.jpg",
+   "height": 380,
+   "radius": 30,
+   "clear_all_light": true,
+   "tol": 35
+  },
+  "spire1": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-hills-spire_0.jpg",
+   "height": 320,
+   "radius": 52,
+   "tol": 10
+  },
+  "spire2": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-hills-spire_1.jpg",
+   "height": 300,
+   "radius": 50,
+   "tol": 20
+  }
+ }
+}

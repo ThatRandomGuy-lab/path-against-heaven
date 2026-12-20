@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-19 · **Overall:** ~56% (M1a complete: cultivation life loop playable; awaiting your playtest; then M1b)
+**Last updated:** 2026-12-20 · **Overall:** ~58% (M1a.1 built: hunting grounds, 4 new beasts, kings, materials, your 9 playtest fixes; awaiting your playtest; then M1b)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -80,8 +80,10 @@
 
 - 2026-12-20: M1a playtest: monsters-only training (humans only in special events/ruins/world events); NPCs drop their actual inventory; town market for all + sect store for disciples by origin; auto-collect loot; Q/E/R/F unlocked for beta (unlock-by-manual later); combat stats panel; seclusion slider/typed duration; passive cultivation at the cave whenever days pass (40%); seclusion pace OK. New beasts: Iron-hide Boar, Venom Serpent, Thunder Hawk, Stone-arm Spirit Ape (cut-out rigs per body type), own hunting grounds with mixed populations, realm bands; beast drops stay cores + stones. Draft: `DESIGN/10b-m1a1-revisions.md`.
 
+- 2026-12-20: M1a.1 approved and built (`DESIGN/M1a1-report.md`): Train → Hunt (5 hunting grounds with realm bands and mixed beast populations, a beast king per ground), Iron-hide Boar / Venom Serpent / Thunder Hawk / Stone-arm Spirit Ape on cut-out rigs (quad, body chain, bird, brute) with their behaviours (charge + self-stun, spit + poison puddles, dive + lightning, boulders + slam + enrage), beast materials (sell at the market; crafting later), kings respawn after a year with halving insight, beast damage now follows the ground (bug: it ignored scaling). Balance bot: genius 26.3 / demonic 31.5 / mortal 55.1; 55–68 min per QC life. 156 Buzz.
+
 ## Open questions
-- M1a.1 revision design (`DESIGN/10b-m1a1-revisions.md`) awaiting approval.
+- M1a.1 playtest feedback (then the M1b question round).
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
 ## M0 status
@@ -100,7 +102,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: 1,111 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames).
+- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: 1,267 Buzz charged (+4 cancelled, refund expected): Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames), 2a beasts: 60, 2b grounds: 60, 2c ground/icon rerolls: 30, 2d icon rerolls: 6.
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.
@@ -147,3 +149,18 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | a.10 Animation polish (dissolve, flip-turn, lean/skid, leg speed, legs under attacks, heavy stagger, painted orbiting swords) | ✅ | |
 | a.11 Balance bot | ✅ | `tests/test_life_balance.gd` (all targets pass) |
 | a.12 Tests, builds, report | ✅ | 8 suites pass; `builds/path-against-heaven-m1a-*` |
+
+## M1a.1 status (playtest revisions)
+| Task | Status | Result |
+|---|---|---|
+| r.1 Hunt-only training: grounds, mixed packs, kings, realm bands, danger factor; humans kept for events + sandbox | ✅ | `combat_world.gd` (`GROUNDS`, `_build_ground`), `life.gd`, Hunt dialogs in `residence.gd` |
+| r.2 NPCs drop their actual inventory | ✅ | `NPC_KIT` / `_make_inventory` |
+| r.3 Town market for all, sect store for disciples (by origin) | ✅ | |
+| r.4 Loot magnet + collect all on victory | ✅ | |
+| r.5 Q/E/R/F unlocked for beta | ✅ | unlock-by-manual later |
+| r.6 Combat stats panel | ✅ | |
+| r.7 Seclusion slider + typed length with unit | ✅ | |
+| r.8 Beast art + rigs (boar quad, serpent chain, hawk bird, ape brute) | ✅ | 60 Buzz; `art/rigs/{boar,hawk,ape,serpent}`, `tests/render_beasts.gd` |
+| r.9 Beast behaviours, kings, drops + materials, poison puddles | ✅ | difficulty probe `tests/probe_grounds.gd` |
+| r.10 Four new grounds: painted textures + prop sets | ✅ | 96 Buzz incl. rerolls; `art/props/{hills,ravine,marsh,cliffs}`, new "prop" recipe |
+| r.11 Balance bot, tests, builds, report | ✅ | 8 suites pass; `builds/path-against-heaven-m1a1-*`; `DESIGN/M1a1-report.md` |

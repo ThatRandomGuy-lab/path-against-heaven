@@ -15,6 +15,9 @@ var tint := Color(1, 1, 1) # per-fighter recolour (prototype rival)
 func load_rig(rig_name: String, scale_px: float = 0.45) -> void:
 	var dir := "res://art/rigs/%s/" % rig_name
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "rig.json"))
+	if String(data.get("type", "")) == "serpent":
+		_load_serpent(dir, data, scale_px)
+		return
 	var parts: Dictionary = data.parts
 	var root_pivot_y := 0.0
 	var bottom := 0.0
@@ -47,7 +50,14 @@ func load_rig(rig_name: String, scale_px: float = 0.45) -> void:
 			bones[p.parent].add_child(bone)
 			bone.position = Vector2(p.pivot[0] - par.pivot[0], p.pivot[1] - par.pivot[1])
 			bone.show_behind_parent = int(p.z) < int(par.z)
-	kind = "quad" if bones.has("body") else "biped"
+	if bones.has("wing_near"):
+		kind = "bird"
+	elif bones.has("arm_near") and bones.has("torso"):
+		kind = "brute"
+	elif bones.has("body"):
+		kind = "quad"
+	else:
+		kind = "biped"
 	v2 = bones.has("pelvis")
 	_attach.clear()
 	for pname in parts:
@@ -326,7 +336,7 @@ func _r(part: String, deg: float) -> void:
 func _reset() -> void:
 	for k in bones:
 		bones[k].rotation = 0.0
-	var rk := "body" if kind == "quad" else ("pelvis" if v2 else "torso")
+	var rk := "body" if kind in ["quad", "bird"] else ("pelvis" if v2 else "torso")
 	if bones.has(rk):
 		bones[rk].position = Vector2.ZERO
 
@@ -339,11 +349,202 @@ func pose(s: String, time: float, st: float, k: float = 0.0) -> void:
 		var m := {"attack": "atk_sword_0", "cast": "tech_seal", "ultimate": "tech_divine", "dead": "death", "hit": "hurt"}
 		animate({"move": m.get(s, s if RigAnim.has_move(s) else "idle"), "t": st, "prog": k}, 1.0 / 60.0)
 		return
+	if kind == "serpent":
+		_pose_serpent(s, time, st, k)
+		return
 	_reset()
-	if kind == "quad":
-		_pose_quad(s, time, st, k)
-	else:
-		_pose_biped(s, time, st, k)
+	# beast techniques arrive as "cast:<id>"
+	var tech := ""
+	if s.begins_with("cast:"):
+		tech = s.substr(5)
+	match kind:
+		"quad":
+			if tech != "":
+				s = "cast" if tech in ["howl", "howl_wave", "summon_cubs"] else ("pounce" if tech in ["pounce", "charge"] else "attack")
+			_pose_quad(s, time, st, k)
+		"bird": _pose_bird(s, tech, time, st, k)
+		"brute": _pose_brute(s, tech, time, st, k)
+		_: _pose_biped(s, time, st, k)
+
+# ------------------------------------------------------------------ M1a.1 beast rigs
+var hover := 0.0   # bird flight height (rig px)
+
+func _pose_bird(s: String, tech: String, time: float, st: float, k: float) -> void:
+	var body: Node2D = bones["body"]
+	var flap := sin(time * 8.5)
+	var h := hover
+	match s:
+		"dead":
+			var k4 := clampf(st / 0.7, 0, 1)
+			body.position.y = lerpf(-h, 0.0, k4)
+			body.rotation = deg_to_rad(lerpf(0, 70, k4))
+			_r("wing_near", 60 * k4)
+			_r("wing_far", 50 * k4)
+			return
+		"hit":
+			body.position = Vector2(40 * (1.0 - k), -h)
+			_r("wing_near", 50)
+			_r("wing_far", 40)
+			return
+	body.position.y = -h + flap * 18.0
+	if tech == "dive" or s in ["dash", "pounce"]:
+		# wings folded back, nose down: the dive
+		body.rotation = deg_to_rad(-48)
+		_r("wing_near", 85)
+		_r("wing_far", 75)
+		_r("tail", -10)
+		return
+	if tech != "":
+		# storm call / strike: wings thrown high, body rearing
+		var up := sin(clampf(k, 0, 1) * PI)
+		body.rotation = deg_to_rad(10 * up)
+		_r("wing_near", -18 * up + flap * 10)
+		_r("wing_far", -14 * up + flap * 8)
+		_r("tail", 12 * up)
+		return
+	var fast := 1.0 if s == "run" else 0.75
+	_r("wing_near", 28 + flap * 42 * fast)
+	_r("wing_far", 24 + sin(time * 8.5 - 0.35) * 36 * fast)
+	_r("tail", sin(time * 3.0) * 6)
+	body.rotation = deg_to_rad(-6 if s == "run" else -2)
+
+func _pose_brute(s: String, tech: String, time: float, st: float, k: float) -> void:
+	var torso: Node2D = bones["torso"]
+	match s:
+		"dead":
+			var k4 := clampf(st / 0.8, 0, 1)
+			torso.rotation = deg_to_rad(lerpf(0, -80, k4))
+			torso.position.y = lerpf(0, 120, k4)
+			_r("arm_near", 70 * k4)
+			_r("arm_far", 50 * k4)
+			return
+		"hit":
+			torso.position.x = 40 * (1.0 - k)
+			torso.rotation = deg_to_rad(10 * (1.0 - k))
+			_r("head", 12 * (1.0 - k))
+			return
+		"run", "dash":
+			var c := sin(time * 7.0)
+			torso.position.y = -absf(c) * 22.0
+			torso.rotation = deg_to_rad(-8)
+			_r("leg_near", c * 26)
+			_r("leg_far", -c * 26)
+			_r("arm_near", -c * 22 + 8)
+			_r("arm_far", c * 22 + 8)
+			return
+	if tech == "throw" or tech == "boulder":
+		# wind up behind the head with both hands, hurl forward
+		var wind := clampf(k / 0.55, 0, 1)
+		var rel := clampf((k - 0.55) / 0.25, 0, 1)
+		_r("arm_near", lerpf(0, -160, wind) + 260 * rel)
+		_r("arm_far", lerpf(0, -140, wind) + 220 * rel)
+		torso.rotation = deg_to_rad(lerpf(0, 10, wind) - 22 * rel)
+		_r("head", 8 * wind - 10 * rel)
+		return
+	if tech in ["slam", "stomp", "ape_slam", "boulder_rain"]:
+		var up := clampf(k / 0.6, 0, 1)
+		var down := clampf((k - 0.6) / 0.15, 0, 1)
+		_r("arm_near", lerpf(0, -175, up) + 235 * down)
+		_r("arm_far", lerpf(0, -170, up) + 225 * down)
+		torso.rotation = deg_to_rad(lerpf(0, 8, up) - 30 * down)
+		torso.position.y = 40 * down
+		_r("leg_near", 15 * down)
+		_r("leg_far", -15 * down)
+		return
+	if s == "attack" or tech != "":
+		var strike := sin(clampf(k, 0, 1) * PI)
+		_r("arm_near", 100 * strike)
+		torso.rotation = deg_to_rad(-12 * strike)
+		torso.position.x = -30 * strike
+		return
+	var b := sin(time * 1.8)
+	torso.position.y = b * 6.0
+	_r("arm_near", 4 + b * 3)
+	_r("arm_far", 3 - b * 3)
+	_r("head", b * 2)
+
+# serpent: a head sprite + a tapering textured body that slithers behind it
+var _sp_head: Sprite2D = null
+var _sp_body: Line2D = null
+var _sp_len := 900.0
+var _sp_n := 16
+var _sp_neck := Vector2.ZERO
+
+func _load_serpent(dir: String, data: Dictionary, scale_px: float) -> void:
+	kind = "serpent"
+	_sp_len = float(data.get("length", 900.0))
+	_sp_n = int(data.get("segments", 16))
+	var btex: Texture2D = load(dir + "body.png")
+	_sp_body = Line2D.new()
+	_sp_body.texture = btex
+	_sp_body.texture_mode = Line2D.LINE_TEXTURE_TILE
+	_sp_body.width = float(btex.get_height()) * 1.25
+	var curve := Curve.new()
+	curve.add_point(Vector2(0.0, 1.0))
+	curve.add_point(Vector2(0.55, 0.85))
+	curve.add_point(Vector2(1.0, 0.12))
+	_sp_body.width_curve = curve
+	_sp_body.joint_mode = Line2D.LINE_JOINT_ROUND
+	_sp_body.end_cap_mode = Line2D.LINE_CAP_ROUND
+	_sp_body.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	add_child(_sp_body)
+	_sp_head = Sprite2D.new()
+	_sp_head.texture = load(dir + "head.png")
+	_sp_head.centered = false
+	var neck: Array = data.head.neck
+	_sp_neck = Vector2(float(neck[0]), float(neck[1]))
+	_sp_head.offset = -_sp_neck
+	add_child(_sp_head)
+	bones["head"] = _sp_head
+	scale = Vector2(scale_px, scale_px)
+	foot_offset = float(btex.get_height()) * 0.5 * scale_px
+	position.y = -foot_offset
+	_pose_serpent("idle", 0.0, 0.0, 0.0)
+
+func _pose_serpent(s: String, time: float, st: float, k: float) -> void:
+	if _sp_body == null:
+		return
+	var moving := s in ["run", "dash"]
+	var speed := 7.0 if moving else 2.4
+	var amp := 70.0 if moving else 46.0
+	var head_pos := Vector2(0, -80.0)     # at rest the head is raised, ready to strike
+	var head_rot := 14.0
+	var tech := s.substr(5) if s.begins_with("cast:") else ""
+	if moving:
+		head_pos = Vector2(0, -30.0)
+		head_rot = 4.0
+	if s == "attack" or tech == "lunge" or tech == "bite":
+		var strike := sin(clampf(k, 0, 1) * PI)
+		head_pos = Vector2(-260.0 * strike, lerpf(-80.0, 10.0, strike))
+		head_rot = lerpf(14.0, -8.0, strike)
+		amp *= 1.0 - 0.7 * strike
+	elif tech == "spit" or tech == "venom_rain":
+		var rear := clampf(k / 0.55, 0, 1)
+		var snap := clampf((k - 0.55) / 0.2, 0, 1)
+		head_pos = Vector2(70.0 * rear - 140.0 * snap, -80.0 - 90.0 * rear + 70.0 * snap)
+		head_rot = 14.0 + 26.0 * rear - 40.0 * snap
+	elif s == "hit":
+		head_pos += Vector2(70.0, -30.0) * (1.0 - k)
+		head_rot += 18.0 * (1.0 - k)
+	elif s == "dead":
+		var k4 := clampf(st / 0.8, 0, 1)
+		head_pos = Vector2(-20.0 * k4, lerpf(-80.0, 18.0, k4))
+		head_rot = lerpf(14.0, -28.0, k4)
+		amp *= 1.0 - 0.8 * k4
+		speed *= 1.0 - k4
+	var pts := PackedVector2Array()
+	for i in _sp_n + 1:
+		var u := float(i) / float(_sp_n)
+		var x := head_pos.x * (1.0 - u) * (1.0 - u) + u * _sp_len
+		# the neck carries the raised head; the rest lies on the ground in travelling S-curves
+		var lift := head_pos.y * maxf(0.0, 1.0 - u * 3.2)
+		var a := amp * clampf(u * 3.0, 0.0, 1.0) * (1.0 - 0.35 * u)
+		var y := lift + a * sin(time * speed - u * 8.0)
+		pts.append(Vector2(x, y))
+	_sp_body.points = pts
+	_sp_head.position = pts[0]
+	var lead := (pts[1] - pts[0]).angle()   # body direction behind the head (points +x when straight)
+	_sp_head.rotation = lead + deg_to_rad(head_rot)
 
 func _pose_biped(s: String, time: float, st: float, k: float) -> void:
 	var torso: Node2D = bones["torso"]
@@ -457,8 +658,11 @@ func _pose_quad(s: String, time: float, st: float, k: float) -> void:
 			_r("head", 15 * (1.0 - k))
 		"dead":
 			var k4 := clampf(st / 0.8, 0, 1)
-			body.rotation = deg_to_rad(lerpf(0, 25, k4))
-			body.position.y = lerpf(0, 60, k4)
-			for leg in ["leg_f_near", "leg_f_far", "leg_b_near", "leg_b_far"]:
-				_r(leg, lerpf(0, -70, k4))
-			_r("head", 30 * k4)
+			# slump: the legs fold out, the body drops to the ground, the head sags
+			body.rotation = deg_to_rad(lerpf(0, -8, k4))
+			body.position.y = lerpf(0, 70, k4)
+			_r("leg_f_near", lerpf(0, -60, k4))
+			_r("leg_f_far", lerpf(0, -45, k4))
+			_r("leg_b_near", lerpf(0, 60, k4))
+			_r("leg_b_far", lerpf(0, 45, k4))
+			_r("head", -22 * k4)

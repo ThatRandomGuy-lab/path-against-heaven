@@ -21,6 +21,7 @@ var rng := RandomNumberGenerator.new()
 var pref_range := 380.0
 var dodge_chance := -1.0
 var aggro_r := 520.0
+var seek := false                # auto-battle walks to far enemies (difficulty probes)
 var leash := 1600.0
 var stress := false
 var target: Actor = null
@@ -90,6 +91,8 @@ func think(dt: float) -> void:
 			me.move = (me.home - me.position).normalized()
 			return
 	elif mode == "player" and not stress and dist > 1200.0:
+		if seek:   # probes / bots: walk on to the next pack instead of idling
+			me.move = (target.position - me.position).normalized()
 		return
 	me.aim = target.hit_center() + Vector2(rng.randf_range(-12, 12), rng.randf_range(-12, 12))
 	if stress:

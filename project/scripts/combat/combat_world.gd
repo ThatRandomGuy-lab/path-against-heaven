@@ -56,6 +56,15 @@ const ENEMIES := {
 	"wolf_alpha": {"name": "Wolf Alpha", "realm": "Qi Condensation 10", "tier": 1.75, "rig": "wolf", "scale": 0.20, "kind": "beast", "hp": 170.0, "speed": 320.0, "radius": 44.0, "techs": ["howl", "pounce", "bite"], "range": 80.0, "dodge": 0.0, "level": 1.2},
 	"cub":        {"name": "Wolf Cub", "realm": "Qi Condensation 2", "tier": 1.0, "rig": "wolf", "scale": 0.085, "kind": "swarm", "hp": 16.0, "speed": 370.0, "radius": 20.0, "techs": ["nip"], "range": 40.0, "dodge": 0.0, "level": 0.6},
 	"wolf_king":  {"name": "Silvermane Wolf King", "realm": "Foundation Peak · Beast King", "tier": 2.75, "rig": "wolf", "scale": 0.55, "kind": "boss", "hp": 5200.0, "speed": 250.0, "radius": 110.0, "techs": ["sweep", "stomp", "howl_wave", "summon_cubs"], "range": 200.0, "dodge": 0.0, "level": 2.0},
+	# M1a.1 beasts (base stats; each hunting ground scales them to its realm band)
+	"boar":       {"name": "Iron-hide Boar", "realm": "", "tier": 1.5, "rig": "boar", "scale": 0.17, "kind": "beast", "hp": 150.0, "speed": 270.0, "radius": 46.0, "techs": ["charge", "tusk"], "range": 110.0, "dodge": 0.0, "level": 1.0, "armor": 0.25},
+	"boar_king":  {"name": "Iron-hide Boar King", "realm": "", "tier": 1.9, "rig": "boar", "scale": 0.30, "kind": "boss", "hp": 3000.0, "speed": 250.0, "radius": 82.0, "techs": ["charge", "tusk", "stomp"], "range": 150.0, "dodge": 0.0, "level": 1.4, "armor": 0.3},
+	"ape":        {"name": "Stone-arm Spirit Ape", "realm": "", "tier": 1.6, "rig": "ape", "scale": 0.19, "kind": "beast", "hp": 210.0, "speed": 235.0, "radius": 50.0, "techs": ["boulder", "ape_slam", "swipe"], "range": 320.0, "dodge": 0.0, "level": 1.1, "enrage": true},
+	"ape_king":   {"name": "Stone-arm Ape King", "realm": "", "tier": 2.0, "rig": "ape", "scale": 0.28, "kind": "boss", "hp": 3400.0, "speed": 230.0, "radius": 90.0, "techs": ["boulder", "ape_slam", "swipe", "boulder_rain"], "range": 330.0, "dodge": 0.0, "level": 1.5, "enrage": true},
+	"serpent":    {"name": "Venom Serpent", "realm": "", "tier": 1.7, "rig": "serpent", "scale": 0.22, "kind": "beast", "hp": 180.0, "speed": 290.0, "radius": 40.0, "techs": ["spit", "lunge"], "range": 400.0, "dodge": 0.15, "level": 1.1},
+	"serpent_queen": {"name": "Venom Serpent Queen", "realm": "", "tier": 2.1, "rig": "serpent", "scale": 0.34, "kind": "boss", "hp": 3600.0, "speed": 270.0, "radius": 80.0, "techs": ["spit", "lunge", "venom_rain"], "range": 420.0, "dodge": 0.0, "level": 1.5},
+	"hawk":       {"name": "Thunder Hawk", "realm": "", "tier": 1.8, "rig": "hawk", "scale": 0.16, "kind": "beast", "hp": 160.0, "speed": 380.0, "radius": 40.0, "techs": ["dive", "thunder_call"], "range": 480.0, "dodge": 0.25, "level": 1.15, "fly": 70.0},
+	"hawk_lord":  {"name": "Thunder Hawk Lord", "realm": "", "tier": 2.3, "rig": "hawk", "scale": 0.26, "kind": "boss", "hp": 4000.0, "speed": 360.0, "radius": 80.0, "techs": ["dive", "thunder_call", "storm"], "range": 520.0, "dodge": 0.0, "level": 1.6, "fly": 90.0},
 	"rogue":      {"name": "Rogue Disciple", "realm": "Qi Condensation 12", "tier": 1.75, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
 	"caster":     {"name": "Tide Adept", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 150.0, "speed": 270.0, "radius": 28.0, "element": "water", "form": "spell", "techs": ["mines", "ring8"], "range": 480.0, "dodge": 0.45, "level": 1.3, "tint": Color(0.7, 0.85, 1.1)},
 	"elder":      {"name": "Rogue Elder", "realm": "Core Formation 1", "tier": 3.0, "rig": "m_v2", "scale": 0.25, "kind": "boss", "hp": 2600.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
@@ -97,6 +106,10 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 	add_child(bullets)
 	if not headless:
 		bullets.setup_render()
+		var hl := HazardLayer.new()
+		hl.world = self
+		hl.z_index = -15
+		add_child(hl)
 		fx_layer = FxLayer.new()
 		fx_layer.world = self
 		fx_layer.z_index = 30
@@ -212,7 +225,13 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	a.speed = d.speed
 	a.level = d.level
 	a.power = d.level
-	if enemy_scale != 1.0 and mode != "stress":
+	if ground_id != "" and GROUNDS.has(ground_id):
+		# hunting grounds: beasts keep the ground's level (open world): HP and damage set by the ground
+		var gd: Dictionary = GROUNDS[ground_id]
+		var is_king: bool = d.kind == "boss"
+		a.max_hp = float(d.hp) * float(gd.king_hp if is_king else gd.hp); a.hp = a.max_hp
+		a.power = float(d.level) * float(gd.king_dmg if is_king else gd.dmg)
+	elif enemy_scale != 1.0 and mode != "stress":
 		a.max_hp *= enemy_scale; a.hp = a.max_hp
 		a.power *= lerpf(1.0, enemy_scale, 0.75)
 	a.enemy_techs = d.techs.duplicate()
@@ -229,6 +248,19 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 		a.set_sword_count(d.swords)
 	if d.kind == "human" or d.has("form"):
 		a.set_meta("inventory", _make_inventory(type, d))
+	a.armor = float(d.get("armor", 0.0))
+	if d.has("fly"):
+		a.fly_h = float(d.fly)
+		a.rig.hover = float(d.fly) / maxf(a.rig.scale.y, 0.01)
+	if d.get("enrage", false):
+		a.set_meta("enrage", true)
+	if String(d.realm) == "" or (ground_id != "" and d.kind in ["beast", "swarm", "boss"]):
+		var band: Array = ground_band
+		var lay := (int(band[1]) + 1) if d.kind == "boss" else rng.randi_range(int(band[0]), int(band[1]))
+		a.realm_name = ("Qi Condensation %d" % mini(lay, 15)) if lay <= 15 else ("Foundation %s" % ["Early", "Middle", "Late", "Peak"][mini(lay - 16, 3)])
+		a.realm_tier = (1.0 + 0.75 * float(mini(lay, 15) - 1) / 14.0) if lay <= 15 else 2.0 + 0.1 * float(lay - 16)
+		if d.kind == "boss":
+			a.realm_name += " · Beast King"
 	actors.append(a)
 	var b := Brain2D.new(a, "swarm" if d.kind == "swarm" else "enemy", "aggressive" if d.kind in ["beast", "swarm"] else "balanced", rng.randi())
 	b.pref_range = d.range
@@ -252,7 +284,90 @@ func _make_inventory(type: String, d: Dictionary) -> Dictionary:
 	var st: Array = kit.stones
 	return {"manual": art, "stones": rng.randi_range(int(st[0]), int(st[1])), "items": (kit.items as Array).duplicate(true), "herbs": int(kit.herbs)}
 
+## M1a.1 hunting ground: mixed beast packs drawn from the ground's population, its king in the lair.
+## The life loop uses these; the sandbox keeps the hand-placed Baishou map with human fighters.
+func _build_ground(opts: Dictionary) -> void:
+	ground_id = String(opts.get("ground", "baishou"))
+	var g: Dictionary = GROUNDS[ground_id]
+	ground_band = g.band
+	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
+	_prop_set = look.set if FileAccess.file_exists("res://art/props/%s/props.json" % look.set) else "baishou"
+	title = "Hunt · %s" % g.name
+	zoom_target = 0.72
+	bounds = Rect2(0, 0, 4200, 2800)
+	if not headless:
+		_make_ground()
+	_make_hero(Vector2(500, 1500), opts)
+	var lair := Vector2(3600, 850)
+	var spots := [Vector2(1550, 1100), Vector2(2450, 1650), Vector2(2950, 1150), Vector2(1900, 2050), Vector2(2600, 700)]
+	var clear := spots.duplicate()
+	clear.append(Vector2(500, 1500))
+	clear.append(lair)
+	_ground_props(clear)
+	_scatter_decals(110, 34, [])
+	# packs: each spot rolls a beast type from the population mix (Baishou: mostly wolves, some boars and birds)
+	var total := 0
+	for e in g.pop:
+		total += int(e[1])
+	for i in spots.size():
+		var roll := rng.randi_range(1, total)
+		var type: String = g.pop[0][0]
+		for e in g.pop:
+			roll -= int(e[1])
+			if roll <= 0:
+				type = e[0]
+				break
+		var n: int = {"wolf": 3, "boar": 2, "ape": 1, "serpent": 2, "hawk": 2}.get(type, 2)
+		if type == "ape":
+			n = 3 if rng.randf() < 0.3 else 2
+		for k in n:
+			spawn_enemy(type, clamp_to_walkable(spots[i] + Vector2(rng.randf_range(-130, 130), rng.randf_range(-90, 90)), 40.0), i)
+		if type == "wolf" and rng.randf() < 0.5:
+			spawn_enemy("wolf_alpha", clamp_to_walkable(spots[i] + Vector2(90, -60), 40.0), i)
+	if opts.get("no_boss", false):
+		return
+	boss = spawn_enemy(g.king, lair, 9)
+	brains[boss].leash = 1000.0
+	brains[boss].aggro_r = 600.0
+
+## Edge woods / rocks for a ground's prop set (fight zones stay open).
+func _ground_props(clear_zones: Array) -> void:
+	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
+	if _prop_set != look.set:   # this ground's prop set is missing: fall back to Baishou's
+		look = GROUND_LOOK.baishou
+	var big: Array = look.edge
+	var mid: Array = look.rock
+	var decal: Array = look.get("decal", [])
+	var x := 140.0
+	while x < 4200.0:
+		for yy in [rng.randf_range(70, 190), rng.randf_range(2640, 2760)]:
+			add_prop(big[rng.randi_range(0, big.size() - 1)], Vector2(x + rng.randf_range(-80, 80), yy))
+		x += rng.randf_range(420, 600)
+	var y := 420.0
+	while y < 2500.0:
+		for xx in [rng.randf_range(60, 170), rng.randf_range(4030, 4140)]:
+			add_prop(big[rng.randi_range(0, big.size() - 1)], Vector2(xx, y + rng.randf_range(-80, 80)))
+		y += rng.randf_range(440, 600)
+	for c in [Vector2(800, 600), Vector2(1250, 2350), Vector2(3300, 2250)]:
+		for k in 2:
+			add_prop(big[rng.randi_range(0, big.size() - 1)], c + Vector2(rng.randf_range(-150, 150), rng.randf_range(-70, 70)))
+	var placed := 0
+	var tries := 0
+	while placed < 7 and tries < 400:
+		tries += 1
+		var p := Vector2(rng.randf_range(400, 3800), rng.randf_range(400, 2400))
+		if clear_zones.any(func(z): return z.distance_to(p) < 420):
+			continue
+		add_prop(mid[rng.randi_range(0, mid.size() - 1)], p)
+		placed += 1
+	for k in (5 if not decal.is_empty() else 0):
+		var p2 := Vector2(rng.randf_range(400, 3800), rng.randf_range(400, 2400))
+		add_prop(decal[rng.randi_range(0, decal.size() - 1)], p2)
+
 func _build_map(opts: Dictionary) -> void:
+	if opts.has("ground"):
+		_build_ground(opts)
+		return
 	title = "Hunt · Baishou Forest"
 	zoom_target = 0.72
 	bounds = Rect2(0, 0, 4200, 2800)
@@ -404,6 +519,47 @@ func _spawn_shadow() -> void:
 	message.emit("Your heart demon steps out of the lightning: yourself, without mercy.", Color(0.8, 0.6, 1.0))
 	shake(0.4, 12.0)
 
+## venom serpent: a lobbed glob (visible arc) that splashes and leaves a poison puddle
+func _spit(a: Actor, at: Vector2, L: float, extra_delay := 0.0) -> void:
+	var o := a.hit_center()
+	var t := 0.7 + extra_delay
+	var d := at - o
+	shoot(a, o, d.normalized(), d.length() / 0.7, 14.0, 1.0, Arts.Shape.DROP, Color(0.45, 0.9, 0.3), 0.7, 1, {}, 0.0, extra_delay)
+	strike(a, at, 70.0, 9.0 * L, Color(0.45, 0.9, 0.3), t, {"poison": 3.0}, 40.0)
+	hazards.append({"pos": at, "r": 85.0, "t": 0.0, "life": 4.0, "dps": 5.0 * L, "team": a.team, "owner": a, "delay": t, "tick": 0.0})
+
+func _step_hazards(dt: float) -> void:
+	var keep: Array = []
+	for hz in hazards:
+		if hz.delay > 0.0:
+			hz.delay -= dt
+			keep.append(hz)
+			continue
+		hz.t += dt
+		hz.tick -= dt
+		if hz.tick <= 0.0:
+			hz.tick = 0.5
+			for b in actors:
+				if b.team != hz.team and b.alive() and b.position.distance_to(hz.pos) < hz.r:
+					b.take_hit(hz.dps * 0.5, hz.pos, 0.0, {"poison": 2.0}, hz.owner if is_instance_valid(hz.owner) else null)
+		if hz.t < hz.life:
+			keep.append(hz)
+	hazards = keep
+	# charging beasts that hit a tree or rock stun themselves
+	for b in actors:
+		if b.has_meta("charge_t") and b.alive():
+			var ct: float = float(b.get_meta("charge_t")) - dt
+			if ct <= 0.0:
+				b.remove_meta("charge_t")
+			else:
+				b.set_meta("charge_t", ct)
+				if b.has_meta("charge_dir") and prop_at(b.position + (b.get_meta("charge_dir") as Vector2) * (b.radius + 30.0), 10.0) >= 0:
+					b.remove_meta("charge_t")
+					b.vel = Vector2.ZERO
+					b.stun_t = 1.6
+					add_text(b.hit_center() + Vector2(0, -90), "Stunned!", Color(1, 0.9, 0.5), 24)
+					shake(0.2, 8.0)
+
 func _build_stress(opts: Dictionary) -> void:
 	title = "Bullet stress test"
 	zoom_target = 0.9
@@ -438,6 +594,8 @@ func _scatter_decals(n_tufts: int, n_pebbles: int, keep_clear: Array) -> void:
 		layer.build(pts, rng)
 	var pebs: Array = _prop_meta().keys().filter(func(k): return k.begins_with("peb_"))
 	if pebs.is_empty():
+		pebs = _prop_meta("baishou").keys().filter(func(k): return k.begins_with("peb_")).map(func(k): return "baishou/" + k)
+	if pebs.is_empty():
 		return
 	var placed := 0
 	tries = 0
@@ -463,6 +621,20 @@ func _near_path(p: Vector2, d: float) -> bool:
 
 const PATH := [Vector2(300, 1550), Vector2(900, 1450), Vector2(1500, 1350), Vector2(2100, 1500), Vector2(2700, 1450), Vector2(3200, 1100), Vector2(3550, 850)]
 
+## Per-ground look: painted detail texture, wash palette and prop set (M1a.1 hunting grounds).
+const GROUND_LOOK := {
+	"baishou": {"tex": "ink_earth", "set": "baishou", "edge": ["ink_pine", "ink_broad", "ink_pine2", "ink_vine"], "rock": ["rock1", "rock2", "ink_rock"]},
+	"hills": {"tex": "hills_earth", "set": "hills", "paper": Color(0.87, 0.83, 0.74), "green": Color(0.8, 0.76, 0.6), "dark": Color(0.76, 0.69, 0.6), "path": Color(0.8, 0.7, 0.56),
+		"edge": ["hill_pine", "hill_pine", "hill_shrub", "baishou/ink_pine2"], "rock": ["spire1", "spire2", "baishou/rock1", "baishou/rock2"]},
+	"ravine": {"tex": "ravine_gravel", "set": "ravine", "paper": Color(0.82, 0.81, 0.78), "green": Color(0.72, 0.74, 0.7), "dark": Color(0.64, 0.63, 0.61), "path": Color(0.74, 0.72, 0.67),
+		"edge": ["dead1", "dead2", "pillar1", "pillar2"], "rock": ["boulder1", "boulder2", "rubble1", "rubble2", "pillar1"]},
+	"marsh": {"tex": "marsh_mud", "set": "marsh", "paper": Color(0.76, 0.8, 0.72), "green": Color(0.62, 0.7, 0.58), "dark": Color(0.55, 0.6, 0.54), "path": Color(0.66, 0.64, 0.52),
+		"edge": ["swamp_tree1", "swamp_tree2", "reeds1", "reeds2", "baishou/ink_vine"], "rock": ["reeds1", "reeds2", "baishou/ink_rock"], "decal": ["pool1", "pool2"]},
+	"cliffs": {"tex": "cliffs_stone", "set": "cliffs", "paper": Color(0.86, 0.87, 0.88), "green": Color(0.76, 0.8, 0.8), "dark": Color(0.7, 0.72, 0.76), "path": Color(0.8, 0.79, 0.75),
+		"edge": ["cliff_pine", "crag1", "crag2", "baishou/ink_pine2"], "rock": ["shard1", "shard2", "crag1", "ravine/boulder1"]},
+}
+var ground_id := ""
+
 func _make_ground() -> void:
 	var rect := ColorRect.new()
 	rect.size = bounds.size
@@ -470,7 +642,12 @@ func _make_ground() -> void:
 	rect.z_index = -50
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/ground.gdshader")
-	mat.set_shader_parameter("detail_tex", load("res://art/ground/ink_earth.jpg"))
+	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
+	var tex_path := "res://art/ground/%s.jpg" % look.tex
+	mat.set_shader_parameter("detail_tex", load(tex_path if ResourceLoader.exists(tex_path) else "res://art/ground/ink_earth.jpg"))
+	for k in [["paper", "paper"], ["green", "wash_green"], ["dark", "wash_dark"], ["path", "path_col"]]:
+		if look.has(k[0]):
+			mat.set_shader_parameter(k[1], look[k[0]])
 	mat.set_shader_parameter("map_size", bounds.size)
 	for k in [["noise_big", 0.004], ["noise_small", 0.03]]:
 		var nt := NoiseTexture2D.new()
@@ -509,8 +686,11 @@ func _make_ground() -> void:
 	add_child(rect)
 
 var _ink_mat: ShaderMaterial
-func add_prop(name: String, pos: Vector2) -> void:
-	var meta: Dictionary = _prop_meta().get(name, {})
+func add_prop(full_name: String, pos: Vector2) -> void:
+	var sp := _split_prop(full_name)
+	var pset: String = sp[0]
+	var name: String = sp[1]
+	var meta: Dictionary = _prop_meta(pset).get(name, {})
 	if meta.is_empty():
 		return
 	props.append({"pos": pos, "r": meta.get("radius", 30.0), "solid": meta.get("solid", true), "name": name})
@@ -529,12 +709,12 @@ func add_prop(name: String, pos: Vector2) -> void:
 		_ink_mat = ShaderMaterial.new()
 		_ink_mat.shader = load("res://shaders/ink_prop.gdshader")
 	var s := Sprite2D.new()
-	s.texture = load("res://art/props/%s/%s.png" % [_prop_set, name])
+	s.texture = load("res://art/props/%s/%s.png" % [pset, name])
 	s.centered = false
 	s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1])
 	s.position = pos
 	s.material = _ink_mat
-	if name.begins_with("tree") or name.begins_with("rock") or name == "bamboo":
+	if meta.get("vary", false) or name.begins_with("tree") or name.begins_with("rock") or name == "bamboo":
 		s.scale = Vector2.ONE * rng.randf_range(0.85, 1.1)
 		s.flip_h = rng.randf() < 0.5
 	if meta.get("decal", false):
@@ -569,10 +749,17 @@ func on_prop_block(i: int, idx: int) -> void:
 		fx.append({"type": "spark", "pos": bullets.pos[i], "t": 0.0, "life": 0.2, "col": Color(0.95, 0.9, 0.8)})
 
 var _pm := {}
-func _prop_meta() -> Dictionary:
-	if _pm.is_empty():
-		_pm = JSON.parse_string(FileAccess.get_file_as_string("res://art/props/%s/props.json" % _prop_set))
-	return _pm
+## Props are named "name" (this map's set) or "set/name" (borrowed from another set, e.g. baishou pebbles).
+func _prop_meta(set_name := "") -> Dictionary:
+	var sn := _prop_set if set_name == "" else set_name
+	if not _pm.has(sn):
+		var path := "res://art/props/%s/props.json" % sn
+		_pm[sn] = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else {}
+	return _pm[sn]
+
+func _split_prop(name: String) -> Array:
+	var i := name.find("/")
+	return [_prop_set, name] if i < 0 else [name.substr(0, i), name.substr(i + 1)]
 
 # ------------------------------------------------------------------ loop
 # --- M0g impact feedback (real-time only: never inside step(), so auto-resolve stays deterministic) ---
@@ -650,6 +837,7 @@ func step(dt: float) -> void:
 	bullets.step(dt)
 	_step_loot(dt)
 	_step_tribulation(dt)
+	_step_hazards(dt)
 	_step_fx(dt)
 	if camera:
 		var engaged := boss != null and boss.alive() and boss.aggro and mode == "map"
@@ -669,7 +857,7 @@ func life_result() -> Dictionary:
 		for it in hero.items:
 			items[it.id] = int(it.count)
 	return {"fight": life_opts.get("fight", ""), "result": result, "kills": kills_by_type.duplicate(),
-		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs,
+		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs, "materials": materials.duplicate(),
 		"manuals": hero.manuals.duplicate(true) if hero else [], "combat_items": items,
 		"hp_frac": (hero.hp / hero.max_hp) if hero and hero.max_hp > 0.0 else 0.0, "elapsed": elapsed}
 
@@ -999,7 +1187,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 		dir = Vector2(a.facing, 0)
 	var ec: Color = Arts.ELEMENTS[a.element].col
 	var efx: Dictionary = a.basic_spec.get("fx", {})
-	var L := a.level
+	var L := a.power   # beasts: their level × the hunting ground's damage (enrage raises it further)
 	var el := a.element
 	match id:
 		# ---- divine arts ----
@@ -1068,6 +1256,43 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 				if b.team == a.team and b.alive() and b.position.distance_to(a.position) < 600.0:
 					b.buff_t = 6.0
 					if brains.has(b): brains[b].aggro_all()
+		"charge":
+			# iron-hide boar: a straight charge; slamming into a tree or rock stuns it
+			a.vel = dir * 1350.0
+			a.set_meta("charge_t", 0.5)
+			a.set_meta("charge_dir", dir)
+			shoot(a, o, dir, 1350.0, 56.0, 20.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.5, -1, {}, 380.0)
+			add_dust(a.position, 1.4)
+		"tusk":
+			shoot(a, o + dir * 55.0, dir, 240.0, 62.0, 14.0 * L, Arts.Shape.CLAW, Color(0.95, 0.9, 0.85), 0.18, -1, {}, 240.0)
+		"spit":
+			_spit(a, aim, L)
+		"lunge":
+			a.vel = dir * 1050.0
+			shoot(a, o, dir, 1050.0, 42.0, 13.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.26, 1, {"poison": 3.0}, 140.0)
+		"dive":
+			a.vel = dir * 1550.0
+			a.set_meta("charge_t", 0.42)
+			shoot(a, o, dir, 1550.0, 50.0, 17.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.42, -1, {"chain": 1}, 220.0)
+		"thunder_call":
+			for i in 3:
+				strike(a, aim + Vector2(rng.randf_range(-110, 110), rng.randf_range(-70, 70)), 80.0, 13.0 * L, Color(0.75, 0.8, 1.0), 0.75 + i * 0.12, {"stun": 0.25}, 120.0, true)
+		"boulder":
+			shoot(a, o, dir, 520.0, 46.0, 22.0 * L, Arts.Shape.ROCK, Color(0.6, 0.55, 0.5), 1.6, 1, {"stun_build": 0.3}, 280.0)
+		"ape_slam":
+			strike(a, a.position + dir * 110.0, 220.0, 24.0 * L, Color(0.75, 0.65, 0.5), 0.8, {"stun": 0.5}, 400.0)
+			shake(0.25, 10.0)
+		"swipe":
+			shoot(a, o + dir * 60.0, dir, 240.0, 64.0, 15.0 * L, Arts.Shape.CLAW, Color(0.85, 0.85, 0.8), 0.2, -1, {}, 280.0)
+		"venom_rain":
+			for i in 6:
+				_spit(a, aim + Vector2(rng.randf_range(-260, 260), rng.randf_range(-170, 170)), L, i * 0.15)
+		"storm":
+			for i in 9:
+				strike(a, aim + Vector2(rng.randf_range(-320, 320), rng.randf_range(-210, 210)), 90.0, 15.0 * L, Color(0.75, 0.8, 1.0), 0.8 + i * 0.16, {"stun": 0.3}, 140.0, true)
+		"boulder_rain":
+			for i in 6:
+				strike(a, aim + Vector2(rng.randf_range(-280, 280), rng.randf_range(-180, 180)), 110.0, 22.0 * L, Color(0.65, 0.55, 0.45), 0.9 + i * 0.14, {"stun": 0.4}, 260.0)
 		# ---- cultivators ----
 		"fan3":
 			_fan(a, dir, 3, 30.0, 520.0, 18.0, 10.0 * L, _sh(a), ec, 1.3, efx, 1, el, a.basic_spec.get("sprite_meta", {}))
@@ -1330,6 +1555,10 @@ func on_death(a: Actor) -> void:
 		if rng.randf() < float(bd.core):
 			var king: bool = a.kind == "boss"
 			_drop(at, {"kind": "core", "icon": "beast_core", "grade": "earth" if king else "spirit", "name": "%s Core" % a.fname})
+		if bd.has("mat") and rng.randf() < float(bd.mat[1]):
+			var mname: String = bd.mat[0]
+			for k in int(bd.mat[2]):
+				_drop(at, {"kind": "material", "icon": MAT_ICON.get(mname, "beast_core"), "grade": "earth" if a.kind == "boss" else "spirit", "name": mname, "count": 1})
 	if a == boss:
 		bullets.clear_team(1)
 		emitters.clear()
@@ -1338,10 +1567,38 @@ func on_death(a: Actor) -> void:
 				x.hp = 0.0
 				x._enter("dead")
 
+## stones, core chance, material [name, chance, count] (materials sell at the market; kept for crafting later)
 const BEAST_DROPS := {
-	"cub": {"stones": 0, "core": 0.0}, "wolf": {"stones": 3, "core": 0.35}, "wolf_alpha": {"stones": 12, "core": 1.0},
-	"wolf_king": {"stones": 300, "core": 1.0},
+	"cub": {"stones": 0, "core": 0.0},
+	"wolf": {"stones": 3, "core": 0.35, "mat": ["Spirit Wolf Pelt", 0.3, 1]},
+	"wolf_alpha": {"stones": 12, "core": 1.0, "mat": ["Spirit Wolf Pelt", 1.0, 1]},
+	"wolf_king": {"stones": 300, "core": 1.0, "mat": ["Spirit Wolf Pelt", 1.0, 4]},
+	"boar": {"stones": 5, "core": 0.4, "mat": ["Iron Tusk", 0.5, 1]},
+	"ape": {"stones": 7, "core": 0.45, "mat": ["Spirit Ape Hide", 0.5, 1]},
+	"serpent": {"stones": 8, "core": 0.45, "mat": ["Venom Sac", 0.5, 1]},
+	"hawk": {"stones": 9, "core": 0.5, "mat": ["Thunder Feather", 0.55, 1]},
+	"boar_king": {"stones": 200, "core": 1.0, "mat": ["Iron Tusk", 1.0, 4]},
+	"ape_king": {"stones": 280, "core": 1.0, "mat": ["Spirit Ape Hide", 1.0, 4]},
+	"serpent_queen": {"stones": 360, "core": 1.0, "mat": ["Venom Sac", 1.0, 4]},
+	"hawk_lord": {"stones": 450, "core": 1.0, "mat": ["Thunder Feather", 1.0, 4]},
 }
+const MAT_ICON := {"Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide", "Venom Sac": "mat_venom", "Thunder Feather": "mat_feather"}
+
+## Hunting grounds (M1a.1): realm band, population mix, beast king. Beasts keep the ground's level (open world).
+const GROUNDS := {
+	"baishou": {"name": "Baishou Forest", "band": [1, 5], "hp": 0.9, "dmg": 2.5, "king": "wolf_king", "king_hp": 0.45, "king_dmg": 1.35,
+		"pop": [["wolf", 60], ["boar", 20], ["hawk", 10], ["serpent", 10]], "tint": Color(1, 1, 1)},
+	"hills": {"name": "Iron-Tusk Hills", "band": [4, 9], "hp": 1.0, "dmg": 2.6, "king": "boar_king", "king_hp": 1.0, "king_dmg": 2.2,
+		"pop": [["boar", 55], ["wolf", 20], ["ape", 15], ["hawk", 10]], "tint": Color(1.04, 0.98, 0.9)},
+	"ravine": {"name": "Rockfall Ravine", "band": [7, 12], "hp": 1.1, "dmg": 2.8, "king": "ape_king", "king_hp": 1.05, "king_dmg": 1.8,
+		"pop": [["ape", 50], ["boar", 20], ["hawk", 15], ["serpent", 15]], "tint": Color(0.95, 0.94, 0.92)},
+	"marsh": {"name": "Mistvenom Marsh", "band": [10, 15], "hp": 1.15, "dmg": 2.2, "king": "serpent_queen", "king_hp": 1.05, "king_dmg": 1.4,
+		"pop": [["serpent", 55], ["ape", 15], ["hawk", 15], ["boar", 15]], "tint": Color(0.9, 1.0, 0.92)},
+	"cliffs": {"name": "Thundercloud Cliffs", "band": [14, 17], "hp": 1.25, "dmg": 2.5, "king": "hawk_lord", "king_hp": 1.15, "king_dmg": 1.5,
+		"pop": [["hawk", 50], ["ape", 25], ["serpent", 25]], "tint": Color(0.93, 0.95, 1.02)},
+}
+var ground_band := [1, 5]
+var hazards: Array = []   # poison puddles: {pos, r, t, life, dps, team, owner, delay, tick}
 
 func _drop(at: Vector2, l: Dictionary) -> void:
 	var pos := at + Vector2(rng.randf_range(-45, 45), rng.randf_range(-25, 25))
@@ -1384,6 +1641,7 @@ func _on_party_fall(a: Actor) -> void:
 var spirit_stones := 0
 var beast_cores: Array = []
 var spirit_herbs := 0
+var materials := {}
 
 func _step_loot(dt: float) -> void:
 	var keep: Array = []
@@ -1422,6 +1680,9 @@ func _pick(l: Dictionary) -> void:
 		"core":
 			beast_cores.append(l.name)
 			message.emit("Obtained: %s" % l.name, col)
+		"material":
+			materials[l.name] = int(materials.get(l.name, 0)) + int(l.count)
+			message.emit("Obtained: %s (material, %d)" % [l.name, materials[l.name]], col)
 		"item":
 			for it in hero.items:
 				if it.id == l.item:
@@ -1475,6 +1736,25 @@ func _step_fx(dt: float) -> void:
 	fx = keep
 	fx_layer.queue_redraw()
 
+
+## Poison puddles on the ground (under the actors): a murky green pool that bubbles, then dries up.
+class HazardLayer extends Node2D:
+	var world
+	func _process(_dt: float) -> void:
+		queue_redraw()
+	func _draw() -> void:
+		for hz in world.hazards:
+			if hz.delay > 0.0:
+				continue
+			var life_k: float = clampf(hz.t / 0.25, 0, 1) * clampf((hz.life - hz.t) / 0.6, 0, 1)
+			draw_set_transform(hz.pos, 0, Vector2(1, 0.5))
+			draw_circle(Vector2.ZERO, hz.r, Color(0.28, 0.55, 0.16, 0.38 * life_k))
+			draw_circle(Vector2.ZERO, hz.r * 0.72, Color(0.42, 0.78, 0.22, 0.32 * life_k))
+			for k in 4:
+				var ang: float = k * 1.7 + hz.t * 0.6
+				var rr: float = 6.0 + 5.0 * absf(sin(hz.t * 3.0 + k))
+				draw_circle(Vector2(cos(ang), sin(ang)) * hz.r * 0.45, rr, Color(0.7, 0.95, 0.45, 0.5 * life_k))
+			draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 class FxLayer extends Node2D:
 	var world

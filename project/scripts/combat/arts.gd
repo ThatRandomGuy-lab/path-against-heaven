@@ -69,6 +69,19 @@ const TECH := {
 	"slam":        {"name": "Corpse Palm", "slot": "enemy", "cd": 5.0, "range": 900.0, "cast": 0.3},
 	"stomp":       {"name": "Earthshaker Stomp", "slot": "enemy", "cd": 6.0, "range": 330.0, "cast": 0.9},
 	"sweep":       {"name": "Moon Claw Sweep",   "slot": "enemy", "cd": 3.5, "range": 300.0, "cast": 0.6},
+	# M1a.1 beasts
+	"charge":      {"name": "Iron Charge",       "slot": "enemy", "cd": 5.0, "range": 520.0, "cast": 0.7},
+	"tusk":        {"name": "Tusk Sweep",        "slot": "enemy", "cd": 1.6, "range": 130.0, "cast": 0.3},
+	"spit":        {"name": "Venom Spit",        "slot": "enemy", "cd": 2.8, "range": 460.0, "cast": 0.45},
+	"lunge":       {"name": "Lunging Bite",      "slot": "enemy", "cd": 3.2, "range": 260.0, "cast": 0.3},
+	"dive":        {"name": "Thunder Dive",      "slot": "enemy", "cd": 4.0, "range": 560.0, "cast": 0.65},
+	"thunder_call": {"name": "Call Lightning",   "slot": "enemy", "cd": 5.5, "range": 620.0, "cast": 0.6},
+	"boulder":     {"name": "Hurl Boulder",      "slot": "enemy", "cd": 3.2, "range": 620.0, "cast": 0.8},
+	"ape_slam":    {"name": "Ground Slam",       "slot": "enemy", "cd": 5.5, "range": 260.0, "cast": 0.85},
+	"swipe":       {"name": "Stone Swipe",       "slot": "enemy", "cd": 1.4, "range": 150.0, "cast": 0.3},
+	"venom_rain":  {"name": "Venom Rain",        "slot": "enemy", "cd": 9.0, "range": 700.0, "cast": 0.9},
+	"storm":       {"name": "Thunderstorm",      "slot": "enemy", "cd": 10.0, "range": 800.0, "cast": 1.0},
+	"boulder_rain": {"name": "Rockfall",         "slot": "enemy", "cd": 9.0, "range": 700.0, "cast": 1.0},
 	"howl_wave":   {"name": "Silver Howl",       "slot": "enemy", "cd": 4.5, "range": 1000.0, "cast": 0.5},
 	"summon_cubs": {"name": "Call of the Pack",  "slot": "enemy", "cd": 14.0, "range": 1200.0, "cast": 0.8},
 	"moon_spiral": {"name": "Moonfall",          "slot": "enemy", "cd": 0.0, "range": 2000.0, "cast": 0.8, "boss_ultimate": true},
@@ -77,7 +90,7 @@ const TECH := {
 ## Quick items (1-5). Prototype stock; the real inventory comes in M1.
 const ITEMS := [
 	{"id": "pill_vitality", "name": "Vitality Pill",       "short": "Vitality", "count": 3},
-	{"id": "pill_qi",       "name": "Qi Gathering Pill",   "short": "Qi Pill",  "count": 3},
+	{"id": "pill_qi",       "name": "Qi Restoring Pill",   "short": "Qi Pill",  "count": 3},
 	{"id": "tal_edge",      "name": "Sharp Edge Talisman", "short": "Edge",     "count": 2},
 	{"id": "tal_bind",      "name": "Binding Talisman",    "short": "Binding",  "count": 2},
 	{"id": "tal_meteor",    "name": "Meteor Talisman",     "short": "Meteor",   "count": 2},

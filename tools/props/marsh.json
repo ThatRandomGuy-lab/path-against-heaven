@@ -1,0 +1,57 @@
+{
+ "set": "marsh",
+ "props": {
+  "swamp_tree1": {
+   "source": "art/raw/batch2b_grounds/GR-marsh-tree_0.jpg",
+   "height": 500,
+   "radius": 38,
+   "clear_all_light": true,
+   "fade_top": 60,
+   "erode": 1,
+   "tol": 35
+  },
+  "swamp_tree2": {
+   "source": "art/raw/batch2b_grounds/GR-marsh-tree_1.jpg",
+   "height": 520,
+   "radius": 38,
+   "clear_all_light": true,
+   "fade_top": 60,
+   "erode": 1,
+   "tol": 35
+  },
+  "reeds1": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-marsh-reeds_0.jpg",
+   "height": 240,
+   "radius": 0,
+   "solid": false,
+   "clear_all_light": true,
+   "tol": 35
+  },
+  "reeds2": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-marsh-reeds_1.jpg",
+   "height": 250,
+   "radius": 0,
+   "solid": false,
+   "clear_all_light": true,
+   "tol": 35
+  },
+  "pool1": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-marsh-pool_0.jpg",
+   "height": 230,
+   "radius": 0,
+   "solid": false,
+   "decal": true,
+   "clear_all_light": true,
+   "tol": 30
+  },
+  "pool2": {
+   "source": "art/raw/batch2c_grounds_reroll/GR2-marsh-pool_1.jpg",
+   "height": 230,
+   "radius": 0,
+   "solid": false,
+   "decal": true,
+   "clear_all_light": true,
+   "tol": 30
+  }
+ }
+}

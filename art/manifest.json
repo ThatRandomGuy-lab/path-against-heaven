@@ -3206,5 +3206,779 @@
     "seed": null
    }
   ]
+ },
+ "GR-hills-tex": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220053845025-4fm5",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91000,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, dry ochre hillside earth with sparse yellowed grass and small stones, monochrome grey ink with a faint warm ochre wash, soft brush strokes, flat even lighting, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-tex_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-tex_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-hills-pine": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220053857163-9quu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91001,
+  "prompt": "masterpiece, best quality, game asset, a single complete tree, windswept hillside pine leaning to one side with sparse layered needle clouds and a twisted trunk, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-pine_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-pine_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-hills-shrub": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220053917586-kk1o",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91002,
+  "prompt": "masterpiece, best quality, game asset, a single complete tree, small wild hawthorn tree with autumn orange and red leaves and a short gnarled trunk, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-shrub_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-shrub_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-hills-boulder": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220053939464-jmtd",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91003,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one large round weathered sandstone boulder with dry yellow grass at its base, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-boulder_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-boulder_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-hills-spire": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220053950985-ex4c",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91004,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one tall jagged ochre rock outcrop like a broken tusk with a few dry grass tufts, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-spire_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-hills-spire_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-ravine-tex": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054003688-edbb",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91100,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, grey gravel and cracked flat stone slabs of a rocky ravine floor, monochrome grey ink with a faint cool grey-blue wash, soft brush strokes, flat even lighting, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-tex_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-tex_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-ravine-dead": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054014473-uz99",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91101,
+  "prompt": "masterpiece, best quality, game asset, a single complete tree, dead tree with bare twisted grey branches and no leaves, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-dead_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-dead_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-ravine-pillar": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054025561-fv47",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91102,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one tall narrow craggy grey stone pillar with cracks and a little moss, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-pillar_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-pillar_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-ravine-rubble": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054046967-r1cw",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91103,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, a low pile of fallen grey boulders and broken rubble, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-rubble_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-rubble_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-ravine-boulder": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054055571-8d0t",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91104,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one big cracked grey granite boulder with a split down the middle, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-boulder_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-ravine-boulder_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-marsh-tex": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054107521-g2yt",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91200,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, dark wet mossy marsh mud with small puddles and duckweed, monochrome grey ink with a faint murky green wash, soft brush strokes, flat even lighting, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-tex_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-tex_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-marsh-tree": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054118858-nq6u",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91201,
+  "prompt": "masterpiece, best quality, game asset, a single complete tree, gnarled swamp tree with hanging moss and exposed tangled roots, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-tree_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-tree_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-marsh-reeds": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054140381-arls",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91202,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one cluster of tall marsh reeds and cattails, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-reeds_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-reeds_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-marsh-pool": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054151948-1a6r",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91203,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, seen from directly above, a small murky green swamp pool with lily pads and reeds at the edge, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-pool_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-pool_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-marsh-rock": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054204291-4090",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91204,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one low mossy green stone half sunk in mud with small reeds, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-rock_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-marsh-rock_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-cliffs-tex": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054221873-4rcb",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91300,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, seamless tileable texture, traditional chinese ink wash painting on rice paper, seen from directly above, pale grey mountain stone with thin cracks, small patches of moss and faint mist, monochrome grey ink with a faint cool blue-grey wash, soft brush strokes, flat even lighting, uniform detail",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-tex_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-tex_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-cliffs-pine": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054231152-6t6z",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 91301,
+  "prompt": "masterpiece, best quality, game asset, a single complete tree, ancient huangshan pine growing out of a rock with a flat layered canopy, the whole canopy and roots visible, small in the center with lots of empty space around it, isolated on a plain white background",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-pine_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-pine_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-cliffs-crag": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054242292-w14k",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91302,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one tall sharp grey mountain crag with a tiny pine on top, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-crag_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-crag_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-cliffs-stone": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054300612-40ln",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91303,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, one flat-topped grey cliff stone with moss and a few small ferns, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-stone_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-stone_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR-cliffs-shard": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054318633-xgko",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91304,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game asset, a cluster of sharp pale grey standing stone shards, traditional chinese ink wash painting style, grey ink brush strokes with light colour wash, three-quarter top-down view, isolated single object centered on a plain white background, full object visible with empty space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-shard_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/GR-cliffs-shard_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM-mat_pelt": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054330033-otdu",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91400,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single folded silver-grey spirit wolf pelt with soft fur, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_pelt_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_pelt_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM-mat_tusk": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054336124-g0je",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91401,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single curved ivory boar tusk with an iron-grey sheen at the root, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_tusk_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_tusk_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM-mat_hide": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054346929-md7a",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91402,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single rolled brown spirit ape hide with stone-grey fur, tied with a cord, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_hide_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_hide_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM-mat_venom": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054401206-qgpp",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91403,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single translucent green venom sac glowing faintly, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_venom_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_venom_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM-mat_feather": {
+  "batch": "batch2b_grounds",
+  "workflow": "1744820-20261220054411744-zidt",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 91404,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single long blue-violet feather crackling with tiny lightning sparks, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_feather_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2b_grounds/ICONM-mat_feather_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-hills-boulder": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054505875-2sdy",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92001,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, one round weathered ochre sandstone boulder with a few dry grass tufts at its base, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-hills-boulder_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-hills-boulder_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-hills-spire": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054515701-xnk8",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92002,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, one tall jagged ochre rock pillar shaped like a broken tusk, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-hills-spire_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-hills-spire_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-hills-shrub": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054534384-0y01",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92003,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, one small wild hawthorn bush with orange and red autumn leaves, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-hills-shrub_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-hills-shrub_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-cliffs-crag": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054543267-1ca8",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92004,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, one sharp grey rock spire with a tiny pine tree growing on top, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-cliffs-crag_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-cliffs-crag_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-cliffs-stone": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054549063-7tle",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92005,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, one flat-topped grey stone block with green moss and small ferns, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-cliffs-stone_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-cliffs-stone_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-cliffs-shard": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054555849-o738",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92006,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, a small cluster of three sharp pale grey standing stones, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-cliffs-shard_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-cliffs-shard_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-marsh-reeds": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054602496-hz1m",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92007,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, one small clump of tall green reeds and brown cattails, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-marsh-reeds_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-marsh-reeds_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-marsh-rock": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054608838-pook",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92008,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, one low rounded stone covered in green moss, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-marsh-rock_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-marsh-rock_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-marsh-pool": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054615750-8nks",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92009,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, a small round murky green pond with lily pads, seen from directly above, top-down view, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-marsh-pool_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-marsh-pool_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-ravine-rubble": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054635272-k1ey",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92010,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, a small pile of broken grey rocks and pebbles, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-ravine-rubble_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-ravine-rubble_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GR2-ravine-pillar": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054644051-9cd6",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92011,
+  "prompt": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, one tall narrow cracked grey stone pillar with a little moss on top, full object visible with white space around it",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-ravine-pillar_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/GR2-ravine-pillar_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM2-mat_pelt": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054650153-u9qc",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92101,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single rolled silver-grey fur hide tied with a leather cord, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/ICONM2-mat_pelt_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/ICONM2-mat_pelt_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM2-mat_tusk": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054656631-985z",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92102,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single curved ivory tusk, one long horn-shaped tooth lying on its side, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/ICONM2-mat_tusk_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/ICONM2-mat_tusk_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM2-mat_hide": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054714891-4wef",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92103,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single folded brown leather hide with shaggy dark fur, tied with a cord, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/ICONM2-mat_hide_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/ICONM2-mat_hide_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM2-mat_venom": {
+  "batch": "batch2c_grounds_reroll",
+  "workflow": "1744820-20261220054724602-yqds",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 92104,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single round translucent green pouch filled with glowing green liquid, an alchemy ingredient, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2c_grounds_reroll/ICONM2-mat_venom_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2c_grounds_reroll/ICONM2-mat_venom_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM3-mat_tusk": {
+  "batch": "batch2d_icons_reroll",
+  "workflow": "1744820-20261220055227563-jrp4",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 93001,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single curved ivory fang lying diagonally, one long pointed tooth with an iron-grey root, alchemy material, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2d_icons_reroll/ICONM3-mat_tusk_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2d_icons_reroll/ICONM3-mat_tusk_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM3-mat_pelt": {
+  "batch": "batch2d_icons_reroll",
+  "workflow": "1744820-20261220055243331-9v53",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 93002,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single rolled-up bundle of silver-grey fur hide tied with two leather straps, a fur bedroll, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2d_icons_reroll/ICONM3-mat_pelt_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2d_icons_reroll/ICONM3-mat_pelt_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "ICONM3-mat_hide": {
+  "batch": "batch2d_icons_reroll",
+  "workflow": "1744820-20261220055252818-c07m",
+  "status": "succeeded",
+  "buzz": 2.0,
+  "seed": 93003,
+  "prompt": "hand-painted stylized game art, anime background painting style, soft painterly brushwork, muted natural colours, game item icon, a single rolled-up bundle of thick brown leather hide tied with rope, a leather bedroll, centered, isolated on a plain white background, soft painterly shading, no text",
+  "images": [
+   {
+    "path": "art/raw/batch2d_icons_reroll/ICONM3-mat_hide_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch2d_icons_reroll/ICONM3-mat_hide_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

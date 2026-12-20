@@ -15,6 +15,9 @@ var hero := false               # the protagonist
 var radius := 30.0
 var body_h := 150.0
 var level := 1.0
+var armor := 0.0              # M1a.1: flat damage reduction (iron-hide boar)
+var fly_h := 0.0              # flight height in screen px (thunder hawk): raises the hit centre
+var enraged := false
 var ghost := false              # summons draw translucent
 var life_t := -1.0              # summons expire
 
@@ -194,7 +197,7 @@ func disabled() -> bool:
 	return stun_t > 0.0 or freeze_t > 0.0
 
 func hit_center() -> Vector2:
-	return position + Vector2(0, -body_h * 0.42)
+	return position + Vector2(0, -body_h * 0.42 - fly_h)
 
 func busy() -> bool:
 	return state in ["cast", "ult", "dash", "hit", "stun", "dead"]
@@ -494,8 +497,8 @@ func _view() -> void:
 	match state:
 		"ult": v = "ultimate"
 		"ward": v = "cast"
-	if kind in ["beast", "swarm", "summon"] and state == "cast" and _cast_id == "pounce":
-		v = "pounce"
+	if state == "cast" and _cast_id != "" and kind in ["beast", "swarm", "summon", "boss"]:
+		v = "cast:" + _cast_id   # beast rigs pick their own pose per technique
 	rig.pose(v, clock, state_t, 0.3 if state == "ward" else k)
 	rig.flash(flash_t / 0.12 if flash_t > 0.0 else 0.0)
 	var a := 0.5 if iframes > 0.0 else (0.68 if ghost else 1.0)
@@ -675,6 +678,8 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 	var breach := armor_break_t > 0.0
 	if breach:
 		amount *= 1.2
+	elif armor > 0.0:
+		amount *= 1.0 - armor
 	if fx.get("vs_disabled", 0.0) > 0.0 and disabled():
 		amount *= 1.0 + fx.vs_disabled
 	if shield > 0.0:
@@ -686,6 +691,13 @@ func take_hit(amount: float, from: Vector2, knock: float, fx: Dictionary, src) -
 	hp -= amount
 	stats.taken += amount
 	flash_t = 0.12
+	if has_meta("enrage") and not enraged and hp > 0.0 and hp < max_hp * 0.3:
+		# stone-arm ape: below 30% it rages (faster, harder-hitting, reddened)
+		enraged = true
+		speed *= 1.4
+		power *= 1.3
+		rig.tint = Color(1.3, 0.62, 0.55)
+		world.message.emit("%s flies into a rage!" % fname, Color(1, 0.5, 0.4))
 	if team == 0:
 		add_charge(amount * 0.35)
 	if fx.has("burn"):
