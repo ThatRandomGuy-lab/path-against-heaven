@@ -1,0 +1,65 @@
+# Path Against Heaven: rules for every agent
+
+All agents working in this repo (the OpenCode `pah-orchestrator` and `pah-executor`, and Claude Code) follow this file. Role-specific rules are in `.opencode/agents/`.
+
+## The game
+- **What it is:** an 18+ top-down xianxia action RPG with a cultivation life loop, built in **Godot 4.8** (GDScript) for PC.
+- **Where things stand:** the status lives in `ROADMAP.md` (plan, phases, backlog) and `PROGRESS.md` (status, decisions log, Buzz spend, forbidden list). The latest build report is the newest `DESIGN/M*-report.md`.
+- **Design docs:** `DESIGN/NN-*.md`, numbered. A feature is built only after its design doc is approved by the user.
+
+| Path | Contents |
+|---|---|
+| `project/` | The Godot project: `scripts/core` (rules), `scripts/combat`, `scripts/ui`, `scenes/`, `tests/`, `ink/` (story events), `art/` (game-ready art) |
+| `tools/` | Python/Node helpers: art generator, icon cutters, Ink compiler, test runner |
+| `art/` | Art pipeline: `batches/` (generation jobs), `manifest.json` (every generated image, its batch and Buzz), `style_lock.json`. `art/raw/` is not in git. |
+| `DESIGN/` | Design docs, build reports, screenshots |
+| `builds/` | Exported builds (not in git) |
+
+## Commands (run from the repo root unless noted)
+| What | Command |
+|---|---|
+| All tests (must pass before any task is "done") | `bash tools/run_tests.sh` |
+| One test suite | `cd project && godot --headless -s res://tests/test_<name>.gd` (look for `RESULT OK`) |
+| Re-import (after a new `class_name` or new art) | `cd project && godot --headless --import` |
+| Compile-check one script | `cd project && godot --headless --check-only -s <path.gd>` (no `SCRIPT ERROR` = OK) |
+| Screenshots | `cd project && SHOT_TAG=x SHOT_SIZE=1920x1080 godot --rendering-driver opengl3 -s res://tests/render_<name>.gd` (on Linux servers wrap it in `xvfb-run -a`) |
+| Compile Ink events | `node tools/inkc/ink_build.js` |
+| Art cost estimate (free) | `python3 tools/civitai_gen.py dry <batch>` |
+| Generate art (**costs Buzz**) | `python3 tools/civitai_gen.py run <batch>`. Needs the user's approval. |
+| Export builds | `cd project && godot --headless --export-release "Windows"` (or `"Linux"`); needs Godot export templates |
+
+On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is missing, and screenshots land in `%APPDATA%\Godot\app_userdata\Path Against Heaven\`.
+
+## GDScript pitfalls that have bitten this project
+- `:=` cannot infer a type from a Variant expression (dictionary values, `get()`, untyped arrays). Write the type: `var x: float = d.hp`.
+- A test function cannot declare the same variable name twice. Prefix new test blocks' variables (`f_`, `g_`…).
+- A texture loaded inside `_draw()` with no member keeping it alive is freed and draws as a white square. Keep it in a member.
+- After adding a `class_name` script or new art, run `godot --headless --import`, or other scripts will not find it.
+- Text sizes go through `Ui.fs(size)` (the user's text-size setting). Full-window backgrounds use `Ui.fill()`; centred panels use `Ui.fit_stage()`.
+- Text on parchment uses dark ink. Never use pale text on light panels.
+- Saves are versioned (`scripts/core/save_system.gd`). A data-model change needs a migration in `from_dict`, or an explicit "new game required" decision.
+
+## Content rules (hard; the user cannot override them)
+- Every character in romantic or sexual content is clearly an adult (18+). No minors, no loli/shota, nothing depicted or implied under 18, no ageplay.
+- No incest. No bestiality.
+- The protagonist starts at 15–16: no romance, flirting, sexual content or dual cultivation until 18. Both participants must be 18+, **enforced by an age check in code**.
+- Non-consensual or coercive content only on optional dark paths, behind an off-by-default toggle.
+- Sex scenes stay sensual (fade at the peak) until the user switches the project to explicit.
+- If a request crosses these lines, refuse only that element and offer the closest adult, consensual alternative.
+
+## Secrets and spending
+- **Civitai API key:** it lives only in the `CIVITAI_API_KEY` environment variable on the user's PC, or is injected by the cloud proxy in Claude Code. Never write it into a file, a commit, a message or a command line, and never print it.
+- **Buzz:** the art budget is 20,000 Buzz in total.
+  - Every batch has a `buzz_cap`.
+  - Run `dry` first and get the user's OK for the cost.
+  - Log the spend in `PROGRESS.md`.
+
+## Git
+- Never commit `builds/`, `project/.godot/`, `art/raw/` or anything with a secret.
+- The orchestrator commits after its final review. The executor does not commit or push.
+- `git pull` before starting work and `git push` after a reviewed milestone: the user also works on this repo from a Claude Code cloud session.
+- Commit messages: imperative summary line, then what changed and why.
+
+## Writing for the user
+- Plain English, short sentences. Tables and lists for anything with three or more parts.
+- End every substantial piece of work with **done / next steps**.

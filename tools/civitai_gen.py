@@ -7,9 +7,14 @@
 
 Batches live in art/batches/<batch>.json, style in art/style_lock.json,
 tag blocks ({KEY}) in art/CHARACTER_SHEETS.md. Spend is logged to art/BUZZ_LOG.md.
-The API key is injected by the session's network proxy; it is never stored here.
+Auth: in the Claude Code cloud session the network proxy injects the API key. On your own PC, set the
+environment variable CIVITAI_API_KEY instead (never write the key into any file in this repo).
 """
-import fcntl, json, os, random, re, subprocess, sys, time
+import json, os, random, re, subprocess, sys, tempfile, time
+try:
+    import fcntl   # Linux / macOS
+except ImportError:   # Windows: no fcntl; runs are not parallel there, so the manifest lock is a no-op
+    fcntl = None
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ART = os.path.join(ROOT, "art")
@@ -45,14 +50,24 @@ def build_prompt(job, blocks):
     return prefix + p, neg
 
 
+def _auth_header_file():
+    """The Authorization header in a private temp file (curl -H @file), so a real key never appears on a
+    command line or in tool logs. Without CIVITAI_API_KEY the cloud proxy replaces the placeholder."""
+    key = os.environ.get("CIVITAI_API_KEY", "").strip() or "proxy-injected"
+    fd, path = tempfile.mkstemp(suffix=".hdr")
+    with os.fdopen(fd, "w") as f:
+        f.write("Authorization: Bearer %s\n" % key)
+    return path
+
+
 def call(method, url, body=None):
+    hdr = _auth_header_file()
     cmd = ["curl", "-sS", "-m", "180", "-X", method, url,
-           "-H", "Authorization: Bearer proxy-injected", "-H", "Content-Type: application/json"]
+           "-H", "@" + hdr, "-H", "Content-Type: application/json"]
     tmp = None
     if body is not None:
         data = json.dumps(body)
         if len(data) > 100000:   # big bodies (paint-over images) go through a file, not argv
-            import tempfile
             fd, tmp = tempfile.mkstemp(suffix=".json")
             with os.fdopen(fd, "w") as f:
                 f.write(data)
@@ -60,6 +75,7 @@ def call(method, url, body=None):
         else:
             cmd += ["--data-binary", data]
     r = subprocess.run(cmd, capture_output=True, text=True)
+    os.remove(hdr)
     if tmp:
         os.remove(tmp)
     try:
@@ -91,13 +107,15 @@ def body(job, prompt, neg):
 def save_manifest(man, keys):
     """Merge this run's entries into the manifest on disk under a lock (parallel batches are safe)."""
     with open(MANIFEST + ".lock", "w") as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX)
+        if fcntl:
+            fcntl.flock(lk, fcntl.LOCK_EX)
         disk = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
         for k in keys:
             if k in man:
                 disk[k] = man[k]
         json.dump(disk, open(MANIFEST, "w"), indent=1)
-        fcntl.flock(lk, fcntl.LOCK_UN)
+        if fcntl:
+            fcntl.flock(lk, fcntl.LOCK_UN)
 
 
 def cost_of(r):
