@@ -11,6 +11,7 @@ const PRESETS := {
 }
 const CONDITIONS := ["always", "hp_below", "qi_above", "enemy_close", "enemy_far", "bullets_near"]
 const ACTIONS := ["divine", "t0", "t1", "t2", "mystic", "dodge", "ward", "retreat", "basic", "item0"]
+const HEAL_ITEMS := ["pill_vitality"]   # M1b.2c: quick items that restore HP (actor._use_item)
 
 var me: Actor
 var mode := "enemy"             # enemy | companion | swarm | summon | player
@@ -146,9 +147,11 @@ func think(dt: float) -> void:
 					_ward_t = 0.35
 					me.ward_held = true
 					return
-	# 3. items (auto-battle): pill when low
-	if mode == "player" and me.hp < me.max_hp * 0.3 and me.items.size() > 0 and me.items[0].count > 0 and me.heal_left <= 0.0:
-		me.want_item = 0
+	# 3. items (auto-battle): pill when low — M1b.2c: first slot holding a usable healing item, not slot 0
+	if mode == "player" and me.hp < me.max_hp * 0.3:
+		var heal_slot := _heal_slot()
+		if heal_slot >= 0:
+			me.want_item = heal_slot
 	# 4. techniques
 	if me.want_enemy_tech != "":
 		pass
@@ -312,6 +315,17 @@ func _threat_dir() -> Vector2:
 			dir = side if side.dot(to_me) > 0.0 else -side
 	return dir
 
+## M1b.2c: first quick-item slot with a healing item still in stock and not on cooldown (neither a pill's
+## heal-over-time nor the item cooldown running). -1 when none is usable.
+func _heal_slot() -> int:
+	if me.heal_left > 0.0 or me.item_cd > 0.0:
+		return -1
+	for i in me.items.size():
+		var it: Dictionary = me.items[i]
+		if int(it.get("count", 0)) > 0 and String(it.get("id", "")) in HEAL_ITEMS:
+			return i
+	return -1
+
 func _cond(g: Dictionary, dist: float) -> bool:
 	match g.cond:
 		"always": return true
@@ -345,10 +359,10 @@ func _act(action: String, to: Vector2) -> bool:
 			me.want_basic = true
 			return false
 		"item0":
-			if me.items.size() > 0 and me.items[0].count > 0 and me.heal_left <= 0.0 and me.item_cd <= 0.0:
-				me.want_item = 0
-				return false   # keep acting this frame
-			return false
+			var heal_slot := _heal_slot()
+			if heal_slot >= 0:
+				me.want_item = heal_slot
+			return false   # keep acting this frame
 	var id := me.slot_tech(action)
 	if id != "" and me.tech_ready(id):
 		_press(action)

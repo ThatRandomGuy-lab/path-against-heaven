@@ -1,8 +1,11 @@
 extends Control
-## M0d menu: dropdowns for every option (no click-cycling), window controls, then Start.
+## M0d menu: dropdowns for every option (no click-cycling), then Start. M1b.2c: Settings opens the shared
+## Settings panel (window mode lives only there), plus Quit; the build name comes from BUILD_NAME.
 
+const BUILD_NAME := "M1b.2c"
 var opts := {"mode": "map", "element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"}
 var out: Label
+var settings: SettingsPanel
 const ELEMS := ["fire", "water", "lightning", "metal", "wood", "earth", "ice", "wind", "blood", "none"]
 const FORMS := ["sword", "saber", "spear", "fist", "palm", "finger", "spell"]
 const MODES := [["map", "Hunt: Baishou Forest (Silvermane Wolf King)"], ["duel_rival", "Duel: Rival Disciple"],
@@ -41,7 +44,7 @@ func _ready() -> void:
 	title.add_theme_constant_override("outline_size", 14)
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = "M1b.1 · greybox build"
+	sub.text = "%s · greybox build" % BUILD_NAME
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", Ui.fs(24))
 	sub.add_theme_color_override("font_color", Color(0.95, 0.9, 0.8))
@@ -112,7 +115,25 @@ func _ready() -> void:
 	bench.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bench.pressed.connect(_bench)
 	sand_box.add_child(bench)
-	box.add_child(Ui.window_row(get_tree()))
+	# M1b.2c (DESIGN/15 §4): Settings + Quit row; the Display dropdown is gone from the title (it lives in Settings)
+	var sys_row := HBoxContainer.new()
+	sys_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	sys_row.add_theme_constant_override("separation", 12)
+	box.add_child(sys_row)
+	var set_b := Button.new()
+	set_b.text = "Settings"
+	set_b.custom_minimum_size = Vector2(200, 54)
+	set_b.add_theme_font_size_override("font_size", Ui.fs(22))
+	set_b.focus_mode = Control.FOCUS_NONE
+	set_b.pressed.connect(_open_settings)
+	sys_row.add_child(set_b)
+	var quit_b := Button.new()
+	quit_b.text = "Quit game"
+	quit_b.custom_minimum_size = Vector2(160, 54)
+	quit_b.add_theme_font_size_override("font_size", Ui.fs(22))
+	quit_b.focus_mode = Control.FOCUS_NONE
+	quit_b.pressed.connect(func(): get_tree().quit())
+	sys_row.add_child(quit_b)
 	out = Label.new()
 	out.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	out.add_theme_font_size_override("font_size", Ui.fs(24))
@@ -127,8 +148,13 @@ func _ready() -> void:
 	box.add_child(help)
 	GameSettings.load_once()
 	Ui.fit_stage(self)
+	settings = SettingsPanel.new()
+	add_child(settings)
 	if not GameSettings.adult_asked:
 		_adult_prompt()
+
+func _open_settings() -> void:
+	settings.open()
 
 ## M1b: asked once on first launch (Phase 7 §8). Adult content stays off unless the player opts in.
 func _adult_prompt() -> void:

@@ -1,0 +1,214 @@
+# M1b.2c: free creation, faster Qi Condensation, auto-battle fixes + world content (✅ approved 2026-12-21, proposed fill-ins included)
+
+Source: your 2b playtest (6 notes, 2026-12-21) and the 2c plan in `DESIGN/13-m1b2-identity-world.md` §8.
+Delivery: **one combined build (you)**, playtested at the end. Saves: **new game required (you)**, save v6.
+Marks: **(you)** = your answer · *proposed* = my fill-in, change anything you like.
+
+---
+
+## 1. Your 6 notes → what changes
+
+| # | Your note | Answer |
+|---|---|---|
+| 1 | Left column on the creation screen is covered by the Origin column | Creation becomes **step pages (you)**; nothing overlaps at any width (§2.4) |
+| 2 | Scrap origins, give the player freedom | **Free build + pick a start (you)** (§2) |
+| 3 | Settings in the main menu, remove Display | **Settings button on the title (you)**; **window mode lives only inside Settings (you)** (§4) |
+| 4 | Qi Condensation should take 20–30 minutes | **Faster base cultivation (you)**; targets per realm in §3 |
+| 5 | Auto-battle should avoid tribulation lightning | **Dodge every telegraphed hit, dash when walking out is too slow (you)**; **warning circles darker and element-coloured (you)** (§5) |
+| 6 | Items 1–5 don't work in auto-battle | **Keys always work; auto keeps fighting (you)** (§5) |
+
+---
+
+## 2. Free creation: starts instead of origins
+
+### 2.1 What a start is
+A start decides **where your story begins**, not how strong you are.
+
+| Start (you: 4) | Place and cave | Sect | Kit *proposed* | Story cast |
+|---|---|---|---|---|
+| **Qingxu servant** | Qinghe, servant hut | Qingxu (servant: chores board, no store until promoted) | 20 stones | Qingxu cast (DESIGN/04) |
+| **Xuanji outer disciple** | Yunmu, disciple cave | Xuanji (store, mission board) | 120 stones | Xuanji cast |
+| **Xuesha disciple** | Xuezhao, Xuesha cave | Xuesha (store, mission board, Blood Pens) | 60 stones + **Blood Devouring Sutra** | Xuesha cast |
+| **Wanderer** | Qinghe outskirts, a rented hut (qi 1.0) *proposed* | none; can join a sect through the **sect-entrance trial** event (§6) | 40 stones *proposed* | none at first; takes the cast of the sect it joins *proposed* |
+
+- Root, talent and attribute odds **no longer depend on the start (you)**. The old per-origin odds (genius ×6 mutations, the genius rare guarantee, demonic ×3 demonic talents) are removed.
+- The protagonist still starts at **15–16 years old** in every start. The 18+ age checks are unchanged.
+- The demonic path stays open to every start, as in 2b. The Xuesha start just begins with the Sutra.
+
+### 2.2 The black seed: everyone carries it (you)
+- The seed's boost is **stronger the weaker your root (you)**.
+- *Proposed* scale of the seed's growth: pseudo five/four elements ×1.0 · triple ×0.6 · dual ×0.35 · Heavenly single or mutated ×0.15.
+- Plot impact: today the seed belongs only to the talentless mortal. From now on **every** protagonist is the seed's host, so the plot's reveals (Heaven is a parasite, the Envoy) apply to every start. I'll annotate `DESIGN/04` and `DESIGN/05`; no story text needs rewriting yet.
+
+### 2.3 Fate roll or Choice with 12 points (you)
+- **Fate:** roll as today, with separate rerolls (root 3, physique and bone 2, eye 1). It's free, because luck pays for it.
+- **Choice:** spend a **12-point budget (you)**. *Proposed* costs:
+
+| Pick | Cost |
+|---|---|
+| Root: pseudo five · pseudo four · triple · dual · Heavenly single | 0 · 1 · 3 · 5 · 7 |
+| Mutated root (fusion) | +2 on top of its tier; Heaven-born and Chaos are **Fate-only** |
+| Physique: none · minor · rare · legendary | 0 · 2 · 4 · 6 |
+| Bone: none · minor · rare · legendary | 0 · 1 · 2 · 4 |
+| Eye: none · minor · rare · legendary | 0 · 2 · 3 · 5 |
+| A cursed physique (instead of a normal one) | **gives back 3** |
+
+- Examples: Heavenly root + minor physique + bone + eye = 7+2+1+2 = 12 ✓. Dual root + rare physique + rare eye = 5+4+3 = 12 ✓. Heavenly root + legendary physique = 13 ✗.
+- **Attributes: still rolled, and each unspent point = +3 attribute points you place yourself (you).** An attribute can't go above 25 at birth *proposed*.
+
+### 2.4 Creation as step pages (you)
+1. **Name and gender**
+2. **Start**: 4 painted cards with a short text
+3. **Root**: Fate (the root-testing ceremony) or Choice
+4. **Talents and attributes**: tablets or the point shop, then attribute placing
+5. **Difficulty, death mode, save slot**, plus a summary of the whole build
+
+- Next and Back buttons are always visible, and the summary page shows everything before you begin.
+- Every page uses `Ui.fit_stage()` and `Ui.fs()`, and is checked by screenshots at 1920×1080 and 2520×1080.
+
+---
+
+## 3. Pace: Qi Condensation in 20–30 minutes (you)
+
+| Realm | Target real play time (you) |
+|---|---|
+| Qi Condensation (start → Foundation) | **~25 min** (bot median 20–30, every start and root tier) |
+| Foundation Establishment | ~30 min (target for when it becomes playable) |
+| Core Formation | ~35 min |
+| Nascent Soul | ~40 min |
+
+- **The lever (you): faster base cultivation only.** That means more qi per day of seclusion, passive and road cultivation. The time-lapse speed, the layer count, the Foundation gate (QC10) and the hunts stay as they are.
+- Side effect: Foundation comes at a younger in-game age (today the medians are 24.8 / 29.8 / 55.7). The balance bot's age targets move with it. Lifespans stay classic (QC 120).
+- *Proposed* bot targets: median 20–30 min per QC life for each start; a trash-root life with the seed must stay within 35 min; Heavenly root not below 15 min.
+
+---
+
+## 4. Title screen (you)
+- A new **Settings** button opens the same Settings panel as the pause menu.
+- The **Display** dropdown is removed from the title; window mode is only in Settings.
+- *Proposed:* the stale "M1b.1 · greybox build" line reads the build name from one constant ("M1b.2c").
+- *Proposed:* Combat sandbox stays where it is (you didn't pick hiding it).
+
+---
+
+## 5. Combat: auto-battle and warning circles
+- **Auto dodges every telegraphed hit (you):** tribulation bolts, boss slams, ape boulders, hawk dives, poison puddles. When the warning is shorter than the walk out, it uses **Space (dash) (you)**.
+- **Warning circles (you): element-coloured but darker.** Each has a solid rim and fills in as the strike nears: lightning in deep violet, poison in dark green, earth and boulders in dark umber, fire in dark red. *Proposed:* a fill of about 45% opacity with a fully opaque rim, so it reads on pale ink-wash ground.
+- **Keys 1–5 always work (you).** Pressing one uses the item without switching auto off. Auto still drinks a pill when HP is low.
+
+---
+
+## 6. World content (2c, already approved in DESIGN/13 §8, adjusted for starts)
+- **3 ruins:** an event chain each, with 1–3 guardian fights, stat-gated rooms and a treasure.
+  - **Old Shrine** (Qinghe)
+  - a **collapsed cave abode** (Yunmu), which can become your cave
+  - the **Blood Altar** (Xuezhao)
+- **Sect mission boards:** hunt, gather, deliver and escort, with journal deadlines; they pay contribution points for the sect store.
+  - The Qingxu servant gets chores and can be promoted to outer disciple, which opens the store.
+- **Wanbao bounty board:** the Red-Silk Thief, Bone-Digger Hu (who carries a stolen physique) and **you**, once your infamy is high enough.
+- **Xuesha raids** world event: more Qinghe ambushes, villages to defend, and captives and dark goods at Puppet Village.
+- **New, because of free starts:** a **sect-entrance trial** event chain for Wanderers, one per sect (Qingxu, Xuanji, Xuesha); a test fight and a stat-gated interview *proposed*.
+- **The talent event functions deferred from 2b:**
+  - Tyrant intimidation
+  - Truth Eye
+  - Heaven Eye hints
+  - Fiend Eye options
+  - Dragon Bone (beast kings yield)
+  - Ethereal scouting
+- **Retrofit:** every existing event that checks `origin` now checks the start or the sect; events also get stat-gated options.
+- **Ink text:** about 18 new events (16 planned plus the entrance trials), written by me (the lead), within the content rules. No adult content is planned in this build.
+
+---
+
+## 7. Art (you: up to the 877 Buzz left in M1b.2's 2,500 cap)
+
+| Item | Buzz *proposed* |
+|---|---|
+| 3 ruin backdrops | ~15 |
+| ~16 event illustrations (ruins, boards, bounties, raids, trial) | ~70 |
+| 4 start cards for creation page 2 (WAI; the gender-neutral scene, not the hero) | ~20 |
+| Wanderer hut backdrop, 2 board backdrops (sect board, bounty board) | ~15 |
+| 2 bounty-target portraits (Red-Silk Thief, Bone-Digger Hu) | ~10 |
+| Rerolls (about 2× on illustrations) | ~130 |
+| **Planned** | **~260** |
+
+- The rest (up to 877) is reserve. I'll only use it if a batch keeps failing, or for a richer pass you OK separately.
+- Every batch gets a `dry` cost estimate first and your OK before it runs.
+
+---
+
+## 8. Tasks and build order
+
+| # | Task | Size |
+|---|---|---|
+| **Stage 1: your notes** | | |
+| 1.1 | Keys 1–5 work in auto-battle | S |
+| 1.2 | Darker element-coloured warning circles with a rim and fill | S |
+| 1.3 | Auto-battle dodges all telegraphs, and dashes when needed | M |
+| 1.4 | Title: Settings button, Display only in Settings, build-name constant | S |
+| 1.5 | Data: origins → starts, wanderer start and hut, the seed for everyone (scaled), save v6 + notice | M |
+| 1.6 | Choice point shop (12 points) and placing leftover points as attributes; Fate rerolls kept | M |
+| 1.7 | Creation step pages (5 pages, start cards, summary) | L |
+| 1.8 | Pace: faster base cultivation; balance bot to 20–30 min per QC life for each start and tier | M |
+| **Stage 2: world content** | | |
+| 2.1 | `origin` → start/sect retrofit across the director, events and stores | M |
+| 2.2 | 3 ruin chains, guardian fights, stat-gated rooms | L |
+| 2.3 | Sect mission boards, contribution points, servant promotion | M |
+| 2.4 | Wanbao bounty board (2 + you) | S |
+| 2.5 | Xuesha raids world event | M |
+| 2.6 | Sect-entrance trials (wanderer) | M |
+| 2.7 | Talent event functions (the 6 deferred) + stat-gated options | M |
+| 2.8 | Ink: ~18 events (I write them; the executor wires and lints them) | L |
+| 2.9 | Art (≤ 877 Buzz, dry run first) | M |
+| 2.10 | Balance, tests, render checks at 1920×1080 and 2520×1080, builds, report | M |
+
+Order: 1.1 → 1.2 → 1.3 → 1.4 → 1.5 → 1.6 → 1.7 → 1.8 → 2.1 → 2.2–2.7 → 2.8 alongside → 2.9 → 2.10. Each task is reviewed by me before the next starts.
+
+---
+
+## 9. Acceptance
+- Creation: no text clipped or overlapped on any page at 1920×1080 or 2520×1080. All 4 starts can be started. Choice blocks anything over 12 points. Leftover points become attributes (max 25).
+- Every new life carries the seed, scaled by root tier (unit test).
+- Old v5 saves show the new-game notice, and the files aren't deleted.
+- Balance bot: median QC life is 20–30 min for every start; trash root ≤ 35 min; Heavenly root ≥ 15 min.
+- Auto-battle tribulation test: over 20 seeded tribulations, auto takes at least 70% fewer lightning hits than today *proposed*.
+- Keys 1–5 use an item while auto is on, and auto stays on (test).
+- The title has Settings and no Display dropdown, and the label reads M1b.2c.
+- 2c: every ruin, board, bounty, raid and trial is playable from start to finish. Ink lints clean. The 18+ guard and age checks pass.
+- `bash tools/run_tests.sh` passes. Buzz is logged in `PROGRESS.md` and `art/manifest.json`.
+
+## 10. Risks
+- **Scope:** one combined build is bigger than 2a or 2b. I keep the tasks small and review each one, so a broken step can't hide until the end.
+- **Plot:** a universal seed and a start with no sect touch `DESIGN/04` and `05`. I'll annotate them, and real story changes go to you first.
+- **Balance:** removing per-origin odds and speeding up cultivation both move every pacing number. The bot runs after 1.5, 1.6 and 1.8.
+- **Wanderer:** there's no sect cast until a trial is passed, so early wanderer lives have fewer story events. The entrance trial fills that gap.
+- **Writing:** ~18 Ink events is about 2–3 writing sessions for me.
+
+## Executor review (2026-12-21, stage 1) and answers
+
+Verdict: agree with changes. Measured: today's bot runs 24.8 y / 43 min (genius), 29.8 / 67 (demonic), 55.7 / 58 (mortal). With origins removed, a QC life at today's gain is 82–98 min. Tribulation baseline (20 seeds, auto on): **705 lightning hits**.
+
+| # | Point | Answer |
+|---|---|---|
+| 1 | "Faster cultivation only" can't bring Qingxu/Wanderer under ~31 min: they must hunt ~6× for the 480-stone market Foundation Pill; the bot also wastes time (secludes at the peak, buys useless qi pills) | **Accepted.** The bot policy is fixed inside 1.8. **(you) The market Foundation Pill drops from 480 to ~300 stones** (sect stores unchanged). |
+| 2 | Rolled single roots have purity 5–100, so a low-purity Heavenly root with a ×0.15 seed is the slowest | **Accepted.** **(you) Purity by element count:** single 80–100, dual 40–90, triple 20–80, four or five as today. Bot check: the tier-1 median is no slower than the average. |
+| 3 | Seed growth is additive (+0.15 / +0.04 / +1.0), so strong roots gain proportionally more and the order flips | **Accepted.** Growth becomes **proportional** (×factor per insight, minor breakthrough and Foundation; cap 4.0), so a weaker root keeps the bigger boost. Tested at QC15 and at Foundation. |
+| 4 | Removing `origin` in 1.5 breaks the Ink and director conditions until 2.1 | **Accepted.** The 4 Ink condition edits, the Ink var `start`/`sect` and the director's COND_NAMES move into **1.5**; no `origin` alias is kept. 2.1 is content only. |
+| 5 | The Choice spec has gaps: purity of a chosen root, the fusion cost basis, `annihilation_eye` is implant-only | **Accepted**, *proposed*: a chosen root gets a fixed purity at the top of its band (single 90, dual 75, triple 60, four 45, five 35); fusion = **parents' tier + 2**, one fusion only; pools exclude `implant_only`, `forged` and `mastered`. Leftover points can go to **any** attribute, Fortune included (cap 25). The costs live in pure helpers, tested for every talent id. |
+| 6 | Only `strike()` targets are true telegraphs; boulders are projectiles, and dives, charges and lunges are fast body attacks; a strike stays live for `delay + life` | **Accepted, split:** **1.3a** dodges telegraphed strikes and ground hazards (clears `delay + life` and the hit radius + own radius; per-frame, no RNG); **1.3b** dodges fast projectiles (boulders) and lunging beasts (dive, charge, lunge). Same scope as the design, in two verifiable steps. |
+| 7 | A working dodge breaks `test_life.gd:126` (it asserts damage was taken during the waves) | **Accepted.** That test counts spawned bolts instead; the new tribulation test uses the 705-hit baseline (pass ≤ 211). |
+| 8 | "The same Settings as the pause menu" is wrong: the pause menu is a battle menu without text size | **Accepted.** The title already uses the shared `SettingsPanel` (1.4). In **1.4b**, the cave and the pause menu switch to it. |
+| 9 | The creation overlap's root cause: the Save-slot dropdown's longest item forces a 748 px panel | **Accepted** into 1.7 (no fit-to-longest, truncated items, container pages); also checked at text size 140%. |
+| R | Wanderer hut: a "rent" cave with no end date expires on day 0, and shattering needs `own` | **Accepted.** New location `qinghe_outskirts` (region Qinghe, roads to Qinghe City and Willow Ferry); the hut is an `own` cave with qi 1.0. |
+| R | Old origin attribute bonuses, hidden talents, creation "secret" lines | **(you) Removed.** Starts give no stats; talents are always shown; the secret lines leave the creation screen. |
+| R | A servant is in the Qingxu cast but isn't a disciple | **Accepted.** A `rank` field (none / servant / outer / inner) gates the store and the sect summons. The Elder Mo test (`elder_test`) opens for **any Xuanji member**, including a Wanderer who passed the trial *proposed*. |
+| R | A flat gain boost would also speed up Foundation, Core and Nascent Soul | **(you) The boost applies to QC only**; each later realm is tuned when it becomes playable. Foundation comes at about 20–23, and QC lasts 2–5 in-game years. |
+| R | Player strikes use `strike()` too | **Accepted.** The darker warning palette is for hostile strikes; auto-dodge only reads hostile ones. |
+| R | Auto's pill rule only used slot 0 | **Done in 1.1** (the first slot holding a healing item). |
+| R | The balance-bot runtime with 4 starts × tiers | **Accepted.** The bot stays under about 60 s, split into a second suite if needed. |
+
+### Build log
+| Task | Result |
+|---|---|
+| 1.1 Keys 1–5 in auto | ✅ approved: `request_item()` queue, applied after the brain thinks; auto pill = first healing slot; `test_auto_items.gd` (15 checks); all 15 suites pass |
+| 1.4 Title Settings | ✅ approved: shared `SettingsPanel` (18+, density, shake, text size, Display), title shows Settings + Quit, label from `BUILD_NAME`. Follow-up 1.4b: cave and pause menu onto the panel (also fixes the cave's text size never reaching 140%), themed render shots, the `ai_panel` "item0" label |

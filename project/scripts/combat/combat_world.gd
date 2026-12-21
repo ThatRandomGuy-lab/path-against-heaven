@@ -27,6 +27,7 @@ var hero: Actor
 var player: Actor                # currently controlled
 var player_brain: Brain2D        # brain of the controlled actor (used when auto-battle is on)
 var player_auto := false
+var _queued_item := -1           # M1b.2c: quick-item slot pressed (keys 1-5 / request_item), applied in step()
 var party: Array[Actor] = []
 var actors: Array[Actor] = []
 var brains := {}                 # Actor -> Brain2D (every non-hero actor, plus the hero)
@@ -933,8 +934,17 @@ func step(dt: float) -> void:
 		if a == player and not player_auto:
 			continue
 		brains[a].think(dt)
+	# M1b.2c: a queued quick item (keys 1-5 / request_item) is applied after the brain thinks, auto-battle
+	# or manual, so the controlled actor's _intents uses it this frame; auto stays on.
+	var applied_item := -1
+	if _queued_item >= 0 and player:
+		applied_item = _queued_item
+		player.want_item = applied_item
+	_queued_item = -1
 	for a in actors:
 		a.step(dt)
+	if applied_item >= 0 and is_instance_valid(player) and player.want_item == applied_item:
+		player.want_item = -1
 	_check_situational()
 	_step_domains(dt)
 	_step_emitters(dt)
@@ -1017,6 +1027,10 @@ func _read_input(dt: float) -> void:
 	else:
 		flee_t = 0.0
 		fleeing = false
+	# M1b.2c (user note 6): quick items 1-5 always work, auto-battle or not; step() applies the queue
+	for i in 5:
+		if Input.is_action_just_pressed("item%d" % (i + 1)):
+			request_item(i)
 	if player_auto:
 		return
 	var p := player
@@ -1037,9 +1051,12 @@ func _read_input(dt: float) -> void:
 	p.ward_held = Input.is_action_pressed("ward")
 	p.want_swap = Input.is_action_just_pressed("swap")
 	p.want_item = -1
-	for i in 5:
-		if Input.is_action_just_pressed("item%d" % (i + 1)):
-			p.want_item = i
+
+## M1b.2c: queue quick-item slot i (keys 1-5 are slots 0-4) for the controlled character. Works in
+## auto-battle and manual mode without turning auto off; step() hands it to the actor on the next frame.
+func request_item(i: int) -> void:
+	if i >= 0:
+		_queued_item = i
 
 func _autocast() -> void:
 	var p := player

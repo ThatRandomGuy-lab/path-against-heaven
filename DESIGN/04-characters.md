@@ -1,5 +1,7 @@
 # Phase 4: Characters (✅ approved 2026-12-19)
 
+> **Note (2026-12-21, `DESIGN/15`):** the 3 origin casts now belong to the matching **starts**: the Qingxu servant gets the mortal cast, the Xuanji disciple the genius cast, and the Xuesha disciple the demonic cast. A **Wanderer** has no cast until they pass a sect's entrance trial; after that, they take that sect's cast (*proposed*). Talents no longer depend on the start. The protagonist still starts at 15–16 in every start.
+
 ## Design principles
 1. **A living world.** Every action and event has consequences. **Everyone is simulated:** named and procedurally generated cultivators alike have goals, personalities, realms, lifespans, relationships and daily actions. They cultivate, travel, fight, ally, marry, betray, age and die, even off-screen. (System design and phone performance budget: Phase 6.)
 2. **NPC memory:** personal opinion of you per NPC (respect, fear, affection, hatred); reputation that spreads region by region over time; grudges and vendettas (masters, clans and lovers come for you, sometimes years later); mortals and weak cultivators age and die during your seclusions.

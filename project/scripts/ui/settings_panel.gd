@@ -1,0 +1,123 @@
+class_name SettingsPanel
+extends Control
+## M1b.2c (DESIGN/15 §4): the reusable Settings panel, opened over the title screen.
+## Same items, in the same order, as the cave's Settings: 18+ content (with its note), event density (with its
+## note), screen shake, text size, display mode (window mode lives only here, not on the title) and Close.
+## A centred parchment panel (Ui.parchment) with dark ink text, a full-window dim behind it, Close/Esc to hide.
+## Emits `closed` when hidden.
+
+signal closed
+
+const DENSITIES := ["calm", "normal", "eventful"]
+const TEXT_SIZES := [1.0, 1.2, 1.4]
+const NOTE_COL := Color(0.24, 0.18, 0.13)
+const PANEL_W := 1000.0
+const CONTENT_W := 920.0   # PANEL_W minus the parchment's 40 px side margins
+
+var _adult_b: Button
+var _density_b: Button
+var _shake_b: Button
+var _size_b: Button
+var _disp: OptionButton
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = false
+	var dim: ColorRect = Ui.fill(ColorRect.new())
+	dim.color = Color(0, 0, 0, 0.6)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(dim)
+	var centre := CenterContainer.new()
+	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(centre)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Ui.parchment())
+	panel.custom_minimum_size = Vector2(PANEL_W, 0)
+	centre.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	box.custom_minimum_size = Vector2(CONTENT_W, 0)
+	panel.add_child(box)
+	box.add_child(Ui.label("Settings", 34))
+	_adult_b = _btn(box, "", func():
+		GameSettings.adult = not GameSettings.adult
+		GameSettings.adult_asked = true
+		GameSettings.save()
+		_sync())
+	box.add_child(_note("Adult scenes involve adults only, with consent, and you can always decline. With 18+ off they are skipped."))
+	_density_b = _btn(box, "", func():
+		GameSettings.event_density = DENSITIES[(DENSITIES.find(GameSettings.event_density) + 1) % DENSITIES.size()]
+		GameSettings.save()
+		_sync())
+	box.add_child(_note("Calm ×0.6 · Normal ×1 · Eventful ×1.5 events."))
+	_shake_b = _btn(box, "", func():
+		GameSettings.screen_shake = not GameSettings.screen_shake
+		GameSettings.save()
+		_sync())
+	# M1b.2c: pick the nearest step by tolerance; find(snappedf(1.2, 0.1)) misses on float rounding and skipped 140%
+	_size_b = _btn(box, "", func():
+		var i: int = 0
+		for k in TEXT_SIZES.size():
+			if absf(float(TEXT_SIZES[k]) - GameSettings.text_scale) < 0.05:
+				i = k
+		var next: float = TEXT_SIZES[(i + 1) % TEXT_SIZES.size()]
+		GameSettings.text_scale = next
+		GameSettings.save()
+		UiTheme.rebuild(get_tree())
+		get_tree().reload_current_scene())
+	var drow := HBoxContainer.new()
+	drow.add_theme_constant_override("separation", 12)
+	drow.add_child(Ui.label("Display:", 22))
+	_disp = Ui.dropdown(Ui.DISPLAY_MODES, Ui.current_display_mode(), func(i): Ui.set_display_mode(i), 360)
+	drow.add_child(_disp)
+	box.add_child(drow)
+	_btn(box, "Close", close)
+	GameSettings.load_once()
+	_sync()
+
+## Show the panel (refreshes every control and the display dropdown first).
+func open() -> void:
+	GameSettings.load_once()
+	_sync()
+	visible = true
+
+## Hide the panel.
+func close() -> void:
+	if not visible:
+		return
+	visible = false
+	closed.emit()
+
+## Esc closes the panel (Close does too).
+func _unhandled_input(e: InputEvent) -> void:
+	if visible and e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_ESCAPE:
+		close()
+		get_viewport().set_input_as_handled()
+
+## Refresh every control from GameSettings (toggles update in place, like the pause menu).
+func _sync() -> void:
+	_adult_b.text = "18+ content: %s" % ("On" if GameSettings.adult else "Off")
+	_density_b.text = "Event density: %s" % GameSettings.event_density.capitalize()
+	_shake_b.text = "Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off")
+	_size_b.text = "Text size: %d%%" % roundi(GameSettings.text_scale * 100.0)
+	_disp.selected = Ui.current_display_mode()
+
+func _btn(parent: Node, t: String, cb: Callable) -> Button:
+	var b := Ui.button(t, cb)
+	b.toggle_mode = false
+	b.custom_minimum_size = Vector2(0, 58)
+	b.add_theme_font_size_override("font_size", Ui.fs(22))
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(b)
+	return b
+
+func _note(t: String) -> Label:
+	var l := Ui.label(t, 18, NOTE_COL)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(CONTENT_W, 0)
+	return l
