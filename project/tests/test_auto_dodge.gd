@@ -386,8 +386,9 @@ func _test_lanes() -> void:
 			# Exception: a lunge hits ~0.44 s after its wind-up starts (0.3 s cast + 0.14 s travel at 210 px),
 			# shorter than the hero's own 0.7 s ultimate lock (thunder: 0.5 s cast + 0.2 s); a hero already
 			# locked in its ultimate cannot move or dash, so those hits cannot be dodged. Every other lunge is dodged.
-			check(f_att == LANE_SEEDS * LANE_ATTACKS and f_hits - f_ult == 0 and f_hits <= f_base,
-				"fast lane lunge: %d hits (baseline %d) and 0 outside the hero's own ultimate lock (all %d land while locked in the 0.7 s ult, after the 0.3 s wind-up + 0.14 s travel)" % [f_hits, f_base, f_ult])
+			# M1b.2c (your answer): auto now holds its ultimate while a lunge could land during the 0.7 s lock
+			check(f_att == LANE_SEEDS * LANE_ATTACKS and f_hits == 0,
+				"fast lane lunge: %d hits (baseline %d; %d during the hero's ultimate): auto holds its ultimate while a lunge is due" % [f_hits, f_base, f_ult])
 
 ## One lunge wind-up (seed 601): the query returns a lane capsule with the lunge's hit width, the hero
 ## starts inside it and has moved out across the lane before the serpent releases (while it is still
@@ -515,6 +516,36 @@ func _test_lane_determinism() -> void:
 		check(a.attacks == b.attacks and a.hits == b.hits and a.ult_hits == b.ult_hits and is_equal_approx(float(a.x), float(b.x)) and is_equal_approx(float(a.y), float(b.y)),
 			"fast lane %s seed 503 twice: identical result (hits %d/%d, x %.2f/%.2f, y %.2f/%.2f)" % [tech, int(a.hits), int(b.hits), float(a.x), float(b.x), float(a.y), float(b.y)])
 
+## The hold must not starve the ultimate: in a real 60 s fight against two serpents (normal brains, hero with
+## huge HP and a full charge), auto still uses its ultimate, and never starts it while a lunge is due.
+func _test_ult_not_starved() -> void:
+	var w := CombatWorld.new()
+	root.add_child(w)
+	w.setup("encounter", {"headless": true, "seed": 77, "element": "fire", "form": "sword", "companions": 0, "realm": "fe",
+		"encounter": "hunters", "enemies": [["serpent", 2]], "band": [10, 10], "region": "qinghe"})
+	w.player_auto = true
+	w.hero.max_hp = 1e12
+	w.hero.hp = 1e12
+	for e in w.hostile_actors(0):
+		e.max_hp = 1e12
+		e.hp = 1e12
+	var ults := 0
+	var bad := 0
+	var prev := ""
+	for f in int(60.0 / DT):
+		w.hero.divine_charge = 100.0
+		w.step(DT)
+		var st: String = w.hero.state
+		if st == "ult" and prev != "ult":
+			ults += 1
+			for e in w.hostile_actors(0):
+				if e.state == "cast" and String(e._cast_id) == "lunge" and e.position.distance_to(w.hero.position) <= 380.0:
+					bad += 1
+		prev = st
+	w.queue_free()
+	check(ults >= 3, "the hold does not starve the ultimate: auto used it %d times in 60 s against two serpents" % ults)
+	check(bad == 0, "auto never started its ultimate during a nearby lunge wind-up (%d)" % bad)
+
 func _initialize() -> void:
 	_test_tribulation()
 	_test_slam()
@@ -526,5 +557,6 @@ func _initialize() -> void:
 	_test_lane_manual()
 	_test_enemy_brains()
 	_test_lane_determinism()
+	_test_ult_not_starved()
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

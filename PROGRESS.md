@@ -112,7 +112,7 @@
 - 2026-12-22: Continued M1b.2c in Claude Code from GitHub (OpenCode had paused 1.7/1.8 waiting for a change; you confirmed **no change, continue**). Your answers: auto **holds its ultimate while a lunge winds up**; tribulation auto-dodge **kept, judged at playtest**. 1.8 merged and finished (see DESIGN/15 build log).
 
 ## Open questions
-- None blocking. M1b.2c stage 1: 1.7 creation pages and the auto-ultimate hold remain.
+- None blocking. M1b.2c stage 1: only 1.7 creation pages remain.
 - Proposed in 2a, still to confirm at your next playtest: eyes get 1 Fate reroll; Choice mode allows minor talents only; Mortal difficulty cripples instead of killing on a cursed doom.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
@@ -256,4 +256,4 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | b.6 Art: 32 item icons, paper-doll figures, 6 event paintings (4 as dialog banners), 3 forged-talent icons, female hero portrait, 5 rerolls | ✅ | 160 Buzz; batches 6a–6f |
 | b.7 Tests (14 suites, 305 checks), balance, builds, report | ✅ | FE ages patient 24.8 / 29.8 / 55.7, rush 20.2 / 24.1 / 36.9 (max Superior); `builds/path-against-heaven-m1b2b-*`; `DESIGN/M1b2b-report.md` |
 | 2b playtest | ✅ | 6 notes → `DESIGN/15` |
-| 2c (combined, `DESIGN/15`): stage 1 your notes (1.1–1.8), stage 2 world content (2.1–2.10) | ⏳ building: 1.1–1.6 ✅, **1.8 ✅** (QC lives 23–27 min by start, 21–32 by root tier; Foundation Pill 300; Blood places ×1.12 for Sutra users); 1.7 creation pages next, then auto holds its ultimate during lunges (your answer), then stage 2 | build log in `DESIGN/15` |
+| 2c (combined, `DESIGN/15`): stage 1 your notes (1.1–1.8), stage 2 world content (2.1–2.10) | ⏳ building: 1.1–1.6 ✅, **1.8 ✅** (QC lives 23–27 min by start, 21–32 by root tier; Foundation Pill 300; Blood places ×1.12 for Sutra users); **auto holds its ultimate during lunges ✅** (lunge hits 9 → 0); 1.7 creation pages next, then stage 2 | build log in `DESIGN/15` |

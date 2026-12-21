@@ -689,9 +689,34 @@ func _act(action: String, to: Vector2) -> bool:
 		return true
 	return false
 
+## M1b.2c (your answer: hold the ultimate): the hero's ultimate locks it for ~0.7 s, longer than a serpent
+## lunge needs from wind-up to impact (~0.44 s). In auto-battle, do not start it while a hostile with a fast
+## lane attack (lunge / charge / dive / boulder) is within that attack's reach and could start it during the
+## lock (its cooldown ends within ULT_HOLD_WINDOW). Manual play is never held.
+const ULT_HOLD_TECHS := ["lunge", "charge", "dive", "boulder"]
+const ULT_HOLD_WINDOW := 0.9
+const ULT_HOLD_MARGIN := 120.0
+func _ult_threat() -> bool:
+	for e in me.world.hostile_actors(me.team):
+		if not e.alive() or e.disabled():
+			continue
+		for id in e.enemy_techs:
+			if not ULT_HOLD_TECHS.has(id):
+				continue
+			var d := Arts.tech(id)
+			var reach: float = float(d.get("range", 300.0)) + ULT_HOLD_MARGIN
+			if e.position.distance_to(me.position) <= reach and float(e.cds.get(id, 0.0)) <= ULT_HOLD_WINDOW:
+				return true
+			if e.state == "cast" and String(e._cast_id) == id and e.position.distance_to(me.position) <= reach:
+				return true   # already winding up
+	return false
+
 func _press(key: String) -> void:
 	match key:
-		"divine": me.want_divine = true
+		"divine":
+			if mode == "player" and _ult_threat():
+				return   # hold the ultimate: a lunge could land while it locks you
+			me.want_divine = true
 		"mystic": me.want_mystic = true
 		"t0": me.want_tech = 0
 		"t1": me.want_tech = 1
