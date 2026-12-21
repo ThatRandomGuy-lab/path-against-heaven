@@ -107,6 +107,7 @@
 
 - 2026-12-20: M1b.2a playtest (12 notes): bigger text (+20% + setting), expand to wide screens, dark ink on parchment, combat summary on Overview, centred "Continue", no duplicate window buttons, event foes scale with your realm, clean grounds, pity +25%; Foundation from QC10 (+6 quality per layer, grade caps 10–11 Standard / 12–13 Superior / 14–15 Perfect; accept faster, rushing costs quality); curse deadlines grow with realm; every root, physique, bone and eye gets unique functions in cultivation, world/events, combat and crafts. Design `DESIGN/14-m1b2a-playtest-talent-functions.md`, approved as one build (2b).
 - 2026-12-21: M1b.2b built (`DESIGN/M1b2b-report.md`): all 12 playtest fixes; Foundation from QC10 with grade caps; curse deadlines by realm; root functions (element switch, generating combos, clashes, resist/weak, place affinity) and a unique function per talent; 11-slot drag-and-drop paper doll with 7 artifacts on Z/C (second artifact slot at Foundation + DS 40); Spoils panel; demonic arts (Sutra, Graft Canon, Soul-Transfer Lamp) with devour, capture, plunder + graft, blood altar, Soul Lamp escape; karma / impurity / infamy; bounty hunters and bone diggers; body forging (9 stages, 4 baths, forged talents). Added a female hero portrait (was always male). Deviations: Medicine King [W] = pill price/strength until herbs exist; mastery functions wait for the arts phase; event functions in 2c. 14 suites / 305 checks pass; 160 Buzz.
+- 2026-12-21: Tooling. The project now lives in the private GitHub repo `ThatRandomGuy-lab/path-against-heaven` (branch `main`); pull before work, push after reviewed milestones. OpenCode setup for working on your PC (`OPENCODE-SETUP.md`, `AGENTS.md`, `.opencode/agents/`): `pah-orchestrator` (Opus 5.5 high) asks question rounds, writes DESIGN/ROADMAP/PROGRESS and Ink story text, does the final review and commits; `pah-executor` (DeepSeek V4.1 Flash max) does a read-only review pass with pushback on M/L tasks, then builds and reports; it cannot commit, push or edit the plan files, and paid art runs ask you first. `tools/civitai_gen.py` reads `CIVITAI_API_KEY` on your PC and runs on Windows.
 
 ## Open questions
 - None blocking: build 2b is ready for your playtest (`DESIGN/M1b2b-report.md` has a 6-step checklist).
@@ -117,7 +118,7 @@
 | Task | Status | Result |
 |---|---|---|
 | 0.1 Godot 4.8 + Android/PC export | ✅ | debug APK 28 MB (arm64, signed), Linux + Windows builds; build-tools 36.1.0 installed |
-| 0.2 Git + layout | ✅ | local repo, .gitignore/.gitattributes |
+| 0.2 Git + layout | ✅ | repo on GitHub (private, `main`) since 2026-12-21; .gitignore/.gitattributes |
 | 0.3 Ink runtime | ✅ | inkgd (godot4 branch) works on 4.8: tags, vars, gates, externals, 18+ guard; inkjs compiler via npm |
 | 0.4 Art Batch 0 (≤50 Buzz) | ✅ | 45 Buzz: Bai Ruxue canon #1, Tuoba Lie (red-hair reroll), Qingxu gate bg, protagonist test, rig bodies; real rate ≈3.5–4 Buzz/image → beta cap raised to ~6,500 |
 | 0.5 Rig pipeline | ✅ | bg removal + polygon slicing + patching → 9-part cut-out rig; procedural idle/run/attack/cast/hit/dash/death verified by rendered frames |
