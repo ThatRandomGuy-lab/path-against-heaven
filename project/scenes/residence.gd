@@ -64,6 +64,8 @@ func _ready() -> void:
 		_refresh()
 		if not c.alive:
 			_death_screen()
+		elif life.world.has("soul_escape"):
+			_message("The Soul Lamp burns", [])
 		elif tree_root.has_meta("arrived"):
 			tree_root.remove_meta("arrived")
 			_news()
@@ -248,7 +250,7 @@ func _refresh() -> void:
 	top_label.text = "%s   ·   Age %d / lifespan %d" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan())]
 	var rn := WorldMap.region_name(c.location)
 	place_title.text = String(L.get("name", "")) + ("" if rn == String(L.get("name", "")) else " · " + rn)
-	var pp := "res://art/ui/portrait_hero.png"
+	var pp := Ui.hero_portrait(c.gender)
 	portrait.texture = load(pp) if ResourceLoader.exists(pp) else load("res://art/frames/hero_sword/idle_00.png")
 	var cv := life.cave_here()
 	var pels := WorldMap.place_elements(c.location)
@@ -343,8 +345,24 @@ func _text(t: String, size := 22, col := Color(0.15, 0.1, 0.08)) -> Label:
 	dialog_box.add_child(l)
 	return l
 
+## A painted banner across the dialog (a horizontal slice of an event painting).
+func _art(path: String, h := 230) -> void:
+	if not ResourceLoader.exists(path):
+		return
+	var tr := TextureRect.new()
+	tr.texture = load(path)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	tr.custom_minimum_size = Vector2(900, h)
+	tr.clip_contents = true
+	dialog_box.add_child(tr)
+
 func _message(title: String, lines: Array) -> void:
 	_open_dialog(title)
+	if life.world.has("soul_escape"):   # M1b.2b: woke in a captive's body
+		_art("res://art/events/ev_soul_lamp.jpg", 300)
+		_text(String(life.world.soul_escape), 22, Color(0.3, 0.08, 0.05))
+		life.world.erase("soul_escape")
 	for ln in lines:
 		_text(String(ln))
 	_btn("Continue", func():
@@ -675,6 +693,7 @@ func _doom_text() -> String:
 # ---------------------------------------------------------------- M1b.2b: the demonic path
 func _open_altar() -> void:
 	_open_dialog("The blood altar")
+	_art("res://art/events/ev_sacrifice.jpg")
 	_text("Black stone, red runes, candles that never go out. The Blood Devouring Sutra turns an offering into cultivation: a mortal is a small burst (30% of a layer), a cultivator about a whole layer. Each offering costs karma (−15 for a mortal, −10 for a cultivator), impurity +12, Heaven's attention and infamy.", 20)
 	var cap := Demonic.captives(c)
 	if cap.is_empty():
@@ -697,6 +716,10 @@ func _open_spoils() -> void:
 		return
 	var d: Dictionary = list[0]
 	_open_dialog("Spoils of battle")
+	if Demonic.knows(c, "canon_graft"):
+		_art("res://art/events/ev_graft.jpg", 200)
+	elif Demonic.knows(c, "sutra_blood"):
+		_art("res://art/events/ev_devour.jpg", 200)
 	var lvl := 2 if c.attr("divine_sense") + c.tmod("inspect") >= float(d.npc.get("ds", 15.0)) + 10.0 else 1
 	_text("%s (%s) lies defeated before you%s." % [d.name, d.realm_name, (" · %d more after this" % (list.size() - 1)) if list.size() > 1 else ""], 22)
 	if lvl == 2:
@@ -739,7 +762,7 @@ func _open_forging() -> void:
 		for m in need:
 			var have := int(c.items.get("tempering_herbs", 0)) if m == "Tempering Bath Herbs" else int(c.materials.get(m, 0))
 			parts.append("%s %d/%d" % [m, have, int(need[m])])
-		_text("Next: the %s stage (%s). Needs %s, %s, and a %s at %s." % [st.name, Cultivation.REALMS[int(st.realm)], ", ".join(parts), "your realm" if c.realm >= int(st.realm) else "a higher realm",
+		_text("Next: the %s stage (needs %s%s). Materials: %s. Bath: a %s at %s." % [st.name, Cultivation.REALMS[int(st.realm)], " ✓" if c.realm >= int(st.realm) else ", not yet reached", ", ".join(parts),
 			Forging.BATHS[st.bath].name, Forging.BATHS[st.bath].where], 20)
 		var gains := []
 		for k in st.attrs:

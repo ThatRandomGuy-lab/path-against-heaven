@@ -72,7 +72,7 @@ func _ready() -> void:
 func open(l: Life, start_tab := "Overview") -> void:
 	life = l
 	c = l.c
-	var pp := "res://art/ui/portrait_hero.png"
+	var pp := Ui.hero_portrait(c.gender)
 	portrait.texture = load(pp) if ResourceLoader.exists(pp) else load("res://art/frames/hero_sword/idle_00.png") if ResourceLoader.exists("res://art/frames/hero_sword/idle_00.png") else null
 	visible = true
 	_show(start_tab)

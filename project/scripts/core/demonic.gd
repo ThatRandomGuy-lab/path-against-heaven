@@ -191,7 +191,9 @@ static func try_soul_escape(l: Life, cause: String) -> bool:
 	c.heaven_attention += 10.0
 	add_impurity(l, 30.0)
 	c.add_log("Died of %s, and woke in %s's body through the Soul-Transfer Lamp." % [cause, String(host.get("name", "a captive"))], true)
-	l.news.append("Death came for you, and the Soul Lamp burned. You open eyes that are not yours, in %s's body: %s." % [String(host.get("name", "a captive")), c.label()])
+	var woke := "Death came for you (%s), and the Soul Lamp burned. You open eyes that are not yours, in %s's body: %s. The body is weak (Body and Vitality start over), your realm cannot exceed the host's, and Heaven noticed." % [cause, String(host.get("name", "a captive")), c.label()]
+	l.news.append(woke)
+	l.world["soul_escape"] = woke
 	return true
 
 # ---------------------------------------------------------------- monthly

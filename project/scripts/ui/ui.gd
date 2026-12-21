@@ -97,6 +97,10 @@ static func window_row(tree: SceneTree, label_col := Color(0.92, 0.92, 0.9)) -> 
 	row.add_child(q)
 	return row
 
+## M1b.2b: the hero's painted portrait by gender.
+static func hero_portrait(gender: String) -> String:
+	return "res://art/ui/portrait_hero_f.png" if gender == "female" else "res://art/ui/portrait_hero.png"
+
 ## M1b.1b: the painted icon for an item, quick item, gear piece or material id (null if none).
 static func item_icon(id: String) -> Texture2D:
 	var alias := {"pill_vitality": "vitality_pill", "Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide",

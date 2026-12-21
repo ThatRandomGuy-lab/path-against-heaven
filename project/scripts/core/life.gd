@@ -1004,7 +1004,7 @@ func hero_stats() -> Dictionary:
 	var aura := Color(0, 0, 0, 0)
 	if int(c.physique.get("stage", 0)) >= 1:
 		aura = Talents.data("physique", String(c.physique.id)).get("col", aura)
-	return {"name": c.name, "power": maxf(0.3, pw), "hp": maxf(0.3, hp),
+	return {"name": c.name, "gender": c.gender, "power": maxf(0.3, pw), "hp": maxf(0.3, hp),
 		"dr": clampf(0.002 * Attributes.d(c.attr("body")), -0.1, 0.3) + float(m.get("dr", 0.0)) + float(fb.dr),
 		"qi_regen": 0.01 * qc + float(m.get("qi_regen", 0.0)),
 		"crit": maxf(0.0, 0.001 * qc + 0.0005 * Attributes.d(c.fortune) + float(m.get("crit", 0.0)) + (0.05 if Talents.cycle_combos(c.root).has("earth_metal") else 0.0)),

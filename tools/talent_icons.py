@@ -10,7 +10,7 @@ ImageDraw.Draw(vig).ellipse((-30, -30, 158, 158), fill=255)
 vig = vig.filter(ImageFilter.GaussianBlur(14))
 n = 0
 # first pass, then rerolls (TL2- / TS2-) override
-files = sorted(glob.glob(os.path.join(ROOT, "art/raw/batch5b_*/T[LS]-*_0.jpg"))) + sorted(glob.glob(os.path.join(ROOT, "art/raw/batch5f_*/T[LS]2-*_0.jpg")))
+files = sorted(glob.glob(os.path.join(ROOT, "art/raw/batch5b_*/T[LS]-*_0.jpg"))) + sorted(glob.glob(os.path.join(ROOT, "art/raw/batch5f_*/T[LS]2-*_0.jpg"))) + sorted(glob.glob(os.path.join(ROOT, "art/raw/batch6e_*/T[LS]2-*_0.jpg")))
 for f in files:
     base = os.path.basename(f)[:-6]
     kind = "talents" if base.startswith("TL") else "skills"

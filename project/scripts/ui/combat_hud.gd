@@ -144,7 +144,7 @@ func _statuses(pos: Vector2, a: Actor, right := false) -> void:
 # ---------------------------------------------------------------- frames
 func _player_frame(p: Actor) -> void:
 	_panel(Rect2(14, 14, 520, 128), 14)
-	_portrait(Vector2(76, 78), 50, _tex("res://art/ui/portrait_hero.png"), "我")
+	_portrait(Vector2(76, 78), 50, _tex(Ui.hero_portrait(String((world.life_opts.get("hero_stats", {}) as Dictionary).get("gender", "male")))), "我")
 	_text(Vector2(142, 52), p.fname, 32, TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, brush)
 	var rn := _short_realm(p.realm_name)
 	var bw := _font().get_string_size(rn, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 16

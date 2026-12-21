@@ -8700,5 +8700,65 @@
     "seed": null
    }
   ]
+ },
+ "TL2-golden_skeleton": {
+  "batch": "batch6e_forged_icons",
+  "workflow": "1744820-20261220235643723-s9kj",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 95101,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large golden skeleton spine and ribcage made of molten gold, glowing runes, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch6e_forged_icons/TL2-golden_skeleton_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL2-golden_blood": {
+  "batch": "batch6e_forged_icons",
+  "workflow": "1744820-20261220235710443-sogs",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 95102,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large drop of liquid gold blood glowing, golden droplets splashing around it, bold, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch6e_forged_icons/TL2-golden_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TL2-divine_body": {
+  "batch": "batch6e_forged_icons",
+  "workflow": "1744820-20261220235732515-vi54",
+  "status": "succeeded",
+  "buzz": 10.0,
+  "seed": 95103,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a large radiant golden human silhouette outline made of light and runes, nine glowing rings around it, bold, no face, filling the whole frame, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch6e_forged_icons/TL2-divine_body_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PORT2-hero_f": {
+  "batch": "batch6f_portrait_f",
+  "workflow": "1744820-20261220235921223-y32r",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 98451,
+  "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, donghua style, chinese xianxia fantasy, ink wash accents, soft rim light, 1girl, solo, adult woman, upper body, portrait, looking at viewer, long black hair in a high topknot ponytail, beautiful sharp face, calm determined expression, closed mouth, (light grey sleeveless chinese tunic:1.3), white high collar with black frog buttons, bare slender arms, wide black belt with silver trim, simple pale background, soft rim light",
+  "images": [
+   {
+    "path": "art/raw/batch6f_portrait_f/PORT2-hero_f_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch6f_portrait_f/PORT2-hero_f_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

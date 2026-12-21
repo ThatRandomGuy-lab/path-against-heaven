@@ -1,0 +1,36 @@
+{
+ "batch": "batch6e_forged_icons",
+ "buzz_cap": 40,
+ "jobs": [
+  {
+   "id": "TL2-golden_skeleton",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 95101,
+   "prompt": "game icon, symbolic emblem, a large golden skeleton spine and ribcage made of molten gold, glowing runes, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TL2-golden_blood",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 95102,
+   "prompt": "game icon, symbolic emblem, a large drop of liquid gold blood glowing, golden droplets splashing around it, bold, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, hands, text, letters, tiny, small, empty space"
+  },
+  {
+   "id": "TL2-divine_body",
+   "size": "sq768",
+   "recipe": "anima_fx",
+   "quantity": 1,
+   "seed": 95103,
+   "prompt": "game icon, symbolic emblem, a large radiant golden human silhouette outline made of light and runes, nine glowing rings around it, bold, no face, filling the whole frame, centered, dark background, glowing",
+   "mature": false,
+   "neg_extra": ", person, people, face, hands, text, letters, tiny, small, empty space"
+  }
+ ]
+}

@@ -582,3 +582,7 @@
 | 2026-12-20 23:42 | batch6c_rerolls | EV2-bounty_hunters | 4.0 | succeeded |
 | 2026-12-20 23:42 | batch6c_rerolls | EV2-graft | 4.0 | succeeded |
 | 2026-12-20 23:50 | batch6d_fig_f | FIG2-hero_f | 7.0 | succeeded |
+| 2026-12-20 23:57 | batch6e_forged_icons | TL2-golden_skeleton | 10.0 | succeeded |
+| 2026-12-20 23:57 | batch6e_forged_icons | TL2-golden_blood | 10.0 | succeeded |
+| 2026-12-20 23:57 | batch6e_forged_icons | TL2-divine_body | 10.0 | succeeded |
+| 2026-12-20 23:59 | batch6f_portrait_f | PORT2-hero_f | 7.0 | succeeded |
