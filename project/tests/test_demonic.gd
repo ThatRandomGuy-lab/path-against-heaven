@@ -177,5 +177,13 @@ func _initialize() -> void:
 	var g_fb := Forging.combat_bonus(flg.c)
 	check(float(g_fb.dr) >= 0.05 and float(g_fb.regen) >= 0.002, "forged stages add damage reduction and regeneration")
 	check(not Talents.choices("bone").has("golden_skeleton") and Talents.FUNCTIONS.has("divine_body"), "forged talents are never rolled or chosen, and have function text")
+	# M1b.2c 1.8: Blood places suit Sutra cultivators (the Xuesha start's home)
+	var lbp := mk("xuanji", 31)
+	lbp.c.physique = {}
+	lbp.c.location = "xuesha_sect"
+	lbp.c.flags.erase("sutra_blood")
+	var bp0 := lbp.place_mult()
+	lbp.c.flags["sutra_blood"] = true
+	check(is_equal_approx(bp0, 1.0) and is_equal_approx(lbp.place_mult(), 1.12), "Blood places give a Sutra cultivator ×1.12 (without the Sutra ×1.0): %.2f → %.2f" % [bp0, lbp.place_mult()])
 	print("RESULT ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(1 if fails > 0 else 0)

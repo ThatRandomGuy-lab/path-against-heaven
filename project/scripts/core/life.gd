@@ -280,6 +280,8 @@ func place_mult() -> float:
 		best = maxf(best, Talents.purity_of(c.root, String(e)))
 	if pid == "chaos_body":
 		best = maxf(best, 60.0)   # every place counts as your element
+	if els.has("blood") and Demonic.knows(c, "sutra_blood"):
+		best = maxf(best, 40.0)   # M1b.2c 1.8: the Sutra drinks blood qi, so Blood places suit its cultivators (×1.12)
 	var m := 1.0 + 0.3 * best / 100.0 if best > 0.0 else 1.0
 	var main := String(Talents.best(c.root)[0])
 	if best <= 0.0 and Talents.OVERCOMES.get(String(els[0]), "") == main:

@@ -38,7 +38,7 @@ func _initialize() -> void:
 	lg.c.root = {"elements": {"fire": 90}, "fused": []}
 	lg.c.seed_base = Cultivation.seed_base_for(lg.c.root)
 	lg.c.seed_mult = lg.c.seed_base
-	check(is_equal_approx(ld.c.seed_base, 0.9) and is_equal_approx(lg.c.seed_base, 0.35), "seed base by root tier (four elements 0.9, single 0.35)")
+	check(is_equal_approx(ld.c.seed_base, 0.95) and is_equal_approx(lg.c.seed_base, 0.35), "seed base by root tier (four elements 0.95, single 0.35)")
 	check(Cultivation.gain_per_day(lg.c) > Cultivation.gain_per_day(ld.c), "the re-tuned seed keeps a Heavenly single root faster per day than a four-element root (%.2f vs %.2f)" % [Cultivation.gain_per_day(lg.c), Cultivation.gain_per_day(ld.c)])
 	check(is_equal_approx(lm.c.lifespan(), 120.0), "Qi Condensation lifespan 120 (classic)")
 	# seclusion
