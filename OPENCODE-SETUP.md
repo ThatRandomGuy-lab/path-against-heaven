@@ -23,31 +23,49 @@ The files:
 | `.opencode/agents/pah-orchestrator.md` | The planner (Opus) |
 | `.opencode/agents/pah-executor.md` | The builder (DeepSeek) |
 
-## One-time setup on your PC
-1. **Install the tools:**
-   - Git for Windows (includes Git Bash);
-   - Godot 4.8 stable: put the console exe on your PATH as `godot`;
-   - in Godot, Editor → Manage Export Templates → install the 4.8 templates (needed for builds);
-   - Python 3, then `pip install pillow`;
-   - Node.js (the Ink compiler's packages are already in the repo).
-2. **Clone the repo** in Git Bash, then check that it runs:
+## One-time setup on your PC (Windows)
+Commands marked **PowerShell** go in PowerShell; commands marked **Git Bash** go in the Git Bash app from the Start menu. Close and reopen your terminals after each install, so the new PATH is seen.
+
+1. **Install the tools** (PowerShell):
+   ```powershell
+   git --version          # Git for Windows is already there if this works; it includes Git Bash
+   winget install Python.Python.3.12 --override "/quiet PrependPath=1"
+   winget install OpenJS.NodeJS.LTS
+   ```
+   Then, in a new PowerShell: `python -m pip install pillow` (or `py -m pip install pillow`).
+   No Git Bash in the Start menu? Run `winget install Git.Git`.
+2. **Install Godot 4.8 exactly.** A newer Godot would try to upgrade the project files.
+   1. Download `Godot_v4.8-stable_win64.exe.zip` from https://github.com/godotengine/godot/releases/tag/4.8-stable.
+   2. Unzip it into `C:\Tools\Godot`. You get `Godot_v4.8-stable_win64.exe` and `Godot_v4.8-stable_win64_console.exe`.
+   3. Make the command `godot` work in both PowerShell and Git Bash (PowerShell):
+      ```powershell
+      $g = "C:\Tools\Godot"
+      '@echo off' + "`r`n" + '"%~dp0Godot_v4.8-stable_win64_console.exe" %*' | Set-Content -Encoding ascii "$g\godot.cmd"
+      [IO.File]::WriteAllText("$g\godot", "#!/bin/sh`nexec `"`$(dirname `"`$0`")/Godot_v4.8-stable_win64_console.exe`" `"`$@`"`n")
+      [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$g", "User")
+      ```
+   4. In a **new** PowerShell, `godot --version` should print `4.8.stable.official…`.
+   5. Export templates (only needed to make builds): open the project in Godot, then Editor → Manage Export Templates → Download and Install.
+3. **First run** (Git Bash, in the folder you cloned into):
    ```bash
-   git clone https://github.com/ThatRandomGuy-lab/path-against-heaven.git
-   cd path-against-heaven
-   cd project && godot --headless --import && cd ..
+   cd /c/Users/<you>/path-against-heaven     # your clone folder
+   git pull
+   rm tools/run_tests.sh && git checkout -- tools/run_tests.sh   # refresh it with Linux line endings
+   cd project && godot --headless --import && cd ..               # first import takes a few minutes
    bash tools/run_tests.sh
    ```
-   All 14 suites should end with `RESULT OK`.
-3. **Art key:** to let the tools generate art, set the key as a Windows user environment variable, then restart OpenCode:
+   All 14 suites should end with `RESULT OK` (some print `RESULT: OK`).
+4. **Art key** (PowerShell). Type the key at the prompt, so it is never saved in your command history:
+   ```powershell
+   $k = Read-Host "Paste your Civitai API key"
+   [Environment]::SetEnvironmentVariable("CIVITAI_API_KEY", $k, "User"); Remove-Variable k
    ```
-   setx CIVITAI_API_KEY "your-key-here"
-   ```
-   Type that in a terminal yourself. Never paste the key into a chat with any AI.
-4. **Check the model IDs.** Run `opencode` in the repo folder, type `/models`, and find the exact IDs.
+   Restart your terminals and OpenCode afterwards. Never paste the key into a chat with any AI.
+5. **Check the model IDs.** Run `opencode` in the repo folder, type `/models`, and find the exact IDs.
    - The agent files use `claude-agent/claude-opus-5.5#high` and `opencode-go/deepseek-v4.1-flash#max`.
    - If `/models` shows different IDs, for example `claude-agent/opus` or a dated name like `deepseek-v4.1-flash-1214`, change the `model:` line in each agent file.
    - If DeepSeek has no `max` variant, use the highest one listed.
-5. **Pick the planner.** Press `Tab`, or use `/agents`, and choose **pah-orchestrator**. Start a **new session** so the session uses Opus.
+6. **Pick the planner.** Press `Tab`, or use `/agents`, and choose **pah-orchestrator**. Start a **new session** so the session uses Opus.
    - Your global `orchestrator` and `executor` agents have different names, so they don't clash. Keep them for other projects, or delete them.
 
 ## Day to day
