@@ -11,6 +11,10 @@ const QC_LAYERS := 15
 const FIVE := Talents.FIVE
 const DAYS_PER_YEAR := 360.0
 const BASE_GAIN := 1.0                               # base per day at factor 1.0
+## M1b.2c (DESIGN/15 §3): faster base cultivation for Qi Condensation only, so a QC life takes ~25 real
+## minutes. Every other realm stays at the old rate until it gets its own pace pass. Applied inside
+## gain_per_day, so seclusion, passive and road cultivation all scale together.
+const REALM_GAIN := {1: 10.5}
 
 ## M1b.2c (DESIGN/15 §2, §2.2): the four starts decide where your story begins, not how strong you are.
 ## sect + rank: the Wanderer has sect "" and rank "none"; a sect store needs c.sect == the place's sect service
@@ -36,7 +40,7 @@ const HUB_ITEMS := {
 	"qi_gathering": {"name": "Qi Gathering Pill", "cost": 25, "market": 30, "desc": "Absorb at once: + cultivation base (grows with realm)."},
 	"layer_pill": {"name": "Layer-Crossing Pill", "cost": 40, "market": 0, "desc": "+15% to your next minor breakthrough (sect recipe)."},
 	"healing_pill": {"name": "Meridian Healing Pill", "cost": 50, "market": 60, "desc": "Cures an injury at once."},
-	"foundation_pill": {"name": "Foundation Pill", "cost": 300, "market": 480, "desc": "Required to attempt Foundation Establishment (tribulation)."},
+	"foundation_pill": {"name": "Foundation Pill", "cost": 300, "market": 300, "desc": "Required to attempt Foundation Establishment (tribulation)."},
 	# M1b.1: foundation quality and the heart demon
 	"tempering_pill": {"name": "Foundation-Tempering Pill", "cost": 400, "market": 520, "desc": "Taken before your Foundation breakthrough: a sturdier foundation (+15 to its quality)."},
 	"mending_pill": {"name": "Foundation-Mending Pill", "cost": 0, "market": 1500, "desc": "Raises your foundation one grade (up to Superior). Rare."},
@@ -113,9 +117,9 @@ static func root_name(root: Dictionary) -> String:
 static func roll_root(a, b = null) -> Dictionary:
 	return Talents.roll_root(a, b)
 
-## M1b.2c (DESIGN/15 §2.2): the black seed for every life, stronger the weaker the root:
-## 4–5 elements ×1.0, triple ×0.6, dual ×0.35, single (incl. mutated/fused) ×0.15.
-const SEED_BASE := [0.0, 0.15, 0.35, 0.6, 1.0, 1.0]
+## M1b.2c (DESIGN/15 §2.2, lead decision after 1.5): the black seed for every life, stronger the weaker
+## the root: 5 elements ×1.0, 4 ×0.9, triple ×0.7, dual ×0.5, single (incl. mutated/fused) ×0.35.
+const SEED_BASE := [0.0, 0.35, 0.5, 0.7, 0.9, 1.0]
 const SEED_CAP_MULT := 4.0
 const SEED_GROW_INSIGHT := 1.15
 const SEED_GROW_BREAK := 1.04
@@ -185,4 +189,5 @@ static func gain_per_day(c: Cultivator, density := 1.0, place := 1.0) -> float:
 		g *= 0.7
 	if c.realm >= 2 and c.foundation >= 0:
 		g *= FOUNDATION_SPEED[c.foundation]
+	g *= float(REALM_GAIN.get(c.realm, 1.0))   # M1b.2c: faster Qi Condensation only
 	return g

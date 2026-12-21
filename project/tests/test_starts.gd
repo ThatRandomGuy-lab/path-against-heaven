@@ -85,7 +85,7 @@ func _initialize() -> void:
 	lw.c.foundation = 2
 	var day0 := lw.c.day
 	check(lw.shatter_foundation() and lw.c.realm == 1 and lw.c.layer == 15 and lw.c.foundation == -1 and lw.c.day - day0 >= 359.0, "you can shatter and rebuild your foundation in the Wanderer's hut (own cave)")
-	check(lw.market_here() == "" and _mk("wanderer", 22).price("foundation_pill", "qinghe") == 480, "the outskirts have no market of their own: the road goes to Qinghe City")
+	check(lw.market_here() == "" and _mk("wanderer", 22).price("foundation_pill", "qinghe") == 300, "the outskirts have no market of their own: the road goes to Qinghe City (Foundation Pill 300)")
 	# ---- store access: sect match + rank != servant
 	var lq := _mk("qingxu", 12)
 	var lx := _mk("xuanji", 13)
@@ -125,11 +125,18 @@ func _initialize() -> void:
 		"one": {"elements": {"metal": 90}, "fused": []},
 		"fused_single": {"elements": {"lightning": 88}, "fused": ["earth", "water"]},
 	}
-	var want_seed := {"five": 1.0, "four": 1.0, "three": 0.6, "two": 0.35, "one": 0.15, "fused_single": 0.15}
+	var want_seed := {"five": 1.0, "four": 0.9, "three": 0.7, "two": 0.5, "one": 0.35, "fused_single": 0.35}
 	for key in roots_by_tier:
 		var ls := _mk("qingxu", 31, roots_by_tier[key])
 		check(is_equal_approx(ls.c.seed_base, float(want_seed[key])) and is_equal_approx(ls.c.seed_mult, float(want_seed[key])), "seed base for %s root is ×%.2f at creation (got base %.2f, mult %.2f)" % [key, float(want_seed[key]), ls.c.seed_base, ls.c.seed_mult])
-	# ---- proportional growth: 4-element root stays above a single root at QC 15 and after Foundation
+	# ---- M1b.2c 1.8: the faster base gain applies to Qi Condensation only
+	var lq1 := _mk("xuanji", 91, roots_by_tier["one"])
+	var lq2 := _mk("xuanji", 92, roots_by_tier["one"])
+	lq2.c.realm = 2
+	var qc_k := float(Cultivation.REALM_GAIN.get(1, 1.0))
+	var g_fe0 := Cultivation.gain_per_day(lq2.c)
+	check(qc_k > 1.0 and is_equal_approx(Cultivation.gain_per_day(lq1.c), g_fe0 * qc_k), "the faster base gain applies to Qi Condensation only (QC ×%.2f, Foundation ×1.0)" % qc_k)
+	# ---- proportional growth: four-element root's seed stays 0.9/0.35 above a single root at QC 15 and after Foundation
 	var l4 := _mk("xuanji", 41, roots_by_tier["four"])
 	var l1 := _mk("xuanji", 42, roots_by_tier["one"])
 	var steps := 0
@@ -144,8 +151,8 @@ func _initialize() -> void:
 		l1.minor_breakthrough()
 	var g14 := pow(Cultivation.SEED_GROW_BREAK, 14.0)
 	check(l4.c.layer == 15 and l1.c.layer == 15, "both test lives climbed from QC 1 to QC 15 by minor breakthroughs")
-	check(is_equal_approx(l4.c.seed_mult, 1.0 * g14) and is_equal_approx(l1.c.seed_mult, 0.15 * g14), "minor breakthroughs grow the seed proportionally (×1.04 each: four-element %.4f, single %.4f at QC 15)" % [l4.c.seed_mult, l1.c.seed_mult])
-	check(l4.c.seed_mult > l1.c.seed_mult * 6.0, "at QC 15 the four-element root's seed stays above the single root's (%.3f vs %.3f)" % [l4.c.seed_mult, l1.c.seed_mult])
+	check(is_equal_approx(l4.c.seed_mult, 0.9 * g14) and is_equal_approx(l1.c.seed_mult, 0.35 * g14), "minor breakthroughs grow the seed proportionally (×1.04 each: four-element %.4f, single %.4f at QC 15)" % [l4.c.seed_mult, l1.c.seed_mult])
+	check(l4.c.seed_mult > l1.c.seed_mult * 2.5, "at QC 15 the four-element root's seed stays above the single root's (%.3f vs %.3f)" % [l4.c.seed_mult, l1.c.seed_mult])
 	l4.c.items["foundation_pill"] = 1
 	l1.c.items["foundation_pill"] = 1
 	l4.c.base = l4.c.needed()
@@ -153,18 +160,18 @@ func _initialize() -> void:
 	l4.apply_tribulation({"result": "victory"})
 	l1.apply_tribulation({"result": "victory"})
 	var g_fe := g14 * Cultivation.SEED_GROW_FOUNDATION
-	check(l4.c.realm == 2 and l1.c.realm == 2 and is_equal_approx(l4.c.seed_mult, 1.0 * g_fe) and is_equal_approx(l1.c.seed_mult, 0.15 * g_fe), "a successful Foundation tribulation doubles the seed (×2.0: four-element %.4f, single %.4f)" % [l4.c.seed_mult, l1.c.seed_mult])
-	check(l4.c.seed_mult > l1.c.seed_mult * 6.0, "after Foundation the four-element root's seed stays above the single root's (%.3f vs %.3f)" % [l4.c.seed_mult, l1.c.seed_mult])
+	check(l4.c.realm == 2 and l1.c.realm == 2 and is_equal_approx(l4.c.seed_mult, 0.9 * g_fe) and is_equal_approx(l1.c.seed_mult, 0.35 * g_fe), "a successful Foundation tribulation doubles the seed (×2.0: four-element %.4f, single %.4f)" % [l4.c.seed_mult, l1.c.seed_mult])
+	check(l4.c.seed_mult > l1.c.seed_mult * 2.5, "after Foundation the four-element root's seed stays above the single root's (%.3f vs %.3f)" % [l4.c.seed_mult, l1.c.seed_mult])
 	Cultivation.grow_seed(l4.c, Cultivation.SEED_GROW_INSIGHT)
 	Cultivation.grow_seed(l1.c, Cultivation.SEED_GROW_INSIGHT)
-	check(is_equal_approx(l4.c.seed_mult, 1.0 * g_fe * 1.15) and is_equal_approx(l1.c.seed_mult, 0.15 * g_fe * 1.15), "an insight multiplies the seed by ×1.15 for both roots")
-	check(is_equal_approx(l4.c.seed_mult / l1.c.seed_mult, 1.0 / 0.15), "the ratio between the two roots is unchanged by growth")
+	check(is_equal_approx(l4.c.seed_mult, 0.9 * g_fe * 1.15) and is_equal_approx(l1.c.seed_mult, 0.35 * g_fe * 1.15), "an insight multiplies the seed by ×1.15 for both roots")
+	check(is_equal_approx(l4.c.seed_mult / l1.c.seed_mult, 0.9 / 0.35), "the ratio between the two roots is unchanged by growth")
 	for k in 6:
 		Cultivation.grow_seed(l1.c, Cultivation.SEED_GROW_INSIGHT)
 		Cultivation.grow_seed(l4.c, Cultivation.SEED_GROW_INSIGHT)
-	check(is_equal_approx(l4.c.seed_mult, 4.0 * 1.0) and is_equal_approx(l1.c.seed_mult, 4.0 * 0.15), "growth caps at 4× the tier's base (four-element %.2f, single %.2f)" % [l4.c.seed_mult, l1.c.seed_mult])
-	# a weak root's seed lifts it: four-element root at 50 purity gains more per day than a Heavenly single at 90
-	check(Cultivation.gain_per_day(l4.c) > Cultivation.gain_per_day(l1.c), "the black seed keeps the weak root faster per day (%.2f vs %.2f)" % [Cultivation.gain_per_day(l4.c), Cultivation.gain_per_day(l1.c)])
+	check(is_equal_approx(l4.c.seed_mult, 4.0 * 0.9) and is_equal_approx(l1.c.seed_mult, 4.0 * 0.35), "growth caps at 4× the tier's base (four-element %.2f, single %.2f)" % [l4.c.seed_mult, l1.c.seed_mult])
+	# M1b.2c 1.8 re-tuned seed (lead decision): even fully grown, a four-element root at 50 purity does not overtake a Heavenly single at 90
+	check(Cultivation.gain_per_day(l1.c) > Cultivation.gain_per_day(l4.c), "the re-tuned seed keeps a Heavenly single root faster per day than a four-element root (%.2f vs %.2f)" % [Cultivation.gain_per_day(l1.c), Cultivation.gain_per_day(l4.c)])
 	# ---- purity bands over many rolls
 	var ok_band := true
 	var ok_mut_single := true

@@ -52,9 +52,9 @@ func _initialize() -> void:
 	l.pass_time(30.0)
 	var in_town := l.c.base - b0
 	check(in_town < at_cave * 0.4, "away from your cave you cultivate at 20%% and the place's qi (%.0f vs %.0f)" % [in_town, at_cave])
-	check(l.market_here() == "qinghe" and l.price("foundation_pill", "qinghe") == 480, "Qinghe City sells the Foundation Pill at 480")
+	check(l.market_here() == "qinghe" and l.price("foundation_pill", "qinghe") == 300, "Qinghe City sells the Foundation Pill at 300")
 	check(l.price("tal_meteor", "qinghe") == 0, "small markets do not stock everything")
-	check(l.price("foundation_pill", "wanbao") < 480 and l.price("foundation_pill", "peddler") == 0, "Wanbao is cheaper; the peddler has no Foundation Pills")
+	check(l.price("foundation_pill", "wanbao") < 300 and l.price("foundation_pill", "peddler") == 0, "Wanbao is cheaper; the peddler has no Foundation Pills")
 	l.c.materials = {"Iron Tusk": 4}
 	var got := l.sell_material("Iron Tusk", -1, "wanbao")
 	check(got == 4 * int(round(8 * 1.25)), "Wanbao pays +25%% for materials (%d)" % got)
