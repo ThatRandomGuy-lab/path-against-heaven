@@ -2076,11 +2076,11 @@ const GROUNDS := {
 		"pop": [["serpent", 55], ["ape", 15], ["hawk", 15], ["boar", 15]], "tint": Color(0.9, 1.0, 0.92)},
 	"cliffs": {"name": "Thundercloud Cliffs", "band": [14, 17], "hp": 1.25, "dmg": 1.25, "king": "hawk_lord", "king_hp": 1.15, "king_dmg": 1.5,
 		"pop": [["hawk", 50], ["ape", 25], ["serpent", 25]], "tint": Color(0.93, 0.95, 1.02)},
-	# M1b: sect training grounds (QC 1–6, sect members only, no king): early hunts for the genius and the demonic
+	# M1b: sect training grounds (QC 1–6, sect members only, no king): early hunts for Xuanji and Xuesha disciples
 	"beast_garden": {"name": "Xuanji Beast Garden", "band": [1, 6], "hp": 0.75, "dmg": 1.0, "king": "", "king_hp": 1.0, "king_dmg": 1.0,
-		"pop": [["boar", 45], ["hawk", 30], ["ape", 25]], "tint": Color(1, 1, 1), "members": "genius"},
+		"pop": [["boar", 45], ["hawk", 30], ["ape", 25]], "tint": Color(1, 1, 1), "members": "Xuanji Sect"},
 	"blood_pens": {"name": "Xuesha Blood Pens", "band": [1, 6], "hp": 0.75, "dmg": 1.0, "king": "", "king_hp": 1.0, "king_dmg": 1.0,
-		"pop": [["serpent", 45], ["wolf", 35], ["boar", 20]], "tint": Color(1, 1, 1), "members": "demonic"},
+		"pop": [["serpent", 45], ["wolf", 35], ["boar", 20]], "tint": Color(1, 1, 1), "members": "Xuesha Sect"},
 }
 var ground_band := [1, 5]
 var hazards: Array = []   # poison puddles: {pos, r, t, life, dps, team, owner, delay, delay0, tick, kind}

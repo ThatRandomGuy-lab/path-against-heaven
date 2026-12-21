@@ -904,11 +904,9 @@ static func ground_location(g: String) -> String:
 			return id
 	return ""
 
-## CombatWorld.GROUNDS keeps the legacy `members` keys "genius"/"demonic"; in M1b.2c they mean these sects
-## (combat_world.gd is read-only in 1.5, so the mapping lives here and compares with c.sect).
-const GROUND_MEMBERS_SECT := {"genius": "Xuanji Sect", "demonic": "Xuesha Sect"}
+## A ground's `members` is the sect whose disciples may hunt there (M1b.2c 2.1: sect names, not origins).
 static func members_sect(m: String) -> String:
-	return String(GROUND_MEMBERS_SECT.get(m, m))
+	return m
 
 ## Sect training grounds admit only their own disciples (a Wanderer who later joins a sect may use them).
 func ground_open(ground: String) -> bool:

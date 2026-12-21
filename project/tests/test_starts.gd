@@ -115,7 +115,7 @@ func _initialize() -> void:
 	check(not lw2.ground_open("beast_garden") and not lw2.ground_open("blood_pens"), "a Wanderer may not use sect training grounds")
 	lw2.c.sect = "Xuesha Sect"
 	check(lw2.ground_open("blood_pens") and not lw2.ground_open("beast_garden"), "a Wanderer who later joins Xuesha may use the Blood Pens")
-	check(Life.members_sect("genius") == "Xuanji Sect" and Life.members_sect("demonic") == "Xuesha Sect", "the legacy ground member keys map to sects")
+	check(String(CombatWorld.GROUNDS.beast_garden.members) == "Xuanji Sect" and String(CombatWorld.GROUNDS.blood_pens.members) == "Xuesha Sect", "2.1: sect grounds name their sect (no origin keys)")
 	# ---- the black seed: base by root tier at creation
 	var roots_by_tier := {
 		"five": {"elements": {"metal": 50, "wood": 50, "water": 50, "fire": 50, "earth": 50}, "fused": []},
