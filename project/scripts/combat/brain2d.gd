@@ -1,7 +1,7 @@
 class_name Brain2D
 extends RefCounted
 ## Top-down AI. Modes: enemy, companion (Focus / Guard Me / Fall Back), swarm, summon, player (auto-battle).
-## Order each think: gambits (player) → dodge/ward → items (player) → techniques → spacing/strafe → basic attack.
+## Order each think: telegraph/hazard escape (auto) → gambits (player) → dodge/ward → items (player) → techniques → spacing/strafe → basic attack.
 
 const PRESETS := {
 	"aggressive": {"range_mult": 0.7, "dodge": 0.35, "qi_floor": 0.0},
@@ -73,6 +73,16 @@ func think(dt: float) -> void:
 	if _strafe_t <= 0.0:
 		_strafe_t = rng.randf_range(1.0, 2.2)
 		_strafe = -_strafe if rng.randf() < 0.7 else _strafe
+	# M1b.2c 1.3a: auto-battle (player mode) reads hostile telegraph / hazard zones every frame (no RNG).
+	# Inside a zone the escape below takes over; outside it, normal behaviour runs and never paths into one.
+	var zones: Array = me.world.danger_zones(me) if mode == "player" else []
+	if not zones.is_empty() and _dodge_zones(zones):
+		return
+	_think()
+	if not zones.is_empty():
+		_zone_move_guard(zones)
+
+func _think() -> void:
 	var w = me.world
 	# M1b.2: feared foes run from the hero; confused ones wander and forget their target
 	if me.fear_t > 0.0 and w.player and w.player != me:
@@ -210,6 +220,184 @@ func think(dt: float) -> void:
 	var reach: float = float(me.basic_spec.get("speed", 0.0)) * float(me.basic_spec.get("life", 0.0)) + float(me.basic_spec.get("offset", 0.0)) + 40.0
 	if not me.basic_spec.is_empty() and dist <= maxf(reach, 120.0):
 		me.want_basic = true
+
+# ------------------------------------------------------------------ M1b.2c 1.3a: auto-dodge telegraphs
+## Walking out has to beat the landing time by this buffer; otherwise auto-battle dashes (Space).
+const DODGE_BUFFER := 0.12
+## Fixed direction samples for picking an escape (no RNG, so the result stays deterministic).
+const DODGE_DIRS := 16
+
+## Auto-battle escape: when the actor overlaps a hostile zone (telegraph strike or ground hazard), takes over
+## its movement for this frame: picks the shortest exit that clears every overlapping zone (16 fixed
+## directions, preferring the way toward the target, open ground and the arena centre), walks when the walk
+## fits before the strike lands, and dashes when it does not. Returns true when it moved the actor.
+func _dodge_zones(zones: Array) -> bool:
+	var p: Vector2 = me.position
+	var inside: Array = []
+	var land_t := INF
+	var live_now := false
+	for z in zones:
+		var zr: float = float(z.r)
+		if p.distance_squared_to(z.pos) < zr * zr:
+			inside.append(z)
+			var zl: float = float(z.land)
+			if zl <= 0.0:
+				live_now = true
+			else:
+				land_t = minf(land_t, zl)
+	if inside.is_empty():
+		return false
+	var tgt: Actor = target if target != null and is_instance_valid(target) and target.alive() else _pick_target()
+	var toward := Vector2.ZERO
+	if tgt != null:
+		toward = (tgt.position - p).normalized()
+	elif me.world.arena_radius > 0.0:
+		var cd: Vector2 = me.world.arena_center - p
+		if cd.length() > 1.0:
+			toward = cd.normalized()   # no enemy in sight (tribulation waves): drift back toward the middle
+	var pull := 28.0                  # tie-break only: the shortest exit always wins when it is clearly shorter
+	var best_dir := Vector2.ZERO
+	var best_s := INF
+	var best_score := INF
+	for k in DODGE_DIRS:
+		var dir := Vector2.RIGHT.rotated(TAU * float(k) / float(DODGE_DIRS))
+		var s := 0.0
+		var ok := true
+		for z in inside:
+			var ex := _ray_exit(p, dir, z.pos, float(z.r))
+			if ex < 0.0:
+				ok = false
+				break
+			s = maxf(s, ex)
+		if not ok:
+			continue
+		s += 1.0   # a hair past the boundary
+		var pen := _exit_penalty(p + dir * s, zones)
+		if pen >= 1e6:
+			continue   # that exit lands inside another zone
+		var score := s + pen - pull * dir.dot(toward)
+		if score < best_score:
+			best_score = score
+			best_dir = dir
+			best_s = s
+	if best_dir == Vector2.ZERO:
+		# every sampled exit is blocked (penned in by zones): walk straight away from the first zone
+		var z0: Dictionary = inside[0]
+		best_dir = (p - z0.pos).normalized()
+		if best_dir == Vector2.ZERO:
+			best_dir = Vector2.RIGHT
+		best_s = 0.0
+	me.move = best_dir
+	var spd := _walk_speed()
+	var walk_t := (best_s / spd) if spd > 0.0 else INF
+	if (live_now or spd <= 0.0 or walk_t >= land_t - DODGE_BUFFER) and _can_dash():
+		me.want_move_art = true   # Space: dash out (also cancels a cast; the actor ignores it in ult/dash)
+	return true
+
+## Distance along `dir` from `p` to the far edge of the disc (c, r); -1 if the ray never enters it.
+## Used while `p` is inside the disc, where it is always >= 0.
+func _ray_exit(p: Vector2, dir: Vector2, c: Vector2, r: float) -> float:
+	var w: Vector2 = p - c
+	var u: float = w.dot(dir)
+	var disc: float = u * u - (w.length_squared() - r * r)
+	if disc < 0.0:
+		return -1.0
+	return maxf(0.0, -u + sqrt(disc))
+
+## Cost of exiting at `q`: huge if another zone sits there, smaller near the arena edge, the map border
+## or a solid prop, so escapes prefer open ground.
+func _exit_penalty(q: Vector2, zones: Array) -> float:
+	var w = me.world
+	for z in zones:
+		var zr: float = float(z.r)
+		if q.distance_squared_to(z.pos) < zr * zr:
+			return 1e6
+	var pen := 0.0
+	if w.prop_at(q, me.radius + 4.0) >= 0:
+		pen += 400.0
+	if w.arena_radius > 0.0:
+		var e: Vector2 = q - w.arena_center
+		if Vector2(e.x, e.y * 1.45).length() > w.arena_radius - me.radius - 20.0:
+			pen += 200.0
+	var b: Rect2 = w.bounds
+	var m := me.radius + 20.0
+	if q.x < b.position.x + m or q.x > b.end.x - m or q.y < b.position.y + m + 40.0 or q.y > b.end.y - m:
+		pen += 200.0
+	return pen
+
+## How fast the actor can walk right now; 0.0 when it cannot walk at all (cast, ult, stunned, dashing...).
+func _walk_speed() -> float:
+	if me.disabled() or me.root_t > 0.0 or me.state in ["cast", "ult", "hit", "stun", "dash", "dead"]:
+		return 0.0
+	var spd: float = me.speed
+	if me.slow_t > 0.0:
+		spd *= 0.5
+	spd *= 1.0 - minf(me.chill, 4) * 0.1
+	if me.state == "attack":
+		spd *= 0.65
+	return spd
+
+## Whether the actor can start a dash right now (same conditions actor._intents() checks; a cast is allowed).
+func _can_dash() -> bool:
+	return me.stamina >= 1.0 and not me.disabled() and me.state not in ["dash", "ult", "hit", "stun", "dead"]
+
+## Normal movement (when not standing in a zone) must never walk into one that is or will still be
+## dangerous when the actor gets there. Slides around it along the tangent that keeps heading forward,
+## or stands still if both sides are blocked; normal behaviour resumes when the zone is gone.
+func _zone_move_guard(zones: Array) -> void:
+	var mv: Vector2 = me.move
+	if mv.length() < 0.05:
+		return
+	var spd := _walk_speed()
+	if spd <= 0.0:
+		return
+	var p: Vector2 = me.position
+	var dir: Vector2 = mv.normalized()
+	var block := _blocking_zone(p, dir, spd, zones)
+	if block.is_empty():
+		return
+	var n: Vector2 = p - block.pos
+	if n.length_squared() < 1.0:
+		n = dir
+	n = n.normalized()
+	var t := n.orthogonal()
+	if t.dot(dir) < 0.0:
+		t = -t
+	for side in [1.0, -1.0]:
+		var detour: Vector2 = (t * float(side) + n * 0.2).normalized()
+		if _blocking_zone(p, detour, spd, zones).is_empty():
+			me.move = detour
+			return
+	me.move = Vector2.ZERO
+
+## First zone the straight path from `p` along `dir` (looking spd * 0.6 s ahead) would enter while it is
+## or will be dangerous; {} when the path is clear.
+func _blocking_zone(p: Vector2, dir: Vector2, spd: float, zones: Array) -> Dictionary:
+	var look: float = maxf(spd * 0.6, 70.0)
+	for z in zones:
+		var zr: float = float(z.r)
+		var w: Vector2 = p - z.pos
+		var c: float = w.length_squared() - zr * zr
+		if c <= 0.0:
+			return z   # already inside (the escape step normally handles that first)
+		var b: float = w.dot(dir)
+		if b >= 0.0:
+			continue   # the disc lies behind us
+		var disc: float = b * b - c
+		if disc <= 0.0:
+			continue
+		var sq: float = sqrt(disc)
+		var s_enter: float = -b - sq
+		var s_exit: float = -b + sq
+		if s_exit <= 0.0 or s_enter >= look:
+			continue
+		var land: float = float(z.land)
+		var live: float = float(z.live)
+		var t_enter: float = maxf(0.0, s_enter) / spd
+		var t_exit: float = minf(look, s_exit) / spd
+		if t_exit > maxf(0.0, land - DODGE_BUFFER) and t_enter < land + live:
+			return z
+	return {}
 
 func _pick_target() -> Actor:
 	var w = me.world

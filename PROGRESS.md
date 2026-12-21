@@ -255,4 +255,4 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | b.6 Art: 32 item icons, paper-doll figures, 6 event paintings (4 as dialog banners), 3 forged-talent icons, female hero portrait, 5 rerolls | ✅ | 160 Buzz; batches 6a–6f |
 | b.7 Tests (14 suites, 305 checks), balance, builds, report | ✅ | FE ages patient 24.8 / 29.8 / 55.7, rush 20.2 / 24.1 / 36.9 (max Superior); `builds/path-against-heaven-m1b2b-*`; `DESIGN/M1b2b-report.md` |
 | 2b playtest | ✅ | 6 notes → `DESIGN/15` |
-| 2c (combined, `DESIGN/15`): stage 1 your notes (1.1–1.8), stage 2 world content (2.1–2.10) | ⏳ building: 1.1 ✅, 1.2 ✅, 1.4 ✅, 1.4b ✅; 1.3a next (17 suites pass) | build log in `DESIGN/15` |
+| 2c (combined, `DESIGN/15`): stage 1 your notes (1.1–1.8), stage 2 world content (2.1–2.10) | ⏳ building: 1.1 ✅, 1.2 ✅, 1.3a ✅ (trib hits 705 → 0), 1.4 ✅, 1.4b ✅; 1.3b next (18 suites pass) | build log in `DESIGN/15` |

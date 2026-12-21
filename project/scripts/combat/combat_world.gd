@@ -51,6 +51,7 @@ var combo_glyphs := 0
 var situational := "none"         # "friend": a friend happens to be nearby (prototype stand-in for the world sim)
 var _friend_joined := false
 var boss_ultimates := 0
+var strike_hits := 0              # M1b.2c 1.3a: telegraphed strikes that actually damaged the hero (auto-dodge tests)
 
 const ENEMIES := {
 	"wolf":       {"name": "Spirit Wolf", "realm": "Qi Condensation 6", "tier": 1.5, "rig": "wolf", "scale": 0.15, "kind": "beast", "hp": 70.0, "speed": 300.0, "radius": 34.0, "techs": ["bite", "pounce"], "range": 70.0, "dodge": 0.0, "level": 1.0},
@@ -1219,6 +1220,39 @@ func focus_target():
 	var t = nearest_target(player.aim, 0, 500.0)
 	return t if t else nearest_target(player.position, 0, 1200.0)
 
+## M1b.2c 1.3a: hostile danger zones around actor `a` right now: every enemy telegraphed strike that is
+## pending or still live and has not spent itself on `a`, plus every enemy ground hazard. Pure query, no RNG.
+## Each zone is a disc that `a.position` must stay out of: {pos, r, land, live}.
+##   r    = hit radius + a.radius + margin (strikes test a.hit_center(), so the centre is shifted to position space)
+##   land = seconds until it starts hurting (0 = already live)
+##   live = seconds it stays dangerous after landing
+func danger_zones(a: Actor, margin := 12.0) -> Array:
+	var out: Array = []
+	if bullets == null or a == null:
+		return out
+	var b: BulletSystem = bullets
+	var hc_off: Vector2 = a.hit_center() - a.position
+	for i in b.count:
+		if int(b.team[i]) == a.team:
+			continue
+		var m = b.meta[i]
+		if m == null or not m.get("telegraph", false):
+			continue
+		var hit: Dictionary = m.get("hit", {})
+		if hit.has(a):
+			continue   # a strike hits each actor at most once
+		out.append({"pos": b.pos[i] - hc_off, "r": float(b.radius[i]) + a.radius + margin,
+			"land": maxf(0.0, float(b.delay[i])), "live": maxf(0.0, float(b.life[i]))})
+	for hz in hazards:
+		if int(hz.team) == a.team:
+			continue
+		var land: float = maxf(0.0, float(hz.get("delay", 0.0)))
+		var live: float = float(hz.life) if land > 0.0 else float(hz.life) - float(hz.t)
+		if live <= 0.0:
+			continue
+		out.append({"pos": hz.pos, "r": float(hz.r) + a.radius + margin, "land": land, "live": live})
+	return out
+
 ## M1b.2b (your note 9): event and ambush foes take their realm from yours (within the region's range),
 ## never a fixed "Foundation Establishment 1" in front of a Qi Condensation 3 player.
 const FOE_OFFSET := {"rogue": [-1, 1], "caster": [0, 2], "rival": [0, 2], "puppet": [-1, 1], "hunter": [0, 1], "digger": [1, 2]}
@@ -1828,6 +1862,8 @@ func bullet_hit(i: int, t: Actor) -> void:
 	var dealt := t.take_hit(bullets.dmg[i], from, m.get("knock", 50.0), fx_d, src)
 	if dealt <= 0.0:
 		return
+	if m.get("telegraph", false) and t.hero:
+		strike_hits += 1   # M1b.2c 1.3a: only hits that really dealt damage count (iframe/evade = 0)
 	if src and is_instance_valid(src) and src is Actor:
 		src.stats.dealt += dealt
 		if src.team == 0:

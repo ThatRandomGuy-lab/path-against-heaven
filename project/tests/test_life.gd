@@ -117,17 +117,20 @@ func _initialize() -> void:
 	tw.setup("tribulation", to2)
 	tw.player_auto = true
 	tw.hero.hp = 1e6   # this check is about the sequence, not the bot dodging (bolt damage scales with max HP)
-	var waves_hit := false
+	# M1b.2c 1.3a: auto-battle now dodges the bolts, so assert the waves spawned them (unique telegraphed bullets)
+	var wave_sids := {}
 	var shadow_seen := false
 	var t := 0.0
 	while tw.running and t < 150.0:
 		tw.step(1.0 / 60.0)
 		t += 1.0 / 60.0
-		if tw.trib_phase >= 1 and float(tw.hero.stats.taken) > 0.0:
-			waves_hit = true
+		if tw.trib_phase < tw._trib_waves():
+			for i in tw.bullets.count:
+				if int(tw.bullets.team[i]) != 0 and tw.bullets.meta[i].get("telegraph", false):
+					wave_sids[int(tw.bullets.meta[i].get("sid", 0))] = true
 		if tw.trib_phase >= 3 and tw.boss != null:
 			shadow_seen = true
-	check(waves_hit, "tribulation lightning waves strike the cultivator")
+	check(wave_sids.size() >= 20, "tribulation lightning waves spawn telegraphed bolts (%d)" % wave_sids.size())
 	check(shadow_seen and tw.boss.fname.begins_with("Heart Demon"), "the heart demon (shadow self) appears after three waves")
 	check(not tw.running and tw.result in ["victory", "defeat"], "the tribulation ends in victory or defeat (%s after %.0f s)" % [tw.result, t])
 	var lr: Dictionary = tw.life_result()
