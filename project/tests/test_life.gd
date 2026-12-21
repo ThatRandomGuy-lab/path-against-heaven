@@ -31,15 +31,15 @@ func _initialize() -> void:
 	rf.seed = 2
 	var fate_cv := Cultivator.create("F", "male", "xuanji", Cultivation.roll_root(rf), "fate", "cultivator", "choose", rf, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
 	check(is_equal_approx(fate_cv.fortune, 20.0), "Fate mode grants +5 hidden Fortune")
-	# M1b.2c: the black seed scaled by root tier; a weak root's seed lifts it above a Heavenly single root
+	# M1b.2c 1.8: the re-tuned black seed; a Heavenly single root stays faster per day than a four-element root
 	ld.c.root = {"elements": {"fire": 60, "wood": 50, "water": 40, "earth": 30}, "fused": []}
 	ld.c.seed_base = Cultivation.seed_base_for(ld.c.root)
 	ld.c.seed_mult = ld.c.seed_base
 	lg.c.root = {"elements": {"fire": 90}, "fused": []}
 	lg.c.seed_base = Cultivation.seed_base_for(lg.c.root)
 	lg.c.seed_mult = lg.c.seed_base
-	check(is_equal_approx(ld.c.seed_base, 1.0) and is_equal_approx(lg.c.seed_base, 0.15), "seed base by root tier (four elements 1.0, single 0.15)")
-	check(Cultivation.gain_per_day(ld.c) > Cultivation.gain_per_day(lg.c), "the black seed lifts a four-element root above a Heavenly single root (%.2f vs %.2f)" % [Cultivation.gain_per_day(ld.c), Cultivation.gain_per_day(lg.c)])
+	check(is_equal_approx(ld.c.seed_base, 0.9) and is_equal_approx(lg.c.seed_base, 0.35), "seed base by root tier (four elements 0.9, single 0.35)")
+	check(Cultivation.gain_per_day(lg.c) > Cultivation.gain_per_day(ld.c), "the re-tuned seed keeps a Heavenly single root faster per day than a four-element root (%.2f vs %.2f)" % [Cultivation.gain_per_day(lg.c), Cultivation.gain_per_day(ld.c)])
 	check(is_equal_approx(lm.c.lifespan(), 120.0), "Qi Condensation lifespan 120 (classic)")
 	# seclusion
 	var age0 := lg.c.age_years()
@@ -74,7 +74,7 @@ func _initialize() -> void:
 	# store / items
 	lm.c.spirit_stones = 600
 	check(not lm.has_sect_store() and not lm.buy("foundation_pill", "sect"), "a Qingxu servant has no sect store")
-	check(lm.buy("foundation_pill", "market") and int(lm.c.items.foundation_pill) == 1 and lm.c.spirit_stones == 120, "the town market sells a Foundation Pill (480)")
+	check(lm.buy("foundation_pill", "market") and int(lm.c.items.foundation_pill) == 1 and lm.c.spirit_stones == 300, "the town market sells a Foundation Pill (300)")
 	lg.c.spirit_stones = 400
 	check(lg.has_sect_store() and lg.buy("foundation_pill", "sect") and lg.c.spirit_stones == 100, "a sect disciple buys it at the sect store (300)")
 	check(lg.price("layer_pill", "market") == 0 and lg.buy("layer_pill", "sect") == (lg.c.spirit_stones >= 0), "the Layer-Crossing Pill is sect-only")
