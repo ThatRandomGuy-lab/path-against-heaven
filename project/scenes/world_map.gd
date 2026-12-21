@@ -3,9 +3,9 @@ extends Control
 ## Click a place to see it; travel walks the road leg by leg while the calendar runs (events can fire per leg).
 
 const MAP_RECT := Rect2(30, 96, 1360, 930)
-const KIND_GLYPH := {"sect": "宗", "town": "镇", "city": "城", "village": "村", "camp": "营", "ground": "猎", "spot": "灵", "ruin": "墟"}
+const KIND_GLYPH := {"sect": "宗", "town": "镇", "city": "城", "village": "村", "camp": "营", "ground": "猎", "spot": "灵", "realm": "秘"}
 const KIND_COL := {"sect": Color(0.55, 0.16, 0.12), "town": Color(0.42, 0.32, 0.2), "city": Color(0.62, 0.48, 0.12),
-	"village": Color(0.45, 0.38, 0.26), "camp": Color(0.36, 0.3, 0.2), "ground": Color(0.22, 0.32, 0.18), "spot": Color(0.2, 0.42, 0.5), "ruin": Color(0.3, 0.28, 0.3)}
+	"village": Color(0.45, 0.38, 0.26), "camp": Color(0.36, 0.3, 0.2), "ground": Color(0.22, 0.32, 0.18), "spot": Color(0.2, 0.42, 0.5), "realm": Color(0.4, 0.22, 0.42)}
 
 var life: Life
 var c: Cultivator

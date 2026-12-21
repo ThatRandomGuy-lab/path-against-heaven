@@ -18,7 +18,7 @@ const MIST := [
 	["Xuanfeng Peaks", Vector2(0.88, 0.035)], ["Liufang Gate", Vector2(0.69, 0.985)],
 ]
 
-## kind: sect | town | city | village | camp | ground | spot | ruin
+## kind: sect | town | city | village | camp | ground | spot | realm (secret realm 秘境)
 ## services: market (id in MARKETS), sect (sect name), ground (CombatWorld ground), rooms (rent), tavern, inn (rest),
 ##           pleasure, board. (M1b.2c: the start caves come from Cultivation.STARTS / WorldMap.start_location.)
 const LOCATIONS := {
@@ -84,6 +84,16 @@ const LOCATIONS := {
 	"mistvenom_marsh": {"name": "Mistvenom Marsh", "region": "xuezhao", "kind": "ground", "pos": Vector2(0.61, 0.85), "qi": 1.0,
 		"services": {"ground": "marsh"},
 		"desc": "The poisoned edge of the blood marsh, where venom serpents coil under the lotus."},
+	# --- M1b.2c 2.2: secret realms 秘境 (SecretRealm; names in DESIGN/16)
+	"ancient_shrine": {"name": "Ancient Shrine Secret Realm", "region": "qinghe", "kind": "realm", "pos": Vector2(0.1, 0.645), "qi": 1.0,
+		"services": {"realm": "ancient_shrine"},
+		"desc": "Moss-eaten steps climb to a shrine no village claims. Once a year the doors of its inner hall stand open."},
+	"fallen_abode": {"name": "Fallen Immortal's Cave Abode", "region": "yunmu", "kind": "realm", "pos": Vector2(0.6, 0.12), "qi": 1.3,
+		"services": {"realm": "fallen_abode"},
+		"desc": "A rockslide half-buried the mouth of an old cave abode. The seal on its door still glows faintly."},
+	"blood_altar": {"name": "Blood Altar Secret Realm", "region": "xuezhao", "kind": "realm", "pos": Vector2(0.905, 0.625), "qi": 1.1,
+		"services": {"realm": "blood_altar"},
+		"desc": "Red mist pools over a sunken altar. Its guardians are of Foundation Establishment; most who enter at Qi Condensation are carried out."},
 	# --- Wanbao City
 	"wanbao_city": {"name": "Wanbao City", "region": "wanbao", "kind": "city", "pos": Vector2(0.52, 0.56), "qi": 0.6,
 		"services": {"market": "wanbao", "rooms": true, "tavern": true, "inn": true, "pleasure": true},
@@ -101,6 +111,9 @@ const ROADS := [
 	["cloudmist_town", "hermits_peak", 5],
 	["wanbao_city", "puppet_village", 18], ["puppet_village", "xuesha_sect", 3], ["puppet_village", "mistvenom_marsh", 3],
 	["xuesha_sect", "mistvenom_marsh", 4], ["xuesha_sect", "blood_pens", 1],
+	["ancient_shrine", "qingxu_sect", 3], ["ancient_shrine", "iron_tusk_hills", 2],
+	["fallen_abode", "rockfall_ravine", 1], ["fallen_abode", "xuanji_sect", 3],
+	["blood_altar", "xuesha_sect", 3], ["blood_altar", "blood_pens", 2],
 ]
 
 ## Town markets: what they stock and how they price (buy = what you pay, sell = what they pay for materials).
@@ -109,7 +122,8 @@ const PLACE_ELEMENTS := {"qingxu_sect": ["fire"], "qinghe_city": ["earth"], "wil
 	"forest_edge": ["wood"], "hunters_camp": ["wood"], "spirit_spring": ["water", "wood"], "deep_forest": ["wood"],
 	"xuanji_sect": ["metal"], "beast_garden": ["wood"], "cloudmist_town": ["water"], "rockfall_ravine": ["earth"],
 	"thundercloud_cliffs": ["lightning", "metal"], "hermits_peak": ["wind", "wood"], "xuesha_sect": ["blood"], "blood_pens": ["blood"],
-	"puppet_village": ["dark"], "mistvenom_marsh": ["poison", "water"], "wanbao_city": ["metal"]}
+	"puppet_village": ["dark"], "mistvenom_marsh": ["poison", "water"], "wanbao_city": ["metal"],
+	"ancient_shrine": ["fire", "earth"], "fallen_abode": ["metal", "earth"], "blood_altar": ["blood"]}
 static func place_elements(id: String) -> Array:
 	return PLACE_ELEMENTS.get(id, [])
 

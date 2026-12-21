@@ -112,6 +112,10 @@ func _load_story() -> void:
 	story.bind_external_function("adult_ok", self, "_x_adult_ok", true)
 	story.bind_external_function("attr", self, "_x_attr", true)
 	story.bind_external_function("talent", self, "_x_talent", true)
+	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
+	story.bind_external_function("realm_first", self, "_x_realm_first", true)
+	for f2 in ["realm_pass", "realm_clear", "manual"]:
+		story.bind_external_function(f2, self, "_x_" + f2, false)
 	var c := life.c
 	var vs = story.variables_state
 	GameSettings.load_once()
@@ -325,6 +329,37 @@ func _x_talent(id):
 		if String((life.c.get(k) as Dictionary).get("id", "")) == String(id):
 			return true
 	return false
+
+## M1b.2c 2.2: secret realms. realm_stage = trials and guardians passed; realm_pass(id, n) records a passed
+## step (only ever forward); realm_first = the inheritance is still waiting; realm_clear closes the realm for a year.
+func _x_realm_stage(id):
+	return SecretRealm.stage(life, String(id))
+
+func _x_realm_first(id):
+	return not SecretRealm.inherited(life, String(id))
+
+func _x_realm_pass(id, n):
+	SecretRealm.set_stage(life, String(id), int(n))
+	return true
+
+func _x_realm_clear(id):
+	SecretRealm.clear(life, String(id))
+	return true
+
+## An inheritance manual of the given grade, in a weapon form you do not have yet (palm first); returns its name.
+func _x_manual(grade):
+	var forms := ["palm", "finger", "spear", "saber", "fist", "spell", "sword"]
+	var have := life.c.manuals.map(func(m): return String(m.form))
+	var form := "palm"
+	for f in forms:
+		if not have.has(f):
+			form = f
+			break
+	var art := {"form": form, "grade": String(grade), "affixes": [], "mastery": 5}
+	art["name"] = Arts.manual_name(form, String(grade), life.c.element())
+	life.c.manuals.append(art)
+	life.c.add_log("Received the inheritance manual %s." % art.name, true)
+	return String(art.name)
 
 ## The age/consent guard (Phase 7 §8): every participant 18+, and the 18+ toggle on.
 func _x_adult_ok(a, b):

@@ -6,6 +6,7 @@ All agents working in this repo (the OpenCode `pah-orchestrator` and `pah-execut
 - **What it is:** an 18+ top-down xianxia action RPG with a cultivation life loop, built in **Godot 4.8** (GDScript) for PC.
 - **Where things stand:** the status lives in `ROADMAP.md` (plan, phases, backlog) and `PROGRESS.md` (status, decisions log, Buzz spend, forbidden list). The latest build report is the newest `DESIGN/M*-report.md`.
 - **Design docs:** `DESIGN/NN-*.md`, numbered. A feature is built only after its design doc is approved by the user.
+- **Naming (the user's rule):** world-building, plot, events, places, systems and UI text use xianxia / donghua / manhua terms ("secret realm", not "ruin"; "cave abode", "inheritance", "Mission Hall", "contribution points"). The glossary and every fixed name are in `DESIGN/16-xianxia-glossary.md`; add new names there.
 
 | Path | Contents |
 |---|---|
@@ -38,6 +39,7 @@ On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is 
 - Text sizes go through `Ui.fs(size)` (the user's text-size setting). Full-window backgrounds use `Ui.fill()`; centred panels use `Ui.fit_stage()`.
 - Text on parchment uses dark ink. Never use pale text on light panels.
 - A script error in a headless test makes Godot stop in the debugger, so the suite looks like a timeout. Send the output to a file and search it for `SCRIPT ERROR`.
+- In Ink, a `# fight:` tag alone on a knot's first line becomes a knot tag and the fight never starts. Write it on a line of text (`The boars charge. # fight: x`). The Ink build rejects the bare form.
 - A hidden child of a `GridContainer` gives up its cell, so every later cell shifts. Hide grid cells with `modulate.a = 0` instead.
 - Saves are versioned (`scripts/core/save_system.gd`). A data-model change needs a migration in `from_dict`, or an explicit "new game required" decision.
 

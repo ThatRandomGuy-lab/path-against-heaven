@@ -99,10 +99,10 @@ A start decides **where your story begins**, not how strong you are.
 ---
 
 ## 6. World content (2c, already approved in DESIGN/13 §8, adjusted for starts)
-- **3 ruins:** an event chain each, with 1–3 guardian fights, stat-gated rooms and a treasure.
-  - **Old Shrine** (Qinghe)
-  - a **collapsed cave abode** (Yunmu), which can become your cave
-  - the **Blood Altar** (Xuezhao)
+- **3 secret realms 秘境** (renamed from "ruins" by you, 2026-12-22; names in `DESIGN/16`): an Ink chain each, with realm-guardian fights, stat- and talent-gated trials and an inheritance. Each opens once a year.
+  - **Ancient Shrine Secret Realm 古祠秘境** (Qinghe)
+  - **Fallen Immortal's Cave Abode 陨仙洞府** (Yunmu), which becomes your cave (qi 1.3)
+  - **Blood Altar Secret Realm 血坛秘境** (Xuezhao), warned but not blocked at Qi Condensation
 - **Sect mission boards:** hunt, gather, deliver and escort, with journal deadlines; they pay contribution points for the sect store.
   - The Qingxu servant gets chores and can be promoted to outer disciple, which opens the store.
 - **Wanbao bounty board:** the Red-Silk Thief, Bone-Digger Hu (who carries a stolen physique) and **you**, once your infamy is high enough.
@@ -124,8 +124,8 @@ A start decides **where your story begins**, not how strong you are.
 
 | Item | Buzz *proposed* |
 |---|---|
-| 3 ruin backdrops | ~15 |
-| ~16 event illustrations (ruins, boards, bounties, raids, trial) | ~70 |
+| 3 secret-realm backdrops | ~15 |
+| ~16 event illustrations (secret realms, halls, bounties, raids, trial) | ~70 |
 | 4 start cards for creation page 2 (WAI; the gender-neutral scene, not the hero) | ~20 |
 | Wanderer hut backdrop, 2 board backdrops (sect board, bounty board) | ~15 |
 | 2 bounty-target portraits (Red-Silk Thief, Bone-Digger Hu) | ~10 |
@@ -152,7 +152,7 @@ A start decides **where your story begins**, not how strong you are.
 | 1.8 | Pace: faster base cultivation; balance bot to 20–30 min per QC life for each start and tier | M |
 | **Stage 2: world content** | | |
 | 2.1 | `origin` → start/sect retrofit across the director, events and stores | M |
-| 2.2 | 3 ruin chains, guardian fights, stat-gated rooms | L |
+| 2.2 | 3 secret realms: guardian fights, stat-gated trials, inheritances | L |
 | 2.3 | Sect mission boards, contribution points, servant promotion | M |
 | 2.4 | Wanbao bounty board (2 + you) | S |
 | 2.5 | Xuesha raids world event | M |
@@ -227,3 +227,5 @@ The proposed seed table (×1.0 / 0.6 / 0.35 / 0.15) over-corrects: root speed ×
 | Auto holds its ultimate (your answer, 2026-12-22) | ✅ in auto-battle the hero does not start its ultimate while a hostile with a fast lane attack (lunge, charge, dive, boulder) is within reach + 120 px and that attack is winding up or comes off cooldown within 0.9 s. Lunge hits **9 → 0** (32 attacks); boulder, dive and charge stay at 0; against two serpents auto still used its ultimate 13 times in 60 s. Manual play unchanged. 21 suites / 584 checks pass |
 | 1.7 Creation step pages | ✅ built: five pages (1 Name and gender with the portrait · 2 four painted start cards (placeholder art from earlier rounds) · 3 Root: Fate stone ceremony or Choice elements and fusions with costs · 4 Talents and attributes: Fate tablets with rerolls, or the Choice shop (cost first in each list) and +/− attribute placing with the 25 cap · 5 Difficulty, death mode and 3 save-slot cards). A "Your life" sidebar on pages 3–5 is the full build summary. Back and Next always visible (Back = Menu on page 1, Next = Begin on page 5); Next and the later steps are disabled with the reason while a Choice page is invalid. **Review 9 fixed:** `Ui.dropdown` no longer widens to its longest item (trims with "…" everywhere); the save slot is now 3 wrapping cards; pages and sidebar sit in scroll areas. `render_creation.gd` checks every page in Fate and Choice at 100/120/140% text on 1920×1080 and 2520×1080: nothing taller than its area, nothing sticking out, buttons clear of the parchment (96 checks per size). Shots: `DESIGN/shots/m1b2c/`. 21 suites / 604 checks pass (+20 paging checks in `test_creation.gd`) |
 | 2.1 origin → start retrofit | ✅ most of it landed in 1.5 (every event condition, the director and the stores already use start / sect / rank). Finished: the dead origin names (mortal / genius / demonic) removed from conditions and the Ink linter; **stat and talent gates** for stage 2 — conditions may call `attr("body") >= 25`, and Ink options may call `attr(name)` and `talent(id)` (locked options keep the `§lock:` hint); the sect summons no longer smells of "old blood" for Qingxu disciples. +4 checks in `test_events.gd` |
+| 2.1b sect grounds | ✅ the Beast Garden and Blood Pens name their sect (`members`), so no origin keys remain anywhere |
+| 2.2 Secret realms (your answers 2026-12-22) | ✅ three map locations (秘 markers) with an Enter button; `SecretRealm` keeps each realm's progress. **Your answers:** losing a guardian throws you out injured and **keeps your progress**; the realm **seals for a year** after the inheritance and reopens with a smaller reward; the Blood Altar **warns** a Qi Condensation visitor and offers a way back; the cave abode becomes your cave at **qi 1.3**. Trials: Comprehension 22 or Body 22 (riddle door), Divine Sense 22 (formation corridor), Body 25 (stone door, a bonus Soul-Nourishing Jade), Charm 22 (the blood spirit, a bonus Marrow-Setting Pill and Soul Lamp); each also has a slow or painful way through, and Truth Eye / Heaven Eye / Fiend Eye or Fiend Body options. Inheritances: Sun-Flame Fruit + Foundation Pill + 150 stones · the cave + a spirit-grade manual in a new form + 120 stones · the Graft Canon + Soul Lamp + 200 stones, and the altar works for blood sacrifice. Guardians reuse existing foes under realm names (Self-Styled Shrine Keeper, Bronze Guardian Puppet, Altar Keeper…). Illustrations are placeholders until 2.9. The Ink build now rejects a bare `# fight:` tag on a knot's first line (it silently skipped the fight). `test_realms.gd` (26 checks), `render_realms.gd`. 22 suites / 635 checks pass |

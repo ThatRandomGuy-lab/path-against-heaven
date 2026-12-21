@@ -222,8 +222,11 @@ func _build_actions() -> void:
 		here.append(["货", "The peddler's cart (a few days only)", func(): _open_store("peddler")])
 	if S.has("rooms"):
 		here.append(["房", "Quiet Rooms (rent, qi %.1f)" % WorldMap.ROOM_QI, _open_rooms])
-	if c.location in ["xuesha_sect", "blood_pens"] and Demonic.knows(c, "sutra_blood"):
+	if Demonic.altar_here(life) and Demonic.knows(c, "sutra_blood"):
 		here.append(["血", "Blood altar (%d captive%s)" % [Demonic.captives(c).size(), "" if Demonic.captives(c).size() == 1 else "s"], _open_altar])
+	if S.has("realm"):   # M1b.2c 2.2: a secret realm 秘境 (sealed for a year after you clear it)
+		var rid := String(S.realm)
+		here.append(["秘", SecretRealm.button_text(life, rid), (func(): _play_event(String(SecretRealm.REALMS[rid].event))) if SecretRealm.is_open(life, rid) else Callable()])
 	if S.has("tavern"):
 		here.append(["酒", "Tavern: drink and listen", _open_tavern])
 	GameSettings.load_once()
@@ -241,8 +244,9 @@ func _build_actions() -> void:
 			row.add_theme_constant_override("separation", 8)
 			act_box.add_child(row)
 			row.add_child(UiTheme.seal(spec[0], Vector2(52, 52), 32))
-			var b := Ui.button(spec[1], spec[2])
+			var b := Ui.button(spec[1], spec[2] if (spec[2] as Callable).is_valid() else func(): pass)
 			b.toggle_mode = false
+			b.disabled = not (spec[2] as Callable).is_valid()
 			b.custom_minimum_size = Vector2(336, 52)
 			b.add_theme_font_size_override("font_size", Ui.fs(20))
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

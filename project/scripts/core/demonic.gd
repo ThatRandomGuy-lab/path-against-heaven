@@ -135,7 +135,13 @@ static func captives(c: Cultivator) -> Array:
 	return c.flags.get("captives", [])
 
 static func can_sacrifice(l: Life) -> bool:
-	return knows(l.c, "sutra_blood") and l.c.location in ["xuesha_sect", "blood_pens"] and not captives(l.c).is_empty()
+	return knows(l.c, "sutra_blood") and altar_here(l) and not captives(l.c).is_empty()
+
+
+## M1b.2c 2.2: a blood altar here (the Xuesha Sect and its pens, or the Blood Altar Secret Realm once you have
+## taken its inheritance).
+static func altar_here(l: Life) -> bool:
+	return l.c.location in ["xuesha_sect", "blood_pens"] or (l.c.location == "blood_altar" and SecretRealm.inherited(l, "blood_altar"))
 
 static func sacrifice(l: Life, idx: int) -> String:
 	var c := l.c

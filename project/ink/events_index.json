@@ -112,6 +112,48 @@
    "dark": false,
    "kind": "fortune"
   },
+  "realm_shrine": {
+   "title": "Ancient Shrine Secret Realm",
+   "trigger": "realm",
+   "region": "",
+   "location": "ancient_shrine",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_sect_summons",
+   "adult": false,
+   "dark": false,
+   "kind": "realm"
+  },
+  "realm_abode": {
+   "title": "Fallen Immortal's Cave Abode",
+   "trigger": "realm",
+   "region": "",
+   "location": "fallen_abode",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_hermit_chess",
+   "adult": false,
+   "dark": false,
+   "kind": "realm"
+  },
+  "realm_altar": {
+   "title": "Blood Altar Secret Realm",
+   "trigger": "realm",
+   "region": "",
+   "location": "blood_altar",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_sacrifice",
+   "adult": false,
+   "dark": false,
+   "kind": "realm"
+  },
   "pickpocket": {
    "title": "A Hand in Your Sleeve",
    "trigger": "enter",

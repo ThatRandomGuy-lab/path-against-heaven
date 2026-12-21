@@ -27,6 +27,11 @@ EXTERNAL infamy(n)
 EXTERNAL lose_talent()
 EXTERNAL attr(name)
 EXTERNAL talent(id)
+EXTERNAL realm_stage(id)
+EXTERNAL realm_first(id)
+EXTERNAL realm_pass(id, n)
+EXTERNAL realm_clear(id)
+EXTERNAL manual(grade)
 
 VAR realm = 1
 VAR layer = 1

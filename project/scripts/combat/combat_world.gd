@@ -703,6 +703,17 @@ const ENCOUNTERS := {
 	"elder_test": {"name": "Xuanji Sect · the elder's test", "enemies": [["caster", 1]]},
 	"hunters": {"name": "Bounty hunters on the road", "enemies": [["hunter", 3]]},
 	"bone_digger": {"name": "The bone digger", "enemies": [["digger", 1]]},
+	# M1b.2c 2.2: secret-realm guardians (existing foes under their realm names; "names" relabels them)
+	"realm_shrine_boars": {"name": "Ancient Shrine · boars in the courtyard", "ground": "hills", "enemies": [["boar", 2]]},
+	"realm_shrine_keeper": {"name": "Ancient Shrine · the self-styled keeper", "enemies": [["rogue", 1], ["caster", 1]],
+		"names": {"rogue": "Self-Styled Shrine Keeper", "caster": "Keeper's Sworn Brother"}},
+	"realm_abode_apes": {"name": "Fallen Immortal's Cave Abode · apes in the rubble", "ground": "ravine", "enemies": [["ape", 2]]},
+	"realm_abode_puppet": {"name": "Fallen Immortal's Cave Abode · the guardian puppet", "enemies": [["digger", 1]],
+		"names": {"digger": "Bronze Guardian Puppet"}},
+	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultists", "enemies": [["rogue", 2], ["caster", 1]],
+		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
+	"realm_altar_keeper": {"name": "Blood Altar · the altar keeper", "enemies": [["digger", 1], ["caster", 1]],
+		"names": {"digger": "Altar Keeper", "caster": "Blood Altar Adept"}},
 }
 const REGION_LOOK := {"qinghe": "hills", "baishou": "baishou", "yunmu": "ravine", "xuezhao": "marsh", "wanbao": "hills"}
 
@@ -738,6 +749,8 @@ func _build_encounter(opts: Dictionary) -> void:
 			if a.kind == "human":
 				_relabel_by_player(a, String(e[0]), opts)
 				_npc_talents(a)
+			if (enc.get("names", {}) as Dictionary).has(String(e[0])):
+				a.fname = String(enc.names[String(e[0])])
 			i += 1
 
 func _make_ground() -> void:
