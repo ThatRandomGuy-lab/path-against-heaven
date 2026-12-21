@@ -41,6 +41,8 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
 | The Xuesha raids | 血煞宗劫掠 | The Blood Fiend Sect's captive-taking season in the Qinghe Kingdom (2.5). |
 | Flesh broker | 人贩 | The cage-keeper who sells captives at Puppet Village (2.5). |
+| Root-reading crystal | 测灵石 | The Qingxu examination's first test (2.6). |
+| The Blood Pit | 血池 | The Xuesha entrance examination (2.6). |
 
 ## Other common terms (use when they come up)
 | Term | Chinese | Meaning |

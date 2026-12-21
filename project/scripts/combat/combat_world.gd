@@ -712,6 +712,9 @@ const ENCOUNTERS := {
 		"names": {"digger": "Bronze Guardian Puppet"}},
 	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultists", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
+	# M1b.2c 2.6: sect entrance examinations
+	"exam_spar": {"name": "Entrance examination · sparring", "enemies": [["rogue", 1]], "names": {"rogue": "Qingxu Outer Disciple"}},
+	"exam_blood_pit": {"name": "Entrance examination · the Blood Pit", "ground": "baishou", "enemies": [["wolf", 3], ["boar", 1]]},
 	# M1b.2c 2.5: the Xuesha raids
 	"raid_raiders": {"name": "Xuesha raiders", "enemies": [["rogue", 2], ["caster", 1]], "names": {"rogue": "Xuesha Raider", "caster": "Blood-Robed Adept"}},
 	"raid_road": {"name": "Ambush · Xuesha slavers on the road", "enemies": [["rogue", 2], ["hunter", 1]], "names": {"rogue": "Xuesha Raider", "hunter": "Slaver with a Net"}},

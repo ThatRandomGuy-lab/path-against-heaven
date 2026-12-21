@@ -267,6 +267,7 @@ func _world_month() -> void:
 	world.peddler = pd
 	world["quiet"] = int(world.get("quiet", 0)) + 1   # months without an event (the director's drought fix)
 	World.month(self)
+	SectExam.month(self)   # M1b.2c 2.6
 	_doom_month()
 	_talent_month()
 	Demonic.month(self)
@@ -963,6 +964,8 @@ func fight_opts(id: String) -> Dictionary:
 		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0)))
 		if enc_id == "hunters":   # M1b.2b: the bigger the bounty, the better the hunters
 			o["enemy_scale"] = float(o.enemy_scale) * (1.0 + c.infamy / 150.0)
+		if enc_id == "exam_blood_pit":   # M1b.2c 2.6: no healing pills in the Blood Pit (you get them back after)
+			o.combat_items["pill_vitality"] = 0
 		if enc_id == "bounty_hu" and not (BountyHall.data(self).hu_talent as Dictionary).is_empty():
 			var ht: Dictionary = BountyHall.data(self).hu_talent
 			o["npc_carry"] = {"type": "digger", "kind": ht.kind, "talent": ht.talent}
@@ -1107,7 +1110,10 @@ func apply_fight(r: Dictionary) -> Array:
 	var stones := int(round((int(r.get("spirit_stones", 0)) + 20 * cores) * (1.0 + c.tmod("loot") + clampf(0.01 * Attributes.d(c.fortune), -0.15, 0.4))))
 	c.spirit_stones += stones
 	c.manuals = r.get("manuals", c.manuals)
+	var held := int(c.combat_items.get("pill_vitality", 0))
 	c.combat_items = r.get("combat_items", c.combat_items)
+	if String(r.get("fight", "")) == "event:exam_blood_pit":
+		c.combat_items["pill_vitality"] = held
 	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
 	if stones > 0:
 		lines.append("Spirit stones +%d (beast cores sold)" % stones)

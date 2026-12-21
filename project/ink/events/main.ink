@@ -38,6 +38,7 @@ EXTERNAL bounty_result(won)
 EXTERNAL raid_defend(won)
 EXTERNAL raid_lead(won)
 EXTERNAL buy_captive()
+EXTERNAL exam_join()
 
 VAR realm = 1
 VAR layer = 1
@@ -60,5 +61,6 @@ VAR spring = false
 VAR raid = false
 VAR dark = false
 VAR xuesha = false
+VAR root_tier = 1
 
 -> END

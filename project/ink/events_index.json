@@ -84,6 +84,48 @@
    "dark": false,
    "kind": "ambush"
   },
+  "exam_qingxu": {
+   "title": "The Qingxu Entrance Examination",
+   "trigger": "mission",
+   "region": "",
+   "location": "qingxu_sect",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_elder_test",
+   "adult": false,
+   "dark": false,
+   "kind": "mission"
+  },
+  "exam_xuanji": {
+   "title": "The Xuanji Entrance Examination",
+   "trigger": "mission",
+   "region": "",
+   "location": "xuanji_sect",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_hermit_chess",
+   "adult": false,
+   "dark": false,
+   "kind": "mission"
+  },
+  "exam_xuesha": {
+   "title": "The Xuesha Entrance Examination",
+   "trigger": "mission",
+   "region": "",
+   "location": "xuesha_sect",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_sacrifice",
+   "adult": false,
+   "dark": false,
+   "kind": "mission"
+  },
   "mission_escort": {
    "title": "The Caravan's Last Stretch",
    "trigger": "mission",

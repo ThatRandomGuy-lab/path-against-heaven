@@ -229,6 +229,10 @@ func _build_actions() -> void:
 		here.append(["宗", "Sect store · %s" % c.sect, func(): _open_store("sect")])
 	if BountyHall.hall_here(life):   # M1b.2c 2.4: Wanbao's Bounty Hall 悬赏堂
 		here.append(["赏", "Bounty Hall%s" % ("  (you are on the board)" if BountyHall.wanted(life) else ""), func(): _open_bounties()])
+	var gt := SectExam.gate_text(life, c.location)   # M1b.2c 2.6: the entrance examination 收徒大典 for Wanderers
+	if gt != "":
+		var exam_go := func(): _play_event(SectExam.begin(life, c.location))
+		here.append(["考", gt, exam_go if SectExam.blocked(life, c.location) == "" else Callable()])
 	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
 		here.append(["任", "Mission Hall · %d contribution" % c.contribution, func(): _open_missions()])
 	if life.peddler_here():

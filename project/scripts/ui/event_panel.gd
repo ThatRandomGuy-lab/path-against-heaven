@@ -114,7 +114,7 @@ func _load_story() -> void:
 	story.bind_external_function("talent", self, "_x_talent", true)
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
-	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive"]:
+	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "exam_join"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 	var c := life.c
 	var vs = story.variables_state
@@ -125,7 +125,7 @@ func _load_story() -> void:
 			["toggle18", GameSettings.adult], ["name", c.name], ["male", c.gender == "male"],
 			["sect", c.sect], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
 			["spring", life.spring_flowing()], ["raid", World.raid_active(life)], ["dark", GameSettings.dark],
-			["xuesha", c.sect == "Xuesha Sect"]]:
+			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)]]:
 		vs.set_variable(kv[0], kv[1])
 
 func _open() -> void:
@@ -395,6 +395,10 @@ func _x_raid_lead(won):
 	life.c.flags["captives"] = (life.c.flags.get("captives", []) as Array) + [cap]
 	life.c.add_log("Led a Xuesha raid on %s." % life.here().get("name", ""), true)
 	return MissionHall.raid_done(life)
+
+## M1b.2c 2.6: you passed a sect's entrance examination here.
+func _x_exam_join():
+	return SectExam.join(life)
 
 ## Buy a caged captive at Puppet Village (dark path only).
 func _x_buy_captive():
