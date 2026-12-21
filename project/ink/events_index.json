@@ -56,6 +56,34 @@
    "dark": false,
    "kind": "ambush"
   },
+  "mission_escort": {
+   "title": "The Caravan's Last Stretch",
+   "trigger": "mission",
+   "region": "",
+   "location": "",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_ambush_bandits",
+   "adult": false,
+   "dark": false,
+   "kind": "mission"
+  },
+  "outer_exam": {
+   "title": "The Outer-Disciple Examination",
+   "trigger": "mission",
+   "region": "",
+   "location": "qingxu_sect",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_elder_test",
+   "adult": false,
+   "dark": false,
+   "kind": "mission"
+  },
   "ferry_toll": {
    "title": "The Ferryman's Toll",
    "trigger": "travel",

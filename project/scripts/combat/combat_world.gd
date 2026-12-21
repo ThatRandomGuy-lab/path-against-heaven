@@ -712,6 +712,11 @@ const ENCOUNTERS := {
 		"names": {"digger": "Bronze Guardian Puppet"}},
 	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultists", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
+	# M1b.2c 2.3: Mission Hall fights
+	"escort_raiders": {"name": "Escort · raiders on the last stretch", "enemies": [["rogue", 2], ["caster", 1]],
+		"names": {"rogue": "Caravan Raider", "caster": "Raider Adept"}},
+	"outer_exam": {"name": "Outer-disciple examination", "enemies": [["rogue", 1]],
+		"names": {"rogue": "Examining Senior Brother"}},
 	"realm_altar_keeper": {"name": "Blood Altar · the altar keeper", "enemies": [["digger", 1], ["caster", 1]],
 		"names": {"digger": "Altar Keeper", "caster": "Blood Altar Adept"}},
 }

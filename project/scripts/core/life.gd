@@ -251,6 +251,7 @@ func _world_time(days: float) -> void:
 	while float(world.tick) >= MONTH:
 		world.tick = float(world.tick) - MONTH
 		_world_month()
+	MissionHall.tick(self)   # M1b.2c 2.3: missions past their deadline fail
 
 func _world_month() -> void:
 	# the travelling peddler visits your starting cave every 2–4 months, for 5 days
@@ -1105,6 +1106,7 @@ func apply_fight(r: Dictionary) -> Array:
 	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
 	if stones > 0:
 		lines.append("Spirit stones +%d (beast cores sold)" % stones)
+	lines.append_array(MissionHall.on_fight(self, r))   # M1b.2c 2.3: hunting missions count your kills
 	# Double Pupils: copy the basic art of a cultivator you defeated
 	if won and String(c.eye.get("id", "")) == "double_pupil":
 		for t in r.get("kills", {}):

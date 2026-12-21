@@ -75,7 +75,13 @@ func _ready() -> void:
 				_message("A hidden spot", [hs])
 			elif life.world.has("spoils"):
 				_open_spoils.call_deferred()   # spoils from a fight on the road
-			_trigger.call_deferred("enter")
+			var arr := MissionHall.on_arrive(life)   # M1b.2c 2.3: deliveries finish here; an escort ends in a fight
+			if not (arr.lines as Array).is_empty() and hs == "" and not life.world.has("spoils"):
+				_message("Mission complete", arr.lines)
+			if String(arr.event) != "":
+				_play_event.call_deferred(String(arr.event))
+			else:
+				_trigger.call_deferred("enter")
 
 # ---------------------------------------------------------------- layout
 func _build() -> void:
@@ -218,6 +224,8 @@ func _build_actions() -> void:
 		here.append(["市", String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
 	if life.sect_store_here():
 		here.append(["宗", "Sect store · %s" % c.sect, func(): _open_store("sect")])
+	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
+		here.append(["任", "Mission Hall · %d contribution" % c.contribution, func(): _open_missions()])
 	if life.peddler_here():
 		here.append(["货", "The peddler's cart (a few days only)", func(): _open_store("peddler")])
 	if S.has("rooms"):
@@ -814,6 +822,55 @@ func _quick_name(id: String) -> String:
 			return it.name
 	return id
 
+## M1b.2c 2.3: the Mission Hall 任务堂: chores (servants) or the mission board, your active missions,
+## hand-ins, the outer-disciple examination and the Contribution Exchange.
+func _open_missions(msg := "") -> void:
+	_open_dialog("%s Mission Hall · %d contribution" % [c.sect, c.contribution])
+	if msg != "":
+		_text(msg, 21, Color(0.3, 0.16, 0.05))
+	if MissionHall.is_servant(life):
+		_text("Servant chores (杂役): no fighting, a little contribution. A servant with %d contribution at Qi Condensation %d may sit the outer-disciple examination." % [MissionHall.PROMOTE_CP, MissionHall.PROMOTE_LAYER], 19, Color(0.24, 0.18, 0.13))
+		for ch in MissionHall.CHORES:
+			_btn("%s · %d days · +%d contribution, +%d stones" % [ch.title, int(ch.days), int(ch.cp), int(ch.stones)], func():
+				var r := MissionHall.do_chore(life, String(ch.id))
+				if not c.alive:
+					_close_dialog()
+					_death_screen()
+					return
+				_open_missions(r))
+		var eb := _btn("Sit the outer-disciple examination", func():
+			_close_dialog()
+			_play_event("outer_exam"))
+		eb.disabled = not MissionHall.can_take_exam(life)
+		if eb.disabled:
+			eb.text += "   (needs %s)" % MissionHall.exam_needs(life)
+	else:
+		var act: Array = MissionHall.data(life).active
+		_text("Your missions (%d / %d)" % [act.size(), MissionHall.MAX_ACTIVE], 24)
+		if act.is_empty():
+			_text("None taken.", 20, Color(0.24, 0.18, 0.13))
+		for ln in MissionHall.journal(life):
+			_text("· " + String(ln), 19)
+		for m in act:
+			if MissionHall.ready_to_hand_in(life, m):
+				_btn("Hand in %d × %s" % [int(m.need), String(m.mat)], func(): _open_missions(MissionHall.hand_in(life, int(m.id))))
+		_text("The board (new missions each month)", 24)
+		var bd := MissionHall.board(life)
+		if bd.is_empty():
+			_text("The board is bare until next month.", 20, Color(0.24, 0.18, 0.13))
+		for m in bd:
+			var b := _btn("%s · %d days · +%d contribution, +%d stones" % [m.title, int(m.days), int(m.cp), int(m.stones)], func():
+				MissionHall.accept(life, int(m.id))
+				_open_missions())
+			b.disabled = not MissionHall.can_accept(life)
+	_text("Contribution Exchange (贡献兑换)", 24)
+	for e in MissionHall.exchange(life):
+		var why := MissionHall.exchange_block(life, e)
+		var xb := _btn("%s — %d contribution%s" % [MissionHall.exchange_name(life, e), int(e.cp), "" if why == "" else "   (%s)" % why], func():
+			_open_missions(MissionHall.buy(life, String(e.id))))
+		xb.disabled = why != ""
+	_btn("Close", _close_dialog)
+
 func _open_store(store := "market") -> void:
 	var title := "Sect store · %s (disciple prices)" % c.sect if store == "sect" else String(WorldMap.MARKETS.get(store, {}).get("name", "Market"))
 	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
@@ -963,7 +1020,13 @@ func _open_journal() -> void:
 	if World.tide_active(life):
 		_text("Now: the Baishou Beast Tide floods the Qinghe border.", 21, Color(0.5, 0.25, 0.05))
 	_text("Missions", 28)
-	_text("No missions yet. (Sect mission boards and the Wanbao bounty board arrive in M1b.2.)", 20, Color(0.24, 0.18, 0.13))
+	var mj := MissionHall.journal(life)
+	if mj.is_empty():
+		_text("No missions. Take them at your sect's Mission Hall%s." % ("" if c.sect != "" else " (once a sect accepts you)"), 20, Color(0.24, 0.18, 0.13))
+	for ln in mj:
+		_text("· " + String(ln), 20)
+	if c.sect != "":
+		_text("Contribution: %d points (%s)" % [c.contribution, c.sect], 20, Color(0.24, 0.18, 0.13))
 	_text("Your Chronicle is in the character screen (C).", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 

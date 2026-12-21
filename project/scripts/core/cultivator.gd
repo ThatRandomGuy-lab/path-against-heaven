@@ -7,6 +7,7 @@ var gender := "male"
 var start := "qingxu"            # M1b.2c: qingxu | xuanji | xuesha | wanderer (Cultivation.STARTS)
 var sect := "Qingxu Sect"        # "" for the Wanderer
 var rank := "servant"            # servant | outer | inner | none
+var contribution := 0            # M1b.2c 2.3: sect contribution points 贡献点 (Mission Hall)
 var root := {"elements": {"fire": 50}, "fused": []}   # M1b.2: element -> purity 1..100 (Talents)
 var root_mode := "fate"          # fate (rolled, +5 Fortune) | choice
 var physique := {}               # M1b.2: {"id", "stage"} (Talents.PHYSIQUES) or {}
@@ -153,7 +154,7 @@ func rebuild_chronicle() -> void:
 
 func to_dict() -> Dictionary:
 	var d := {}
-	for k in ["name", "gender", "start", "sect", "rank", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
+	for k in ["name", "gender", "start", "sect", "rank", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
 			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
 			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "chronicle", "stats"]:

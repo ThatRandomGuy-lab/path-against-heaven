@@ -32,6 +32,8 @@ EXTERNAL realm_first(id)
 EXTERNAL realm_pass(id, n)
 EXTERNAL realm_clear(id)
 EXTERNAL manual(grade)
+EXTERNAL promote()
+EXTERNAL escort_result(won)
 
 VAR realm = 1
 VAR layer = 1

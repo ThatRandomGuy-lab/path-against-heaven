@@ -201,7 +201,7 @@ func _initialize() -> void:
 	await process_frame
 	check(tc_cr.REROLLS == {"root": 3, "physique": 2, "bone": 2, "eye": 1} and tc_cr.rerolls == {"root": 3, "physique": 2, "bone": 2, "eye": 1} and tc_cr.begin_btn != null and not tc_cr.begin_btn.disabled, "creation screen: Fate mode starts with its rerolls (3/2/2/1) and Begin enabled")
 	var tc_fate_made: Cultivator = tc_cr._make_cultivator()
-	check(tc_fate_made.root_mode == "fate" and is_equal_approx(tc_fate_made.fortune, float(tc_cr.attrs.fortune) + 5.0) and is_equal_approx(float(tc_fate_made.attrs.body), float(tc_cr.attrs.body)), "Fate mode: the new life gets the rolled attributes +5 Fortune")
+	check(tc_fate_made.root_mode == "fate" and is_equal_approx(float(tc_fate_made.attrs.fortune), float(tc_cr.attrs.fortune) + 5.0) and is_equal_approx(float(tc_fate_made.attrs.body), float(tc_cr.attrs.body)), "Fate mode: the new life gets the rolled attributes +5 Fortune")
 	tc_cr.root_mode = "choice"
 	tc_cr.chosen.clear()
 	tc_cr._toggle("metal", true)
