@@ -221,15 +221,18 @@ func _think() -> void:
 	if not me.basic_spec.is_empty() and dist <= maxf(reach, 120.0):
 		me.want_basic = true
 
-# ------------------------------------------------------------------ M1b.2c 1.3a: auto-dodge telegraphs
+# ------------------------------------------------------------------ M1b.2c 1.3a: auto-dodge telegraphs and lanes
 ## Walking out has to beat the landing time by this buffer; otherwise auto-battle dashes (Space).
 const DODGE_BUFFER := 0.12
 ## Fixed direction samples for picking an escape (no RNG, so the result stays deterministic).
 const DODGE_DIRS := 16
+## M1b.2c 1.3b: lanes: prefer sidestepping across the lane over running along it.
+const DODGE_LANE_PEN := 45.0
 
-## Auto-battle escape: when the actor overlaps a hostile zone (telegraph strike or ground hazard), takes over
-## its movement for this frame: picks the shortest exit that clears every overlapping zone (16 fixed
-## directions, preferring the way toward the target, open ground and the arena centre), walks when the walk
+## Auto-battle escape: when the actor overlaps a hostile zone (telegraph strike, ground hazard, or a fast
+## lane: lunge/charge/dive/boulder wind-up or a live projectile's path), takes over its movement for this
+## frame: picks the shortest exit that clears every overlapping zone (16 fixed directions, preferring the
+## way toward the target, open ground, the arena centre and a sidestep across a lane), walks when the walk
 ## fits before the strike lands, and dashes when it does not. Returns true when it moved the actor.
 func _dodge_zones(zones: Array) -> bool:
 	var p: Vector2 = me.position
@@ -237,8 +240,7 @@ func _dodge_zones(zones: Array) -> bool:
 	var land_t := INF
 	var live_now := false
 	for z in zones:
-		var zr: float = float(z.r)
-		if p.distance_squared_to(z.pos) < zr * zr:
+		if _zone_contains(z, p):
 			inside.append(z)
 			var zl: float = float(z.land)
 			if zl <= 0.0:
@@ -264,7 +266,7 @@ func _dodge_zones(zones: Array) -> bool:
 		var s := 0.0
 		var ok := true
 		for z in inside:
-			var ex := _ray_exit(p, dir, z.pos, float(z.r))
+			var ex := _zone_exit(p, dir, z)
 			if ex < 0.0:
 				ok = false
 				break
@@ -275,7 +277,12 @@ func _dodge_zones(zones: Array) -> bool:
 		var pen := _exit_penalty(p + dir * s, zones)
 		if pen >= 1e6:
 			continue   # that exit lands inside another zone
-		var score := s + pen - pull * dir.dot(toward)
+		var lane_pen := 0.0
+		for z in inside:
+			if z.has("lane"):
+				var axis: Vector2 = (z.b - z.a).normalized()
+				lane_pen = maxf(lane_pen, absf(dir.dot(axis)))
+		var score := s + pen - pull * dir.dot(toward) + DODGE_LANE_PEN * lane_pen
 		if score < best_score:
 			best_score = score
 			best_dir = dir
@@ -283,7 +290,9 @@ func _dodge_zones(zones: Array) -> bool:
 	if best_dir == Vector2.ZERO:
 		# every sampled exit is blocked (penned in by zones): walk straight away from the first zone
 		var z0: Dictionary = inside[0]
-		best_dir = (p - z0.pos).normalized()
+		best_dir = (p - _zone_point(z0, p)).normalized()
+		if best_dir == Vector2.ZERO and z0.has("lane"):
+			best_dir = (z0.b - z0.a).normalized().orthogonal()   # standing on the lane's centre line
 		if best_dir == Vector2.ZERO:
 			best_dir = Vector2.RIGHT
 		best_s = 0.0
@@ -293,6 +302,33 @@ func _dodge_zones(zones: Array) -> bool:
 	if (live_now or spd <= 0.0 or walk_t >= land_t - DODGE_BUFFER) and _can_dash():
 		me.want_move_art = true   # Space: dash out (also cancels a cast; the actor ignores it in ult/dash)
 	return true
+
+## M1b.2c 1.3b: zone shapes. A disc zone has {pos, r}; a lane zone is a capsule around segment a-b with
+## radius r ({lane: true}). Point, nearest-point and exit tests work for both.
+func _zone_point(z: Dictionary, p: Vector2) -> Vector2:
+	if not z.has("lane"):
+		return z.pos
+	var a: Vector2 = z.a
+	var ab: Vector2 = (z.b as Vector2) - a
+	var l2: float = ab.length_squared()
+	if l2 < 0.0001:
+		return a
+	return a + ab * clampf((p - a).dot(ab) / l2, 0.0, 1.0)
+
+func _zone_contains(z: Dictionary, p: Vector2) -> bool:
+	var r: float = float(z.r)
+	if z.has("lane"):
+		return p.distance_squared_to(_zone_point(z, p)) < r * r
+	return p.distance_squared_to(z.pos) < r * r
+
+## Distance along `dir` from `p` (inside the zone) to its far edge (>= 0); -1 if the ray never enters it.
+func _zone_exit(p: Vector2, dir: Vector2, z: Dictionary) -> float:
+	if not z.has("lane"):
+		return _ray_exit(p, dir, z.pos, float(z.r))
+	var iv: Vector2 = _ray_capsule(p, dir, z.a, z.b, float(z.r))
+	if iv.x > iv.y:
+		return -1.0
+	return maxf(0.0, iv.y)
 
 ## Distance along `dir` from `p` to the far edge of the disc (c, r); -1 if the ray never enters it.
 ## Used while `p` is inside the disc, where it is always >= 0.
@@ -304,13 +340,91 @@ func _ray_exit(p: Vector2, dir: Vector2, c: Vector2, r: float) -> float:
 		return -1.0
 	return maxf(0.0, -u + sqrt(disc))
 
+## Ray vs capsule (segment a-b thickened by r): Vector2(t_enter, t_exit) along `dir`; t_enter > t_exit = miss.
+func _ray_capsule(p: Vector2, dir: Vector2, a: Vector2, b: Vector2, r: float) -> Vector2:
+	var ab: Vector2 = b - a
+	var l: float = ab.length()
+	if l < 0.001:
+		return _ray_circle(p, dir, a, r)
+	var lo := INF
+	var hi := -INF
+	var u: Vector2 = ab / l
+	var w: Vector2 = p - a
+	var sp: float = w.dot(u)
+	var su: float = dir.dot(u)
+	var perp := Vector2(-u.y, u.x)
+	var qp: float = w.dot(perp)
+	var qu: float = dir.dot(perp)
+	# side slab: |qp + t*qu| <= r and 0 <= sp + t*su <= l
+	var slo := -INF
+	var shi := INF
+	var ok := true
+	if absf(qu) < 0.000001:
+		if absf(qp) > r:
+			ok = false
+	else:
+		var ta: float = (-r - qp) / qu
+		var tb: float = (r - qp) / qu
+		slo = maxf(slo, minf(ta, tb))
+		shi = minf(shi, maxf(ta, tb))
+	if ok:
+		if absf(su) < 0.000001:
+			if sp < 0.0 or sp > l:
+				ok = false
+		else:
+			var tc: float = (0.0 - sp) / su
+			var td: float = (l - sp) / su
+			slo = maxf(slo, minf(tc, td))
+			shi = minf(shi, maxf(tc, td))
+	if ok and slo <= shi:
+		lo = minf(lo, slo)
+		hi = maxf(hi, shi)
+	# end caps: cap a where s(t) <= 0, cap b where s(t) >= l
+	var ca: Vector2 = _ray_circle(p, dir, a, r)
+	if ca.x <= ca.y:
+		var ra: Vector2 = _clip_le(ca.x, ca.y, sp, su)
+		if ra.x <= ra.y:
+			lo = minf(lo, ra.x)
+			hi = maxf(hi, ra.y)
+	var cb: Vector2 = _ray_circle(p, dir, b, r)
+	if cb.x <= cb.y:
+		var rb: Vector2 = _clip_le(cb.x, cb.y, l - sp, -su)
+		if rb.x <= rb.y:
+			lo = minf(lo, rb.x)
+			hi = maxf(hi, rb.y)
+	if lo > hi:
+		return Vector2(1.0, -1.0)
+	return Vector2(lo, hi)
+
+## Ray vs circle on the infinite line: Vector2(t_enter, t_exit); t_enter > t_exit = miss.
+func _ray_circle(p: Vector2, dir: Vector2, c: Vector2, r: float) -> Vector2:
+	var w: Vector2 = p - c
+	var b: float = w.dot(dir)
+	var disc: float = b * b - (w.length_squared() - r * r)
+	if disc < 0.0:
+		return Vector2(1.0, -1.0)
+	var sq: float = sqrt(disc)
+	return Vector2(-b - sq, -b + sq)
+
+## Intersect [lo, hi] with c0 + t*c1 <= 0; an empty interval comes back with x > y.
+func _clip_le(lo: float, hi: float, c0: float, c1: float) -> Vector2:
+	if absf(c1) < 0.000001:
+		if c0 <= 0.0:
+			return Vector2(lo, hi)
+		return Vector2(1.0, -1.0)
+	var t: float = -c0 / c1
+	if c1 > 0.0:
+		hi = minf(hi, t)
+	else:
+		lo = maxf(lo, t)
+	return Vector2(lo, hi)
+
 ## Cost of exiting at `q`: huge if another zone sits there, smaller near the arena edge, the map border
 ## or a solid prop, so escapes prefer open ground.
 func _exit_penalty(q: Vector2, zones: Array) -> float:
 	var w = me.world
 	for z in zones:
-		var zr: float = float(z.r)
-		if q.distance_squared_to(z.pos) < zr * zr:
+		if _zone_contains(z, q):
 			return 1e6
 	var pen := 0.0
 	if w.prop_at(q, me.radius + 4.0) >= 0:
@@ -356,9 +470,11 @@ func _zone_move_guard(zones: Array) -> void:
 	var block := _blocking_zone(p, dir, spd, zones)
 	if block.is_empty():
 		return
-	var n: Vector2 = p - block.pos
+	var n: Vector2 = p - _zone_point(block, p)
 	if n.length_squared() < 1.0:
 		n = dir
+	if block.has("lane") and absf(n.normalized().dot((block.b - block.a).normalized())) > 0.99:
+		n = (block.b - block.a).normalized().orthogonal()   # on the lane's centre line: slide out sideways
 	n = n.normalized()
 	var t := n.orthogonal()
 	if t.dot(dir) < 0.0:
@@ -375,20 +491,31 @@ func _zone_move_guard(zones: Array) -> void:
 func _blocking_zone(p: Vector2, dir: Vector2, spd: float, zones: Array) -> Dictionary:
 	var look: float = maxf(spd * 0.6, 70.0)
 	for z in zones:
-		var zr: float = float(z.r)
-		var w: Vector2 = p - z.pos
-		var c: float = w.length_squared() - zr * zr
-		if c <= 0.0:
-			return z   # already inside (the escape step normally handles that first)
-		var b: float = w.dot(dir)
-		if b >= 0.0:
-			continue   # the disc lies behind us
-		var disc: float = b * b - c
-		if disc <= 0.0:
-			continue
-		var sq: float = sqrt(disc)
-		var s_enter: float = -b - sq
-		var s_exit: float = -b + sq
+		var s_enter := 0.0
+		var s_exit := 0.0
+		if z.has("lane"):
+			if _zone_contains(z, p):
+				return z   # already inside (the escape step normally handles that first)
+			var iv: Vector2 = _ray_capsule(p, dir, z.a, z.b, float(z.r))
+			if iv.x > iv.y or iv.y <= 0.0:
+				continue   # misses, or the lane lies behind us
+			s_enter = iv.x
+			s_exit = iv.y
+		else:
+			var zr: float = float(z.r)
+			var w: Vector2 = p - z.pos
+			var c: float = w.length_squared() - zr * zr
+			if c <= 0.0:
+				return z   # already inside (the escape step normally handles that first)
+			var b: float = w.dot(dir)
+			if b >= 0.0:
+				continue   # the disc lies behind us
+			var disc: float = b * b - c
+			if disc <= 0.0:
+				continue
+			var sq: float = sqrt(disc)
+			s_enter = -b - sq
+			s_exit = -b + sq
 		if s_exit <= 0.0 or s_enter >= look:
 			continue
 		var land: float = float(z.land)
@@ -484,6 +611,11 @@ func _threat_dir() -> Vector2:
 	for i in b.count:
 		if b.team[i] == me.team or b.delay[i] > 0.35:
 			continue
+		if mode == "player":
+			# M1b.2c 1.3b: fast lanes (charge/lunge/dive/boulder) go through the danger-zone dodge, not this gambit
+			var bm = b.meta[i]
+			if bm != null and CombatWorld.LANE_TECH.has(String(bm.get("tech", ""))):
+				continue
 		var to_me: Vector2 = c - b.pos[i]
 		var d2 := to_me.length_squared()
 		if d2 > 260.0 * 260.0:

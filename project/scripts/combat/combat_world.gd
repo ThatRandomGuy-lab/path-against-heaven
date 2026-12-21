@@ -52,6 +52,7 @@ var situational := "none"         # "friend": a friend happens to be nearby (pro
 var _friend_joined := false
 var boss_ultimates := 0
 var strike_hits := 0              # M1b.2c 1.3a: telegraphed strikes that actually damaged the hero (auto-dodge tests)
+var tech_hits := {}               # M1b.2c 1.3b: per-tech direct hits on the hero (boulder, dive, charge, lunge); auto-dodge tests
 
 const ENEMIES := {
 	"wolf":       {"name": "Spirit Wolf", "realm": "Qi Condensation 6", "tier": 1.5, "rig": "wolf", "scale": 0.15, "kind": "beast", "hp": 70.0, "speed": 300.0, "radius": 34.0, "techs": ["bite", "pounce"], "range": 70.0, "dodge": 0.0, "level": 1.0},
@@ -1220,10 +1221,23 @@ func focus_target():
 	var t = nearest_target(player.aim, 0, 500.0)
 	return t if t else nearest_target(player.position, 0, 1200.0)
 
+## M1b.2c 1.3b: hostile techniques whose hit is a fast lane instead of a telegraph disc: the boar charge,
+## serpent lunge and hawk dive (invisible hit bullets) and the ape's boulder. speed/life/radius mirror the
+## bullets cast_tech spawns; the wind-up forecast uses them before the bullet exists.
+const LANE_TECH := {
+	"charge": {"speed": 1350.0, "life": 0.5, "radius": 56.0},
+	"lunge": {"speed": 1050.0, "life": 0.26, "radius": 42.0},
+	"dive": {"speed": 1550.0, "life": 0.42, "radius": 50.0},
+	"boulder": {"speed": 520.0, "life": 1.6, "radius": 46.0},
+}
+const LANE_LIVE := 0.2   # a projectile sweeps past a spot in a fraction of a second
+
 ## M1b.2c 1.3a: hostile danger zones around actor `a` right now: every enemy telegraphed strike that is
-## pending or still live and has not spent itself on `a`, plus every enemy ground hazard. Pure query, no RNG.
-## Each zone is a disc that `a.position` must stay out of: {pos, r, land, live}.
-##   r    = hit radius + a.radius + margin (strikes test a.hit_center(), so the centre is shifted to position space)
+## pending or still live and has not spent itself on `a`, every enemy ground hazard, and (1.3b) every fast
+## lane: a wind-up lunge/charge/dive/boulder aimed at `a`, or a heavy projectile / lunge bullet still on
+## its way. Pure query, no RNG. Disc zones: {pos, r, land, live}. Lane zones (capsules): {a, b, r, land,
+## live, lane: true}. `a.position` must stay out of every zone.
+##   r    = hit radius + a.radius + margin (strikes test a.hit_center(), so zone coordinates are in position space)
 ##   land = seconds until it starts hurting (0 = already live)
 ##   live = seconds it stays dangerous after landing
 func danger_zones(a: Actor, margin := 12.0) -> Array:
@@ -1232,6 +1246,32 @@ func danger_zones(a: Actor, margin := 12.0) -> Array:
 		return out
 	var b: BulletSystem = bullets
 	var hc_off: Vector2 = a.hit_center() - a.position
+	# 1.3b: fast lanes already in flight (heavy projectiles and lunge hit bullets), swept from now to their end.
+	for i in b.count:
+		if int(b.team[i]) == a.team:
+			continue
+		var m = b.meta[i]
+		if m == null or m.get("telegraph", false):
+			continue
+		var tech: String = String(m.get("tech", ""))
+		if tech == "" or not LANE_TECH.has(tech):
+			continue   # ordinary bullets are left to the brain's own bullet dodge
+		var bhit: Dictionary = m.get("hit", {})
+		if bhit.has(a):
+			continue   # a projectile hits each actor at most once
+		var v: Vector2 = b.vel[i]
+		var sp: float = v.length()
+		if sp < 1.0:
+			continue
+		var dir: Vector2 = v / sp
+		var q: Vector2 = b.pos[i] - hc_off
+		var ahead: float = (a.position - q).dot(dir)
+		if ahead < -sp * LANE_LIVE:
+			continue   # well past the actor; kept a little longer so the walk guard still covers the pass
+		var lf: float = float(b.life[i])
+		out.append({"a": q, "b": q + dir * sp * lf, "r": float(b.radius[i]) + a.radius + margin,
+			"land": maxf(0.0, minf(ahead / sp, lf)), "live": LANE_LIVE, "lane": true})
+	# telegraphed strikes (discs)
 	for i in b.count:
 		if int(b.team[i]) == a.team:
 			continue
@@ -1243,6 +1283,26 @@ func danger_zones(a: Actor, margin := 12.0) -> Array:
 			continue   # a strike hits each actor at most once
 		out.append({"pos": b.pos[i] - hc_off, "r": float(b.radius[i]) + a.radius + margin,
 			"land": maxf(0.0, float(b.delay[i])), "live": maxf(0.0, float(b.life[i]))})
+	# 1.3b: lanes still in the wind-up: forecast from the caster along its locked aim (reacts before release).
+	for e in actors:
+		if e.team == a.team or not e.alive() or e.state != "cast" or e._cast_done:
+			continue
+		var tech: String = String(e._cast_id)
+		if not LANE_TECH.has(tech):
+			continue
+		var d: Dictionary = LANE_TECH[tech]
+		var o: Vector2 = e.hit_center()
+		var dir: Vector2 = (e._cast_aim - o).normalized()
+		if dir == Vector2.ZERO:
+			continue
+		var start: Vector2 = o - hc_off
+		var speed: float = float(d.speed)
+		var length: float = speed * float(d.life)
+		var remain: float = maxf(0.0, float(Arts.tech(tech).get("cast", 0.0)) - e.state_t)
+		var ahead: float = clampf((a.position - start).dot(dir), 0.0, length)
+		var live: float = LANE_LIVE if tech == "boulder" else float(d.life)
+		out.append({"a": start, "b": start + dir * length, "r": float(d.radius) + a.radius + margin,
+			"land": remain + ahead / speed, "live": live, "lane": true})
 	for hz in hazards:
 		if int(hz.team) == a.team:
 			continue
@@ -1497,7 +1557,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			a.vel = dir * 1350.0
 			a.set_meta("charge_t", 0.5)
 			a.set_meta("charge_dir", dir)
-			shoot(a, o, dir, 1350.0, 56.0, 20.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.5, -1, {}, 380.0)
+			shoot(a, o, dir, 1350.0, 56.0, 20.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.5, -1, {}, 380.0, 0.0, 0.0, {"tech": "charge"})
 			add_dust(a.position, 1.4)
 		"tusk":
 			shoot(a, o + dir * 55.0, dir, 240.0, 62.0, 14.0 * L, Arts.Shape.CLAW, Color(0.95, 0.9, 0.85), 0.18, -1, {}, 240.0)
@@ -1505,16 +1565,16 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			_spit(a, aim, L)
 		"lunge":
 			a.vel = dir * 1050.0
-			shoot(a, o, dir, 1050.0, 42.0, 13.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.26, 1, {"poison": 3.0}, 140.0)
+			shoot(a, o, dir, 1050.0, 42.0, 13.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.26, 1, {"poison": 3.0}, 140.0, 0.0, 0.0, {"tech": "lunge"})
 		"dive":
 			a.vel = dir * 1550.0
 			a.set_meta("charge_t", 0.42)
-			shoot(a, o, dir, 1550.0, 50.0, 17.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.42, -1, {"chain": 1}, 220.0)
+			shoot(a, o, dir, 1550.0, 50.0, 17.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.42, -1, {"chain": 1}, 220.0, 0.0, 0.0, {"tech": "dive"})
 		"thunder_call":
 			for i in 3:
 				strike(a, aim + Vector2(rng.randf_range(-110, 110), rng.randf_range(-70, 70)), 80.0, 13.0 * L, Color(0.75, 0.8, 1.0), 0.75 + i * 0.12, {"stun": 0.25}, 120.0, true, "", "lightning")
 		"boulder":
-			shoot(a, o, dir, 520.0, 46.0, 22.0 * L, Arts.Shape.ROCK, Color(0.6, 0.55, 0.5), 1.6, 1, {"stun_build": 0.3}, 280.0)
+			shoot(a, o, dir, 520.0, 46.0, 22.0 * L, Arts.Shape.ROCK, Color(0.6, 0.55, 0.5), 1.6, 1, {"stun_build": 0.3}, 280.0, 0.0, 0.0, {"tech": "boulder"})
 		"ape_slam":
 			strike(a, a.position + dir * 110.0, 220.0, 24.0 * L, Color(0.75, 0.65, 0.5), 0.8, {"stun": 0.5}, 400.0, false, "", "earth")
 			shake(0.25, 10.0)
@@ -1864,6 +1924,9 @@ func bullet_hit(i: int, t: Actor) -> void:
 		return
 	if m.get("telegraph", false) and t.hero:
 		strike_hits += 1   # M1b.2c 1.3a: only hits that really dealt damage count (iframe/evade = 0)
+	var tech_id: String = String(m.get("tech", ""))
+	if tech_id != "" and t.hero:
+		tech_hits[tech_id] = int(tech_hits.get(tech_id, 0)) + 1   # M1b.2c 1.3b (dodge tests)
 	if src and is_instance_valid(src) and src is Actor:
 		src.stats.dealt += dealt
 		if src.team == 0:
