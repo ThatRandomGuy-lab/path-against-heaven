@@ -25,7 +25,11 @@
 
 === realm_shrine_court ===
 The steps end in a courtyard of cracked flagstones. Incense burners lie on their sides, and a sweet rotten smell comes from the hall. Two iron-hide boars have made their wallow in the old offering pool. They lift their heads together.
-+ [Draw your weapon] -> realm_shrine_court_fight
++ [§fate:two boars, and a door beyond them§Draw your weapon] -> realm_shrine_court_fight
++ {talent("ethereal")} [Send your soul ahead to scout the shrine (Ethereal Soul Body)]
+    Your soul drifts over the courtyard and into the hall. Behind the altar is a side door, half-hidden by a fallen screen, and the boars cannot see it from their pool. You walk around them in the shadow of the wall.
+    ~ realm_pass("ancient_shrine", 1)
+    -> realm_shrine_door
 + [Leave them to their mud, for now] You back down the steps. The boars watch you all the way. -> END
 
 === realm_shrine_court_fight ===
@@ -154,7 +158,7 @@ Past the door, a long corridor runs into the mountain. The floor tiles are carve
     Your divine sense finds the pressure formation under every third tile. You walk the safe ones like a dance step, and nothing stirs.
     -> realm_abode_corridor_done
 + {attr("divine_sense") < 22} [§lock:Divine Sense 22§Sweep the corridor with your divine sense]
-+ {talent("truth_eye") or talent("heaven_eye")} [Read the formation with your eyes]
++ {talent("truth_eye") or talent("heaven_eye") or talent("ethereal")} [{talent("ethereal"): Send your soul down the corridor first|Read the formation with your eyes}]
     Your eyes show the formation's lines plainly, glowing under the tiles. You step between them.
     -> realm_abode_corridor_done
 + [Walk it and trust your reflexes]
@@ -249,7 +253,11 @@ The apes beat their chests and pick up stones. # fight: realm_abode_apes
 
 === realm_altar_gate ===
 Three figures in red robes squat at the edge of the mist, sharpening knives on a stone that used to be someone's grave. "A lamb," one says, "walking to the altar on its own."
-+ [Go in anyway] -> realm_altar_gate_fight
++ [§fate:red knives in the mist§Go in anyway] -> realm_altar_gate_fight
++ {talent("ethereal")} [Send your soul through the mist to find a way around them (Ethereal Soul Body)]
+    The mist is thick with old souls, and they are glad to see one of their own kind. They show you a path along the dyke where the knife-sharpeners never look.
+    ~ realm_pass("blood_altar", 1)
+    -> realm_altar_spirit
 + [Turn back while you can] You turn back. Their laughter follows you a long way into the marsh. -> END
 
 === realm_altar_gate_fight ===

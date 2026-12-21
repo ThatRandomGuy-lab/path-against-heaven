@@ -11,7 +11,7 @@
 # kind: fortune
 Where an old oak has split in two, a hollow full of moss glows faintly blue. A spirit herb grows there with seven leaves, each leaf veined with silver. Even from here you can smell it, cold and green like snowmelt.
 Curled around the hollow, nose on its paws, sleeps a wolf alpha. Its ribs rise and fall. Two younger wolves doze a little further off.
-+ [Creep in and take the herb]
++ [§fate:a twig is waiting under the moss§Creep in and take the herb]
     ~ temp quiet = chance(0.45 + ladder * 0.03)
     {quiet:
         You move the way the Qingxu servants move past sleeping elders: weight on the outside of the foot, breath held in the belly. Your fingers close around the stem. The alpha's ear twitches, and then it sighs and sleeps on.
@@ -26,7 +26,13 @@ Curled around the hollow, nose on its paws, sleeps a wolf alpha. Its ribs rise a
             -> END
         }
     }
-+ [Challenge the wolves openly]
++ {talent("dragon_bone")} [Walk in and let them smell the dragon (True Dragon Bone)]
+    The alpha wakes as you step into the clearing. It looks at you for a long moment, then gets up, stretches, and leads its pack away into the ferns without a sound.
+    -> herb_guardian_prize
++ {talent("ethereal")} [Send your soul in first, to learn how deeply they sleep (Ethereal Soul Body)]
+    Your soul drifts over the hollow like mist. The alpha dreams of running; the young ones dream of nothing at all. You know exactly where to put each foot.
+    -> herb_guardian_prize
++ [§fate:three wolves, one herb§Challenge the wolves openly]
     You step into the clearing and let your qi flare. The alpha is on its feet before you finish the breath. # fight: herb_guardian
     {won:
         -> herb_guardian_prize
@@ -80,6 +86,12 @@ A one-eyed huntress named Ma Ju is telling the newcomers about the wolf king. "S
         "Suit yourself." She turns back to the fire. "The spring doesn't care who's poor."
         -> END
 + {spring} [§lock:The Spirit Spring is already running§Ask Ma Ju about the hidden Spirit Spring] -> END
++ {attr("charm") >= 20 and not spring} [Win Ma Ju over (Charm 20)]
+    You trade her a story about a hawk that stole a Qingxu elder's hat, and she laughs until her eye waters. "For that, the map's free. Feed the spring a core at the new moon."
+    ~ spring_flow(60)
+    ~ log("Woke the Spirit Spring with Ma Ju's map, paid for with a story.")
+    -> END
++ {attr("charm") < 20 and not spring} [§lock:Charm 20§Win Ma Ju over] -> END
 + [Sit apart and sharpen your sword]
     You listen without joining in. Somewhere in the stories is the shape of the forest: where the dangerous things sleep, where the fools die.
     -> END
