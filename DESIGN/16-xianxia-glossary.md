@@ -39,6 +39,8 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Wanbao City | 万宝城 | The free city. |
 | The Red-Silk Thief | 红绸盗 | A road thief on the Bounty Hall board (2.4). |
 | Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
+| The Xuesha raids | 血煞宗劫掠 | The Blood Fiend Sect's captive-taking season in the Qinghe Kingdom (2.5). |
+| Flesh broker | 人贩 | The cage-keeper who sells captives at Puppet Village (2.5). |
 
 ## Other common terms (use when they come up)
 | Term | Chinese | Meaning |

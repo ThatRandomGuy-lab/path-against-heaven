@@ -114,7 +114,7 @@ func _load_story() -> void:
 	story.bind_external_function("talent", self, "_x_talent", true)
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
-	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result"]:
+	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 	var c := life.c
 	var vs = story.variables_state
@@ -124,7 +124,8 @@ func _load_story() -> void:
 			["age", int(c.age_years())], ["injured", c.injury_days > 0.0], ["tide", World.tide_active(life)],
 			["toggle18", GameSettings.adult], ["name", c.name], ["male", c.gender == "male"],
 			["sect", c.sect], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
-			["spring", life.spring_flowing()]]:
+			["spring", life.spring_flowing()], ["raid", World.raid_active(life)], ["dark", GameSettings.dark],
+			["xuesha", c.sect == "Xuesha Sect"]]:
 		vs.set_variable(kv[0], kv[1])
 
 func _open() -> void:
@@ -372,6 +373,39 @@ func _x_escort_result(won):
 ## M1b.2c 2.4: a Bounty Hall target's fight ended.
 func _x_bounty_result(won):
 	return BountyHall.result(life, bool(won))
+
+## M1b.2c 2.5: the Xuesha raids. Defending a village (won) saves it; leading the raid (won, Xuesha only) burns it
+## and pays a raid mission if you took one. Both return a line of text.
+func _x_raid_defend(won):
+	if not bool(won):
+		return ""
+	World.defend_village(life, life.c.location)
+	life.c.add_log("Drove the Xuesha raiders out of %s." % life.here().get("name", ""), true)
+	return "%s will not burn this year." % life.here().get("name", "")
+
+func _x_raid_lead(won):
+	if not bool(won):
+		return ""
+	World.lead_raid(life, life.c.location)
+	Demonic.karma(life, -8.0)
+	Demonic.add_infamy(life, 8.0)
+	var cap := World.captive_offer(life)
+	cap["kind"] = "mortal"
+	cap["name"] = "a villager"
+	life.c.flags["captives"] = (life.c.flags.get("captives", []) as Array) + [cap]
+	life.c.add_log("Led a Xuesha raid on %s." % life.here().get("name", ""), true)
+	return MissionHall.raid_done(life)
+
+## Buy a caged captive at Puppet Village (dark path only).
+func _x_buy_captive():
+	if not GameSettings.dark or life.c.spirit_stones < 120:
+		return false
+	life.c.spirit_stones -= 120
+	life.c.flags["captives"] = (life.c.flags.get("captives", []) as Array) + [World.captive_offer(life)]
+	Demonic.karma(life, -4.0)
+	Demonic.add_infamy(life, 3.0)
+	life.c.add_log("Bought a caged captive at Puppet Village.")
+	return true
 
 ## The age/consent guard (Phase 7 §8): every participant 18+, and the 18+ toggle on.
 func _x_adult_ok(a, b):

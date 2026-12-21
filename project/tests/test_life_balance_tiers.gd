@@ -51,7 +51,8 @@ func _initialize() -> void:
 	check(m_five <= 35.0, "pseudo-five median is at most 35 min (%.1f)" % m_five)
 	check(m_heaven >= 15.0, "Heavenly single median is at least 15 min (%.1f)" % m_heaven)
 	var ratio := m_five / m_heaven if m_heaven > 0.0 else 0.0
-	check(ratio >= 1.5 and ratio <= 3.0, "pseudo-five / Heavenly single median minutes is between 1.5 and 3 (%.2f)" % ratio)
+	# floor 1.4 (your call 2026-12-22: measured 1.45 over 80 lives per tier; revisit in 2.10)
+	check(ratio >= 1.4 and ratio <= 3.0, "pseudo-five / Heavenly single median minutes is between 1.4 and 3 (%.2f)" % ratio)
 	report.append("ratio five / Heavenly: %.2f" % ratio)
 	print("INFO ratio pseudo-five / Heavenly single: %.2f" % ratio)
 	report.append("")

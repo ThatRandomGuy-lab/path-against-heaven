@@ -712,6 +712,11 @@ const ENCOUNTERS := {
 		"names": {"digger": "Bronze Guardian Puppet"}},
 	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultists", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
+	# M1b.2c 2.5: the Xuesha raids
+	"raid_raiders": {"name": "Xuesha raiders", "enemies": [["rogue", 2], ["caster", 1]], "names": {"rogue": "Xuesha Raider", "caster": "Blood-Robed Adept"}},
+	"raid_road": {"name": "Ambush · Xuesha slavers on the road", "enemies": [["rogue", 2], ["hunter", 1]], "names": {"rogue": "Xuesha Raider", "hunter": "Slaver with a Net"}},
+	"raid_defenders": {"name": "Raid · the village's defenders", "enemies": [["rival", 1], ["rogue", 2]], "names": {"rival": "Qingxu Patrol Disciple", "rogue": "Village Militia"}},
+	"raid_cages": {"name": "The cage-keepers of Puppet Village", "enemies": [["rogue", 2], ["digger", 1]], "names": {"rogue": "Cage-Keeper", "digger": "Flesh Broker"}},
 	# M1b.2c 2.4: Bounty Hall targets
 	"bounty_red_silk": {"name": "Bounty · the Red-Silk Thief", "enemies": [["rival", 1]], "names": {"rival": "Red-Silk Thief"}},
 	"bounty_hu": {"name": "Bounty · Bone-Digger Hu", "enemies": [["digger", 1], ["rogue", 1]],

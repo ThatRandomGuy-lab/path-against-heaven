@@ -95,7 +95,13 @@ static func _make(l: Life) -> Dictionary:
 	if hunts.is_empty():
 		hunts = [s.hunts[0]]
 	var kind: String = ["hunt", "gather", "deliver", "escort"][rng.randi_range(0, 3)]
+	if String(l.c.sect) == "Xuesha Sect" and World.raid_active(l) and not (d.board as Array).any(func(b): return String(b.kind) == "raid"):
+		kind = "raid"   # M1b.2c 2.5: the Xuesha Mission Hall posts a raid while the raids last
 	match kind:
+		"raid":
+			var v: String = World.RAID_VILLAGES[rng.randi_range(0, World.RAID_VILLAGES.size() - 1)]
+			m.merge({"kind": "raid", "dest": v, "need": 1, "days": 45, "cp": 40, "stones": 30,
+				"title": "Lead the raid on %s" % WorldMap.loc(v).get("name", v)})
 		"hunt":
 			var h: Array = hunts[rng.randi_range(0, hunts.size() - 1)]
 			var n := rng.randi_range(3, 5)
@@ -192,7 +198,18 @@ static func on_arrive(l: Life) -> Dictionary:
 			out.lines.append(_pay(l, m))
 		elif String(m.kind) == "escort":
 			out["event"] = "mission_escort"
+		elif String(m.kind) == "raid" and World.raid_village_open(l):
+			out["event"] = "raid_village"
 	return out
+
+## M1b.2c 2.5: you led the raid on this village: a raid mission for it is paid.
+static func raid_done(l: Life) -> String:
+	if not l.world.has("missions"):
+		return ""
+	for m in (data(l).active as Array).duplicate():
+		if String(m.kind) == "raid" and String(m.dest) == l.c.location:
+			return _pay(l, m)
+	return ""
 
 ## The escort's ending fight (called from the event): win pays, a loss fails the mission.
 static func escort_result(l: Life, won: bool) -> String:

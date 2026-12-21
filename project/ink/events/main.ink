@@ -35,6 +35,9 @@ EXTERNAL manual(grade)
 EXTERNAL promote()
 EXTERNAL escort_result(won)
 EXTERNAL bounty_result(won)
+EXTERNAL raid_defend(won)
+EXTERNAL raid_lead(won)
+EXTERNAL buy_captive()
 
 VAR realm = 1
 VAR layer = 1
@@ -54,5 +57,8 @@ VAR rank = "none"
 VAR won = false
 VAR open_air = false
 VAR spring = false
+VAR raid = false
+VAR dark = false
+VAR xuesha = false
 
 -> END

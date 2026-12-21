@@ -6,6 +6,7 @@ extends RefCounted
 static func month(l: Life) -> void:
 	_tide(l)
 	_spring(l)
+	_raid(l)
 
 # ---------------------------------------------------------------- Baishou Beast Tide
 ## About every 4–6 years (the first 2–4 years into a life): rumour 1–2 months ahead, then 2 months of tide.
@@ -52,3 +53,87 @@ static func _spring(l: Life) -> void:
 	if l.rng.randf() < 0.012:   # ≈ once every 7 years
 		l.world.flags["spring_until"] = l.c.day + 90.0
 		l.add_rumour("Hunters swear the hidden Spirit Spring in Baishou runs with qi again. It never lasts long.")
+
+# ---------------------------------------------------------------- M1b.2c 2.5: the Xuesha raids 血煞宗劫掠
+## Your answers (2026-12-22): every 3–5 years (the first 1.5–3 years into a life), 3 months, rumoured 1–2 months
+## ahead. While it lasts: Xuesha raiders ambush the Qinghe roads, Willow Ferry and Qinghe Outskirts must be
+## defended, and Puppet Village sells caged captives and dark goods. An undefended village burns: Willow Ferry's
+## inn is closed for a year; the Wanderer's hut at the Outskirts is ruined for a month. Xuesha disciples raid
+## on their sect's side (raid missions; "lead the raid" at a village).
+const RAID_VILLAGES := ["willow_ferry", "qinghe_outskirts"]
+const RAID_DAYS := 90.0
+const BURN_DAYS := 360.0
+const HUT_RUIN_DAYS := 30.0
+
+static func raid(l: Life) -> Dictionary:
+	if not l.world.has("raid"):
+		l.world["raid"] = {}
+	return l.world.raid
+
+static func _raid(l: Life) -> void:
+	var t := raid(l)
+	var d := l.c.day
+	match String(t.get("stage", "")):
+		"":
+			if not t.has("next"):
+				t["next"] = d + l.rng.randf_range(1.5, 3.0) * 360.0
+			if d >= float(t.next):
+				t["stage"] = "rumour"
+				t["start"] = d + l.rng.randf_range(30.0, 60.0)
+				l.add_rumour("Red-robed cultivators have been seen on the Qinghe roads at night. The Xuesha Sect is hunting for captives again.")
+		"rumour":
+			if d >= float(t.start):
+				t["stage"] = "active"
+				t["end"] = d + RAID_DAYS
+				t["count"] = int(t.get("count", 0)) + 1
+				l.news.append("The Xuesha raids have begun! Raiders ambush the Qinghe roads, Willow Ferry and Qinghe Outskirts need defenders, and Puppet Village is selling captives.")
+				l.c.add_log("The Xuesha Sect began raiding the Qinghe Kingdom.")
+		"active":
+			if d >= float(t.end):
+				t["stage"] = ""
+				t["next"] = d + l.rng.randf_range(3.0, 5.0) * 360.0
+				var burned := []
+				for v in RAID_VILLAGES:
+					if not village_defended(l, v):
+						burned.append(v)
+						_burn(l, v)
+				l.add_rumour("The Xuesha raiders have gone back to the marsh. %s" % ("Every village held." if burned.is_empty() else "%s burned." % " and ".join(burned.map(func(x): return String(WorldMap.loc(x).name)))))
+				l.c.add_log("The Xuesha raids ended%s." % ("" if burned.is_empty() else " (%s burned)" % ", ".join(burned.map(func(x): return String(WorldMap.loc(x).name)))))
+
+static func raid_active(l: Life) -> bool:
+	return String(raid(l).get("stage", "")) == "active"
+
+static func raid_rumoured(l: Life) -> bool:
+	return String(raid(l).get("stage", "")) == "rumour"
+
+static func village_defended(l: Life, v: String) -> bool:
+	return bool(l.world.flags.get("raid_defended_%s_%d" % [v, int(raid(l).get("count", 0))], false))
+
+static func defend_village(l: Life, v: String) -> void:
+	l.world.flags["raid_defended_%s_%d" % [v, int(raid(l).get("count", 0))]] = true
+
+## Here is a raided village whose fate is not settled yet (no one has defended or led the raid on it).
+static func raid_village_open(l: Life) -> bool:
+	var v := l.c.location
+	return raid_active(l) and v in RAID_VILLAGES and not village_defended(l, v) and not bool(l.world.flags.get("raid_led_%s_%d" % [v, int(raid(l).get("count", 0))], false))
+
+## You beat the village's defenders for the Xuesha Sect: it burns when the raids end (it was not defended).
+static func lead_raid(l: Life, v: String) -> void:
+	l.world.flags["raid_led_%s_%d" % [v, int(raid(l).get("count", 0))]] = true
+
+## Bought or freed captives at Puppet Village during a raid.
+static func captive_offer(l: Life) -> Dictionary:
+	var npc := Talents.roll_set(l.rng)
+	npc["root"] = Talents.roll_root(l.rng)
+	return {"kind": "cultivator", "name": "a captive from a minor sect", "realm": 1, "layer": l.rng.randi_range(2, 6), "npc": npc}
+
+static func _burn(l: Life, v: String) -> void:
+	l.world.flags["burned_%s" % v] = l.c.day + BURN_DAYS
+	var cv: Dictionary = l.c.caves.get(v, {})
+	if not cv.is_empty():
+		cv["ruined_until"] = l.c.day + HUT_RUIN_DAYS
+		l.news.append("Raiders burned %s while you were away. Your hut there is ashes; it will take a month to rebuild." % WorldMap.loc(v).name)
+
+## A burned village's inn stays closed for a year.
+static func burned(l: Life, v: String) -> bool:
+	return l.c.day < float(l.world.flags.get("burned_%s" % v, -1.0))

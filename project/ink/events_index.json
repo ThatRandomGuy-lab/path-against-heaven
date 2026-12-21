@@ -168,6 +168,48 @@
    "dark": false,
    "kind": "fortune"
   },
+  "raid_village": {
+   "title": "Red Robes at the Village",
+   "trigger": "enter",
+   "region": "qinghe",
+   "location": "",
+   "weight": 60,
+   "cond": "raid_village()",
+   "once": false,
+   "cooldown": 20,
+   "cg": "ev_tide_ferry",
+   "adult": false,
+   "dark": false,
+   "kind": "world"
+  },
+  "raid_road": {
+   "title": "Slavers on the Road",
+   "trigger": "travel",
+   "region": "qinghe",
+   "location": "",
+   "weight": 25,
+   "cond": "raid and sect != \"Xuesha Sect\"",
+   "once": false,
+   "cooldown": 30,
+   "cg": "ev_ambush_bandits",
+   "adult": false,
+   "dark": false,
+   "kind": "world"
+  },
+  "raid_captives": {
+   "title": "The Cages of Puppet Village",
+   "trigger": "enter",
+   "region": "",
+   "location": "puppet_village",
+   "weight": 50,
+   "cond": "raid",
+   "once": false,
+   "cooldown": 60,
+   "cg": "ev_puppet_offer",
+   "adult": false,
+   "dark": false,
+   "kind": "dark"
+  },
   "realm_shrine": {
    "title": "Ancient Shrine Secret Realm",
    "trigger": "realm",

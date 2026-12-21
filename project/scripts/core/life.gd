@@ -126,6 +126,8 @@ func cave_here() -> Dictionary:
 		return {}
 	if String(cv.get("kind", "own")) == "rent" and c.day > float(cv.get("until", 0.0)):
 		return {}
+	if c.day < float(cv.get("ruined_until", -1.0)):   # M1b.2c 2.5: burned in a Xuesha raid, being rebuilt
+		return {}
 	return cv
 
 func density_here() -> float:

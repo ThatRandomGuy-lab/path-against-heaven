@@ -10,7 +10,7 @@ const DENSITY := {"calm": 0.6, "normal": 1.0, "eventful": 1.5}
 ## M1b.2c: "origin" became "start"; "sect" ("" for the Wanderer) and "rank" are per-cultivator values.
 ## (2.1: the old origin names mortal / genius / demonic are gone; conditions may call attr("body") >= 25.)
 const COND_NAMES := ["realm", "layer", "ladder", "start", "location", "region", "stones", "age", "injured", "tide",
-	"tide_rumour", "spring", "male", "sect", "rank", "open_air", "infamy", "karma", "impurity"]
+	"tide_rumour", "spring", "male", "sect", "rank", "open_air", "infamy", "karma", "impurity", "raid", "raid_rumour"]
 static var _index := {}
 
 static func index() -> Dictionary:
@@ -92,7 +92,7 @@ static func cond_ok(l: Life, cond: String) -> bool:
 	var vals := [l.c.realm, l.c.layer, l.ladder(), l.c.start, l.c.location, String(l.here().get("region", "")),
 		l.c.spirit_stones, l.c.age_years(), l.c.injury_days > 0.0, World.tide_active(l), World.tide_rumoured(l),
 		l.spring_flowing(), l.c.gender == "male", l.c.sect, l.c.rank, l.open_air(),
-		l.c.infamy, l.c.karma, l.c.impurity]
+		l.c.infamy, l.c.karma, l.c.impurity, World.raid_active(l), World.raid_rumoured(l)]
 	var r = e.execute(vals, CondBase.new(l), false)
 	return not e.has_execute_failed() and bool(r)
 
@@ -103,6 +103,9 @@ class CondBase extends RefCounted:
 		life = l
 	func flag(n: String) -> bool:
 		return bool(life.world.flags.get(n, false))
+	## M1b.2c 2.5: here is a raided village whose fate is not settled yet.
+	func raid_village() -> bool:
+		return World.raid_village_open(life)
 	## M1b.2b: a talent of yours by id ("truth_eye", "emperor"...), and whether you carry a rare-or-better one.
 	func talent(id: String) -> bool:
 		for k in ["physique", "bone", "eye"]:

@@ -217,7 +217,7 @@ func _build_actions() -> void:
 	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
 	cult.append(["练", "Train (body, sense, Dao, qi)", _open_training])
 	cult.append(["锻", "Forge body (stage %d / 9)" % Forging.stage(c), _open_forging])
-	if S.has("inn") or not cave.is_empty():
+	if (S.has("inn") and not World.burned(life, c.location)) or not cave.is_empty():
 		cult.append(["歇", "Rest", _open_rest])
 	var here := []
 	var g := WorldMap.ground_at(c.location)
