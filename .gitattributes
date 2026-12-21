@@ -1,3 +1,5 @@
+# Godot, Python and Node all read LF: keep every text file LF on Windows too (no CRLF noise in git status)
+* text=auto eol=lf
 *.png binary
 *.jpg binary
 *.webp binary
