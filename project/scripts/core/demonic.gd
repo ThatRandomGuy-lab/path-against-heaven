@@ -166,7 +166,7 @@ static func try_soul_escape(l: Life, cause: String) -> bool:
 	c.flags["captives"] = cap
 	c.items["soul_lamp"] = int(c.items.soul_lamp) - 1
 	var npc: Dictionary = host.get("npc", {})
-	c.root = (npc.get("root", Talents.roll_root("npc", l.rng)) as Dictionary).duplicate(true)
+	c.root = (npc.get("root", Talents.roll_root(l.rng)) as Dictionary).duplicate(true)
 	for k in ["physique", "bone", "eye"]:
 		var t: Dictionary = (npc.get(k, {}) as Dictionary).duplicate()
 		if not t.is_empty():

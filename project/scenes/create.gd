@@ -1,9 +1,11 @@
 extends Control
-## Character creation (M1a greybox, M1b.2 destiny, M1b.2c starts): name, gender, start, then the root-testing
-## ceremony: a test stone lights up element by element (mutations crackle as their parents fuse), and fate tablets
-## flip over for the physique, bone and eyes. Fate mode: separate rerolls (root 3, physique 2, bone 2, eyes 1) and
-## +5 hidden Fortune. Choice mode: any 1–5 elements, minor talents only, no Fortune bonus. Starts give no stats.
-## (M1b.2c 1.5 keeps this layout; the step pages come in 1.7 and the point shop in 1.6.)
+## Character creation (M1a greybox, M1b.2 destiny, M1b.2c starts + Choice budget): name, gender, start, then the
+## root-testing ceremony: a test stone lights up element by element (mutations crackle as their parents fuse), and
+## fate tablets flip over for the physique, bone and eyes. Fate mode: separate rerolls (root 3, physique 2, bone 2,
+## eyes 1) and +5 hidden Fortune. Choice mode: a 12-point budget (Creation rules: any 1–5 elements or one fusion,
+## talents, leftover points become 3 attribute points each); "Begin this life" is disabled when the build is
+## invalid or over budget. Starts give no stats.
+## (M1b.2c 1.6 keeps this layout with the budget check; the step pages and the full point shop come in 1.7.)
 
 var rng := RandomNumberGenerator.new()
 var start := "qingxu"
@@ -15,6 +17,7 @@ var rerolls := {"root": 3, "physique": 2, "bone": 2, "eye": 1}
 const REROLLS := {"root": 3, "physique": 2, "bone": 2, "eye": 1}
 var chosen := {}            # Choice mode: element -> true
 var choice_talent := {"physique": "", "bone": "", "eye": ""}
+var placement := {}         # Choice mode: attribute -> placed attribute points (filled by the 1.7 point shop)
 var difficulty := "cultivator"
 var death_mode := "choose"
 var gender := "male"
@@ -29,6 +32,7 @@ var choice_box: GridContainer
 var choice_talent_box: HBoxContainer
 var attr_label: RichTextLabel
 var info: Label
+var begin_btn: Button
 
 func _ready() -> void:
 	rng.randomize()
@@ -179,13 +183,13 @@ func _ready() -> void:
 	info.custom_minimum_size = Vector2(760, 0)
 	rb.add_child(info)
 	# --- bottom buttons
-	var begin := Button.new()
-	begin.text = "Begin this life"
-	begin.custom_minimum_size = Vector2(420, 72)
-	begin.add_theme_font_size_override("font_size", Ui.fs(30))
-	begin.position = Vector2(1440, 960)
-	begin.pressed.connect(_begin)
-	add_child(begin)
+	begin_btn = Button.new()
+	begin_btn.text = "Begin this life"
+	begin_btn.custom_minimum_size = Vector2(420, 72)
+	begin_btn.add_theme_font_size_override("font_size", Ui.fs(30))
+	begin_btn.position = Vector2(1440, 960)
+	begin_btn.pressed.connect(_begin)
+	add_child(begin_btn)
 	var back := Button.new()
 	back.text = "Back"
 	back.custom_minimum_size = Vector2(200, 72)
@@ -235,6 +239,7 @@ func _roll_all() -> void:
 		if not Talents.is_mutation(String(e)):
 			chosen[e] = true
 	choice_talent = {"physique": "", "bone": "", "eye": ""}
+	placement.clear()
 
 func _reroll(k: String) -> void:
 	if int(rerolls[k]) <= 0:
@@ -248,12 +253,10 @@ func _reroll(k: String) -> void:
 			talents.bone["variant"] = ["palm", "light", "seal"][rng.randi_range(0, 2)]
 	_refresh(k == "root", k)
 
-# ---- Choice mode (temporary until the point shop in 1.6): any 1–5 elements, the seven fusion mutations included
+# ---- Choice mode (1.6 keeps the 1.5 controls; the point shop pages come in 1.7): any 1–5 elements or one
+# fusion, minor talents, and a 12-point budget checked by Creation (scripts/core/creation.gd).
 func _choice_pool() -> Array:
 	return Talents.FIVE + ["lightning", "ice", "wind", "poison", "magma", "gravity", "illusion"]
-
-## M1b.2c: chosen root purity at the top of its band: single 90, dual 75, triple 60, four 45, five 35.
-const CHOICE_PURITY := {1: 90, 2: 75, 3: 60, 4: 45, 5: 35}
 
 func _toggle(e: String, on: bool) -> void:
 	if on:
@@ -264,8 +267,9 @@ func _toggle(e: String, on: bool) -> void:
 		chosen.erase(e)
 	_refresh(true)
 
+## Chosen root: purity at the top of its band (single 90, dual 75, triple 60, four 45, five 35; Creation.PURITY).
 func _choice_root() -> Dictionary:
-	var pur: int = int(CHOICE_PURITY.get(chosen.size(), 90))
+	var pur: int = Creation.choice_purity(chosen.size())
 	var els := {}
 	var fused := []
 	for e in chosen:
@@ -275,8 +279,29 @@ func _choice_root() -> Dictionary:
 				fused = (f[1] as Array).duplicate()
 	return {"elements": els, "fused": fused}
 
+## The current Choice build as a Creation spec (root, talents, rolled base attributes, placed points).
+func _choice_spec() -> Dictionary:
+	return {"root": _choice_root(), "physique": choice_talent.physique, "bone": choice_talent.bone,
+		"eye": choice_talent.eye, "attrs": attrs, "placement": placement}
+
+## Choice is valid when the root holds 1–5 picks and the whole build passes Creation.validate (budget, cap).
 func _choice_valid() -> bool:
-	return chosen.size() >= 1 and chosen.size() <= 5
+	if chosen.size() < 1 or chosen.size() > 5:
+		return false
+	return bool(Creation.validate(_choice_spec()).ok)
+
+## One short line for the info text: points left, over budget, or the first blocking reason.
+func _choice_summary(cval: Dictionary) -> String:
+	var errors: Array = cval.get("errors", [])
+	var spent := int(cval.get("spent", 0))
+	if spent > Creation.BUDGET and spent < Creation.NOT_PURCHASABLE:
+		return "Over budget: %d / %d points — remove %d to begin." % [spent, Creation.BUDGET, spent - Creation.BUDGET]
+	if not errors.is_empty():
+		return "Cannot begin: %s" % String(errors[0])
+	var out := "Choice: %d spent of %d · %d left = %d attribute points" % [spent, Creation.BUDGET, int(cval.left), int(cval.attr_points)]
+	if int(cval.unplaceable) > 0:
+		out += " (%d beyond the cap of %d cannot be placed)" % [int(cval.unplaceable), int(Creation.ATTR_CAP)]
+	return out
 
 func _current_root() -> Dictionary:
 	return root if root_mode == "fate" else _choice_root()
@@ -288,6 +313,14 @@ func _current_talents() -> Dictionary:
 	for k in ["physique", "bone", "eye"]:
 		out[k] = {} if choice_talent[k] == "" else {"id": choice_talent[k], "stage": 0}
 	return out
+
+## Attributes for the new life: Fate passes its rolled values (Cultivator.create adds +5 Fortune);
+## Choice adds the placed attribute points through Creation.apply_attrs.
+func _current_attrs() -> Dictionary:
+	if root_mode == "fate" or placement.is_empty():
+		return attrs.duplicate()
+	var res: Dictionary = Creation.apply_attrs(attrs, placement)
+	return (res.attrs as Dictionary).duplicate()
 
 func _refresh(restart_stone := false, flip := "") -> void:
 	if stone == null:
@@ -322,35 +355,47 @@ func _refresh(restart_stone := false, flip := "") -> void:
 				choice_talent[k] = ids[i]
 				_refresh(false, k), 240))
 	var r := _current_root()
-	var valid := fate or _choice_valid()
-	stone.set_root(r if valid else {}, restart_stone)
+	var picks_ok: bool = chosen.size() >= 1 and chosen.size() <= 5
+	var root_ok: bool = fate or (picks_ok and Creation.root_cost(r) < Creation.NOT_PURCHASABLE)
+	var cval: Dictionary = {} if fate else Creation.validate(_choice_spec())
+	var build_ok: bool = fate or (picks_ok and bool(cval.ok))
+	stone.set_root(r if root_ok else {}, restart_stone)
 	var tl := _current_talents()
 	for k in tablets:
 		(tablets[k] as FateTablet).set_talent(tl[k], flip == "" or flip == k)
 	# attributes
+	var shown_attrs: Dictionary = attrs if fate else _current_attrs()
 	var cells := []
 	for k in Attributes.LIST:
-		var v := float(attrs.get(k, 15.0)) + (5.0 if k == "fortune" and fate else 0.0)
+		var v := float(shown_attrs.get(k, 15.0)) + (5.0 if k == "fortune" and fate else 0.0)
 		var shown := Attributes.fortune_word(v) if k == "fortune" else "%d [color=#5e4426]%s[/color]" % [roundi(v), Attributes.grade(v)]
 		cells.append("[cell]%s [b]%s[/b]   [/cell]" % [Attributes.NAME[k].replace("Divine Sense", "Div. Sense").replace("Comprehension", "Compr."), shown])
 	attr_label.text = "[table=3]" + "".join(cells) + "[/table]"
 	var sd: Dictionary = Cultivation.STARTS[start]
-	var speed := Talents.root_factor(r) if valid else 0.0
-	var seed_b := Cultivation.seed_base_for(r) if valid else 0.0
+	var speed := Talents.root_factor(r) if root_ok else 0.0
+	var seed_b := Cultivation.seed_base_for(r) if root_ok else 0.0
 	info.text = "%s\nSeclusion speed ×%.2f · the black seed multiplies it as you grow (×%.2f now, up to ×%.2f)\nStart: %s — %s" % [
-		(Talents.root_name(r) + (" · " + Talents.tier_name(r) if Talents.mutation(r) != "" else "")) if valid else "Pick 1–5 elements.",
+		(Talents.root_name(r) + (" · " + Talents.tier_name(r) if Talents.mutation(r) != "" else "")) if root_ok else "Pick 1–5 elements.",
 		speed, seed_b, Cultivation.SEED_CAP_MULT * seed_b, sd.name, sd.sect if String(sd.sect) != "" else "no sect"]
+	if not fate:
+		info.text += "\n" + _choice_summary(cval)
+	if begin_btn:
+		begin_btn.disabled = not build_ok
+		begin_btn.tooltip_text = "" if build_ok else _choice_summary(cval)
 
-func _begin() -> void:
-	if root_mode == "choice" and not _choice_valid():
-		return
+func _make_cultivator() -> Cultivator:
 	var nm := name_edit.text.strip_edges()
 	if nm == "":
 		nm = "Lin Mo"
 	var t := _current_talents()
-	t["attrs"] = attrs.duplicate()
-	var cv := Cultivator.create(nm, gender, start, _current_root(), root_mode, difficulty,
+	t["attrs"] = _current_attrs()
+	return Cultivator.create(nm, gender, start, _current_root(), root_mode, difficulty,
 		death_mode if difficulty == "cultivator" else ("legacy" if difficulty == "heaven" else "restart"), rng, t)
+
+func _begin() -> void:
+	if root_mode == "choice" and not _choice_valid():
+		return
+	var cv := _make_cultivator()
 	Life.start_new(cv, rng.randi(), slot)
 	get_tree().change_scene_to_file("res://scenes/residence.tscn")
 

@@ -1338,13 +1338,13 @@ func _relabel_by_player(a: Actor, type: String, opts: Dictionary) -> void:
 
 ## M1b.2: a human foe's root, physique, bone and divine sense (read by inspection; plundered in 2b).
 func _npc_talents(a: Actor) -> void:
-	var st := Talents.roll_set("npc", rng)
+	var st := Talents.roll_set(rng)
 	var lv := clampi(int(a.realm_tier) - 1, 0, 3)
 	for k in st:
 		if not (st[k] as Dictionary).is_empty():
 			st[k]["stage"] = lv
 			st[k]["hidden"] = false
-	st["root"] = Talents.roll_root("npc", rng)
+	st["root"] = Talents.roll_root(rng)
 	st["ds"] = 10.0 + 12.0 * a.realm_tier + rng.randf_range(-5.0, 5.0)
 	a.set_meta("npc", st)
 

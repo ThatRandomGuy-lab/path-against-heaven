@@ -54,10 +54,8 @@ const PURITY_BAND := [[5, 100], [80, 100], [40, 90], [20, 80], [5, 100], [5, 100
 
 ## A fully random root, the same for every start (M1b.2c): 1–5 elements weighted 5/15/30/30/20, purity banded by
 ## element count (single 80–100, dual 40–90, triple 20–80, four or five 5–100), then fusion / Heaven-born / Chaos
-## at the base rate. Accepts roll_root(rng) and also the pre-1.5 roll_root(origin, rng) that combat_world.gd still
-## calls (that file is read-only in M1b.2c 1.5); the first argument is ignored when a second one is given.
-static func roll_root(a, b = null) -> Dictionary:
-	var rng: RandomNumberGenerator = (b if b != null else a) as RandomNumberGenerator
+## at the base rate.
+static func roll_root(rng: RandomNumberGenerator) -> Dictionary:
 	var n := _weighted([5, 15, 30, 30, 20], rng) + 1
 	var band: Array = PURITY_BAND[n]
 	var els := {}
@@ -526,10 +524,8 @@ static func _pick_in_tier(kind: String, t: String, rng: RandomNumberGenerator) -
 static func is_rare_plus(kind: String, t: Dictionary) -> bool:
 	return not t.is_empty() and String(data(kind, String(t.get("id", ""))).get("tier", "")) in ["rare", "legendary", "mastered"]
 
-## Roll physique, bone and eye (the same for every start). Accepts roll_set(rng) and the pre-1.5
-## roll_set(origin, rng) still called by combat_world.gd (read-only in M1b.2c 1.5).
-static func roll_set(a, b = null) -> Dictionary:
-	var rng: RandomNumberGenerator = (b if b != null else a) as RandomNumberGenerator
+## Roll physique, bone and eye (the same for every start).
+static func roll_set(rng: RandomNumberGenerator) -> Dictionary:
 	return {"physique": roll("physique", rng), "bone": roll("bone", rng), "eye": roll("eye", rng)}
 
 ## Entries a Choice-mode player may pick (minor tier).

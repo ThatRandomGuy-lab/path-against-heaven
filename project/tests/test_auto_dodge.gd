@@ -42,8 +42,8 @@ func check(c: bool, m: String) -> void:
 func trib_life(sdv: int) -> Life:
 	var lr := RandomNumberGenerator.new()
 	lr.seed = sdv
-	var root := Cultivation.roll_root("genius", lr)
-	var cv := Cultivator.create("Auto", "male", "genius", root, "choice", "cultivator", "choose", lr,
+	var root := Cultivation.roll_root(lr)
+	var cv := Cultivator.create("Auto", "male", "xuanji", root, "choice", "cultivator", "choose", lr,
 		{"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
 	cv.layer = 15
 	var l := Life.new()

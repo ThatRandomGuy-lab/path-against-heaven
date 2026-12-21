@@ -108,10 +108,9 @@ static func root_factor(root: Dictionary) -> float:
 static func root_name(root: Dictionary) -> String:
 	return Talents.root_name(root)
 
-## M1b.2c: roots no longer depend on the start. Accepts roll_root(rng) and the old roll_root(origin, rng) form
-## still used by test_auto_dodge.gd (read-only in M1b.2c 1.5).
-static func roll_root(a, b = null) -> Dictionary:
-	return Talents.roll_root(a, b)
+## M1b.2c: roots no longer depend on the start.
+static func roll_root(rng: RandomNumberGenerator) -> Dictionary:
+	return Talents.roll_root(rng)
 
 ## M1b.2c (DESIGN/15 §2.2): the black seed for every life, stronger the weaker the root:
 ## 4–5 elements ×1.0, triple ×0.6, dual ×0.35, single (incl. mutated/fused) ×0.15.

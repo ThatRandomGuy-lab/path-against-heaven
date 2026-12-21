@@ -183,23 +183,15 @@ static func from_dict(d: Dictionary) -> Cultivator:
 	c.seed_mult = float(c.seed_mult)
 	return c
 
-## Legacy names from the removed origins, mapped to the equivalent start. Only kept because two files that are
-## read-only in M1b.2c 1.5 (combat_world.gd's NPC rolls, test_auto_dodge.gd) still pass them; remove with them.
-static func _norm_start(p_start: String) -> String:
-	if Cultivation.STARTS.has(p_start):
-		return p_start
-	return String({"mortal": "qingxu", "genius": "xuanji", "demonic": "xuesha"}.get(p_start, "qingxu"))
-
-## A new life from the creation screen.
+## A new life from the creation screen. p_start is one of Cultivation.STARTS.
 ## talents: optional {"physique", "bone", "eye", "attrs"} from the creation screen; anything missing is rolled.
 static func create(p_name: String, p_gender: String, p_start: String, p_root: Dictionary, p_mode: String,
 		p_difficulty: String, p_death_mode: String, rng: RandomNumberGenerator, talents := {}) -> Cultivator:
 	var c := Cultivator.new()
-	var st := _norm_start(p_start)
-	var sd: Dictionary = Cultivation.STARTS[st]
+	var sd: Dictionary = Cultivation.STARTS[p_start]
 	c.name = p_name
 	c.gender = p_gender
-	c.start = st
+	c.start = p_start
 	c.sect = String(sd.sect)
 	c.rank = String(sd.rank)
 	c.root = p_root
@@ -230,7 +222,7 @@ static func create(p_name: String, p_gender: String, p_start: String, p_root: Di
 	c.manuals = [art]
 	for f in (sd.get("kit", {}) as Dictionary):   # the Xuesha start begins knowing the Blood Devouring Sutra
 		c.flags[f] = bool(sd.kit[f])
-	c.location = WorldMap.start_location(st)
+	c.location = WorldMap.start_location(p_start)
 	c.caves = {c.location: {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	c.add_log("Born %d years before the story begins. %s." % [roundi(start_age), String(sd.name)], true)
 	c.add_log("Spiritual root: %s." % Talents.root_name(p_root))
