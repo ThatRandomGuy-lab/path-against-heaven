@@ -1,11 +1,14 @@
 extends Control
-## Character creation (M1a greybox, M1b.2 destiny, M1b.2c starts + Choice budget): name, gender, start, then the
-## root-testing ceremony: a test stone lights up element by element (mutations crackle as their parents fuse), and
-## fate tablets flip over for the physique, bone and eyes. Fate mode: separate rerolls (root 3, physique 2, bone 2,
-## eyes 1) and +5 hidden Fortune. Choice mode: a 12-point budget (Creation rules: any 1–5 elements or one fusion,
-## talents, leftover points become 3 attribute points each); "Begin this life" is disabled when the build is
-## invalid or over budget. Starts give no stats.
-## (M1b.2c 1.6 keeps this layout with the budget check; the step pages and the full point shop come in 1.7.)
+## Character creation as five step pages (M1b.2c 1.7, DESIGN/15 §2.4):
+##   1 Name and gender · 2 Start (four painted cards) · 3 Root (Fate: the root-testing ceremony, or Choice) ·
+##   4 Talents and attributes (Fate tablets, or the Choice point shop and attribute placing) ·
+##   5 Difficulty, death mode and save slot, beside a summary of the whole build.
+## Back and Next stay visible on every page (Back on page 1 returns to the menu; Next on page 5 is "Begin this
+## life"). Next is disabled with a reason while the page is invalid. Pages 3–5 show a "Your life" sidebar.
+## Fate: separate rerolls (root 3, physique 2, bone 2, eyes 1) and +5 hidden Fortune. Choice: the 12-point budget
+## from Creation (scripts/core/creation.gd); leftover points become 3 attribute points each (cap 25 at birth).
+## Starts give no stats. Pages and the sidebar sit in scroll areas, so no text size can push them over the
+## buttons (render_creation.gd checks 100–140% text at 1920×1080 and 2520×1080 for overflow).
 
 var rng := RandomNumberGenerator.new()
 var start := "qingxu"
@@ -17,22 +20,56 @@ var rerolls := {"root": 3, "physique": 2, "bone": 2, "eye": 1}
 const REROLLS := {"root": 3, "physique": 2, "bone": 2, "eye": 1}
 var chosen := {}            # Choice mode: element -> true
 var choice_talent := {"physique": "", "bone": "", "eye": ""}
-var placement := {}         # Choice mode: attribute -> placed attribute points (filled by the 1.7 point shop)
+var placement := {}         # Choice mode: attribute -> placed attribute points
 var difficulty := "cultivator"
 var death_mode := "choose"
 var gender := "male"
 var slot := "life1"
+var page := 0
+
+const STEPS := ["Name", "Start", "Root", "Talents", "Begin"]
+const PAGE_TITLES := ["Who are you?", "Where does your story begin?", "Your spiritual root", "Talents and attributes", "The last choices"]
+## Placeholder card art from earlier rounds until the stage 2 art pass paints the four starts.
+const START_ART := {"qingxu": "res://art/bg/arena_qingxu_gate.jpg", "xuanji": "res://art/backdrops/sect.jpg",
+	"xuesha": "res://art/events/ev_sacrifice.jpg", "wanderer": "res://art/events/ev_road_cultivator.jpg"}
+const DIFFS := [["mortal", "Mortal", "Soft lifespan, gentler tribulations."],
+	["cultivator", "Cultivator", "The main mode: a hard lifespan."],
+	["heaven", "Heaven-Defier", "Permanent death, one ironman save."]]
+const DEATHS := [["choose", "Choose at death"], ["legacy", "Continue as an heir"], ["restart", "Restart a new life"]]
+const INK := Color(0.15, 0.1, 0.08)
+const LIGHT := Color(0.97, 0.93, 0.84)
 
 var name_edit: LineEdit
+var gender_btns := {}
+var portrait: TextureRect
 var start_btns := {}
 var stone: RootStone
 var tablets := {}
 var reroll_btns := {}
-var choice_box: GridContainer
-var choice_talent_box: HBoxContainer
-var attr_label: RichTextLabel
+var mode_btns := {}
+var choice_section: VBoxContainer
+var el_box: GridContainer    # Choice: the five plain elements
+var fu_box: GridContainer    # Choice: the seven fusions
+var root_hint: Label
+var talent_pick := {}        # kind -> OptionButton (Choice)
+var talent_ids := {}         # kind -> Array of ids in the dropdown ("" first)
+var attr_rows := {}          # attribute -> {"val": Label, "minus": Button, "plus": Button}
+var attr_note: Label
+var diff_btns := {}
+var death_btns := {}
+var slot_btns := {}
+var summary: RichTextLabel
 var info: Label
+var attr_label: RichTextLabel
+var sidebar: ScrollContainer
+var page_scroll: ScrollContainer
+var pages: Array = []
+var step_btns: Array = []
+var status: Label
+var back_btn: Button
+var next_btn: Button
 var begin_btn: Button
+var _seen := {}              # pages already shown (the ceremony plays the first time)
 
 func _ready() -> void:
 	rng.randomize()
@@ -52,173 +89,228 @@ func _ready() -> void:
 		shade.color = Color(0, 0, 0, 0.3)
 		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		add_child(shade)
-	var title := Ui.label("A New Life", 64, Color(1, 0.94, 0.8))
-	title.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02, 0.9))
-	title.add_theme_constant_override("outline_size", 10)
-	title.position = Vector2(80, 40)
+	var title := _outlined(Ui.label("A New Life", 56, Color(1, 0.94, 0.8)), 10)
+	title.position = Vector2(70, 26)
 	add_child(title)
-	var sub := Ui.label("Appearance comes with the M2 art round.", 20, Color(0.97, 0.94, 0.86))
-	sub.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
-	sub.add_theme_constant_override("outline_size", 5)
-	sub.position = Vector2(84, 112)
-	add_child(sub)
-	# --- left: identity, difficulty, slot
-	var left := _panel(Vector2(60, 160), Vector2(470, 760))
-	var lb: VBoxContainer = left.get_child(0)
-	lb.add_child(Ui.label("Name", 24))
+	# ---- the step bar: jump back to any page, or forward while every page before it is valid
+	var steps := HBoxContainer.new()
+	steps.position = Vector2(560, 34)
+	steps.add_theme_constant_override("separation", 8)
+	add_child(steps)
+	for i in STEPS.size():
+		var sb := Ui.button("%d  %s" % [i + 1, STEPS[i]], func(): _go(i))
+		sb.custom_minimum_size = Vector2(252, 60)
+		sb.clip_text = true
+		sb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		steps.add_child(sb)
+		step_btns.append(sb)
+	# ---- the parchment: the page (scrolls if a large text size needs it) and the "Your life" sidebar
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Ui.parchment())
+	panel.position = Vector2(60, 118)
+	panel.custom_minimum_size = Vector2(1800, 808)
+	panel.size = panel.custom_minimum_size
+	add_child(panel)
+	var split := HBoxContainer.new()
+	split.add_theme_constant_override("separation", 24)
+	panel.add_child(split)
+	page_scroll = _scroll()
+	page_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	split.add_child(page_scroll)
+	var stack := MarginContainer.new()
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page_scroll.add_child(stack)
+	for i in STEPS.size():
+		var pv := VBoxContainer.new()
+		pv.add_theme_constant_override("separation", 12)
+		pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pv.add_child(Ui.label(PAGE_TITLES[i], 34))
+		stack.add_child(pv)
+		pages.append(pv)
+	sidebar = _scroll()
+	sidebar.custom_minimum_size = Vector2(540, 0)
+	split.add_child(sidebar)
+	_build_sidebar()
+	_build_identity(pages[0])
+	_build_starts(pages[1])
+	_build_root(pages[2])
+	_build_talents(pages[3])
+	_build_final(pages[4])
+	# ---- bottom bar: Back, the reason line, Next / Begin
+	back_btn = _big_btn("Back", _back, Vector2(240, 80))
+	back_btn.position = Vector2(60, 950)
+	add_child(back_btn)
+	next_btn = _big_btn("Next", _next, Vector2(240, 80))
+	next_btn.position = Vector2(1620, 950)
+	add_child(next_btn)
+	begin_btn = _big_btn("Begin this life", _begin, Vector2(420, 80))
+	begin_btn.position = Vector2(1440, 950)
+	add_child(begin_btn)
+	status = _outlined(Ui.label("", 18, LIGHT), 5)
+	status.position = Vector2(330, 946)
+	status.size = Vector2(1080, 92)
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	status.clip_text = true
+	add_child(status)
+	_roll_all()
+	_set_start("qingxu")
+	_go(0)
+	Ui.fit_stage(self)
+
+# ---------------------------------------------------------------- building blocks
+func _outlined(l: Label, w: int) -> Label:
+	l.add_theme_color_override("font_outline_color", Color(0.06, 0.03, 0.02, 0.9))
+	l.add_theme_constant_override("outline_size", w)
+	return l
+
+func _scroll() -> ScrollContainer:
+	var s := ScrollContainer.new()
+	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	s.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	return s
+
+func _big_btn(t: String, cb: Callable, sz: Vector2) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = sz
+	b.add_theme_font_size_override("font_size", Ui.fs(26))
+	b.pressed.connect(cb)
+	return b
+
+func _small_btn(t: String, cb: Callable) -> Button:
+	var b := Ui.button(t, cb)
+	b.toggle_mode = false
+	b.custom_minimum_size = Vector2(0, 44)
+	b.add_theme_font_size_override("font_size", Ui.fs(18))
+	return b
+
+## A toggle button whose text wraps (cards, modes, slots): its height follows its text at any text size.
+func _choice_btn(t: String, w: float, cb: Callable, font := 19) -> Button:
+	var b := Button.new()
+	b.toggle_mode = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.text = t
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(w, 64)
+	b.add_theme_font_size_override("font_size", Ui.fs(font))
+	b.pressed.connect(cb)
+	return b
+
+func _wrap(t: String, size: int, w: float, col := INK) -> Label:
+	var l := Ui.label(t, size, col)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(w, 0)
+	return l
+
+func _row(sep := 12) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", sep)
+	return h
+
+# ---------------------------------------------------------------- page 1: name and gender
+func _build_identity(pv: VBoxContainer) -> void:
+	var row := _row(40)
+	pv.add_child(row)
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", UiTheme._flat(Color(0.12, 0.08, 0.06), Color(0.75, 0.6, 0.3), 2, 3, 4.0))
+	row.add_child(frame)
+	portrait = TextureRect.new()
+	portrait.custom_minimum_size = Vector2(380, 435)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	frame.add_child(portrait)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 14)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	col.add_child(Ui.label("Name", 24))
 	name_edit = LineEdit.new()
 	name_edit.text = "Lin Mo"
 	name_edit.max_length = 24
-	name_edit.add_theme_font_size_override("font_size", Ui.fs(24))
-	lb.add_child(name_edit)
-	lb.add_child(Ui.label("Gender", 24))
-	lb.add_child(Ui.dropdown(["Male", "Female"], 0, func(i):
-		gender = "male" if i == 0 else "female"
-		if i == 1 and name_edit.text == "Lin Mo": name_edit.text = "Lin Xue"
-		elif i == 0 and name_edit.text == "Lin Xue": name_edit.text = "Lin Mo", 410))
-	lb.add_child(Ui.label("Difficulty", 24))
-	var dl := Ui.label("Mortal: soft lifespan, gentler tribulations · Cultivator: hard lifespan · Heaven-Defier: permanent death, one ironman save", 15, Color(0.22, 0.16, 0.12))
-	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dl.custom_minimum_size = Vector2(410, 0)
-	lb.add_child(dl)
-	var death_row: OptionButton
-	lb.add_child(Ui.dropdown(["Mortal", "Cultivator (main)", "Heaven-Defier"], 1, func(i):
-		difficulty = ["mortal", "cultivator", "heaven"][i]
-		death_row.disabled = difficulty != "cultivator", 410))
-	lb.add_child(Ui.label("When you die (Cultivator)", 24))
-	death_row = Ui.dropdown(["Choose at death", "Continue as an heir (legacy)", "Restart a new life"], 0, func(i):
-		death_mode = ["choose", "legacy", "restart"][i], 410)
-	lb.add_child(death_row)
-	lb.add_child(Ui.label("Save slot", 24))
-	var lives := Life.list_lives()
-	var slot_names := []
-	var first_free := -1
-	for k in 3:
-		var s := "life%d" % (k + 1)
-		var found = lives.filter(func(x): return x.slot == s)
-		if found.is_empty():
-			slot_names.append("Slot %d — empty" % (k + 1))
-			if first_free < 0: first_free = k
-		else:
-			var x: Dictionary = found[0]
-			slot_names.append("Slot %d — %s, %s%s" % [k + 1, x.name, x.realm, " (old rules)" if x.incompatible else (" (overwrite!)" if x.alive else " (dead)")])
-			if first_free < 0 and (not x.alive or x.incompatible): first_free = k
-	if first_free < 0: first_free = 2
-	slot = "life%d" % (first_free + 1)
-	lb.add_child(Ui.dropdown(slot_names, first_free, func(i): slot = "life%d" % (i + 1), 410))
-	attr_label = RichTextLabel.new()
-	attr_label.bbcode_enabled = true
-	attr_label.fit_content = true
-	attr_label.scroll_active = false
-	attr_label.custom_minimum_size = Vector2(410, 0)
-	attr_label.add_theme_font_size_override("normal_font_size", Ui.fs(15))
-	attr_label.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
-	lb.add_child(Ui.label("Birth attributes", 22))
-	lb.add_child(attr_label)
-	lb.add_theme_constant_override("separation", 6)
-	for ch in lb.get_children():
-		if ch is Label and (ch as Label).get_theme_font_size("font_size") >= 24:
-			(ch as Label).add_theme_font_size_override("font_size", Ui.fs(21))
-	# --- middle: starts (M1b.2c: where your story begins; they give no stats)
-	var mid := _panel(Vector2(550, 160), Vector2(480, 760))
-	var mb: VBoxContainer = mid.get_child(0)
-	mb.add_child(Ui.label("Start", 30))
+	name_edit.custom_minimum_size = Vector2(520, 60)
+	name_edit.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	name_edit.add_theme_font_size_override("font_size", Ui.fs(26))
+	name_edit.text_changed.connect(func(_t): _refresh())
+	col.add_child(name_edit)
+	col.add_child(Ui.label("Gender", 24))
+	var grow := _row()
+	col.add_child(grow)
+	for g in ["male", "female"]:
+		var b := _choice_btn(g.capitalize(), 220, func(): _set_gender(g), 22)
+		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		grow.add_child(b)
+		gender_btns[g] = b
+	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. Your looks come with the M2 art round.", 19, 760))
+
+func _set_gender(g: String) -> void:
+	gender = g
+	if g == "female" and name_edit.text == "Lin Mo": name_edit.text = "Lin Xue"
+	elif g == "male" and name_edit.text == "Lin Xue": name_edit.text = "Lin Mo"
+	_refresh()
+
+# ---------------------------------------------------------------- page 2: the four start cards
+func _build_starts(pv: VBoxContainer) -> void:
+	pv.add_child(_wrap("Your start decides where your story begins, not how strong you are.", 19, 900))
+	var row := _row(20)
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pv.add_child(row)
 	for st_id in ["qingxu", "xuanji", "xuesha", "wanderer"]:
 		var d: Dictionary = Cultivation.STARTS[st_id]
 		var b := Button.new()
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
-		b.text = "%s\n%s" % [d.name, d.blurb]
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.custom_minimum_size = Vector2(420, 150)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", Ui.fs(18))
+		b.custom_minimum_size = Vector2(410, 0)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func(): _set_start(st_id))
-		mb.add_child(b)
+		row.add_child(b)
+		var v := VBoxContainer.new()
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		v.offset_left = 12
+		v.offset_top = 12
+		v.offset_right = -12
+		v.offset_bottom = -12
+		v.add_theme_constant_override("separation", 8)
+		b.add_child(v)
+		var art := TextureRect.new()
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.custom_minimum_size = Vector2(0, 230)
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		if ResourceLoader.exists(START_ART[st_id]):
+			art.texture = load(START_ART[st_id])
+		v.add_child(art)
+		var nm := Ui.label(String(d.name), 24, Color(1, 0.9, 0.62))
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(nm)
+		var bl := Ui.label(String(d.blurb), 17, LIGHT)
+		bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(bl)
+		var facts := Ui.label("%s · %d spirit stones" % [String(d.sect) if String(d.sect) != "" else "No sect", int(d.stones)], 16, Color(0.9, 0.82, 0.62))
+		facts.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(facts)
+		for l in v.get_children():
+			(l as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# the card grows with its text (a Button does not size to its children)
+		var fit := func(): b.custom_minimum_size.y = v.get_combined_minimum_size().y + 24
+		v.minimum_size_changed.connect(fit)
+		fit.call_deferred()
 		start_btns[st_id] = b
-	# --- right: destiny (root test + fate tablets)
-	var right := _panel(Vector2(1050, 160), Vector2(810, 760))
-	right.clip_contents = true
-	var rb: VBoxContainer = right.get_child(0)
-	rb.add_theme_constant_override("separation", 8)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 16)
-	rb.add_child(head)
-	head.add_child(Ui.label("Destiny", 30))
-	head.add_child(Ui.dropdown(["Fate (rolled, +Fortune)", "Choice (pick, no bonus)"], 0, func(i):
-		root_mode = "fate" if i == 0 else "choice"
-		_refresh(true), 360))
-	var srow := HBoxContainer.new()
-	srow.add_theme_constant_override("separation", 10)
-	rb.add_child(srow)
-	stone = RootStone.new()
-	stone.custom_minimum_size = Vector2(560, 250)
-	srow.add_child(stone)
-	var scol := VBoxContainer.new()
-	srow.add_child(scol)
-	reroll_btns["root"] = _small_btn("Reroll root", func(): _reroll("root"))
-	scol.add_child(reroll_btns["root"])
-	choice_box = GridContainer.new()
-	choice_box.columns = 2
-	scol.add_child(choice_box)
-	var trow := HBoxContainer.new()
-	trow.add_theme_constant_override("separation", 12)
-	rb.add_child(trow)
-	for k in ["physique", "bone", "eye"]:
-		var col := VBoxContainer.new()
-		col.add_theme_constant_override("separation", 4)
-		trow.add_child(col)
-		var tab := FateTablet.new()
-		tab.kind = k
-		tab.custom_minimum_size = Vector2(240, 190)
-		col.add_child(tab)
-		tablets[k] = tab
-		reroll_btns[k] = _small_btn("Reroll", func(): _reroll(k))
-		col.add_child(reroll_btns[k])
-	choice_talent_box = HBoxContainer.new()
-	choice_talent_box.add_theme_constant_override("separation", 12)
-	rb.add_child(choice_talent_box)
-	info = Ui.label("", 17, Color(0.22, 0.16, 0.12))
-	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.custom_minimum_size = Vector2(760, 0)
-	rb.add_child(info)
-	# --- bottom buttons
-	begin_btn = Button.new()
-	begin_btn.text = "Begin this life"
-	begin_btn.custom_minimum_size = Vector2(420, 72)
-	begin_btn.add_theme_font_size_override("font_size", Ui.fs(30))
-	begin_btn.position = Vector2(1440, 960)
-	begin_btn.pressed.connect(_begin)
-	add_child(begin_btn)
-	var back := Button.new()
-	back.text = "Back"
-	back.custom_minimum_size = Vector2(200, 72)
-	back.add_theme_font_size_override("font_size", Ui.fs(26))
-	back.position = Vector2(60, 960)
-	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/boot.tscn"))
-	add_child(back)
-	_roll_all()
-	_set_start("qingxu")
-	Ui.fit_stage(self)
 
-func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Ui.parchment())
-	p.position = pos
-	p.custom_minimum_size = size
-	p.size = size
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
-	p.add_child(v)
-	add_child(p)
-	return p
-
-func _small_btn(t: String, cb: Callable) -> Button:
-	var b := Ui.button(t, cb)
-	b.toggle_mode = false
-	b.custom_minimum_size = Vector2(0, 40)
-	b.add_theme_font_size_override("font_size", Ui.fs(18))
-	return b
+## The card's visible text (name, blurb, facts), for tests and tooltips.
+func card_text(st_id: String) -> String:
+	var out := ""
+	var b: Button = start_btns.get(st_id)
+	if b == null:
+		return out
+	for l in b.get_child(0).get_children():
+		if l is Label:
+			out += String((l as Label).text) + "\n"
+	return out
 
 ## M1b.2c: the start only changes where your story begins; the roll happens once (and on rerolls).
 func _set_start(s: String) -> void:
@@ -226,6 +318,246 @@ func _set_start(s: String) -> void:
 	for k in start_btns:
 		start_btns[k].button_pressed = k == s
 	_refresh()
+
+# ---------------------------------------------------------------- page 3: the root
+func _build_root(pv: VBoxContainer) -> void:
+	var mrow := _row(16)
+	pv.add_child(mrow)
+	mode_btns["fate"] = _choice_btn("Fate: the testing stone decides\n+5 hidden Fortune · rerolls", 530, func(): _set_mode("fate"))
+	mode_btns["choice"] = _choice_btn("Choice: spend 12 points\nNo bonus · leftovers become attributes", 530, func(): _set_mode("choice"))
+	for k in mode_btns:
+		mrow.add_child(mode_btns[k])
+	var srow := _row(18)
+	pv.add_child(srow)
+	stone = RootStone.new()
+	stone.custom_minimum_size = Vector2(520, 250)
+	srow.add_child(stone)
+	var scol := VBoxContainer.new()
+	scol.add_theme_constant_override("separation", 10)
+	scol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	srow.add_child(scol)
+	reroll_btns["root"] = _small_btn("Reroll root", func(): _reroll("root"))
+	reroll_btns["root"].size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	scol.add_child(reroll_btns["root"])
+	root_hint = _wrap("", 17, 0)
+	root_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scol.add_child(root_hint)
+	choice_section = VBoxContainer.new()
+	choice_section.add_theme_constant_override("separation", 4)
+	pv.add_child(choice_section)
+	choice_section.add_child(Ui.label("Elements", 22))
+	el_box = GridContainer.new()
+	el_box.columns = 5
+	el_box.add_theme_constant_override("h_separation", 22)
+	choice_section.add_child(el_box)
+	choice_section.add_child(Ui.label("Fusions (one at most, never beside its own parents)", 22))
+	fu_box = GridContainer.new()
+	fu_box.columns = 3
+	el_box.add_theme_constant_override("v_separation", 0)
+	fu_box.add_theme_constant_override("v_separation", 0)
+	fu_box.add_theme_constant_override("h_separation", 22)
+	choice_section.add_child(fu_box)
+
+func _set_mode(m: String) -> void:
+	root_mode = m
+	_refresh(true)
+
+# ---------------------------------------------------------------- page 4: talents and attributes
+func _build_talents(pv: VBoxContainer) -> void:
+	var trow := _row(16)
+	pv.add_child(trow)
+	for k in ["physique", "bone", "eye"]:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 6)
+		trow.add_child(col)
+		var tab := FateTablet.new()
+		tab.kind = k
+		tab.custom_minimum_size = Vector2(350, 190)
+		col.add_child(tab)
+		tablets[k] = tab
+		reroll_btns[k] = _small_btn("Reroll", func(): _reroll(k))
+		col.add_child(reroll_btns[k])
+		var ids: Array = [""] + Creation.pool(k).keys()
+		talent_ids[k] = ids
+		var names := ids.map(func(id): return _talent_item(k, String(id)))
+		var o := Ui.dropdown(names, 0, func(i):
+			choice_talent[k] = String(talent_ids[k][i])
+			_refresh(false, k), 350)
+		col.add_child(o)
+		talent_pick[k] = o
+	pv.add_child(Ui.label("Birth attributes", 26))
+	attr_note = _wrap("", 17, 1080)
+	pv.add_child(attr_note)
+	var grid := GridContainer.new()
+	grid.columns = 15          # per attribute: spacer, name, value, −, + (three attributes a row, columns aligned)
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	pv.add_child(grid)
+	for i in Attributes.LIST.size():
+		var a: String = Attributes.LIST[i]
+		var cell := grid
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(0 if i % 3 == 0 else 14, 0)
+		cell.add_child(gap)
+		var nm := Ui.label(Attributes.NAME[a], 17)
+		nm.custom_minimum_size = Vector2(120, 0)
+		cell.add_child(nm)
+		var val := Ui.label("", 17)
+		val.custom_minimum_size = Vector2(70, 0)
+		cell.add_child(val)
+		var minus := _small_btn("−", func(): _place(a, -1))
+		minus.custom_minimum_size = Vector2(46, 42)
+		cell.add_child(minus)
+		var plus := _small_btn("+", func(): _place(a, 1))
+		plus.custom_minimum_size = Vector2(46, 42)
+		cell.add_child(plus)
+		attr_rows[a] = {"val": val, "minus": minus, "plus": plus}
+
+func _talent_item(k: String, id: String) -> String:
+	if id == "":
+		return "0 · no %s" % Talents.KIND_NAME[k].to_lower()
+	var d := Talents.data(k, id)
+	var cost := Creation.talent_cost(k, id)
+	return "%s · %s (%s)" % [("+%d back" % -cost) if cost < 0 else str(cost), String(d.name), String(d.tier)]
+
+## Choice: place or take back one attribute point (cap 25 at birth, never more than the leftover pool).
+func _place(a: String, d: int) -> void:
+	if root_mode != "choice":
+		return
+	var cur := int(placement.get(a, 0))
+	if d > 0:
+		var cval: Dictionary = Creation.validate(_choice_spec())
+		if int(cval.attr_left) <= 0 or float(attrs.get(a, 15.0)) + cur + 1 > Creation.ATTR_CAP:
+			return
+	var nv := maxi(0, cur + d)
+	if nv == 0:
+		placement.erase(a)
+	else:
+		placement[a] = nv
+	_refresh()
+
+# ---------------------------------------------------------------- page 5: difficulty, death mode, slot
+func _build_final(pv: VBoxContainer) -> void:
+	pv.add_child(Ui.label("Difficulty", 24))
+	var drow := _row()
+	pv.add_child(drow)
+	for d in DIFFS:
+		var id: String = d[0]
+		var b := _choice_btn("%s\n%s" % [d[1], d[2]], 360, func():
+			difficulty = id
+			_refresh(), 18)
+		b.custom_minimum_size.x = 0
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		drow.add_child(b)
+		diff_btns[id] = b
+	pv.add_child(Ui.label("When you die (Cultivator only)", 24))
+	var xrow := _row()
+	pv.add_child(xrow)
+	for d in DEATHS:
+		var id: String = d[0]
+		var b := _choice_btn(String(d[1]), 0, func():
+			death_mode = id
+			_refresh(), 18)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		xrow.add_child(b)
+		death_btns[id] = b
+	pv.add_child(Ui.label("Save slot", 24))
+	var lives := Life.list_lives()
+	var first_free := -1
+	var srow := _row()
+	pv.add_child(srow)
+	for k in 3:
+		var s := "life%d" % (k + 1)
+		var found = lives.filter(func(x): return x.slot == s)
+		var t := "Slot %d\nempty" % (k + 1)
+		if found.is_empty():
+			if first_free < 0: first_free = k
+		else:
+			var x: Dictionary = found[0]
+			t = "Slot %d\n%s, %s%s" % [k + 1, x.name, x.realm, " (old rules)" if x.incompatible else (" (overwrite!)" if x.alive else " (dead)")]
+			if first_free < 0 and (not x.alive or x.incompatible): first_free = k
+		var b := _choice_btn(t, 0, func():
+			slot = s
+			_refresh(), 18)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_text = false
+		srow.add_child(b)
+		slot_btns[s] = b
+	if first_free < 0: first_free = 2
+	slot = "life%d" % (first_free + 1)
+	pv.add_child(_wrap("Check your life on the right, then begin.", 17, 1000))
+
+# ---------------------------------------------------------------- the "Your life" sidebar
+func _build_sidebar() -> void:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sidebar.add_child(v)
+	v.add_child(Ui.label("Your life", 32))
+	summary = RichTextLabel.new()
+	summary.bbcode_enabled = true
+	summary.fit_content = true
+	summary.scroll_active = false
+	summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	summary.add_theme_font_size_override("normal_font_size", Ui.fs(17))
+	summary.add_theme_font_size_override("bold_font_size", Ui.fs(17))
+	summary.add_theme_color_override("default_color", INK)
+	v.add_child(summary)
+	info = _wrap("", 16, 0, Color(0.22, 0.16, 0.12))
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(info)
+	v.add_child(Ui.label("Birth attributes", 22))
+	attr_label = RichTextLabel.new()
+	attr_label.bbcode_enabled = true
+	attr_label.fit_content = true
+	attr_label.scroll_active = false
+	attr_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	attr_label.add_theme_font_size_override("normal_font_size", Ui.fs(15))
+	attr_label.add_theme_font_size_override("bold_font_size", Ui.fs(15))
+	attr_label.add_theme_color_override("default_color", INK)
+	v.add_child(attr_label)
+
+# ---------------------------------------------------------------- paging
+func _go(p: int) -> void:
+	p = clampi(p, 0, STEPS.size() - 1)
+	for i in p:
+		if _page_problem(i) != "":
+			return
+	page = p
+	for i in pages.size():
+		(pages[i] as Control).visible = i == p
+	sidebar.visible = p >= 2
+	page_scroll.scroll_vertical = 0
+	var first := not _seen.has(p)
+	_seen[p] = true
+	if p == 2:
+		_refresh(first, "")
+	elif p == 3:
+		_refresh(false, "all" if first else "")
+	else:
+		_refresh()
+
+func _back() -> void:
+	if page == 0:
+		get_tree().change_scene_to_file("res://scenes/boot.tscn")
+	else:
+		_go(page - 1)
+
+func _next() -> void:
+	if _page_problem(page) == "":
+		_go(page + 1)
+
+## Why a page cannot be left forward ("" when it can).
+func _page_problem(p: int) -> String:
+	if root_mode == "fate" or p < 2:
+		return ""
+	if p == 2:
+		if chosen.size() < 1 or chosen.size() > 5:
+			return "Pick 1–5 elements."
+		var rc: Dictionary = Creation.root_check(_choice_root())
+		return "" if bool(rc.ok) else String(rc.errors[0])
+	var cval: Dictionary = Creation.validate(_choice_spec())
+	return "" if _choice_valid() else _choice_summary(cval)
 
 func _roll_all() -> void:
 	rerolls = REROLLS.duplicate()
@@ -253,8 +585,8 @@ func _reroll(k: String) -> void:
 			talents.bone["variant"] = ["palm", "light", "seal"][rng.randi_range(0, 2)]
 	_refresh(k == "root", k)
 
-# ---- Choice mode (1.6 keeps the 1.5 controls; the point shop pages come in 1.7): any 1–5 elements or one
-# fusion, minor talents, and a 12-point budget checked by Creation (scripts/core/creation.gd).
+# ---- Choice mode: any 1–5 elements or one fusion, talents from the Creation pools, and a 12-point budget
+# checked by Creation (scripts/core/creation.gd).
 func _choice_pool() -> Array:
 	return Talents.FIVE + ["lightning", "ice", "wind", "poison", "magma", "gravity", "illusion"]
 
@@ -290,7 +622,7 @@ func _choice_valid() -> bool:
 		return false
 	return bool(Creation.validate(_choice_spec()).ok)
 
-## One short line for the info text: points left, over budget, or the first blocking reason.
+## One short line: points left, over budget, or the first blocking reason.
 func _choice_summary(cval: Dictionary) -> String:
 	var errors: Array = cval.get("errors", [])
 	var spent := int(cval.get("spent", 0))
@@ -322,66 +654,149 @@ func _current_attrs() -> Dictionary:
 	var res: Dictionary = Creation.apply_attrs(attrs, placement)
 	return (res.attrs as Dictionary).duplicate()
 
+func _attr_text(k: String, v: float) -> String:
+	return Attributes.fortune_word(v) if k == "fortune" else "%d %s" % [roundi(v), Attributes.grade(v)]
+
+## Redraw every page from the state. restart_stone replays the root test; flip = a talent kind or "all" turns
+## those tablets over (other refreshes just show the current talent).
 func _refresh(restart_stone := false, flip := "") -> void:
-	if stone == null:
+	if stone == null or begin_btn == null:
 		return
 	var fate := root_mode == "fate"
+	# page 1
+	for g in gender_btns:
+		gender_btns[g].button_pressed = g == gender
+	var pp := Ui.hero_portrait(gender)
+	if portrait and ResourceLoader.exists(pp) and (portrait.texture == null or portrait.texture.resource_path != pp):
+		portrait.texture = load(pp)
+	# page 3
+	for m in mode_btns:
+		mode_btns[m].button_pressed = m == root_mode
 	for k in reroll_btns:
 		var b: Button = reroll_btns[k]
 		b.visible = fate
-		b.text = "Reroll root (%d left)" % rerolls[k] if k == "root" else "Reroll (%d)" % rerolls[k]
+		b.text = "Reroll root (%d left)" % rerolls[k] if k == "root" else "Reroll (%d left)" % rerolls[k]
 		b.disabled = int(rerolls[k]) <= 0
-	for ch in choice_box.get_children():
-		ch.queue_free()
-	choice_box.visible = not fate
+	for box in [el_box, fu_box]:
+		for ch in box.get_children():
+			box.remove_child(ch)
+			ch.queue_free()
+	choice_section.visible = not fate
 	if not fate:
 		for e in _choice_pool():
 			var cb := CheckBox.new()
-			cb.text = Talents.el_name(e)
+			var fusion := Talents.is_mutation(e)
+			cb.text = Talents.el_name(e) + ((" (%s)" % Creation._join_names(Creation.fusion_parents(e))) if fusion else "")
 			cb.button_pressed = chosen.has(e)
 			cb.focus_mode = Control.FOCUS_NONE
-			cb.add_theme_font_size_override("font_size", Ui.fs(18))
-			cb.add_theme_color_override("font_color", Color(0.15, 0.1, 0.08))
+			for st in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+				cb.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+			cb.add_theme_font_size_override("font_size", Ui.fs(17))
+			cb.add_theme_color_override("font_color", INK)
+			cb.add_theme_color_override("font_pressed_color", INK)
+			cb.add_theme_color_override("font_hover_color", Color(0.35, 0.2, 0.08))
 			cb.toggled.connect(func(on): _toggle(e, on))
-			choice_box.add_child(cb)
-	for ch in choice_talent_box.get_children():
-		ch.queue_free()
-	choice_talent_box.visible = not fate
-	if not fate:
-		for k in ["physique", "bone", "eye"]:
-			var ids: Array = [""] + Talents.choices(k)
-			var names := ids.map(func(id): return "No %s" % Talents.KIND_NAME[k].to_lower() if id == "" else String(Talents.data(k, id).name))
-			choice_talent_box.add_child(Ui.dropdown(names, ids.find(choice_talent[k]), func(i):
-				choice_talent[k] = ids[i]
-				_refresh(false, k), 240))
+			(fu_box if fusion else el_box).add_child(cb)
 	var r := _current_root()
 	var picks_ok: bool = chosen.size() >= 1 and chosen.size() <= 5
 	var root_ok: bool = fate or (picks_ok and Creation.root_cost(r) < Creation.NOT_PURCHASABLE)
 	var cval: Dictionary = {} if fate else Creation.validate(_choice_spec())
 	var build_ok: bool = fate or (picks_ok and bool(cval.ok))
 	stone.set_root(r if root_ok else {}, restart_stone)
+	if fate:
+		root_hint.text = "The stone reads your root; each reroll tests again (%d left). Rerolls: root 3, physique 2, bone 2, eyes 1 (those three on the next page).\n\n%s\nSeclusion speed ×%.2f" % [int(rerolls.root), Talents.root_name(r), Talents.root_factor(r)]
+	else:
+		root_hint.text = "Cost by element count: five 0 · four 1 · three 3 · two 5 · one 7. A fusion costs as many elements as its parents, +2. Heaven-born and Chaos roots come only from Fate.\n%s" % (
+			("This root costs %d of your 12 points." % Creation.root_cost(r)) if root_ok else ("Pick 1–5 elements." if not picks_ok else String(Creation.root_check(r).errors[0])))
+	# page 4
 	var tl := _current_talents()
 	for k in tablets:
-		(tablets[k] as FateTablet).set_talent(tl[k], flip == "" or flip == k)
-	# attributes
+		(tablets[k] as FateTablet).set_talent(tl[k], flip == "all" or flip == k)
+		var o: OptionButton = talent_pick[k]
+		o.visible = not fate
+		o.selected = maxi(0, (talent_ids[k] as Array).find(choice_talent[k]))
 	var shown_attrs: Dictionary = attrs if fate else _current_attrs()
+	var left_pts := int(cval.get("attr_left", 0))
+	for a in attr_rows:
+		var row: Dictionary = attr_rows[a]
+		var v := float(shown_attrs.get(a, 15.0)) + (5.0 if a == "fortune" and fate else 0.0)
+		var placed := int(placement.get(a, 0))
+		(row.val as Label).text = _attr_text(a, v) + (("  +%d" % placed) if not fate and placed > 0 else "")
+		for bk in ["minus", "plus"]:   # hidden in Fate but kept in the grid, so the columns stay aligned
+			(row[bk] as Button).modulate.a = 0.0 if fate else 1.0
+			(row[bk] as Button).mouse_filter = Control.MOUSE_FILTER_IGNORE if fate else Control.MOUSE_FILTER_STOP
+		(row.minus as Button).disabled = fate or placed <= 0
+		(row.plus as Button).disabled = fate or left_pts <= 0 or v + 1.0 > Creation.ATTR_CAP + 0.001
+	if fate:
+		attr_note.text = "Rolled at birth. Fate adds +5 hidden Fortune (shown here)."
+	else:
+		attr_note.text = "Attribute points: %d placed, %d left (each unspent creation point = 3). No attribute may pass %d at birth." % [int(cval.get("placed", 0)), left_pts, int(Creation.ATTR_CAP)]
+	# page 5
+	for d in diff_btns:
+		diff_btns[d].button_pressed = d == difficulty
+	for d in death_btns:
+		death_btns[d].button_pressed = d == death_mode
+		death_btns[d].disabled = difficulty != "cultivator"
+	for s in slot_btns:
+		slot_btns[s].button_pressed = s == slot
+	# sidebar
 	var cells := []
 	for k in Attributes.LIST:
-		var v := float(shown_attrs.get(k, 15.0)) + (5.0 if k == "fortune" and fate else 0.0)
-		var shown := Attributes.fortune_word(v) if k == "fortune" else "%d [color=#5e4426]%s[/color]" % [roundi(v), Attributes.grade(v)]
+		var v2 := float(shown_attrs.get(k, 15.0)) + (5.0 if k == "fortune" and fate else 0.0)
+		var shown := Attributes.fortune_word(v2) if k == "fortune" else "%d [color=#5e4426]%s[/color]" % [roundi(v2), Attributes.grade(v2)]
 		cells.append("[cell]%s [b]%s[/b]   [/cell]" % [Attributes.NAME[k].replace("Divine Sense", "Div. Sense").replace("Comprehension", "Compr."), shown])
 	attr_label.text = "[table=3]" + "".join(cells) + "[/table]"
 	var sd: Dictionary = Cultivation.STARTS[start]
+	var lines := []
+	lines.append("[b]%s[/b] · %s" % [_display_name(), gender])
+	lines.append("Start: %s (%s)" % [sd.name, sd.sect if String(sd.sect) != "" else "no sect"])
+	lines.append("Destiny: %s" % ("Fate (rolled, +5 hidden Fortune)" if fate else "Choice (12 points)"))
+	for k in ["physique", "bone", "eye"]:
+		var tid := String((tl[k] as Dictionary).get("id", ""))
+		lines.append("%s: %s" % [Talents.KIND_NAME[k], "none" if tid == "" else "%s (%s)" % [String(Talents.data(k, tid).name), String(Talents.data(k, tid).tier)]])
+	lines.append("Difficulty: %s · when you die: %s" % [_diff_name(), _death_name()])
+	lines.append("Save: slot %s" % slot.trim_prefix("life"))
+	summary.text = "\n".join(lines)
 	var speed := Talents.root_factor(r) if root_ok else 0.0
 	var seed_b := Cultivation.seed_base_for(r) if root_ok else 0.0
-	info.text = "%s\nSeclusion speed ×%.2f · the black seed multiplies it as you grow (×%.2f now, up to ×%.2f)\nStart: %s — %s" % [
+	info.text = "%s\nSeclusion speed ×%.2f · the black seed multiplies it as you grow (×%.2f now, up to ×%.2f)" % [
 		(Talents.root_name(r) + (" · " + Talents.tier_name(r) if Talents.mutation(r) != "" else "")) if root_ok else "Pick 1–5 elements.",
-		speed, seed_b, Cultivation.SEED_CAP_MULT * seed_b, sd.name, sd.sect if String(sd.sect) != "" else "no sect"]
+		speed, seed_b, Cultivation.SEED_CAP_MULT * seed_b]
 	if not fate:
 		info.text += "\n" + _choice_summary(cval)
-	if begin_btn:
-		begin_btn.disabled = not build_ok
-		begin_btn.tooltip_text = "" if build_ok else _choice_summary(cval)
+	# bottom bar and step bar
+	begin_btn.disabled = not build_ok
+	begin_btn.tooltip_text = "" if build_ok else _choice_summary(cval)
+	begin_btn.visible = page == STEPS.size() - 1
+	next_btn.visible = not begin_btn.visible
+	back_btn.text = "Menu" if page == 0 else "Back"
+	var problem := _page_problem(page) if page < STEPS.size() - 1 else ("" if build_ok else _choice_summary(cval))
+	next_btn.disabled = problem != ""
+	next_btn.tooltip_text = problem
+	status.text = problem if problem != "" else ("Step %d of %d" % [page + 1, STEPS.size()] + (" · " + _choice_summary(cval) if not fate and page >= 2 else ""))
+	var reachable := true
+	for i in step_btns.size():
+		var sbn: Button = step_btns[i]
+		sbn.button_pressed = i == page
+		sbn.disabled = not reachable and i != page
+		if _page_problem(i) != "":
+			reachable = false
+
+func _display_name() -> String:
+	var nm := name_edit.text.strip_edges() if name_edit else ""
+	return nm if nm != "" else ("Lin Xue" if gender == "female" else "Lin Mo")
+
+func _diff_name() -> String:
+	for d in DIFFS:
+		if d[0] == difficulty: return String(d[1])
+	return difficulty
+
+func _death_name() -> String:
+	if difficulty == "heaven": return "an heir (legacy)"
+	if difficulty == "mortal": return "restart"
+	for d in DEATHS:
+		if d[0] == death_mode: return String(d[1]).to_lower()
+	return death_mode
 
 func _make_cultivator() -> Cultivator:
 	var nm := name_edit.text.strip_edges()

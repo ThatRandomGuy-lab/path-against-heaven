@@ -41,6 +41,11 @@ static func dropdown(items: Array, selected: int, cb: Callable, width := 300) ->
 	for it in items:
 		o.add_item(str(it))
 	o.selected = selected
+	# M1b.2c 1.7 (Executor review 9): never widen to the longest item (a long save-slot name pushed the creation
+	# panel to 748 px and over its neighbour); the closed box trims with "…", the open list shows every item whole.
+	o.fit_to_longest_item = false
+	o.clip_text = true
+	o.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	o.custom_minimum_size = Vector2(width, 54)
 	o.add_theme_font_size_override("font_size", fs(22))
 	o.get_popup().add_theme_font_size_override("font_size", fs(22))

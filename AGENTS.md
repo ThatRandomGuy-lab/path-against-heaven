@@ -37,6 +37,8 @@ On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is 
 - After adding a `class_name` script or new art, run `godot --headless --import`, or other scripts will not find it.
 - Text sizes go through `Ui.fs(size)` (the user's text-size setting). Full-window backgrounds use `Ui.fill()`; centred panels use `Ui.fit_stage()`.
 - Text on parchment uses dark ink. Never use pale text on light panels.
+- A script error in a headless test makes Godot stop in the debugger, so the suite looks like a timeout. Send the output to a file and search it for `SCRIPT ERROR`.
+- A hidden child of a `GridContainer` gives up its cell, so every later cell shifts. Hide grid cells with `modulate.a = 0` instead.
 - Saves are versioned (`scripts/core/save_system.gd`). A data-model change needs a migration in `from_dict`, or an explicit "new game required" decision.
 
 ## Content rules (hard; the user cannot override them)

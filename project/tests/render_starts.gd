@@ -59,15 +59,18 @@ func _initialize() -> void:
 	for st_id in ["qingxu", "xuanji", "xuesha", "wanderer"]:
 		var b: Button = cr.start_btns.get(st_id)
 		var sd: Dictionary = Cultivation.STARTS[st_id]
-		if b == null or not b.text.begins_with(String(sd.name)) or not b.text.contains(String(sd.blurb)):
+		if b == null or not cr.card_text(st_id).begins_with(String(sd.name)) or not cr.card_text(st_id).contains(String(sd.blurb)):
 			card_ok = false
 	check(card_ok, "each card shows the start's name and blurb")
 	check(cr.start_btns.qingxu.button_pressed and cr.start == "qingxu", "Qingxu servant is selected by default")
-	var mid: Control = cr.start_btns.qingxu.get_parent().get_parent()
+	cr._go(1)   # 1.7: the start cards are page 2
+	for i in 3:
+		await process_frame
+	var mid: Control = cr.page_scroll
 	var pr: Rect2 = mid.get_global_rect()
 	var clip := ""
 	for d in _all(mid):
-		if d is Control:
+		if d is Control and (d as Control).is_visible_in_tree():
 			var r: Rect2 = (d as Control).get_global_rect()
 			if r.size.x > 0.5 and r.size.y > 0.5 and not pr.grow(1.0).encloses(r):
 				clip = "%s %s outside %s" % [d.get_class(), str(r), str(pr)]
