@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-20 · **Overall:** ~63% (M1b.2a built: roots, mutations, physiques/bones/eyes, 9 attributes, 36 awakened skills, creation ceremony; awaiting your playtest. Then 2b: paper doll, demonic path, body forging; then 2c: world content.)
+**Last updated:** 2026-12-21 · **Overall:** ~68% (M1b.2b built: 2a playtest fixes, Foundation from QC10 with grade caps, gentler curses, root and talent functions, 11-slot paper doll + 7 artifacts, Spoils panel and the demonic path, body forging, bounty hunters; awaiting your playtest. Then 2c: world content.)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -106,9 +106,10 @@
 - 2026-12-20: M1b.2a built (`DESIGN/M1b2a-report.md`): five-element roots with per-element purity, 12 mutations by fusion / Heaven-born / Chaos, 9 new combat elements with painted paths, 14+4 physiques, 10 bones, 8 eyes with 3 awakenings and 36 skills on V/B/N, auras, curable dooms, 9 attributes in every formula, Train, attribute pills, root-testing ceremony with fate tablets and separate rerolls, Talents tab, inspection, slider and auto-battle fixes, save v5 (new game required). 13 suites pass; balance 25.1 / 30.4 / 55.4. 1,463 Buzz.
 
 - 2026-12-20: M1b.2a playtest (12 notes): bigger text (+20% + setting), expand to wide screens, dark ink on parchment, combat summary on Overview, centred "Continue", no duplicate window buttons, event foes scale with your realm, clean grounds, pity +25%; Foundation from QC10 (+6 quality per layer, grade caps 10–11 Standard / 12–13 Superior / 14–15 Perfect; accept faster, rushing costs quality); curse deadlines grow with realm; every root, physique, bone and eye gets unique functions in cultivation, world/events, combat and crafts. Design `DESIGN/14-m1b2a-playtest-talent-functions.md`, approved as one build (2b).
+- 2026-12-21: M1b.2b built (`DESIGN/M1b2b-report.md`): all 12 playtest fixes; Foundation from QC10 with grade caps; curse deadlines by realm; root functions (element switch, generating combos, clashes, resist/weak, place affinity) and a unique function per talent; 11-slot drag-and-drop paper doll with 7 artifacts on Z/C (second artifact slot at Foundation + DS 40); Spoils panel; demonic arts (Sutra, Graft Canon, Soul-Transfer Lamp) with devour, capture, plunder + graft, blood altar, Soul Lamp escape; karma / impurity / infamy; bounty hunters and bone diggers; body forging (9 stages, 4 baths, forged talents). Added a female hero portrait (was always male). Deviations: Medicine King [W] = pill price/strength until herbs exist; mastery functions wait for the arts phase; event functions in 2c. 14 suites / 305 checks pass; 160 Buzz.
 
 ## Open questions
-- None blocking: build 2b in progress (playtest fixes + Foundation from QC10 + curses + talent functions + paper doll, artifacts, demonic path, body forging, bounty hunters).
+- None blocking: build 2b is ready for your playtest (`DESIGN/M1b2b-report.md` has a 6-step checklist).
 - Proposed in 2a, still to confirm at your next playtest: eyes get 1 Fate reroll; Choice mode allows minor talents only; Mortal difficulty cripples instead of killing on a cursed doom.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 
@@ -128,7 +129,7 @@
 
 Notes: Civitai doesn't return seeds, so the generator now sets explicit seeds (Batch 0 canons have no seed; consistency relies on tags). Rig art: shoulder joints need a cap overlay piece in production. Female rig template moved to Batch 1. Raw art (art/raw) is not in git; back it up via GitHub when ready.
 Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
-- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: about 3,224 Buzz logged (+4 cancelled, refund expected; up to ~10 more may be unlogged from the split icon run). M1b.2a: 1,463 (5a fx pilot 126, 5c fx 441, 5b icons 760, 5f icon rerolls 130, 5d/5e stone and tablet 6). Earlier: Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames), 2a beasts: 60, 2b grounds: 60, 2c ground/icon rerolls: 30, 2d icon rerolls: 6, 3a world map: 4, 3b events + backdrops: 79, 3c/3d event rerolls: 16, 4p icon pilot: 54, 4a UI kit: 40, 4b icons: 244, 4c–4e rerolls: 53.
+- Art budget: beta cap raised to **20,000 Buzz** on 2026-12-20 (was ~6,500; originally 3,000), staged in batches; do not skimp on art where it improves the game. Spent so far on this project: about 3,384 Buzz logged (+4 cancelled, refund expected; up to ~10 more may be unlogged from the split icon run). M1b.2b: 160 (6a items 64, 6b figures + events 38, 6c rerolls 14, 6d female figure 7, 6e forged icons 30, 6f female portrait 7). M1b.2a: 1,463 (5a fx pilot 126, 5c fx 441, 5b icons 760, 5f icon rerolls 130, 5d/5e stone and tablet 6). Earlier: Batch 0: 49, 0b: 60, 0c_env: 16, 0d_ink: 14, 0e_decals: 4, 0f_trees_vfx: 10, 1a fx style test: 6, 1c trees: 6, 1d fx retry: 2, 1f icons: 10, 1e Anima test: 11, 1g/1h option-C pilots: 27 + 18, 1i weapons stage: 252, 1j body-arts stage: 261 + 27 rerolls (palm metal, palm earth, fist ice), 1k spells: 81 + 9 reroll (blood orb), 1l frame-by-frame pilot: 56 prompt-only + 24 paint-over, 1m painted-frame demo: 168 (42 frames), 2a beasts: 60, 2b grounds: 60, 2c ground/icon rerolls: 30, 2d icon rerolls: 6, 3a world map: 4, 3b events + backdrops: 79, 3c/3d event rerolls: 16, 4p icon pilot: 54, 4a UI kit: 40, 4b icons: 244, 4c–4e rerolls: 53.
 - Risk: ~870 events (≈15–20 writing sessions); Ink runtime on Godot 4 GDScript (inkgd) is unproven, decide in the tech prototype.
 - Risk: full dynamic market plus 3,000-NPC sim on phones; benchmark early in production.
 - Risk: writing volume (prologues, act branches, 8 event pools, 5 duels, ending matrix), to be sized in Phase 9.
@@ -233,7 +234,7 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | p.11 Icon art (22 skills/forms, 26 items/gear) | ✅ | `project/art/icons/`, `project/art/items/`, `tools/skill_icons.py`, `tools/icons/m1b1.json` |
 | p.12 Tests, builds, report | ✅ | 12 suites pass; `builds/path-against-heaven-m1b1-*`; `DESIGN/M1b1-report.md` |
 
-## M1b.2 status (identity + world content) · 2a playtested, 2b in progress
+## M1b.2 status (identity + world content) · 2a playtested, 2b built (awaiting playtest)
 | Task | Status | Result |
 |---|---|---|
 | a.1–a.2 Save v5 (new game required), talent data model, five-element roots with per-element purity, 12 mutations | ✅ | `scripts/core/talents.gd`, `cultivator.gd`, `save_system.gd` |
@@ -243,5 +244,12 @@ Note for M1: T1 relation keys become strings after JSON; use string NPC ids.
 | a.8–a.10 Root-testing ceremony + fate tablets + separate rerolls; Talents tab; inspection; slider (bug 6); auto-battle seek (bug 7) | ✅ | `scenes/create.gd`, `character_panel.gd`, `combat_hud.gd`, `ui_theme.gd`, `brain2d.gd` |
 | a.11 Art: 63 projectile paths, 76 talent/skill icons (+13 rerolls), test stone, fate tablet, slider seal | ✅ | 1,463 Buzz; `project/art/fx/gen`, `project/art/icons/{talents,skills}`, `project/art/ui` |
 | a.12 Balance (by root tier), tests (13 suites), builds, report | ✅ | FE ages 25.1 / 30.4 / 55.4; hunts 6–25% HP; `builds/path-against-heaven-m1b2a-*`; `DESIGN/M1b2a-report.md` |
-| 2b: 2a playtest fixes, Foundation from QC10, curses, root + talent functions (DESIGN/14); b.1–b.7 11-slot paper doll + artifacts, body forging, Spoils panel, demonic arts and methods, karma/impurity/infamy, bounty hunters, art | ⏳ in progress | |
+| f.1 2a playtest fixes: text size +20% + setting, wide screens fill, dark ink, Overview combat summary, centred Continue, no window buttons, event foes by your realm, clean grounds, pity +25%, icon import | ✅ | `ui.gd` (fs, fit_stage, fill), `ui_theme.gd`, `game_settings.gd`, `combat_world.gd` (_relabel_by_player, _ground_props) |
+| f.2 Foundation from QC10 (+6/layer, caps Standard / Superior / Perfect); curse deadlines by realm | ✅ | `cultivation.gd` (foundation_cap), `life.gd` (can_major, foundation_forecast), `talents.gd` (yin_deadline, BURN_LOSS) |
+| f.3 Root functions (element switch, 5 combos, clashes, resist/weak, place affinity) + a unique function per talent | ✅ | `talents.gd` (FUNCTIONS, cycle_combos), `life.gd`, `actor.gd`, `brain2d.gd`, `world_map.gd` (PLACE_ELEMENTS) |
+| b.1–b.2 11-slot gear (~40 items), 7 artifacts with Z/C skills, drag-and-drop paper doll (male/female figure) | ✅ | `gear.gd`, `character_panel.gd` (SlotBox/GearCell/BagArea), `life.gd` (equip, slot_open) |
+| b.3–b.5 Spoils panel, demonic arts (Sutra, Graft Canon, Soul Lamp), devour / capture / plunder + graft / blood altar / Soul Lamp escape, karma / impurity / infamy, bounty hunters, bone diggers | ✅ | `demonic.gd`, `residence.gd` (_open_spoils, _open_altar), `ink/events/demonic.ink` |
+| b.6b Body forging: 9 stages, 4 baths, Golden Skeleton / Golden Blood / Forged Divine Body, masters Burning Blood and Severed Yin | ✅ | `forging.gd`, `residence.gd` (_open_forging) |
+| b.6 Art: 32 item icons, paper-doll figures, 6 event paintings (4 as dialog banners), 3 forged-talent icons, female hero portrait, 5 rerolls | ✅ | 160 Buzz; batches 6a–6f |
+| b.7 Tests (14 suites, 305 checks), balance, builds, report | ✅ | FE ages patient 24.8 / 29.8 / 55.7, rush 20.2 / 24.1 / 36.9 (max Superior); `builds/path-against-heaven-m1b2b-*`; `DESIGN/M1b2b-report.md` |
 | 2c: c.1–c.7 ruins, mission boards, bounty board, Xuesha raids, stat-gated events, art | ⬜ | |

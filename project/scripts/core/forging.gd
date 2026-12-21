@@ -129,7 +129,7 @@ static func _special(l: Life, sp: String) -> String:
 			if (c.physique as Dictionary).is_empty() or String(c.physique.get("id", "")) == "golden_blood":
 				c.physique = {"id": "divine_body", "stage": Talents.stage_for_realm(c.realm), "hidden": false}
 				c._mods_key = ""
-				return " Your body is complete: a Forged Divine Body (it counts as a legendary physique)."
+				return " Your body is complete: a Forged Divine Body (it becomes your physique)."
 	return ""
 
 ## Forging bonuses for combat: HP %, damage taken −, regeneration.
