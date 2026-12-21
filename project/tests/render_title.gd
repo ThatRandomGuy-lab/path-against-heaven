@@ -279,6 +279,10 @@ func _viewport_pass(label: String, scale: float, base: bool) -> void:
 	sub.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(sub)
 	var boot: Node = load("res://scenes/boot.tscn").instantiate()
+	# The game theme lives on the root window and does not cross into a SubViewport; set it on the scene root so
+	# the shots show the painted wood buttons instead of Godot's default grey ones.
+	if boot is Control:
+		(boot as Control).theme = UiTheme.get_theme()
 	sub.add_child(boot)
 	for i in 4:
 		await process_frame

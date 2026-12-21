@@ -34,6 +34,26 @@ const SHAPE_SIZE := [[2.6, 2.6, 0.0], [1.6, 3.0, 0.0], [6.0, 2.2, 40.0], [7.0, 1
 	[5.0, 1.9, 0.0], [3.2, 2.6, 0.0], [3.4, 2.8, 0.0], [3.4, 2.3, 0.0], [4.2, 1.4, 0.0], [6.0, 1.9, 0.0],
 	[3.4, 1.7, 0.0], [2.4, 2.1, 0.0], [3.6, 1.8, 0.0]]
 
+## M1b.2c: hostile warning circles are darker and element-coloured so a telegraphed strike reads on pale wash.
+const WARN_COL := {
+	"lightning": Color(0.35, 0.15, 0.55),
+	"poison": Color(0.15, 0.35, 0.12),
+	"earth": Color(0.35, 0.22, 0.1),
+	"fire": Color(0.5, 0.08, 0.06),
+	"blood": Color(0.5, 0.08, 0.06),
+	"water": Color(0.08, 0.2, 0.45),
+	"ice": Color(0.08, 0.2, 0.45),
+	"metal": Color(0.2, 0.2, 0.25),
+	"none": Color(0.2, 0.2, 0.25),
+}
+
+## Warning colour for a hostile strike of element `el`: the dark palette entry, or the passed colour darkened 60%.
+static func warn_color(el: String, c: Color) -> Color:
+	if WARN_COL.has(el):
+		var w: Color = WARN_COL[el]
+		return w
+	return c.darkened(0.6)
+
 func _init() -> void:
 	for arr in [pos, vel]:
 		arr.resize(MAX)
@@ -310,9 +330,16 @@ func _draw() -> void:
 		if delay[i] > 0.0 and meta[i].get("telegraph", false):
 			var c := col[i]
 			var k: float = clampf(1.0 - delay[i] / maxf(0.01, meta[i].get("delay0", 1.0)), 0.0, 1.0)
-			draw_circle(pos[i], radius[i], Color(c, 0.12 + 0.18 * k))
-			draw_arc(pos[i], radius[i], 0, TAU, 40, Color(c, 0.7), 3.0)
-			draw_arc(pos[i], radius[i] * k, 0, TAU, 40, Color(c, 0.5), 2.0)
+			var w: Color = meta[i].get("warn_col", Color(0, 0, 0, 0))
+			if w.a > 0.0:
+				# M1b.2c: hostile strike: dark element-coloured disc, opaque rim, fill grows as the strike nears
+				draw_circle(pos[i], radius[i], Color(w, lerpf(0.15, 0.45, k)))
+				draw_arc(pos[i], radius[i], 0, TAU, 40, Color(w.darkened(0.25), 1.0), 3.0)
+				draw_arc(pos[i], radius[i] * k, 0, TAU, 40, Color(w.lightened(0.2), 0.7), 2.0)
+			else:
+				draw_circle(pos[i], radius[i], Color(c, 0.12 + 0.18 * k))
+				draw_arc(pos[i], radius[i], 0, TAU, 40, Color(c, 0.7), 3.0)
+				draw_arc(pos[i], radius[i] * k, 0, TAU, 40, Color(c, 0.5), 2.0)
 
 # ------------------------------------------------------------------ procedural textures
 func _tex_orb() -> ImageTexture:

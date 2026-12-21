@@ -77,26 +77,6 @@ static func set_display_mode(i: int) -> void:
 static func minimize() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MINIMIZED)
 
-## Row of window controls: Display dropdown + Quit (main menu and pause menu only; your note 8)
-static func window_row(tree: SceneTree, label_col := Color(0.92, 0.92, 0.9)) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 12)
-	var l := Label.new()
-	l.text = "Display:"
-	l.add_theme_font_size_override("font_size", fs(22))
-	l.add_theme_color_override("font_color", label_col)
-	row.add_child(l)
-	row.add_child(dropdown(DISPLAY_MODES, current_display_mode(), func(i): set_display_mode(i), 280))
-	var q := Button.new()
-	q.text = "Quit game"
-	q.custom_minimum_size = Vector2(160, 54)
-	q.add_theme_font_size_override("font_size", fs(22))
-	q.focus_mode = Control.FOCUS_NONE
-	q.pressed.connect(func(): tree.quit())
-	row.add_child(q)
-	return row
-
 ## M1b.2b: the hero's painted portrait by gender.
 static func hero_portrait(gender: String) -> String:
 	return "res://art/ui/portrait_hero_f.png" if gender == "female" else "res://art/ui/portrait_hero.png"

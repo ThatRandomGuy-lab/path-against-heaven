@@ -21,6 +21,7 @@ var place_img: TextureRect
 var portrait: TextureRect
 var events: EventPanel
 var char_panel: CharacterPanel
+var settings: SettingsPanel
 # time-lapse
 var lapse_days_left := 0.0
 var lapse_rate := 0.0          # days per second
@@ -182,6 +183,10 @@ func _build() -> void:
 	char_panel = CharacterPanel.new()
 	add_child(char_panel)
 	char_panel.changed.connect(_refresh)
+	# M1b.2c 1.4b: the shared Settings panel (same as the title and pause menu)
+	settings = SettingsPanel.new()
+	add_child(settings)
+	settings.closed.connect(_refresh)
 
 func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -990,39 +995,7 @@ func _ordinal(n: int) -> String:
 	return {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
 
 func _open_settings() -> void:
-	GameSettings.load_once()
-	_open_dialog("Settings")
-	_btn("18+ content: %s" % ("On" if GameSettings.adult else "Off"), func():
-		GameSettings.adult = not GameSettings.adult
-		GameSettings.adult_asked = true
-		GameSettings.save()
-		_open_settings())
-	_text("Adult scenes involve adults only, with consent, and you can always decline. With 18+ off they are skipped.", 18, Color(0.24, 0.18, 0.13))
-	var dens := ["calm", "normal", "eventful"]
-	_btn("Event density: %s" % GameSettings.event_density.capitalize(), func():
-		GameSettings.event_density = dens[(dens.find(GameSettings.event_density) + 1) % 3]
-		GameSettings.save()
-		_open_settings())
-	_text("Calm ×0.6 · Normal ×1 · Eventful ×1.5 events.", 18, Color(0.24, 0.18, 0.13))
-	_btn("Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off"), func():
-		GameSettings.screen_shake = not GameSettings.screen_shake
-		GameSettings.save()
-		_open_settings())
-	# M1b.2b (your note 1): text size
-	var sizes := [1.0, 1.2, 1.4]
-	_btn("Text size: %d%%" % roundi(GameSettings.text_scale * 100.0), func():
-		var i := sizes.find(snappedf(GameSettings.text_scale, 0.1))
-		GameSettings.text_scale = sizes[(i + 1) % sizes.size()]
-		GameSettings.save()
-		UiTheme.rebuild(get_tree())
-		get_tree().reload_current_scene())
-	var disp := Ui.dropdown(Ui.DISPLAY_MODES, Ui.current_display_mode(), func(i): Ui.set_display_mode(i), 360)
-	var drow := HBoxContainer.new()
-	drow.add_theme_constant_override("separation", 12)
-	drow.add_child(Ui.label("Display:", 22))
-	drow.add_child(disp)
-	dialog_box.add_child(drow)
-	_btn("Close", _close_dialog)
+	settings.open()
 
 func _open_character(start := "Overview") -> void:
 	if not c.alive:
@@ -1030,7 +1003,7 @@ func _open_character(start := "Overview") -> void:
 	char_panel.open(life, start)
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not events.visible and not dialog.visible:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not events.visible and not dialog.visible and not settings.visible:
 		_open_character()
 		get_viewport().set_input_as_handled()
 

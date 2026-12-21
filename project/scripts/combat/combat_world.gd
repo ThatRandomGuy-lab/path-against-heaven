@@ -516,7 +516,7 @@ func _step_tribulation(dt: float) -> void:
 			var off := Vector2.ZERO
 			if k > 0:
 				off = Vector2.RIGHT.rotated(rng.randf() * TAU) * rng.randf_range(150.0, 420.0) * Vector2(1.0, 0.65)
-			strike(heaven, hero.position + off, 90.0, dmg, Color(0.8, 0.85, 1.0), 0.8, {"stun": 0.25}, 140.0, true)
+			strike(heaven, hero.position + off, 90.0, dmg, Color(0.8, 0.85, 1.0), 0.8, {"stun": 0.25}, 140.0, true, "", "lightning")
 		trib_next = [1.2, 1.0, 0.8, 0.7][mini(trib_phase, 3)] * rng.randf_range(0.85, 1.15)
 	if trib_t >= wave_len:
 		trib_t = 0.0
@@ -564,13 +564,13 @@ func _spit(a: Actor, at: Vector2, L: float, extra_delay := 0.0) -> void:
 	var t := 0.7 + extra_delay
 	var d := at - o
 	shoot(a, o, d.normalized(), d.length() / 0.7, 14.0, 1.0, Arts.Shape.DROP, Color(0.45, 0.9, 0.3), 0.7, 1, {}, 0.0, extra_delay)
-	strike(a, at, 70.0, 9.0 * L, Color(0.45, 0.9, 0.3), t, {"poison": 3.0}, 40.0)
-	hazards.append({"pos": at, "r": 85.0, "t": 0.0, "life": 4.0, "dps": 5.0 * L, "team": a.team, "owner": a, "delay": t, "tick": 0.0})
+	strike(a, at, 70.0, 9.0 * L, Color(0.45, 0.9, 0.3), t, {"poison": 3.0}, 40.0, false, "", "poison")
+	hazards.append({"pos": at, "r": 85.0, "t": 0.0, "life": 4.0, "dps": 5.0 * L, "team": a.team, "owner": a, "delay": t, "delay0": t, "tick": 0.0})
 
 ## M1b.2: a burning (magma) or poison pool on the ground.
 func add_hazard(at: Vector2, r: float, dps: float, life: float, owner, kind := "poison") -> void:
 	var team: int = owner.team if owner is Actor else 1
-	hazards.append({"pos": at, "r": r, "t": 0.0, "life": life, "dps": dps, "team": team, "owner": owner, "delay": 0.0, "tick": 0.0, "kind": kind})
+	hazards.append({"pos": at, "r": r, "t": 0.0, "life": life, "dps": dps, "team": team, "owner": owner, "delay": 0.0, "delay0": 0.0, "tick": 0.0, "kind": kind})
 
 func _step_hazards(dt: float) -> void:
 	var keep: Array = []
@@ -1348,9 +1348,13 @@ func shoot(a: Actor, from: Vector2, dir: Vector2, speed: float, r: float, dmg: f
 	m.merge(extra)
 	bullets.spawn(from, dir * speed, r, dmg * _buff(a), a.team, shp, _col(a.team, c), lf, prc, m, dl, trn)
 
-func strike(a: Actor, at: Vector2, r: float, dmg: float, c: Color, dl: float, fx := {}, knock := 120.0, bolt := false, drop := "") -> void:
-	bullets.spawn(at, Vector2.ZERO, r, dmg * _buff(a), a.team, Arts.Shape.ORB, _col(a.team, c), dl + 0.14, -1,
-		{"fx": fx, "owner": a, "knock": knock, "telegraph": true, "delay0": dl, "bolt": bolt, "drop": drop}, dl)
+## Telegraphed area strike at `at` (radius r, lands after `dl`). Hostile strikes (team != 0) carry a dark
+## element-coloured warning (`warn` = element name, else the caster's); player strikes keep the pale look.
+func strike(a: Actor, at: Vector2, r: float, dmg: float, c: Color, dl: float, fx := {}, knock := 120.0, bolt := false, drop := "", warn := "") -> void:
+	var m := {"fx": fx, "owner": a, "knock": knock, "telegraph": true, "delay0": dl, "bolt": bolt, "drop": drop}
+	if a.team != 0:
+		m["warn_col"] = BulletSystem.warn_color(warn if warn != "" else a.element, c)
+	bullets.spawn(at, Vector2.ZERO, r, dmg * _buff(a), a.team, Arts.Shape.ORB, _col(a.team, c), dl + 0.14, -1, m, dl)
 
 func pattern_ring(at: Vector2, n: int, speed: float, team: int, c: Color, dmg: float, r := 14.0, owner = null, offset := 0.0) -> void:
 	for i in n:
@@ -1392,10 +1396,10 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 		"thunder":
 			var pts := [aim, aim + Vector2(120, 0), aim + Vector2(-120, 0), aim + Vector2(0, 85), aim + Vector2(0, -85)]
 			for i in pts.size():
-				strike(a, pts[i], 95.0, 46.0 * a.power, Color(0.8, 0.85, 1.0), 0.35 + i * 0.09, {"stun": 0.4, "chain": 1}, 220.0, true)
+				strike(a, pts[i], 95.0, 46.0 * a.power, Color(0.8, 0.85, 1.0), 0.35 + i * 0.09, {"stun": 0.4, "chain": 1}, 220.0, true, "", "lightning")
 			add_glyph(aim + Vector2(0, -60), "雷", Color(0.85, 0.9, 1.0))
 		"sword_storm":
-			strike(a, aim, 130.0, 40.0 * a.power, Color(0.6, 0.9, 1.0), 0.55, efx, 260.0, false, "giant_sword")
+			strike(a, aim, 130.0, 40.0 * a.power, Color(0.6, 0.9, 1.0), 0.55, efx, 260.0, false, "giant_sword", el)
 			emitters.append({"owner": a, "type": "storm", "t": 0.0, "dur": 1.8, "rate": 0.045, "acc": 0.0, "aim": aim})
 			add_glyph(o + Vector2(0, -80), "剑", Color(0.8, 0.95, 1.0))
 		"spear_halo":
@@ -1415,7 +1419,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 		"sword_rain":
 			for i in 10:
 				var p := aim + Vector2(rng.randf_range(-150, 150), rng.randf_range(-100, 100))
-				strike(a, p, 40.0, 16.0 * a.power, ec, 0.25 + i * 0.05, efx, 80.0, false, "sword")
+				strike(a, p, 40.0, 16.0 * a.power, ec, 0.25 + i * 0.05, efx, 80.0, false, "sword", el)
 		"frost_ring":
 			_fan(a, dir, 9, 50.0, 560.0, 16.0, 9.0 * a.power, Arts.Shape.SHARD, Color(0.7, 0.95, 1.0), 0.6, {"chill": 2, "slow": 1.5}, 1, "ice")
 		"spike":
@@ -1474,11 +1478,11 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 			shoot(a, o, dir, 1550.0, 50.0, 17.0 * L, Arts.Shape.ORB, Color(1, 1, 1, 0.0), 0.42, -1, {"chain": 1}, 220.0)
 		"thunder_call":
 			for i in 3:
-				strike(a, aim + Vector2(rng.randf_range(-110, 110), rng.randf_range(-70, 70)), 80.0, 13.0 * L, Color(0.75, 0.8, 1.0), 0.75 + i * 0.12, {"stun": 0.25}, 120.0, true)
+				strike(a, aim + Vector2(rng.randf_range(-110, 110), rng.randf_range(-70, 70)), 80.0, 13.0 * L, Color(0.75, 0.8, 1.0), 0.75 + i * 0.12, {"stun": 0.25}, 120.0, true, "", "lightning")
 		"boulder":
 			shoot(a, o, dir, 520.0, 46.0, 22.0 * L, Arts.Shape.ROCK, Color(0.6, 0.55, 0.5), 1.6, 1, {"stun_build": 0.3}, 280.0)
 		"ape_slam":
-			strike(a, a.position + dir * 110.0, 220.0, 24.0 * L, Color(0.75, 0.65, 0.5), 0.8, {"stun": 0.5}, 400.0)
+			strike(a, a.position + dir * 110.0, 220.0, 24.0 * L, Color(0.75, 0.65, 0.5), 0.8, {"stun": 0.5}, 400.0, false, "", "earth")
 			shake(0.25, 10.0)
 		"swipe":
 			shoot(a, o + dir * 60.0, dir, 240.0, 64.0, 15.0 * L, Arts.Shape.CLAW, Color(0.85, 0.85, 0.8), 0.2, -1, {}, 280.0)
@@ -1487,10 +1491,10 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 				_spit(a, aim + Vector2(rng.randf_range(-260, 260), rng.randf_range(-170, 170)), L, i * 0.15)
 		"storm":
 			for i in 9:
-				strike(a, aim + Vector2(rng.randf_range(-320, 320), rng.randf_range(-210, 210)), 90.0, 15.0 * L, Color(0.75, 0.8, 1.0), 0.8 + i * 0.16, {"stun": 0.3}, 140.0, true)
+				strike(a, aim + Vector2(rng.randf_range(-320, 320), rng.randf_range(-210, 210)), 90.0, 15.0 * L, Color(0.75, 0.8, 1.0), 0.8 + i * 0.16, {"stun": 0.3}, 140.0, true, "", "lightning")
 		"boulder_rain":
 			for i in 6:
-				strike(a, aim + Vector2(rng.randf_range(-280, 280), rng.randf_range(-180, 180)), 110.0, 22.0 * L, Color(0.65, 0.55, 0.45), 0.9 + i * 0.14, {"stun": 0.4}, 260.0)
+				strike(a, aim + Vector2(rng.randf_range(-280, 280), rng.randf_range(-180, 180)), 110.0, 22.0 * L, Color(0.65, 0.55, 0.45), 0.9 + i * 0.14, {"stun": 0.4}, 260.0, false, "", "earth")
 		# ---- cultivators ----
 		"fan3":
 			_fan(a, dir, 3, 30.0, 520.0, 18.0, 10.0 * L, _sh(a), ec, 1.3, efx, 1, el, a.basic_spec.get("sprite_meta", {}))
@@ -1500,7 +1504,7 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 		"mines":
 			for i in 3:
 				var p := aim + Vector2(rng.randf_range(-130, 130), rng.randf_range(-90, 90))
-				strike(a, p, 70.0, 11.0 * L, ec, 0.9 + i * 0.15, {"slow": 1.5}, 80.0)
+				strike(a, p, 70.0, 11.0 * L, ec, 0.9 + i * 0.15, {"slow": 1.5}, 80.0, false, "", el)
 		# ---- bosses ----
 		"fan7":
 			_fan(a, dir, 5, 40.0, 420.0, 18.0, 12.0, Arts.Shape.PALM, ec, 3.0, {}, 1, "blood")
@@ -1516,9 +1520,9 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 				"angle": rng.randf() * TAU, "arms": 3, "col": Color(0.95, 0.15, 0.3)})
 			add_glyph(o + Vector2(0, -150), "血", Color(0.75, 0.05, 0.12))
 		"slam":
-			strike(a, aim, 150.0, 35.0, Color(0.9, 0.2, 0.35), 0.85, {}, 300.0)
+			strike(a, aim, 150.0, 35.0, Color(0.9, 0.2, 0.35), 0.85, {}, 300.0, false, "", el)
 		"stomp":
-			strike(a, a.position, 300.0, 40.0 * L * 0.5, Color(0.85, 0.85, 1.0), 0.75, {"stun": 0.6}, 420.0)
+			strike(a, a.position, 300.0, 40.0 * L * 0.5, Color(0.85, 0.85, 1.0), 0.75, {"stun": 0.6}, 420.0, false, "", el)
 		"sweep":
 			for i in 3:
 				shoot(a, o + dir * (80.0 + i * 60.0), dir, 300.0, 70.0, 22.0 * L * 0.5, Arts.Shape.CLAW, Color(0.9, 0.95, 1.0), 0.22, -1, {}, 260.0, 0.35, 0.0, {"show": true})
@@ -1621,17 +1625,17 @@ func _talent_skill(a: Actor, id: String, aim: Vector2) -> void:
 				a.shield_t = 6.0
 			add_ring(a.position, 140.0, Color(0.6, 1.0, 0.7))
 		"shock":
-			strike(a, a.position, float(p.r), float(p.dmg) * k * a.power, col, 0.05, p.get("fx", {}), 260.0, bool(p.get("bolt", false)))
+			strike(a, a.position, float(p.r), float(p.dmg) * k * a.power, col, 0.05, p.get("fx", {}), 260.0, bool(p.get("bolt", false)), "", a.element)
 			if p.has("weaken"):
 				for b in _hostiles_in(a, a.position, float(p.r)):
 					b.weak_t = float(p.weaken)
 			add_ring(a.position, float(p.r), col)
 			shake(0.2, 8.0)
 		"strike":
-			strike(a, a.position + dir * float(p.get("at", 120.0)), float(p.r), float(p.dmg) * k * a.power, col, 0.1, p.get("fx", {}), float(p.get("knock", 200.0)))
+			strike(a, a.position + dir * float(p.get("at", 120.0)), float(p.r), float(p.dmg) * k * a.power, col, 0.1, p.get("fx", {}), float(p.get("knock", 200.0)), false, "", a.element)
 			add_ring(a.position + dir * float(p.get("at", 120.0)), float(p.r), col)
 		"blast":
-			strike(a, aim, float(p.r) * (1.0 + 0.1 * float(lv - 1)), float(p.dmg) * k * a.power, col, 0.45, p.get("fx", {}), 300.0, false)
+			strike(a, aim, float(p.r) * (1.0 + 0.1 * float(lv - 1)), float(p.dmg) * k * a.power, col, 0.45, p.get("fx", {}), 300.0, false, "", a.element)
 			add_ring(aim, float(p.r), col)
 			shake(0.3, 12.0)
 		"ring":
@@ -1705,10 +1709,10 @@ func _talent_skill(a: Actor, id: String, aim: Vector2) -> void:
 					shoot(a, o, dir, 2600.0, 40.0, float(p.dmg) * k * a.power, Arts.Shape.NEEDLE, Color(1.0, 0.95, 0.7), 0.4, -1, {"pierce_def": 0.5}, 150.0)
 					add_beam(o, o + dir * 900.0, 40.0, Color(1.0, 0.95, 0.7))
 				"seal":
-					strike(a, aim, 160.0, float(p.dmg) * 0.8 * k * a.power, Color(1.0, 0.85, 0.4), 0.4, {"stun": 1.2}, 300.0)
+					strike(a, aim, 160.0, float(p.dmg) * 0.8 * k * a.power, Color(1.0, 0.85, 0.4), 0.4, {"stun": 1.2}, 300.0, false, "", a.element)
 					add_ring(aim, 160.0, Color(1.0, 0.85, 0.4))
 				_:
-					strike(a, aim, 200.0, float(p.dmg) * k * a.power, Color(1.0, 0.9, 0.55), 0.35, {}, 420.0)
+					strike(a, aim, 200.0, float(p.dmg) * k * a.power, Color(1.0, 0.9, 0.55), 0.35, {}, 420.0, false, "", a.element)
 					add_ring(aim, 200.0, Color(1.0, 0.9, 0.55))
 			shake(0.25, 10.0)
 
@@ -1980,7 +1984,7 @@ const GROUNDS := {
 		"pop": [["serpent", 45], ["wolf", 35], ["boar", 20]], "tint": Color(1, 1, 1), "members": "demonic"},
 }
 var ground_band := [1, 5]
-var hazards: Array = []   # poison puddles: {pos, r, t, life, dps, team, owner, delay, tick}
+var hazards: Array = []   # poison puddles: {pos, r, t, life, dps, team, owner, delay, delay0, tick, kind}
 
 func _drop(at: Vector2, l: Dictionary) -> void:
 	var pos := at + Vector2(rng.randf_range(-45, 45), rng.randf_range(-25, 25))
@@ -2124,23 +2128,38 @@ func _step_fx(dt: float) -> void:
 
 
 ## Poison puddles on the ground (under the actors): a murky green pool that bubbles, then dries up.
+## M1b.2c: hostile pools and their landing warning use the dark element warning palette (readable on pale ground).
 class HazardLayer extends Node2D:
 	var world
 	func _process(_dt: float) -> void:
 		queue_redraw()
 	func _draw() -> void:
 		for hz in world.hazards:
+			var magma: bool = hz.get("kind", "") == "magma"
+			var hostile: bool = int(hz.get("team", 0)) != 0
 			if hz.delay > 0.0:
+				# M1b.2c: the warning circle shows while the puddle is about to land (dark green / dark red)
+				if hostile:
+					var wc: Color = BulletSystem.warn_color("fire" if magma else "poison", Color(0.45, 0.9, 0.3))
+					var wk: float = clampf(1.0 - hz.delay / maxf(0.01, float(hz.get("delay0", 1.0))), 0.0, 1.0)
+					draw_circle(hz.pos, hz.r, Color(wc, lerpf(0.15, 0.45, wk)))
+					draw_arc(hz.pos, hz.r, 0, TAU, 48, Color(wc.darkened(0.25), 1.0), 3.0)
+					draw_arc(hz.pos, hz.r * wk, 0, TAU, 48, Color(wc.lightened(0.2), 0.7), 2.0)
 				continue
 			var life_k: float = clampf(hz.t / 0.25, 0, 1) * clampf((hz.life - hz.t) / 0.6, 0, 1)
 			draw_set_transform(hz.pos, 0, Vector2(1, 0.5))
-			var magma: bool = hz.get("kind", "") == "magma"
-			draw_circle(Vector2.ZERO, hz.r, (Color(0.55, 0.12, 0.02) if magma else Color(0.28, 0.55, 0.16)) * Color(1, 1, 1, 0.38 * life_k))
-			draw_circle(Vector2.ZERO, hz.r * 0.72, (Color(1.0, 0.45, 0.08) if magma else Color(0.42, 0.78, 0.22)) * Color(1, 1, 1, 0.32 * life_k))
+			var pc: Color = BulletSystem.warn_color("fire" if magma else "poison", Color(0.45, 0.9, 0.3))
+			var c_out: Color = Color(pc, 0.42 * life_k) if hostile else (Color(0.55, 0.12, 0.02) if magma else Color(0.28, 0.55, 0.16)) * Color(1, 1, 1, 0.38 * life_k)
+			var c_in: Color = Color(pc.lightened(0.12), 0.3 * life_k) if hostile else (Color(1.0, 0.45, 0.08) if magma else Color(0.42, 0.78, 0.22)) * Color(1, 1, 1, 0.32 * life_k)
+			var c_bub: Color = Color(pc.lightened(0.35), 0.5 * life_k) if hostile else (Color(1.0, 0.8, 0.3) if magma else Color(0.7, 0.95, 0.45)) * Color(1, 1, 1, 0.5 * life_k)
+			draw_circle(Vector2.ZERO, hz.r, c_out)
+			draw_circle(Vector2.ZERO, hz.r * 0.72, c_in)
+			if hostile:
+				draw_arc(Vector2.ZERO, hz.r, 0, TAU, 48, Color(pc.darkened(0.25), life_k), 5.0)
 			for k in 4:
 				var ang: float = k * 1.7 + hz.t * 0.6
 				var rr: float = 6.0 + 5.0 * absf(sin(hz.t * 3.0 + k))
-				draw_circle(Vector2(cos(ang), sin(ang)) * hz.r * 0.45, rr, (Color(1.0, 0.8, 0.3) if magma else Color(0.7, 0.95, 0.45)) * Color(1, 1, 1, 0.5 * life_k))
+				draw_circle(Vector2(cos(ang), sin(ang)) * hz.r * 0.45, rr, c_bub)
 			draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 
 class FxLayer extends Node2D:
@@ -2220,9 +2239,15 @@ class FxLayer extends Node2D:
 				continue
 			if b.delay[i] <= 0.0 and b.meta[i].get("telegraph", false) and not b.meta[i].get("bolt", false):
 				var k: float = clampf(b.life[i] / 0.14, 0, 1)
+				var wc: Color = b.meta[i].get("warn_col", Color(0, 0, 0, 0))
 				draw_set_transform(b.pos[i], 0, Vector2(1, 0.7))
-				draw_circle(Vector2.ZERO, b.radius[i], Color(b.col[i], 0.3 * k))
-				draw_arc(Vector2.ZERO, b.radius[i] * (1.15 - 0.15 * k), 0, TAU, 40, Color(1, 1, 1, 0.8 * k), 5.0)
+				if wc.a > 0.0:
+					# M1b.2c: hostile impact: the dark element-coloured flash (a pale ring over a dark puddle read as a halo)
+					draw_circle(Vector2.ZERO, b.radius[i], Color(wc, 0.4 * k))
+					draw_arc(Vector2.ZERO, b.radius[i] * (1.15 - 0.15 * k), 0, TAU, 40, Color(wc.darkened(0.2), 0.9 * k), 5.0)
+				else:
+					draw_circle(Vector2.ZERO, b.radius[i], Color(b.col[i], 0.3 * k))
+					draw_arc(Vector2.ZERO, b.radius[i] * (1.15 - 0.15 * k), 0, TAU, 40, Color(1, 1, 1, 0.8 * k), 5.0)
 				draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 				continue
 			if b.delay[i] <= 0.0 and b.meta[i].get("bolt", false):

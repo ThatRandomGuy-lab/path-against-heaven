@@ -1,8 +1,9 @@
 class_name SettingsPanel
 extends Control
-## M1b.2c (DESIGN/15 §4): the reusable Settings panel, opened over the title screen.
-## Same items, in the same order, as the cave's Settings: 18+ content (with its note), event density (with its
-## note), screen shake, text size, display mode (window mode lives only here, not on the title) and Close.
+## M1b.2c (DESIGN/15 §4): the reusable Settings panel, opened over the title, in the place hub and over the
+## pause menu. Same items, in the same order, as the cave's Settings: 18+ content (with its note), event density
+## (with its note), screen shake, text size (hidden when `allow_text_size` is false), display mode (window mode
+## lives only here, not on the title) and Close.
 ## A centred parchment panel (Ui.parchment) with dark ink text, a full-window dim behind it, Close/Esc to hide.
 ## Emits `closed` when hidden.
 
@@ -13,6 +14,10 @@ const TEXT_SIZES := [1.0, 1.2, 1.4]
 const NOTE_COL := Color(0.24, 0.18, 0.13)
 const PANEL_W := 1000.0
 const CONTENT_W := 920.0   # PANEL_W minus the parchment's 40 px side margins
+
+## Set before adding the panel to the tree. False hides the Text size row (the battle pause menu: changing text
+## size reloads the scene, which would restart the fight).
+var allow_text_size := true
 
 var _adult_b: Button
 var _density_b: Button
@@ -59,16 +64,17 @@ func _ready() -> void:
 		GameSettings.save()
 		_sync())
 	# M1b.2c: pick the nearest step by tolerance; find(snappedf(1.2, 0.1)) misses on float rounding and skipped 140%
-	_size_b = _btn(box, "", func():
-		var i: int = 0
-		for k in TEXT_SIZES.size():
-			if absf(float(TEXT_SIZES[k]) - GameSettings.text_scale) < 0.05:
-				i = k
-		var next: float = TEXT_SIZES[(i + 1) % TEXT_SIZES.size()]
-		GameSettings.text_scale = next
-		GameSettings.save()
-		UiTheme.rebuild(get_tree())
-		get_tree().reload_current_scene())
+	if allow_text_size:
+		_size_b = _btn(box, "", func():
+			var i: int = 0
+			for k in TEXT_SIZES.size():
+				if absf(float(TEXT_SIZES[k]) - GameSettings.text_scale) < 0.05:
+					i = k
+			var next: float = TEXT_SIZES[(i + 1) % TEXT_SIZES.size()]
+			GameSettings.text_scale = next
+			GameSettings.save()
+			UiTheme.rebuild(get_tree())
+			get_tree().reload_current_scene())
 	var drow := HBoxContainer.new()
 	drow.add_theme_constant_override("separation", 12)
 	drow.add_child(Ui.label("Display:", 22))
@@ -103,7 +109,8 @@ func _sync() -> void:
 	_adult_b.text = "18+ content: %s" % ("On" if GameSettings.adult else "Off")
 	_density_b.text = "Event density: %s" % GameSettings.event_density.capitalize()
 	_shake_b.text = "Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off")
-	_size_b.text = "Text size: %d%%" % roundi(GameSettings.text_scale * 100.0)
+	if _size_b != null:
+		_size_b.text = "Text size: %d%%" % roundi(GameSettings.text_scale * 100.0)
 	_disp.selected = Ui.current_display_mode()
 
 func _btn(parent: Node, t: String, cb: Callable) -> Button:
