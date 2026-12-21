@@ -297,7 +297,7 @@ Deep in seclusion, your senses are wide and thin as mist. Something moves throug
 # weight: 6
 # cg: ev_sect_summons
 # kind: story
-A paper crane slips through the crack of your sealed cave door and unfolds itself on the floor, smelling of {sect == "Xuanji Sect": jade incense|old blood}.
+A paper crane slips through the crack of your sealed cave door and unfolds itself on the floor, smelling of {sect == "Xuanji Sect": jade incense|{sect == "Xuesha Sect": old blood|pine resin and ink}}.
 "{sect} summons its disciples to the main hall," it says in a dry voice. "Absence will be noted."
 + [Answer the summons]
     It is a long ceremony about nothing in particular. You are noticed being present, which is the point. A senior gives each disciple a pill for their patience.

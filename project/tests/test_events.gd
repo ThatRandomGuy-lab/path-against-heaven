@@ -144,5 +144,19 @@ func _initialize() -> void:
 	lo.c.location = "qingxu_sect"
 	check(not Director.candidates(lo, "seclusion").map(func(x): return x[0]).has("open_thief"), "a sealed cave keeps thieves out")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_events.json"))
+	# ---- M1b.2c 2.1: no origin names left; stat- and talent-gated conditions and Ink externals
+	var g_l := mk("wanderer", 91)
+	check(not Director.COND_NAMES.has("genius") and not Director.COND_NAMES.has("mortal") and not Director.COND_NAMES.has("demonic"), "2.1: the old origin names are gone from event conditions")
+	g_l.c.attrs["body"] = 27.0
+	g_l.c._mods_key = ""
+	check(Director.cond_ok(g_l, 'attr("body") >= 25') and not Director.cond_ok(g_l, 'attr("body") >= 30') and not Director.cond_ok(g_l, 'attr("nonsense") > 0'), "2.1: cond attr(\"body\") reads the current Body (27)")
+	check(Director.cond_ok(g_l, 'sect == "" and rank == "none" and start == "wanderer"'), "2.1: a Wanderer matches sect \"\" and rank none")
+	var g_panel := EventPanel.new()
+	root.add_child(g_panel)
+	await process_frame
+	g_panel.life = g_l
+	g_l.c.eye = {"id": "truth_eye", "stage": 0}
+	check(int(g_panel._x_attr("body")) == int(floor(g_l.c.attr("body"))) and g_panel._x_talent("truth_eye") and not g_panel._x_talent("emperor"), "2.1: Ink attr() and talent() read the life")
+	g_panel.queue_free()
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

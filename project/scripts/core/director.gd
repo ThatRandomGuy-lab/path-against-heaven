@@ -8,8 +8,9 @@ extends RefCounted
 const BASE_CHANCE := {"travel": 0.3, "enter": 0.3, "rest": 0.35, "tavern": 0.4, "seclusion": 1.0, "month": 0.0, "service": 1.0}
 const DENSITY := {"calm": 0.6, "normal": 1.0, "eventful": 1.5}
 ## M1b.2c: "origin" became "start"; "sect" ("" for the Wanderer) and "rank" are per-cultivator values.
+## (2.1: the old origin names mortal / genius / demonic are gone; conditions may call attr("body") >= 25.)
 const COND_NAMES := ["realm", "layer", "ladder", "start", "location", "region", "stones", "age", "injured", "tide",
-	"tide_rumour", "spring", "male", "sect", "rank", "open_air", "mortal", "genius", "demonic", "infamy", "karma", "impurity"]
+	"tide_rumour", "spring", "male", "sect", "rank", "open_air", "infamy", "karma", "impurity"]
 static var _index := {}
 
 static func index() -> Dictionary:
@@ -91,7 +92,7 @@ static func cond_ok(l: Life, cond: String) -> bool:
 	var vals := [l.c.realm, l.c.layer, l.ladder(), l.c.start, l.c.location, String(l.here().get("region", "")),
 		l.c.spirit_stones, l.c.age_years(), l.c.injury_days > 0.0, World.tide_active(l), World.tide_rumoured(l),
 		l.spring_flowing(), l.c.gender == "male", l.c.sect, l.c.rank, l.open_air(),
-		"mortal", "genius", "demonic", l.c.infamy, l.c.karma, l.c.impurity]
+		l.c.infamy, l.c.karma, l.c.impurity]
 	var r = e.execute(vals, CondBase.new(l), false)
 	return not e.has_execute_failed() and bool(r)
 
@@ -108,6 +109,9 @@ class CondBase extends RefCounted:
 			if String((life.c.get(k) as Dictionary).get("id", "")) == id:
 				return true
 		return false
+	## M1b.2c 2.1: an attribute's current value ("body", "fortune", "divine_sense"...), for stat-gated events.
+	func attr(n: String) -> float:
+		return life.c.attr(n) if Attributes.LIST.has(n) else 0.0
 	func rare_talent() -> bool:
 		for k in ["physique", "bone"]:
 			var t: Dictionary = life.c.get(k)

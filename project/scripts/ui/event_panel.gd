@@ -110,6 +110,8 @@ func _load_story() -> void:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
 	story.bind_external_function("adult_ok", self, "_x_adult_ok", true)
+	story.bind_external_function("attr", self, "_x_attr", true)
+	story.bind_external_function("talent", self, "_x_talent", true)
 	var c := life.c
 	var vs = story.variables_state
 	GameSettings.load_once()
@@ -311,6 +313,18 @@ func _x_spring_flow(days):
 func _x_defend_ferry():
 	life.world.flags["ferry_defended_%d" % (int(life.world.tide.get("count", 0)) + 1)] = true
 	return true
+
+## M1b.2c 2.1: stat- and talent-gated options. attr returns the current value rounded down; talent(id) is true
+## when your physique, bone or eyes is that talent.
+func _x_attr(name):
+	var n := String(name)
+	return int(floor(life.c.attr(n))) if Attributes.LIST.has(n) else 0
+
+func _x_talent(id):
+	for k in ["physique", "bone", "eye"]:
+		if String((life.c.get(k) as Dictionary).get("id", "")) == String(id):
+			return true
+	return false
 
 ## The age/consent guard (Phase 7 §8): every participant 18+, and the 18+ toggle on.
 func _x_adult_ok(a, b):

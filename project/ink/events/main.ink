@@ -3,6 +3,8 @@
 // cooldown (days), cg (illustration), kind, adult. Sub-knots are named <id>_<part>.
 // Gated choice: "§lock:<why>§<label>" is shown greyed out with the reason.
 // A line tagged `# fight: <encounter>` starts a real fight; afterwards `won` says how it went.
+// M1b.2c: stat-gated options read attr("body") (current value, 25 = strong at birth) and talent("truth_eye").
+//   {attr("body") >= 30: * [Force the door] | * [§lock:Body 30§Force the door]}
 
 EXTERNAL money(n)
 EXTERNAL give(item, n)
@@ -23,6 +25,8 @@ EXTERNAL defend_ferry()
 EXTERNAL adult_ok(a, b)
 EXTERNAL infamy(n)
 EXTERNAL lose_talent()
+EXTERNAL attr(name)
+EXTERNAL talent(id)
 
 VAR realm = 1
 VAR layer = 1
