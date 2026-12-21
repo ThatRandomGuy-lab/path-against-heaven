@@ -78,8 +78,11 @@ func _ready() -> void:
 			var arr := MissionHall.on_arrive(life)   # M1b.2c 2.3: deliveries finish here; an escort ends in a fight
 			if not (arr.lines as Array).is_empty() and hs == "" and not life.world.has("spoils"):
 				_message("Mission complete", arr.lines)
+			var bev := BountyHall.on_arrive(life)   # M1b.2c 2.4: a bounty target was seen here
 			if String(arr.event) != "":
 				_play_event.call_deferred(String(arr.event))
+			elif bev != "":
+				_play_event.call_deferred(bev)
 			else:
 				_trigger.call_deferred("enter")
 
@@ -224,6 +227,8 @@ func _build_actions() -> void:
 		here.append(["市", String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
 	if life.sect_store_here():
 		here.append(["宗", "Sect store · %s" % c.sect, func(): _open_store("sect")])
+	if BountyHall.hall_here(life):   # M1b.2c 2.4: Wanbao's Bounty Hall 悬赏堂
+		here.append(["赏", "Bounty Hall%s" % ("  (you are on the board)" if BountyHall.wanted(life) else ""), func(): _open_bounties()])
 	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
 		here.append(["任", "Mission Hall · %d contribution" % c.contribution, func(): _open_missions()])
 	if life.peddler_here():
@@ -871,6 +876,38 @@ func _open_missions(msg := "") -> void:
 		xb.disabled = why != ""
 	_btn("Close", _close_dialog)
 
+## M1b.2c 2.4: Wanbao's Bounty Hall 悬赏堂: the named targets, and your own notice once you are wanted.
+func _open_bounties(msg := "") -> void:
+	_open_dialog("Wanbao Bounty Hall 悬赏堂 · %d spirit stones" % c.spirit_stones)
+	if msg != "":
+		_text(msg, 21, Color(0.3, 0.16, 0.05))
+	_text("The hall pays whoever brings the head, and asks no questions.", 19, Color(0.24, 0.18, 0.13))
+	var tk := BountyHall.taken(life)
+	if tk != "":
+		_text("Your bounty: %s, last seen at %s. Go there." % [BountyHall.TARGETS[tk].name, WorldMap.loc(String(BountyHall.data(life).where)).get("name", "")], 21)
+	var open := BountyHall.open_targets(life)
+	if open.is_empty():
+		_text("Every notice you could take is collected.", 20, Color(0.24, 0.18, 0.13))
+	for id in open:
+		var t: Dictionary = BountyHall.TARGETS[id]
+		_text("%s %s — %d spirit stones" % [t.name, t.zh, int(t.reward)], 24)
+		_text(String(t.blurb), 19)
+		if tk == id:
+			continue
+		var b := _btn("Take the bounty on %s" % t.name, func(): _open_bounties(BountyHall.accept(life, String(id))))
+		b.disabled = tk != ""
+	if BountyHall.wanted(life):
+		_text("WANTED: %s — %d spirit stones" % [c.name, BountyHall.notice_price(life)], 26, Color(0.55, 0.08, 0.05))
+		_text("Your own notice hangs among the others (infamy %d)." % roundi(c.infamy), 19)
+		var wc := BountyHall.withdraw_cost(life)
+		var wb := _btn("Pay %d stones to have it quietly withdrawn (infamy −%d)" % [wc, int(BountyHall.WITHDRAW_POINTS)], func(): _open_bounties(BountyHall.withdraw(life)))
+		wb.disabled = c.spirit_stones < wc
+		var why := BountyHall.can_forge(life)
+		var fb := _btn("Buy a burned corpse (%d stones) and claim the bounty on yourself%s" % [BountyHall.FORGE_COST, "" if why == "" else "   (%s)" % why], func(): _open_bounties(BountyHall.forge(life)))
+		fb.disabled = why != ""
+		_text("A forged claim passes for sure with Charm or Divine Sense %d; otherwise it is a gamble, and a failure doubles your infamy." % int(BountyHall.FORGE_STAT), 18, Color(0.24, 0.18, 0.13))
+	_btn("Close", _close_dialog)
+
 func _open_store(store := "market") -> void:
 	var title := "Sect store · %s (disciple prices)" % c.sect if store == "sect" else String(WorldMap.MARKETS.get(store, {}).get("name", "Market"))
 	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
@@ -1027,6 +1064,8 @@ func _open_journal() -> void:
 		_text("· " + String(ln), 20)
 	if c.sect != "":
 		_text("Contribution: %d points (%s)" % [c.contribution, c.sect], 20, Color(0.24, 0.18, 0.13))
+	for ln in BountyHall.journal(life):
+		_text("· " + String(ln), 20, Color(0.45, 0.12, 0.06))
 	_text("Your Chronicle is in the character screen (C).", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 

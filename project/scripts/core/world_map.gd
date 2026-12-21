@@ -96,7 +96,7 @@ const LOCATIONS := {
 		"desc": "Red mist pools over a sunken altar. Its guardians are of Foundation Establishment; most who enter at Qi Condensation are carried out."},
 	# --- Wanbao City
 	"wanbao_city": {"name": "Wanbao City", "region": "wanbao", "kind": "city", "pos": Vector2(0.52, 0.56), "qi": 0.6,
-		"services": {"market": "wanbao", "rooms": true, "tavern": true, "inn": true, "pleasure": true},
+		"services": {"market": "wanbao", "rooms": true, "tavern": true, "inn": true, "pleasure": true, "bounty": true},
 		"desc": "The lawless free city of ten thousand treasures. Anything is for sale, and everyone is watching."},
 }
 

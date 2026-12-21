@@ -73,6 +73,7 @@ His jade knife is already in his hand.
     ~ temp lost = lose_talent()
     {lost != "":
         You wake in the ditch with a cold ache deep inside, and a long neat wound. Your {lost} is gone, and so is he. Someone, somewhere, will want to buy it.
+        ~ rumour("The Wanbao Bounty Hall has a notice up for a bone digger called Hu. Whatever he cuts out, he keeps in a jade box until it sells.")
     - else:
         You wake in the ditch, bruised. He found nothing worth taking after all.
     }

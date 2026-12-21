@@ -37,6 +37,8 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Jiuchong Heaven Sect | 九重天宗 | The fallen great sect whose inheritances everyone fights over (DESIGN/03, 05). |
 | Qinghe Kingdom | 清河国 | The mortal kingdom. |
 | Wanbao City | 万宝城 | The free city. |
+| The Red-Silk Thief | 红绸盗 | A road thief on the Bounty Hall board (2.4). |
+| Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
 
 ## Other common terms (use when they come up)
 | Term | Chinese | Meaning |

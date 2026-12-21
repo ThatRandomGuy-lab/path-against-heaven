@@ -961,6 +961,9 @@ func fight_opts(id: String) -> Dictionary:
 		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0)))
 		if enc_id == "hunters":   # M1b.2b: the bigger the bounty, the better the hunters
 			o["enemy_scale"] = float(o.enemy_scale) * (1.0 + c.infamy / 150.0)
+		if enc_id == "bounty_hu" and not (BountyHall.data(self).hu_talent as Dictionary).is_empty():
+			var ht: Dictionary = BountyHall.data(self).hu_talent
+			o["npc_carry"] = {"type": "digger", "kind": ht.kind, "talent": ht.talent}
 		var enemies = enc.get("enemies", [])
 		if typeof(enemies) == TYPE_STRING:   # "home": two beasts from your home ground's mix
 			var hg := home_ground()

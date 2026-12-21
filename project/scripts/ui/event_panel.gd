@@ -114,7 +114,7 @@ func _load_story() -> void:
 	story.bind_external_function("talent", self, "_x_talent", true)
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
-	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result"]:
+	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 	var c := life.c
 	var vs = story.variables_state
@@ -368,6 +368,10 @@ func _x_promote():
 
 func _x_escort_result(won):
 	return MissionHall.escort_result(life, bool(won))
+
+## M1b.2c 2.4: a Bounty Hall target's fight ended.
+func _x_bounty_result(won):
+	return BountyHall.result(life, bool(won))
 
 ## The age/consent guard (Phase 7 §8): every participant 18+, and the 18+ toggle on.
 func _x_adult_ok(a, b):

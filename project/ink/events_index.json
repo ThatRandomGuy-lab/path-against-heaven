@@ -28,6 +28,34 @@
    "dark": false,
    "kind": "rumour"
   },
+  "bounty_red_silk": {
+   "title": "The Red-Silk Thief",
+   "trigger": "mission",
+   "region": "",
+   "location": "",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_pickpocket",
+   "adult": false,
+   "dark": false,
+   "kind": "bounty"
+  },
+  "bounty_hu": {
+   "title": "Bone-Digger Hu",
+   "trigger": "mission",
+   "region": "",
+   "location": "",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_bone_digger",
+   "adult": false,
+   "dark": false,
+   "kind": "bounty"
+  },
   "bounty_hunters": {
    "title": "Bounty Hunters",
    "trigger": "travel",

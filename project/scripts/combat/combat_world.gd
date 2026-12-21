@@ -712,6 +712,10 @@ const ENCOUNTERS := {
 		"names": {"digger": "Bronze Guardian Puppet"}},
 	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultists", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
+	# M1b.2c 2.4: Bounty Hall targets
+	"bounty_red_silk": {"name": "Bounty · the Red-Silk Thief", "enemies": [["rival", 1]], "names": {"rival": "Red-Silk Thief"}},
+	"bounty_hu": {"name": "Bounty · Bone-Digger Hu", "enemies": [["digger", 1], ["rogue", 1]],
+		"names": {"digger": "Bone-Digger Hu", "rogue": "Hu's Apprentice"}},
 	# M1b.2c 2.3: Mission Hall fights
 	"escort_raiders": {"name": "Escort · raiders on the last stretch", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Caravan Raider", "caster": "Raider Adept"}},
@@ -756,6 +760,12 @@ func _build_encounter(opts: Dictionary) -> void:
 				_npc_talents(a)
 			if (enc.get("names", {}) as Dictionary).has(String(e[0])):
 				a.fname = String(enc.names[String(e[0])])
+			var carry: Dictionary = opts.get("npc_carry", {})   # M1b.2c 2.4: Bone-Digger Hu carries a stolen talent
+			if not carry.is_empty() and String(carry.type) == String(e[0]) and a.has_meta("npc"):
+				var npc: Dictionary = a.get_meta("npc")
+				var tal: Dictionary = (carry.talent as Dictionary).duplicate()
+				tal["hidden"] = false
+				npc[String(carry.kind)] = tal
 			i += 1
 
 func _make_ground() -> void:
