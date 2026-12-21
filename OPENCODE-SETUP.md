@@ -30,8 +30,10 @@ The files:
    - in Godot, Editor → Manage Export Templates → install the 4.8 templates (needed for builds);
    - Python 3, then `pip install pillow`;
    - Node.js (the Ink compiler's packages are already in the repo).
-2. **Clone the repo** into a folder of your choice, open Git Bash there, and check that it runs:
+2. **Clone the repo** in Git Bash, then check that it runs:
    ```bash
+   git clone https://github.com/ThatRandomGuy-lab/path-against-heaven.git
+   cd path-against-heaven
    cd project && godot --headless --import && cd ..
    bash tools/run_tests.sh
    ```
