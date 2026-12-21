@@ -22,7 +22,7 @@ func _initialize() -> void:
 	cr.queue_free()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4
-	var cv := Cultivator.create("Lin Mo", "male", "genius", Cultivation.roll_root("genius", rng), "fate", "cultivator", "choose", rng)
+	var cv := Cultivator.create("Lin Mo", "male", "xuanji", Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng)
 	var life := Life.start_new(cv, 4, "shot_tmp")
 	life.c.layer = 9
 	life.c.base = life.c.needed() * 0.6

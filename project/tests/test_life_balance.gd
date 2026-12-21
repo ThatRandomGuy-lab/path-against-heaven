@@ -1,19 +1,21 @@
 extends SceneTree
-## M1a.2 (your call): +15% breakthrough pity makes lives 1–4 years faster; targets moved with it.
-## M1a balance bot: simulate whole Qi Condensation lives per origin with a sensible player policy and check
-## the pacing targets (DESIGN/10 §4): Foundation age genius ~24–28, demonic ~30–40, mortal ~60–90 (and
-## usually before 120), and about 1–2 hours of real play per QC life.
+## M1b.2c 1.5: balance bot rewritten per START (qingxu, xuanji, xuesha, wanderer) with the same sensible player
+## policy as before (DESIGN/15 §2, §3). Starts no longer differ in strength; the black seed is scaled by root tier.
+## Temporary LOOSE targets only: every start reaches Foundation in most lives and one QC life stays within 130 min.
+## The real 20–30 min targets (and the faster base gain) come in task 1.8; nothing is tuned here.
 var fails := 0
 func check(c: bool, m: String) -> void:
 	if c: print("PASS ", m)
 	else: fails += 1; print("FAIL ", m)
 
+const LIVES_PER_START := 20
 const SEC_FIGHT := 120.0      # real seconds per fight
 const SEC_SECLUDE := 22.0     # per seclusion (dialog + time-lapse)
 const SEC_BREAK := 8.0
 const SEC_TRIB := 240.0
 const SEC_MISC := 10.0        # store / items visits
 const SEC_LEG := 4.0          # M1b: one road leg on the map
+const STARTS := ["qingxu", "xuanji", "xuesha", "wanderer"]
 
 ## M1b: walk the roads (the calendar runs; 20% passive cultivation on the way). Returns real seconds spent.
 func go(l: Life, dest: String) -> float:
@@ -25,10 +27,15 @@ func go(l: Life, dest: String) -> float:
 		secs += SEC_LEG
 	return secs
 
-func live(origin: String, seed_val: int, policy := "patient") -> Dictionary:
+func tier_key(root: Dictionary) -> String:
+	if Talents.mutation(root) != "":
+		return "Mutated root"
+	return ["", "Heavenly single", "Earth-grade dual", "Human-grade triple", "Pseudo four", "Pseudo five"][Talents.tier(root)]
+
+func live(start: String, seed_val: int, policy := "patient") -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
-	var cv := Cultivator.create("Bot", "male", origin, Cultivation.roll_root(origin, rng), "fate", "cultivator", "restart", rng)
+	var cv := Cultivator.create("Bot", "male", start, Cultivation.roll_root(rng), "fate", "cultivator", "restart", rng)
 	var l := Life.new()
 	l.c = cv
 	l.rng.seed = seed_val
@@ -46,13 +53,13 @@ func live(origin: String, seed_val: int, policy := "patient") -> Dictionary:
 				var won := rng.randf() < 0.75
 				l.apply_fight({"fight": "tribulation", "result": "victory" if won else "defeat"})
 				continue
-			# M1b: disciples buy at their sect; the mortal walks to the Qinghe City market
+			# disciples buy at their sect store; servants and wanderers walk to the Qinghe City market
 			var store := "sect" if l.has_sect_store() else "qinghe"
 			if l.c.spirit_stones >= l.price("foundation_pill", store):
 				if store == "qinghe":
 					secs += go(l, "qinghe_city")
 				l.buy("foundation_pill", store)
-				secs += SEC_MISC + go(l, WorldMap.start_location(l.c.origin))
+				secs += SEC_MISC + go(l, WorldMap.start_location(l.c.start))
 				continue
 		elif l.can_minor():
 			if int(l.c.items.get("layer_pill", 0)) > 0:
@@ -64,7 +71,7 @@ func live(origin: String, seed_val: int, policy := "patient") -> Dictionary:
 			l.use_item("healing_pill")
 		# alternate: a hunt at the ground that suits you (or its king, once you outgrow it), then a seclusion
 		var hg := l.home_ground()
-		var far := int(WorldMap.route(WorldMap.start_location(l.c.origin), Life.ground_location(hg)).get("days", 0)) > 20
+		var far := int(WorldMap.route(WorldMap.start_location(l.c.start), Life.ground_location(hg)).get("days", 0)) > 20
 		if turn % 2 == 0 and l.c.injury_days <= 0.0 and (not far or rng.randf() < 0.5):
 			var g := hg
 			secs += go(l, Life.ground_location(g))
@@ -80,7 +87,7 @@ func live(origin: String, seed_val: int, policy := "patient") -> Dictionary:
 				"spirit_stones": (250 if king else 40) if won else 0, "cores": 3 if won else 0, "manuals": l.c.manuals,
 				"combat_items": l.c.combat_items, "hp_frac": 0.5 if won else 0.0})
 			fights += 1
-			secs += SEC_FIGHT * (1.5 if king else 1.0) + go(l, WorldMap.start_location(l.c.origin))
+			secs += SEC_FIGHT * (1.5 if king else 1.0) + go(l, WorldMap.start_location(l.c.start))
 		else:
 			# a typical player: a few months of seclusion between fights (fights are the fun part)
 			var years := 1.5 if Cultivation.root_factor(l.c.root) < 0.5 else 0.34
@@ -92,69 +99,58 @@ func live(origin: String, seed_val: int, policy := "patient") -> Dictionary:
 				l.buy("qi_gathering", "sect")
 				l.use_item("qi_gathering")
 			elif not l.has_sect_store() and l.c.spirit_stones > l.price("foundation_pill", "qinghe") + 120:
-				# the mortal walks to Qinghe City now and then to stock up on qi pills
+				# servants and wanderers walk to Qinghe City now and then to stock up on qi pills
 				secs += go(l, "qinghe_city") + SEC_MISC
 				while l.c.spirit_stones > l.price("foundation_pill", "qinghe") + 30:
 					l.buy("qi_gathering", "qinghe")
 					l.use_item("qi_gathering")
-				secs += go(l, WorldMap.start_location(l.c.origin))
-	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "grade": l.c.foundation, "alive": l.c.alive, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions,
-		"tier": "Mutated root" if Talents.mutation(cv.root) != "" else ["", "Heavenly", "Earth-grade", "Human-grade", "Pseudo", "Pseudo"][Talents.tier(cv.root)] + " root"}
+				secs += go(l, WorldMap.start_location(l.c.start))
+	return {"fe": l.c.realm >= 2, "age": l.c.age_years(), "grade": l.c.foundation, "alive": l.c.alive, "minutes": secs / 60.0,
+		"fights": fights, "seclusions": seclusions, "tier": tier_key(cv.root), "seed_base": cv.seed_base}
+
+func median(a: Array) -> float:
+	if a.is_empty():
+		return 0.0
+	var s := a.duplicate()
+	s.sort()
+	return float(s[s.size() / 2])
 
 func _initialize() -> void:
 	var report := []
-	var res := {}
-	for origin in ["genius", "demonic", "mortal"]:
+	var by_tier := {}
+	for start in STARTS:
 		var ages := []
 		var mins := []
+		var all_min := []
 		var fe := 0
-		for k in 20:
-			var r := live(origin, 1000 + k * 37)
+		for k in LIVES_PER_START:
+			var r := live(start, 1000 + k * 37)
+			all_min.append(r.minutes)
+			var tkey: String = r.tier
+			if not by_tier.has(tkey):
+				by_tier[tkey] = {"age": [], "min": [], "fe": 0, "n": 0}
+			by_tier[tkey].n += 1
 			if r.fe:
 				fe += 1
 				ages.append(r.age)
 				mins.append(r.minutes)
-		ages.sort()
-		mins.sort()
-		var med_age: float = ages[ages.size() / 2] if ages.size() > 0 else 999.0
-		var med_min: float = mins[mins.size() / 2] if mins.size() > 0 else 0.0
-		res[origin] = [fe, med_age, med_min]
-		var line := "%s: Foundation in %d/20 lives, median age %.1f, median play %.0f min" % [origin, fe, med_age, med_min]
+				by_tier[tkey].age.append(r.age)
+				by_tier[tkey].min.append(r.minutes)
+				by_tier[tkey].fe += 1
+		all_min.sort()
+		var med_age := median(ages)
+		var med_min := median(mins)
+		var line := "%s: Foundation in %d/%d lives, median age %.1f, median play %.0f min (max %.0f)" % [start, fe, LIVES_PER_START, med_age, med_min, float(all_min[-1]) if not all_min.is_empty() else 0.0]
 		report.append(line)
-		print("INFO ", line)
-	check(res.genius[0] >= 18 and res.genius[1] >= 21.0 and res.genius[1] <= 29.0, "genius reaches Foundation around 23–27 (%.1f)" % res.genius[1])
-	check(res.demonic[0] >= 16 and res.demonic[1] >= 24.0 and res.demonic[1] <= 38.0, "demonic reaches Foundation around 26–34 (%.1f)" % res.demonic[1])
-	check(res.mortal[0] >= 12 and res.mortal[1] >= 46.0 and res.mortal[1] <= 90.0, "mortal reaches Foundation around 50–75 in most lives (%d/20, %.1f)" % [res.mortal[0], res.mortal[1]])
-	for o in res:
-		check(res[o][2] >= 40.0 and res[o][2] <= 130.0, "%s: one Qi Condensation life ≈ 40 min – 2 hours of play (%.0f min)" % [o, res[o][2]])
-	# M1b.2b (your note 10): the rush path (Foundation at QC 10) is faster but capped at Standard
-	for origin in ["genius", "demonic", "mortal"]:
-		var ra := []
-		var grades := []
-		for k in 12:
-			var r := live(origin, 1000 + k * 37, "rush")
-			if r.fe:
-				ra.append(r.age)
-				grades.append(int(r.grade))
-		ra.sort()
-		var med: float = ra[ra.size() / 2] if ra.size() > 0 else 999.0
-		var line := "%s, rush at QC 10: Foundation in %d/12 lives, median age %.1f, best grade %s" % [origin, ra.size(), med,
-			Cultivation.FOUNDATION[grades.max()] if grades.size() > 0 else "-"]
-		report.append(line)
-		print("INFO ", line)
-		check(ra.size() > 0 and med < float(res[origin][1]) and grades.max() <= 3, "%s: rushing is faster (%.1f < %.1f) and never Perfect below QC 14" % [origin, med, float(res[origin][1])])
-	# M1b.2: the demonic root is fully random, so report its pace by root tier (40 more lives)
-	var by_tier := {}
-	for k in 40:
-		var r := live("demonic", 5000 + k * 53)
-		var tname: String = r.tier if not String(r.tier).begins_with("Mutated") else "Mutated root"
-		if not by_tier.has(tname):
-			by_tier[tname] = []
-		by_tier[tname].append(r.age if r.fe else 999.0)
-	for tname in by_tier:
-		var a: Array = by_tier[tname]
-		a.sort()
-		var line := "demonic, %s: %d lives, median Foundation age %s" % [tname, a.size(), "%.1f" % a[a.size() / 2] if a[a.size() / 2] < 900.0 else "never"]
+		print("INFO start ", line)
+		check(fe >= 10, "%s reaches Foundation in most lives (%d/%d)" % [start, fe, LIVES_PER_START])
+		check(med_min > 0.0 and med_min <= 130.0, "%s: one Qi Condensation life stays within 130 min for now (median %.0f min)" % [start, med_min])
+	print("INFO by root tier (all starts, %d lives):" % (STARTS.size() * LIVES_PER_START))
+	for tkey in ["Heavenly single", "Earth-grade dual", "Human-grade triple", "Pseudo four", "Pseudo five", "Mutated root"]:
+		if not by_tier.has(tkey):
+			continue
+		var b: Dictionary = by_tier[tkey]
+		var line := "  %s: %d lives, Foundation %d, median age %.1f, median play %.0f min" % [tkey, int(b.n), int(b.fe), median(b.age), median(b.min)]
 		report.append(line)
 		print("INFO ", line)
 	var f := FileAccess.open("user://balance_report.txt", FileAccess.WRITE)

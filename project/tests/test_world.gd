@@ -6,10 +6,10 @@ func check(c: bool, m: String) -> void:
 	if c: print("PASS ", m)
 	else: fails += 1; print("FAIL ", m)
 
-func mk(origin: String, seed_val := 7) -> Life:
+func mk(start: String, seed_val := 7) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
-	var cv := Cultivator.create("Test", "male", origin, Cultivation.roll_root(origin, rng), "fate", "cultivator", "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	var cv := Cultivator.create("Test", "male", start, Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
 	return Life.start_new(cv, seed_val, "test_world")
 
 func _initialize() -> void:
@@ -36,13 +36,13 @@ func _initialize() -> void:
 		if g != "":
 			placed[g] = true
 	check(placed.size() == CombatWorld.GROUNDS.size(), "every hunting ground is on the map (%d)" % placed.size())
-	check(WorldMap.start_location("mortal") == "qingxu_sect" and WorldMap.start_location("genius") == "xuanji_sect" and WorldMap.start_location("demonic") == "xuesha_sect", "each origin starts at its sect")
+	check(WorldMap.start_location("qingxu") == "qingxu_sect" and WorldMap.start_location("xuanji") == "xuanji_sect" and WorldMap.start_location("xuesha") == "xuesha_sect" and WorldMap.start_location("wanderer") == "qinghe_outskirts", "each start has its own place (M1b.2c)")
 	var rt := WorldMap.route("qingxu_sect", "wanbao_city")
 	check(rt.path[0] == "qingxu_sect" and rt.path[-1] == "wanbao_city" and int(rt.days) == 14, "routes take the shortest road (%s, %d days)" % [str(rt.path), int(rt.days)])
 	check(WorldMap.route("forest_edge", "spirit_spring").path.find("deep_forest") < 0, "routes never pass through closed places")
 	# a life on the map
-	var l := mk("mortal")
-	check(l.c.location == "qingxu_sect" and not l.cave_here().is_empty() and is_equal_approx(l.density, 1.0), "the mortal starts in a qi-1.0 cave at Qingxu Sect")
+	var l := mk("qingxu")
+	check(l.c.location == "qingxu_sect" and not l.cave_here().is_empty() and is_equal_approx(l.density, 1.0), "the Qingxu servant starts in a qi-1.0 cave at Qingxu Sect")
 	var b0 := l.c.base
 	l.pass_time(30.0)
 	var at_cave := l.c.base - b0
@@ -65,7 +65,7 @@ func _initialize() -> void:
 	l.pass_time(70.0)
 	check(l.open_air(), "the room is lost when the rent runs out")
 	# the world clock
-	var lt := mk("genius", 3)
+	var lt := mk("xuanji", 3)
 	var seen := {"rumour": false, "active": false, "peddler": false}
 	for m in 12 * 8:
 		lt.c.location = "xuanji_sect"
@@ -80,25 +80,31 @@ func _initialize() -> void:
 	var cave_stops := 0
 	var open_stops := 0
 	for k in 40:
-		var a := mk("mortal", 100 + k)
+		var a := mk("qingxu", 100 + k)
 		var r1 := a.seclude_step(360.0)
 		if r1.stop == "event": cave_stops += 1
-		var b := mk("mortal", 100 + k)
+		var b := mk("qingxu", 100 + k)
 		b.c.location = "willow_ferry"
 		var r2 := b.seclude_step(360.0)
 		if r2.stop == "event": open_stops += 1
 	check(open_stops > cave_stops * 1.8, "secluding in the open is interrupted far more often (%d vs %d of 40)" % [open_stops, cave_stops])
 	# training grounds
-	var lg := mk("genius", 5)
-	check(lg.ground_open("beast_garden") and not lg.ground_open("blood_pens") and lg.home_ground() == "beast_garden", "the genius trains in the Xuanji Beast Garden")
-	# save v4 round trip and migration from v3
+	var lg := mk("xuanji", 5)
+	check(lg.ground_open("beast_garden") and not lg.ground_open("blood_pens") and lg.home_ground() == "beast_garden", "the Xuanji disciple trains in the Xuanji Beast Garden")
+	var lx := mk("xuesha", 6)
+	check(lx.ground_open("blood_pens") and not lx.ground_open("beast_garden"), "the Xuesha disciple trains in the Xuesha Blood Pens")
+	var lv := mk("wanderer", 7)
+	check(not lv.ground_open("beast_garden") and not lv.ground_open("blood_pens"), "a Wanderer may not use sect training grounds yet")
+	lv.c.sect = "Xuanji Sect"
+	check(lv.ground_open("beast_garden") and not lv.ground_open("blood_pens"), "a Wanderer who later joins Xuanji may use the Beast Garden")
+	# save v6 round trip and migration from v3
 	l.autosave()
 	var ll := Life.load_life("test_world")
 	check(ll.c.location == l.c.location and ll.world.rumours.size() == l.world.rumours.size(), "location and world state survive a save")
 	var v3 := {"version": 3, "life": {"cultivator": {"name": "Old", "origin": "demonic", "realm": 1, "layer": 4}, "rng_state": "5"}}
 	var mig := SaveSystem.migrate(v3)
 	var lm := Life.from_dict(mig.life, "x")
-	check(int(mig.version) == 5 and mig.life.has("incompatible") and lm.c.location == "xuesha_sect" and not lm.cave_here().is_empty(), "old saves migrate to v5, marked new-game-required (their data still reads)")
+	check(int(mig.version) == 6 and mig.life.has("incompatible") and lm.c.location == "qingxu_sect" and not lm.cave_here().is_empty(), "old saves migrate to v6, marked new-game-required (their data still reads)")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_world.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

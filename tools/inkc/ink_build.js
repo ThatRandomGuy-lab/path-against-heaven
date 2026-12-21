@@ -13,8 +13,8 @@ const DIR = process.env.INK_DIR || path.join(ROOT, "project", "ink", "events");
 const OUT = process.env.INK_OUT || path.join(ROOT, "project", "ink");
 const KEYS = new Set(["id", "title", "trigger", "region", "location", "weight", "cond", "once", "cooldown", "cg", "adult", "kind", "dark"]);
 const TRIGGERS = new Set(["travel", "enter", "rest", "tavern", "seclusion", "month", "service"]);
-const COND_NAMES = new Set(["realm", "layer", "ladder", "origin", "location", "region", "stones", "age", "injured", "tide", "tide_rumour",
-  "spring", "flag", "male", "sect", "open_air", "and", "or", "not", "true", "false", "mortal", "genius", "demonic",
+const COND_NAMES = new Set(["realm", "layer", "ladder", "start", "location", "region", "stones", "age", "injured", "tide", "tide_rumour",
+  "spring", "flag", "male", "sect", "rank", "open_air", "and", "or", "not", "true", "false", "mortal", "genius", "demonic",
   "infamy", "karma", "impurity", "talent", "rare_talent"]);
 
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".ink")).sort((a, b) => (a === "main.ink" ? -1 : b === "main.ink" ? 1 : a.localeCompare(b)));

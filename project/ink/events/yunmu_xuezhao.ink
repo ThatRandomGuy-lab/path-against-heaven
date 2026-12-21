@@ -5,7 +5,7 @@
 # title: The Elder's Test
 # trigger: enter
 # location: xuanji_sect
-# cond: origin == genius
+# cond: sect == "Xuanji Sect"
 # once
 # weight: 30
 # cg: ev_elder_test

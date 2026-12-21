@@ -1,11 +1,12 @@
 extends Control
-## Character creation (M1a greybox, M1b.2 destiny): name, gender, origin, then the root-testing ceremony:
-## a test stone lights up element by element (mutations crackle as their parents fuse), and fate tablets flip
-## over for the physique, bone and eyes. Fate mode: separate rerolls (root 3, physique 2, bone 2, eyes 1) and
-## +5 hidden Fortune. Choice mode: pick within your origin's limits, minor talents only, no Fortune bonus.
+## Character creation (M1a greybox, M1b.2 destiny, M1b.2c starts): name, gender, start, then the root-testing
+## ceremony: a test stone lights up element by element (mutations crackle as their parents fuse), and fate tablets
+## flip over for the physique, bone and eyes. Fate mode: separate rerolls (root 3, physique 2, bone 2, eyes 1) and
+## +5 hidden Fortune. Choice mode: any 1–5 elements, minor talents only, no Fortune bonus. Starts give no stats.
+## (M1b.2c 1.5 keeps this layout; the step pages come in 1.7 and the point shop in 1.6.)
 
 var rng := RandomNumberGenerator.new()
-var origin := "mortal"
+var start := "qingxu"
 var root_mode := "fate"
 var root := {}
 var talents := {"physique": {}, "bone": {}, "eye": {}}
@@ -20,7 +21,7 @@ var gender := "male"
 var slot := "life1"
 
 var name_edit: LineEdit
-var origin_btns := {}
+var start_btns := {}
 var stone: RootStone
 var tablets := {}
 var reroll_btns := {}
@@ -114,23 +115,23 @@ func _ready() -> void:
 	for ch in lb.get_children():
 		if ch is Label and (ch as Label).get_theme_font_size("font_size") >= 24:
 			(ch as Label).add_theme_font_size_override("font_size", Ui.fs(21))
-	# --- middle: origins
+	# --- middle: starts (M1b.2c: where your story begins; they give no stats)
 	var mid := _panel(Vector2(550, 160), Vector2(480, 760))
 	var mb: VBoxContainer = mid.get_child(0)
-	mb.add_child(Ui.label("Origin", 30))
-	for o in ["mortal", "genius", "demonic"]:
-		var d: Dictionary = Cultivation.ORIGINS[o]
+	mb.add_child(Ui.label("Start", 30))
+	for st_id in ["qingxu", "xuanji", "xuesha", "wanderer"]:
+		var d: Dictionary = Cultivation.STARTS[st_id]
 		var b := Button.new()
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
-		b.text = "%s — %s\n%s" % [d.name, d.start, d.blurb]
+		b.text = "%s\n%s" % [d.name, d.blurb]
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.custom_minimum_size = Vector2(420, 200)
+		b.custom_minimum_size = Vector2(420, 150)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", Ui.fs(20))
-		b.pressed.connect(func(): _set_origin(o))
+		b.add_theme_font_size_override("font_size", Ui.fs(18))
+		b.pressed.connect(func(): _set_start(st_id))
 		mb.add_child(b)
-		origin_btns[o] = b
+		start_btns[st_id] = b
 	# --- right: destiny (root test + fate tablets)
 	var right := _panel(Vector2(1050, 160), Vector2(810, 760))
 	right.clip_contents = true
@@ -192,7 +193,8 @@ func _ready() -> void:
 	back.position = Vector2(60, 960)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/boot.tscn"))
 	add_child(back)
-	_set_origin("mortal")
+	_roll_all()
+	_set_start("qingxu")
 	Ui.fit_stage(self)
 
 func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
@@ -214,58 +216,56 @@ func _small_btn(t: String, cb: Callable) -> Button:
 	b.add_theme_font_size_override("font_size", Ui.fs(18))
 	return b
 
-func _set_origin(o: String) -> void:
-	origin = o
-	for k in origin_btns:
-		origin_btns[k].button_pressed = k == o
+## M1b.2c: the start only changes where your story begins; the roll happens once (and on rerolls).
+func _set_start(s: String) -> void:
+	start = s
+	for k in start_btns:
+		start_btns[k].button_pressed = k == s
+	_refresh()
+
+func _roll_all() -> void:
 	rerolls = REROLLS.duplicate()
-	root = Talents.roll_root(o, rng)
-	talents = Talents.roll_set(o, rng)
+	root = Talents.roll_root(rng)
+	talents = Talents.roll_set(rng)
 	if talents.bone.get("id", "") == "supreme_bone":
 		talents.bone["variant"] = ["palm", "light", "seal"][rng.randi_range(0, 2)]
-	attrs = Attributes.roll(o, rng)
+	attrs = Attributes.roll(rng)
 	chosen.clear()
 	for e in root.elements:
 		if not Talents.is_mutation(String(e)):
 			chosen[e] = true
 	choice_talent = {"physique": "", "bone": "", "eye": ""}
-	_refresh(true)
 
 func _reroll(k: String) -> void:
 	if int(rerolls[k]) <= 0:
 		return
 	rerolls[k] = int(rerolls[k]) - 1
 	if k == "root":
-		root = Talents.roll_root(origin, rng)
+		root = Talents.roll_root(rng)
 	else:
-		var other := "bone" if k == "physique" else ("physique" if k == "bone" else "")
-		var need := origin == "genius" and other != "" and not Talents.is_rare_plus(other, talents[other])
-		talents[k] = Talents.roll(k, origin, rng, need)
+		talents[k] = Talents.roll(k, rng)
 		if k == "bone" and talents.bone.get("id", "") == "supreme_bone":
 			talents.bone["variant"] = ["palm", "light", "seal"][rng.randi_range(0, 2)]
 	_refresh(k == "root", k)
 
-# ---- Choice mode
+# ---- Choice mode (temporary until the point shop in 1.6): any 1–5 elements, the seven fusion mutations included
 func _choice_pool() -> Array:
-	return Talents.FIVE + (["lightning", "ice", "wind", "poison", "magma", "gravity", "illusion"] if origin == "genius" else [])
+	return Talents.FIVE + ["lightning", "ice", "wind", "poison", "magma", "gravity", "illusion"]
 
-func _choice_limits() -> Array:
-	return {"mortal": [4, 5], "genius": [1, 1], "demonic": [1, 5]}[origin]
+## M1b.2c: chosen root purity at the top of its band: single 90, dual 75, triple 60, four 45, five 35.
+const CHOICE_PURITY := {1: 90, 2: 75, 3: 60, 4: 45, 5: 35}
 
 func _toggle(e: String, on: bool) -> void:
-	var lim := _choice_limits()
-	if int(lim[1]) == 1:
-		chosen.clear()
-		if on: chosen[e] = true
-	else:
-		if on: chosen[e] = true
-		else: chosen.erase(e)
-		if chosen.size() > int(lim[1]):
+	if on:
+		chosen[e] = true
+		if chosen.size() > 5:
 			chosen.erase(e)
+	else:
+		chosen.erase(e)
 	_refresh(true)
 
 func _choice_root() -> Dictionary:
-	var pur: int = {"mortal": 18, "genius": 88, "demonic": 50}[origin]
+	var pur: int = int(CHOICE_PURITY.get(chosen.size(), 90))
 	var els := {}
 	var fused := []
 	for e in chosen:
@@ -276,9 +276,7 @@ func _choice_root() -> Dictionary:
 	return {"elements": els, "fused": fused}
 
 func _choice_valid() -> bool:
-	var n := chosen.size()
-	var lim := _choice_limits()
-	return n >= int(lim[0]) and n <= int(lim[1])
+	return chosen.size() >= 1 and chosen.size() <= 5
 
 func _current_root() -> Dictionary:
 	return root if root_mode == "fate" else _choice_root()
@@ -288,7 +286,7 @@ func _current_talents() -> Dictionary:
 		return talents
 	var out := {}
 	for k in ["physique", "bone", "eye"]:
-		out[k] = {} if choice_talent[k] == "" else {"id": choice_talent[k], "stage": 0, "hidden": origin == "mortal"}
+		out[k] = {} if choice_talent[k] == "" else {"id": choice_talent[k], "stage": 0}
 	return out
 
 func _refresh(restart_stone := false, flip := "") -> void:
@@ -297,7 +295,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	var fate := root_mode == "fate"
 	for k in reroll_btns:
 		var b: Button = reroll_btns[k]
-		b.visible = fate and not (origin == "mortal" and k != "root")
+		b.visible = fate
 		b.text = "Reroll root (%d left)" % rerolls[k] if k == "root" else "Reroll (%d)" % rerolls[k]
 		b.disabled = int(rerolls[k]) <= 0
 	for ch in choice_box.get_children():
@@ -336,14 +334,12 @@ func _refresh(restart_stone := false, flip := "") -> void:
 		var shown := Attributes.fortune_word(v) if k == "fortune" else "%d [color=#5e4426]%s[/color]" % [roundi(v), Attributes.grade(v)]
 		cells.append("[cell]%s [b]%s[/b]   [/cell]" % [Attributes.NAME[k].replace("Divine Sense", "Div. Sense").replace("Comprehension", "Compr."), shown])
 	attr_label.text = "[table=3]" + "".join(cells) + "[/table]"
-	var o: Dictionary = Cultivation.ORIGINS[origin]
+	var sd: Dictionary = Cultivation.STARTS[start]
 	var speed := Talents.root_factor(r) if valid else 0.0
-	var extra := "  · the black seed multiplies it as you grow" if o.get("seed", false) else ("  · Blood Devouring Sutra: +40% battle insight" if origin == "demonic" else "")
-	info.text = "%s\nOrigin limits: %s.  Seclusion speed ×%.2f%s\n%sSecret: %s" % [
-		(Talents.root_name(r) + (" · " + Talents.tier_name(r) if Talents.mutation(r) != "" else "")) if valid else "Pick %d–%d elements." % _choice_limits(),
-		o.limits, speed, extra,
-		"The sect's testers see nothing special in your body. Whatever you carry wakes at Foundation.\n" if origin == "mortal" else "",
-		o.secret]
+	var seed_b := Cultivation.seed_base_for(r) if valid else 0.0
+	info.text = "%s\nSeclusion speed ×%.2f · the black seed multiplies it as you grow (×%.2f now, up to ×%.2f)\nStart: %s — %s" % [
+		(Talents.root_name(r) + (" · " + Talents.tier_name(r) if Talents.mutation(r) != "" else "")) if valid else "Pick 1–5 elements.",
+		speed, seed_b, Cultivation.SEED_CAP_MULT * seed_b, sd.name, sd.sect if String(sd.sect) != "" else "no sect"]
 
 func _begin() -> void:
 	if root_mode == "choice" and not _choice_valid():
@@ -353,7 +349,7 @@ func _begin() -> void:
 		nm = "Lin Mo"
 	var t := _current_talents()
 	t["attrs"] = attrs.duplicate()
-	var cv := Cultivator.create(nm, gender, origin, _current_root(), root_mode, difficulty,
+	var cv := Cultivator.create(nm, gender, start, _current_root(), root_mode, difficulty,
 		death_mode if difficulty == "cultivator" else ("legacy" if difficulty == "heaven" else "restart"), rng, t)
 	Life.start_new(cv, rng.randi(), slot)
 	get_tree().change_scene_to_file("res://scenes/residence.tscn")
@@ -477,10 +473,6 @@ class FateTablet extends Control:
 		if id == "":
 			draw_string(font, Vector2(16, 90), "None", HORIZONTAL_ALIGNMENT_LEFT, size.x - 30, 22, Color(0.9, 0.88, 0.8))
 			draw_string(font, Vector2(16, 118), "an ordinary %s" % ("body" if kind == "physique" else ("frame" if kind == "bone" else "pair of eyes")), HORIZONTAL_ALIGNMENT_LEFT, size.x - 30, 15, Color(0.8, 0.78, 0.7))
-			return
-		if talent.get("hidden", false):
-			draw_string(brush, Vector2(16, 100), "？？？", HORIZONTAL_ALIGNMENT_LEFT, -1, 44, Color(0.85, 0.8, 0.7))
-			draw_string(font, Vector2(16, 140), "unrevealed until Foundation", HORIZONTAL_ALIGNMENT_LEFT, size.x - 30, 15, Color(0.8, 0.78, 0.7))
 			return
 		var d := Talents.data(kind, id)
 		var tc: Color = Talents.TIER_COL.get(d.tier, Color.WHITE)

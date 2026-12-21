@@ -11,7 +11,7 @@ func _initialize() -> void:
 	Controls.ensure()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 8
-	var cv := Cultivator.create("Walker", "female", "mortal", Cultivation.roll_root("mortal", rng), "fate", "cultivator", "choose", rng)
+	var cv := Cultivator.create("Walker", "female", "qingxu", Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng)
 	var life := Life.start_new(cv, 8, "test_travel")
 	var day0 := life.c.day
 	var map: Node = load("res://scenes/world_map.tscn").instantiate()

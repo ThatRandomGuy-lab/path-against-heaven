@@ -14,7 +14,7 @@ func _initialize() -> void:
 	GameSettings.adult_asked = true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4
-	var cv := Cultivator.create("Lin Mo", "male", "mortal", Cultivation.roll_root("mortal", rng), "fate", "cultivator", "choose", rng)
+	var cv := Cultivator.create("Lin Mo", "male", "qingxu", Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng)
 	var life := Life.start_new(cv, 4, "shot_tmp")
 	life.add_rumour("Hunters say the beasts of Baishou Forest are restless.")
 	# the map with a route preview

@@ -10,7 +10,7 @@ func _initialize() -> void:
 	var sim := WorldSim.new()
 	sim.setup(300, 3000)
 	for m in 24: sim.tick_month()
-	var data := {"world": sim.to_dict(), "characters": [{"name": "Test", "age": 16, "origin": "mortal"}]}
+	var data := {"world": sim.to_dict(), "characters": [{"name": "Test", "age": 16, "start": "qingxu"}]}
 	var t0 := Time.get_ticks_msec()
 	check(SaveSystem.save("test", data) == OK, "save writes")
 	var save_ms := Time.get_ticks_msec() - t0

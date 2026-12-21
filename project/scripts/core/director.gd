@@ -7,8 +7,9 @@ extends RefCounted
 ## Chance that a trigger fires an event at all (before density and the drought fix).
 const BASE_CHANCE := {"travel": 0.3, "enter": 0.3, "rest": 0.35, "tavern": 0.4, "seclusion": 1.0, "month": 0.0, "service": 1.0}
 const DENSITY := {"calm": 0.6, "normal": 1.0, "eventful": 1.5}
-const COND_NAMES := ["realm", "layer", "ladder", "origin", "location", "region", "stones", "age", "injured", "tide",
-	"tide_rumour", "spring", "male", "sect", "open_air", "mortal", "genius", "demonic", "infamy", "karma", "impurity"]
+## M1b.2c: "origin" became "start"; "sect" ("" for the Wanderer) and "rank" are per-cultivator values.
+const COND_NAMES := ["realm", "layer", "ladder", "start", "location", "region", "stones", "age", "injured", "tide",
+	"tide_rumour", "spring", "male", "sect", "rank", "open_air", "mortal", "genius", "demonic", "infamy", "karma", "impurity"]
 static var _index := {}
 
 static func index() -> Dictionary:
@@ -87,9 +88,9 @@ static func cond_ok(l: Life, cond: String) -> bool:
 	if e.parse(cond, COND_NAMES) != OK:
 		push_warning("event cond does not parse: " + cond)
 		return false
-	var vals := [l.c.realm, l.c.layer, l.ladder(), l.c.origin, l.c.location, String(l.here().get("region", "")),
+	var vals := [l.c.realm, l.c.layer, l.ladder(), l.c.start, l.c.location, String(l.here().get("region", "")),
 		l.c.spirit_stones, l.c.age_years(), l.c.injury_days > 0.0, World.tide_active(l), World.tide_rumoured(l),
-		l.spring_flowing(), l.c.gender == "male", String(Cultivation.SECT_OF.get(l.c.origin, "")), l.open_air(),
+		l.spring_flowing(), l.c.gender == "male", l.c.sect, l.c.rank, l.open_air(),
 		"mortal", "genius", "demonic", l.c.infamy, l.c.karma, l.c.impurity]
 	var r = e.execute(vals, CondBase.new(l), false)
 	return not e.has_execute_failed() and bool(r)
@@ -110,7 +111,7 @@ class CondBase extends RefCounted:
 	func rare_talent() -> bool:
 		for k in ["physique", "bone"]:
 			var t: Dictionary = life.c.get(k)
-			if not t.get("hidden", false) and Talents.is_rare_plus(k, t):
+			if Talents.is_rare_plus(k, t):
 				return true
 		return false
 

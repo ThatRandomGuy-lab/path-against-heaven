@@ -293,11 +293,11 @@ Deep in seclusion, your senses are wide and thin as mist. Something moves throug
 # id: sect_summons
 # title: A Knock on the Cave Door
 # trigger: seclusion
-# cond: not open_air and origin != mortal
+# cond: not open_air and sect != "" and rank != "servant"
 # weight: 6
 # cg: ev_sect_summons
 # kind: story
-A paper crane slips through the crack of your sealed cave door and unfolds itself on the floor, smelling of {origin == "genius": jade incense|old blood}.
+A paper crane slips through the crack of your sealed cave door and unfolds itself on the floor, smelling of {sect == "Xuanji Sect": jade incense|old blood}.
 "{sect} summons its disciples to the main hall," it says in a dry voice. "Absence will be noted."
 + [Answer the summons]
     It is a long ceremony about nothing in particular. You are noticed being present, which is the point. A senior gives each disciple a pill for their patience.

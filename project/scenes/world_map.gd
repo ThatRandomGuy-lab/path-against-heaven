@@ -150,7 +150,7 @@ func _show_place(id: String) -> void:
 	var cv: Dictionary = c.caves.get(id, {})
 	var qi_line := "Qi density %.1f" % float(L.qi)
 	if not cv.is_empty():
-		qi_line += "  ·  your %s here: %.1f" % ["cave" if cv.kind == "own" else "rented room", float(cv.qi)]
+		qi_line += "  ·  your %s here: %.1f" % [("hut" if id == "qinghe_outskirts" else "cave") if cv.kind == "own" else "rented room", float(cv.qi)]
 	if id == "spirit_spring" and life.spring_flowing():
 		qi_line = "Qi density 2.0 (the spring runs with qi!)"
 	var pels := WorldMap.place_elements(id)
@@ -163,7 +163,7 @@ func _show_place(id: String) -> void:
 	var svc := []
 	var S: Dictionary = L.services
 	if S.has("market"): svc.append(WorldMap.MARKETS[S.market].name)
-	if S.has("sect"): svc.append("%s%s" % [S.sect, " (your sect store)" if Cultivation.SECT_OF.get(c.origin, "") == S.sect else ""])
+	if S.has("sect"): svc.append("%s%s" % [S.sect, " (your sect store)" if c.sect == S.sect and c.rank != "servant" else (" (your sect)" if c.sect == S.sect else "")])
 	if S.has("rooms"): svc.append("Quiet Rooms for rent (qi %.1f)" % WorldMap.ROOM_QI)
 	if S.has("tavern"): svc.append("tavern (rumours)")
 	if S.has("inn"): svc.append("inn (rest)")
@@ -177,7 +177,7 @@ func _show_place(id: String) -> void:
 		_txt("Hunting ground · %s · %s" % [_band_text(gd.band), {"level": "your level", "below": "below you: little insight", "danger": "DANGEROUS: above your realm"}[risk]], 20,
 			{"level": Color(0.15, 0.4, 0.15), "below": Color(0.4, 0.38, 0.35), "danger": Color(0.6, 0.1, 0.05)}[risk])
 		if not life.ground_open(g):
-			_txt("Only %s disciples may hunt here." % Cultivation.SECT_OF.get(String(gd.members), "sect"), 19, Color(0.5, 0.1, 0.05))
+			_txt("Only %s disciples may hunt here." % Life.members_sect(String(gd.members)), 19, Color(0.5, 0.1, 0.05))
 	if L.has("closed"):
 		_txt(L.closed, 20, Color(0.5, 0.1, 0.05))
 	if id == c.location:

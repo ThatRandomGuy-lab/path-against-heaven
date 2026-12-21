@@ -3,7 +3,7 @@ extends RefCounted
 ## M0.9: versioned JSON saves in user://saves/, with migrations.
 ## Layout: { version, meta, world, characters[] }; world + character list supports legacy continuation.
 
-const VERSION := 5
+const VERSION := 6
 const DIR := "user://saves/"
 
 ## Each migration takes a save dict at version N and returns it at N+1.
@@ -22,7 +22,7 @@ static var MIGRATIONS := {
 		return d,
 	3: func(d: Dictionary) -> Dictionary:
 		# v4 (M1b): the life gets a world section (events, rumours, world events, peddler); the cultivator a map
-		# location and caves (filled in from the origin by Life.from_dict).
+		# location and caves (filled in from the start by Life.from_dict).
 		var life: Dictionary = d.get("life", {})
 		if not life.is_empty() and not life.has("world"):
 			life["world"] = {}
@@ -37,6 +37,15 @@ static var MIGRATIONS := {
 			life["incompatible"] = "M1b.1"
 		d["life"] = life
 		d["version"] = 5
+		return d,
+	5: func(d: Dictionary) -> Dictionary:
+		# v6 (M1b.2c): origins became starts (with sect and rank), and every life carries the black seed.
+		# New game required: the life is kept on disk, marked so Continue refuses it and explains why.
+		var life: Dictionary = d.get("life", {})
+		if not life.is_empty():
+			life["incompatible"] = "M1b.2c"
+		d["life"] = life
+		d["version"] = 6
 		return d,
 }
 

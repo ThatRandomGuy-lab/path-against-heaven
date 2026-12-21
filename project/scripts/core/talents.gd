@@ -3,7 +3,7 @@ extends RefCounted
 ## M1b.2a talents (DESIGN/13-m1b2-identity-world.md §1, §2, §13): spiritual roots with per-element purity, fusion and
 ## Heaven-born mutations, special physiques (incl. cursed), bones and eyes. Pure data + functions.
 ## The cultivator stores root = {"elements": {el: purity}, "fused": [parents]} and
-## physique / bone / eye = {"id": String, "stage": 0..3, "hidden": bool} (or {} for none).
+## physique / bone / eye = {"id": String, "stage": 0..3} (or {} for none). Talents are always shown (M1b.2c).
 
 # ================================================================ roots
 const FIVE := ["metal", "wood", "water", "fire", "earth"]
@@ -49,31 +49,28 @@ static func _weighted(w: Array, rng: RandomNumberGenerator) -> int:
 			return i
 	return w.size() - 1
 
-## A root within an origin's limits. mult scales every mutation chance (the genius rolls ×6).
-static func roll_root(origin: String, rng: RandomNumberGenerator) -> Dictionary:
+## M1b.2c (DESIGN/15 §2.2): purity by element count for the Fate roll: [min, max].
+const PURITY_BAND := [[5, 100], [80, 100], [40, 90], [20, 80], [5, 100], [5, 100]]
+
+## A fully random root, the same for every start (M1b.2c): 1–5 elements weighted 5/15/30/30/20, purity banded by
+## element count (single 80–100, dual 40–90, triple 20–80, four or five 5–100), then fusion / Heaven-born / Chaos
+## at the base rate. Accepts roll_root(rng) and also the pre-1.5 roll_root(origin, rng) that combat_world.gd still
+## calls (that file is read-only in M1b.2c 1.5); the first argument is ignored when a second one is given.
+static func roll_root(a, b = null) -> Dictionary:
+	var rng: RandomNumberGenerator = (b if b != null else a) as RandomNumberGenerator
+	var n := _weighted([5, 15, 30, 30, 20], rng) + 1
+	var band: Array = PURITY_BAND[n]
 	var els := {}
-	match origin:
-		"mortal":
-			# 4–5 elements of trash purity; no mutation at creation (the black seed may change that later)
-			for e in _pick(rng.randi_range(4, 5), rng):
-				els[e] = rng.randi_range(5, 30)
-			return {"elements": els, "fused": []}
-		"genius":
-			var e: String = FIVE[rng.randi_range(0, 4)]
-			var p := rng.randi_range(80, 100)
-			# a single root cannot hold two parents: it is born already fused (~6 × 4%)
-			if rng.randf() < 0.24:
-				var f: Array = FUSIONS[rng.randi_range(0, FUSIONS.size() - 1)]
-				return {"elements": {String(f[0]): mini(100, p + 5)}, "fused": (f[1] as Array).duplicate()}
-			var r := {"elements": {e: p}, "fused": []}
-			_heaven_born(r, rng, 6.0)
-			return r
-	# demonic + NPCs: fully random (1–5 elements weighted 5/15/30/30/20, purity 5–100 each)
-	for e in _pick(_weighted([5, 15, 30, 30, 20], rng) + 1, rng):
-		els[e] = rng.randi_range(5, 100)
-	var r2 := {"elements": els, "fused": []}
-	_mutate(r2, rng, 1.0)
-	return r2
+	for e in _pick(n, rng):
+		els[e] = rng.randi_range(int(band[0]), int(band[1]))
+	var r := {"elements": els, "fused": []}
+	_mutate(r, rng, 1.0)
+	# mutated roots keep their existing rule (fusion: top parent + 10; Heaven-born: best + 10), but a root that
+	# ends up with a single element is at least 80 pure
+	if (r.elements as Dictionary).size() == 1:
+		for e in r.elements:
+			r.elements[e] = clampi(maxi(80, int(r.elements[e])), 1, 100)
+	return r
 
 static func _mutate(r: Dictionary, rng: RandomNumberGenerator, mult: float) -> void:
 	var els: Dictionary = r.elements
@@ -496,53 +493,44 @@ const BURN_LOSS := [0.25, 0.25, 0.15, 0.10, 0.10]
 static func yin_deadline(realm: int) -> float:
 	return YIN_DEADLINE[clampi(realm, 0, 4)]
 
-## Odds per origin (DESIGN §2.1 / §13): [none, minor, rare, cursed, legendary].
+## Odds for every start (DESIGN §2.1 / §13; M1b.2c: the same for all): [none, minor, rare, cursed, legendary].
 const ODDS := {
-	"physique": {"default": [70, 18, 8, 2, 2], "genius": [30, 20, 38, 2, 10]},
-	"bone": {"default": [75, 15, 8.5, 0, 1.5], "genius": [40, 20, 32, 0, 8]},
-	"eye": {"default": [88, 6, 5, 0, 1], "genius": [76, 12, 10, 0, 2]},
+	"physique": [70, 18, 8, 2, 2],
+	"bone": [75, 15, 8.5, 0, 1.5],
+	"eye": [88, 6, 5, 0, 1],
 }
 const TIER_ORDER := ["", "minor", "rare", "cursed", "legendary"]
 
 static func data(kind: String, id: String) -> Dictionary:
 	return (KINDS[kind] as Dictionary).get(id, {})
 
-## Roll one slot. Demonic-flavoured entries weigh ×3 for the demonic origin. need_rare: rare or better only
-## (the genius is guaranteed one rare-or-better physique or bone).
-static func roll(kind: String, origin: String, rng: RandomNumberGenerator, need_rare := false) -> Dictionary:
-	var odds: Array = (ODDS[kind].get(origin, ODDS[kind]["default"]) as Array).duplicate()
-	if need_rare:
-		odds[0] = 0
-		odds[1] = 0
-		odds[3] = 0
+## Roll one slot with the shared odds (M1b.2c: no start differences, no demonic weighting, no guarantee).
+static func roll(kind: String, rng: RandomNumberGenerator) -> Dictionary:
+	var odds: Array = (ODDS[kind] as Array).duplicate()
 	var t: String = TIER_ORDER[_weighted(odds, rng)]
 	if t == "":
 		return {}
-	return {"id": _pick_in_tier(kind, t, origin, rng), "stage": 0, "hidden": origin == "mortal"}
+	return {"id": _pick_in_tier(kind, t, rng), "stage": 0}
 
-static func _pick_in_tier(kind: String, t: String, origin: String, rng: RandomNumberGenerator) -> String:
+static func _pick_in_tier(kind: String, t: String, rng: RandomNumberGenerator) -> String:
 	var ids := []
-	var w := []
-	var tbl: Dictionary = KINDS[kind]
-	for id in tbl:
-		var d: Dictionary = tbl[id]
+	for id in KINDS[kind]:
+		var d: Dictionary = KINDS[kind][id]
 		if d.tier != t or d.get("implant_only", false):
 			continue
 		ids.append(id)
-		w.append(3.0 if origin == "demonic" and d.get("demonic", false) else 1.0)
 	if ids.is_empty():
 		return ""
-	return String(ids[_weighted(w, rng)])
+	return String(ids[rng.randi_range(0, ids.size() - 1)])
 
 static func is_rare_plus(kind: String, t: Dictionary) -> bool:
 	return not t.is_empty() and String(data(kind, String(t.get("id", ""))).get("tier", "")) in ["rare", "legendary", "mastered"]
 
-## Roll physique, bone and eye for an origin (with the genius guarantee).
-static func roll_set(origin: String, rng: RandomNumberGenerator) -> Dictionary:
-	var out := {"physique": roll("physique", origin, rng), "bone": roll("bone", origin, rng), "eye": roll("eye", origin, rng)}
-	if origin == "genius" and not is_rare_plus("physique", out.physique) and not is_rare_plus("bone", out.bone):
-		out["physique"] = roll("physique", origin, rng, true)
-	return out
+## Roll physique, bone and eye (the same for every start). Accepts roll_set(rng) and the pre-1.5
+## roll_set(origin, rng) still called by combat_world.gd (read-only in M1b.2c 1.5).
+static func roll_set(a, b = null) -> Dictionary:
+	var rng: RandomNumberGenerator = (b if b != null else a) as RandomNumberGenerator
+	return {"physique": roll("physique", rng), "bone": roll("bone", rng), "eye": roll("eye", rng)}
 
 ## Entries a Choice-mode player may pick (minor tier).
 static func choices(kind: String) -> Array:
@@ -558,12 +546,10 @@ static func stage_for_realm(realm: int) -> int:
 static func label(kind: String, t: Dictionary) -> String:
 	if t.is_empty() or String(t.get("id", "")) == "":
 		return "None"
-	if t.get("hidden", false):
-		return "??? (unrevealed)"
 	var d := data(kind, String(t.id))
 	return "%s %s · %s" % [d.name, d.cn, STAGES[int(t.get("stage", 0))]]
 
-## Summed mods of a cultivator's physique, bone and eye at their stages (hidden ones still work).
+## Summed mods of a cultivator's physique, bone and eye at their stages.
 static func mods(slots: Array) -> Dictionary:
 	var out := {}
 	for pair in slots:   # [kind, slot dict]

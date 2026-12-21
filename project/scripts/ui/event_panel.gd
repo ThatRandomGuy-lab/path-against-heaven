@@ -113,11 +113,11 @@ func _load_story() -> void:
 	var c := life.c
 	var vs = story.variables_state
 	GameSettings.load_once()
-	for kv in [["realm", c.realm], ["layer", c.layer], ["ladder", int(life.ladder())], ["origin", c.origin],
+	for kv in [["realm", c.realm], ["layer", c.layer], ["ladder", int(life.ladder())], ["start", c.start],
 			["location", c.location], ["region", String(life.here().get("region", ""))], ["stones", c.spirit_stones],
 			["age", int(c.age_years())], ["injured", c.injury_days > 0.0], ["tide", World.tide_active(life)],
 			["toggle18", GameSettings.adult], ["name", c.name], ["male", c.gender == "male"],
-			["sect", String(Cultivation.SECT_OF.get(c.origin, "Qingxu Sect"))], ["won", false], ["open_air", life.open_air()],
+			["sect", c.sect], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
 			["spring", life.spring_flowing()]]:
 		vs.set_variable(kv[0], kv[1])
 

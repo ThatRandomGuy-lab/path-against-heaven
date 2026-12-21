@@ -12,19 +12,22 @@ const FIVE := Talents.FIVE
 const DAYS_PER_YEAR := 360.0
 const BASE_GAIN := 1.0                               # base per day at factor 1.0
 
-const ORIGINS := {
-	"mortal": {"name": "Talentless Mortal", "start": "Qingxu Sect servant", "limits": "4–5 elements, purity 5–30, no mutation",
-		"blurb": "A servant with a trash root of mixed elements. Everyone has given up on you. The black seed has not.",
-		"secret": "A reincarnation of someone important from the Jiuchong era; memories surface each realm.",
-		"seed": true, "stones": 20, "harvest": 1.0},
-	"genius": {"name": "Sect Genius", "start": "Xuanji Sect golden disciple", "limits": "a single element, purity 80–100, mutations ×6",
-		"blurb": "A Heavenly single root and the sect's hope. Every elder watches you, and not all of them kindly.",
-		"secret": "A vessel: Patriarch Qin Wuya means to take your body at Nascent Soul.",
-		"seed": false, "stones": 120, "harvest": 1.0},
-	"demonic": {"name": "Demonic Cultivator", "start": "Xuesha Sect inner disciple", "limits": "fully random: 1–5 elements, purity 5–100",
-		"blurb": "A Xuesha inner disciple. Your root is whatever Heaven gave you; your appetite is your own. The Blood Devouring Sutra feeds on those you defeat (+40% battle insight).",
-		"secret": "A puppet core: you died years ago; Sect Master Ku Rong revived you with a counterfeit soul.",
-		"seed": false, "stones": 60, "harvest": 1.0},
+## M1b.2c (DESIGN/15 §2, §2.2): the four starts decide where your story begins, not how strong you are.
+## sect + rank: the Wanderer has sect "" and rank "none"; a sect store needs c.sect == the place's sect service
+## and rank != "servant" (the Qingxu servant's promotion comes in 2.3). kit: flags set at creation.
+const STARTS := {
+	"qingxu": {"name": "Qingxu servant", "sect": "Qingxu Sect", "rank": "servant", "location": "qingxu_sect",
+		"stones": 20, "kit": {},
+		"blurb": "A Qingxu servant in the hut by the herb garden. Chores and no sect store until you are promoted."},
+	"xuanji": {"name": "Xuanji outer disciple", "sect": "Xuanji Sect", "rank": "outer", "location": "xuanji_sect",
+		"stones": 120, "kit": {},
+		"blurb": "An outer disciple of the Xuanji Sect: jade halls on the peaks, a sect store and the Beast Garden."},
+	"xuesha": {"name": "Xuesha disciple", "sect": "Xuesha Sect", "rank": "inner", "location": "xuesha_sect",
+		"stones": 60, "kit": {"sutra_blood": true},
+		"blurb": "An inner disciple of the Xuesha Sect above the blood marsh. You begin knowing the Blood Devouring Sutra."},
+	"wanderer": {"name": "Wanderer", "sect": "", "rank": "none", "location": "qinghe_outskirts",
+		"stones": 40, "kit": {},
+		"blurb": "No sect, no master: a rented hut on the edge of Qinghe's rice fields and the whole map open to you."},
 }
 
 ## Hub items (used at the residence). Combat quick items keep their ids from Arts.ITEMS.
@@ -93,7 +96,6 @@ static func heart_demon_factor(dao: float) -> float:
 		return lerpf(1.25, 1.0, clampf((dao - 0.8) / 0.2, 0.0, 1.0))
 	return lerpf(1.0, 0.8, clampf((dao - 1.0) / 0.2, 0.0, 1.0))
 const QUICK_PRICES := {"pill_vitality": 15, "pill_qi": 15, "tal_edge": 20, "tal_bind": 20, "tal_meteor": 30}
-const SECT_OF := {"genius": "Xuanji Sect", "demonic": "Xuesha Sect"}   # disciples with store access (the mortal is a servant)
 const MATERIAL_PRICES := {"Spirit Wolf Pelt": 6, "Iron Tusk": 8, "Spirit Ape Hide": 10, "Venom Sac": 12, "Thunder Feather": 14}
 const PASSIVE_RATE := 0.4
 const ROAD_RATE := 0.2      # M1b: passive cultivation on the road and away from your caves (your call)
@@ -106,8 +108,25 @@ static func root_factor(root: Dictionary) -> float:
 static func root_name(root: Dictionary) -> String:
 	return Talents.root_name(root)
 
-static func roll_root(origin: String, rng: RandomNumberGenerator) -> Dictionary:
-	return Talents.roll_root(origin, rng)
+## M1b.2c: roots no longer depend on the start. Accepts roll_root(rng) and the old roll_root(origin, rng) form
+## still used by test_auto_dodge.gd (read-only in M1b.2c 1.5).
+static func roll_root(a, b = null) -> Dictionary:
+	return Talents.roll_root(a, b)
+
+## M1b.2c (DESIGN/15 §2.2): the black seed for every life, stronger the weaker the root:
+## 4–5 elements ×1.0, triple ×0.6, dual ×0.35, single (incl. mutated/fused) ×0.15.
+const SEED_BASE := [0.0, 0.15, 0.35, 0.6, 1.0, 1.0]
+const SEED_CAP_MULT := 4.0
+const SEED_GROW_INSIGHT := 1.15
+const SEED_GROW_BREAK := 1.04
+const SEED_GROW_FOUNDATION := 2.0
+static func seed_base_for(root: Dictionary) -> float:
+	return float(SEED_BASE[clampi(Talents.tier(root), 1, 5)])
+
+## Proportional seed growth (insight ×1.15, minor breakthrough ×1.04, Foundation tribulation ×2.0), capped at
+## 4× the tier's base, so a weaker root keeps its bigger boost at every stage of Qi Condensation.
+static func grow_seed(c: Cultivator, factor: float) -> void:
+	c.seed_mult = minf(SEED_CAP_MULT * c.seed_base, c.seed_mult * factor)
 
 static func combat_element(root: Dictionary) -> String:
 	return Talents.combat_element(root)

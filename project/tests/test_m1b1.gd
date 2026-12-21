@@ -6,10 +6,10 @@ func check(c: bool, m: String) -> void:
 	if c: print("PASS ", m)
 	else: fails += 1; print("FAIL ", m)
 
-func mk(origin: String, seed_val := 7) -> Life:
+func mk(start: String, seed_val := 7) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
-	var cv := Cultivator.create("Test", "male", origin, Cultivation.roll_root(origin, rng), "fate", "cultivator", "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	var cv := Cultivator.create("Test", "male", start, Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
 	cv.attrs["fortune"] = 15.0
 	return Life.start_new(cv, seed_val, "test_m1b1")
 
@@ -20,13 +20,13 @@ func peak(l: Life) -> void:
 
 func _initialize() -> void:
 	# pity
-	var lp := mk("mortal", 1)
+	var lp := mk("qingxu", 1)
 	lp.c.layer = 8
 	var ch0 := Cultivation.minor_chance(lp.c)
 	lp.c.flags["bt_fails"] = 1
 	check(is_equal_approx(Cultivation.minor_chance(lp.c), ch0 + 0.25), "a failed breakthrough adds +25%")
 	# foundation quality: a rushed, injured, unsettled breakthrough vs a prepared one
-	var bad := mk("mortal", 2)
+	var bad := mk("qingxu", 2)
 	peak(bad)
 	bad.c.layer = 10   # rushed: the earliest layer Foundation allows (M1b.2b)
 	bad.c.base = bad.c.needed()
@@ -34,7 +34,7 @@ func _initialize() -> void:
 	bad.c.injury_days = 40.0
 	bad.apply_tribulation({"result": "victory"})
 	check(bad.c.foundation <= 1, "rushed, injured and unsettled: a %s foundation" % Cultivation.FOUNDATION[bad.c.foundation])
-	var good := mk("genius", 3)
+	var good := mk("xuanji", 3)
 	peak(good)
 	good.c.attrs["dao_heart"] = 15.0 + 0.2 / 0.006
 	good.c.base = good.c.needed() * 1.5
@@ -46,7 +46,7 @@ func _initialize() -> void:
 	good.apply_tribulation({"result": "victory"})
 	check(good.c.foundation == 4 and not good.c.flags.has("tempering"), "overfull bar, steady heart, tempering pill and a qi-1.5 cave: Perfect Foundation")
 	check(is_equal_approx(good.c.lifespan(), 250.0 * 1.1 * (1.0 + 0.004 * Attributes.d(good.c.attr("vitality")))), "a Perfect Foundation lives longer (%d years, with Vitality)" % roundi(good.c.lifespan()))
-	var std := mk("genius", 4)
+	var std := mk("xuanji", 4)
 	std.c.realm = 2
 	std.c.layer = 0
 	std.c.foundation = 2
@@ -65,11 +65,11 @@ func _initialize() -> void:
 	bad.c.foundation = 3
 	bad.use_item("mending_pill")
 	check(bad.c.foundation == 3, "mending stops at Superior")
-	bad.c.location = WorldMap.start_location(bad.c.origin)
+	bad.c.location = WorldMap.start_location(bad.c.start)
 	var day0 := bad.c.day
 	check(bad.shatter_foundation() and bad.c.realm == 1 and bad.c.layer == 15 and bad.c.foundation == -1 and bad.c.day - day0 >= 359.0, "shatter and rebuild: back to Qi Condensation 15, a year lost")
 	# heart demon
-	var lh := mk("genius", 5)
+	var lh := mk("xuanji", 5)
 	peak(lh)
 	lh.c.attrs["dao_heart"] = 0.0
 	check(is_equal_approx(lh.heart_demon_mult(), 1.25), "an unsettled Dao Heart (0) feeds the heart demon ×1.25")
@@ -88,7 +88,7 @@ func _initialize() -> void:
 	lh.use_item("pure_heart_pill")
 	check(is_equal_approx(lh.c.attr("dao_heart"), dh0 + 6.0), "a Pure Heart Pill steadies the Dao Heart (+6)")
 	# equipment
-	var le := mk("mortal", 6)
+	var le := mk("qingxu", 6)
 	le.c.location = "qinghe_city"
 	le.c.spirit_stones = 500
 	var p0 := float(le.fight_opts("hunt").hero_stats.power)
@@ -117,14 +117,14 @@ func _initialize() -> void:
 	check(drops > 30 and drops < 100, "rogue cultivators sometimes carry gear (%d pieces in 200)" % drops)
 	w.queue_free()
 	# flying
-	var lf := mk("mortal", 8)
+	var lf := mk("qingxu", 8)
 	lf.c.gear["fly_wind"] = 1
 	lf.equip("fly_wind")
 	var d0 := lf.c.day
 	lf.travel_leg("qinghe_city")
 	check(is_equal_approx(lf.c.day - d0, 1.0), "on a Wind-Riding Sword the 2-day road takes 1 day")
 	# tavern rumours and the Chronicle
-	var lt := mk("mortal", 9)
+	var lt := mk("qingxu", 9)
 	lt.c.location = "qinghe_city"
 	var r1 := lt.tavern_rumours()
 	var r2 := lt.tavern_rumours()

@@ -134,8 +134,8 @@ func _show(t: String) -> void:
 
 # ---------------------------------------------------------------- tabs
 func _overview() -> void:
-	var o: Dictionary = Cultivation.ORIGINS[c.origin]
-	_h("%s · %s" % [o.name, "male" if c.gender == "male" else "female"])
+	var st: Dictionary = Cultivation.STARTS[c.start]
+	_h("%s · %s" % [st.name, "male" if c.gender == "male" else "female"])
 	var bar := ProgressBar.new()
 	bar.custom_minimum_size = Vector2(1100, 30)
 	bar.max_value = 1.0
@@ -238,9 +238,6 @@ func _talents() -> void:
 		_h(Talents.KIND_NAME[kind])
 		if t.is_empty() or String(t.get("id", "")) == "":
 			_t("None. Bloodline treasures, events, the black seed or plunder may change that.", 20, Color(0.24, 0.18, 0.13))
-			continue
-		if t.get("hidden", false):
-			_t("??? Something sleeps in you that the sect's testers missed. It wakes at Foundation.", 20, Color(0.24, 0.13, 0.38))
 			continue
 		var d := Talents.data(kind, String(t.id))
 		var st := int(t.get("stage", 0))

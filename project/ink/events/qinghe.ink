@@ -100,7 +100,6 @@ The headman is on the barricade with a fishing spear. When he sees you, his face
 # id: black_seed
 # title: The Black Seed Stirs
 # trigger: rest
-# cond: origin == mortal
 # weight: 12
 # cooldown: 720
 # cg: ev_black_seed

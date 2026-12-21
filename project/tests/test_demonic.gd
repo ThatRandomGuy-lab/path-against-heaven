@@ -6,10 +6,10 @@ func check(c: bool, m: String) -> void:
 	if c: print("PASS ", m)
 	else: fails += 1; print("FAIL ", m)
 
-func mk(origin: String, seed_val := 7) -> Life:
+func mk(start: String, seed_val := 7) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
-	var cv := Cultivator.create("Test", "male", origin, Talents.roll_root(origin, rng), "fate", "cultivator", "choose", rng,
+	var cv := Cultivator.create("Test", "male", start, Talents.roll_root(rng), "fate", "cultivator", "choose", rng,
 		{"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
 	return Life.start_new(cv, seed_val, "test_demonic")
 
@@ -21,7 +21,7 @@ func foe(realm := 1, layer := 8) -> Dictionary:
 
 func _initialize() -> void:
 	# a real ambush fight leaves a defeated cultivator for the Spoils panel
-	var lf := mk("demonic", 3)
+	var lf := mk("xuesha", 3)
 	lf.c.layer = 9
 	var o := lf.fight_opts("event:rogue_toll")
 	o["headless"] = true
@@ -39,21 +39,21 @@ func _initialize() -> void:
 	else:
 		check(false, "the test ambush was won (%s)" % lr.result)
 	# devour
-	var ld := mk("demonic", 4)
-	check(Demonic.knows(ld.c, "sutra_blood"), "the demonic origin knows the Blood Devouring Sutra")
+	var ld := mk("xuesha", 4)
+	check(Demonic.knows(ld.c, "sutra_blood"), "the Xuesha start knows the Blood Devouring Sutra")
 	ld.c.layer = 5
 	var b0 := ld.c.base
 	var msg := Demonic.devour(ld, foe(1, 8))
 	check(ld.c.base > b0 and ld.c.impurity >= 19.0 and ld.c.karma < 0.0 and ld.c.infamy > 0.0, "devouring a stronger cultivator: base, impurity +20, karma and infamy (%s)" % msg.left(60))
-	var lg := mk("genius", 5)
+	var lg := mk("xuanji", 5)
 	check(Demonic.devour(lg, foe()) == "", "without the sutra you cannot devour")
 	# capture needs a Binding Talisman
-	var lc := mk("mortal", 6)
+	var lc := mk("qingxu", 6)
 	lc.c.combat_items["tal_bind"] = 1
 	check(Demonic.capture(lc, foe()) != "" and Demonic.captives(lc.c).size() == 1 and int(lc.c.combat_items.tal_bind) == 0, "a Binding Talisman takes a captive")
 	check(Demonic.capture(lc, foe()) == "", "no talisman, no captive")
 	# plunder + graft
-	var lp := mk("genius", 7)
+	var lp := mk("xuanji", 7)
 	lp.c.flags["canon_graft"] = true
 	lp.c.attrs["body"] = 60.0
 	lp.c.attrs["vitality"] = 60.0
@@ -69,7 +69,7 @@ func _initialize() -> void:
 	check(int(lp.c.physique.stage) >= 1, "the grafted physique catches up to your realm")
 	check(lp.c.karma <= -20.0 and lp.c.heaven_attention >= 5.0, "plunder costs karma and Heaven's attention")
 	# blood sacrifice at the Xuesha altar
-	var ls := mk("demonic", 8)
+	var ls := mk("xuesha", 8)
 	ls.c.location = "xuesha_sect"
 	ls.c.flags["captives"] = [{"kind": "mortal", "name": "a mortal", "realm": 0, "layer": 0}]
 	var sb := ls.c.base
@@ -78,7 +78,7 @@ func _initialize() -> void:
 	ls.c.flags["captives"] = [{"kind": "mortal", "name": "a mortal", "realm": 0, "layer": 0}]
 	check(not Demonic.can_sacrifice(ls), "only at a blood altar")
 	# the Soul Lamp escape
-	var le := mk("demonic", 9)
+	var le := mk("xuesha", 9)
 	le.c.flags["lamp_art"] = true
 	le.c.items["soul_lamp"] = 1
 	le.c.attrs["soul"] = 55.0
@@ -88,28 +88,31 @@ func _initialize() -> void:
 	le.die("another sword")
 	check(not le.c.alive, "without a lamp you die for real")
 	# karma, impurity, infamy consequences
-	var lk := mk("genius", 10)
+	var lk := mk("xuanji", 10)
 	var p0 := lk.price("healing_pill", "sect")
 	lk.c.karma = -50.0
 	check(p0 > 0 and lk.price("healing_pill", "sect") == 0, "a righteous sect will not sell to the wicked (karma −50)")
-	var hd0 := mk("genius", 10).heart_demon_mult()
+	var lx := mk("xuesha", 10)
+	lx.c.karma = -50.0
+	check(lx.price("healing_pill", "sect") > 0, "the Xuesha store still serves the wicked (rule keyed on your sect)")
+	var hd0 := mk("xuanji", 10).heart_demon_mult()
 	check(lk.heart_demon_mult() > hd0, "bad karma feeds the heart demon")
 	lk.c.impurity = 60.0
-	check(Cultivation.minor_chance(lk.c) < Cultivation.minor_chance(mk("genius", 10).c), "impurity lowers breakthrough chances")
-	var li := mk("demonic", 11)
+	check(Cultivation.minor_chance(lk.c) < Cultivation.minor_chance(mk("xuanji", 10).c), "impurity lowers breakthrough chances")
+	var li := mk("xuesha", 11)
 	Demonic.add_infamy(li, 35.0)
 	check(Director.cond_ok(li, "infamy >= 30") and li.news.any(func(n): return String(n).contains("bounty")), "infamy 30 posts a bounty (the hunters' event can fire)")
 	li.pass_time(30.0 * 6.0)
 	check(li.c.infamy < 35.0, "infamy fades month by month")
 	# the bone digger only hunts rare talents
-	var lb := mk("genius", 12)
-	lb.c.bone = {"id": "dragon_bone", "stage": 0, "hidden": false}
+	var lb := mk("xuanji", 12)
+	lb.c.bone = {"id": "dragon_bone", "stage": 0}
 	check(Director.cond_ok(lb, "rare_talent()"), "a rare bone attracts bone diggers")
 	lb.c.bone = {}
 	lb.c.physique = {}
 	check(not Director.cond_ok(lb, "rare_talent()"), "nothing rare, no bone digger")
 	# --- body forging (DESIGN/13 §13.3) ---
-	var flg := mk("genius", 21)
+	var flg := mk("xuanji", 21)
 	flg.c.physique = {}
 	flg.c.bone = {}
 	flg.c.location = "qingxu_sect"
@@ -127,7 +130,7 @@ func _initialize() -> void:
 	check(Forging.stage(flg.c) == 1 and flg.c.attr("body") > g_b0 and not flg.c.materials.has("Spirit Wolf Pelt") and int(flg.c.items.get("tempering_herbs", 0)) == 0, "a passed stage adds Body and spends the materials (%s)" % g_msg)
 	check(flg.hero_stats().hp > g_hp0, "forging raises combat HP")
 	# failure: weak body, spent materials, injury
-	var flw := mk("mortal", 22)
+	var flw := mk("qingxu", 22)
 	flw.c.physique = {}
 	flw.c.location = "hunters_camp"
 	flw.c.materials["Spirit Wolf Pelt"] = 3
@@ -137,8 +140,8 @@ func _initialize() -> void:
 	Forging.attempt(flw)
 	check(Forging.stage(flw.c) == 0 and flw.c.injury_days >= 20.0 and not flw.c.materials.has("Spirit Wolf Pelt"), "a failed stage spends the materials and injures")
 	# Vajra Body: half cost, never injured
-	var flv := mk("genius", 23)
-	flv.c.physique = {"id": "vajra", "stage": 0, "hidden": false}
+	var flv := mk("xuanji", 23)
+	flv.c.physique = {"id": "vajra", "stage": 0}
 	flv.c.location = "hunters_camp"
 	var g_cost := Forging.cost(flv.c, Forging.STAGES[0])
 	check(int(g_cost["Spirit Wolf Pelt"]) == 2 and int(g_cost["Tempering Bath Herbs"]) == 1, "the Vajra Body forges at half cost")
@@ -164,7 +167,7 @@ func _initialize() -> void:
 	check(Forging.stage(flg.c) == 4 and String(flg.c.bone.get("id", "")) == "golden_skeleton", "the Bone stage grows a Golden Skeleton when you had no bone")
 	# Golden Blood masters Burning Blood
 	flg.c.flags["forge_stage"] = 5
-	flg.c.physique = {"id": "burning_blood", "stage": 1, "hidden": false}
+	flg.c.physique = {"id": "burning_blood", "stage": 1}
 	flg.c.location = "qingxu_sect"
 	flg.c.materials["Thunder Feather"] = 4
 	flg.c.materials["Venom Sac"] = 2

@@ -83,7 +83,7 @@ func _initialize() -> void:
 	# ---- the cave: shared SettingsPanel and the 100 -> 120 -> 140 -> 100 cycle
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 14
-	var cv := Cultivator.create("Settings Tester", "female", "mortal", Cultivation.roll_root("mortal", rng), "fate", "cultivator", "choose", rng)
+	var cv := Cultivator.create("Settings Tester", "female", "qingxu", Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng)
 	var life := Life.start_new(cv, 14, "test_settings")
 	var day0 := life.c.day
 	var loc0 := life.c.location
