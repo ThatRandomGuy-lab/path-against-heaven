@@ -22,8 +22,8 @@ func _initialize() -> void:
 	GameSettings.adult_asked = true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 8
-	var cv := Cultivator.create("Su Qing", "female", "demonic", {"elements": {"fire": 62, "metal": 48}, "fused": []}, "fate", "cultivator", "choose", rng,
-		{"physique": {"id": "burning_blood", "stage": 1, "hidden": false}, "bone": {}, "eye": {"id": "hawk_eye", "stage": 1, "hidden": false}})
+	var cv := Cultivator.create("Su Qing", "female", "xuesha", {"elements": {"fire": 62, "metal": 48}, "fused": []}, "fate", "cultivator", "choose", rng,
+		{"physique": {"id": "burning_blood", "stage": 1}, "bone": {}, "eye": {"id": "hawk_eye", "stage": 1}})
 	var life := Life.start_new(cv, 8, "shot_tmp_b")
 	var c := life.c
 	c.realm = 2

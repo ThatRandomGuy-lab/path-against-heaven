@@ -17,25 +17,25 @@ func _initialize() -> void:
 	var cr: Node = load("res://scenes/create.tscn").instantiate()
 	root.add_child(cr)
 	await process_frame
-	cr._set_origin("genius")
+	cr._set_start("xuanji")
 	cr.root = {"elements": {"lightning": 93}, "fused": ["earth", "water"]}
-	cr.talents = {"physique": {"id": "emperor", "stage": 0, "hidden": false}, "bone": {"id": "sword_bone", "stage": 0, "hidden": false}, "eye": {"id": "double_pupil", "stage": 0, "hidden": false}}
+	cr.talents = {"physique": {"id": "emperor", "stage": 0}, "bone": {"id": "sword_bone", "stage": 0}, "eye": {"id": "double_pupil", "stage": 0}}
 	cr._refresh(true)
 	for i in 50:
 		await process_frame
-	await _shot("create_genius_mid")
+	await _shot("create_xuanji_mid")
 	for i in 200:
 		await process_frame
-	await _shot("create_genius")
-	cr._set_origin("demonic")
+	await _shot("create_xuanji")
+	cr._set_start("xuesha")
 	for i in 240:
 		await process_frame
-	await _shot("create_demonic")
+	await _shot("create_xuesha")
 	cr.queue_free()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4
-	var cv := Cultivator.create("Lin Mo", "male", "genius", {"elements": {"lightning": 93}, "fused": ["earth", "water"]}, "fate", "cultivator", "choose", rng,
-		{"physique": {"id": "tyrant", "stage": 1, "hidden": false}, "bone": {"id": "dragon_bone", "stage": 1, "hidden": false}, "eye": {"id": "heaven_eye", "stage": 1, "hidden": false}})
+	var cv := Cultivator.create("Lin Mo", "male", "xuanji", {"elements": {"lightning": 93}, "fused": ["earth", "water"]}, "fate", "cultivator", "choose", rng,
+		{"physique": {"id": "tyrant", "stage": 1}, "bone": {"id": "dragon_bone", "stage": 1}, "eye": {"id": "heaven_eye", "stage": 1}})
 	var life := Life.start_new(cv, 4, "shot_tmp")
 	life.c.realm = 2
 	life.c.layer = 1

@@ -6,8 +6,8 @@ extends SceneTree
 func mk(layer: int) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
-	var root := Cultivation.roll_root("genius", rng)
-	var cv := Cultivator.create("Probe", "male", "genius", root, "fate", "cultivator", "choose", rng)
+	var root := Cultivation.roll_root(rng)
+	var cv := Cultivator.create("Probe", "male", "xuanji", root, "fate", "cultivator", "choose", rng)
 	if layer <= 15:
 		cv.realm = 1
 		cv.layer = layer

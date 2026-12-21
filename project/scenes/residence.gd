@@ -204,7 +204,7 @@ func _build_actions() -> void:
 	var cave := life.cave_here()
 	var sec := "Seclude in the open (qi %.1f, risky)" % life.density
 	if not cave.is_empty():
-		sec = ("Seclude in your cave (qi %.1f)" if String(cave.kind) == "own" else "Seclude in your Quiet Room (qi %.1f)") % life.density
+		sec = ("Seclude in your %s (qi %.1f)" % ["hut" if c.location == "qinghe_outskirts" else "cave", life.density]) if String(cave.kind) == "own" else "Seclude in your Quiet Room (qi %.1f)" % life.density
 	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
 	cult.append(["练", "Train (body, sense, Dao, qi)", _open_training])
 	cult.append(["锻", "Forge body (stage %d / 9)" % Forging.stage(c), _open_forging])
@@ -217,7 +217,7 @@ func _build_actions() -> void:
 	if S.has("market"):
 		here.append(["市", String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
 	if life.sect_store_here():
-		here.append(["宗", "Sect store · %s" % Cultivation.SECT_OF[c.origin], func(): _open_store("sect")])
+		here.append(["宗", "Sect store · %s" % c.sect, func(): _open_store("sect")])
 	if life.peddler_here():
 		here.append(["货", "The peddler's cart (a few days only)", func(): _open_store("peddler")])
 	if S.has("rooms"):
@@ -261,7 +261,7 @@ func _refresh() -> void:
 	var pels := WorldMap.place_elements(c.location)
 	place_desc.text = "%s\nQi density %.1f%s%s." % [L.get("desc", ""), life.density,
 		(" · element %s (your seclusion ×%.2f)" % [" + ".join(pels.map(func(e): return Talents.el_name(e))), life.place_mult()]) if not pels.is_empty() else "",
-		(" · your cave" if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
+		(" · your %s" % ("hut" if c.location == "qinghe_outskirts" else "cave") if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
 	var kind := String(L.get("kind", "town"))
 	var bp := "res://art/backdrops/%s.jpg" % ("spot" if kind == "ruin" else kind)
 	place_img.texture = load(bp) if ResourceLoader.exists(bp) else null
@@ -270,9 +270,9 @@ func _refresh() -> void:
 	_build_actions()
 	for ch in stat_box.get_children():
 		ch.queue_free()
-	var o: Dictionary = Cultivation.ORIGINS[c.origin]
+	var st: Dictionary = Cultivation.STARTS[c.start]
 	stat_box.add_child(Ui.label(c.name, 34))
-	stat_box.add_child(Ui.label("%s · %s" % [o.name, "male" if c.gender == "male" else "female"], 22))
+	stat_box.add_child(Ui.label("%s · %s" % [st.name, "male" if c.gender == "male" else "female"], 22))
 	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % Cultivation.FOUNDATION[c.foundation] if c.foundation >= 0 else ""), Vector2(390, 50), 28))
 	bar = ProgressBar.new()
 	bar.custom_minimum_size = Vector2(390, 26)
@@ -298,8 +298,7 @@ func _refresh() -> void:
 	var doom := _doom_text()
 	if doom != "":
 		stat_box.add_child(Ui.label(doom, 20, Color(0.6, 0.1, 0.3)))
-	if o.get("seed", false):
-		stat_box.add_child(Ui.label("The black seed: ×%.2f" % c.seed_mult, 20, Color(0.25, 0.2, 0.3)))
+	stat_box.add_child(Ui.label("The black seed: ×%.2f (base ×%.2f)" % [c.seed_mult, c.seed_base], 20, Color(0.25, 0.2, 0.3)))
 	stat_box.add_child(Ui.label("Dao Heart %d (%s) · Comprehension %d" % [roundi(c.attr("dao_heart")), Attributes.grade(c.attr("dao_heart")), roundi(c.attr("comprehension"))], 20))
 	if c.injury_days > 0.0:
 		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 20, Color(0.6, 0.1, 0.05)))
@@ -570,7 +569,7 @@ func _open_ground(g: String) -> void:
 	var band: Array = gd.band
 	_open_dialog("%s · %s" % [gd.name, _band_text(band)])
 	if not life.ground_open(g):
-		_text("Only %s disciples may hunt here." % Cultivation.SECT_OF.get(String(gd.members), "sect"), 22, Color(0.5, 0.1, 0.05))
+		_text("Only %s disciples may hunt here." % Life.members_sect(String(gd.members)), 22, Color(0.5, 0.1, 0.05))
 		_btn("Close", _close_dialog)
 		return
 	var mix := []
@@ -686,7 +685,7 @@ func _open_items() -> void:
 # ---------------------------------------------------------------- M1b.2: training, curses
 func _doom_text() -> String:
 	var id := String(c.physique.get("id", ""))
-	if c.physique.get("hidden", false) or Talents.data("physique", id).get("tier", "") != "cursed":
+	if Talents.data("physique", id).get("tier", "") != "cursed":
 		return ""
 	match id:
 		"severed_yin": return "Curse: the yin cold kills you at %d (%.1f years left)." % [roundi(Talents.yin_deadline(c.realm)), maxf(0.0, Talents.yin_deadline(c.realm) - c.age_years())]
@@ -812,7 +811,7 @@ func _quick_name(id: String) -> String:
 	return id
 
 func _open_store(store := "market") -> void:
-	var title := "Sect store · %s (disciple prices)" % Cultivation.SECT_OF.get(c.origin, "") if store == "sect" else String(WorldMap.MARKETS.get(store, {}).get("name", "Market"))
+	var title := "Sect store · %s (disciple prices)" % c.sect if store == "sect" else String(WorldMap.MARKETS.get(store, {}).get("name", "Market"))
 	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
 	if store != "sect" and not c.materials.is_empty():
 		var mult := float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0))

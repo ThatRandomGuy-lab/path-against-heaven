@@ -5,30 +5,42 @@ func check(c: bool, m: String) -> void:
 	if c: print("PASS ", m)
 	else: fails += 1; print("FAIL ", m)
 
-func mk(origin: String, difficulty := "cultivator", seed_val := 7) -> Life:
+func mk(start: String, difficulty := "cultivator", seed_val := 7) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
-	var root := Cultivation.roll_root(origin, rng)
-	var cv := Cultivator.create("Test", "male", origin, root, "fate", difficulty, "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	var root := Cultivation.roll_root(rng)
+	var cv := Cultivator.create("Test", "male", start, root, "fate", difficulty, "choose", rng, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
 	cv.attrs["fortune"] = 15.0   # exact loot numbers below (Fortune adds a little loot)
 	return Life.start_new(cv, seed_val, "test_life")
 
 func _initialize() -> void:
-	# creation per origin
-	var lm := mk("mortal")
-	var lg := mk("genius")
-	var ld := mk("demonic")
-	check(lm.c.root.elements.size() >= 4 and int(Talents.best(lm.c.root)[1]) <= 30, "mortal: trash root of 4–5 elements")
-	check(lg.c.root.elements.size() == 1 and int(Talents.best(lg.c.root)[1]) >= 80, "genius: Heavenly single root")
-	check(not ld.c.root.elements.has("blood") and ld.c.flags.get("sutra_blood", false), "demonic: a normal root and the Blood Devouring Sutra")
+	# creation: roots no longer depend on the start (M1b.2c)
+	var lm := mk("qingxu")
+	var lg := mk("xuanji")
+	var ld := mk("xuesha")
+	var lw := mk("wanderer")
+	var roots_ok := true
+	for l in [lm.c, lg.c, ld.c, lw.c]:
+		var els: Dictionary = l.root.elements
+		if els.size() < 1 or els.size() > 5 or els.values().any(func(p): return int(p) < 1 or int(p) > 100):
+			roots_ok = false
+	check(roots_ok, "every start gets a valid root of 1–5 elements, purity 1–100")
+	check(not lm.c.flags.get("sutra_blood", false) and ld.c.flags.get("sutra_blood", false), "the Xuesha start knows the Blood Devouring Sutra; the others do not")
 	check(lg.c.age_years() >= 15.0 and lg.c.age_years() < 17.0 and lg.c.realm == 1 and lg.c.layer == 1, "a life starts at 15–16, Qi Condensation 1")
 	var rf := RandomNumberGenerator.new()
 	rf.seed = 2
-	var fate_cv := Cultivator.create("F", "male", "genius", Cultivation.roll_root("genius", rf), "fate", "cultivator", "choose", rf, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	var fate_cv := Cultivator.create("F", "male", "xuanji", Cultivation.roll_root(rf), "fate", "cultivator", "choose", rf, {"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
 	check(is_equal_approx(fate_cv.fortune, 20.0), "Fate mode grants +5 hidden Fortune")
-	ld.c.root = {"elements": {"fire": 60, "wood": 40, "water": 30}, "fused": []}   # a typical Human root
-	check(Cultivation.gain_per_day(lg.c) > Cultivation.gain_per_day(ld.c) and Cultivation.gain_per_day(ld.c) > Cultivation.gain_per_day(lm.c), "seclusion speed: genius > a Human root > mortal")
-	check(is_equal_approx(lg.c.lifespan(), 120.0), "Qi Condensation lifespan 120 (classic)")
+	# M1b.2c: the black seed scaled by root tier; a weak root's seed lifts it above a Heavenly single root
+	ld.c.root = {"elements": {"fire": 60, "wood": 50, "water": 40, "earth": 30}, "fused": []}
+	ld.c.seed_base = Cultivation.seed_base_for(ld.c.root)
+	ld.c.seed_mult = ld.c.seed_base
+	lg.c.root = {"elements": {"fire": 90}, "fused": []}
+	lg.c.seed_base = Cultivation.seed_base_for(lg.c.root)
+	lg.c.seed_mult = lg.c.seed_base
+	check(is_equal_approx(ld.c.seed_base, 1.0) and is_equal_approx(lg.c.seed_base, 0.15), "seed base by root tier (four elements 1.0, single 0.15)")
+	check(Cultivation.gain_per_day(ld.c) > Cultivation.gain_per_day(lg.c), "the black seed lifts a four-element root above a Heavenly single root (%.2f vs %.2f)" % [Cultivation.gain_per_day(ld.c), Cultivation.gain_per_day(lg.c)])
+	check(is_equal_approx(lm.c.lifespan(), 120.0), "Qi Condensation lifespan 120 (classic)")
 	# seclusion
 	var age0 := lg.c.age_years()
 	var r := lg.seclude_step(360.0)
@@ -61,7 +73,7 @@ func _initialize() -> void:
 	check(fo.life and fo.hero_stats.power < 1.0 and fo.enemy_scale < 1.0 and fo.no_boss, "fight options scale to a Qi Condensation cultivator")
 	# store / items
 	lm.c.spirit_stones = 600
-	check(not lm.has_sect_store() and not lm.buy("foundation_pill", "sect"), "a mortal servant has no sect store")
+	check(not lm.has_sect_store() and not lm.buy("foundation_pill", "sect"), "a Qingxu servant has no sect store")
 	check(lm.buy("foundation_pill", "market") and int(lm.c.items.foundation_pill) == 1 and lm.c.spirit_stones == 120, "the town market sells a Foundation Pill (480)")
 	lg.c.spirit_stones = 400
 	check(lg.has_sect_store() and lg.buy("foundation_pill", "sect") and lg.c.spirit_stones == 100, "a sect disciple buys it at the sect store (300)")
@@ -80,25 +92,25 @@ func _initialize() -> void:
 	check(to.mode == "tribulation" and to.trib_dmg == 1.0, "tribulation options")
 	var tl := lm.apply_fight({"fight": "tribulation", "result": "victory"})
 	check(lm.c.realm == 2 and lm.c.layer == 0 and is_equal_approx(lm.c.lifespan(), 250.0 * Cultivation.FOUNDATION_LIFE[lm.c.foundation] * (1.0 + 0.004 * Attributes.d(lm.c.attr("vitality")))) and lm.c.heaven_attention > 0.0, "surviving the tribulation: Foundation, lifespan 250 (× foundation, Vitality), Heaven notices")
-	var lh := mk("genius", "heaven", 11)
+	var lh := mk("xuanji", "heaven", 11)
 	lh.c.layer = 15
 	lh.c.base = lh.c.needed()
 	lh.apply_fight({"fight": "tribulation", "result": "defeat"})
 	check(not lh.c.alive, "Heaven-Defier: falling in the tribulation is death")
-	var lc := mk("genius", "cultivator", 12)
+	var lc := mk("xuanji", "cultivator", 12)
 	lc.c.layer = 15
 	lc.c.base = lc.c.needed()
 	var a0 := lc.c.age_years()
 	lc.apply_fight({"fight": "tribulation", "result": "defeat"})
 	check(lc.c.alive and lc.c.age_years() - a0 >= 3.0 and lc.c.injury_days > 0.0, "Cultivator: a failed tribulation costs years and injures")
 	# old age
-	var lo := mk("mortal", "cultivator", 13)
+	var lo := mk("qingxu", "cultivator", 13)
 	for k in 400:
 		if not lo.c.alive: break
 		var rr := lo.seclude_step(360.0)
 		if String(rr.stop) == "ready": lo.minor_breakthrough()
 	check(not lo.c.alive and lo.c.cause_of_death.begins_with("old age"), "the lifespan runs out: death by old age")
-	var lsoft := mk("mortal", "mortal", 14)
+	var lsoft := mk("qingxu", "mortal", 14)
 	lsoft.c.birth_day = lsoft.c.day - 121.0 * 360.0
 	lsoft.pass_time(1.0)
 	check(lsoft.c.alive and lsoft.c.declining(), "Mortal difficulty: soft lifespan (decline before death)")
@@ -109,7 +121,7 @@ func _initialize() -> void:
 	var d := Life.date_text(400.0)
 	check(d.begins_with("Liufang Year 2"), "calendar text (%s)" % d)
 	# tribulation arena runs headless: 3 lightning waves, then the shadow self, then a result
-	var to2 := mk("genius", "cultivator", 21).tribulation_opts()
+	var to2 := mk("xuanji", "cultivator", 21).tribulation_opts()
 	to2["headless"] = true
 	to2["seed"] = 5
 	var tw := CombatWorld.new()
@@ -137,7 +149,7 @@ func _initialize() -> void:
 	check(lr.fight == "tribulation", "the tribulation result reports back to the residence")
 	tw.queue_free()
 	# a life fight in a real combat mode scales enemies and reports kills
-	var fo2 := mk("mortal", "cultivator", 22).fight_opts("hunt")
+	var fo2 := mk("qingxu", "cultivator", 22).fight_opts("hunt")
 	fo2["headless"] = true
 	fo2["seed"] = 6
 	var hw := CombatWorld.new()
@@ -151,7 +163,7 @@ func _initialize() -> void:
 	check(hr.kills.size() > 0, "kills are counted by type (%s)" % str(hr.kills))
 	hw.queue_free()
 	# ---- M1a.2: breakthrough pity, no chance penalty while injured
-	var lp := mk("genius", "cultivator", 41)
+	var lp := mk("xuanji", "cultivator", 41)
 	lp.c.layer = 6
 	var ch0 := Cultivation.minor_chance(lp.c)
 	lp.c.injury_days = 60.0
@@ -166,7 +178,7 @@ func _initialize() -> void:
 		tries += 1
 	check(lp.c.layer == 7 and not lp.c.flags.has("bt_fails"), "the bonus resets after a success")
 	# ---- M1a.1: hunting grounds, beasts, kings, materials
-	var lq := mk("genius", "cultivator", 31)
+	var lq := mk("xuanji", "cultivator", 31)
 	var foh := lq.fight_opts("hunt:hills")
 	check(foh.ground == "hills" and foh.no_boss and foh.fight == "hunt:hills", "hunts take a hunting ground")
 	var humans := 0
@@ -191,10 +203,10 @@ func _initialize() -> void:
 	check(types.has("boar") and types.has("ape") and types.has("serpent") and types.has("hawk"), "all four new beasts roam the grounds (%s)" % str(types.keys()))
 	lq.c.layer = 3
 	check(lq.danger_factor("hills") > lq.danger_factor("baishou") and lq.danger_factor("baishou") >= 1.0, "higher grounds teach more, lower ones less")
-	check(lq.home_ground() == "beast_garden", "a Qi Condensation 3 genius hunts in the sect's Beast Garden (near home)")
-	var lmq := mk("mortal", "cultivator", 32)
+	check(lq.home_ground() == "beast_garden", "a Qi Condensation 3 Xuanji disciple hunts in the sect's Beast Garden (near home)")
+	var lmq := mk("qingxu", "cultivator", 32)
 	lmq.c.layer = 3
-	check(lmq.home_ground() == "baishou", "a Qi Condensation 3 mortal hunts at Baishou Forest Edge")
+	check(lmq.home_ground() == "baishou", "a Qi Condensation 3 Qingxu servant hunts at Baishou Forest Edge")
 	lq.c.layer = 10
 	check(lq.home_ground() == "ravine", "at layer 10 it is Rockfall Ravine")
 	check(lq.king_alive("hills"), "the Boar King lives until slain")

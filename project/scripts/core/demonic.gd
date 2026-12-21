@@ -2,7 +2,7 @@ class_name Demonic
 extends RefCounted
 ## M1b.2b demonic path (DESIGN/13 §4): spoils after a fight (spare, capture, devour, plunder), blood sacrifice,
 ## root / physique / bone / eye grafts, the Soul-Transfer Lamp escape from death, and the costs: karma, impurity,
-## Heaven's attention, infamy (bounty hunters). Any origin can walk it; the demonic origin starts with the sutra.
+## Heaven's attention, infamy (bounty hunters). Any start can walk it; the Xuesha start begins with the sutra.
 ## Genre violence with consequences; no sexual content here (the 18+ / dark toggles are unchanged).
 
 const ARTS := {
@@ -123,7 +123,7 @@ static func plunder(l: Life, d: Dictionary, part: String) -> String:
 	else:
 		var t: Dictionary = (npc.get(part, {}) as Dictionary).duplicate()
 		t["stage"] = 0
-		t["hidden"] = false
+		t.erase("hidden")
 		t["catch_up"] = true
 		c.set(part, t)
 		c._mods_key = ""

@@ -60,13 +60,13 @@ static func from_dict(d: Dictionary, p_slot: String) -> Life:
 	var w: Dictionary = d.get("world", {})
 	for k in w:
 		l.world[k] = w[k]
-	# M1a saves: put the cultivator in its origin's starting cave
+	# M1a saves: put the cultivator in its start's cave
 	if l.c.location == "" or not WorldMap.LOCATIONS.has(l.c.location):
-		l.c.location = WorldMap.start_location(l.c.origin)
+		l.c.location = WorldMap.start_location(l.c.start)
 	if l.c.chronicle.is_empty() and not l.c.log.is_empty():
 		l.c.rebuild_chronicle()   # saves from before M1b.1
 	if l.c.caves.is_empty():
-		l.c.caves = {WorldMap.start_location(l.c.origin): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
+		l.c.caves = {WorldMap.start_location(l.c.start): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	return l
 
 ## Heaven-Defier keeps one ironman save written on every autosave; others autosave to their slot.
@@ -240,10 +240,10 @@ func market_here() -> String:
 	return String(here().get("services", {}).get("market", ""))
 
 func sect_store_here() -> bool:
-	return has_sect_store() and String(here().get("services", {}).get("sect", "")) == String(Cultivation.SECT_OF[c.origin])
+	return has_sect_store() and String(here().get("services", {}).get("sect", "")) == c.sect
 
 func peddler_here() -> bool:
-	return c.location == WorldMap.start_location(c.origin) and c.day < float(world.peddler.get("until", -1.0))
+	return c.location == WorldMap.start_location(c.start) and c.day < float(world.peddler.get("until", -1.0))
 
 ## World clock: rumours, world events and the peddler advance month by month.
 func _world_time(days: float) -> void:
@@ -361,7 +361,7 @@ func grow_major() -> Array:
 		lines.append(master_curse("You lived through Heaven's jealousy. The flaw in your body closes; what is left defies Heaven."))
 	return lines
 
-## Raise physique, bone and eye to the stage your realm allows; reveal hidden ones (the mortal's).
+## Raise physique, bone and eye to the stage your realm allows (M1b.2c: talents are always shown, nothing hidden).
 func awaken() -> Array:
 	var lines := []
 	var st := Talents.stage_for_realm(c.realm)
@@ -370,10 +370,6 @@ func awaken() -> Array:
 		if t.is_empty() or String(t.get("id", "")) == "":
 			continue
 		var d := Talents.data(pair[0], String(t.id))
-		if t.get("hidden", false):
-			t["hidden"] = false
-			lines.append("Something the sect's testers missed wakes in you: %s %s!" % [d.name, d.cn])
-			c.add_log("Revealed: %s %s." % [d.name, d.cn], true)
 		if int(t.get("stage", 0)) < st:
 			t["stage"] = st
 			var sk := Arts.tech(String(d.get("skill", "")))
@@ -389,7 +385,7 @@ func master_curse(text: String) -> String:
 	if d.get("tier", "") != "cursed":
 		return ""
 	var to := String(d.mastered)
-	c.physique = {"id": to, "stage": int(c.physique.get("stage", 0)), "hidden": false}
+	c.physique = {"id": to, "stage": int(c.physique.get("stage", 0))}
 	c.doom = {}
 	c._mods_key = ""
 	c.add_log("Mastered the %s: it becomes the %s." % [d.name, Talents.data("physique", to).name], true)
@@ -416,8 +412,6 @@ func _doom_month() -> void:
 	var id := String(c.physique.get("id", ""))
 	if not c.alive or id == "" or Talents.data("physique", id).get("tier", "") != "cursed":
 		return
-	if c.physique.get("hidden", false):
-		return   # the mortal's hidden curse still works on you, but its signs only show once revealed
 	match id:
 		"severed_yin":
 			var left := Talents.yin_deadline(c.realm) - c.age_years()
@@ -545,8 +539,10 @@ func take_passive() -> float:
 	last_passive = 0.0
 	return g
 
+## M1b.2c: your sect has a store for you when you belong to one and are not a servant (the Qingxu start is a
+## servant; promotion comes in 2.3). The Wanderer (sect "") has none.
 func has_sect_store() -> bool:
-	return Cultivation.SECT_OF.has(c.origin)
+	return c.sect != "" and c.rank != "servant"
 
 ## Price at a store: "sect" (disciple prices) or a market id from WorldMap.MARKETS ("market" = a plain town market).
 func price(id: String, store: String) -> int:
@@ -560,9 +556,9 @@ func price(id: String, store: String) -> int:
 		return int(round(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2 * mult)))
 	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})
 	var mk_k := 0.8 if String(c.physique.get("id", "")) == "medicine_king" else 1.0   # Medicine King: pill sense
-	if store == "sect" and c.karma < -40.0 and c.origin != "demonic":
-		return 0   # M1b.2b: a righteous sect will not sell to the wicked
-	if store == "sect" and id in ["blood_sutra", "graft_canon", "lamp_scroll", "soul_lamp", "marrow_pill"] and c.origin != "demonic":
+	if store == "sect" and c.karma < -40.0 and c.sect != "Xuesha Sect":
+		return 0   # M1b.2b: a righteous sect will not sell to the wicked; M1b.2c: keyed on your sect
+	if store == "sect" and id in ["blood_sutra", "graft_canon", "lamp_scroll", "soul_lamp", "marrow_pill"] and c.sect != "Xuesha Sect":
 		return 0   # demonic wares: only the Xuesha store (and the dark market)
 	if store == "sect":
 		return int(round(int(it.get("cost", 0)) * charm_mult() * mk_k))
@@ -631,10 +627,9 @@ func _seclusion_event(months: float) -> Dictionary:
 					c.base += b
 					if String(c.physique.get("id", "")) == "dao_embryo":   # Innate Dao Embryo: enlightenment
 						c.add_attr("comprehension", 1.0)
-					if Cultivation.ORIGINS[c.origin].get("seed", false):
-						c.seed_mult = minf(4.0, c.seed_mult + 0.15)
+					Cultivation.grow_seed(c, Cultivation.SEED_GROW_INSIGHT)   # M1b.2c: everyone carries the seed
 					c.add_log("Insight during seclusion (+%d base)." % roundi(b))
-					return {"id": "insight", "text": "A flash of insight! +%d base%s" % [roundi(b), " (the black seed stirs)" if Cultivation.ORIGINS[c.origin].get("seed", false) else ""], "stop": false}
+					return {"id": "insight", "text": "A flash of insight! +%d base (the black seed stirs)" % roundi(b), "stop": false}
 				"deviation":
 					c.base = maxf(0.0, c.base - c.needed() * 0.1)
 					c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 60.0))
@@ -669,8 +664,7 @@ func minor_breakthrough() -> Dictionary:
 		c.layer += 1
 		c.base = carry
 		c.stats.breakthroughs += 1
-		if Cultivation.ORIGINS[c.origin].get("seed", false):
-			c.seed_mult = minf(4.0, c.seed_mult + 0.04)
+		Cultivation.grow_seed(c, Cultivation.SEED_GROW_BREAK)   # M1b.2c: proportional seed growth
 		var grew := grow_minor()
 		c.add_log("Broke through to %s." % c.label(), true)
 		autosave()
@@ -889,7 +883,7 @@ func home_ground() -> String:
 	var best := "baishou"
 	var best_d := 1e9
 	var you := ladder()
-	var home := WorldMap.start_location(c.origin)
+	var home := WorldMap.start_location(c.start)
 	for g in CombatWorld.GROUNDS:
 		var band: Array = CombatWorld.GROUNDS[g].band
 		if you < float(band[0]) or not ground_open(g):
@@ -908,10 +902,16 @@ static func ground_location(g: String) -> String:
 			return id
 	return ""
 
-## Sect training grounds admit only their own disciples.
+## CombatWorld.GROUNDS keeps the legacy `members` keys "genius"/"demonic"; in M1b.2c they mean these sects
+## (combat_world.gd is read-only in 1.5, so the mapping lives here and compares with c.sect).
+const GROUND_MEMBERS_SECT := {"genius": "Xuanji Sect", "demonic": "Xuesha Sect"}
+static func members_sect(m: String) -> String:
+	return String(GROUND_MEMBERS_SECT.get(m, m))
+
+## Sect training grounds admit only their own disciples (a Wanderer who later joins a sect may use them).
 func ground_open(ground: String) -> bool:
 	var m := String(CombatWorld.GROUNDS[ground].get("members", ""))
-	return m == "" or m == c.origin
+	return m == "" or (c.sect != "" and c.sect == members_sect(m))
 
 ## A slain beast king is replaced after about a year.
 const KING_RESPAWN := 360.0
@@ -1171,8 +1171,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 		c.base = 0.0
 		c.foundation = mini(Cultivation.foundation_grade(score), int(fc.cap))   # the layer caps the grade
 		c.foundation_score = score
-		if Cultivation.ORIGINS[c.origin].get("seed", false):
-			c.seed_mult = minf(4.0, c.seed_mult + 1.0)
+		Cultivation.grow_seed(c, Cultivation.SEED_GROW_FOUNDATION)   # M1b.2c: proportional seed growth (×2.0)
 		var gname: String = Cultivation.FOUNDATION[c.foundation]
 		for ln in grow_major():
 			lines.append(ln)

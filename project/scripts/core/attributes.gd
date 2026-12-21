@@ -24,12 +24,6 @@ const GRADES := [[0, "Poor"], [10, "Ordinary"], [20, "Good"], [35, "Excellent"],
 const FORTUNE_WORDS := [[0, "Ill-starred"], [8, "Unlucky"], [13, "Ordinary"], [20, "Lucky"], [30, "Blessed"], [45, "Heaven-favoured"]]
 ## Training and pills cannot push past the realm's soft cap (events and talents can).
 const SOFT_CAP := [35.0, 35.0, 60.0, 85.0, 110.0]
-## Origin starting bonuses (DESIGN §3.2).
-const ORIGIN_BONUS := {
-	"mortal": {"body": 3, "soul": 4},
-	"genius": {"comprehension": 8, "qi_control": 4},
-	"demonic": {"soul": 4, "body": 3, "dao_heart": -3},
-}
 
 static func grade(v: float) -> String:
 	var g := "Poor"
@@ -45,14 +39,11 @@ static func fortune_word(v: float) -> String:
 			g = e[1]
 	return g
 
-## Birth roll: 8–22 each (average 15), plus the origin's bonuses.
-static func roll(origin: String, rng: RandomNumberGenerator) -> Dictionary:
+## Birth roll: 8–22 each (average 15). The same for every start (M1b.2c: origin bonuses removed).
+static func roll(rng: RandomNumberGenerator) -> Dictionary:
 	var a := {}
 	for k in LIST:
 		a[k] = float(rng.randi_range(8, 22))
-	var ob: Dictionary = ORIGIN_BONUS.get(origin, {})
-	for k in ob:
-		a[k] = float(a[k]) + float(ob[k])
 	return a
 
 static func soft_cap(realm: int) -> float:

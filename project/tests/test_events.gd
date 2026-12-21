@@ -7,10 +7,10 @@ func check(c: bool, m: String) -> void:
 	if c: print("PASS ", m)
 	else: fails += 1; print("FAIL ", m)
 
-func mk(origin: String, seed_val := 7) -> Life:
+func mk(start: String, seed_val := 7) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
-	var cv := Cultivator.create("Test", "male", origin, Cultivation.roll_root(origin, rng), "fate", "cultivator", "choose", rng)
+	var cv := Cultivator.create("Test", "male", start, Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng)
 	return Life.start_new(cv, seed_val, "test_events")
 
 func _press(panel: EventPanel, prefix: String) -> void:
@@ -47,10 +47,10 @@ func _initialize() -> void:
 	var stuck := []
 	var locked_taken := 0
 	var plays := 0
-	var origins := ["mortal", "genius", "demonic"]
+	var starts := ["qingxu", "xuanji", "xuesha"]
 	for id in idx:
 		for k in 10:
-			var l := mk(origins[k % 3], 50 + k)
+			var l := mk(starts[k % 3], 50 + k)
 			l.c.spirit_stones = [0, 25, 200][k % 3]
 			l.c.layer = [1, 6, 12][k % 3]
 			var loc := String(idx[id].location)
@@ -76,7 +76,7 @@ func _initialize() -> void:
 	check(locked_taken == 0, "locked choices always show their reason")
 	# the 18+ guard: toggle off → the adult knot is skipped with neutral text; the director never picks adult events
 	GameSettings.adult = false
-	var la := mk("genius", 9)
+	var la := mk("xuanji", 9)
 	la.c.location = "wanbao_city"
 	la.c.spirit_stones = 100
 	var adult_text := ""
@@ -99,7 +99,7 @@ func _initialize() -> void:
 	panel.play(la, "pleasure_house", func(): pass)
 	_press(panel, "Ask whether")
 	check(panel.prose.get_parsed_text().contains("I would like that"), "18+ on and both adults: the scene plays")
-	var ly := mk("mortal", 21)
+	var ly := mk("qingxu", 21)
 	var young_adult := false
 	for t in ["travel", "service"]:
 		for cnd in Director.candidates(ly, t):
@@ -108,7 +108,7 @@ func _initialize() -> void:
 	check(not young_adult, "18+ on: the director never offers adult events to a cultivator under 18")
 	GameSettings.adult = false
 	# the director: place, conditions, cooldowns, once
-	var ld := mk("mortal", 11)
+	var ld := mk("qingxu", 11)
 	ld.c.location = "willow_ferry"
 	var ids := Director.candidates(ld, "enter").map(func(x): return x[0])
 	check(ids.has("village_boars") and not ids.has("tide_ferry"), "Willow Ferry: boars in quiet times (%s)" % str(ids))
@@ -118,15 +118,27 @@ func _initialize() -> void:
 	Director.record(ld, "tide_ferry")
 	ids = Director.candidates(ld, "enter").map(func(x): return x[0])
 	check(not ids.has("tide_ferry"), "an event rests for its cooldown after it fires")
-	var lg := mk("genius", 12)
+	var lg := mk("xuanji", 12)
 	lg.c.location = "xuanji_sect"
-	check(Director.candidates(lg, "enter").map(func(x): return x[0]).has("elder_test"), "the genius meets Elder Mo at Xuanji")
+	check(Director.candidates(lg, "enter").map(func(x): return x[0]).has("elder_test"), "a Xuanji member meets Elder Mo at Xuanji")
 	Director.record(lg, "elder_test")
 	check(not Director.candidates(lg, "enter").map(func(x): return x[0]).has("elder_test"), "once-only events never repeat")
-	var lm := mk("mortal", 13)
+	var lm := mk("qingxu", 13)
 	lm.c.location = "xuanji_sect"
-	check(not Director.candidates(lm, "enter").map(func(x): return x[0]).has("elder_test"), "conditions filter events (only the genius is tested)")
-	var lo := mk("mortal", 14)
+	check(not Director.candidates(lm, "enter").map(func(x): return x[0]).has("elder_test"), "conditions filter events (only Xuanji members are tested)")
+	var lw := mk("wanderer", 15)
+	lw.c.location = "xuanji_sect"
+	check(not Director.candidates(lw, "enter").map(func(x): return x[0]).has("elder_test"), "a Wanderer at Xuanji is not tested (no sect yet)")
+	check(Director.cond_ok(lg, 'start == "xuanji" and sect == "Xuanji Sect" and rank == "outer"'), "director conditions read start, sect and rank")
+	check(Director.cond_ok(lw, 'start == "wanderer" and sect == "" and rank == "none"'), "the Wanderer has no sect and rank none")
+	# the black seed event can fire for anyone now (M1b.2c)
+	var lseed := mk("wanderer", 16)
+	check(Director.candidates(lseed, "rest").map(func(x): return x[0]).has("black_seed"), "the black seed event is open to every start")
+	# sect summons: any sect member who is not a servant, in a sealed cave
+	check(Director.cond_ok(lg, 'not open_air and sect != "" and rank != "servant"'), "sect summons: a Xuanji outer disciple in a cave qualifies")
+	check(not Director.cond_ok(lm, 'not open_air and sect != "" and rank != "servant"'), "sect summons: a Qingxu servant is not summoned")
+	check(not Director.cond_ok(lw, 'not open_air and sect != "" and rank != "servant"'), "sect summons: a Wanderer is not summoned")
+	var lo := mk("qingxu", 14)
 	lo.c.location = "willow_ferry"
 	check(Director.candidates(lo, "seclusion").map(func(x): return x[0]).has("open_thief"), "open-air seclusion can draw a thief")
 	lo.c.location = "qingxu_sect"

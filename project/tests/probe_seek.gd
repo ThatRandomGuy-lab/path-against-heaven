@@ -3,7 +3,7 @@ extends SceneTree
 func _initialize() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	var cv := Cultivator.create("Seek", "male", "genius", Talents.roll_root("genius", rng), "fate", "cultivator", "choose", rng, {"physique": {}, "bone": {}, "eye": {}})
+	var cv := Cultivator.create("Seek", "male", "xuanji", Talents.roll_root(rng), "fate", "cultivator", "choose", rng, {"physique": {}, "bone": {}, "eye": {}})
 	cv.layer = 6
 	var l := Life.start_new(cv, 5, "probe")
 	for g in ["baishou", "hills", "blood_pens"]:

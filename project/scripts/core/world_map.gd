@@ -4,7 +4,8 @@ extends RefCounted
 ## Positions are normalized (0..1) on the painted map, so the art can change without touching the data.
 
 const REGIONS := {
-	"qinghe": {"name": "Qinghe Kingdom", "zh": "清河国", "band": "Qi Condensation 1–8", "stance": "Protected", "label": Vector2(0.25, 0.9)},
+	# M1b.2c: the Qinghe label moved down-left so it does not collide with the Qinghe Outskirts marker at (0.24, 0.88)
+	"qinghe": {"name": "Qinghe Kingdom", "zh": "清河国", "band": "Qi Condensation 1–8", "stance": "Protected", "label": Vector2(0.13, 0.965)},
 	"baishou": {"name": "Baishou Forest", "zh": "百兽林", "band": "Qi Condensation – Core Formation", "stance": "No mortals", "label": Vector2(0.2, 0.12)},
 	"yunmu": {"name": "Yunmu Mountains", "zh": "云幕山", "band": "Qi Condensation 8 – Foundation", "stance": "Tribute", "label": Vector2(0.72, 0.06)},
 	"xuezhao": {"name": "Xuezhao Marsh", "zh": "血沼", "band": "Foundation – Core Formation", "stance": "Enslaved", "label": Vector2(0.77, 0.93)},
@@ -18,12 +19,12 @@ const MIST := [
 ]
 
 ## kind: sect | town | city | village | camp | ground | spot | ruin
-## services: cave (start cave of an origin), market (id in MARKETS), sect (sect name), ground (CombatWorld ground),
-##           rooms (rent), tavern, inn (rest), pleasure, board
+## services: market (id in MARKETS), sect (sect name), ground (CombatWorld ground), rooms (rent), tavern, inn (rest),
+##           pleasure, board. (M1b.2c: the start caves come from Cultivation.STARTS / WorldMap.start_location.)
 const LOCATIONS := {
-	# --- Qinghe Kingdom (mortal start)
+	# --- Qinghe Kingdom (Qingxu servant start)
 	"qingxu_sect": {"name": "Qingxu Sect", "region": "qinghe", "kind": "sect", "pos": Vector2(0.21, 0.71), "qi": 0.9,
-		"services": {"cave": "mortal", "sect": "Qingxu Sect"},
+		"services": {"sect": "Qingxu Sect"},
 		"desc": "A small, poor, righteous sect on a terraced hill. Your servant's hut leans against the herb garden wall."},
 	"qinghe_city": {"name": "Qinghe City", "region": "qinghe", "kind": "town", "pos": Vector2(0.33, 0.77), "qi": 0.6,
 		"services": {"market": "qinghe", "inn": true, "tavern": true},
@@ -34,6 +35,10 @@ const LOCATIONS := {
 	"iron_tusk_hills": {"name": "Iron-Tusk Hills", "region": "qinghe", "kind": "ground", "pos": Vector2(0.12, 0.84), "qi": 0.9,
 		"services": {"ground": "hills"},
 		"desc": "Dry ochre hills where iron-hide boars dig for roots."},
+	# M1b.2c: the Wanderer's rented hut (an own cave, qi 1.0, so it never expires and shattering works)
+	"qinghe_outskirts": {"name": "Qinghe Outskirts", "region": "qinghe", "kind": "camp", "pos": Vector2(0.24, 0.88), "qi": 1.0,
+		"services": {},
+		"desc": "A rented hut on the edge of Qinghe's rice fields. The city walls are two days' walk away; the forest is closer than the farmers would like."},
 	# --- Baishou Forest
 	"forest_edge": {"name": "Baishou Forest Edge", "region": "baishou", "kind": "ground", "pos": Vector2(0.3, 0.47), "qi": 1.0,
 		"services": {"ground": "baishou"},
@@ -47,9 +52,9 @@ const LOCATIONS := {
 	"deep_forest": {"name": "Deep Forest", "region": "baishou", "kind": "ground", "pos": Vector2(0.27, 0.2), "qi": 1.4,
 		"services": {}, "closed": "Beasts of Foundation and Core Formation rule here. Beyond your realm (later content).",
 		"desc": "Trees older than sects. Nobody returns from here without a Foundation."},
-	# --- Yunmu Mountains (genius start)
+	# --- Yunmu Mountains (Xuanji outer disciple start)
 	"xuanji_sect": {"name": "Xuanji Sect", "region": "yunmu", "kind": "sect", "pos": Vector2(0.7, 0.22), "qi": 1.0,
-		"services": {"cave": "genius", "sect": "Xuanji Sect"},
+		"services": {"sect": "Xuanji Sect"},
 		"desc": "The strongest mid-tier sect: jade halls on cloud-wrapped peaks, and elders who smile too much."},
 	"beast_garden": {"name": "Xuanji Beast Garden", "region": "yunmu", "kind": "ground", "pos": Vector2(0.77, 0.3), "qi": 1.0,
 		"services": {"ground": "beast_garden"}, "members": "genius",
@@ -66,9 +71,9 @@ const LOCATIONS := {
 	"hermits_peak": {"name": "Hermit's Peak", "region": "yunmu", "kind": "spot", "pos": Vector2(0.88, 0.32), "qi": 1.2,
 		"services": {},
 		"desc": "A lonely peak with an old pine and a stone chessboard."},
-	# --- Xuezhao Marsh (demonic start)
+	# --- Xuezhao Marsh (Xuesha disciple start)
 	"xuesha_sect": {"name": "Xuesha Sect", "region": "xuezhao", "kind": "sect", "pos": Vector2(0.79, 0.79), "qi": 1.0,
-		"services": {"cave": "demonic", "sect": "Xuesha Sect"},
+		"services": {"sect": "Xuesha Sect"},
 		"desc": "The Blood Fiend Sect: red stone halls over the marsh, and puppets at every door."},
 	"blood_pens": {"name": "Xuesha Blood Pens", "region": "xuezhao", "kind": "ground", "pos": Vector2(0.88, 0.72), "qi": 1.0,
 		"services": {"ground": "blood_pens"}, "members": "demonic",
@@ -89,6 +94,7 @@ const ROADS := [
 	["qingxu_sect", "qinghe_city", 2], ["qinghe_city", "willow_ferry", 2], ["qingxu_sect", "iron_tusk_hills", 3],
 	["qinghe_city", "iron_tusk_hills", 3], ["qingxu_sect", "forest_edge", 6], ["willow_ferry", "forest_edge", 5],
 	["forest_edge", "hunters_camp", 2], ["hunters_camp", "spirit_spring", 3], ["forest_edge", "deep_forest", 4],
+	["qinghe_outskirts", "qinghe_city", 2], ["qinghe_outskirts", "willow_ferry", 4],
 	["willow_ferry", "wanbao_city", 10], ["wanbao_city", "cloudmist_town", 21], ["hunters_camp", "rockfall_ravine", 26],
 	["cloudmist_town", "xuanji_sect", 3], ["cloudmist_town", "rockfall_ravine", 3], ["xuanji_sect", "rockfall_ravine", 2],
 	["xuanji_sect", "beast_garden", 1], ["xuanji_sect", "thundercloud_cliffs", 4], ["thundercloud_cliffs", "hermits_peak", 3],
@@ -126,14 +132,12 @@ const MARKETS := {
 
 const ROOM_QI := 1.2          # Wanbao Quiet Rooms
 const ROOM_RENT := 40         # spirit stones per month
-const START_CAVE_QI := 1.0    # every origin's starting cave (your call: the pace was balanced on it)
+const START_CAVE_QI := 1.0    # every start's own cave (your call: the pace was balanced on it)
 const OPEN_AIR_RISK := 3.0    # seclusion outside a cave: interruptions ×3
 
-static func start_location(origin: String) -> String:
-	for id in LOCATIONS:
-		if String(LOCATIONS[id].services.get("cave", "")) == origin:
-			return id
-	return "qingxu_sect"
+## M1b.2c: the start's location, from Cultivation.STARTS (no more scanning services.cave).
+static func start_location(start: String) -> String:
+	return String((Cultivation.STARTS.get(start, {}) as Dictionary).get("location", "qingxu_sect"))
 
 static func loc(id: String) -> Dictionary:
 	return LOCATIONS.get(id, {})

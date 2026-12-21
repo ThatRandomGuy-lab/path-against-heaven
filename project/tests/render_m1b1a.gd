@@ -13,7 +13,7 @@ func _initialize() -> void:
 	GameSettings.load_once()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4
-	var cv := Cultivator.create("Lin Mo", "male", "genius", Cultivation.roll_root("genius", rng), "fate", "cultivator", "choose", rng)
+	var cv := Cultivator.create("Lin Mo", "male", "xuanji", Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng)
 	var life := Life.start_new(cv, 4, "shot_tmp")
 	life.c.realm = 1
 	life.c.layer = 15

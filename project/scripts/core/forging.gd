@@ -108,7 +108,7 @@ static func _special(l: Life, sp: String) -> String:
 	match sp:
 		"golden_skeleton":
 			if (c.bone as Dictionary).is_empty():
-				c.bone = {"id": "golden_skeleton", "stage": Talents.stage_for_realm(c.realm), "hidden": false}
+				c.bone = {"id": "golden_skeleton", "stage": Talents.stage_for_realm(c.realm)}
 				c._mods_key = ""
 				return " Your bones turn to gold: a Golden Skeleton (it counts as a bone)."
 			c.bone["stage"] = mini(3, int(c.bone.get("stage", 0)) + 1)
@@ -118,7 +118,7 @@ static func _special(l: Life, sp: String) -> String:
 			if String(c.physique.get("id", "")) == "burning_blood":
 				return " " + l.master_curse("Golden blood quenches the burning: the curse is mastered.")
 			if (c.physique as Dictionary).is_empty():
-				c.physique = {"id": "golden_blood", "stage": Talents.stage_for_realm(c.realm), "hidden": false}
+				c.physique = {"id": "golden_blood", "stage": Talents.stage_for_realm(c.realm)}
 				c._mods_key = ""
 				return " Your blood runs gold: Golden Blood (it counts as a physique)."
 			return " Your blood runs gold."
@@ -127,7 +127,7 @@ static func _special(l: Life, sp: String) -> String:
 				return " " + l.master_curse("Forged meridians no longer freeze: the Severed Yin curse is mastered.")
 		"divine_body":
 			if (c.physique as Dictionary).is_empty() or String(c.physique.get("id", "")) == "golden_blood":
-				c.physique = {"id": "divine_body", "stage": Talents.stage_for_realm(c.realm), "hidden": false}
+				c.physique = {"id": "divine_body", "stage": Talents.stage_for_realm(c.realm)}
 				c._mods_key = ""
 				return " Your body is complete: a Forged Divine Body (it becomes your physique)."
 	return ""

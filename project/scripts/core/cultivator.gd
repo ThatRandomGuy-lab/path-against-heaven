@@ -4,12 +4,14 @@ extends RefCounted
 
 var name := "Lin Mo"
 var gender := "male"
-var origin := "mortal"
+var start := "qingxu"            # M1b.2c: qingxu | xuanji | xuesha | wanderer (Cultivation.STARTS)
+var sect := "Qingxu Sect"        # "" for the Wanderer
+var rank := "servant"            # servant | outer | inner | none
 var root := {"elements": {"fire": 50}, "fused": []}   # M1b.2: element -> purity 1..100 (Talents)
 var root_mode := "fate"          # fate (rolled, +5 Fortune) | choice
-var physique := {}               # M1b.2: {"id", "stage", "hidden"} (Talents.PHYSIQUES) or {}
-var bone := {}                   # {"id", "stage", "hidden", "variant"} (Talents.BONES)
-var eye := {}                    # {"id", "stage", "hidden"} (Talents.EYES)
+var physique := {}               # M1b.2: {"id", "stage"} (Talents.PHYSIQUES) or {}
+var bone := {}                   # {"id", "stage", "variant"} (Talents.BONES)
+var eye := {}                    # {"id", "stage"} (Talents.EYES)
 var attrs := {}                  # M1b.2: base attributes (Attributes.LIST); talents and gear add on top
 var karma := 0.0                 # −100..+100 (demonic path, 2b)
 var impurity := 0.0              # 0..100
@@ -23,7 +25,8 @@ var birth_day := 0.0
 var realm := 1                   # 0 mortal, 1 QC, 2 FE, 3 CF, 4 NS
 var layer := 1                   # QC 1..15, later realms 0..3 (Early..Peak)
 var base := 0.0                  # progress in the current layer
-var seed_mult := 1.0             # mortal origin: the black seed's growing multiplier
+var seed_base := 1.0              # M1b.2c: the black seed's base multiplier for your root tier (Cultivation.SEED_BASE)
+var seed_mult := 1.0              # the black seed's growing multiplier: starts at seed_base, grows proportionally
 var art_rate := 1.0              # cultivation manual rate
 var array_bonus := 0.0
 ## Dao heart factor 0.8..1.4 from the Dao Heart attribute (M1b.2; was a stored 0.8..1.2 value).
@@ -150,8 +153,8 @@ func rebuild_chronicle() -> void:
 
 func to_dict() -> Dictionary:
 	var d := {}
-	for k in ["name", "gender", "origin", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
-			"realm", "layer", "base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
+	for k in ["name", "gender", "start", "sect", "rank", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
+			"realm", "layer", "base", "seed_base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
 			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
 			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "chronicle", "stats"]:
 		d[k] = get(k)
@@ -176,25 +179,41 @@ static func from_dict(d: Dictionary) -> Cultivator:
 			c.equipped[slot] = ""
 	c.equipped.erase("accessory")
 	c.spirit_stones = int(c.spirit_stones)
+	c.seed_base = float(c.seed_base)
+	c.seed_mult = float(c.seed_mult)
 	return c
+
+## Legacy names from the removed origins, mapped to the equivalent start. Only kept because two files that are
+## read-only in M1b.2c 1.5 (combat_world.gd's NPC rolls, test_auto_dodge.gd) still pass them; remove with them.
+static func _norm_start(p_start: String) -> String:
+	if Cultivation.STARTS.has(p_start):
+		return p_start
+	return String({"mortal": "qingxu", "genius": "xuanji", "demonic": "xuesha"}.get(p_start, "qingxu"))
 
 ## A new life from the creation screen.
 ## talents: optional {"physique", "bone", "eye", "attrs"} from the creation screen; anything missing is rolled.
-static func create(p_name: String, p_gender: String, p_origin: String, p_root: Dictionary, p_mode: String,
+static func create(p_name: String, p_gender: String, p_start: String, p_root: Dictionary, p_mode: String,
 		p_difficulty: String, p_death_mode: String, rng: RandomNumberGenerator, talents := {}) -> Cultivator:
 	var c := Cultivator.new()
+	var st := _norm_start(p_start)
+	var sd: Dictionary = Cultivation.STARTS[st]
 	c.name = p_name
 	c.gender = p_gender
-	c.origin = p_origin
+	c.start = st
+	c.sect = String(sd.sect)
+	c.rank = String(sd.rank)
 	c.root = p_root
 	c.root_mode = p_mode
-	var rolled := Talents.roll_set(p_origin, rng)
+	c.seed_base = Cultivation.seed_base_for(p_root)
+	c.seed_mult = c.seed_base
+	var rolled: Dictionary = Talents.roll_set(rng)
 	for k in ["physique", "bone", "eye"]:
-		var t: Dictionary = (talents[k] as Dictionary).duplicate() if talents.has(k) else rolled[k]
+		var t: Dictionary = (talents[k] as Dictionary).duplicate() if talents.has(k) else (rolled[k] as Dictionary).duplicate()
+		t.erase("hidden")   # M1b.2c: talents are always shown
 		c.set(k, t)
 	if String(c.bone.get("id", "")) == "supreme_bone" and not c.bone.has("variant"):
 		c.bone["variant"] = ["palm", "light", "seal"][rng.randi_range(0, 2)]
-	c.attrs = (talents["attrs"] as Dictionary).duplicate() if talents.has("attrs") else Attributes.roll(p_origin, rng)
+	c.attrs = (talents["attrs"] as Dictionary).duplicate() if talents.has("attrs") else Attributes.roll(rng)
 	if p_mode == "fate":
 		c.attrs["fortune"] = float(c.attrs.get("fortune", Attributes.AVG)) + 5.0   # a Fate root: Heaven's dice favour you
 	c.difficulty = p_difficulty
@@ -202,21 +221,20 @@ static func create(p_name: String, p_gender: String, p_origin: String, p_root: D
 	var start_age := rng.randf_range(15.0, 16.9)
 	c.day = 0.0
 	c.birth_day = -start_age * Cultivation.DAYS_PER_YEAR
-	var o: Dictionary = Cultivation.ORIGINS[p_origin]
-	c.spirit_stones = int(o.stones)
+	c.spirit_stones = int(sd.stones)
 	c.items = {"qi_gathering": 2}
 	c.combat_items = {"pill_vitality": 3, "pill_qi": 2, "tal_edge": 1}
 	c.form = "sword"
 	var art := {"form": "sword", "grade": "mortal", "affixes": [], "mastery": 5}
 	art["name"] = Arts.manual_name("sword", "mortal", c.element())
 	c.manuals = [art]
-	if p_origin == "demonic":
-		c.flags["sutra_blood"] = true   # the Blood Devouring Sutra (+40% battle insight; devour/sacrifice in 2b)
-	c.location = WorldMap.start_location(p_origin)
+	for f in (sd.get("kit", {}) as Dictionary):   # the Xuesha start begins knowing the Blood Devouring Sutra
+		c.flags[f] = bool(sd.kit[f])
+	c.location = WorldMap.start_location(st)
 	c.caves = {c.location: {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
-	c.add_log("Born %d years before the story begins. %s, %s." % [roundi(start_age), o.name, o.start], true)
+	c.add_log("Born %d years before the story begins. %s." % [roundi(start_age), String(sd.name)], true)
 	c.add_log("Spiritual root: %s." % Talents.root_name(p_root))
 	for pair in c.talent_slots():
 		if not (pair[1] as Dictionary).is_empty():
-			c.add_log("%s: %s." % [Talents.KIND_NAME[pair[0]], Talents.label(pair[0], pair[1])], not pair[1].get("hidden", false))
+			c.add_log("%s: %s." % [Talents.KIND_NAME[pair[0]], Talents.label(pair[0], pair[1])], true)
 	return c

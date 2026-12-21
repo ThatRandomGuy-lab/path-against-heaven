@@ -6,7 +6,7 @@ func _initialize() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	for g in CombatWorld.GROUNDS:
-		var cv := Cultivator.create("Lin Mo", "male", "genius", Cultivation.roll_root("genius", rng), "fate", "cultivator", "choose", rng)
+		var cv := Cultivator.create("Lin Mo", "male", "xuanji", Cultivation.roll_root(rng), "fate", "cultivator", "choose", rng)
 		var band: Array = CombatWorld.GROUNDS[g].band
 		var lay := int(band[1])
 		cv.realm = 1 if lay <= 15 else 2
