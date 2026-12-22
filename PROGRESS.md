@@ -23,6 +23,8 @@
 
 - 2026-12-19: Combat v2 approved; docs 01/06/08/09 annotated; M0b started.
 
+- 2026-12-22: r2 playtest: 7 notes → **M1b.3 Living Sects** (`DESIGN/19`). Origins removed; home picked on the map; sect rank from the root, a strong test raises it one; the root can be hidden (skill check, consequences); joining stays possible later; tasks are real trips; allowance collected monthly; ~4 deep NPCs per sect; text 40% bigger; polish before new content.
+
 ## M0b status
 | Task | Status |
 |---|---|
