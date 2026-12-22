@@ -387,6 +387,7 @@ func _two_hands(dt: float) -> void:
 			copy.texture = src.texture
 			copy.offset = src.offset
 			copy.modulate = src.modulate
+			copy.material = src.material
 			copy.transform = (_in_rig(bones["hand_front"]) * _weapon.transform).affine_inverse() * _in_rig(bones[pair[1]])
 
 # ------------------------------------------------------------------ swing trail + snapshots
@@ -639,6 +640,15 @@ func set_body_alpha(a: float) -> void:
 			if c is Sprite2D:
 				c.visible = a > 0.01
 				c.self_modulate.a = a
+
+## Robe and hair colours of the key-coloured figures (Looks): one shared material for the clothes, one with the hair.
+func apply_look(look: Dictionary) -> void:
+	var cloth := Looks.material(look.robe)
+	var hair := Looks.material(look.robe, look.hair)
+	for b in bones:
+		for ch in bones[b].get_children():
+			if ch is Sprite2D and ch != _weapon_spr and ch != _weapon_tail:
+				ch.material = hair if b in ["head", "hair_back"] else cloth
 
 func flash(amount: float) -> void:
 	# hit flash: push colours towards white

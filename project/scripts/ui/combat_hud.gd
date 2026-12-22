@@ -107,6 +107,10 @@ func _bar(r: Rect2, frac: float, col: Color, right := false, shield_frac := 0.0,
 	if label != "":
 		_text(r.position + Vector2(0, r.size.y - 3), label, int(clampf(r.size.y - 4, 10, 15)), TEXT, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 
+func _hero_face() -> Texture2D:
+	var look: Dictionary = (world.life_opts.get("hero_stats", {}) as Dictionary).get("look", {})
+	return Looks.face(look.get("portrait", Looks.DIR + "hero_m_adult.jpg"), look.get("robe", Looks.ROBES.none))
+
 ## Round portrait: a texture clipped to a circle, or a seal with a glyph.
 func _portrait(c: Vector2, rad: float, t: Texture2D, glyph: String, ring := GOLD) -> void:
 	draw_circle(c, rad + 4, Color(0.02, 0.02, 0.02, 0.9))
@@ -115,8 +119,8 @@ func _portrait(c: Vector2, rad: float, t: Texture2D, glyph: String, ring := GOLD
 		var uvs := PackedVector2Array()
 		var ts := t.get_size()
 		# the face sits in the upper middle of a portrait image
-		var side := minf(ts.x, ts.y * 0.62)
-		var uc := Vector2(0.5, 0.33)
+		var side := minf(ts.x, ts.y)   # a square face (Looks.face) fills the circle
+		var uc := Vector2(0.5, 0.5 if is_equal_approx(ts.x, ts.y) else 0.33)
 		for i in 40:
 			var a := TAU * i / 40.0
 			var d := Vector2(cos(a), sin(a))
@@ -159,7 +163,7 @@ func _statuses(pos: Vector2, a: Actor, right := false) -> void:
 # ---------------------------------------------------------------- frames
 func _player_frame(p: Actor) -> void:
 	_panel(Rect2(14, 14, 520, 128), 14)
-	_portrait(Vector2(76, 78), 50, _tex(Ui.hero_portrait(String((world.life_opts.get("hero_stats", {}) as Dictionary).get("gender", "male")))), "我")
+	_portrait(Vector2(76, 78), 50, _hero_face(), "我")
 	var rn := _short_realm(p.realm_name)
 	var bw := _font().get_string_size(rn, HORIZONTAL_ALIGNMENT_LEFT, -1, scaled(14)).x + 16
 	# a long name gets a smaller font, so the realm badge stays inside the frame

@@ -148,7 +148,9 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 	hero.hero = true
 	hero.position = pos
 	entities.add_child(hero)
-	hero.setup(self, "m_v2", 0.17, 0)
+	var look: Dictionary = (opts.get("hero_stats", {}) as Dictionary).get("look", {"rig": "m_c1", "robe": Looks.ROBES.none, "hair": Looks.HAIR})
+	hero.setup(self, look.rig, 0.17, 0)
+	hero.set_look(look)
 	hero.radius = 26.0
 	hero.max_hp = 420.0; hero.hp = 420.0
 	var fe: bool = opts.get("realm", "fe") == "fe"
@@ -200,7 +202,6 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 		if mans.size() > 0:
 			hero.manuals = mans.duplicate(true)
 	hero.rebuild_basic()
-	hero.use_frames("hero_sword", "sword")   # M0g painted-frame demo (sword form only)
 	actors.append(hero)
 	party.append(hero)
 	var b := Brain2D.new(hero, "player", "balanced", rng.randi())
@@ -216,13 +217,14 @@ func _add_companions(n: int) -> void:
 		a.fname = d.name
 		a.position = clamp_to_walkable(hero.position + Vector2(-90 - 60 * i, 80 * (i - 1)), 26.0)
 		entities.add_child(a)
-		a.setup(self, "m_v2", 0.16, 0)
+		var look := Looks.foe(["hunter", "caster", "rogue"][i % 3], "", i)
+		a.setup(self, look.rig, 0.16, 0)
+		a.set_look(look)
 		a.radius = 26.0
 		a.max_hp = 320.0; a.hp = 320.0
 		a.realm_tier = hero.realm_tier
 		a.realm_name = hero.realm_name
 		a.element = d.element
-		a.rig.tint = d.tint
 		var art := {"form": d.form, "grade": "spirit", "affixes": [], "mastery": 5}
 		a.loadouts = [{"basic": art, "techs": d.techs, "divine": "", "mystic": "", "move": "cloud_step", "auto": {}}]
 		a.rebuild_basic()
@@ -245,7 +247,10 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	a.element = String(d.get("element", BEAST_ELEMENT.get(String(d.rig), "none")))   # M1b.2b: elements for resistance
 	a.position = pos
 	entities.add_child(a)
-	a.setup(self, d.rig, d.scale, 1)
+	var enc_names: Dictionary = (ENCOUNTERS.get(String(life_opts.get("encounter", "")), {}) as Dictionary).get("names", {})
+	var look := Looks.foe(type, String(enc_names.get(type, d.name)), actors.size())
+	a.setup(self, look.get("rig", d.rig), d.scale, 1)
+	a.set_look(look)
 	a.home = pos
 	a.kind = d.kind
 	a.radius = d.radius
@@ -265,7 +270,7 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	a.enemy_techs = d.techs.duplicate()
 	a.set_meta("type", type)
 	a.set_meta("pack", pack)
-	if d.has("tint"):
+	if d.has("tint") and look.is_empty():
 		a.rig.tint = d.tint
 	if d.has("form"):
 		a.element = d.element
@@ -494,7 +499,7 @@ func _build_tribulation(opts: Dictionary) -> void:
 	heaven.visible = false
 	heaven.position = arena_center + Vector2(0, -2000)
 	entities.add_child(heaven)
-	heaven.setup(self, "m_v2", 0.01, 1)
+	heaven.setup(self, "m_c1", 0.01, 1)
 	heaven.power = float(opts.get("trib_power", 1.0))
 	trib_phase = 0
 	trib_t = 0.0
@@ -537,7 +542,8 @@ func _spawn_shadow() -> void:
 	a.realm_tier = hero.realm_tier
 	a.position = arena_center + Vector2(380, 0)
 	entities.add_child(a)
-	a.setup(self, "m_v2", 0.17, 1)
+	a.setup(self, hero.look.rig, 0.17, 1)
+	a.set_look(hero.look)
 	a.kind = "human"
 	a.radius = hero.radius
 	a.max_hp = hero.max_hp * float(life_opts.get("shadow_hp", 1.0)); a.hp = a.max_hp
@@ -1140,13 +1146,13 @@ func _check_situational() -> void:
 	a.fname = "Han Ze (old friend)"
 	a.position = clamp_to_walkable(hero.position + Vector2(-520, 120), 26.0)
 	entities.add_child(a)
-	a.setup(self, "m_v2", 0.16, 0)
+	a.setup(self, "m_c1", 0.16, 0)
+	a.set_look({"rig": "m_c1", "robe": [0.33, 0.6, 0.95], "hair": Color(0.32, 0.24, 0.18)})
 	a.radius = 26.0
 	a.max_hp = 360.0; a.hp = 360.0
 	a.realm_tier = hero.realm_tier
 	a.realm_name = hero.realm_name
 	a.element = "wind"
-	a.rig.tint = Color(0.85, 1.05, 0.95)
 	a.loadouts = [{"basic": {"form": "saber", "grade": "earth", "affixes": [], "mastery": 5}, "techs": ["fan", "qi_barrier", "sword_wall"], "divine": "", "mystic": "", "move": "cloud_step", "auto": {}}]
 	a.rebuild_basic()
 	actors.append(a)

@@ -86,10 +86,6 @@ static func set_display_mode(i: int) -> void:
 static func minimize() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MINIMIZED)
 
-## M1b.2b: the hero's painted portrait by gender.
-static func hero_portrait(gender: String) -> String:
-	return "res://art/ui/portrait_hero_f.png" if gender == "female" else "res://art/ui/portrait_hero.png"
-
 ## M1b.1b: the painted icon for an item, quick item, gear piece or material id (null if none).
 static func item_icon(id: String) -> Texture2D:
 	var alias := {"Coarse Beast Hide": "mat_pelt", "Beast Bone": "mat_tusk", "pill_vitality": "vitality_pill", "Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide",

@@ -249,7 +249,7 @@ func _build_identity(pv: VBoxContainer) -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		grow.add_child(b)
 		gender_btns[g] = b
-	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. (Portrait art comes in a later art pass.)", 19, 900))
+	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. Your portrait changes when you come of age at 18, and your robe follows your sect and rank.", 19, 900))
 
 ## One labelled name box; typing in it makes the name yours (the gender no longer changes it).
 func _name_box(row: HBoxContainer, title: String, text: String) -> LineEdit:
@@ -712,9 +712,8 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	# page 1
 	for g in gender_btns:
 		gender_btns[g].button_pressed = g == gender
-	var pp := Ui.hero_portrait(gender)
-	if portrait and ResourceLoader.exists(pp) and (portrait.texture == null or portrait.texture.resource_path != pp):
-		portrait.texture = load(pp)
+	if portrait:
+		Looks.set_portrait(portrait, Looks.portrait(gender, 16.0), Looks.robe("", "none"))
 	# page 3
 	for m in mode_btns:
 		mode_btns[m].button_pressed = m == root_mode

@@ -209,6 +209,13 @@ func setup(p_world, rig_name: String, rig_scale: float, p_team: int) -> void:
 		add_child(arc)
 	home = position
 
+var look := {}   # Looks: figure, robe and hair colours ({} for beasts)
+
+func set_look(p_look: Dictionary) -> void:
+	look = p_look
+	if not look.is_empty():
+		rig.apply_look(look)
+
 func set_sword_count(n: int) -> void:
 	swords.clear()
 	for i in n:

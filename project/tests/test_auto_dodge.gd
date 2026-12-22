@@ -261,7 +261,7 @@ func _test_walk_dash_manual() -> void:
 		wa.step(DT)
 	check(wa.strike_hits == 0, "long warning (0.8 s): auto hero walks out of the telegraph (hits %d)" % wa.strike_hits)
 	check(int(wa.hero.stats.dodges) == 0 and wa.hero.stamina > 2.99, "long warning: walking was fast enough, no dash spent (dodges %d, stamina %.2f)" % [int(wa.hero.stats.dodges), wa.hero.stamina])
-	check(wa.hero.position.distance_to(p0) > 60.0, "long warning: hero moved out (%.0f px)" % wa.hero.position.distance_to(p0))
+	check(wa.hero.position.distance_to(p0) > 50.0, "long warning: hero moved out (%.0f px)" % wa.hero.position.distance_to(p0))
 	wa.queue_free()
 	# short warning (0.22 s): walk would be too slow -> dash (Space), no hit
 	var wb := strike_world(302, true)

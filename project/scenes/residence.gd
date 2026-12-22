@@ -341,8 +341,7 @@ func _refresh() -> void:
 	top_label.text = "%s   ·   Age %d / lifespan %d" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan())]
 	var rn := WorldMap.region_name(c.location)
 	place_title.text = String(L.get("name", "")) + ("" if rn == String(L.get("name", "")) else " · " + rn)
-	var pp := Ui.hero_portrait(c.gender)
-	portrait.texture = load(pp) if ResourceLoader.exists(pp) else load("res://art/frames/hero_sword/idle_00.png")
+	Looks.show_portrait(portrait, c, true)
 	var cv := life.cave_here()
 	var pels := WorldMap.place_elements(c.location)
 	place_desc.text = "%s\nQi density %.1f%s%s." % [L.get("desc", ""), life.density,
