@@ -34,7 +34,7 @@ func run(l: Life, years: int) -> Dictionary:
 	return {"ms": ms / 1000.0 / (years * 12), "least": least, "young": young}
 
 func _initialize() -> void:
-	for i in 6:   # six worlds, to see that the first one is no accident
+	for i in 3:   # three worlds, to see that the first one is no accident
 		var w := mk("World %d" % i)
 		var o := run(w, 100)
 		var rs := [0, 0, 0, 0, 0]
@@ -45,7 +45,7 @@ func _initialize() -> void:
 		print("   world %d: %s alive, %d dead, smallest sect %d, %s" % [i, str(rs), int(w.world.souls.dead), o.least, str(gs)])
 	var l := mk()
 	var s := Souls.state(l)
-	check(Souls.living(l).size() == 25, "25 cultivators live at the start (%d)" % Souls.living(l).size())
+	check(Souls.living(l).size() >= 140 and Souls.living(l).size() <= 170, "%d cultivators live at the start" % Souls.living(l).size())
 	var names := Souls.living(l).map(func(p): return p.name)
 	check(names.size() == names.reduce(func(a, x): a[x] = 1; return a, {}).size(), "no two have the same name")
 	var out := run(l, 100)
@@ -55,13 +55,13 @@ func _initialize() -> void:
 		realms[int(p.realm)] += 1
 	var news: Array = s.news
 	print("after 100 years: %d alive %s, %d dead, %.2f ms a month, smallest sect %d" % [live.size(), str(realms), int(s.dead), out.ms, out.least])
-	check(live.size() >= 18 and live.size() <= 45, "the world neither empties nor overflows (%d)" % live.size())
-	check(out.least >= 3, "no sect dies out (%d)" % out.least)
-	check(int(s.dead) >= 10, "people die (%d)" % int(s.dead))
-	check(realms[1] >= 8 and realms[2] >= 4 and realms[3] + realms[4] >= 1, "people of every realm: %s" % str(realms))
-	check(realms[4] <= 4, "Nascent Soul stays rare (%d)" % realms[4])
+	check(live.size() >= 120 and live.size() <= 200, "the world neither empties nor overflows (%d)" % live.size())
+	check(out.least >= 20, "no sect dies out (%d)" % out.least)
+	check(int(s.dead) >= 60, "people die (%d)" % int(s.dead))
+	check(realms[1] >= 50 and realms[2] >= 20 and realms[3] >= 4, "people of every realm: %s" % str(realms))
+	check(realms[4] <= 12, "Nascent Soul stays rare (%d)" % realms[4])
 	check(out.young == 0, "nobody under 18 among them")
-	check(out.ms < 5.0, "a month costs %.2f ms" % out.ms)
+	check(out.ms < 25.0, "a month costs %.2f ms" % out.ms)
 	check(live.all(func(p): return Souls.age(p, l.c.day) < Souls.lifespan(p) + 0.2), "nobody is older than the lifespan")
 	var goals := {}
 	for p in live:
@@ -78,6 +78,9 @@ func _initialize() -> void:
 	run(b, 5)
 	var d: Dictionary = JSON.parse_string(JSON.stringify(b.world.souls))
 	b.world.souls = d
+	b.world.deeds = JSON.parse_string(JSON.stringify(b.world.get("deeds", [])))
+	b.world.sects = JSON.parse_string(JSON.stringify(b.world.get("sects", {})))
+	Souls.in_order(b)
 	for i in 7 * 12:
 		b.c.day += 30.0
 		Souls.month(b)

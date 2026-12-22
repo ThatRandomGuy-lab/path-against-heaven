@@ -196,6 +196,7 @@ def cut(name, d):
             r = r[::-1] if side in ("right", "bottom") else r
             al = al * (r[None, :] if side in ("left", "right") else r[:, None])
         if how not in ("black", "band", "key"):
+            al = np.where(al < 0.12, 0, al)
             a = clean_edges(a, al, bg)
     if "grade" in d:
         g = d["grade"]

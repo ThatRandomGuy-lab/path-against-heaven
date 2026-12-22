@@ -9,17 +9,18 @@ extends RefCounted
 ## Every soul has its own dice (life, id, month), so that a life tells the same story again after loading.
 
 const SECTS := {"Qingxu Sect": "qingxu_sect", "Xuanji Sect": "xuanji_sect", "Xuesha Sect": "xuesha_sect"}
-const START := [["servant", 1, 3, 18, 22], ["outer", 1, 8, 20, 32], ["outer", 1, 11, 25, 48], ["inner", 2, 0, 42, 90], ["inner", 2, 2, 80, 150], ["elder", 3, 0, 140, 290]]
-const WANDER := [[1, 5, 19, 30], [1, 9, 24, 45], [1, 13, 35, 70], [2, 0, 45, 90], [2, 1, 60, 130], [2, 3, 100, 190], [3, 1, 180, 380]]
-const SECT_MIN := 6
-const SECT_MAX := 10
-const WANDER_MIN := 6
+## [how many, realm, lowest layer, highest layer, youngest, oldest] (L4e: about 160 cultivators)
+const START := [[11, 1, 1, 4, 18, 24], [10, 1, 5, 9, 19, 34], [6, 1, 10, 14, 26, 60], [5, 2, 0, 1, 42, 110], [3, 2, 2, 3, 80, 180], [3, 3, 0, 2, 140, 330]]
+const WANDER := [[9, 1, 2, 7, 19, 40], [9, 1, 8, 14, 26, 70], [7, 2, 0, 1, 45, 130], [4, 2, 2, 3, 90, 200], [3, 3, 0, 2, 160, 400]]
+const SECT_MIN := 34
+const SECT_MAX := 42
+const WANDER_MIN := 30
 const LAYER_MONTHS := [0, 5, 8, 12, 17, 24]
 const STAGE_MONTHS := [0, 50, 80, 125, 200, 320]
 const REALM_SLOW := {2: 1.0, 3: 3.2, 4: 8.0}
 const PILL := {1: 300, 2: 1500, 3: 6000}
-const GREAT := {1: 0.24, 2: 0.13, 3: 0.08}
-const GREAT_DEATH := {1: 0.16, 2: 0.22, 3: 0.28}
+const GREAT := {1: 0.17, 2: 0.11, 3: 0.08}
+const GREAT_DEATH := {1: 0.2, 2: 0.22, 3: 0.28}
 const ROOTS := [1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5]
 const NEWS_KEPT := 240
 const MONTH := 30.0
@@ -43,17 +44,26 @@ static func get_soul(l: Life, id: String) -> Dictionary:
 	return (state(l).list as Dictionary).get(id, {})
 
 static func living(l: Life) -> Array:
-	var out := (state(l).list as Dictionary).values().filter(func(p): return not p.has("died"))
-	out.sort_custom(func(a, b): return int(String(a.id).substr(1)) < int(String(b.id).substr(1)))   # the same order after loading
-	return out
+	return (state(l).list as Dictionary).values().filter(func(p): return not p.has("died"))
+
+## A loaded save may have its keys in another order: put everybody back in the order of their birth into the story.
+static func in_order(l: Life) -> void:
+	if not l.world.has("souls"):
+		return
+	var old: Dictionary = l.world.souls.list
+	var ids := old.keys()
+	ids.sort_custom(func(a, b): return int(String(a).substr(1)) < int(String(b).substr(1)))
+	var all := {}
+	for id in ids:
+		all[id] = old[id]
+	l.world.souls.list = all
 
 static func _first(l: Life) -> void:
-	for sect in SECTS:
-		for i in START.size():
-			var row: Array = START[i]
-			_add(l, "first|%s|%d" % [sect, i], sect, row[1], row[2], row[3], row[4], l.c.day)
-	for i in WANDER.size():
-		_add(l, "first|w|%d" % i, "", WANDER[i][0], WANDER[i][1], WANDER[i][2], WANDER[i][3], l.c.day)
+	for sect in SECTS.keys() + [""]:
+		for row in (START if sect != "" else WANDER):
+			for i in int(row[0]):
+				var salt := "first|%s|%s|%d" % [sect, str(row), i]
+				_add(l, salt, sect, row[1], dice(l, "layer" + salt).randi_range(row[2], row[3]), row[4], row[5], l.c.day)
 
 static func _add(l: Life, salt: String, sect: String, realm: int, layer: int, from: float, to: float, day: float) -> Dictionary:
 	var s: Dictionary = l.world.souls
@@ -118,9 +128,18 @@ static func title(p: Dictionary) -> String:
 static func where(l: Life, loc: String) -> Array:
 	return living(l).filter(func(p): return p.loc == loc)
 
-## Who can be met here today: not those behind a closed door.
+## Who can be met here today: not those behind a closed door. In a full sect only some cross your way, those you know first.
+const SEEN := 12
 static func here(l: Life) -> Array:
-	return where(l, l.c.location).filter(func(p): return not hidden(l, p))
+	var out := where(l, l.c.location).filter(func(p): return not hidden(l, p))
+	if out.size() <= SEEN:
+		return out
+	var d := floori(l.c.day / 3.0)
+	out.sort_custom(func(a, b): return _near_you(a, d) > _near_you(b, d))
+	return out.slice(0, SEEN)
+
+static func _near_you(p: Dictionary, d: int) -> float:
+	return (1.5 if float(p.met) >= 0.0 else 0.0) + (absi(hash("%s|%d" % [p.id, d])) % 1000) / 1000.0
 
 static func hidden(l: Life, p: Dictionary) -> bool:
 	if String(p.goal.id) in ["break", "live"]:
@@ -142,14 +161,14 @@ static func month(l: Life) -> void:
 	_town(l, day)
 	if float(l.world.get("shut", 0.0)) <= 0.0:   # you hear of great things at once, unless you sit behind a closed door
 		for n in s.news:
-			if float(n[0]) == snappedf(day, 0.1) and float(n[1]) >= 45.0:
+			if float(n[0]) == snappedf(day, 0.1) and float(n[1]) >= 62.0:
 				l.news.append(String(n[2]))
 	while (s.news as Array).size() > NEWS_KEPT:
 		s.news.pop_front()
 	var ids: Array = (s.list as Dictionary).keys()
 	for id in ids:   # the long dead are forgotten, unless you knew them
 		var q: Dictionary = s.list[id]
-		if q.has("died") and float(q.met) < 0.0 and day - float(q.died) > 20.0 * Cultivation.DAYS_PER_YEAR:
+		if q.has("died") and float(q.met) < 0.0 and day - float(q.died) > 5.0 * Cultivation.DAYS_PER_YEAR:
 			s.list.erase(id)
 
 ## Who shares a place gets to know each other, for better or worse: up to two meetings at each place in a month.
@@ -161,7 +180,7 @@ static func _meetings(l: Life, day: float, r: RandomNumberGenerator) -> void:
 		at[p.loc].append(p)
 	for loc in at:
 		var there: Array = at[loc]
-		for i in 2:
+		for i in maxi(2, there.size() / 9):
 			if there.size() < 2 or r.randf() > 0.4:
 				continue
 			var a: Dictionary = there[r.randi() % there.size()]
@@ -389,7 +408,10 @@ static func _befriend(l: Life, p: Dictionary, day: float, r: RandomNumberGenerat
 	if near.is_empty():
 		return
 	var q: Dictionary = near[r.randi() % near.size()]
-	if r.randf() < 0.4:
+	var dear := near.filter(func(x): return int(p.bonds.get(x.id, 0)) > 0)   # one goes back to those one likes
+	if not dear.is_empty() and r.randf() < 0.75:
+		q = dear.reduce(func(a, b): return a if int(p.bonds[a.id]) >= int(p.bonds[b.id]) else b)
+	elif r.randf() < 0.4:
 		Bonds.meet(l, p, q, day, r)
 		return
 	var fit := 0.0
@@ -400,6 +422,8 @@ static func _befriend(l: Life, p: Dictionary, day: float, r: RandomNumberGenerat
 		var old := int(pair[0].bonds.get(pair[1].id, 0))
 		pair[0].bonds[pair[1].id] = clampi(old + n, -100, 100)
 		if old < 50 and old + n >= 50:
+			Bonds.ready(pair[0])
+			pair[0].ties[pair[1].id] = "friend"
 			_note(pair[0], day, "became a close friend of %s" % pair[1].name)
 
 static func _die(l: Life, p: Dictionary, day: float, how: String) -> void:
@@ -421,7 +445,7 @@ static func _newcomers(l: Life, day: float, r: RandomNumberGenerator) -> void:
 		for sect in SECTS:
 			var n := living(l).filter(func(p): return p.sect == sect).size()
 			var rich := Sects.mood(l, sect)
-			var want := clampi(SECT_MIN - n, 0, 3) + (1 if n < SECT_MAX + (4 if rich == "rich" else 0) and r.randf() < {"rich": 0.6, "poor": 0.0, "steady": 0.3}[rich] else 0)
+			var want := clampi(SECT_MIN - n, 0, 5) + (r.randi_range(1, 2) if n < SECT_MAX + (8 if rich == "rich" else 0) and r.randf() < {"rich": 0.7, "poor": 0.0, "steady": 0.4}[rich] else 0)
 			var names := []
 			for i in want:
 				var q := _add(l, "in|%d|%s|%d" % [m, sect, i], sect, 1, r.randi_range(1, 4), 18.0, 21.9, day)
@@ -429,7 +453,7 @@ static func _newcomers(l: Life, day: float, r: RandomNumberGenerator) -> void:
 				names.append(q.name)
 			if not names.is_empty():
 				_push(l, day, 9.0 * (1.6 if sect == l.c.sect else 0.6), "The %s has taken in new disciples: %s." % [sect, ", ".join(names)], "")
-	if living(l).filter(func(p): return p.sect == "").size() < WANDER_MIN and r.randf() < 0.25:
+	if living(l).filter(func(p): return p.sect == "").size() < WANDER_MIN and r.randf() < 0.45:
 		var q := _add(l, "w|%d" % m, "", 1, r.randi_range(3, 11), 19.0, 45.0, day)
 		_note(q, day, "came to %s from far away" % WorldMap.loc(q.home).get("name", "this land"))
 

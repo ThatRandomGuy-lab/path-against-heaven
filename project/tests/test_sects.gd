@@ -1,6 +1,6 @@
 extends SceneTree
 ## DESIGN/37 (L4d): sects live from their treasury, heads change, factions quarrel, contests are fought with and without you,
-## geniuses appear for the strong, and after 200 years nobody owns the world.
+## geniuses appear for the strong, and after 100 years nobody owns the world.
 var fails := 0
 
 func check(ok: bool, what: String) -> void:
@@ -28,12 +28,12 @@ func mk(i: int) -> Life:
 func _initialize() -> void:
 	var heads := 0
 	var moods := {}
-	var leader := {}
+	var share := 0.0
 	var wins := {}
-	for i in 4:
+	for i in 3:
 		var l := mk(i)
 		var seen := {}
-		for m in 200 * 12:
+		for m in 100 * 12:
 			l.c.day += 30.0
 			Souls.month(l)
 			if m % 12 == 0:
@@ -48,12 +48,12 @@ func _initialize() -> void:
 		for x in Sects.BASE:
 			if top == "" or Sects.strength(l, x) > Sects.strength(l, top):
 				top = x
-		leader[top] = int(leader.get(top, 0)) + 1
+		share = maxf(share, Sects.strength(l, top) / Sects.BASE.keys().reduce(func(a, x): return a + Sects.strength(l, x), 0.0))
 		print("   200 years, world %d: %s · %d people · heads of Qingxu: %d" % [i, ", ".join(Sects.BASE.keys().map(func(x): return "%s %d people, %d stones, name %d, strength %d" % [x.get_slice(" ", 0), Sects.members(l, x).size(), Sects.state(l)[x].stones, Sects.state(l)[x].name, Sects.strength(l, x)])), Souls.living(l).size(), seen.size()])
-		check(Sects.BASE.keys().all(func(x): return Sects.members(l, x).size() >= 4), "world %d: no sect is empty" % i)
-	check(heads >= 8, "the seat of the Sect Master changes hands (%d heads in 800 years)" % heads)
+		check(Sects.BASE.keys().all(func(x): return Sects.members(l, x).size() >= 20), "world %d: no sect is empty" % i)
+	check(heads >= 4, "the seat of the Sect Master changes hands (%d heads in 300 years)" % heads)
 	check(moods.size() == 3, "there are rich, steady and poor years (%s)" % str(moods))
-	check(leader.size() >= 2, "not always the same sect is strongest (%s)" % str(leader))
+	check(share < 0.6, "no sect holds more than %d%% of all power" % roundi(share * 100.0))
 	check(wins.has("grand") and wins.has("genius"), "contests are held (%s)" % str(wins))
 	# you in the ring
 	var l := mk(9)

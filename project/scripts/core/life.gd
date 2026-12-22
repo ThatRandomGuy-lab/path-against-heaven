@@ -70,6 +70,7 @@ static func from_dict(d: Dictionary, p_slot: String) -> Life:
 	if l.c.caves.is_empty():
 		l.c.caves = {WorldMap.start_location(l.c.start): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	Story.adopt(l)   # DESIGN/32
+	Souls.in_order(l)
 	return l
 
 ## Heaven-Defier keeps one ironman save written on every autosave; others autosave to their slot.

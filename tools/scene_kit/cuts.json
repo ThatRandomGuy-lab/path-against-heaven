@@ -1298,6 +1298,26 @@
      1216
     ]
    ]
+  ],
+  "more": [
+   [
+    [
+     190,
+     880
+    ],
+    [
+     690,
+     880
+    ],
+    [
+     700,
+     975
+    ],
+    [
+     180,
+     975
+    ]
+   ]
   ]
  },
  "obj_cage": {
@@ -3868,8 +3888,8 @@
  "obj_tree_bare": {
   "src": "art/raw/batch15e_scenekit/SK5-obj_tree_bare_1.jpg",
   "how": "flood",
-  "tol": 60,
-  "holes": 12,
+  "tol": 70,
+  "holes": 4,
   "eat": 0
  },
  "obj_tree_pine": {

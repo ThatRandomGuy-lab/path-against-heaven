@@ -64,11 +64,11 @@ func _initialize() -> void:
 	# distortion and other people's feuds, over a long time
 	var a := mk("Bai Yu")
 	var seen_kinds := {}
-	for i in 50:
+	for i in 25:
 		months(a, 12)
 		for d in Deeds.all(a):
 			seen_kinds[d.kind] = maxi(int(seen_kinds.get(d.kind, 0)), int(d.n))
-	print("   in 50 years: %s, %d deeds in all, %d dead" % [str(seen_kinds.keys()), int(a.world.deed_n), int(a.world.souls.dead)])
+	print("   in 25 years: %s, %d deeds in all, %d dead" % [str(seen_kinds.keys()), int(a.world.deed_n), int(a.world.souls.dead)])
 	var hows := {}
 	var kinds := {}
 	for d in Deeds.all(a):

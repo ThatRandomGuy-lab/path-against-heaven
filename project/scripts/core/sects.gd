@@ -3,11 +3,11 @@ extends RefCounted
 ## DESIGN/37 (L4d): the three sects as living houses (treasury, name, head, two factions), and the Heavenly Dao that keeps
 ## the balance. State: life.world.sects = {sect: {stones, name: prestige, head: id, way: "old"|"new", quarrel: day until}}.
 
-const BASE := {"Qingxu Sect": 150.0, "Xuanji Sect": 235.0, "Xuesha Sect": 190.0}
-const UPKEEP := 40.0
+const BASE := {"Qingxu Sect": 330.0, "Xuanji Sect": 470.0, "Xuesha Sect": 400.0}
+const UPKEEP := 60.0
 const PAY := {"servant": 2, "outer": 5, "inner": 14, "elder": 40}
-const RICH := 3000.0
-const POOR := 300.0
+const RICH := 6000.0
+const POOR := 500.0
 const HEADS := {"Xuanji Sect": "p:qin_wuya", "Xuesha Sect": "p:ku_rong"}
 const WAY := {"old": "the old way", "new": "the new way"}
 
@@ -15,7 +15,7 @@ static func state(l: Life) -> Dictionary:
 	if not l.world.has("sects"):
 		var s := {}
 		for x in BASE:
-			s[x] = {"stones": 1200.0, "name": {"Qingxu Sect": 20.0, "Xuanji Sect": 40.0, "Xuesha Sect": -20.0}[x], "head": HEADS.get(x, ""), "way": {"Qingxu Sect": "old", "Xuanji Sect": "old", "Xuesha Sect": "new"}[x], "quarrel": -1.0}
+			s[x] = {"stones": 2600.0, "name": {"Qingxu Sect": 20.0, "Xuanji Sect": 40.0, "Xuesha Sect": -20.0}[x], "head": HEADS.get(x, ""), "way": {"Qingxu Sect": "old", "Xuanji Sect": "old", "Xuesha Sect": "new"}[x], "quarrel": -1.0}
 		l.world["sects"] = s
 	return l.world.sects
 
@@ -52,7 +52,7 @@ static func strength(l: Life, sect: String) -> float:
 	var n := 0.0
 	for p in members(l, sect):
 		n += pow(1.35, Souls.power(p) / 3.0)
-	return n + (60.0 if String(state(l)[sect].head).begins_with("p:") else 0.0)
+	return n + (150.0 if String(state(l)[sect].head).begins_with("p:") else 0.0)
 
 static func mood(l: Life, sect: String) -> String:
 	var st: float = state(l)[sect].stones
@@ -101,7 +101,7 @@ static func _care(l: Life, sect: String, s: Dictionary, them: Array, day: float,
 				s.stones = float(s.stones) - pill
 				p.stones = int(p.stones) + pill
 				Souls._note(p, day, "received a pill from the %s" % sect)
-	elif mood(l, sect) == "poor" and them.size() > 3 and r.randf() < 0.5:
+	elif mood(l, sect) == "poor" and them.size() > 12 and r.randf() < 0.8:
 		var p: Dictionary = them[r.randi() % them.size()]
 		if p.rank != "elder" and p.id != String(s.head):
 			p.sect = ""
