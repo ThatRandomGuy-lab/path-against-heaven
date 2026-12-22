@@ -25,6 +25,7 @@ var place_img: TextureRect
 var portrait: PersonPortrait
 var town_card: Button         # your portrait in the corner of the town picture
 var town_face: PersonPortrait
+var side_face: PersonPortrait   # whoever you are talking to in the town
 var events: EventPanel
 var char_panel: CharacterPanel
 var age_page: ComingOfAge
@@ -424,8 +425,9 @@ func _refresh() -> void:
 	top_label.text = "%s   ·   Age %d / lifespan %d" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan())]
 	var rn := WorldMap.region_name(c.location)
 	place_title.text = String(L.get("name", "")) + ("" if rn == String(L.get("name", "")) else " · " + rn)
-	portrait.show_hero(c, true)
-	town_face.show_hero(c, true)
+	for f: PersonPortrait in [portrait, town_face]:   # your wounds and your hopes show in your face
+		f.show_hero(c, true)
+		f.feel(Mood.of_hero(life), true)
 	town_card.position.y = town.notes.position.y
 	var cv := life.cave_here()
 	var pels := WorldMap.place_elements(c.location)
@@ -852,7 +854,7 @@ func _confirm_shatter() -> void:
 	_text("You will fall back to the peak of Qi Condensation with an empty bar, lose a year recovering, and your Dao Heart will weaken (−8). To rise again you need a new Foundation Pill and the Heavenly Tribulation, and the new foundation's quality is rolled again.", 22)
 	_btn("Shatter it", func():
 		if life.shatter_foundation():
-			_message("Foundation shattered", ["Your foundation breaks like ice in spring. A year later you rise from your cave at the peak of Qi Condensation, emptied, ready to build again."])
+			_message("Foundation shattered", ["With a sound like breaking ice your foundation shatters, and you lose consciousness from the pain. A year later you leave your cave. You are back at the peak of Qi Condensation, weak and empty. But now you can build it again, and better."])
 		else:
 			_close_dialog())
 	_btn("No", _open_breakthrough)
@@ -873,7 +875,7 @@ func _doom_text() -> String:
 func _open_altar() -> void:
 	_open_dialog("The blood altar")
 	_art("res://art/events/ev_sacrifice.jpg")
-	_text("Black stone, red runes, candles that never go out. The Blood Devouring Sutra turns an offering into cultivation: a mortal is a small burst (30% of a layer), a cultivator about a whole layer. Each offering costs karma (−15 for a mortal, −10 for a cultivator), impurity +12, Heaven's attention and infamy.", 20)
+	_text("The altar is of black stone, and red runes glow on it. Its candles never go out. Here the Blood Devouring Sutra turns an offering into cultivation: a mortal is a small burst (30% of a layer), a cultivator about a whole layer. Each offering costs karma (−15 for a mortal, −10 for a cultivator), impurity +12, Heaven's attention and infamy.", 20)
 	var cap := Demonic.captives(c)
 	if cap.is_empty():
 		_text("You hold no captives. Capture defeated cultivators with a Binding Talisman, or buy a mortal at the Puppet Village Black Market.", 20, Color(0.45, 0.12, 0.08))
@@ -1087,7 +1089,7 @@ func _challenge_king(g: String) -> void:
 		return
 	var kn := String(CombatWorld.ENEMIES[CombatWorld.GROUNDS[g].king].name)
 	_open_dialog("真龙骨 · The %s yields" % kn)
-	_text("The %s comes out of its lair, scents the dragon in your bones, and stops. Slowly it lowers its head." % kn, 22)
+	_text("The %s storms out of its lair with a roar. Then it scents the dragon in your bones, and it stops. The king of the beasts trembles, and slowly it lowers its head before you." % kn, 22)
 	_btn("Take its core and leave (no fight, no battle insight, half the spoils)", func():
 		var msg := life.dragon_accept(g)
 		life.autosave()
@@ -1101,7 +1103,7 @@ func _open_bounties(msg := "") -> void:
 	_art("res://art/backdrops/board_bounty.jpg", 90)
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
-	_text("The hall pays whoever brings the head, and asks no questions.", 19, Color(0.24, 0.18, 0.13))
+	_text("The hall pays everybody who brings the head. It does not ask how.", 19, Color(0.24, 0.18, 0.13))
 	var tk := BountyHall.taken(life)
 	if tk != "":
 		_text("Your bounty: %s, last seen at %s. Go there." % [BountyHall.TARGETS[tk].name, WorldMap.loc(String(BountyHall.data(life).where)).get("name", "")], 21)
@@ -1216,7 +1218,7 @@ func _open_store(store := "market", only := "") -> void:
 				_refresh()
 				_open_store(store, only))
 	if store == "peddler":
-		_text("The peddler charges extra for carrying it all the way out here, and pays less for your materials.", 19, Color(0.24, 0.18, 0.13))
+		_text("The peddler has carried his goods all the way out here, so everything is dearer than in the city, and he pays less for your materials.", 19, Color(0.24, 0.18, 0.13))
 	elif store != "sect" and life.has_sect_store() and only in ["", "pills"]:
 		_text("The Treasure Pavilion sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
@@ -1270,7 +1272,7 @@ func _town_spot(id: String) -> void:
 	town.district = Town.district_of(c.location, id)   # a click in a list can lead to another district
 	if Town.closed(life, id):
 		_open_dialog(Town.place_name(c.location, id))
-		_text("Black beams and wet ash. A board is nailed over the door. They hope to open again within the year.")
+		_text("Only black beams and wet ash are left. A board is nailed over the door. The people hope to open again within the year.")
 		_btn("Leave", _close_dialog)
 		return
 	match id:
@@ -1303,6 +1305,8 @@ func _show_side(p: Dictionary, others: bool) -> void:
 	var pic := PersonPortrait.new()
 	pic.custom_minimum_size = Vector2(SIDE_W - 14, 400)
 	pic.show_person(p.look, Town.age(life, p), Town.LIFESPAN, Town.robe(p))
+	pic.feel(_town_mood(p), true)
+	side_face = pic
 	side_box.add_child(pic)
 	var nm := Ui.label(p.name, 28)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1322,6 +1326,18 @@ func _show_side(p: Dictionary, others: bool) -> void:
 	for q in rest:
 		_person_row(q, side_box, q.name, marks.get(q.role, ""))
 
+## What a face in the town says before a word is spoken: danger first, then your name, then their nature.
+func _town_mood(p: Dictionary) -> String:
+	if CityLaw.cold(life, p):
+		return "fear" if p.trait in ["kind", "shy", "merry"] else "cold"
+	if World.burned(life, c.location):
+		return "sad"
+	if World.tide_active(life) or World.raid_active(life):
+		return "fear" if p.trait != "gruff" else "resolve"
+	if Wishes.friend(life, p) > 0:
+		return "warm"
+	return Mood.OF_TRAIT.get(p.trait, "calm")
+
 ## One person of a list: small portrait and name.
 func _person_row(p: Dictionary, parent: Control, text: String, mark := "") -> void:
 	var row := HBoxContainer.new()
@@ -1331,6 +1347,7 @@ func _person_row(p: Dictionary, parent: Control, text: String, mark := "") -> vo
 	var pic := PersonPortrait.new()
 	pic.custom_minimum_size = Vector2(70, 100)
 	pic.show_person(p.look, Town.age(life, p), Town.LIFESPAN, Town.robe(p), true)
+	pic.feel(_town_mood(p), true)
 	var frame := PanelContainer.new()
 	var fs := StyleBoxFlat.new()
 	fs.bg_color = Color(0.72, 0.76, 0.7)
@@ -1391,8 +1408,13 @@ func _open_talk(p: Dictionary) -> void:
 	var from := at_place
 	_open_dialog("%s · %s" % [p.name, Town.job(p)])
 	_show_side(p, false)
+	var base := _town_mood(p)
+	var faces := []
 	for ln in Town.talk(life, p):
 		_text(String(ln), 24)
+		faces.append(Mood.of_words(String(ln), base))
+	if side_face:
+		side_face.feel_all(faces + [base])
 	_wish_talk(p, from)
 	life.autosave()
 	_btn("Back", func():
@@ -1424,7 +1446,7 @@ func _wish_talk(p: Dictionary, from: String) -> void:
 		var m := Wishes.mine(life)
 		if not m.is_empty():
 			b.disabled = true
-			_text("You have given your word to %s already. One promise at a time." % Wishes.person(life, m.role).name, 20, Color(0.24, 0.18, 0.13))
+			_text("You have already given your word to %s. First keep that promise." % Wishes.person(life, m.role).name, 20, Color(0.24, 0.18, 0.13))
 		return
 	var mine := Wishes.mine(life)
 	_text("You promised to %s. %s waits %d more days." % [Wishes.task(mine), p.name, ceili(float(mine.until) - life.c.day)], 22, Color(0.4, 0.12, 0.07))
@@ -1447,7 +1469,7 @@ func _wish_talk(p: Dictionary, from: String) -> void:
 func _town_tavern() -> void:
 	_open_dialog(Town.place_name(c.location, "tavern"))
 	var city := c.location == "qinghe_city"
-	_text("Two floors of noise. On the wall somebody has painted a moon, and somebody else has given it a nose." if city else "Low beams, river smoke, and a floor that creaks like a hull.", 21, Color(0.24, 0.18, 0.13))
+	_text("The largest tavern of Qinghe has two floors, and both are full. Merchants, boatmen and wandering cultivators drink here side by side. Whoever wants to hear news comes to this place first." if city else "The room is low and warm, and it smells of river fish and cheap wine. The boatmen look up when you enter. When they see that you are a cultivator, they quickly make room for you.", 21, Color(0.24, 0.18, 0.13))
 	var b := _btn("Buy a jar of wine and listen — 3 spirit stones", _open_tavern)
 	b.disabled = c.spirit_stones < 3
 	if not city:   # in the city the inn has the beds
@@ -1457,7 +1479,7 @@ func _town_tavern() -> void:
 # --- DESIGN/28: Qinghe City
 func _town_inn() -> void:
 	_open_dialog(Town.place_name(c.location, "inn"))
-	_text("Straw mats, a tiled stove, and the river under the window all night.", 21, Color(0.24, 0.18, 0.13))
+	_text("The inn is simple and clean. There are straw mats and a warm tiled stove, and all night long one can hear the river under the window.", 21, Color(0.24, 0.18, 0.13))
 	_btn("Take a bed and rest", _open_rest)
 	_btn("Leave", _close_dialog)
 
@@ -1466,11 +1488,11 @@ func _town_moon() -> void:
 	_open_dialog(Town.place_name(c.location, "moon"))
 	if c.age_years() < Town.MOON_AGE:
 		_show_side({}, false)
-		_text("Music behind a silk curtain. The doorkeeper looks you up and down and does not move aside.")
+		_text("Soft music comes from behind a silk curtain. The doorkeeper looks at your young face, shakes his head and does not move aside.")
 		_text("\"Not before you are eighteen, young one. The moon will still be there.\"")
 		_btn("Leave", _close_dialog)
 		return
-	_text("Lamps behind rose silk, a zither, and low voices that stop when you come in and then go on.", 21, Color(0.24, 0.18, 0.13))
+	_text("Lamps burn behind rose-coloured silk, and somebody is playing the zither. When you enter, the guests fall silent for a moment. Then the low voices go on.", 21, Color(0.24, 0.18, 0.13))
 	var b := _btn("Wine, music and gossip (%d pieces of news) — %d spirit stones" % [Town.MOON_NEWS, Town.MOON_FEE], func(): _open_tavern(Town.MOON_FEE))
 	b.disabled = c.spirit_stones < Town.MOON_FEE
 	_btn("Leave", _close_dialog)
@@ -1482,7 +1504,7 @@ func _town_hall(id: String) -> void:
 		_auction_hall()
 		return
 	else:
-		_text("Red pillars, a cool stone floor, and a long bench for people who wait.", 21, Color(0.24, 0.18, 0.13))
+		_text("Red pillars carry the high roof of the hall, and guards stand on both sides of the door. On a long bench the petitioners wait in silence for their turn.", 21, Color(0.24, 0.18, 0.13))
 		_text(CityLaw.standing(life), 22, Color(0.45, 0.12, 0.06) if CityLaw.level(life) > 0 else Color(0.15, 0.1, 0.08))
 		_text("Work for the city:", 24)
 		for j in CityLaw.JOBS:
@@ -1499,13 +1521,13 @@ func _auction_hall() -> void:
 	var kept := Auction.collect(life)
 	var days := Auction.days_left(life)
 	var ph := Auction.phase(life)
-	_text("Rows of chairs before a small stage. On a cushion lies a hammer of green jade." if ph != "today" else "Every chair is taken but one. On a cushion lies a hammer of green jade.", 21, Color(0.24, 0.18, 0.13))
+	_text("Rows of chairs stand before a small stage, and all of them are empty. On a silk cushion lies a hammer of green jade. When it falls, a treasure changes its owner." if ph != "today" else "Only one chair is still free, and it is yours. Rich merchants and masked cultivators whisper to each other. On a silk cushion lies a hammer of green jade.", 21, Color(0.24, 0.18, 0.13))
 	if kept > 0:
 		_text("\"Your things found a buyer while you were away.\" The clerk counts out %d spirit stones." % kept, 21, Color(0.12, 0.33, 0.16))
 		life.autosave()
 	if ph == "":
 		var wait := days - int(Auction.LIST_DAYS)
-		_text("The next sale is in %d days. The list of goods hangs out ten days before, and until then nobody says a word." % days)
+		_text("The next sale is in %d days. The list of goods hangs out ten days before, and until then nobody in this house will say a word about it." % days)
 		_btn("Stay at the inn until the list hangs out (%d day%s)" % [wait, "" if wait == 1 else "s"], func():
 			var ok := life.pass_time(float(wait))
 			life.autosave()
@@ -1525,7 +1547,7 @@ func _auction_hall() -> void:
 func _town_clinic() -> void:
 	_open_dialog("%s · %d spirit stones" % [Town.place_name(c.location, "clinic"), c.spirit_stones])
 	var shelf := String(Town.data(c.location).clinic)
-	_text("Bundles of drying roots hang from every beam. The bed is clean and very hard.", 21, Color(0.24, 0.18, 0.13))
+	_text("The room smells of bitter herbs, and bundles of roots hang from every beam. In the corner stands a clean, hard bed for the wounded.", 21, Color(0.24, 0.18, 0.13))
 	if c.injury_days > 0.0:
 		_text("You are injured: %d days left on your own." % ceili(c.injury_days), 22, Color(0.5, 0.1, 0.05))
 		var stay := ceili(minf(Town.STAY, c.injury_days))
@@ -1569,13 +1591,13 @@ func _town_home(id := "home") -> void:
 func _town_road(id: String) -> void:
 	_open_dialog(Town.place_name(c.location, id))
 	if c.location == "qinghe_city":
-		_text("The guards count the carts and let the people through. The road goes to Willow Ferry, the Iron Tusk Hills and up to the Qingxu Sect." if id == "gate"
-			else "Tar, fish and wet rope. Junks for Wanbao lie beside boats that never leave the bay.", 21, Color(0.24, 0.18, 0.13))
+		_text("The guards stop every cart, but they let people pass. The road goes to Willow Ferry, the Iron Tusk Hills and up to the Qingxu Sect." if id == "gate"
+			else "The harbour smells of tar and fish. Great junks for Wanbao City lie beside small fishing boats, and porters run back and forth with heavy sacks.", 21, Color(0.24, 0.18, 0.13))
 	elif id == "gate":
 		_text("The road goes on to Qinghe City, two days away. A footpath leaves it for the woods.", 21, Color(0.24, 0.18, 0.13))
 		_btn("Walk into the %s" % String(Town.data(c.location).wild.name).to_lower(), func(): _walk(true))
 	else:
-		_text("The rope creaks, the boat waits. The far bank belongs to the road for Wanbao City.", 21, Color(0.24, 0.18, 0.13))
+		_text("The ferry is waiting at its rope. On the other bank begins the road to Wanbao City.", 21, Color(0.24, 0.18, 0.13))
 	_btn("Travel (world map)", _to_map)
 	_btn("Stay here", _close_dialog)
 
@@ -1583,16 +1605,16 @@ func _open_boars() -> void:
 	at_place = ""
 	_open_dialog("Boar tracks")
 	if Town.boars_ready(life):
-		_text("Split roots, torn bark, and prints as deep as your hand. Two iron-hide boars at least, and not long gone.")
+		_text("The roots are torn open, and the bark hangs from the trees in strips. In the mud you find prints as deep as your hand. At least two iron-hide boars were here, not an hour ago.")
 		_btn("Follow the tracks and fight", func(): _start_fight(Town.hunt_boars(life)))
 	else:
-		_text("Old prints, half full of rain. The boars have not come back yet.")
+		_text("The prints in the mud are old and half full of rain. The boars have not come back yet.")
 	_btn("Leave them", _close_dialog)
 
 func _open_tavern(fee := 3) -> void:
 	_open_dialog("Tavern · %s" % life.here().get("name", "") if fee == 3 else Town.place_name(c.location, "moon"))
 	if c.spirit_stones < fee:
-		_text("You cannot afford even a cup of the cheap wine. The tavern keeper looks through you.", 21)
+		_text("You cannot even pay for a cup of the cheapest wine. The tavern keeper turns his back on you, and your face grows hot with shame.", 21)
 		_btn("Leave", _close_dialog)
 		return
 	c.spirit_stones -= fee
@@ -1640,7 +1662,7 @@ func _open_journal() -> void:
 	_text("Rumours", 28)
 	var rs: Array = life.world.get("rumours", [])
 	if rs.is_empty():
-		_text("You have heard nothing worth repeating yet. Taverns are where tongues loosen.", 20)
+		_text("You have not heard any news yet. People talk most freely in the taverns.", 20)
 	for i in range(rs.size() - 1, maxi(-1, rs.size() - 13), -1):
 		_text("· %s — %s" % [Life.date_text(float(rs[i][0])), rs[i][1]], 20)
 	if World.tide_active(life):

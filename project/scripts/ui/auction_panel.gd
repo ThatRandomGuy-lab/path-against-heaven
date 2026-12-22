@@ -242,6 +242,7 @@ func _card(d: Dictionary, k: int) -> void:
 	var face := PersonPortrait.new()
 	face.cover = true
 	face.show_person(p.look, Town.age(life, p), Town.LIFESPAN, p.dress, true)
+	face.feel("calm" if b.is_empty() else ("proud" if bool(b.over) else "greedy") if on else "bitter" if out else "think", true)
 	var f := _frame(face, on)
 	if out:
 		face.modulate = Color(0.55, 0.52, 0.5)
@@ -268,6 +269,7 @@ func _you(b: Dictionary) -> void:
 	var face := PersonPortrait.new()
 	face.show_hero(life.c, true)
 	var on := String(b.holder) == "me"
+	face.feel(("joy" if bool(b.over) else "resolve") if on else ("sad" if bool(b.over) else "think"), true)
 	var f := _frame(face, on)
 	v.add_child(f)
 	_mid("You", v, 20, DARK)

@@ -13944,5 +13944,271 @@
     "seed": null
    }
   ]
+ },
+ "SK2-ground_wood": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225259547-3ary",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151090,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (empty floor of old brown wooden planks:1.4), floor seen in perspective, nothing on it, plain white sky, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-ground_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-ground_cave": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225324442-3s67",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (empty cave floor of dark blue rock slabs with cracks:1.4), floor seen in perspective, nothing on it, plain white sky, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-ground_cave_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-ground_marsh": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225352139-muil",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151110,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (empty muddy marsh ground with shallow green puddles and tufts of grass:1.4), floor seen in perspective, nothing on it, plain white sky, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-ground_marsh_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-ground_snow": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225402310-lus9",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151120,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (empty snow field with soft blue shadows:1.4), floor seen in perspective, nothing on it, plain white sky, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-ground_snow_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-ground_water": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225413379-pnru",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151130,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (empty calm lake surface with small ripples, blue green water:1.4), floor seen in perspective, nothing on it, plain white sky, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-ground_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-wall_wood": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225505077-njes",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151140,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (old wall of brown wooden planks with dark posts and beams:1.4), flat straight front view, orthographic, the wall fills the whole picture, nobody there, ancient china, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-wall_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-wall_stone": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225517666-h95m",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151150,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (old dungeon wall of big dark stone blocks:1.4), flat straight front view, orthographic, the wall fills the whole picture, nobody there, ancient china, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-wall_stone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-wall_palace": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225532968-acff",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151160,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (palace hall wall with red round pillars, golden paper lattice doors and a carved green beam:1.4), flat straight front view, orthographic, the wall fills the whole picture, nobody there, ancient china, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-wall_palace_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-wall_shelves": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225543532-hpp1",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151170,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (wall of wooden shelves full of scrolls, books and small boxes:1.4), flat straight front view, orthographic, the wall fills the whole picture, nobody there, ancient china, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-wall_shelves_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-wall_cave": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225558801-hdww",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151180,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (rough rock wall of a cave, dark blue grey stone, cracks:1.4), flat straight front view, orthographic, the wall fills the whole picture, nobody there, ancient china, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-wall_cave_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-wall_city": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225613606-oq83",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151190,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (city wall of grey stone blocks with battlements:1.4), flat straight front view, orthographic, (flat plain bright green background:1.3), nobody there, ancient china, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-wall_city_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-obj_pillar_red": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225636592-hd7y",
+  "status": "succeeded",
+  "buzz": 3.0,
+  "seed": 151200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), still life, game asset, (one single round red lacquered temple pillar on a stone base:1.4), ancient china, (plain white background:1.4), simple background, full object in view, clean black outlines, cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-obj_pillar_red_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-obj_pillar_broken": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225653432-5x1x",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151210,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), still life, game asset, (one single broken old stone pillar with cracks and moss:1.4), ancient china, (plain white background:1.4), simple background, full object in view, clean black outlines, cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-obj_pillar_broken_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-obj_doll": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225703721-ta51",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151220,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), still life, game asset, (one single tall straw effigy of a man on a wooden pole, white cloth robe, painted wooden mask, straw hands:1.4), ancient china, (plain white background:1.4), simple background, full object in view, clean black outlines, cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-obj_doll_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK3-ground_stone": {
+  "batch": "batch15c_scenekit",
+  "workflow": "1744820-20261222225758987-8s3q",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 152000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (empty old terrace of big worn grey stone slabs, cracks, a little moss between the stones:1.4), nothing on it, white sky, ancient china, soft light from the upper left, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15c_scenekit/SK3-ground_stone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK3-wall_wood": {
+  "batch": "batch15c_scenekit",
+  "workflow": "1744820-20261222225817425-80lu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 152010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (old wall of brown wooden planks with dark posts and beams, wood grain:1.4), straight front view, empty room, ancient china, soft light falls from the upper left, dark corners, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15c_scenekit/SK3-wall_wood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK3-obj_boat": {
+  "batch": "batch15c_scenekit",
+  "workflow": "1744820-20261222225834487-i8ks",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 152020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single old wooden chinese river boat with a round woven straw canopy, side view:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15c_scenekit/SK3-obj_boat_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK3-obj_teststone": {
+  "batch": "batch15c_scenekit",
+  "workflow": "1744820-20261222225845106-9z84",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 152030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single tall upright slab of dark polished jade like a mirror, thin gold rim, stone base with carved clouds, faint blue glow inside:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15c_scenekit/SK3-obj_teststone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK3-src_rock": {
+  "batch": "batch15c_scenekit",
+  "workflow": "1744820-20261222225905199-r2i8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 152040,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single group of tall grey rocks:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15c_scenekit/SK3-src_rock_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

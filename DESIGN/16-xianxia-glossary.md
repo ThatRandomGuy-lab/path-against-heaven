@@ -78,7 +78,7 @@ For the craft of writing xianxia / donghua / manhua storylines, dialogue and eve
 | Name | Chinese | Who |
 |---|---|---|
 | Old Liu / Su Wan / Zhou Hao / Elder Fang Ji | 老刘 / 苏婉 / 周豪 / 方忌 | Qingxu Sect: gatekeeper, servant disciple, outer disciple, Elder of the Law Hall |
-| Elder Shen Lan / Bai Ruxue / Xiao Chengfeng / Patriarch Qin Wuya | 沈岚 / 白如雪 / 萧乘风 / 秦无涯 | Xuanji Sect: your master, senior sister, golden disciple, Patriarch |
+| Elder Shen Lan / Bai Ruxue / Xiao Chengfeng / Patriarch Qin Wuya | 沈岚 / 白如雪 / 萧乘风 / 秦无涯 | Xuanji Sect: your master, senior sister, core disciple, Patriarch |
 | Granny Mei / Chi Yao / Xue Lang / Sect Master Ku Rong | 梅婆婆 / 赤瑶 / 血狼 / 枯荣 | Xuesha Sect: seamstress, puppet mistress, inner disciple, Sect Master |
 | Su Ping, Wen Zhao, Bo, Lian | 苏平 / 温昭 / 波 / 莲 | The lost: Su Wan's brother, Shen Lan's last disciple, Xue Lang's year-mate, Granny Mei's daughter |
 | Law Hall / the south farm | 律堂 | Where Qingxu's servants are sent, and what it is called |
@@ -144,7 +144,7 @@ QC / FE / CF / NS only in tight HUD chips and tables, never in sentences. "Found
 | Fellow Daoist | 道友 | Polite address between cultivators of similar standing. |
 | Little friend | 小友 | An older cultivator to a younger one. |
 | Rogue cultivator | 散修 | A cultivator without a sect. |
-| Core disciple | 真传弟子 | (Replaces the old "Golden Disciple".) |
+| Core disciple | 真传弟子 | (Replaces the old "Core disciple".) |
 | Spar | 切磋 | A friendly fight between cultivators. |
 | Righteous sect / demonic path | 正道宗门 / 魔道 | |
 | Dantian / meridians / qi deviation | 丹田 / 经脉 / 走火入魔 | Dantian in lower case. |

@@ -39,17 +39,17 @@ const STARTS := {
 ## where all three recruit). STARTS above stays only so that old saves load and read correctly.
 const HOMES := {
 	"qinghe_city": {"name": "Qinghe City", "location": "qinghe_city", "stones": 40, "danger": "Low", "sect": "qingxu_sect",
-		"blurb": "The river capital of a mortal kingdom: safe, with a market, and thin Qi around it."},
+		"blurb": "The rich river capital of a mortal kingdom. It is safe and has a large market, but the Qi is thin."},
 	"willow_ferry": {"name": "Willow Ferry", "location": "willow_ferry", "stones": 30, "danger": "Low", "sect": "qingxu_sect",
-		"blurb": "A quiet fishing village among the water places, halfway to Wanbao City."},
+		"blurb": "A quiet fishing village by the river, halfway to Wanbao City. Everybody knows everybody."},
 	"hunters_camp": {"name": "Hunters' Camp", "location": "hunters_camp", "stones": 30, "danger": "Medium", "sect": "qingxu_sect",
-		"blurb": "A hunters' fire at the edge of Baishou Forest: wolves next door and pelts to sell."},
+		"blurb": "A camp of hunters at the edge of Baishou Forest. The wolves are close, and so is good prey."},
 	"cloudmist_town": {"name": "Cloudmist Town", "location": "cloudmist_town", "stones": 60, "danger": "Medium", "sect": "xuanji_sect",
-		"blurb": "A rich market town under the sect peaks. It pays tribute to the Xuanji Sect."},
+		"blurb": "A rich market town at the foot of the sect mountains. It pays tribute to the Xuanji Sect."},
 	"puppet_village": {"name": "Puppet Village", "location": "puppet_village", "stones": 40, "danger": "High", "sect": "xuesha_sect",
-		"blurb": "A black market in the blood marsh, and cruel neighbours."},
+		"blurb": "A black market in the blood marsh. Whoever grows up here learns early to trust nobody."},
 	"wanbao_city": {"name": "Wanbao City", "location": "wanbao_city", "stones": 80, "danger": "High", "sect": "",
-		"blurb": "The lawless free city: everything is for sale, and no law but your own."},
+		"blurb": "The free city without a lord. Everything can be bought here, and only the strong are safe."},
 }
 
 ## M1b.3: sect ranks. "guest" is a guest elder 客卿.

@@ -1,0 +1,66 @@
+{
+ "batch": "batch15c_scenekit",
+ "buzz_cap": 24,
+ "jobs": [
+  {
+   "id": "SK3-ground_stone",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 152000,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (empty old terrace of big worn grey stone slabs, cracks, a little moss between the stones:1.4), nothing on it, white sky, ancient china, soft light from the upper left, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, face, animal, torii, japanese, text, letters, watermark, signature, frame, border, modern, car, multiple views, comic, panels, european, castle, church, flat vector, simple shapes",
+   "init_image": "art/raw/guides/sk_ground_stone.png",
+   "strength": 0.74
+  },
+  {
+   "id": "SK3-wall_wood",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 152010,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (old wall of brown wooden planks with dark posts and beams, wood grain:1.4), straight front view, empty room, ancient china, soft light falls from the upper left, dark corners, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, face, animal, torii, japanese, text, letters, watermark, signature, frame, border, modern, car, multiple views, comic, panels, european, castle, church, flat vector, simple shapes",
+   "init_image": "art/raw/guides/sk_wall_wood.png",
+   "strength": 0.74
+  },
+  {
+   "id": "SK3-obj_boat",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 152020,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single old wooden chinese river boat with a round woven straw canopy, side view:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, face, animal, torii, japanese, text, letters, watermark, signature, frame, border, modern, car, multiple views, comic, panels, european, castle, church, flat vector, simple shapes, landscape, sky, clouds, mountains, room, cropped, cut off",
+   "init_image": "art/raw/guides/sk_obj_boat.png",
+   "strength": 0.72
+  },
+  {
+   "id": "SK3-obj_teststone",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 152030,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single tall upright slab of dark polished jade like a mirror, thin gold rim, stone base with carved clouds, faint blue glow inside:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, face, animal, torii, japanese, text, letters, watermark, signature, frame, border, modern, car, multiple views, comic, panels, european, castle, church, flat vector, simple shapes, landscape, sky, clouds, mountains, room, cropped, cut off",
+   "init_image": "art/raw/guides/sk_obj_teststone.png",
+   "strength": 0.72
+  },
+  {
+   "id": "SK3-src_rock",
+   "size": "square",
+   "quantity": 1,
+   "seed": 152040,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single group of tall grey rocks:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, face, animal, torii, japanese, text, letters, watermark, signature, frame, border, modern, car, multiple views, comic, panels, european, castle, church, flat vector, simple shapes, landscape, sky, clouds, mountains, room, cropped, cut off",
+   "init_image": "art/raw/guides/sk_src_rock.png",
+   "strength": 0.6
+  }
+ ]
+}

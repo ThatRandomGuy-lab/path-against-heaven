@@ -84,7 +84,7 @@ func _initialize() -> void:
 	panel.play(la, "pleasure_house", func(): pass)
 	_press(panel, "Ask whether")
 	adult_text = panel.prose.get_parsed_text()
-	check(adult_text.contains("refills your cup instead") and not adult_text.contains("sandalwood"), "18+ off: the adult scene is skipped with neutral text")
+	check(adult_text.contains("fills your cup again") and not adult_text.contains("sandalwood"), "18+ off: the adult scene is skipped with neutral text")
 	var any_adult := false
 	for t in ["travel", "service", "enter", "tavern"]:
 		for cnd in Director.candidates(la, t):

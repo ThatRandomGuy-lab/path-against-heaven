@@ -81,40 +81,40 @@ It is late in the evening, and the tavern is full of travellers. Wine makes peop
 # weight: 10
 # cg: ev_pleasure_house
 # kind: adult
-The House of Drifting Lanterns floats on a black pond in the middle of Wanbao, three storeys of paper walls and red silk, joined to the street by a single arched bridge. # mood: 0=calm, you=awe
-The woman who meets you at the top of the bridge introduces herself as Yue Lan. She is perhaps twenty-seven, in layered violet silk, with a cultivator's straight spine and a courtesan's patient eyes. # mood: 0=smile, you=surprise
-"A cultivator," she says, pleased. "We see so few of you who come for the music and not only for the rest. Tea first. Everything else, only if we both wish it." # mood: 0=smile, you=calm
+Night has fallen over Wanbao City. In the middle of a black pond stands the House of Drifting Lanterns, three storeys high, with walls of paper and curtains of red silk. A single arched bridge leads to its door, and a thousand small lights float on the water around it. # mood: 0=calm, you=awe
+A woman in violet silk is waiting for you on the bridge. She is twenty-seven years old, and her back is as straight as a sword, for she was once a cultivator herself. "I am Yue Lan," she says, and she bows. "The most famous guqin of the city," somebody whispers behind you. "Lords have waited for a month to hear her!" # mood: 0=smile, you=surprise
+She looks at you, and her smile becomes warmer. "Few cultivators come here for the music," she says. "First we will drink tea. Everything else happens only if both of us wish it. That is the rule of this house, and nobody has ever broken it twice." # mood: 0=smile, you=calm
 + [Share tea and listen to her play the guqin]
-    She plays "Plum Blossoms in Three Variations" and then something older that you do not know. Between songs, she tells you that the Xuesha disciples have been buying a great deal of medicine lately, which is interesting, and that the Wanbao Pavilion is afraid of something, which is more interesting. # mood: 0=calm, you=think
+    She plays for an hour, and the noise of the city disappears. You see snow falling on plum trees, and somebody who waits at a gate. When the last string falls silent, you notice that your cheeks are wet. Then she leans closer and lowers her voice. "The Xuesha disciples are buying medicine by the cartload," she says. "Nobody buys so much medicine unless he is preparing for war." # mood: 0=calm, you=think
     ~ money(-10)
     ~ rumour("Yue Lan of the Drifting Lanterns says the Xuesha Sect is buying medicine by the cartload.")
     -> END
 + [Ask whether she would spend the night with you (30 spirit stones)]
     -> pleasure_house_night
 + [Thank her and leave]
-    She bows, unoffended. "The lanterns are lit every night," she says. "Come back when you are less tired, Immortal." # mood: 0=smile, you=tired
+    She bows, and she is not offended. "The lanterns burn every night," she says gently. "Come back when your heart is lighter, honoured cultivator." # mood: 0=smile, you=tired
     -> END
 
 === pleasure_house_night ===
 {adult_ok(age, 27):
-    Yue Lan considers you over the rim of her cup for a long, unhurried moment. # mood: 0=think, you=calm
-    "I would like that," she says, and it sounds like the truth. "My door is the one with the moth painted on it. If either of us changes our mind on the way upstairs, we say so, and that is the end of it." # mood: 0=warm, you=smile
+    Yue Lan puts down her cup. For a long moment she looks into your eyes, and your heart begins to beat faster. # mood: 0=think, you=calm
+    "I would like that," she says, and she means it. "My door is the one with the painted moth. If one of us no longer wishes it, we say so, and nobody will be angry." # mood: 0=warm, you=smile
     + {stones >= 30} [Follow her upstairs]
         ~ money(-30)
-        Her room smells of sandalwood and rain. She unpins her hair first, slowly, and lets you watch, and then she asks you to help with the knots of her sash, which are more complicated than any formation you have studied. # mood: 0=smile, you=shy
-        Her skin is warm under the cool silk. She laughs softly against your neck when your hands are clumsy, and guides them, and is not clumsy at all herself. The lantern by the bed gutters, and neither of you gets up to trim it... # mood: 0=laugh, you=warm
+        Her room smells of sandalwood and rain. She draws the pins out of her hair, one after another, and it falls down her back like black water. Then she takes your hand and lays it on the knot of her sash. "Slowly," she whispers. "We have the whole night." # mood: 0=smile, you=shy
+        The silk slides to the floor. Her skin is warm, and her breath is hot against your neck. When your hands tremble, she laughs softly and leads them, and soon neither of you is laughing any more. She draws you down to her, her fingers close in your hair, and the lantern beside the bed burns lower and lower, until it goes out... # mood: 0=laugh, you=warm
         ...
-        You wake near dawn with her head on your shoulder and the pond outside full of floating light. For the first time in months, your mind is perfectly still. # mood: 0=closed, you=relief
+        You wake before dawn. Her head lies on your shoulder, and outside the last lights are floating on the water. For the first time in many months, your heart is completely calm. # mood: 0=closed, you=relief
         ~ dao(0.03)
         ~ wait(1)
-        ~ log("Spent a night with Yue Lan at the House of Drifting Lanterns in Wanbao.")
+        ~ log("Spent a night with Yue Lan in the House of Drifting Lanterns.")
         -> END
     + {stones < 30} [§lock:You need 30 spirit stones§Follow her upstairs] -> END
     + [Change your mind]
-        "Then we finish the tea," she says easily, and pours. She means it. # mood: 0=smile, you=calm
+        "Then we will finish our tea," says Yue Lan, and she fills your cup with a smile. There is no reproach in her eyes. # mood: 0=smile, you=calm
         -> END
 - else:
-    Yue Lan smiles and refills your cup instead. The evening passes in music and conversation, and you leave with nothing heavier than a pleasant memory. # mood: 0=warm, you=smile
+    Yue Lan smiles and shakes her head, and she fills your cup again. She plays until late in the evening, and you go home with a beautiful song in your ears. # mood: 0=warm, you=smile
     -> END
 }
 
@@ -260,33 +260,33 @@ Broken carts lie in the pass, and no bird is singing. Before you can turn back, 
 # cooldown: 720
 # cg: ev_road_cultivator
 # kind: adult
-At dusk you see a small fire off the road, and beside it a lone cultivator roasting a hare. {male: She is about twenty-nine, in a travel-stained blue robe, with a sword in a sharkskin sheath and a laugh that carries.|He is about thirty-one, broad-shouldered in a travel-stained blue robe, with a sword in a sharkskin sheath and a laugh that carries.} # mood: 0=smile, you=surprise
-"{male:Lan Qiu|Shen Ye}, rogue cultivator, no sect, no fixed abode, no manners." {male: She|He} waves the spit. "There's enough hare for two. Sit, before I change my mind." # mood: 0=laugh, you=surprise
+It is getting dark, and the next town is still far away. Then you see a small fire beside the road, and a cultivator who is roasting a hare over it. {male: She is twenty-nine years old and wears a blue robe that is grey with dust. A long sword leans against her knee.|He is thirty-one years old and broad-shouldered, and he wears a blue robe that is grey with dust. A long sword leans against his knee.} # mood: 0=smile, you=surprise
+"Do not be afraid, fellow Daoist!" {male: she|he} calls with a loud laugh. "I am {male:Lan Qiu|Shen Ye}. I have no sect, no master and no home, and tonight I have a hare that is much too big for me. Come and sit down before the wolves smell it!" # mood: 0=laugh, you=surprise
 + [Share the fire and the hare]
-    You trade stories until the fire burns low: sects you have both learned to dislike, roads you have both walked, a teahouse in Cloudmist that you will both swear by. # mood: 0=joy, you=smile
+    The meat is hot, and the plum wine is strong. You tell each other of the roads you have walked, of elders who took bribes and of brothers who did not come back. It is long since anybody listened to you like this, and you do not notice how late it has become. # mood: 0=joy, you=smile
     -> road_cultivator_night
 + [Wave and keep walking]
-    "Your loss!" {male: she|he} calls cheerfully, and goes back to the hare. # mood: 0=laugh, you=calm
+    "Then go with Heaven, fellow Daoist!" {male: she|he} calls after you. For a long time you can still see the little fire behind you in the dark. # mood: 0=laugh, you=calm
     -> END
 
 === road_cultivator_night ===
-The stars come out sharp and cold. {male: Lan Qiu|Shen Ye} pulls a blanket around {male: her|his} shoulders and looks at you sideways across the embers. # mood: 0=think, you=calm
-"I'm going to say something forward," {male: she|he} says. "The road is long, the night is cold, and I like you. If you'd like to share the blanket, I would too. If not, I'll sleep on my side of the fire and think no less of you." # mood: 0=shy, you=surprise
+The stars are shining, and the night has become bitterly cold. {male: Lan Qiu|Shen Ye} pulls a blanket around {male: her|his} shoulders and is silent for a while. In the light of the embers you see that {male: her|his} face has grown red, and it is not from the wine. # mood: 0=think, you=calm
+"I am no good with fine words," {male: she|he} says at last. "The road is long, and tomorrow each of us may be dead. I like you. If you wish it too, come to me under this blanket. If you do not, I will sleep on my side of the fire, and we remain good friends." # mood: 0=shy, you=surprise
 + [Share the blanket]
     {adult_ok(age, 29):
-        You move around the fire. {male: She|He} lifts the edge of the blanket for you, and {male: her|his} hand is warm when it finds yours. # mood: 0=warm, you=smile
-        {male: Her|His} kiss tastes of smoke and wild hare and plum wine. The blanket slides from {male: her|his} shoulders, and neither of you reaches to pull it back. The fire burns down to a red glow, and then to nothing at all...
+        You walk around the fire. {male: She|He} lifts the blanket for you, and {male: her|his} hand is warm when it closes around yours. # mood: 0=warm, you=smile
+        {male: Her|His} kiss tastes of smoke and plum wine. {male: Her|His} heart beats against your chest, fast and strong. The blanket slides from {male: her|his} shoulders and then the robe, and neither of you feels the cold any more. The fire burns down to a red glow, and nobody gets up to feed it...
         ...
-        You wake at dawn with frost on the blanket and {male: her|his} arm across your chest. {male: She|He} is already awake, watching the sky turn pale. # mood: 0=calm, you=surprise
-        "Good road to you," {male: she|he} says when you part at the crossroads, "and good company the next time it's cold." # mood: 0=smile, you=warm
+        When you wake, there is frost on the blanket, and {male: her|his} arm lies across your chest. {male: She|He} is already awake and watches how the sky turns red. # mood: 0=calm, you=surprise
+        At the crossroads {male: she|he} cups {male: her|his} fists, and {male: her|his} eyes are shining. "The green hills do not change, the rivers flow on," {male: she|he} says. "We will meet again!" # mood: 0=smile, you=warm
         ~ dao(0.02)
         ~ log("Shared a fire and a blanket with a rogue cultivator on the road.")
     - else:
-        You share the blanket and talk until you both fall asleep, back to back against the cold. # mood: 0=smile, you=relief
+        You sit back to back under the blanket and talk until you fall asleep. It keeps the cold away, and the loneliness too. # mood: 0=smile, you=relief
     }
     -> END
 + [Thank {male: her|him} and sleep on your own side]
-    "Fair enough." {male: She|He} smiles and rolls over. In the morning, {male: she|he} leaves you the last of the hare and a scrawled map of the best springs between here and the next town. # mood: 0=smile, you=smile
+    "Good. An honest word is worth more than wine," {male: she|he} says with a smile, and {male: she|he} turns over. When you wake in the morning, {male: she|he} is gone. Beside you lie the rest of the hare and a drawing of all the springs on the road. # mood: 0=smile, you=smile
     -> END
 
 === open_beast ===

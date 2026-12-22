@@ -258,7 +258,7 @@ func _build_identity(pv: VBoxContainer) -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		grow.add_child(b)
 		gender_btns[g] = b
-	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. You choose your look on the next page. Your clothes are your own until a sect gives you its robe.", 19, 900))
+	col.add_child(_wrap("Every life begins at fifteen or sixteen, at the first layer of Qi Condensation. You choose your look on the next page. Your clothes are your own until a sect gives you its robe.", 19, 900))
 
 ## One labelled name box; typing in it makes the name yours (the gender no longer changes it).
 func _name_box(row: HBoxContainer, title: String, text: String) -> LineEdit:

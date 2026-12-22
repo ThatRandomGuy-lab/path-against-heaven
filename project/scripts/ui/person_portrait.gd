@@ -164,6 +164,18 @@ func feel(m: String, quick := false) -> void:
 	mood = m
 	_apply_mood(quick)
 
+## Several moods one after another, `beat` seconds each (somebody who tells you things); the last one stays.
+func feel_all(list: Array, beat := 2.4) -> void:
+	if list.is_empty():
+		return
+	feel(list[0], true)
+	if list.size() == 1 or still:
+		return
+	var tw := create_tween()
+	for m in list.slice(1):
+		tw.tween_interval(beat)
+		tw.tween_callback(feel.bind(m))
+
 func _apply_mood(quick: bool) -> void:
 	if _parts.is_empty():
 		return

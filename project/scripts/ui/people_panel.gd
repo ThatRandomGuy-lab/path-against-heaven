@@ -14,6 +14,7 @@ var life: Life
 var who := ""
 var list: VBoxContainer
 var portrait: PersonPortrait
+var _changed := 0.0   # what your last word or gift did
 var box: VBoxContainer
 var said := ""          # what they just answered
 var asking := ""        # "talk" | "gift" | "enemy": the open choice row
@@ -113,6 +114,9 @@ func _refresh() -> void:
 		l.custom_minimum_size = Vector2(430, 0)
 		list.add_child(l)
 	portrait.show_layers(People.layers(life, who))
+	var st := People.state(life, who)
+	var base := Mood.of_person(st.mood, float(st.op))
+	portrait.feel_all([base] if said == "" else [Mood.of_change(_changed, base), Mood.of_words(said, base), base])
 	_person()
 
 func _card(id: String) -> void:
@@ -132,6 +136,7 @@ func _card(id: String) -> void:
 	var face := PersonPortrait.new()
 	face.cover = true
 	face.show_layers(People.layers(life, id), true)
+	face.feel(Mood.of_person(People.state(life, id).mood, People.opinion(life, id)), true)
 	row.add_child(PersonPortrait.framed(face, Vector2(108, 126), 2))
 	var v := VBoxContainer.new()
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -233,6 +238,7 @@ func _done(r: Dictionary) -> void:
 	asking = ""
 	said = String(r.text)
 	var ch := roundi(float(r.change))
+	_changed = float(r.change)
 	if ch != 0:
 		said += "\n\n(%s %s)" % [People.LIST[who].name, Cultivation.signed(ch)]
 	_refresh()

@@ -18,40 +18,40 @@ const KNOWN := 25.0            # a trait this strong is known, and opens special
 const LIST := {
 	"old_liu": {"name": "Old Liu", "zh": "老刘", "title": "Gatekeeper", "sect": "Qingxu Sect", "g": "m", "age": 71, "p": [40, 45, 20, -50, 90],
 		"at": [1, 1], "cap": [1, 1], "years": 99.0, "spar": true, "love": ["stones"], "tone": {"plain": 1, "listen": 1, "flatter": -1}, "gate": true,
-		"help": "insight", "about": "He drinks at the gate and forgets nothing."},
+		"help": "insight", "about": "The gatekeeper of the Qingxu Sect. He drinks from morning to evening, and he is waiting for somebody."},
 	"su_wan": {"name": "Su Wan", "zh": "苏婉", "title": "Servant disciple", "sect": "Qingxu Sect", "g": "f", "age": 19, "p": [60, 20, 50, -40, 60],
 		"at": [1, 2], "cap": [1, 12], "years": 0.5, "spar": true, "love": ["herb", "pill"], "tone": {"listen": 1, "plain": 1, "challenge": -1},
-		"help": "herbs", "about": "Works two people's shifts and shares one person's rice."},
+		"help": "herbs", "about": "A servant girl of the Qingxu Sect. She works for two, and she is looking for her lost brother."},
 	"zhou_hao": {"name": "Zhou Hao", "zh": "周豪", "title": "Outer disciple, Elder Fang's nephew", "sect": "Qingxu Sect", "g": "m", "age": 22, "p": [-35, -55, -20, 70, 10],
 		"at": [1, 9], "cap": [2, 0], "years": 0.7, "spar": true, "love": ["stones", "pill"], "tone": {"flatter": 1, "challenge": 1, "listen": -1},
-		"help": "cp", "about": "Loud when people are watching."},
+		"help": "cp", "about": "A young master of the Qingxu Sect. His uncle is Elder Fang, and he lets nobody forget it."},
 	"fang_ji": {"name": "Elder Fang Ji", "zh": "方忌", "title": "Elder of the Law Hall", "sect": "Qingxu Sect", "g": "m", "age": 190, "p": [-70, 60, -80, 35, -30],
 		"at": [3, 0], "cap": [3, 1], "years": 30.0, "spar": true, "love": ["trophy"], "tone": {"flatter": 1, "listen": 1, "plain": -1},
-		"help": "pill", "about": "Everyone says how kind he is to servants.", "elder": true},
+		"help": "pill", "about": "The elder of the Law Hall. Everybody praises his justice, and he knows every servant by name.", "elder": true},
 	"shen_lan": {"name": "Elder Shen Lan", "zh": "沈岚", "title": "Your master in the sect", "sect": "Xuanji Sect", "g": "f", "age": 60, "p": [60, 65, 35, 20, 40],
 		"at": [3, 0], "cap": [3, 2], "years": 15.0, "spar": true, "love": ["herb"], "tone": {"plain": 1, "listen": 1, "flatter": -1},
-		"help": "insight", "about": "She answers a question with a better question.", "elder": true},
+		"help": "insight", "about": "The greatest formation master of the Xuanji Sect. For eight years she has taken no disciple.", "elder": true},
 	"bai_ruxue": {"name": "Bai Ruxue", "zh": "白如雪", "title": "Senior sister", "sect": "Xuanji Sect", "g": "f", "age": 28, "p": [35, 70, 55, 75, 50],
 		"at": [2, 2], "cap": [3, 0], "years": 4.0, "spar": true, "love": ["pill"], "tone": {"listen": 1, "plain": 1, "flatter": -1},
-		"help": "insight", "about": "The training ground is cold for an hour after she leaves."},
+		"help": "insight", "about": "The first sword of the inner sect. When she enters the training ground, frost covers the stones."},
 	"xiao_chengfeng": {"name": "Xiao Chengfeng", "zh": "萧乘风", "title": "Core disciple", "sect": "Xuanji Sect", "g": "m", "age": 29, "p": [10, -30, 15, 80, -10],
 		"at": [2, 1], "cap": [3, 0], "years": 4.0, "spar": true, "love": ["trophy"], "tone": {"challenge": 1, "plain": 1, "flatter": -1},
-		"help": "cp", "about": "The sect's pride, until the sect began looking at you."},
+		"help": "cp", "about": "The greatest genius of the Xuanji Sect, until you came."},
 	"qin_wuya": {"name": "Patriarch Qin Wuya", "zh": "秦无涯", "title": "Patriarch", "sect": "Xuanji Sect", "g": "m", "age": 1100, "p": [-60, 85, -85, 30, -40],
 		"at": [4, 2], "cap": [4, 2], "years": 99.0, "spar": false, "love": ["herb"], "tone": {"flatter": 1, "listen": 1, "challenge": -1},
-		"help": "fine_pill", "about": "He knows the name of every child on the mountain.", "elder": true},
+		"help": "fine_pill", "about": "The Patriarch of the Xuanji Sect, eight hundred years old. He loves talented children.", "elder": true},
 	"granny_mei": {"name": "Granny Mei", "zh": "梅婆婆", "title": "Seamstress of the west yard", "sect": "Xuesha Sect", "g": "f", "age": 400, "p": [45, 40, 10, -20, 70],
 		"at": [3, 2], "cap": [3, 2], "years": 99.0, "spar": false, "love": ["herb", "stones"], "tone": {"listen": 1, "plain": 1, "challenge": -1}, "gate": true,
-		"help": "heal", "about": "Her legs are gone. Her hands are the best in the marsh."},
+		"help": "heal", "about": "The seamstress of the Xuesha Sect. She lost her legs, and she is kind to everybody."},
 	"chi_yao": {"name": "Chi Yao", "zh": "赤瑶", "title": "Puppet mistress", "sect": "Xuesha Sect", "g": "f", "age": 140, "p": [-45, 15, -60, 45, -70],
 		"at": [3, 1], "cap": [3, 3], "years": 12.0, "spar": true, "love": ["trophy", "stones"], "tone": {"flatter": 1, "challenge": 1, "listen": -1},
-		"help": "stones", "about": "She collects puppets, debts and other people's secrets.", "elder": true},
+		"help": "stones", "about": "The puppet mistress of the Xuesha Sect. She calls her puppets her children.", "elder": true},
 	"xue_lang": {"name": "Xue Lang", "zh": "血狼", "title": "Inner disciple", "sect": "Xuesha Sect", "g": "m", "age": 27, "p": [-75, -70, 25, 65, -30],
 		"at": [2, 0], "cap": [2, 3], "years": 5.0, "spar": true, "love": ["trophy"], "tone": {"challenge": 1, "plain": 1, "flatter": -1},
-		"help": "cp", "about": "He has counted how many of his year are left. It is one."},
+		"help": "cp", "about": "The last one of forty who came to the Xuesha Sect in the same year. People say that he killed his only friend."},
 	"ku_rong": {"name": "Sect Master Ku Rong", "zh": "枯荣", "title": "Sect Master", "sect": "Xuesha Sect", "g": "m", "age": 900, "p": [-95, 80, 10, 50, -50],
 		"at": [4, 1], "cap": [4, 1], "years": 99.0, "spar": false, "love": ["trophy"], "tone": {"listen": 1, "plain": 1, "challenge": -1},
-		"help": "fine_pill", "about": "He never raises his voice. Nobody has ever asked him to.", "elder": true},
+		"help": "fine_pill", "about": "The lord of the Xuesha Sect. He loves beauty, and he wants to make it eternal.", "elder": true},
 }
 ## DESIGN/27: what they look like, from the same parts as everybody; hair, robe and beard of their own. `show` moves the age
 ## you see by a share of the lifespan (a cultivator may look older or younger than the years say); it never goes under 18.
@@ -356,7 +356,7 @@ static func make_peace(l: Life, id: String) -> String:
 	s.op = -40.0
 	shift(l, "humble", 5.0)
 	remember(l, id, "You bowed first and paid for the peace.")
-	return "You bow first, and you put %d spirit stones on the table. %s looks at them, and at you, for a long time. The stones are taken. It isn't friendship, but nobody will be waiting for you in the dark this month." % [PEACE_STONES, LIST[id].name]
+	return "You bow first, and you put %d spirit stones on the table. %s looks at them, and at you, for a long time. At last the stones are taken. You are not friends. But for this month nobody will wait for you in the dark." % [PEACE_STONES, LIST[id].name]
 
 # ---------------------------------------------------------------- the month
 static func month(l: Life) -> void:
@@ -402,10 +402,10 @@ static func _strike(l: Life, id: String, r: RandomNumberGenerator) -> void:
 	if r.randf() < 0.5 and l.c.contribution > 0:
 		var n := mini(l.c.contribution, 5 + r.randi() % 11)
 		l.c.contribution -= n
-		l.news.append("Somebody told the Mission Hall a story about you. %d contribution points are gone, and %s is smiling." % [n, nm])
+		l.news.append("Somebody has slandered you before the Mission Hall. You lose %d contribution points, and when you meet %s, you see a cold smile." % [n, nm])
 	else:
 		l.c.injury_days = maxf(l.c.injury_days, 10.0)
-		l.news.append("A loose step on the mountain stairs, on a night when %s was seen nearby. You limp for ten days." % nm)
+		l.news.append("At night a step breaks under your foot on the mountain stairs, and you fall. Somebody had loosened it, and %s was seen nearby. You are injured for ten days." % nm)
 
 # ---------------------------------------------------------------- the scenes
 static func scene_id(id: String, n: int) -> String:
@@ -424,7 +424,7 @@ static func next_scene(l: Life, id: String) -> Dictionary:
 	elif is_enemy(l, id) and not bool(LIST[id].get("elder", false)):
 		why = "They will not speak to you."
 	elif float(s.op) < float(e.get("like", -100)):
-		why = "They don't trust you enough yet."
+		why = "They do not trust you enough yet."
 	elif l.c.realm <= 1 and l.c.layer < int(e.get("layer", 0)):
 		why = "Not before %s." % Cultivation.realm_label(1, int(e.layer))
 	elif int(s.scene) > 0 and l.c.day - float(s.scene_day) < float(e.get("gap", 30)):

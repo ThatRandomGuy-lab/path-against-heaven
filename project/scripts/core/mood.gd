@@ -79,3 +79,43 @@ static func of_hero(l: Life) -> String:
 	if c.bar_full():
 		return "resolve"
 	return "calm"
+
+## How a villager looks who has nothing special on their mind.
+const OF_TRAIT := {"kind": "smile", "gruff": "doubt", "nosy": "surprise", "shy": "shy", "merry": "smile", "proud": "proud"}
+
+## The feeling in a short spoken line. The first list with a word in it wins.
+const WORDS := [
+	["weep", ["cannot stop crying", "tears"]],
+	["fear", ["afraid", "fear", "howl", "wolves", "demon", "monster", "red robes", "tremble", "do not go", "never come back", "never came back", "disappear", "please do not", "have mercy", "beasts have"]],
+	["angry", ["thief", "thieves", "robbed", "cheat", "how dare", "get out", "curse", "bandit", "scoundrel", "enough of"]],
+	["sad", ["died", "dead", "buried", "grave", "coffin", "lonely", "miss him", "miss her", "poor child", "hungry", "sorry", "alone", "no letter", "sick", "ill ", "widow", "never writes", "burned"]],
+	["moved", ["thank", "bless", "saved", "grateful", "never forget"]],
+	["laugh", ["ha!", "haha", "laugh", "drunk", "dance"]],
+	["greedy", ["bargain", "cheap", "price", "profit", "spirit stones", "coins", "gold"]],
+	["proud", ["best in", "finest", "nobody else", "my son", "my daughter", "famous", "the only one", "generations"]],
+	["awe", ["immortals", "flying", "heavens", "legend", "treasure", "miracle"]],
+	["joy", ["wedding", "festival", "born", "happy", "wonderful", "good harvest", "good news", "beautiful"]],
+	["think", ["they say", "people say", "i heard", "have you heard", "i wonder", "strange", "rumour", "secret"]],
+	["smile", ["welcome", "good morning", "come in", "sit down", "honour", "friend", "warm"]],
+]
+
+static func of_words(t: String, base := "calm") -> String:
+	var s := t.to_lower()
+	for row in WORDS:
+		for w in row[1]:
+			if s.contains(w):
+				return row[0]
+	return base
+
+## One of the twelve at an ordinary moment: the mood of the month first, then what they think of you.
+static func of_person(month: String, opinion: float) -> String:
+	match month:
+		"angry": return "angry"
+		"troubled": return "sad" if opinion > -15.0 else "doubt"
+		"tired": return "tired"
+		"cheerful": return "joy" if opinion >= 25.0 else "smile"
+	return of_opinion(opinion)
+
+## After something you did: how much their opinion has changed.
+static func of_change(ch: float, base: String) -> String:
+	return "joy" if ch >= 8.0 else "smile" if ch >= 3.0 else base if ch > -1.0 else "doubt" if ch > -4.0 else "angry"

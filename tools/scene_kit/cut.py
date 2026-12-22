@@ -6,7 +6,7 @@
 
 A cut: src (from the repo root), and
   how    plain   the picture as it is (skies, walls) -> jpg
-         net     an object on a plain background: BiRefNet matte + the plain background colour taken out of the edges
+         net     an object on a plain background: matte from a net (isnet-general-use) + the plain background colour taken out of the edges
          flood   the same, but only by filling the background from the border (thin things: branches, bamboo, ropes)
          both    net, and whatever is background by flood fill is taken away too (holes between spokes, bars)
          sam     an object inside a painting: box [x0,y0,x1,y1] and points [[x,y,1 = in, 0 = out], ...]
@@ -33,6 +33,7 @@ _nets = {}
 
 def net(name):
     if name not in _nets:
+        _nets.clear()                        # one at a time: they are big
         from rembg import new_session
         _nets[name] = new_session(name)
     return _nets[name]
@@ -118,7 +119,7 @@ def cut(name, d):
             a[y0:y1, x0:x1] = bg
         im = Image.fromarray(a.astype(np.uint8))
         if how != "flood":
-            al = np.asarray(net(d.get("net", "birefnet-general-lite")).predict(im)[0].convert("L")).astype(np.float32) / 255
+            al = np.asarray(net(d.get("net", "isnet-general-use")).predict(im)[0].convert("L")).astype(np.float32) / 255
             al = np.clip((al - 0.08) / 0.84, 0, 1)
         if how != "net":
             out = flood(a, bg, d.get("tol", 26), d.get("holes", 60))

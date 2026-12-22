@@ -52,9 +52,11 @@ Decided 2026-12-23 (you): a new main story that can be ignored, the whole game r
 | **S.1** | Study real translated novels, write down the style (`DESIGN/30` Part 0) | S | ✅ |
 | **S.2** | Story bible: *Three Disciples* and the Heaven-Mending Gem (`DESIGN/32`) | M | ✅ |
 | **S.3** | Playable opening: the fall of the Jiuchong Sovereign, two fights, skip button | M | ✅ |
-| **S.4** | Rewrite all 122 events and the 60 people scenes in the new style, with the new secrets | XL | in progress |
-| **S.5** | Proofread menus, items, short lines and town talk; the black seed becomes the gem | L | |
-| **S.6** | Main story in four chapters (17 scenes), Gem page, gem stages, tests, balance, playtest build 7 | L | scenes written |
+| **S.4** | Rewrite all events and the 60 people scenes in the new style, with the new secrets | XL | ✅ |
+| **S.5** | Proofread menus, items, short lines and town talk; the black seed becomes the gem | L | ✅ |
+| **S.6** | Main story in four chapters (17 scenes), Gem page, gem stages, tests, balance, playtest build 7 | L | story and Gem page ✅, build waits for S.7 |
+| **S.7** | Everything from parts: scene kit for all event, story, title and board pictures (`DESIGN/33`) | XL | in progress |
+| **S.8** | Living faces: moods, blinking, tears, in events, talks, shops and fights (`DESIGN/33`) | L | ✅ |
 
 ### L4a · Sixty lives
 *You notice: people train, travel, break through, grow old and die without you.*

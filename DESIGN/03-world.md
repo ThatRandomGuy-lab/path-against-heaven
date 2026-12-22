@@ -53,7 +53,7 @@ Approximate realm bands guide difficulty; nothing stops you from going anywhere 
 | Faction | Chinese | Where | Nature | Role |
 |---|---|---|---|---|
 | Qingxu Sect | 清虚宗 | Qinghe Kingdom | Small, poor, righteous | Talentless mortal origin: you start as a servant disciple |
-| Xuanji Sect | 玄机宗 | Yunmu Mountains | Strongest mid-tier sect, scheming | Sect genius origin: golden disciple, groomed for a hidden purpose |
+| Xuanji Sect | 玄机宗 | Yunmu Mountains | Strongest mid-tier sect, scheming | Sect genius origin: core disciple, groomed for a hidden purpose |
 | Xuesha Sect | 血煞宗 ("Blood Fiend") | Xuezhao Marsh | Demonic: blood arts, puppetry | Demonic cultivator origin: inner disciple |
 | Lei, Tuoba and Gongsun clans | 雷 / 拓跋 / 公孙 | Tiexue Plains | Warring clans | Serve, betray, or end the war |
 | Wanbao Pavilion | 万宝阁 | Wanbao City | Merchant power | Auctions, shops, appraisal |
