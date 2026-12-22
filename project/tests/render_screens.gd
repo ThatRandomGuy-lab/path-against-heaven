@@ -151,6 +151,8 @@ func _all_screens() -> void:
 		await _title_screens()
 	if _want("hub"):
 		await _hub_screens()
+	if _want("town"):
+		await _town_screens()
 	if _want("char"):
 		await _char_screens()
 	if _want("hub"):
@@ -267,6 +269,32 @@ func _hub_screens() -> void:
 			h._open_store("camp")
 			await _shot("market_camp", h)
 		await _drop(h)
+
+## L1.7: the town picture on a crowded day (hurt, with a task and a peddler), its menus, a burned village, the woods.
+func _town_screens() -> void:
+	var l := _life("willow_ferry", "willow_ferry")
+	l.c.injury_days = 40.0
+	l.c.materials["Iron Tusk"] = 3
+	l.world.peddler = {"until": l.c.day + 5.0}
+	var h: Control = await _scene("res://scenes/residence.tscn")
+	await _shot("town", h)
+	for s in ["shop", "tavern", "clinic", "home", "gate", "ferry"]:
+		h.town.hits.get_node("spot_" + s).mouse_entered.emit()
+		h._town_spot(s)
+		await _shot("town_" + s, h)
+	h._open_talk(Town.host(l, "shop"))
+	await _shot("town_talk", h)
+	h._open_folk()
+	await _shot("town_people", h)
+	h._walk(true)
+	await _shot("town_woods", h)
+	h._walk(false)
+	h._town_action("hub")
+	await _shot("town_hub", h)
+	l.world.flags["burned_willow_ferry"] = l.c.day + 100.0
+	h._town_action("town")
+	await _shot("town_burned", h)
+	await _drop(h)
 
 func _char_screens() -> void:
 	_rich("xuanji", "")

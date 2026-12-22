@@ -11246,5 +11246,47 @@
     "seed": null
    }
   ]
+ },
+ "TOWN-willow-0": {
+  "batch": "batch10c_willow_ferry",
+  "workflow": "1744820-20261222131213576-lowt",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 103000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, background art for a game, elevated front view of an ancient chinese fishing village clearing, empty village ground, no buildings, packed dirt paths through short grass, wide calm river behind, wooden pier and a small covered ferry boat on the left, weeping willow trees, misty layered mountains on the far bank, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch10c_willow_ferry/TOWN-willow-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TOWN-willow-1": {
+  "batch": "batch10c_willow_ferry",
+  "workflow": "1744820-20261222131224941-55dj",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 103001,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, background art for a game, elevated front view of an ancient chinese fishing village clearing, empty village ground, no buildings, packed dirt paths through short grass, wide calm river behind, wooden pier and a small covered ferry boat on the left, weeping willow trees, misty layered mountains on the far bank, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch10c_willow_ferry/TOWN-willow-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TOWN-willow-2": {
+  "batch": "batch10c_willow_ferry",
+  "workflow": "1744820-20261222131301824-j0zx",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 103012,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, background art for a game, elevated front view of an ancient chinese fishing village clearing, empty village ground, no buildings, packed dirt paths through short grass, wide calm river behind, wooden pier and an old chinese wooden ferry boat with a woven straw canopy on the left, (weeping willow trees with long hanging branches:1.4), misty layered mountains on the far bank, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch10c_willow_ferry/TOWN-willow-2_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

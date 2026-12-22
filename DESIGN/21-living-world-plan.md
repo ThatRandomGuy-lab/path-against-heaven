@@ -75,10 +75,10 @@ L4 in steps: **a** monthly life of 60 people · **b** bonds, grudges and memory 
 | 1.4 ✅ | "Make a person" tool, and a sheet showing every hair with every face and robe | High | 1.2, 1.3 | M |
 | 1.5 ✅ | **Painting test 2, buildings:** roofs, walls, doors, gate, fence, lanterns, signs, all from one angle | High | your OK for the cost | M |
 | 1.6 ✅ | Five buildings from those parts: home, shop, tavern, clinic, village gate | High | 1.5 | M |
-| 1.7 | Willow Ferry as one picture: ground, river, buildings from the kit; a building lights up with its name under the mouse, and a click opens it | High | 1.6 | M |
-| 1.8 | The menus behind the buildings: shop (buy and sell), tavern, clinic, home; the gate leads out. A wild spot outside the village opens the fight arena | High | 1.7 | M |
+| 1.7 ✅ | Willow Ferry as one picture: ground, river, buildings from the kit; a building lights up with its name under the mouse, and a click opens it | High | 1.6 | M |
+| 1.8 ✅ | The menus behind the buildings: shop (buy and sell), tavern, clinic, home; the gate leads out. A wild spot outside the village opens the fight arena | High | 1.7 | M |
 | 1.9 | ~~Walking clock~~ dropped: without walking, time passes only through travel and actions | – | – | – |
-| 1.10 | 10 people who are in different places from day to day; each place lists them with name and portrait; click to talk | Medium | 1.4, 1.7 | M |
+| 1.10 ✅ | 10 people who are in different places from day to day; each place lists them with name and portrait; click to talk | Medium | 1.4, 1.7 | M |
 | 1.11 | Tests, screens at all text sizes, Windows build, checklist | High | all | M |
 
 **You decide after L1:** does the look hold together, is clicking through the town quick and clear, do the people feel like they live there.

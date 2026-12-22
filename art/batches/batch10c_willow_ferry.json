@@ -1,0 +1,42 @@
+{
+ "batch": "batch10c_willow_ferry",
+ "buzz_cap": 12,
+ "jobs": [
+  {
+   "id": "TOWN-willow-0",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 103000,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/town_willow.png",
+   "strength": 0.6,
+   "prompt": "no humans, scenery, background art for a game, elevated front view of an ancient chinese fishing village clearing, empty village ground, no buildings, packed dirt paths through short grass, wide calm river behind, wooden pier and a small covered ferry boat on the left, weeping willow trees, misty layered mountains on the far bank, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, 1girl, 1boy, house, building, pagoda, temple, gate, torii, tower, fence, text, frame, night, sunset, animal, bridge, modern"
+  },
+  {
+   "id": "TOWN-willow-1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 103001,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/town_willow.png",
+   "strength": 0.7,
+   "prompt": "no humans, scenery, background art for a game, elevated front view of an ancient chinese fishing village clearing, empty village ground, no buildings, packed dirt paths through short grass, wide calm river behind, wooden pier and a small covered ferry boat on the left, weeping willow trees, misty layered mountains on the far bank, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, 1girl, 1boy, house, building, pagoda, temple, gate, torii, tower, fence, text, frame, night, sunset, animal, bridge, modern"
+  },
+  {
+   "id": "TOWN-willow-2",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 103012,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/town_willow2.png",
+   "strength": 0.45,
+   "prompt": "no humans, scenery, background art for a game, elevated front view of an ancient chinese fishing village clearing, empty village ground, no buildings, packed dirt paths through short grass, wide calm river behind, wooden pier and an old chinese wooden ferry boat with a woven straw canopy on the left, (weeping willow trees with long hanging branches:1.4), misty layered mountains on the far bank, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, 1girl, 1boy, house, building, pagoda, temple, gate, torii, tower, fence, text, frame, night, sunset, animal, bridge, modern"
+  }
+ ]
+}

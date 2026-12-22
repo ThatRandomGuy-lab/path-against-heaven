@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** new plan approved; **L1 test region in progress**, 2 of 11 tasks done (`DESIGN/21`). The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people. **Playtest build 2** is out; your notes go into L1.
+**Last updated:** 2026-12-22 · **Overall:** new plan approved; **L1 test region: Willow Ferry can be played** (`DESIGN/24`), 8 of 10 tasks done (`DESIGN/21`). The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people. **Playtest build 2** is out; your notes go into L1.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -41,8 +41,11 @@
 | 1.4 Make-a-person tool | ✅ portraits: 36 combinations, any hair, skin, eye and cloth colour (`DESIGN/shots/kit/portraits_game.jpg`). Figures keep one hairstyle and one robe until they are painted |
 | 1.2 Painting test 1, people | 🟡 portraits ✅: per gender 3 hairstyles, 3 faces (one old), 2 robes. Fight figures (new hair and village clothes) not painted yet. 92 of 140 Buzz spent; 8 of that were repaints |
 | 1.5 Painting test 2, buildings | ✅ 32 parts from 9 paintings, 36 of 70 Buzz (`DESIGN/23`) |
-| 1.6 Five buildings from parts | ✅ approved (`DESIGN/shots/kit/buildings.jpg`); in the game with 1.7 |
-| 1.7–1.11 | ⬜ |
+| 1.6 Five buildings from parts | ✅ approved (`DESIGN/shots/kit/buildings.jpg`); in the game |
+| 1.7 Willow Ferry as one picture (`DESIGN/24`) | ✅ ground painted for 12 of 12 Buzz; buildings light up with their name |
+| 1.8 Menus: shop, tavern, clinic, homes, gate, ferry; willow woods with a boar fight | ✅ |
+| 1.10 Ten villagers who change places, grow old and are followed by others | ✅ they only talk for now |
+| 1.11 Tests, screens, balance, build 3 | 🟡 |
 
 **Checks (2026-12-22):** all 33 suites pass, the bullet speed test included (limit 8.0 ms).
 

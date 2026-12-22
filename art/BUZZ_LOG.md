@@ -763,3 +763,6 @@
 | 2026-12-22 12:56 | batch10a_people_kit | KITP-f-robe | 4.0 | succeeded |
 | 2026-12-22 12:57 | batch10a_people_kit | KITP-m-short-2 | 4.0 | succeeded |
 | 2026-12-22 12:57 | batch10a_people_kit | KITP-m-rugged-2 | 4.0 | succeeded |
+| 2026-12-22 13:12 | batch10c_willow_ferry | TOWN-willow-0 | 4.0 | succeeded |
+| 2026-12-22 13:12 | batch10c_willow_ferry | TOWN-willow-1 | 4.0 | succeeded |
+| 2026-12-22 13:13 | batch10c_willow_ferry | TOWN-willow-2 | 4.0 | succeeded |

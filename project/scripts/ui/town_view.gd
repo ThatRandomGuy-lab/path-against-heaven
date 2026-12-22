@@ -1,0 +1,203 @@
+class_name TownView
+extends Control
+## The town as one picture (DESIGN/21 L1.7): buildings light up with their name under the mouse and open their menu.
+## `chosen` gives the spot's id. Also shows a wild place: the same picture-with-spots without buildings.
+
+signal chosen(id: String)
+signal pressed(action: String)
+
+const BAR := [["Cultivate & tasks", "hub"], ["People", "people"], ["Character (C)", "character"], ["Journal", "journal"], ["Settings", "settings"], ["World map", "map"], ["Save & menu", "menu"]]
+const LIT := Color(1.2, 1.15, 1.02)
+
+var loc := ""
+var wild := false
+var pic: TextureRect
+var world_box: Node2D
+var hits: Control
+var tag: PanelContainer
+var tag_label: Label
+var top: Label
+var stats: Label
+var notes: VBoxContainer
+var bar: HBoxContainer
+var _built := ""
+
+func _init() -> void:
+	size = Ui.STAGE
+	clip_contents = true
+	mouse_filter = Control.MOUSE_FILTER_STOP   # nothing behind the picture can be clicked
+	pic = TextureRect.new()
+	pic.size = Ui.STAGE
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(pic)
+	world_box = Node2D.new()
+	add_child(world_box)
+	hits = Control.new()
+	hits.size = Ui.STAGE
+	hits.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hits)
+	# a slim strip on top: the place, the date and you
+	var card := _panel(Vector2(16, 10))
+	card.custom_minimum_size = Vector2(1888, 0)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 24)
+	card.add_child(row)
+	top = Ui.label("", 30)
+	row.add_child(top)
+	stats = Ui.label("", 18)
+	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(stats)
+	# top right: anything special here today (letters, tasks, the peddler)
+	notes = VBoxContainer.new()
+	notes.position = Vector2(1360, 84)
+	notes.custom_minimum_size = Vector2(544, 0)
+	notes.add_theme_constant_override("separation", 6)
+	add_child(notes)
+	bar = HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 8)
+	bar.position = Vector2(16, 1004)
+	bar.custom_minimum_size = Vector2(1888, 62)
+	add_child(bar)
+	for b in BAR:
+		_button(b[0], func(): pressed.emit(b[1]), bar)
+	tag = _panel(Vector2.ZERO)
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag_label = Ui.label("", 28)
+	tag.add_child(tag_label)
+	tag.visible = false
+
+func _panel(at: Vector2) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.96, 0.92, 0.82, 0.94)
+	sb.border_color = Color(0.36, 0.25, 0.15)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(6)
+	sb.set_content_margin_all(10)
+	sb.content_margin_left = 16
+	sb.content_margin_right = 16
+	p.add_theme_stylebox_override("panel", sb)
+	p.position = at
+	add_child(p)
+	return p
+
+func _button(text: String, cb: Callable, parent: Control) -> Button:
+	var b := Ui.button(text, cb)
+	b.toggle_mode = false
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size = Vector2(0, 62)
+	b.add_theme_font_size_override("font_size", Ui.fs(18))
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	parent.add_child(b)
+	return b
+
+## Bring the picture up to date. `extra` = [[text, Callable], ...]: what else this place offers today.
+func update(life: Life, extra: Array) -> void:
+	loc = life.c.location
+	var burned := World.burned(life, loc)
+	var key := "%s|%s|%s" % [loc, wild, burned]
+	if key != _built:
+		_built = key
+		_build(burned)
+	top.text = String(Town.data(loc).wild.name) if wild else String(life.here().get("name", ""))
+	stats.text = "%s · Age %d · %s · %d spirit stones%s" % [Life.date_text(life.c.day), floori(life.c.age_years()), life.c.label(), life.c.spirit_stones,
+		" · Injured: %d days left" % ceili(life.c.injury_days) if life.c.injury_days > 0.0 else ""]
+	# one line at every text size: only the longest line at the biggest text gets a little smaller
+	var px := Ui.fs(18 * 1.1)
+	var room := 1830.0 - top.get_minimum_size().x
+	var wide := UiTheme.body_font().get_string_size(stats.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	stats.add_theme_font_size_override("font_size", floori(px * minf(1.0, room / maxf(wide, 1.0))))
+	notes.position.y = 28.0 + maxf(top.get_minimum_size().y, stats.get_minimum_size().y) + 14.0
+	for ch in notes.get_children():
+		notes.remove_child(ch)
+		ch.queue_free()
+	if not wild:
+		for e in extra:
+			_button(e[0], e[1], notes)
+	bar.visible = not wild
+	tag.visible = false
+
+func _build(burned: bool) -> void:
+	var d := Town.data(loc)
+	pic.texture = load(d.wild.art if wild else d.art)
+	for ch in world_box.get_children() + hits.get_children():   # not free(): one of them may be the button just clicked
+		ch.get_parent().remove_child(ch)
+		ch.queue_free()
+	if wild:
+		for id in d.wild.spots:
+			_hit(id, d.wild.spots[id][0], d.wild.spots[id][1], null)
+		return
+	for s in d.spots:
+		var b: Building = null
+		var r: Rect2 = d.get("area", {}).get(s[0], Rect2())
+		if s[1] != "":
+			var sh := Polygon2D.new()   # a soft shadow on the ground
+			var half := (Building.BAY * (Building.PLANS[s[1]].get("bays", [0, 0, 0]) as Array).size() * 0.5 + 40.0) * float(s[4])
+			sh.polygon = PackedVector2Array([Vector2(-half, -16), Vector2(half, -16), Vector2(half + 26, 5), Vector2(half - 14, 15), Vector2(-half + 34, 15), Vector2(-half + 6, 3)])
+			sh.color = Color(0.1, 0.12, 0.05, 0.28)
+			sh.position = Vector2(s[2], s[3])
+			world_box.add_child(sh)
+			b = Building.new()
+			world_box.add_child(b)
+			b.build(Building.PLANS[s[1]])
+			b.position = Vector2(s[2], s[3])
+			b.scale = Vector2(s[4], s[4])
+			b.modulate = _base(burned, s[0])
+			r = _bounds(b)
+		_hit(s[0], Town.place_name(loc, s[0]) + (" · burned, closed" if burned and s[0] in ["shop", "tavern"] else ""), r, b)
+
+func _base(burned: bool, id: String) -> Color:
+	return Color(0.45, 0.4, 0.38) if burned and id != "gate" else Color.WHITE
+
+static func _bounds(b: Building) -> Rect2:
+	var r := Rect2()
+	for s in b.get_children():
+		if s is Sprite2D:
+			var q: Rect2 = b.transform * (s.transform * s.get_rect())
+			r = q if r.size == Vector2.ZERO else r.merge(q)
+	return r
+
+func _hit(id: String, title: String, r: Rect2, b: Building) -> void:
+	var h := Button.new()
+	h.name = "spot_" + id
+	h.flat = true
+	h.focus_mode = Control.FOCUS_NONE
+	h.position = r.position
+	h.size = r.size
+	h.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var empty := StyleBoxEmpty.new()
+	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+		h.add_theme_stylebox_override(st, empty)
+	var glow: Panel = null
+	if b == null:   # an area without a building gets a soft frame instead
+		glow = Panel.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(1, 0.95, 0.75, 0.16)
+		sb.border_color = Color(1, 0.95, 0.75, 0.75)
+		sb.set_border_width_all(3)
+		sb.set_corner_radius_all(18)
+		glow.add_theme_stylebox_override("panel", sb)
+		glow.size = r.size
+		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		glow.visible = false
+		h.add_child(glow)
+	var base := b.modulate if b else Color.WHITE
+	h.mouse_entered.connect(func(): _light(b, glow, base, true, title, r))
+	h.mouse_exited.connect(func(): _light(b, glow, base, false, title, r))
+	h.pressed.connect(func(): chosen.emit(id))
+	hits.add_child(h)
+
+func _light(b: Building, glow: Panel, base: Color, on: bool, title: String, r: Rect2) -> void:
+	if b:
+		b.modulate = base * LIT if on else base
+	if glow:
+		glow.visible = on
+	tag.visible = on
+	if on:
+		tag_label.text = title
+		tag.reset_size()
+		tag.position = Vector2(clampf(r.get_center().x - tag.size.x * 0.5, 8.0, Ui.STAGE.x - tag.size.x - 8.0), maxf(8.0, r.position.y - tag.size.y - 6.0))

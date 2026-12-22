@@ -30,7 +30,7 @@ const LOCATIONS := {
 		"services": {"market": "qinghe", "inn": true, "tavern": true},
 		"desc": "The river capital of a mortal kingdom. Cultivators are rare here and treated like lords."},
 	"willow_ferry": {"name": "Willow Ferry", "region": "qinghe", "kind": "village", "pos": Vector2(0.42, 0.66), "qi": 0.7,
-		"services": {"inn": true},
+		"services": {"market": "willow", "inn": true, "tavern": true},
 		"desc": "A fishing village where the ferry crosses towards Wanbao City."},
 	"iron_tusk_hills": {"name": "Iron-Tusk Hills", "region": "qinghe", "kind": "ground", "pos": Vector2(0.12, 0.84), "qi": 0.9,
 		"services": {"ground": "hills"},
@@ -140,6 +140,10 @@ const MARKETS := {
 	"wanbao": {"name": "Wanbao Grand Market", "buy": 0.95, "sell": 1.25, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor", "tempering_pill", "mending_pill", "incense", "pure_heart_pill", "enlightenment_tea", "soul_jade", "jade_face_pill", "qi_thread_pill", "longevity_fruit", "purification_pill", "sun_flame_fruit", "frost_spirit_jade", "poison_seal_pill", "veil_talisman"],
 		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "acc_tiger", "acc_wind", "fly_wind", "fly_cloud",
 			"head_spirit", "belt_spirit", "boots_spirit", "ring_charm", "ring_fortune", "art_bell", "art_mirror", "art_seal", "art_needles", "head_earth", "art_gourd"]},
+	# L1.8: a village shop (dear, small, pays less) and the pills on the village doctor's shelf
+	"willow": {"name": "Willow Ferry Shop", "buy": 1.15, "sell": 0.9, "stock": ["qi_gathering", "pill_vitality", "tal_edge", "tempering_herbs"],
+		"gear": ["weapon_mortal", "robe_mortal", "boots_mortal"]},
+	"willow_clinic": {"name": "Willow Ferry Clinic", "buy": 1.0, "sell": 0.8, "stock": ["healing_pill", "pill_vitality"], "gear": []},
 	"peddler": {"name": "Travelling Peddler", "buy": 1.3, "sell": 0.8, "stock": ["qi_gathering", "healing_pill", "pill_vitality", "pill_qi", "tal_edge"],
 		"gear": ["weapon_mortal"]},
 }

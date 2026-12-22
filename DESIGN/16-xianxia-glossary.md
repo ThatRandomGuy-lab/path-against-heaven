@@ -40,6 +40,8 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Jiuchong Heaven Sect | 九重天宗 | The fallen great sect whose inheritances everyone fights over (DESIGN/03, 05). |
 | Qinghe Kingdom | 清河国 | The mortal kingdom. |
 | Wanbao City | 万宝城 | The free city. |
+| Willow Ferry | 柳渡 | The fishing village on the Qinghe river, the first town you click (DESIGN/24). |
+| The Moored Boat | 泊舟酒肆 | Its tavern. |
 | The Red-Silk Thief | 红绸盗 | A road thief on the Bounty Hall board (2.4). |
 | Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
 | The Xuesha raids | 血煞宗劫掠 | The Blood Fiend Sect's captive-taking season in the Qinghe Kingdom (2.5). |

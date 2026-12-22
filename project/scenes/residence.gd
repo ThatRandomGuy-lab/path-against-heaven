@@ -192,6 +192,12 @@ func _build() -> void:
 	act_box.add_theme_constant_override("separation", 3)
 	act_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	asc.add_child(act_box)
+	page = [left, mid, right]
+	town = TownView.new()   # L1.7: a town is one picture you click; the panels above stay behind it ("Cultivate & tasks")
+	town.visible = false
+	add_child(town)
+	town.chosen.connect(_town_spot)
+	town.pressed.connect(_town_action)
 	# (your note 8: no Maximize/Minimize/Quit row here; display mode lives in Settings, Quit in the menus)
 	# modal dialog over a dimmed screen
 	dim = Ui.fill(ColorRect.new())
@@ -205,6 +211,18 @@ func _build() -> void:
 	dialog.custom_minimum_size = Vector2(DIALOG_W + 100, 0)
 	dialog.visible = false
 	add_child(dialog)
+	side = PanelContainer.new()   # L1.8: whoever runs the place, beside its menu
+	side.add_theme_stylebox_override("panel", Ui.parchment())
+	side.visible = false
+	add_child(side)
+	var ssc2 := ScrollContainer.new()
+	ssc2.custom_minimum_size = Vector2(SIDE_W, 780)
+	ssc2.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	side.add_child(ssc2)
+	side_box = VBoxContainer.new()
+	side_box.custom_minimum_size = Vector2(SIDE_W - 14, 0)
+	side_box.add_theme_constant_override("separation", 8)
+	ssc2.add_child(side_box)
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(DIALOG_W + 20, 500)
 	dialog_scroll = sc
@@ -234,6 +252,13 @@ func _build() -> void:
 ## truly cannot fit scrolls.
 const DIALOG_W := 1300.0
 const DIALOG_MAX_H := 900.0
+const SIDE_W := 310.0
+var town: TownView
+var page: Array = []         # the three panels of the cultivation page, off while the town shows
+var town_on := true          # false = the cultivation page is in front of the town picture
+var at_place := ""           # the building whose menu is open ("" = none): its host's portrait stands beside it
+var side: PanelContainer
+var side_box: VBoxContainer
 
 func _fit_dialog() -> void:
 	if dialog_scroll == null or dialog_box == null:
@@ -241,6 +266,12 @@ func _fit_dialog() -> void:
 	dialog_scroll.custom_minimum_size.y = clampf(dialog_box.get_combined_minimum_size().y, 180.0, DIALOG_MAX_H)
 	dialog.reset_size()
 	dialog.position = Vector2((1920.0 - dialog.size.x) / 2.0, maxf(8.0, (1080.0 - dialog.size.y) / 2.0))
+	if side.visible:
+		(side.get_child(0) as Control).custom_minimum_size.y = clampf(side_box.get_combined_minimum_size().y, 180.0, DIALOG_MAX_H)
+		side.reset_size()
+		var x := maxf(4.0, (1920.0 - dialog.size.x - side.size.x - 8.0) / 2.0)
+		side.position = Vector2(x, maxf(8.0, minf(dialog.position.y, 1072.0 - side.size.y)))
+		dialog.position.x = x + side.size.x + 8.0
 
 func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -264,13 +295,19 @@ func _build_actions() -> void:
 	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
 	cult.append(["练", "Train (body, sense, Dao, Qi)", _open_training])
 	cult.append(["锻", "Forge body (stage %d / 9)" % Forging.stage(c), _open_forging])
-	if (S.has("inn") and not World.burned(life, c.location)) or not cave.is_empty():
+	var burned := World.burned(life, c.location)
+	if (S.has("inn") and not burned) or not cave.is_empty():
 		cult.append(["歇", "Rest", _open_rest])
 	var here := []
 	var g := WorldMap.ground_at(c.location)
 	if g != "":
 		here.append(["猎", "Hunt · %s" % CombatWorld.GROUNDS[g].name, func(): _open_ground(g)])
-	if S.has("market"):
+	var shown_in_town := 0
+	if Town.has(c.location):
+		here.append(["镇", "Back to %s" % life.here().get("name", "the town"), func(): _town_action("town")])
+		shown_in_town += 1
+	if S.has("market") and not burned:
+		shown_in_town += 1
 		here.append(["市", String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
 	if life.sect_store_here():
 		here.append(["宗", "Treasure Pavilion · %s" % c.sect, func(): _open_store("sect")])
@@ -306,11 +343,18 @@ func _build_actions() -> void:
 	if S.has("realm"):   # M1b.2c 2.2: a secret realm 秘境 (sealed for a year after you clear it)
 		var rid := String(S.realm)
 		here.append(["秘", SecretRealm.button_text(life, rid), (func(): _play_event(String(SecretRealm.REALMS[rid].event))) if SecretRealm.is_open(life, rid) else Callable()])
-	if S.has("tavern"):
+	var extra := here.slice(shown_in_town).filter(func(e): return (e[2] as Callable).is_valid()).map(func(e): return [e[1], e[2]])
+	if S.has("tavern") and not burned:
 		here.append(["酒", "Tavern: drink and listen", _open_tavern])
 	GameSettings.load_once()
 	if S.has("pleasure") and GameSettings.adult and c.age_years() >= 18.0:
 		here.append(["灯", "House of Drifting Lanterns (18+)", func(): _play_event("pleasure_house")])
+	town.visible = town_on and Town.has(c.location)
+	for p in page:
+		p.visible = not town.visible
+	if town.visible:
+		town.update(life, extra)
+		back_art.texture = town.pic.texture
 	var you := [["World map", _to_map], ["Character (C)", _open_character], ["Journal", _open_journal],
 		["Settings", _open_settings], ["Save & menu", _to_menu]]
 	bt_btn = null
@@ -439,9 +483,12 @@ func _open_dialog(title: String) -> void:
 	dialog_box.add_child(head)
 	dialog.visible = true
 	dim.visible = true
+	_show_side({} if at_place == "" else Town.host(life, at_place), true)
 
 func _close_dialog() -> void:
 	dialog.visible = false
+	side.visible = false
+	at_place = ""
 	dim.visible = false
 	lapse_on = false
 	_refresh()
@@ -1155,6 +1202,193 @@ func _open_rooms() -> void:
 				_close_dialog())
 		b.disabled = c.spirit_stones < cost
 	_btn("Close", _close_dialog)
+
+# --- L1.7–L1.10: the town picture and its menus (looking around and talking cost no time)
+func _town_action(what: String) -> void:
+	match what:
+		"hub", "town":
+			town_on = what == "town"
+			_refresh()
+		"people": _open_folk()
+		"character": _open_character()
+		"journal": _open_journal()
+		"settings": _open_settings()
+		"map": _to_map()
+		"menu": _to_menu()
+
+func _town_spot(id: String) -> void:
+	if town.wild:
+		if id == "back":
+			_walk(false)
+		elif id == "boars":
+			_open_boars()
+		return
+	at_place = id
+	if Town.closed(life, id):
+		_open_dialog(Town.place_name(c.location, id))
+		_text("Black beams and wet ash. A board is nailed over the door. They hope to open again within the year.")
+		_btn("Leave", _close_dialog)
+		return
+	match id:
+		"shop": _open_store(String(life.here().services.market))
+		"tavern": _town_tavern()
+		"clinic": _town_clinic()
+		"home": _town_home()
+		"gate", "ferry": _town_road(id)
+
+func _walk(wild: bool) -> void:
+	at_place = ""
+	town.wild = wild
+	_close_dialog()
+
+## The host large, everybody else at this place as a small portrait with a name. Click = talk.
+func _show_side(p: Dictionary, others: bool) -> void:
+	for ch in side_box.get_children():
+		side_box.remove_child(ch)
+		ch.queue_free()
+	side.visible = not p.is_empty()
+	if p.is_empty():
+		return
+	var pic := PersonPortrait.new()
+	pic.custom_minimum_size = Vector2(SIDE_W - 14, 400)
+	pic.show_person(p.look, Town.age(life, p), Town.LIFESPAN)
+	side_box.add_child(pic)
+	var nm := Ui.label(p.name, 28)
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	side_box.add_child(nm)
+	var jb := Ui.label("%s, %d" % [Town.job(p), floori(Town.age(life, p))], 18, Color(0.3, 0.24, 0.18))
+	jb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	side_box.add_child(jb)
+	if not others:
+		return
+	var tb := _btn("Talk", func(): _open_talk(p), side_box)
+	tb.name = "talk_" + String(p.role)
+	var rest := Town.at(life, at_place).filter(func(q): return q.role != p.role)
+	if at_place == "home" or rest.is_empty():   # the homes' menu lists everybody itself
+		return
+	side_box.add_child(Ui.label("Also here", 22, Color(0.4, 0.12, 0.07)))
+	for q in rest:
+		_person_row(q, side_box, q.name)
+
+## One person of a list: small portrait and name.
+func _person_row(p: Dictionary, parent: Control, text: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(row)
+	var pic := PersonPortrait.new()
+	pic.custom_minimum_size = Vector2(70, 100)
+	pic.show_person(p.look, Town.age(life, p), Town.LIFESPAN, [], true)
+	var frame := PanelContainer.new()
+	var fs := StyleBoxFlat.new()
+	fs.bg_color = Color(0.72, 0.76, 0.7)
+	fs.border_color = Color(0.3, 0.16, 0.1)
+	fs.set_border_width_all(3)
+	fs.set_content_margin_all(3)
+	frame.add_theme_stylebox_override("panel", fs)
+	frame.add_child(pic)
+	row.add_child(frame)
+	var b := _btn(text, func(): _open_talk(p), row)
+	b.name = "talk_" + String(p.role)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+func _folk_grid(people: Array, with_place: bool) -> void:
+	var g := _grid()
+	for p in people:
+		var line := "%s, %d · %s" % [p.name, floori(Town.age(life, p)), Town.job(p)]
+		if with_place:
+			line = "%s, %d\n%s · %s" % [p.name, floori(Town.age(life, p)), Town.job(p), Town.place_name(c.location, Town.place_of(life, p)).get_slice(" (", 0)]
+		_person_row(p, g, line)
+
+func _open_folk() -> void:
+	at_place = ""
+	_open_dialog("People of %s: where they are today" % life.here().get("name", ""))
+	_folk_grid(Town.folk(life, c.location), true)
+	_btn("Close", _close_dialog)
+
+func _open_talk(p: Dictionary) -> void:
+	var from := at_place
+	_open_dialog("%s · %s" % [p.name, Town.job(p)])
+	_show_side(p, false)
+	for ln in Town.talk(life, p):
+		_text(String(ln), 24)
+	life.autosave()
+	_btn("Back", func():
+		if from == "":
+			_open_folk()
+		else:
+			_town_spot(from))
+
+func _town_tavern() -> void:
+	_open_dialog(Town.place_name(c.location, "tavern"))
+	_text("Low beams, river smoke, and a floor that creaks like a hull.", 21, Color(0.24, 0.18, 0.13))
+	var b := _btn("Buy a jar of wine and listen — 3 spirit stones", _open_tavern)
+	b.disabled = c.spirit_stones < 3
+	_btn("Take a bed and rest", _open_rest)
+	_btn("Leave", _close_dialog)
+
+func _town_clinic() -> void:
+	_open_dialog("%s · %d spirit stones" % [Town.place_name(c.location, "clinic"), c.spirit_stones])
+	_text("Bundles of drying roots hang from every beam. The bed is clean and very hard.", 21, Color(0.24, 0.18, 0.13))
+	if c.injury_days > 0.0:
+		_text("You are injured: %d days left on your own." % ceili(c.injury_days), 22, Color(0.5, 0.1, 0.05))
+		var stay := ceili(minf(Town.STAY, c.injury_days))
+		var b := _btn("Be treated — %d spirit stones, %d day%s in bed, and you are healed" % [Town.fee(life), stay, "" if stay == 1 else "s"], func():
+			if Town.heal(life):
+				life.autosave()
+				_close_dialog()
+				if not c.alive:
+					_death_screen()
+					return
+				_news())
+		b.disabled = c.spirit_stones < Town.fee(life)
+	else:
+		_text("You are in good health.", 22)
+	for id in ["healing_pill", "pill_vitality"]:
+		var p := life.price(id, "willow_clinic")
+		var nm: String = Cultivation.HUB_ITEMS[id].name if Cultivation.HUB_ITEMS.has(id) else _quick_name(id)
+		var ib := _btn("Buy %s — %d spirit stones" % [nm, p], func():
+			if life.buy(id, "willow_clinic"):
+				life.autosave()
+				_refresh()
+				_town_spot("clinic"))
+		Ui.with_icon(ib, id)
+		ib.disabled = c.spirit_stones < p
+	_btn("Leave", _close_dialog)
+
+func _town_home() -> void:
+	_open_dialog(Town.place_name(c.location, "home"))
+	var cave := life.cave_here()
+	if not cave.is_empty():
+		_text("Your %s is here: small, dry, and yours." % life.dwelling(c.location), 21, Color(0.24, 0.18, 0.13))
+		_btn("Seclude in your %s (Qi %.1f)" % [life.dwelling(c.location), life.density], func():
+			at_place = ""
+			_open_seclusion())
+		_btn("Rest in your %s" % life.dwelling(c.location), _open_rest)
+	var there := Town.at(life, "home")
+	_text("At home today:" if not there.is_empty() else "Everybody is out today. A chicken watches you.", 22)
+	_folk_grid(there, false)
+	_btn("Leave", _close_dialog)
+
+func _town_road(id: String) -> void:
+	_open_dialog(Town.place_name(c.location, id))
+	if id == "gate":
+		_text("The road goes on to Qinghe City, two days away. A footpath leaves it for the woods.", 21, Color(0.24, 0.18, 0.13))
+		_btn("Walk into the %s" % String(Town.data(c.location).wild.name).to_lower(), func(): _walk(true))
+	else:
+		_text("The rope creaks, the boat waits. The far bank belongs to the road for Wanbao City.", 21, Color(0.24, 0.18, 0.13))
+	_btn("Travel (world map)", _to_map)
+	_btn("Stay here", _close_dialog)
+
+func _open_boars() -> void:
+	at_place = ""
+	_open_dialog("Boar tracks")
+	if Town.boars_ready(life):
+		_text("Split roots, torn bark, and prints as deep as your hand. Two iron-hide boars at least, and not long gone.")
+		_btn("Follow the tracks and fight", func(): _start_fight(Town.hunt_boars(life)))
+	else:
+		_text("Old prints, half full of rain. The boars have not come back yet.")
+	_btn("Leave them", _close_dialog)
 
 func _open_tavern() -> void:
 	_open_dialog("Tavern · %s" % life.here().get("name", ""))
