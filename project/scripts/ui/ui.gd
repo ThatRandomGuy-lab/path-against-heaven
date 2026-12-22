@@ -37,6 +37,27 @@ static func button(t: String, cb: Callable, on := false) -> Button:
 	b.pressed.connect(cb)
 	return b
 
+## A named slider on one line. `cb` gets the new value.
+static func slider(text: String, value: float, lo: float, hi: float, cb: Callable, label_w := 240.0) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	var l := label(text, 22)
+	l.custom_minimum_size = Vector2(label_w, 0)
+	row.add_child(l)
+	var s := HSlider.new()
+	s.name = "slider"
+	s.min_value = lo
+	s.max_value = hi
+	s.step = 0.01
+	s.value = value
+	s.focus_mode = Control.FOCUS_NONE
+	s.custom_minimum_size = Vector2(200, 44)
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	s.value_changed.connect(cb)
+	row.add_child(s)
+	return row
+
 ## ---- window controls (menu + pause menu) ----
 const DISPLAY_MODES := ["Maximized", "Windowed", "Fullscreen", "Borderless fullscreen"]
 

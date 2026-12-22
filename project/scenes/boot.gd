@@ -67,9 +67,10 @@ func _ready() -> void:
 		life_row.add_child(lb)
 		if spec[0] == "Continue":
 			lb.disabled = Life.list_lives().filter(func(x): return x.alive and not x.incompatible).is_empty()
-	# M1b.2c: saves from before free creation cannot continue (new game required; the old save is kept)
-	if not Life.list_lives().filter(func(x): return x.alive and x.incompatible).is_empty():
-		var note := Ui.label("Your saved life was made before free creation. Start a new life to play it; the old save is kept, not deleted.", 20, Color(0.95, 0.85, 0.6))
+	# L2: a life saved by an older version cannot continue (new game required; the old save is kept)
+	var old := Life.list_lives().filter(func(x): return x.alive and x.incompatible)
+	if not old.is_empty():
+		var note := Ui.label("%s: from an older version of the game, cannot be continued. Start a new life to play; the old save is kept, not deleted." % ", ".join(old.map(func(x): return x.name)), 20, Color(0.95, 0.85, 0.6))
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		note.custom_minimum_size = Vector2(900, 0)
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

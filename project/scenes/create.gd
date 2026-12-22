@@ -1,10 +1,10 @@
 extends Control
-## Character creation as five step pages (M1b.2c 1.7, DESIGN/15 §2.4):
-##   1 Name and gender · 2 Home (the painted map) · 3 Root (Fate: the root-testing ceremony, or Choice) ·
-##   4 Talents and attributes (Fate tablets, or the Choice point shop and attribute placing) ·
-##   5 Difficulty, death mode and save slot, beside a summary of the whole build.
-## Back and Next stay visible on every page (Back on page 1 returns to the menu; Next on page 5 is "Begin this
-## life"). Next is disabled with a reason while the page is invalid. Pages 3–5 show a "Your life" sidebar.
+## Character creation as six step pages (M1b.2c 1.7, DESIGN/15 §2.4; Look: DESIGN/25):
+##   1 Name and gender · 2 Look (LookPage) · 3 Home (the painted map) · 4 Root (Fate: the root-testing ceremony, or
+##   Choice) · 5 Talents and attributes (Fate tablets, or the Choice point shop and attribute placing) ·
+##   6 Difficulty, death mode and save slot, beside a summary of the whole build.
+## Back and Next stay visible on every page (Back on page 1 returns to the menu; Next on page 6 is "Begin this
+## life"). Next is disabled with a reason while the page is invalid. Pages 4–6 show a "Your life" sidebar.
 ## Fate: separate rerolls (root 3, physique 2, bone 2, eyes 1) and +5 hidden Fortune. Choice: the 12-point budget
 ## from Creation (scripts/core/creation.gd); leftover points become 3 attribute points each (cap 25 at birth).
 ## Homes give no stats. Pages and the sidebar sit in scroll areas, so no text size can push them over the
@@ -27,8 +27,10 @@ var gender := "male"
 var slot := "life1"
 var page := 0
 
-const STEPS := ["Name", "Home", "Root", "Talents", "Begin"]
-const PAGE_TITLES := ["Who are you?", "Where does your story begin?", "Your spiritual root", "Talents and attributes", "The last choices"]
+const STEPS := ["Name", "Look", "Home", "Root", "Talents", "Begin"]
+enum {NAME, LOOK, HOME, ROOT, TALENTS, FINAL}   # the pages in order
+const START_AGE := 16.0      # creation shows a youth, always
+const PAGE_TITLES := ["Who are you?", "How do you look?", "Where does your story begin?", "Your spiritual root", "Talents and attributes", "The last choices"]
 const DIFFS := [["mortal", "Mortal", "Soft lifespan, gentler tribulations."],
 	["cultivator", "Cultivator", "The main mode: a hard lifespan."],
 	["heaven", "Heaven-Defier", "Permanent death, one ironman save."]]
@@ -44,7 +46,10 @@ var _fallback_name := {}     # the name used while both boxes are empty (kept, s
 var choice_used := false     # Choice mode was visited: a Fate re-roll must not change its base attributes
 var choice_base := {}        # Choice's base attributes once a Fate re-roll has replaced the rolled ones
 var gender_btns := {}
-var portrait: TextureRect
+var portrait: PersonPortrait
+var look := {}               # PersonLook of the new life; the Look page changes it
+var look_rng := RandomNumberGenerator.new()   # its own dice, so a look never changes a root or a talent
+var look_page: LookPage
 var home_map: HomeMap
 var stone: RootStone
 var tablets := {}
@@ -78,6 +83,7 @@ var _seen := {}              # pages already shown (the ceremony plays the first
 
 func _ready() -> void:
 	rng.randomize()
+	look_rng.randomize()
 	Controls.ensure()
 	var bg: ColorRect = Ui.fill(ColorRect.new())
 	bg.color = Color(0.1, 0.1, 0.12)
@@ -100,11 +106,11 @@ func _ready() -> void:
 	# ---- the step bar: jump back to any page, or forward while every page before it is valid
 	var steps := HBoxContainer.new()
 	steps.position = Vector2(560, 34)
-	steps.add_theme_constant_override("separation", 8)
+	steps.add_theme_constant_override("separation", 6)
 	add_child(steps)
 	for i in STEPS.size():
 		var sb := Ui.button("%d  %s" % [i + 1, STEPS[i]], func(): _go(i))
-		sb.custom_minimum_size = Vector2(252, 60)
+		sb.custom_minimum_size = Vector2(216, 60)
 		sb.clip_text = true
 		sb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		steps.add_child(sb)
@@ -136,11 +142,12 @@ func _ready() -> void:
 	sidebar.custom_minimum_size = Vector2(600, 0)
 	split.add_child(sidebar)
 	_build_sidebar()
-	_build_identity(pages[0])
-	_build_home(pages[1])
-	_build_root(pages[2])
-	_build_talents(pages[3])
-	_build_final(pages[4])
+	_build_identity(pages[NAME])
+	_build_look(pages[LOOK])
+	_build_home(pages[HOME])
+	_build_root(pages[ROOT])
+	_build_talents(pages[TALENTS])
+	_build_final(pages[FINAL])
 	# ---- bottom bar: Back, the reason line, Next / Begin
 	back_btn = _big_btn("Back", _back, Vector2(240, 80))
 	back_btn.position = Vector2(30, 950)
@@ -159,8 +166,9 @@ func _ready() -> void:
 	status.clip_text = true
 	add_child(status)
 	_roll_all()
+	_roll_look()
 	_set_home(start)
-	_go(0)
+	_go(NAME)
 	Ui.fit_stage(self)
 
 # ---------------------------------------------------------------- building blocks
@@ -221,12 +229,10 @@ func _build_identity(pv: VBoxContainer) -> void:
 	var row := _row(40)
 	pv.add_child(row)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", UiTheme._flat(Color(0.12, 0.08, 0.06), Color(0.75, 0.6, 0.3), 2, 3, 4.0))
+	frame.add_theme_stylebox_override("panel", UiTheme._flat(Color(0.72, 0.76, 0.7), Color(0.75, 0.6, 0.3), 2, 3, 4.0))
 	row.add_child(frame)
-	portrait = TextureRect.new()
-	portrait.custom_minimum_size = Vector2(500, 640)
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	portrait = PersonPortrait.new()
+	portrait.custom_minimum_size = Vector2(440, 640)
 	frame.add_child(portrait)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 14)
@@ -249,7 +255,7 @@ func _build_identity(pv: VBoxContainer) -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		grow.add_child(b)
 		gender_btns[g] = b
-	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. Your portrait changes when you come of age at 18, and your robe follows your sect and rank.", 19, 900))
+	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. You choose your look on the next page. Your clothes are your own until a sect gives you its robe.", 19, 900))
 
 ## One labelled name box; typing in it makes the name yours (the gender no longer changes it).
 func _name_box(row: HBoxContainer, title: String, text: String) -> LineEdit:
@@ -278,6 +284,7 @@ func _random_name() -> void:
 func _set_gender(g: String) -> void:
 	if g != gender:
 		gender = g
+		_roll_look()
 		_fallback_name = {}
 		if name_auto:   # an untouched default or rolled name follows the gender; the surname stays
 			var was := given_edit.text
@@ -306,7 +313,20 @@ func _full_name() -> String:
 	var n := _name_parts()
 	return ("%s %s" % [n.surname, n.given]).strip_edges()
 
-# ---------------------------------------------------------------- page 2: your home on the map (M1b.3)
+# ---------------------------------------------------------------- page 2: your look (DESIGN/25)
+func _build_look(pv: VBoxContainer) -> void:
+	look_page = LookPage.new()
+	look_page.rng = look_rng
+	look_page.changed.connect(func(): portrait.show_look(look, START_AGE, 100.0))
+	pv.add_child(look_page)
+
+## A whole new look: at the start, and when the gender changes.
+func _roll_look() -> void:
+	look = PersonLook.make_hero(look_rng, gender, START_AGE)
+	look_page.open(look, START_AGE)
+	portrait.show_look(look, START_AGE, 100.0)
+
+# ---------------------------------------------------------------- page 3: your home on the map (M1b.3)
 func _build_home(pv: VBoxContainer) -> void:
 	pv.add_child(_wrap("Your home decides where your story begins, not how strong you are. You have no sect yet.", 18, 1700))
 	home_map = HomeMap.new()
@@ -319,7 +339,7 @@ func _set_home(id: String) -> void:
 	home_map.show_home(id)
 	_refresh()
 
-# ---------------------------------------------------------------- page 3: the root
+# ---------------------------------------------------------------- page 4: the root
 func _build_root(pv: VBoxContainer) -> void:
 	var mrow := _row(16)
 	pv.add_child(mrow)
@@ -376,7 +396,7 @@ func _tick_box(on: bool) -> Texture2D:
 		_ticks[on] = ImageTexture.create_from_image(img)
 	return _ticks[on]
 
-# ---------------------------------------------------------------- page 4: talents and attributes
+# ---------------------------------------------------------------- page 5: talents and attributes
 func _build_talents(pv: VBoxContainer) -> void:
 	var trow := _row(16)
 	pv.add_child(trow)
@@ -448,7 +468,7 @@ func _place(a: String, d: int) -> void:
 		placement[a] = nv
 	_refresh()
 
-# ---------------------------------------------------------------- page 5: difficulty, death mode, slot
+# ---------------------------------------------------------------- page 6: difficulty, death mode, slot
 func _build_final(pv: VBoxContainer) -> void:
 	pv.add_theme_constant_override("separation", 8)
 	pv.add_child(Ui.label("Difficulty", 24))
@@ -487,8 +507,8 @@ func _build_final(pv: VBoxContainer) -> void:
 			if first_free < 0: first_free = k
 		else:
 			var x: Dictionary = found[0]
-			t = "Slot %d\n%s, %s%s" % [k + 1, x.name, x.realm, " (old rules)" if x.incompatible else (" (overwrite!)" if x.alive else " (dead)")]
-			if first_free < 0 and (not x.alive or x.incompatible): first_free = k
+			t = "Slot %d\n%s, %s%s" % [k + 1, x.name, x.realm, " (from an older version; it is kept)" if x.incompatible else (" (overwrite!)" if x.alive else " (dead)")]
+			if first_free < 0 and not x.alive: first_free = k
 		var b := _choice_btn(t, 0, func():
 			slot = s
 			_refresh(), 18)
@@ -496,6 +516,8 @@ func _build_final(pv: VBoxContainer) -> void:
 		b.clip_text = false
 		srow.add_child(b)
 		slot_btns[s] = b
+	for x in lives:   # no free slot: one with a life that cannot be continued anyway (its file is set aside)
+		if first_free < 0 and x.incompatible: first_free = int(String(x.slot).trim_prefix("life")) - 1
 	if first_free < 0: first_free = 2
 	slot = "life%d" % (first_free + 1)
 	pv.add_child(_wrap("Check your life on the right, then begin.", 17, 1000))
@@ -542,28 +564,28 @@ func _go(p: int) -> void:
 	choice_used = choice_used or root_mode == "choice"
 	for i in pages.size():
 		(pages[i] as Control).visible = i == p
-	sidebar.visible = p >= 2
+	sidebar.visible = p >= ROOT
 	sidebar.custom_minimum_size.x = 720 if p == STEPS.size() - 1 else 600
-	attr_head.visible = p != 3
-	attr_label.visible = p != 3
+	attr_head.visible = p != TALENTS
+	attr_label.visible = p != TALENTS
 	page_scroll.scroll_vertical = 0
 	var first := not _seen.has(p)
 	_seen[p] = true
 	# M1b.2c playtest (DESIGN/15 §12): coming forward onto a Fate roll again rolls it anew, rerolls restored.
 	# Going back onto a page, or jumping over it, changes nothing.
-	var again := forward and not first and root_mode == "fate" and p in [2, 3]
+	var again := forward and not first and root_mode == "fate" and p in [ROOT, TALENTS]
 	if again:
 		_roll_page(p)
-	if p == 2:
+	if p == ROOT:
 		_refresh(first or again, "")
-	elif p == 3:
+	elif p == TALENTS:
 		_refresh(false, "all" if first or again else "")
 	else:
 		_refresh()
 
-## Page 3 (index 2) rolls the root; page 4 the talents and attributes.
+## The Root page rolls the root, the Talents page the talents and attributes.
 func _roll_page(p: int) -> void:
-	if p == 2:
+	if p == ROOT:
 		rerolls["root"] = REROLLS.root
 		root = Talents.roll_root(rng)
 		return
@@ -591,9 +613,9 @@ func _next() -> void:
 
 ## Why a page cannot be left forward ("" when it can).
 func _page_problem(p: int) -> String:
-	if root_mode == "fate" or p < 2:
+	if root_mode == "fate" or p < ROOT:
 		return ""
-	if p == 2:
+	if p == ROOT:
 		if chosen.size() < 1 or chosen.size() > 5:
 			return "Pick 1–5 elements."
 		var rc: Dictionary = Creation.root_check(_choice_root())
@@ -712,9 +734,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	# page 1
 	for g in gender_btns:
 		gender_btns[g].button_pressed = g == gender
-	if portrait:
-		Looks.set_portrait(portrait, Looks.portrait(gender, 16.0), Looks.robe("", "none"))
-	# page 3
+	# page 4
 	for m in mode_btns:
 		mode_btns[m].button_pressed = m == root_mode
 	for k in reroll_btns:
@@ -760,7 +780,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	else:
 		root_hint.text = "Cost: five elements 0 · four 1 · three 3 · two 5 · one 7. Fusion: parents +2.\n%s" % (
 			("This root costs %d of your 12 points." % Creation.root_cost(r)) if root_ok else ("Pick 1–5 elements." if not picks_ok else String(Creation.root_check(r).errors[0])))
-	# page 4
+	# page 5
 	var tl := _current_talents()
 	for k in tablets:
 		# the choice page also carries the dropdowns and the attribute placing: shorter cards there
@@ -786,7 +806,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 		attr_note.text = "Birth attributes, with Fate's +5 Fortune. Going back and returning rolls this page again."
 	else:
 		attr_note.text = "Attribute points: %d placed, %d left (1 creation point = 3). At most %d at birth." % [int(cval.get("placed", 0)), left_pts, int(Creation.ATTR_CAP)]
-	# page 5
+	# page 6
 	for d in diff_btns:
 		diff_btns[d].button_pressed = d == difficulty
 	for d in death_btns:
@@ -809,12 +829,12 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	for k in ["physique", "bone", "eye"]:
 		var tid := String((tl[k] as Dictionary).get("id", ""))
 		lines.append("%s: %s" % [Talents.KIND_NAME[k], "none" if tid == "" else "%s (%s)" % [String(Talents.data(k, tid).name), String(Talents.data(k, tid).tier).capitalize()]])
-	if page == 2 or page == STEPS.size() - 1:
+	if page == ROOT or page == FINAL:
 		# the three talents on one line (lines 3–5): the sidebar stays on the page at every text size
 		lines[3] = "%s · %s · %s" % [lines[3], lines[4], lines[5]]
 		lines.remove_at(5)
 		lines.remove_at(4)
-	if page == STEPS.size() - 1:
+	if page == FINAL:
 		lines.append("Difficulty: %s · %s · slot %s" % [_diff_name(), _death_name(), slot.trim_prefix("life")])
 	summary.text = "\n".join(lines)
 	var speed := Talents.root_factor(r) if root_ok else 0.0
@@ -822,7 +842,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	info.text = "%s\nSeclusion ×%.2f · black seed ×%.2f (up to ×%.2f)" % [
 		(Talents.root_name(r) + (" · " + Talents.tier_name(r) if Talents.mutation(r) != "" else "")) if root_ok else "Pick 1–5 elements.",
 		speed, seed_b, Cultivation.SEED_CAP_MULT * seed_b]
-	if not fate and page != 2 and page != 4:   # pages 3 and 5 show it in the bar below the page
+	if not fate and page != ROOT and page != FINAL:   # those two show it in the bar below the page
 		info.text += "\n" + _choice_summary(cval)
 	# bottom bar and step bar
 	begin_btn.disabled = not build_ok
@@ -833,7 +853,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	var problem := _page_problem(page) if page < STEPS.size() - 1 else ("" if build_ok else _choice_summary(cval))
 	next_btn.disabled = problem != ""
 	next_btn.tooltip_text = problem
-	status.text = problem if problem != "" else ("Step %d of %d" % [page + 1, STEPS.size()] + (" · " + _choice_summary(cval) if not fate and page >= 2 else ""))
+	status.text = problem if problem != "" else ("Step %d of %d" % [page + 1, STEPS.size()] + (" · " + _choice_summary(cval) if not fate and page >= ROOT else ""))
 	var reachable := true
 	for i in step_btns.size():
 		var sbn: Button = step_btns[i]
@@ -861,6 +881,7 @@ func _make_cultivator() -> Cultivator:
 	var names := _name_parts()
 	var t := _current_talents()
 	t["attrs"] = _current_attrs()
+	t["look"] = look.duplicate(true)
 	var cv := Cultivator.create(_full_name(), gender, start, _current_root(), root_mode, difficulty,
 		death_mode if difficulty == "cultivator" else ("legacy" if difficulty == "heaven" else "restart"), rng, t)
 	cv.set_names(names.surname, names.given)   # keeps a two-word surname or given name as typed
@@ -870,6 +891,8 @@ func _begin() -> void:
 	if root_mode == "choice" and not _choice_valid():
 		return
 	var cv := _make_cultivator()
+	if Life.list_lives().any(func(x): return x.slot == slot and x.incompatible):
+		SaveSystem.set_aside(slot)
 	Life.start_new(cv, rng.randi(), slot)
 	get_tree().change_scene_to_file("res://scenes/residence.tscn")
 

@@ -21,9 +21,12 @@ var people_panel: PeoplePanel
 var place_title: Label
 var place_desc: Label
 var place_img: TextureRect
-var portrait: TextureRect
+var portrait: PersonPortrait
+var town_card: Button         # your portrait in the corner of the town picture
+var town_face: PersonPortrait
 var events: EventPanel
 var char_panel: CharacterPanel
+var age_page: ComingOfAge
 var settings: SettingsPanel
 # time-lapse
 var lapse_days_left := 0.0
@@ -42,7 +45,7 @@ func _ready() -> void:
 	Controls.ensure()
 	life = Life.current
 	if life == null:
-		var lives := Life.list_lives().filter(func(x): return x.alive)
+		var lives := Life.list_lives().filter(func(x): return x.alive and not x.incompatible)
 		if lives.is_empty():
 			get_tree().change_scene_to_file.call_deferred("res://scenes/create.tscn")
 			return
@@ -111,12 +114,8 @@ func _build() -> void:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
 	lv.add_child(head)
-	portrait = TextureRect.new()
-	portrait.custom_minimum_size = Vector2(140, 156)
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	portrait.clip_contents = true
-	head.add_child(portrait)
+	portrait = PersonPortrait.new()
+	head.add_child(PersonPortrait.framed(portrait, Vector2(134, 150)))
 	name_box = VBoxContainer.new()
 	name_box.add_theme_constant_override("separation", 2)
 	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -198,6 +197,19 @@ func _build() -> void:
 	add_child(town)
 	town.chosen.connect(_town_spot)
 	town.pressed.connect(_town_action)
+	town_card = Button.new()   # DESIGN/25: you, in the top left corner; a click opens your character page
+	town_card.flat = true
+	town_card.focus_mode = Control.FOCUS_NONE
+	town_card.tooltip_text = "Your character (C)"
+	town_card.position = Vector2(16, 90)
+	town_card.size = Vector2(134, 150)
+	town_card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	town_card.pressed.connect(func(): _open_character())
+	town.add_child(town_card)
+	town_face = PersonPortrait.new()
+	var card := PersonPortrait.framed(town_face, Vector2(128, 144))
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	town_card.add_child(card)
 	# (your note 8: no Maximize/Minimize/Quit row here; display mode lives in Settings, Quit in the menus)
 	# modal dialog over a dimmed screen
 	dim = Ui.fill(ColorRect.new())
@@ -238,6 +250,9 @@ func _build() -> void:
 	char_panel = CharacterPanel.new()
 	add_child(char_panel)
 	char_panel.changed.connect(_refresh)
+	age_page = ComingOfAge.new()   # DESIGN/25
+	add_child(age_page)
+	age_page.closed.connect(_refresh)
 	people_panel = PeoplePanel.new()   # M1b.3 E
 	add_child(people_panel)
 	people_panel.closed.connect(_refresh)
@@ -394,7 +409,9 @@ func _refresh() -> void:
 	top_label.text = "%s   ·   Age %d / lifespan %d" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan())]
 	var rn := WorldMap.region_name(c.location)
 	place_title.text = String(L.get("name", "")) + ("" if rn == String(L.get("name", "")) else " · " + rn)
-	Looks.show_portrait(portrait, c, true)
+	portrait.show_hero(c, true)
+	town_face.show_hero(c, true)
+	town_card.position.y = town.notes.position.y
 	var cv := life.cave_here()
 	var pels := WorldMap.place_elements(c.location)
 	place_desc.text = "%s\nQi density %.1f%s%s." % [L.get("desc", ""), life.density,
@@ -1498,7 +1515,7 @@ func _open_character(start := "Overview") -> void:
 	char_panel.open(life, start)
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not events.visible and not dialog.visible and not settings.visible:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
 		_open_character()
 		get_viewport().set_input_as_handled()
 
@@ -1519,7 +1536,10 @@ func _after_event() -> void:
 ## M1b.3: the recruiting elder, or the sect asking about your root, at the first quiet moment (nothing else open).
 func _quiet_event() -> void:
 	await get_tree().process_frame   # anything the arrival or a button opens goes first
-	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or life.world.has("spoils"):
+	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or age_page.visible or life.world.has("spoils"):
+		return
+	if life.coming_of_age():
+		age_page.open(life)
 		return
 	var ev := SectExam.take_quiet(life)
 	if ev == "" and c.alive:

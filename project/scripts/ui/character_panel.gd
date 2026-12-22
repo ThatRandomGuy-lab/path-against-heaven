@@ -12,7 +12,7 @@ var tab := "Overview"
 var tab_row: HBoxContainer
 var box: VBoxContainer
 var title_l: Label
-var portrait: TextureRect
+var portrait: PersonPortrait
 
 ## DESIGN/17: readable words for the element on-hit keys (Combat tab).
 const FX_WORDS := {"burn": "burn", "slow": "slow", "crit": "critical hits", "armor_break": "armour break", "poison": "poison",
@@ -42,11 +42,8 @@ func _ready() -> void:
 	left.custom_minimum_size = Vector2(340, 0)
 	left.add_theme_constant_override("separation", 10)
 	hb.add_child(left)
-	portrait = TextureRect.new()
-	portrait.custom_minimum_size = Vector2(340, 520)
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	left.add_child(portrait)
+	portrait = PersonPortrait.new()
+	left.add_child(PersonPortrait.framed(portrait, Vector2(334, 490)))
 	title_l = Ui.label("", 24)
 	title_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title_l.custom_minimum_size = Vector2(340, 0)
@@ -80,7 +77,7 @@ func _ready() -> void:
 func open(l: Life, start_tab := "Overview") -> void:
 	life = l
 	c = l.c
-	Looks.show_portrait(portrait, c)
+	portrait.show_hero(c)
 	visible = true
 	_show(start_tab)
 
@@ -350,12 +347,9 @@ func _equipment() -> void:
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 4)
 	row.add_child(left)
-	var fig := TextureRect.new()
-	var fp := "res://art/ui/figure_%s.png" % ("f" if c.gender == "female" else "m")
-	fig.texture = load(fp) if ResourceLoader.exists(fp) else null
+	var fig := PersonFigure.new()   # your own fighter (DESIGN/25)
 	fig.custom_minimum_size = Vector2(340, 780)
-	fig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	fig.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	fig.show_hero(c)
 	var right := VBoxContainer.new()
 	right.add_theme_constant_override("separation", 4)
 	for sl in ["head", "pendant", "robe", "belt", "boots"]:
