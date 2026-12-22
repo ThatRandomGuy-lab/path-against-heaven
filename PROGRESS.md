@@ -58,7 +58,9 @@
 | 2.4 Ageing for you and the villagers (`DESIGN/26`) | ✅ |
 | 2.5 Willow Ferry polish, Qinghe City's ground | ✅ (the city is not clickable yet; its shops and people need your answers first) |
 | 2.6 First sounds | ⬜ needs a question round |
-| **Playtest build 4** (`DESIGN/L2-playtest.md`) | 🔨 |
+| **Playtest build 4** (`DESIGN/L2-playtest.md`) | 🔨 out; waiting for your notes |
+
+**Checks (2026-12-22, build 4):** 36 test suites pass (the bullet test alone, on an idle machine); `test_age` walks all eight faces through whole lives. 24 screen scans pass (three text sizes, two window widths, the new pages included). The three balance suites pass with the same numbers as before (240 lives with content, none stalled; plain play 26–30 minutes to Foundation). The Windows file was started on Linux only, with an 88-year-old life. Known: at the largest text the equipment tab needs a little scrolling for its last label.
 
 ## L1 status (test region)
 | Task | Status |
@@ -96,6 +98,7 @@
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
 **Art budget:** about 4,304 of 20,000 Buzz spent (ageing, batches 12a to 12d: 128).
 
+**Watch at the playtest (ageing):** a quick life reaches Foundation at about 21, and then lives to 250, so its first wrinkles come after 55. Only slow or long lives see much ageing on the hero.
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
 **Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.
 

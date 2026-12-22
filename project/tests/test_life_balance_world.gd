@@ -4,6 +4,8 @@ extends SceneTree
 ## typical (each optional activity half the time) and full (always). It prints the medians and flags the
 ## extremes of §11 2.10b as INFO (they are for the lead and the user to judge, not failures). Minutes are judged
 ## on typical; stones left and source share on typical and full.
+## Faster in parts (every life has its own seed, so the result is the same): run once per home with PART=<home> and
+## PARTS=<folder>, at the same time, then once with PARTS=<folder> alone: it reads the parts and prints the report.
 const Bot = preload("res://tests/balance_bot.gd")
 const PROFILES := ["plain", "typical", "full"]
 ## Content every full run should reach. Not listed: the Blood Altar (Foundation only) and raid missions (dark path).
@@ -29,7 +31,22 @@ func _initialize() -> void:
 	var res := {}
 	var stalls := []
 	var same := true
+	var part := OS.get_environment("PART")
+	var parts := OS.get_environment("PARTS")
+	if parts != "" and part == "":
+		for start in Bot.STARTS:
+			var f := FileAccess.open(parts.path_join(start + ".var"), FileAccess.READ)
+			if f == null:
+				check(false, "the part of %s is missing" % start)
+				quit(1)
+				return
+			var d: Dictionary = f.get_var()
+			res.merge(d.res)
+			stalls.append_array(d.stalls)
+			same = same and d.same
 	for start in Bot.STARTS:
+		if parts != "" and start != part:
+			continue
 		for profile in PROFILES:
 			var rows := []
 			for k in Bot.LIVES_PER_START:
@@ -44,6 +61,13 @@ func _initialize() -> void:
 				rows.append(r)
 				await process_frame   # frees the panel's old choice buttons
 			res[start + " " + profile] = rows
+	if part != "":
+		var f := FileAccess.open(parts.path_join(part + ".var"), FileAccess.WRITE)
+		f.store_var({"res": res, "stalls": stalls, "same": same})
+		f.close()
+		print("RESULT: OK (part %s, %.0f s)" % [part, (Time.get_ticks_msec() - t0) / 1000.0])
+		quit()
+		return
 	_report(res)
 	for st in stalls:
 		print("INFO STALL ", st)
