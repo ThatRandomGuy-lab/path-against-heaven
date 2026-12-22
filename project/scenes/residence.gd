@@ -70,21 +70,18 @@ func _ready() -> void:
 		elif tree_root.has_meta("arrived"):
 			tree_root.remove_meta("arrived")
 			_news()
-			var hs := life.collect_hidden_spot()   # Spirit-Seeing Eye
+			var arr := Director.arrival(life)   # hidden spot, deliveries, bounty target, else "enter"
+			var hs := String(arr.hidden)
 			if hs != "":
 				_message("A hidden spot", [hs])
 			elif life.world.has("spoils"):
 				_open_spoils.call_deferred()   # spoils from a fight on the road
-			var arr := MissionHall.on_arrive(life)   # M1b.2c 2.3: deliveries finish here; an escort ends in a fight
 			if not (arr.lines as Array).is_empty() and hs == "" and not life.world.has("spoils"):
 				_message("Mission complete", arr.lines)
-			var bev := BountyHall.on_arrive(life)   # M1b.2c 2.4: a bounty target was seen here
 			if String(arr.event) != "":
 				_play_event.call_deferred(String(arr.event))
-			elif bev != "":
-				_play_event.call_deferred(bev)
 			else:
-				_trigger.call_deferred("enter")
+				_trigger.call_deferred(String(arr.trigger))
 
 # ---------------------------------------------------------------- layout
 func _build() -> void:

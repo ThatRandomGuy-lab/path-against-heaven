@@ -278,3 +278,20 @@ Verdict: agree with changes.
 | 5 | The arrival order lives only in `residence.gd` | **Accepted:** one core function, used by the scene and the bot. |
 | 6 | Settings (event density, toggles) leak in | **Accepted:** pinned, restored, never saved. |
 | 7 | A bot that does everything is a completionist | **Accepted: two profiles.** *Typical* takes each optional activity half the time; *completionist* always. Minutes are judged on *typical*; stones and source share on both. |
+
+### 2.10a result (2026-12-22, checked by the lead: 30 suites, same numbers on a second run)
+Medians over 20 lives per start; everyone reaches Foundation, no deaths, no stalls.
+
+| | Qingxu | Xuanji | Xuesha | Wanderer |
+|---|---|---|---|---|
+| Core loop only: minutes | 22.7 | 24.2 | 26.0 | 23.1 |
+| Typical (half the content): minutes | 65 | 132 | 150 | 80 |
+| Completionist: minutes | 116 | 188 | 227 | 117 |
+| Stones left, core / typical / completionist | 58 / 1,058 / 2,734 | 173 / 3,270 / 5,151 | 158 / 3,530 / 5,554 | 138 / 1,291 / 3,008 |
+| Largest stone source (typical) | bounties 37% | hunts 52% | hunts 59% | hunts 31% |
+
+**Lead's reading: true direction, exaggerated size.**
+- Mission hunts are played **on top of** the normal hunts; a real player lets one count for both (30–42 of the disciples' minutes).
+- The bot goes home after every errand, which adds roads and travel events.
+- It never buys equipment or most pills, so the surplus is overstated.
+- Event time is an estimate (40 s to read, 90 s per fight), and event fights give no loot here.

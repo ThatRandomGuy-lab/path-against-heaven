@@ -103,7 +103,16 @@ func resume(l: Life, result: Dictionary, done: Callable) -> void:
 		return
 	_continue()
 
+## The parsed story is kept on the panel (parsing the JSON takes about half a second): the first event parses and
+## binds it, later ones reset its state (variables, visit counts, flow) and set the variables again.
 func _load_story() -> void:
+	if story == null:
+		_parse_story()
+	else:
+		story.reset_state()
+	_set_story_vars()
+
+func _parse_story() -> void:
 	story = InkStory.new(FileAccess.get_file_as_string("res://ink/events.ink.json"))
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
 			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent"]:
@@ -117,6 +126,8 @@ func _load_story() -> void:
 	story.bind_external_function("captives", self, "_x_captives", true)
 	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "exam_join", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
+
+func _set_story_vars() -> void:
 	var c := life.c
 	var vs = story.variables_state
 	GameSettings.load_once()

@@ -158,5 +158,51 @@ func _initialize() -> void:
 	g_l.c.eye = {"id": "truth_eye", "stage": 0}
 	check(int(g_panel._x_attr("body")) == int(floor(g_l.c.attr("body"))) and g_panel._x_talent("truth_eye") and not g_panel._x_talent("emperor"), "2.1: Ink attr() and talent() read the life")
 	g_panel.queue_free()
+	# ---- M1b.2c 2.10a: one panel keeps its parsed story; a second event starts from a clean state
+	var s_panel := EventPanel.new()
+	s_panel.auto = true
+	root.add_child(s_panel)
+	await process_frame
+	var s_first := mk("qingxu", 31)
+	s_first.c.location = "willow_ferry"
+	s_first.c.spirit_stones = 50
+	s_panel.play(s_first, "ferry_toll", func(): pass)
+	var s_story = s_panel.story
+	var s_text := s_panel.prose.get_parsed_text()
+	var s_choices: Array = s_panel.story.current_choices.map(func(x): return x.text)
+	_press(s_panel, "Pay the three")
+	s_panel.story.variables_state.set_variable("won", true)
+	_press(s_panel, "Continue")
+	var s_second := mk("qingxu", 31)
+	s_second.c.location = "willow_ferry"
+	s_second.c.spirit_stones = 50
+	s_panel.play(s_second, "ferry_toll", func(): pass)
+	check(s_panel.story == s_story, "2.10a: the parsed story is kept on the panel")
+	check(s_panel.prose.get_parsed_text() == s_text and s_panel.story.current_choices.map(func(x): return x.text) == s_choices and not s_panel.story.variables_state.get_variable("won"),
+		"2.10a: a story played twice on one panel gives a clean second run")
+	s_second.c.spirit_stones = 0
+	s_panel.play(s_second, "ferry_toll", func(): pass)
+	check(s_panel.story.variables_state.get_variable("stones") == 0, "2.10a: the variables are set again from the life on every play")
+	s_panel.queue_free()
+	# ---- M1b.2c 2.10a: the arrival order (hidden spot, mission arrival, bounty, else "enter")
+	var r_l := mk("qingxu", 41)
+	r_l.c.location = "qinghe_city"
+	var r_a := Director.arrival(r_l)
+	check(r_a.hidden == "" and (r_a.lines as Array).is_empty() and r_a.event == "" and r_a.trigger == "enter", "2.10a arrival: nothing waiting asks for an enter event")
+	r_l.world["hidden_spot"] = {"loc": "qinghe_city", "until": r_l.c.day + 10.0}
+	r_a = Director.arrival(r_l)
+	check(r_a.hidden != "" and r_a.trigger == "enter", "2.10a arrival: a hidden spot is collected")
+	var r_mission := func(kind: String): return {"id": 1, "kind": kind, "dest": "qinghe_city", "need": 1, "have": 0, "cp": 8, "stones": 5, "title": kind, "deadline": r_l.c.day + 30.0}
+	MissionHall.data(r_l).active.append(r_mission.call("deliver"))
+	r_a = Director.arrival(r_l)
+	check((r_a.lines as Array).size() == 1 and r_a.event == "" and r_a.trigger == "enter", "2.10a arrival: a delivery is paid")
+	BountyHall.data(r_l)["taken"] = "red_silk"
+	BountyHall.data(r_l)["where"] = "qinghe_city"
+	r_a = Director.arrival(r_l)
+	check(r_a.event == "bounty_red_silk" and r_a.trigger == "", "2.10a arrival: the bounty target's event")
+	MissionHall.data(r_l).active.append(r_mission.call("escort"))
+	r_a = Director.arrival(r_l)
+	check(r_a.event == "mission_escort" and r_a.trigger == "", "2.10a arrival: an escort's event comes before the bounty")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_events.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

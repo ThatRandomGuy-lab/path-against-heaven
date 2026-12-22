@@ -20,6 +20,17 @@ static func index() -> Dictionary:
 		_index = d.events if d is Dictionary else {}
 	return _index
 
+## Arriving at a place (the map trip's end), in this order: the Spirit-Seeing Eye's hidden spot, missions
+## (deliveries are paid here; an escort or raid may start its event), a bounty target. At most one event starts;
+## with none, the director is asked for an "enter" event. Used by the residence scene and the balance bot.
+## Returns {hidden: text, lines: mission reports, event: id, trigger: "enter" or ""}.
+static func arrival(l: Life) -> Dictionary:
+	var hidden := l.collect_hidden_spot()
+	var mission := MissionHall.on_arrive(l)
+	var bounty := BountyHall.on_arrive(l)
+	var event := String(mission.event) if String(mission.event) != "" else bounty
+	return {"hidden": hidden, "lines": mission.lines, "event": event, "trigger": "enter" if event == "" else ""}
+
 ## Every event this trigger could fire right now: [[id, weight], ...].
 static func candidates(l: Life, trigger: String) -> Array:
 	GameSettings.load_once()
