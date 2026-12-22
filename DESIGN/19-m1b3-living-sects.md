@@ -156,3 +156,29 @@ Scenes: `ink/events/exams.ink`, `ink/events/recruit.ink`. Ink names below are fi
 - Joining after 20 in Qi Condensation comes with part D (outsider tasks).
 
 **Bot and tests:** the balance bot starts in homes, uses the letter, shows its true root in half the lives and hides in the other half. Core pace must stay 20–30 minutes.
+
+## 11. Build rules for D
+Scenes: `ink/events/tasks.ink`.
+
+**Tasks**
+- The one-click chores go. The board has 4 notices for every rank, refreshed monthly; two can be active. Servants see trips only; from outer disciple also hunts, gathering, letters and escorts as now.
+- Five trips: `task_herbs`, `task_water`, `task_sutra`, `task_flag`, `task_letter`. Accept → travel to the marked place → the event starts on arrival → hand in at your own hall. The map and the hub show the place, days left and "return to the hall".
+
+| Trip | Qingxu | Xuanji | Xuesha | Days left | Contribution | Stones |
+|---|---|---|---|---|---|---|
+| Herbs | Iron-Tusk Hills, Forest Edge | Beast Garden, Rockfall Ravine | Blood Pens, Mistvenom Marsh | 40 | 16 | 8 |
+| Water | Willow Ferry | Hermit's Peak | Mistvenom Marsh | 40 | 14 | 6 |
+| Sutra | Qinghe City | Cloudmist Town | Puppet Village | 40 | 16 | 8 |
+| Flag | Iron-Tusk Hills, Ancient Shrine | Rockfall Ravine, Hermit's Peak | Mistvenom Marsh, Blood Altar | 40 | 18 | 9 |
+| Letter | Willow Ferry, Wanbao | Cloudmist Town, Wanbao | Puppet Village, Wanbao | 60 | 14 + road days | 8 + road days |
+
+- `twist` 1–3 is rolled at acceptance; the same trip never repeats its last twist. Letters now use this event; the old instant letter goes.
+- `task_done(grade)`: 0 → the task fails (−10 contribution), 1 → ready to hand in, 2 → ready, reward ×1.5. Returns "Bring it back to the hall." in words that fit.
+- Hunts and escorts also pay at the hall now, not on the spot.
+- **Outsiders:** a cultivator without a sect, older than 20, still in Qi Condensation, may take trips at any sect gate (stones only, half pay). After three for the same sect: `late_join`. `late_enter()` → outer disciple, no joining gift.
+
+**Allowance 月例** as in §5: counted from the day you join, 30 days each, at most 3 wait at the hall. Collect button at the Mission Hall; the hub shows how many wait. The +50% uses the **shown** root. First collection as a servant or outer disciple, and later 15%: `allowance_bully` (never again after `beat_bully`).
+
+**Promotions:** servant → outer as now (100 contribution, 5th Layer). Outer → inner: 300 contribution, 9th Layer, `inner_exam`. Inner → core: Foundation Establishment and 600 contribution, `core_ceremony`. Contribution is needed, not spent. `rank_up()` returns the new rank and allowance in words. Each may be tried again after 30 days.
+
+**Bot:** learns trips, hand-ins and the allowance. Targets: core pace unchanged, a servant reaches outer disciple within about two in-game years, the allowance is at most a third of a cultivator's income.
