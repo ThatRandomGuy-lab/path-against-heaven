@@ -681,3 +681,5 @@
 | 2026-12-22 02:54 | batch8d_parts_pilot2 | F-face-c | 4.0 | succeeded |
 | 2026-12-22 02:54 | batch8d_parts_pilot2 | F-robe2-p1 | 4.0 | succeeded |
 | 2026-12-22 02:54 | batch8d_parts_pilot2 | F-robe2-p2 | 4.0 | succeeded |
+| 2026-12-22 03:00 | batch8e_fighter_test | FIG-m-p1b | 4.0 | succeeded |
+| 2026-12-22 03:00 | batch8e_fighter_test | FIG-m-p1 | 4.0 | succeeded |

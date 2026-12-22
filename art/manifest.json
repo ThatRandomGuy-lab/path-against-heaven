@@ -10098,5 +10098,33 @@
     "seed": null
    }
   ]
+ },
+ "FIG-m-p1b": {
+  "batch": "batch8e_fighter_test",
+  "workflow": "1744820-20261222030001983-hy7g",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98701,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green xianxia sect robe with long tight sleeves, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, off-white trousers, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch8e_fighter_test/FIG-m-p1b_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FIG-m-p1": {
+  "batch": "batch8e_fighter_test",
+  "workflow": "1744820-20261222030001398-e0az",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98700,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green xianxia sect robe with long tight sleeves, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, off-white trousers, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch8e_fighter_test/FIG-m-p1_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

@@ -60,7 +60,17 @@ Sheets 8 and 9. Eight finished characters from 3 hairstyles, 5 faces and 2 robes
 Cost: 8 Buzz per hair or robe, 4 per face or eye set.
 
 **Still to solve in production:** hair ties and hairpins as their own layer (they are lost in the cut); skin tinted between fringe strands; a thin gap beside the jaw with long hair; hair behind the shoulders as a second layer; the richer skin shading of the style C portraits.
-**Still unproven:** the fighting figure. Test one hairstyle and one robe in the rig before the full set.
+
+## Fighter test (batch 8e, 8 of 32 Buzz) ✅ "Full match" is realistic
+Sheet and clip: `10_fighter_old_new` (old left or top, new right or bottom).
+
+- The rig's source picture is recoloured into a guide (`tools/portrait_parts/fighter_guide.py`), then painted once at **0.6**. The pose stays exact, so the 16 cuts, all animations and the held weapons work **unchanged**.
+- Hair is only in the `head` and `hair_back` pieces; the robe is in the other 14. So **hair and robes combine freely**: 12 + 8 pictures per gender cover all 96 looks, at 4 Buzz each.
+- Hair recolours in code, as in the portraits.
+
+**Fix in production:** draw on the green backdrop (pale cloth on white is partly erased); redraw the shoulder cuts once for sleeved bodies (small gaps now); one `hair_back` cut and pivot per hairstyle.
+
+**Gap found:** the game has **one** human fighting body, a man's. Female heroes and every human enemy use it. **(you)** A new female fighter in style C, cut and rigged for all animations, is the **first job of the art redo**.
 
 ## Creation parts list (your choices of 2026-12-22)
 | Part, per gender | Count | Notes |
@@ -76,7 +86,7 @@ Cost: 8 Buzz per hair or robe, 4 per face or eye set.
 | Part | Buzz (rough, with redos) |
 |---|---|
 | Creation parts, both genders | 900 |
-| Fighting figures to match (the largest job in work hours) | 500 |
+| Fighting figures: female body, then 12 hair + 8 robes per gender, NPC and enemy looks | 400 |
 | Named and generic NPCs | 300 |
 | Events (42), backdrops (14), start cards, map, title | 400 |
 | Beasts, ground, props | 300 |
@@ -85,8 +95,8 @@ Cost: 8 Buzz per hair or robe, 4 per face or eye set.
 | UI pieces | 100 |
 | **Total** | **about 4,600–5,100** of the 16,300 left |
 
-Order *proposed*: creation parts → fighting figures → NPCs and events → backdrops, map → beasts → items and icons → effects → UI. Each step is dry-run and approved on its own.
+Order: **female fighter (you)** → creation parts → matching fighter hair and robes → NPCs and events → backdrops, map → beasts → items and icons → effects → UI. Each step is dry-run and approved on its own.
 
-**Main risk: "Full match" with "Large".** 12 hairstyles and 8 robes per gender must each move in idle, run, dash, attacks, cast and hurt. One hairstyle and one robe get rigged and judged first; if that is too slow, the fighter falls back to a rough hair shape plus colours.
+**Main risk now: checking.** 12 hairstyles × 8 faces × 8 robes per gender is 768 combinations before colours and extras. A contact-sheet tool must show every hair with every face and every hair with every robe.
 
 The hero starts at 15–16: creation portraits stay fully clothed and non-sexual, and are never used in adult scenes.

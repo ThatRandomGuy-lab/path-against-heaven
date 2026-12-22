@@ -1,0 +1,30 @@
+{
+ "batch": "batch8e_fighter_test",
+ "buzz_cap": 32,
+ "jobs": [
+  {
+   "id": "FIG-m-p1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98700,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fighter_xuanji.png",
+   "strength": 0.5,
+   "prompt": "1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green xianxia sect robe with long tight sleeves, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, off-white trousers, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair"
+  },
+  {
+   "id": "FIG-m-p1b",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98701,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fighter_xuanji.png",
+   "strength": 0.6,
+   "prompt": "1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green xianxia sect robe with long tight sleeves, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, off-white trousers, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair"
+  }
+ ]
+}
