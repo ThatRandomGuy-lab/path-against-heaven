@@ -239,3 +239,27 @@ The proposed seed table (×1.0 / 0.6 / 0.35 / 0.15) over-corrects: root speed ×
 | P.1 Proofread, UI/HUD/data (DESIGN/17 App. A + §2) | ✅ one realm format via `Cultivation.realm_label` ("Qi Condensation, 6th Layer", "Foundation Establishment, Early Stage") + `layer_of` (enemy parser) + `band_text`; HP → Vitality, attribute → Life Force; Treasure Pavilion, Technique Set, Pouch, Storage Ring, Qilin, Spoils, Black Market, start names with ranks; map legend 秘 + kind names; readable on-hit words; Heaven-Defier; Dao Heart −8; dev markers and 3 dead dialogs removed. New `test_proofread.gd` greps the banned words. |
 | P.2 Proofread, story/world (App. B + §2) | ✅ all Ink + world/life/missions/bounties/forging text: "spirit stones" everywhere, one lock wording ("You need N spirit stones"), pouch/storage pouch, rogue cultivator, Spar, Go (title "The Hermit's Game of Go"; event id `hermit_chess` kept for saves), Truth-Seeing Eye, Core Disciple (Elder Mo), wolf king (the herb guardian: "the wolf king of this pack"), Fellow Daoist / little friend, Senior brother/sister by gender, "youth of about twenty", "an outer disciple" captive, "Died of …", Qi capitalised in Ink like the UI. **Content fix: "Lead the raid" and the Xuesha raid missions need the dark-path toggle.** |
 | P.3 Glossary + review | ✅ DESIGN/16: 测灵石 is the "Spirit-root Testing Stone" everywhere (exam + creation) and a new "Writing rules for events" section (spirit stones, lock wording, address by gender, wolf king, no age words for adults or captives, dark toggle for coercion, Heavenly Eye hints, event ids never renamed). Review fixes: the hub realm seal breaks long labels onto two lines; the character panel breaks after the comma; the combat HUD and overhead labels use `Cultivation.short_realm` ("QC 6", "FE Middle"); every price button says "spirit stones"; the title help lists V/B/N and Z/C on three lines. Shots in `DESIGN/shots/proofread/`. Acceptance grep is `test_proofread.gd` (9 checks). |
+
+## 11. Task 2.10 plan (2026-12-22): balance, checks, build, report
+
+**Your answers (you):**
+- Root pace: **keep it, judge at playtest.** No tuning; the floor stays 1.4 (measured 1.49: Heavenly 22.2 min, pseudo-five 33.2 min).
+- New content: **measure, fix only extremes.** A second bot plays stage 2 content. Rewards change only if a life leaves 20–30 minutes or stones pile up, and you see the numbers first.
+- Work split: the lead plans and reviews, a Sonnet executor reviews the plan and builds, in the cloud session.
+- Builds: **Windows zip + playtest checklist.**
+
+| # | Task | Size | Done when |
+|---|---|---|---|
+| 2.10a | **World-content bot.** Add a `world` mode to `tests/balance_bot.gd` (default off, so today's results stay identical) that also plays missions or chores and the Contribution Exchange, the servant's promotion exam, the Wanderer's entrance exam, secret realms once a year, bounties, and director events, through the game's own functions and `EventPanel`. New suite `test_life_balance_world.gd`: 20 lives per start, the plain bot and the world bot on the same seeds. | L | It prints, per start: median minutes, Foundation age, stones earned by source, stones left at Foundation, contribution, content played, deaths and stalls. The existing balance suites print the same numbers as before. |
+| 2.10b | **Tune only extremes.** An extreme is *proposed*: median outside 20–30 min; or median stones left over at Foundation above 900 (3 market Foundation Pills); or one source above 60% of all stones; or fewer than 18/20 lives reaching Foundation. **The user sees the numbers before any reward changes.** | S–M | No extreme left, or the user accepts it. |
+| 2.10c | **Test runner timeout.** `tools/run_tests.sh` stops a suite at 150 s, which is too short for the balance suites on a slower PC. Raise it to 900 s. | S | The full run passes with the script as committed. |
+| 2.10d | **Play-through check.** Every realm, mission kind, bounty, raid side, exam and stage 2 event is played start to finish by a test; list any that is not and add it. | S–M | A table: content → test that plays it. |
+| 2.10e | **Screens** at 1920×1080 and 2520×1080: creation pages, hub, map, Mission Hall, Bounty Hall, an event, character tabs, combat. | M | No clipped or overlapping text. |
+| 2.10f | **Windows build** as a release export, smoke-tested; label M1b.2c; `DESIGN/M1b2c-report.md` and a one-page `DESIGN/M1b2c-playtest.md`. | M | The zip is delivered; every acceptance line in §9 is ticked or explained. |
+
+Order: a → (numbers to the user) → b → c, d → e → f. Buzz: none.
+
+**Risks**
+- **The bot is a model, not a player.** The time each action costs is an estimate (an event 40 s, a mission dialog 10 s *proposed*). The report states them.
+- **Random numbers:** world mode must use its own random streams, or the plain bot's results shift.
+- **Runtime:** playing Ink events may be slow. Budget: the new suite under 5 minutes.
