@@ -72,6 +72,17 @@ I add the approved terms to `DESIGN/16-xianxia-glossary.md` when you approve thi
 - jargon: dantian 丹田, meridians 经脉, qi deviation 走火入魔, insight 感悟, jade slip 玉简, beast core 妖丹, artifact 法宝, flying treasure 飞行法宝, righteous sect 正道宗门;
 - the missing place names: Wanbao Pavilion 万宝阁, Liufang Continent 流放大陆, Liufang Gate 流放门, Tiexue Plains 铁血原, Piaodao Sea 飘岛海, Haigu Desert 骸骨漠, Xuanfeng Peaks 悬峰.
 
+## Handoff (2026-12-22): the Claude Code cloud session applies this doc
+- **You decided:** the cloud session builds P.1–P.3. OpenCode stopped after the approval.
+- **The appendices were read on `0371b0e`.** Since then 2.6–2.8 changed several of the same files (`residence.gd`, `combat_world.gd`, `life.gd`, `event_panel.gd`, and most `.ink` files), so their **line numbers are stale**. Match on the quoted current text, not the line.
+- **Text the appendices never saw:**
+  - `ink/events/exams.ink` and `sect_life.ink`, `scripts/core/sect_exam.gd` (2.6–2.8);
+  - the 2.7 hint and option lines in the older events.
+
+  Check those against `DESIGN/16` in the same pass.
+- **§2 overrides the appendices.** Most of all: HP → **Vitality** (not "Qi-Blood"), the attribute → **Life Force**, and "spar" (not "exchange pointers").
+- **The content-rule fix in §1** ("Lead the raid" behind the dark toggle) is required, not optional.
+
 ## 5. Build plan (after your approval)
 
 | # | Task | Size |
