@@ -100,7 +100,9 @@ static func heart_demon_factor(dao: float) -> float:
 		return lerpf(1.25, 1.0, clampf((dao - 0.8) / 0.2, 0.0, 1.0))
 	return lerpf(1.0, 0.8, clampf((dao - 1.0) / 0.2, 0.0, 1.0))
 const QUICK_PRICES := {"pill_vitality": 15, "pill_qi": 15, "tal_edge": 20, "tal_bind": 20, "tal_meteor": 30}
-const MATERIAL_PRICES := {"Spirit Wolf Pelt": 6, "Iron Tusk": 8, "Spirit Ape Hide": 10, "Venom Sac": 12, "Thunder Feather": 14}
+## What a market asks for one common hide or bone (it buys them back for MATERIAL_PRICES).
+const COMMON_MAT_PRICE := 8.0
+const MATERIAL_PRICES := {"Coarse Beast Hide": 2, "Beast Bone": 2, "Spirit Wolf Pelt": 6, "Iron Tusk": 8, "Spirit Ape Hide": 10, "Venom Sac": 12, "Thunder Feather": 14}
 const PASSIVE_RATE := 0.4
 const ROAD_RATE := 0.2      # M1b: passive cultivation on the road and away from your caves (your call)
 const PITY_STEP := 0.25     # minor breakthrough: chance added per failed attempt in a row (M1b.2b: +25%, your note 12)

@@ -1,6 +1,6 @@
 extends SceneTree
 ## M1b.2c 1.4b: the shared SettingsPanel in the cave and over the pause menu; the cave's text size cycles
-## 100% -> 120% -> 140% -> 100% and keeps the current life across each reload. The player's settings.cfg is
+## Small -> Normal -> Large -> Small and keeps the current life across each reload. The player's settings.cfg is
 ## backed up and restored byte-for-byte.
 
 var fails := 0
@@ -11,7 +11,7 @@ var adult0 := false
 var asked0 := false
 var shake0 := true
 var dens0 := "normal"
-var scale0 := 1.2
+var scale0 := 1.68
 var dark0 := false
 
 func check(c: bool, m: String) -> void:
@@ -164,6 +164,31 @@ func _dark_path() -> void:
 	events.queue_free()
 	await process_frame
 
+## M1b.3: the three sizes, and every old saved value is dropped (the player's cfg is restored at the end).
+func _text_size_migration() -> void:
+	check(GameSettings.TEXT_SIZES == {"small": 1.4, "normal": 1.68, "large": 1.9}, "text sizes are Small 1.4, Normal 1.68, Large 1.9")
+	for old in [1.0, 1.2, 1.4]:
+		var cf := ConfigFile.new()
+		cf.set_value("display", "text_scale", old)
+		cf.save(cfg_path)
+		GameSettings._loaded = false
+		GameSettings.load_once()
+		check(is_equal_approx(GameSettings.text_scale, 1.68) and GameSettings.text_size_name() == "normal", "an old saved text_scale %s is ignored: Normal" % old)
+	GameSettings.save()
+	var after := ConfigFile.new()
+	after.load(cfg_path)
+	check(not after.has_section_key("display", "text_scale") and String(after.get_value("display", "text_size", "")) == "normal", "saving drops the old key")
+	for n in ["small", "large"]:
+		var cf2 := ConfigFile.new()
+		cf2.set_value("display", "text_size", n)
+		cf2.save(cfg_path)
+		GameSettings._loaded = false
+		GameSettings.load_once()
+		check(is_equal_approx(GameSettings.text_scale, float(GameSettings.TEXT_SIZES[n])), "a saved text_size %s loads" % n)
+	check(Ui.fs(12) >= 26 and Ui.fs(40) == roundi(40 * GameSettings.text_scale), "the smallest text has a floor, the rest scales")
+	GameSettings.text_scale = 1.68
+	check(Ui.fs(12) == 26, "floor is 26 px at Normal")
+
 func _initialize() -> void:
 	had_cfg = FileAccess.file_exists(cfg_path)
 	cfg_orig = FileAccess.get_file_as_bytes(cfg_path) if had_cfg else PackedByteArray()
@@ -185,7 +210,7 @@ func _initialize() -> void:
 	var day0 := life.c.day
 	var loc0 := life.c.location
 	life.c.spirit_stones = 321
-	GameSettings.text_scale = 1.0
+	GameSettings.text_scale = float(GameSettings.TEXT_SIZES.small)
 	change_scene_to_file("res://scenes/residence.tscn")
 	for i in 6:
 		await process_frame
@@ -199,44 +224,46 @@ func _initialize() -> void:
 			await process_frame
 		check(cave.settings.visible and not cave.dialog.visible, "the cave's Settings tile opens the shared panel, not the old inline dialog")
 		var prev_id: int = cave.get_instance_id()
-		var prev_scale := 1.0
-		var want_scales := [1.2, 1.4, 1.0]
-		for step in want_scales.size():
+		var prev_name := "Small"
+		for next_name in ["Normal", "Large", "Small"]:
 			var hub: Node = current_scene
 			var size_b: Button = _find_button(hub.settings, "Text size:")
-			check(size_b != null and size_b.text == "Text size: %d%%" % roundi(prev_scale * 100.0),
-				"cave Settings shows Text size: %d%% before the step" % roundi(prev_scale * 100.0))
+			check(size_b != null and size_b.text == "Text size: %s" % prev_name, "cave Settings shows Text size: %s before the step" % prev_name)
 			if size_b == null:
 				break
 			size_b.pressed.emit()
 			for i in 8:
 				await process_frame
-			var next_scale: float = float(want_scales[step])
 			var new_hub: Node = current_scene
 			var reloaded: bool = new_hub != null and is_instance_valid(new_hub) and new_hub.get_instance_id() != prev_id
-			check(reloaded and is_equal_approx(GameSettings.text_scale, next_scale),
-				"cave Text size cycles %d%% -> %d%% and reloads the cave" % [roundi(prev_scale * 100.0), roundi(next_scale * 100.0)])
+			check(reloaded and is_equal_approx(GameSettings.text_scale, float(GameSettings.TEXT_SIZES[next_name.to_lower()])),
+				"cave Text size cycles %s -> %s and reloads the cave" % [prev_name, next_name])
+			var cf := ConfigFile.new()
+			cf.load(cfg_path)
+			check(String(cf.get_value("display", "text_size", "")) == next_name.to_lower() and not cf.has_section_key("display", "text_scale"),
+				"settings.cfg stores text_size = %s and no old text_scale" % next_name.to_lower())
 			check(Life.current == life and life.c.day == day0 and life.c.location == loc0 and life.c.spirit_stones == 321,
 				"cave text-size reload keeps the current life (day %.0f, %s, stones %d)" % [life.c.day, life.c.location, life.c.spirit_stones])
 			if not reloaded:
 				break
 			check(new_hub.settings is SettingsPanel and not new_hub.settings.visible, "the reloaded cave has a fresh closed SettingsPanel")
 			prev_id = new_hub.get_instance_id()
-			prev_scale = next_scale
-		# open once at 100% to confirm the label after the cycle
-		var hub100: Node = current_scene
-		hub100._open_settings()
+			prev_name = next_name
+		# open once more to confirm the label after the cycle
+		var hub_end: Node = current_scene
+		hub_end._open_settings()
 		for i in 2:
 			await process_frame
-		var size_b100: Button = _find_button(hub100.settings, "Text size:")
-		check(size_b100 != null and size_b100.text == "Text size: 100%", "cave text-size cycle ends at 100%")
-		hub100.settings.close()
+		var size_end: Button = _find_button(hub_end.settings, "Text size:")
+		check(size_end != null and size_end.text == "Text size: Small", "cave text-size cycle ends at Small")
+		hub_end.settings.close()
 		for i in 2:
 			await process_frame
-		hub100.queue_free()
+		hub_end.queue_free()
 		for i in 2:
 			await process_frame
 	current_scene = null
+	_text_size_migration()
 
 	# ---- the pause menu: shared SettingsPanel, no Text size row in battle, Esc order
 	var pm := PauseMenu.new()

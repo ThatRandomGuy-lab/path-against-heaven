@@ -1,6 +1,6 @@
 extends SceneTree
 ## M1b.2c 1.7 (DESIGN/15 §2.4): the five creation pages at SHOT_SIZE (default 1920x1080; also run 2520x1080),
-## at text size 100%, 120% and 140%. For every page, in Fate and in Choice, it checks that:
+## at text size Small, Normal and Large. For every page, in Fate and in Choice, it checks that:
 ##   - the page and the "Your life" sidebar fit their parchment without scrolling and without anything clipped
 ##     at the sides (the 1.6 save-slot dropdown pushed its panel to 748 px; Executor review 9);
 ##   - Back and Next (or Begin on page 5) are visible, below the parchment, and do not overlap it;
@@ -92,12 +92,12 @@ func _initialize() -> void:
 	sub.size = Vector2i(int(sz.split("x")[0]), int(sz.split("x")[1]))
 	sub.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(sub)
-	for scale in [1.0, 1.2, 1.4]:
+	for scale in [1.4, 1.68, 1.9]:
 		var pct := int(round(scale * 100))
 		var cr := _make(scale)
 		for i in 4:
 			await process_frame
-		var shoot: bool = pct == 120 or pct == 140
+		var shoot: bool = pct == 168 or pct == 190
 		for mode in ["fate", "choice"]:
 			cr.root_mode = mode
 			if mode == "choice":
@@ -116,7 +116,7 @@ func _initialize() -> void:
 				var ov: String = _overlaps(cr)
 				check(ov == "", "%s %d%% %s page %d: buttons, step bar and reason line clear of the parchment%s" % [sz, pct, mode, p + 1, "" if ov == "" else " — " + ov])
 				check(cr.back_btn.visible and (cr.next_btn.visible != cr.begin_btn.visible) and (cr.begin_btn.visible == (p == 4)), "%s %d%% %s page %d: Back plus Next (Begin on page 5) visible" % [sz, pct, mode, p + 1])
-				if shoot and (pct == 120 or p >= 1):
+				if shoot and (pct == 168 or p >= 1):
 					if p == 2 or p == 3:   # let the stone and the tablets finish their ceremony
 						for i in 150:
 							await process_frame

@@ -12,20 +12,22 @@ const VALUES := [0, 20, 40, 60, 80, 150, 300]
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
-	position = Vector2(260, 90)
-	custom_minimum_size = Vector2(1400, 880)
+	position = Vector2(160, 30)
+	custom_minimum_size = Vector2(1600, 1020)
 	add_theme_stylebox_override("panel", Ui.parchment())
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(1350, 830)
+	scroll.custom_minimum_size = Vector2(1540, 970)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_box = VBoxContainer.new()
-	_box.add_theme_constant_override("separation", 10)
+	_box.add_theme_constant_override("separation", 6)
 	scroll.add_child(_box)
 
 func open(w: CombatWorld) -> void:
 	world = w
 	get_tree().paused = true
 	visible = true
+	move_to_front()
 	_rebuild()
 
 func close() -> void:

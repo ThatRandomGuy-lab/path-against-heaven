@@ -6,10 +6,14 @@ extends RefCounted
 static func parchment() -> StyleBox:
 	return UiTheme.panel()
 
-## M1b.2b (your note 1): every font size goes through the Text size setting (default 120%).
+## The smallest text the UI draws, in pixels at 1920×1080 with the Normal text size.
+const MIN_PX := 26.0
+
+## M1b.2b (your note 1): every font size goes through the Text size setting. M1b.3: never below a readable floor.
 static func fs(size: float) -> int:
 	GameSettings.load_once()
-	return int(round(size * GameSettings.text_scale))
+	var k := GameSettings.text_scale
+	return int(round(maxf(size * k, MIN_PX * k / float(GameSettings.TEXT_SIZES.normal))))
 
 ## Text label; 28 px and up are headings in the brush font.
 static func label(t: String, size := 24, col := Color(0.15, 0.1, 0.08)) -> Label:
@@ -88,7 +92,7 @@ static func hero_portrait(gender: String) -> String:
 
 ## M1b.1b: the painted icon for an item, quick item, gear piece or material id (null if none).
 static func item_icon(id: String) -> Texture2D:
-	var alias := {"pill_vitality": "vitality_pill", "Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide",
+	var alias := {"Coarse Beast Hide": "mat_pelt", "Beast Bone": "mat_tusk", "pill_vitality": "vitality_pill", "Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide",
 		"Venom Sac": "mat_venom", "Thunder Feather": "mat_feather"}
 	var n: String = alias.get(id, id)
 	var p := "res://art/items/%s.png" % n

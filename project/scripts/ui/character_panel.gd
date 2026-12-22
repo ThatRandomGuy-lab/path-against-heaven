@@ -31,48 +31,50 @@ func _ready() -> void:
 	add_child(dim)
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", Ui.parchment())
-	panel.position = Vector2(120, 60)
-	panel.custom_minimum_size = Vector2(1680, 960)
-	panel.size = Vector2(1680, 960)
+	panel.position = Vector2(24, 36)
+	panel.custom_minimum_size = Vector2(1872, 1008)
+	panel.size = Vector2(1872, 1008)
 	add_child(panel)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 26)
 	panel.add_child(hb)
 	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(380, 0)
+	left.custom_minimum_size = Vector2(340, 0)
 	left.add_theme_constant_override("separation", 10)
 	hb.add_child(left)
 	portrait = TextureRect.new()
-	portrait.custom_minimum_size = Vector2(380, 560)
+	portrait.custom_minimum_size = Vector2(340, 520)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	left.add_child(portrait)
-	title_l = Ui.label("", 30)
+	title_l = Ui.label("", 24)
 	title_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title_l.custom_minimum_size = Vector2(380, 0)
+	title_l.custom_minimum_size = Vector2(340, 0)
 	left.add_child(title_l)
 	var close := Ui.button("Close (C)", close_panel)
 	close.toggle_mode = false
-	close.custom_minimum_size = Vector2(380, 56)
+	close.custom_minimum_size = Vector2(340, 60)
 	left.add_child(close)
 	var right := VBoxContainer.new()
 	right.add_theme_constant_override("separation", 12)
-	right.custom_minimum_size = Vector2(1220, 0)
+	right.custom_minimum_size = Vector2(1430, 0)
 	hb.add_child(right)
 	tab_row = HBoxContainer.new()
-	tab_row.add_theme_constant_override("separation", 8)
+	tab_row.add_theme_constant_override("separation", 4)
 	right.add_child(tab_row)
 	for t in TABS:
 		var b := Ui.button(t, func(): _show(t))
-		b.custom_minimum_size = Vector2(145, 52)
+		b.custom_minimum_size = Vector2(0, 56)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", Ui.fs(16))
 		tab_row.add_child(b)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(1220, 820)
+	sc.custom_minimum_size = Vector2(1430, 870)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	right.add_child(sc)
 	box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
-	box.custom_minimum_size = Vector2(1190, 0)
+	box.custom_minimum_size = Vector2(1400, 0)
 	sc.add_child(box)
 
 func open(l: Life, start_tab := "Overview") -> void:
@@ -103,7 +105,7 @@ func _h(t: String) -> void:
 func _t(t: String, size := 21, col := Color(0.15, 0.1, 0.08)) -> Label:
 	var l := Ui.label(t, size, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(1180, 0)
+	l.custom_minimum_size = Vector2(1390, 0)
 	box.add_child(l)
 	return l
 
@@ -143,7 +145,7 @@ func _overview() -> void:
 	var st: Dictionary = Cultivation.STARTS[c.start]
 	_h("%s · %s" % [st.name, "Male" if c.gender == "male" else "Female"])
 	var bar := ProgressBar.new()
-	bar.custom_minimum_size = Vector2(1100, 30)
+	bar.custom_minimum_size = Vector2(1390, 30)
 	bar.max_value = 1.0
 	bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
 	bar.show_percentage = false
@@ -187,17 +189,18 @@ func _overview() -> void:
 	for k in Attributes.LIST:
 		var v := c.attr(k)
 		var nm := Ui.label("%s %s" % [Attributes.NAME[k], Attributes.CN[k]], 21, Color(0.3, 0.12, 0.08))
-		nm.custom_minimum_size = Vector2(260, 0)
+		nm.custom_minimum_size = Vector2(300, 0)
 		nm.tooltip_text = Attributes.DESC[k]
 		nm.mouse_filter = Control.MOUSE_FILTER_PASS
 		grid.add_child(nm)
 		var base := float(c.attrs.get(k, 15.0))
-		var val := Ui.label(Attributes.fortune_word(v) if k == "fortune" else "%d  %s%s" % [roundi(v), Attributes.grade(v), "  (+%d talents/gear)" % roundi(v - base) if absf(v - base) >= 1.0 else ""], 21)
-		val.custom_minimum_size = Vector2(330, 0)
+		var val := Ui.label(Attributes.fortune_word(v) if k == "fortune" else "%d  %s%s" % [roundi(v), Attributes.grade(v), "  (+%d gifts)" % roundi(v - base) if absf(v - base) >= 1.0 else ""], 21)
+		val.custom_minimum_size = Vector2(360, 0)
+		val.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		grid.add_child(val)
 		var ds := Ui.label(Attributes.DESC[k], 16, Color(0.25, 0.18, 0.12))
 		ds.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		ds.custom_minimum_size = Vector2(560, 0)
+		ds.custom_minimum_size = Vector2(690, 0)
 		grid.add_child(ds)
 	_t("Training and pills stop at %d in this realm (events and talents can go beyond). Heart demon at your next major breakthrough ×%.2f." % [roundi(Attributes.soft_cap(c.realm)), life.heart_demon_mult()], 19, Color(0.24, 0.18, 0.13))
 	_h("Standing")
@@ -221,7 +224,14 @@ func _talents() -> void:
 	_h("Spiritual root · %s" % Talents.tier_name(c.root))
 	for b in Talents.root_bars(c.root):
 		var n := int(b[1])
-		_t("%-10s %s%s  %d" % [Talents.el_name(b[0]), "■".repeat(n / 10), "□".repeat(10 - n / 10), n], 22, Color(Arts.ELEMENTS[b[0]].col).darkened(0.6) if Arts.ELEMENTS.has(b[0]) else Color.BLACK)
+		var col := Color(Arts.ELEMENTS[b[0]].col).darkened(0.6) if Arts.ELEMENTS.has(b[0]) else Color.BLACK
+		var row := HBoxContainer.new()   # the names in one column, so the bars start in line
+		row.add_theme_constant_override("separation", 10)
+		var nm := Ui.label(Talents.el_name(b[0]), 22, col)
+		nm.custom_minimum_size.x = Ui.fs(22) * 5.0
+		row.add_child(nm)
+		row.add_child(Ui.label("%s%s  %d" % ["■".repeat(n / 10), "□".repeat(10 - n / 10), n], 22, col))
+		box.add_child(row)
 	var fused: Array = c.root.get("fused", [])
 	if not fused.is_empty():
 		_t("Mutated from %s. It counts as its parents for matching arts, at half the bonus." % " + ".join(fused.map(func(x): return Talents.el_name(x))), 19, Color(0.24, 0.18, 0.13))
@@ -252,7 +262,7 @@ func _talents() -> void:
 		if ResourceLoader.exists(ip):
 			var ic := TextureRect.new()
 			ic.texture = load(ip)
-			ic.custom_minimum_size = Vector2(56, 56)
+			ic.custom_minimum_size = Vector2(84, 84)
 			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			hr.add_child(ic)
 		var nl := Ui.label("%s %s · %s · %s" % [d.name, d.cn, String(d.tier).capitalize(), Talents.STAGES[st]], 24, Color(d.col).darkened(0.68))
@@ -314,16 +324,16 @@ func _equipment() -> void:
 	row.add_theme_constant_override("separation", 14)
 	box.add_child(row)
 	var left := VBoxContainer.new()
-	left.add_theme_constant_override("separation", 8)
+	left.add_theme_constant_override("separation", 4)
 	row.add_child(left)
 	var fig := TextureRect.new()
 	var fp := "res://art/ui/figure_%s.png" % ("f" if c.gender == "female" else "m")
 	fig.texture = load(fp) if ResourceLoader.exists(fp) else null
-	fig.custom_minimum_size = Vector2(260, 640)
+	fig.custom_minimum_size = Vector2(340, 780)
 	fig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	fig.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var right := VBoxContainer.new()
-	right.add_theme_constant_override("separation", 8)
+	right.add_theme_constant_override("separation", 4)
 	for sl in ["head", "pendant", "robe", "belt", "boots"]:
 		left.add_child(_slot_box(sl))
 	row.add_child(fig)
@@ -337,14 +347,14 @@ func _equipment() -> void:
 	bag_col.add_child(Ui.label("Your Storage Ring", 28, Color(0.35, 0.12, 0.08)))
 	var hint := Ui.label("Drag an item onto a slot to wear it, or a slot onto the storage ring to take it off. Right-click does the same. Hover to compare.", 16, Color(0.24, 0.18, 0.13))
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.custom_minimum_size = Vector2(420, 0)
+	hint.custom_minimum_size = Vector2(620, 0)
 	bag_col.add_child(hint)
 	var bag := BagArea.new()
 	bag.panel = self
-	bag.custom_minimum_size = Vector2(430, 420)
+	bag.custom_minimum_size = Vector2(630, 420)
 	bag_col.add_child(bag)
 	var grid := GridContainer.new()
-	grid.columns = 4
+	grid.columns = 6
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	bag.add_child(grid)
@@ -361,7 +371,7 @@ func _equipment() -> void:
 	if not any:
 		var e := Ui.label("Empty. Town markets sell equipment; cultivators and beast kings drop it.", 18, Color(0.24, 0.18, 0.13))
 		e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		e.custom_minimum_size = Vector2(420, 0)
+		e.custom_minimum_size = Vector2(590, 0)
 		grid.add_child(e)
 	var gt := Gear.totals(c.equipped)
 	var sums := []
@@ -373,7 +383,7 @@ func _equipment() -> void:
 		Cultivation.damage_taken(float(gt.dr)), roundi(float(gt.qi) * 100), roundi(float(gt.crit) * 100), roundi(float(gt.move) * 100),
 		(" · " + ", ".join(sums)) if not sums.is_empty() else "", (" · travel ×%.2f" % float(gt.travel)) if float(gt.travel) < 1.0 else ""], 18, Color(0.15, 0.25, 0.12))
 	tot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tot.custom_minimum_size = Vector2(420, 0)
+	tot.custom_minimum_size = Vector2(620, 0)
 	bag_col.add_child(tot)
 
 func _slot_box(sl: String) -> Control:
@@ -386,9 +396,9 @@ func _slot_box(sl: String) -> Control:
 	sb.locked = not life.slot_open(sl)
 	sb.tooltip_text = (_gear_tip(sb.gear_id) if sb.gear_id != "" else "%s: empty" % Gear.SLOT_NAME[sl]) if not sb.locked else "Opens at Foundation with Divine Sense %d (you have %d)." % [roundi(Gear.ARTIFACT2_DS), roundi(c.attr("divine_sense"))]
 	v.add_child(sb)
-	var l := Ui.label(Gear.SLOT_NAME[sl], 15, Color(0.3, 0.14, 0.08))
+	var l := Ui.label(Gear.SLOT_NAME[sl], 14, Color(0.3, 0.14, 0.08))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.custom_minimum_size = Vector2(98, 0)
+	l.custom_minimum_size = Vector2(170, 0)
 	v.add_child(l)
 	return v
 
@@ -421,7 +431,8 @@ class SlotBox extends Control:
 	var locked := false
 	var icon: Texture2D
 	func _ready() -> void:
-		custom_minimum_size = Vector2(98, 98)
+		custom_minimum_size = Vector2(106, 106)
+		size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		if gear_id != "":
 			icon = Ui.item_icon(gear_id)
@@ -433,7 +444,7 @@ class SlotBox extends Control:
 		if icon:
 			draw_texture_rect(icon, r.grow(-10), false)
 		elif locked:
-			draw_string(UiTheme.brush_font(), Vector2(30, 64), "锁", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color(0.85, 0.8, 0.7))
+			draw_string(UiTheme.brush_font(), Vector2(34, 70), "锁", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color(0.85, 0.8, 0.7))
 	func _get_drag_data(_at: Vector2):
 		if gear_id == "":
 			return null
@@ -468,7 +479,7 @@ class GearCell extends Control:
 		if icon:
 			draw_texture_rect(icon, r.grow(-8), false)
 		else:
-			draw_string(ThemeDB.fallback_font, Vector2(6, 50), Gear.item_name(gear_id).left(10), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.BLACK)
+			draw_string(ThemeDB.fallback_font, Vector2(6, 50), Gear.item_name(gear_id).left(10), HORIZONTAL_ALIGNMENT_LEFT, -1, Ui.fs(13), Color.BLACK)
 	func _get_drag_data(_at: Vector2):
 		var pv := TextureRect.new()
 		pv.texture = icon

@@ -32,9 +32,9 @@ func _ready() -> void:
 	add_child(dim)
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", Ui.parchment())
-	panel.position = Vector2(140, 70)
-	panel.custom_minimum_size = Vector2(1640, 940)
-	panel.size = Vector2(1640, 940)
+	panel.position = Vector2(24, 36)
+	panel.custom_minimum_size = Vector2(1872, 1008)
+	panel.size = Vector2(1872, 1008)
 	add_child(panel)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 26)
@@ -48,26 +48,25 @@ func _ready() -> void:
 	frame.add_theme_stylebox_override("panel", fsb)
 	hb.add_child(frame)
 	img = TextureRect.new()
-	img.custom_minimum_size = Vector2(600, 870)
+	img.custom_minimum_size = Vector2(540, 930)
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	img.clip_contents = true
 	frame.add_child(img)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
-	vb.custom_minimum_size = Vector2(930, 890)
+	vb.custom_minimum_size = Vector2(1240, 940)
 	hb.add_child(vb)
 	title_l = Ui.label("", 34)
 	vb.add_child(title_l)
 	prose = RichTextLabel.new()
 	prose.bbcode_enabled = true
-	prose.custom_minimum_size = Vector2(930, 560)
+	prose.custom_minimum_size = Vector2(1240, 300)
 	prose.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	prose.add_theme_font_size_override("normal_font_size", Ui.fs(26))
-	prose.add_theme_font_size_override("italics_font_size", 25)
+	prose.add_theme_font_size_override("italics_font_size", Ui.fs(26))
 	prose.add_theme_font_override("italics_font", UiTheme.body_font())
 	prose.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
-	prose.scroll_following = true
 	vb.add_child(prose)
 	choices_box = VBoxContainer.new()
 	choices_box.add_theme_constant_override("separation", 10)
@@ -205,19 +204,22 @@ func _show_choices() -> void:
 func _choice_button(t: String, cb: Callable) -> Button:
 	var b := Ui.button(t, cb)
 	b.toggle_mode = false
-	b.custom_minimum_size = Vector2(930, 56)
-	b.add_theme_font_size_override("font_size", Ui.fs(21))
+	b.custom_minimum_size = Vector2(1240, 58)
+	b.add_theme_font_size_override("font_size", Ui.fs(20))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	choices_box.add_child(b)
 	return b
 
 func _choose(idx: int, t: String) -> void:
+	# M1b.3: with bigger text a long reply may not fit: show it from its start, not its end
+	var at := maxi(0, prose.get_paragraph_count() - 1)
 	prose.append_text("[i][color=#6b2a18]» %s[/color][/i]\n\n" % t)
 	for ch in choices_box.get_children():
 		ch.queue_free()
 	story.choose_choice_index(idx)
 	_continue()
+	prose.scroll_to_paragraph.call_deferred(at)
 
 func _end_button() -> void:
 	for ch in choices_box.get_children():
