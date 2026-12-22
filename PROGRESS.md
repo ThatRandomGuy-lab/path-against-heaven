@@ -64,6 +64,8 @@
 | **Playtest build 4** (`DESIGN/L2-playtest.md`) | ✅ your five notes are done |
 | **Playtest build 5** (`DESIGN/L2-playtest5.md`) | 🔨 out; waiting for your notes |
 
+**Checks (2026-12-22, build 5):** 37 test suites pass (the bullet test alone, 6.5 ms, limit 8.0), new: `test_scenes` for the event scenes. 24 screen scans pass (three text sizes, two window widths). The three balance suites pass: the core loop takes 22 to 31 minutes to Foundation by root, a typical life with all its content 133 to 153. The Windows file was started on Linux only. No Buzz spent on places.
+
 **Checks (2026-12-22, build 4):** 36 test suites pass (the bullet test alone, on an idle machine); `test_age` walks all eight faces through whole lives. 24 screen scans pass (three text sizes, two window widths, the new pages included). The three balance suites pass with the same numbers as before (240 lives with content, none stalled; plain play 26–30 minutes to Foundation). The Windows file was started on Linux only, with an 88-year-old life. Known: at the largest text the equipment tab needs a little scrolling for its last label.
 
 ## L1 status (test region)
