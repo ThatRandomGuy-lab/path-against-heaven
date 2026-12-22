@@ -1208,7 +1208,7 @@ func _open_store(store := "market", only := "") -> void:
 			var spare := int(c.gear[gid]) - c.equipped.values().count(gid)
 			if spare <= 0:
 				continue
-			_btn("Sell spare %s — %d spirit stones%s" % [Gear.item_name(gid, c.form), life.gear_value(gid, store), Prices.tag(life, gid, store)], func():
+			_btn("Sell spare %s — %d spirit stones%s" % [Gear.item_name(gid, c.form), life.gear_value(gid, store), Prices.tag(life, gid, store, true)], func():
 				life.sell_gear(gid, store)
 				life.autosave()
 				_refresh()
@@ -1411,7 +1411,15 @@ func _town_hall(id: String) -> void:
 		return
 	else:
 		_text("Red pillars, a cool stone floor, and a long bench for people who wait.", 21, Color(0.24, 0.18, 0.13))
-		_text("Today there is no business for you here.")
+		_text(CityLaw.standing(life), 22, Color(0.45, 0.12, 0.06) if CityLaw.level(life) > 0 else Color(0.15, 0.1, 0.08))
+		_text("Work for the city:", 24)
+		for j in CityLaw.JOBS:
+			var wait := CityLaw.job_wait(life, j)
+			var b := _btn(CityLaw.job_text(life, j) + ("" if wait == 0 else " (again in %d day%s)" % [wait, "" if wait == 1 else "s"]), func():
+				var ev := CityLaw.job_start(life, j)
+				_close_dialog()
+				_play_event(ev))
+			b.disabled = wait > 0
 	_btn("Leave", _close_dialog)
 
 ## DESIGN/28 c: the auction house between two sales, and the door to the hall when the list hangs out.

@@ -1,6 +1,11 @@
 {
 "places": {
  "ev_exam_xuesha": {"pic": "ev_ambush_bandits", "grade": {"sat": 0.55, "tint": [1.0, 0.42, 0.38], "light": 0.85}, "light": [1.0, 0.78, 0.76], "pieces": [{"p": "arch", "at": [352, 792], "s": 1.75, "grade": {"sat": 0.25, "tint": [1.0, 0.5, 0.5], "light": 1.0}}, {"p": "lantern", "at": [226, 600], "s": 0.4}, {"p": "lantern", "at": [478, 600], "s": 0.4}, {"p": "banner", "at": [92, 330], "s": 1.0}, {"p": "banner", "at": [604, 330], "s": 1.0}]},
+ "ev_city_gate": {"pic": "ev_city_gate", "light": [1.0, 0.98, 0.94], "pieces": []},
+ "ev_city_cells": {"pic": "ev_city_cells", "light": [0.7, 0.72, 0.86], "pieces": []},
+ "ev_city_wall_night": {"pic": "ev_city_wall_night", "light": [0.66, 0.7, 0.96], "pieces": []},
+ "ev_river_road": {"pic": "ev_river_road", "light": [1.0, 0.96, 0.88], "pieces": []},
+ "ev_river_wall": {"pic": "ev_river_wall", "light": [1.0, 0.98, 0.96], "pieces": []},
  "ev_hu": {"pic": "ev_pickpocket", "flip": true, "grade": {"turn": 0.23, "sat": 0.8, "light": 0.8}, "light": [0.8, 0.98, 0.84], "pieces": [{"p": "lantern", "at": [556, 300], "s": 0.62, "grade": {"turn": 0.27, "sat": 0.85, "light": 0.95}}, {"p": "lantern", "at": [128, 356], "s": 0.42, "grade": {"turn": 0.27, "sat": 0.85, "light": 0.85}}]},
  "ev_qingxu_ledger": {"pic": "ev_qingxu_ledger", "light": [1.0, 0.93, 0.84], "pieces": [{"p": "candle", "at": [527, 372], "s": 0.8}]},
  "ev_raid_cages": {"pic": "ev_raid_village", "grade": {"sat": 0.75, "tint": [1.0, 0.62, 0.55], "light": 0.88}, "light": [1.0, 0.78, 0.76], "pieces": [{"p": "cage", "at": [352, 540], "s": 0.36, "grade": {"light": 0.72}}, {"p": "cage", "at": [205, 590], "s": 0.66, "grade": {"light": 0.82}}, {"p": "cage", "at": [512, 600], "s": 0.72, "grade": {"light": 0.82}}, {"p": "banner", "at": [34, 420], "s": 1.1}, {"p": "banner", "at": [640, 420], "s": 1.1}]},
@@ -179,6 +184,19 @@
   {"as": "Elder Mo", "foe": "Mo", "g": "m", "sect": "Xuanji Sect", "rank": "elder", "face": "gentle", "hair": ["half_up", "a8a8b0"], "beard": "long", "age": 290, "span": 500}],
  "puppet_offer": [
   {"as": "red mask", "g": "m", "face": "calm", "hair": ["long_loose", "1f1a21"], "cloth": "8a3a38", "mark": "mask", "age": 40, "span": 250}],
+ "city_fine": [
+  {"town": "captain", "g": "", "robe": "servant", "age": 42, "span": 80}],
+ "city_arrest": [
+  {"town": "captain", "g": "", "robe": "servant", "age": 42, "span": 80},
+  {"as": "city guard", "g": "m", "robe": "servant", "hue": [0.0, 0.8, 0.7], "face": "rough", "hair": ["topknot", "2a2422"], "age": 31, "span": 80}],
+ "city_arrest@ev_city_cells": [],
+ "city_watch": [
+  {"town": "captain", "g": "", "robe": "servant", "age": 42, "span": 80}],
+ "city_road": [
+  {"g": "m", "face": "rough", "hair": ["short", "3a2c26"], "cloth": "6e6a4a", "beard": "moustache", "age": 38, "span": 80},
+  {"g": "m", "face": "sharp", "hair": ["topknot", "2a2422"], "cloth": "7a5a48", "beard": "", "age": 27, "span": 80}],
+ "city_wall": [
+  {"town": "foreman", "g": "", "age": 45, "span": 80}],
  "auction_grudge": [
   {"bidder": true, "g": "", "age": 35, "span": 120}],
  "road_cultivator": [

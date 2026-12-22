@@ -86,7 +86,7 @@ Same rules as in Willow Ferry: made by dice of their own, all adults, they move 
 
 Checks: 13,152 in `tests/test_auction.gd`.
 
-## d · The law (after c)
+## d · The law (in the game, `shots/kit/law.jpg`)
 | Infamy | What happens |
 |---|---|
 | under 30 | nothing |
@@ -96,6 +96,21 @@ Checks: 13,152 in `tests/test_auction.gd`.
 
 - City jobs and good deeds bring infamy down (−5 to −15 each). The tavern and the harbour still deal with you.
 - A lost fight means the cells: 60 days and half your spirit stones, never your gear. Infamy −40 after that. *(Your choice: "60 days in the cells".)*
+
+**How it works in the game** (`project/scripts/core/city_law.gd`, events in `qinghe_city.ink`; *numbers filled in by me*):
+- The +10% counts only when you buy, only in the city, and the price says so: `(▲ your name)`. What you sell brings the same as always.
+- The gate asks when you arrive. After the fine, or after paying double, it leaves you alone for 60 days; after talking or winning a fight for 30; after slipping in by the harbour for 20.
+- Fine: pay, turn out your purse if it is too thin (they take what there is, never more), or come in by the harbour (half the time it works, half the time it costs half as much again).
+- Arrest: pay double · laugh it off (Charm 25) or say that it is a mistake (a chance that grows with Charm) · run (about half the time you end up in Willow Ferry, and next time they still wait) · hold out your hands · fight. A won fight lets you in, but infamy +15.
+- The fine does not mend your name. Only work, good deeds, time and the cells do.
+
+| Work at the City Lord's Hall (each once in 30 days) | Pay | Infamy |
+|---|---|---|
+| Ten nights on the wall; some nights bring a boat without a light, and a bribe | 10 stones | −5 |
+| Clear the river road of robbers (a fight) | 30 stones | −10 |
+| Mend the river wall, twenty days | none | −15 |
+
+- Pictures: five new event pictures by mix and match (`tools/places/events.py`): city gate, cells, wall at night, river road, river wall. 0 Buzz.
 
 ## e · Requests (after d)
 - Two or three of the 30 have a wish each month *(your choice)*; a small mark in the People list shows who: bring something, carry a letter to another town, find out who steals from the stall, settle a quarrel. One at a time.

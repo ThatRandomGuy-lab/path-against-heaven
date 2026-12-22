@@ -34,7 +34,7 @@ const FOE_NAMES := [
 	["Xiao Chengfeng", [0.13, 0.85, 1.5], "m_c1"], ["Chi Yao", [0.985, 0.9, 0.8], "m_c1", Color(0.55, 0.5, 0.45)], ["Xue Lang", [0.99, 0.9, 0.7], "m_c1", Color(0.42, 0.1, 0.1)],
 	["Red-Silk", [0.98, 1.15, 1.2], "f_adult"], ["Xuesha", [0.985, 0.9, 0.95], ""], ["Blood", [0.985, 1.1, 0.85], ""],
 	["Qingxu", [0.575, 0.7, 1.35], ""], ["Senior Brother", [0.575, 0.7, 1.35], "m_c1"], ["Bronze", [0.1, 0.9, 1.0], "m_c1"],
-	["Shade", [0.55, 0.15, 1.4], "m_c1"], ["Militia", [0.09, 0.4, 0.9], "m_c1"], ["Brother", [], "m_c1"], ["Keeper", [], "m_c1"],
+	["Shade", [0.55, 0.15, 1.4], "m_c1"], ["Militia", [0.09, 0.4, 0.9], "m_c1"], ["City Guard", [0.0, 0.8, 0.7], "m_c1"], ["Brother", [], "m_c1"], ["Keeper", [], "m_c1"],
 ]
 
 static func adult(age: float) -> bool:

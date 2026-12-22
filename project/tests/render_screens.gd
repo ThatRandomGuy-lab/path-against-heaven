@@ -330,6 +330,26 @@ func _city_screens() -> void:
 	h.events.visible = false
 	l.world.erase("grudge")
 	l.c.day += 1.0
+	# the law (DESIGN/28 d): the City Lord's Hall, the gate, the arrest, the cells, the city's work
+	l.c.infamy = 74.0
+	CityLaw.job_start(l, "watch")
+	h._town_spot("lord")
+	await _shot("city_law_hall", h)
+	h._town_spot("smith")
+	await _shot("city_law_shop", h)
+	h._close_dialog()
+	for ev in ["city_fine", "city_arrest", "city_watch", "city_road", "city_wall"]:
+		l.c.infamy = 74.0 if ev == "city_fine" else 128.0
+		h._play_event(ev)
+		await _shot("city_law_" + ev, h)
+		if ev == "city_arrest":
+			for b in h.events.choices_box.get_children():
+				if b is Button and b.text.contains("Hold out"):
+					b.pressed.emit()
+					break
+			await _shot("city_law_cells", h)
+		h.events.visible = false
+	l.c.infamy = 0.0
 	# the busiest price board: a raid, a tide fading and a lot sold (DESIGN/28 b)
 	l.world["raid"] = {"stage": "active", "end": l.c.day + 60.0}
 	l.world.tide = {"stage": "", "end": l.c.day - 20.0}

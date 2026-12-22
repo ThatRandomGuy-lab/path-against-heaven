@@ -78,6 +78,10 @@ func _run() -> void:
 			for loc in ["willow_ferry", "wanbao_city"]:
 				m.c.location = loc
 				for ev in d.cast:
+					if String(ev).contains("@"):   # a later picture of an event, with others in it or nobody
+						if not idx.has(String(ev).get_slice("@", 0)) or not Cast.people(m, String(ev).get_slice("@", 0), String(ev).get_slice("@", 1)).all(_good):
+							bad.append("no event " + ev)
+						continue
 					if not idx.has(ev):
 						bad.append("no event " + ev)
 					for p in d.cast[ev]:

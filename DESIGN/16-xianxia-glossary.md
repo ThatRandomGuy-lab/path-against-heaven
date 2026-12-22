@@ -46,7 +46,7 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Hundred Goods Store / Cold Iron Smithy / Returning Spring Pill Hall | 百货铺 / 寒铁铺 / 回春堂 | Its three shops. |
 | Drunken Moon Tavern | 醉月楼 | Its tavern in the East Market. |
 | Jade Hammer Auction House | 玉槌拍卖行 | Its auction house (not Wanbao's 万宝拍卖会). Three sales a year; goods are "lots" 拍品, the end is "the jade hammer falls" 落槌. |
-| City Lord's Hall | 城主府 | Seat of the city lord 城主 in the Upper Town. |
+| City Lord's Hall | 城主府 | Seat of the city lord 城主 in the Upper Town. Below it are the cells 大牢; its people are the city guards 城卫 with their gate captain 城门校尉. |
 | Moon-Viewing Pavilion | 望月楼 | The pleasure house; adults only. |
 | Merchants' Guild / Boatmen's Inn | 商会 / 客栈 | In the harbour. |
 | Qingxu Hall / herb garden | 清虚殿 / 药园 | Signs in the Qingxu Sect's picture (DESIGN/29). |

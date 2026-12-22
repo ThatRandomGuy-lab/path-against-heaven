@@ -38,6 +38,7 @@ const WHY := {
 	"harvest_good": ["good harvest", "A good harvest: herbs by the cartload."],
 	"harvest_bad": ["poor harvest", "A poor harvest: herbs are scarce."],
 	"flood": ["high water", "High water on the river: few boats come through."],
+	"name": ["your name", "Your name: the shops of the city ask a tenth more."],
 	"sold": ["you sold a lot", "You sold a lot of it lately."],
 }
 ## A trader's own words about it.
@@ -130,6 +131,9 @@ static func tag(l: Life, item: String, store: String, selling := false) -> Strin
 		if s > 0.0 and (best == "" or s > most or m > 1.0):
 			best = "sold"
 			m *= 1.0 - s
+	if not selling and CityLaw.markup(l, store) > 1.0 and (best == "" or absf(m - 1.0) < 0.1):
+		best = "name"
+		m = CityLaw.MARKUP
 	if best == "" or absf(m - 1.0) < 0.01:
 		return ""
 	return " (%s\u00a0%s)" % ["▲" if m > 1.0 else "▼", String(WHY[best][0]).replace(" ", "\u00a0")]

@@ -282,6 +282,8 @@ const WORK := {
 
 ## What somebody says today: a greeting in their own way, a line about their work, and what worries the village.
 static func talk(l: Life, p: Dictionary) -> Array:
+	if CityLaw.cold(l, p):   # DESIGN/28 d: a bad name
+		return [CityLaw.COLD[p.trait]]
 	var h := absi(hash("%s|talk|%d" % [p.name, floori(l.c.day)]))
 	var out := []
 	if float(p.met) < 0.0:

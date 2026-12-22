@@ -4,7 +4,7 @@ extends RefCounted
 ## made from the same parts as everybody. All of it is listed in data/places.json:
 ##   places: name -> {pic, flip, grade, light: colour on the people, pieces: [{p, at: [middle, foot], s: scale, flip, grade}]}
 ##   scenes: event -> place, where it differs from the event's own picture
-##   cast:   event -> people. A person: g (m, f, o = not the hero's, anything else = either), age, span (lifespan), face, hair [id, colour], eyes, skin, cloth, robe, hue, beard,
+##   cast:   event -> people ("event@picture" where a later picture has others, or nobody). A person: g (m, f, o = not the hero's, anything else = either), age, span (lifespan), face, hair [id, colour], eyes, skin, cloth, robe, hue, beard,
 ##           mark, mark_col; sect + rank ("own" = yours, "here" = the sect of this place); "town" = that villager if there is
 ##           one here; "bidder" = whoever you shamed at the auction. What is missing is rolled: "as" gives the same person in every life, else it is somebody new each life.
 
@@ -29,7 +29,8 @@ static func place(l: Life, event: String, cg: String) -> Dictionary:
 static func people(l: Life, event: String, cg: String) -> Array:
 	if cg.begins_with("p_"):
 		return [People.layers(l, cg.substr(2))] if People.LOOK.has(cg.substr(2)) else []
-	return data().cast.get(event, []).map(func(d): return layers(l, event, d))
+	var all: Dictionary = data().cast
+	return (all.get("%s@%s" % [event, cg], all.get(event, [])) as Array).map(func(d): return layers(l, event, d))
 
 static func layers(l: Life, event: String, d: Dictionary) -> Array:
 	if d.has("bidder"):   # the proud loser of the last sale
@@ -38,7 +39,7 @@ static func layers(l: Life, event: String, d: Dictionary) -> Array:
 	if d.has("town") and Town.has(l.c.location):
 		for p in Town.folk(l, l.c.location):
 			if p.role == d.town:
-				return PersonLook.portrait(p.look, Town.age(l, p), Town.LIFESPAN)
+				return PersonLook.portrait(p.look, Town.age(l, p), Town.LIFESPAN, Town.robe(p))
 	var sect := String(d.get("sect", ""))
 	if sect == "own":
 		sect = l.c.sect

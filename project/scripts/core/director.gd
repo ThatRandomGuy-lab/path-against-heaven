@@ -22,7 +22,7 @@ static func index() -> Dictionary:
 	return _index
 
 ## Arriving at a place (the map trip's end), in this order: the Spirit-Seeing Eye's hidden spot, missions
-## (deliveries are paid here; an escort or raid may start its event), a bounty target. At most one event starts;
+## (deliveries are paid here; an escort or raid may start its event), a bounty target, the law of Qinghe City. At most one event starts;
 ## with none, the director is asked for an "enter" event. Used by the residence scene and the balance bot.
 ## Returns {hidden: text, lines: mission reports, event: id, trigger: "enter" or ""}.
 static func arrival(l: Life) -> Dictionary:
@@ -30,6 +30,8 @@ static func arrival(l: Life) -> Dictionary:
 	var mission := MissionHall.on_arrive(l)
 	var bounty := BountyHall.on_arrive(l)
 	var event := String(mission.event) if String(mission.event) != "" else bounty
+	if event == "":
+		event = CityLaw.at_gate(l)   # DESIGN/28 d
 	return {"hidden": hidden, "lines": mission.lines, "event": event, "trigger": "enter" if event == "" else ""}
 
 ## Every event this trigger could fire right now: [[id, weight], ...].
