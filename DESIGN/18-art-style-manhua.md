@@ -47,9 +47,30 @@ Sheets 6 and 7 in `DESIGN/shots/style-test/`.
 | **Second pass over that at 0.72, detailed prompt** | ✅ Full style C quality, still aligned |
 | Assembly (robe + hair + eyes from different pictures) | ✅ Reads as one drawing. Needs clean cut-outs and one shared skin tone |
 
-**Method for the full set:** base → guide (`tools/portrait_parts/guides.py`, free) → pass 1 (0.6) → pass 2 (0.72) → cut-out. That is 8 Buzz per hair or robe, 4 per eye set.
+## Second pilot: male and female, cut out and recoloured (batch 8d, 80 of 110 Buzz) ✅
+Sheets 8 and 9. Eight finished characters from 3 hairstyles, 5 faces and 2 robes; all hair colours made in code.
 
-**Still unproven:** cutting hair out cleanly, recolouring in code, faces with different shapes under every hairstyle, the female base, and the fighting-figure match.
+**Method for the full set** (`tools/portrait_parts/`, prototype scripts):
+1. One bare-head base per gender (male `M-bald-p1`, female `F-bald-p1`). Everything is painted over it.
+2. A rough guide with the part's **shape and colour**, on a **bright green backdrop**. Colour must be in the guide: prompts alone do not change it. Green robes need another backdrop colour.
+3. Hair is always drawn in **one solid blue**, so it can be cut out by colour and tinted to any colour in code.
+4. Pass 1 at 0.55–0.6, pass 2 at 0.62–0.7 with detail words. Faces need one pass (0.55–0.62); above that they turn old or harsh.
+5. Cut out, remove green edges, stack: robe, face, marks, hair, jewellery.
+
+Cost: 8 Buzz per hair or robe, 4 per face or eye set.
+
+**Still to solve in production:** hair ties and hairpins as their own layer (they are lost in the cut); skin tinted between fringe strands; a thin gap beside the jaw with long hair; hair behind the shoulders as a second layer; the richer skin shading of the style C portraits.
+**Still unproven:** the fighting figure. Test one hairstyle and one robe in the rig before the full set.
+
+## Creation parts list (your choices of 2026-12-22)
+| Part, per gender | Count | Notes |
+|---|---|---|
+| Hairstyles | 12 | About 8 classic, 4 bold. *Proposed* men: topknot, half-up, long loose, high ponytail, low tail, side braid, warrior braids, crown knot; bold: wild spiky, short messy, wolf tail, half-shaved. *Proposed* women: half-up bun, long loose, side braid, twin loops, high ponytail, low bun, long braid, crown braid; bold: wild long, short wavy, high twin tails, asymmetric cut |
+| Faces | 8 | Each with a **youth version (15–17) and an adult version (18+)**, as decided in `DESIGN/08` §4 |
+| Eye sets | 8 | Eye colour in code |
+| Robes | 8 | Four starts and ranks first; the rest are your own choice |
+| Extras | — | Scars and tattoos; forehead and cheek marks; jewellery and hairpieces; beards and make-up. Beards from 18 |
+| Cultivation effects | — | Small layers: eye glow and aura by realm, dark veins and red eyes on the demonic path, the black seed's mark |
 
 ## Full redo: rough size *proposed*
 | Part | Buzz (rough, with redos) |

@@ -9818,5 +9818,285 @@
     "seed": null
    }
   ]
+ },
+ "BASE-f-2": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025146031-3d2u",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98602,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, defined cheekbones, dark grey eyes, plain black hair pulled back tightly in a low bun, ears visible, forehead visible, plain white inner robe with high closed collar, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, plain light grey background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/BASE-f-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BASE-f-1": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025146020-0mnb",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98601,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, defined cheekbones, dark grey eyes, plain black hair pulled back tightly in a low bun, ears visible, forehead visible, plain white inner robe with high closed collar, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, plain light grey background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/BASE-f-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "M-bald-p1": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025150406-ltkz",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98610,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, handsome calm face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, white hanfu robe with silver-grey collar, (bald, shaved head, no hair:1.3), smooth scalp",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/M-bald-p1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BASE-f-0": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025146577-yth5",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98600,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, defined cheekbones, dark grey eyes, plain black hair pulled back tightly in a low bun, ears visible, forehead visible, plain white inner robe with high closed collar, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, plain light grey background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/BASE-f-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "M-pony-p1": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025148020-w4ho",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98611,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, handsome calm face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, white hanfu robe with silver-grey collar, solid blue hair in a high flowing ponytail with bangs, single hair color",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/M-pony-p1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-braid-p1": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025236675-c5c2",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98626,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, solid blue hair, bangs, long thick braid over one shoulder, single hair color, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-braid-p1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-bald-p1": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025238521-vzp4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98624,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-bald-p1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "M-face-b": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025238200-v94i",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98623,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 30 years old, rugged face, broad square jaw, thick black eyebrows, strong nose, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/M-face-b_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-half-p1": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025237896-d16r",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98625,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, solid blue hair, long loose hair, half-up hairstyle with a hair bun on top, middle parting, single hair color, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-half-p1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "M-pony-p2": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025237164-vqeu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98621,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, handsome calm face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, solid dark blue hair in a high flowing ponytail with side bangs, single hair color, voluminous hair with many fine strands, glossy highlights, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/M-pony-p2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "M-face-a": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025238099-9bb2",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98622,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, handsome calm refined face, dark grey eyes, black eyebrows, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/M-face-a_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "M-face-c": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025306331-34fb",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98635,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, very handsome smooth face, sharp jawline, straight black eyebrows, smooth skin, dark grey eyes, black eyebrows, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/M-face-c_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-face-b": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025308578-bj9q",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98634,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, proud sharp mature face, narrow fox-like eyes, high cheekbones, arched eyebrows, dark red lips, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-face-b_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-face-a": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025308606-yl9z",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98633,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, white hanfu robe with silver-grey collar, fabric folds, smooth skin, long eyelashes, soft red lips",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-face-a_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-robe-xuesha": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025308656-12pk",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98636,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, (dark crimson hanfu robe:1.3) with wide black embroidered collar, black and gold flame patterns, high closed neckline, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-robe-xuesha_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-half-p2": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025307960-8lup",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98631,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, solid blue hair, long loose hair, half-up hairstyle with a hair bun on top, middle parting, single hair color, white hanfu robe with silver-grey collar, fabric folds, voluminous hair with many fine strands, glossy highlights",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-half-p2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-braid-p2": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025309531-1hyj",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98632,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, solid blue hair, bangs, long thick braid over one shoulder, single hair color, white hanfu robe with silver-grey collar, fabric folds, voluminous hair with many fine strands, glossy highlights",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-braid-p2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-face-c": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025400849-o0b4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98643,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful confident mature face, slightly narrow eyes, arched black eyebrows, slight smile, rose lips, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, white hanfu robe with silver-grey collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-face-c_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-robe2-p1": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025402262-zx7o",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98641,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, dark crimson hanfu robe with wide black collar, gold flame embroidery on the shoulders, white inner collar, fabric folds",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-robe2-p1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "F-robe2-p2": {
+  "batch": "batch8d_parts_pilot2",
+  "workflow": "1744820-20261222025423019-tyix",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98642,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, beautiful calm mature face, dark grey eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral expression, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, dark crimson hanfu robe with wide black collar, gold flame embroidery on the shoulders, white inner collar, fabric folds, detailed embroidery, deep fabric folds and shadows",
+  "images": [
+   {
+    "path": "art/raw/batch8d_parts_pilot2/F-robe2-p2_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }
