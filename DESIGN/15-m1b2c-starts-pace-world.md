@@ -263,3 +263,16 @@ Order: a → (numbers to the user) → b → c, d → e → f. Buzz: none.
 - **The bot is a model, not a player.** The time each action costs is an estimate (an event 40 s, a mission dialog 10 s *proposed*). The report states them.
 - **Random numbers:** world mode must use its own random streams, or the plain bot's results shift.
 - **Runtime:** playing Ink events may be slow. Budget: the new suite under 5 minutes.
+
+### Executor review of 2.10a (2026-12-22) and answers
+Verdict: agree with changes.
+
+| # | Point | Answer |
+|---|---|---|
+| 1 | Hunts pay a flat 40 stones and no materials, so income and gathering missions are wrong | **Partly accepted.** The pay is really 100 (40 + 3 cores sold at 20 by `apply_fight`), against about 70 (wolves) to 133 (hawks) from `BEAST_DROPS`: close enough, unchanged. World mode **adds the missing materials** at their real drop chances, for missions and for sale, booked as their own source. No third column. |
+| 2 | Each event re-parses the Ink story: 0.5 s | **Accepted.** `EventPanel` keeps its story and resets it. This also removes a pause for the player when a second event plays in the same scene. |
+| 3 | The runner's 150 s limit | **Accepted:** 2.10c moves into 2.10a. |
+| 4 | Event fights, boards and director picks draw `l.rng` | **Accepted:** content actions use their own stream; `auto_win` is set per fight from the bot. |
+| 5 | The arrival order lives only in `residence.gd` | **Accepted:** one core function, used by the scene and the bot. |
+| 6 | Settings (event density, toggles) leak in | **Accepted:** pinned, restored, never saved. |
+| 7 | A bot that does everything is a completionist | **Accepted: two profiles.** *Typical* takes each optional activity half the time; *completionist* always. Minutes are judged on *typical*; stones and source share on both. |
