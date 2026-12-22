@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpuy8m45skewi"
-path="res://.godot/imported/village.jpg-27aa2e7350394c54ec696b974c2e2bcf.ctex"
+uid="uid://djkx1qqe3gpwu"
+path="res://.godot/imported/beast_garden.jpg-d698f5a3d92b7fdea65dc403ddb79278.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/backdrops/village.jpg"
-dest_files=["res://.godot/imported/village.jpg-27aa2e7350394c54ec696b974c2e2bcf.ctex"]
+source_file="res://art/backdrops/beast_garden.jpg"
+dest_files=["res://.godot/imported/beast_garden.jpg-d698f5a3d92b7fdea65dc403ddb79278.ctex"]
 
 [params]
 

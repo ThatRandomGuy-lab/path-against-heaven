@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnalu0uqjgvy6"
-path="res://.godot/imported/city.jpg-5e78bd3a37f4038f49daaa13063dad6f.ctex"
+uid="uid://d4cuqnw1eu17m"
+path="res://.godot/imported/deep_forest.jpg-9a502019d602c69e7dea38fd7cb85e4d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/backdrops/city.jpg"
-dest_files=["res://.godot/imported/city.jpg-5e78bd3a37f4038f49daaa13063dad6f.ctex"]
+source_file="res://art/backdrops/deep_forest.jpg"
+dest_files=["res://.godot/imported/deep_forest.jpg-9a502019d602c69e7dea38fd7cb85e4d.ctex"]
 
 [params]
 

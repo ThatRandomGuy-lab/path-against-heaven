@@ -49,6 +49,12 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | City Lord's Hall | 城主府 | Seat of the city lord 城主 in the Upper Town. |
 | Moon-Viewing Pavilion | 望月楼 | The pleasure house; adults only. |
 | Merchants' Guild / Boatmen's Inn | 商会 / 客栈 | In the harbour. |
+| Qingxu Hall / herb garden | 清虚殿 / 药园 | Signs in the Qingxu Sect's picture (DESIGN/29). |
+| Xuanji Hall / Hall of a Hundred Crafts | 玄机殿 / 百工阁 | Signs in the Xuanji Sect's picture. |
+| Xuesha Hall / Blood Pool | 血煞殿 / 血池 | Signs in the Xuesha Sect's picture. |
+| Cloudmist Town / Passing Clouds Inn | 云雾镇 / 云来栈 | The tribute town below Xuanji and its inn. |
+| Puppet Village / black market | 傀儡 / 黑市 | Signs in the Puppet Village. |
+| Tower of Ten Thousand Treasures | 万宝阁 | The great tower in Wanbao City. |
 | The Red-Silk Thief | 红绸盗 | A road thief on the Bounty Hall board (2.4). |
 | Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
 | The Xuesha raids | 血煞宗劫掠 | The Blood Fiend Sect's captive-taking season in the Qinghe Kingdom (2.5). |

@@ -164,6 +164,10 @@ static func shown(c: Cultivator, id: String) -> bool:
 static func loc(id: String) -> Dictionary:
 	return LOCATIONS.get(id, {})
 
+## L3.2 (DESIGN/29): every place has a picture of its own, made by tools/places/pictures.py.
+static func picture(id: String) -> String:
+	return "res://art/backdrops/%s.jpg" % id
+
 static func neighbors(id: String) -> Array:
 	var out := []
 	for r in ROADS:

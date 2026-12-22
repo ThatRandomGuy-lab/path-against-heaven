@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation, ageing and all event scenes from parts are in the game** (`DESIGN/25`–`27`), first sounds still to do. **L3 has begun: Qinghe City can be clicked, three districts and 30 people (`DESIGN/28`); prices, auction, law and requests come next.** The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
+**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation, ageing and all event scenes from parts are in the game** (`DESIGN/25`–`27`), first sounds still to do. **L3 has begun: Qinghe City can be clicked, three districts and 30 people (`DESIGN/28`). Every place on the map has its own picture (`DESIGN/29`). Prices, auction, law and requests are approved and come next.** The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -57,13 +57,16 @@
 | Task | Status |
 |---|---|
 | 3.1a Qinghe City: three districts, 14 places, 30 people, shops split up | ✅ in the game (`DESIGN/shots/kit/qinghe_city.jpg`) |
-| 3.1b Prices that move, with reasons | ⬜ needs your yes on the numbers |
-| 3.1c Auction with live bidding | ⬜ the auction house is open, no sales yet |
-| 3.1d City lord's hall and the law | ⬜ the hall is open, no business yet |
-| 3.1e Small requests | ⬜ |
+| 3.2 A picture of its own for every place on the map, by mix and match (`DESIGN/29`, 0 Buzz) | ✅ in the game (`DESIGN/shots/kit/places.jpg`) |
+| 3.1b Prices that move, with reasons | 🔨 approved 2026-12-22, next |
+| 3.1c Auction with live bidding | ⬜ approved (a proud loser ambushes you about one time in three); no sales yet |
+| 3.1d City lord's hall and the law | ⬜ approved (60 days in the cells); no business yet |
+| 3.1e Small requests | ⬜ approved (2 or 3 people a month) |
 | 3.1f Tests, balance, playtest build 6 | ⬜ |
 
 **Checks (2026-12-22, 3.1a):** 37 test suites pass (the bullet test alone, 5.6 ms, limit 8.0); the town test now has over 5,000 checks. 24 of 24 screen scans pass with the three districts and all 14 menus. The balance suites were not run again: no price or rule changed.
+
+**Checks (2026-12-22, 3.2):** all 35 suites and the look test pass; the town test checks that every place has its own picture. The new `places` screens pass at 140, 168 and 190% text, normal and wide. The bullet test and balance suites were not run again: no rule and no fight changed.
 
 ## L2 status (people kit)
 | Task | Status |

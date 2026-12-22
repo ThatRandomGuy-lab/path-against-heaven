@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m2dvkljyxmsw"
-path="res://.godot/imported/town.jpg-cf183221260451542f420c68548654a8.ctex"
+uid="uid://ip05ra3w8qu4"
+path="res://.godot/imported/willow_ferry.jpg-cf34ba98b9ed8ffebccc0829ac9a5a1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/backdrops/town.jpg"
-dest_files=["res://.godot/imported/town.jpg-cf183221260451542f420c68548654a8.ctex"]
+source_file="res://art/backdrops/willow_ferry.jpg"
+dest_files=["res://.godot/imported/willow_ferry.jpg-cf34ba98b9ed8ffebccc0829ac9a5a1d.ctex"]
 
 [params]
 

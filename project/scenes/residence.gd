@@ -143,7 +143,12 @@ func _build() -> void:
 	place_title = Ui.label("", 34)
 	place_title.add_theme_color_override("font_outline_color", Color(0.98, 0.95, 0.88))
 	place_title.add_theme_constant_override("outline_size", 8)
-	place_title.position = Vector2(14, 250)
+	place_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long name takes two lines, at the bottom of the picture
+	place_title.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	place_title.offset_left = 14
+	place_title.offset_right = -14
+	place_title.offset_bottom = -12
+	place_title.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	place_img.add_child(place_title)
 	place_desc = Ui.label("", 17, Color(0.3, 0.24, 0.18))
 	place_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -417,10 +422,7 @@ func _refresh() -> void:
 	place_desc.text = "%s\nQi density %.1f%s%s." % [L.get("desc", ""), life.density,
 		(" · element %s (your seclusion ×%.2f)" % [" + ".join(pels.map(func(e): return Talents.el_name(e))), life.place_mult()]) if not pels.is_empty() else "",
 		(" · your %s" % life.dwelling(c.location) if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
-	var kind := String(L.get("kind", "town"))
-	var bp := "res://art/backdrops/%s.jpg" % c.location   # M1b.2c 2.9: a place's own painting (secret realms, the hut)
-	if not ResourceLoader.exists(bp):
-		bp = "res://art/backdrops/%s.jpg" % ("spot" if kind == "ruin" else kind)
+	var bp := WorldMap.picture(c.location)
 	place_img.texture = load(bp) if ResourceLoader.exists(bp) else null
 	back_art.texture = place_img.texture
 	place_img.visible = place_img.texture != null

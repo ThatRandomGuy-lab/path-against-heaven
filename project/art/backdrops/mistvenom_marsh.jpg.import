@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcbtyooo2fjcy"
-path="res://.godot/imported/camp.jpg-3542acae14f18b2bb8b7d8a64bbfddf8.ctex"
+uid="uid://if72w2ci67i5"
+path="res://.godot/imported/mistvenom_marsh.jpg-fff05223ab2287c01852d45b154b5b7a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/backdrops/camp.jpg"
-dest_files=["res://.godot/imported/camp.jpg-3542acae14f18b2bb8b7d8a64bbfddf8.ctex"]
+source_file="res://art/backdrops/mistvenom_marsh.jpg"
+dest_files=["res://.godot/imported/mistvenom_marsh.jpg-fff05223ab2287c01852d45b154b5b7a.ctex"]
 
 [params]
 

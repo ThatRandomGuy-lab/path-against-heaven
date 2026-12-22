@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://farkey8b3x6n"
-path="res://.godot/imported/ground.jpg-844216f34072e6ea70b7ee3cca779002.ctex"
+uid="uid://duexhlr1dfm4b"
+path="res://.godot/imported/hermits_peak.jpg-ce83309d9c8ebbf7045aa9fb63eb6aff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/backdrops/ground.jpg"
-dest_files=["res://.godot/imported/ground.jpg-844216f34072e6ea70b7ee3cca779002.ctex"]
+source_file="res://art/backdrops/hermits_peak.jpg"
+dest_files=["res://.godot/imported/hermits_peak.jpg-ce83309d9c8ebbf7045aa9fb63eb6aff.ctex"]
 
 [params]
 

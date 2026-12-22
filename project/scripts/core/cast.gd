@@ -4,7 +4,7 @@ extends RefCounted
 ## made from the same parts as everybody. All of it is listed in data/places.json:
 ##   places: name -> {pic, flip, grade, light: colour on the people, pieces: [{p, at: [middle, foot], s: scale, flip, grade}]}
 ##   scenes: event -> place, where it differs from the event's own picture
-##   cast:   event -> people. A person: g, age, span (lifespan), face, hair [id, colour], eyes, skin, cloth, robe, hue, beard,
+##   cast:   event -> people. A person: g (m, f, o = not the hero's, anything else = either), age, span (lifespan), face, hair [id, colour], eyes, skin, cloth, robe, hue, beard,
 ##           mark, mark_col; sect + rank ("own" = yours, "here" = the sect of this place); "town" = that villager if there is
 ##           one here. What is missing is rolled: "as" gives the same person in every life, else it is somebody new each life.
 
@@ -23,7 +23,7 @@ static func place(l: Life, event: String, cg: String) -> Dictionary:
 		return d.places[nm]
 	if nm != "" and ResourceLoader.exists("res://art/events/%s.jpg" % nm):
 		return {"pic": nm}
-	return {"path": "res://art/backdrops/%s.jpg" % String(l.here().get("kind", "town"))}
+	return {"path": WorldMap.picture(l.c.location)}
 
 ## Everybody who stands in an event, as portrait layers. `cg` "p_<id>" = one of the twelve.
 static func people(l: Life, event: String, cg: String) -> Array:
@@ -52,7 +52,7 @@ static func layers(l: Life, event: String, d: Dictionary) -> Array:
 static func look(l: Life, event: String, d: Dictionary) -> Dictionary:
 	var r := RandomNumberGenerator.new()
 	r.seed = hash(String(d["as"]) if d.has("as") else "%s|%s|%s" % [event, l.c.name, str(d)])
-	var g: String = {"m": "male", "f": "female"}.get(d.g, "male" if r.randf() < 0.5 else "female")
+	var g: String = {"m": "male", "f": "female", "o": "female" if l.c.gender == "male" else "male"}.get(d.g, "male" if r.randf() < 0.5 else "female")
 	var p := PersonLook.make(r, g, String(d.get("robe", "village")))
 	p.mark = d.get("mark", "")
 	p["mark_col"] = d.get("mark_col", "ffffff")

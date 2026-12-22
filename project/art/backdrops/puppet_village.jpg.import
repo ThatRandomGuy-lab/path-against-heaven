@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk6nys5b4qlop"
-path="res://.godot/imported/spot.jpg-39727d8136f7794a2271d5274ef1debe.ctex"
+uid="uid://bua6se147rxpm"
+path="res://.godot/imported/puppet_village.jpg-c32c4c5b5c96ad75fd7d4ea022340f9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/backdrops/spot.jpg"
-dest_files=["res://.godot/imported/spot.jpg-39727d8136f7794a2271d5274ef1debe.ctex"]
+source_file="res://art/backdrops/puppet_village.jpg"
+dest_files=["res://.godot/imported/puppet_village.jpg-c32c4c5b5c96ad75fd7d4ea022340f9c.ctex"]
 
 [params]
 

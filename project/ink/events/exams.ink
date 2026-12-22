@@ -54,7 +54,7 @@ He is five places away. You know what the stone will say. Nobody else here does.
 {seen_mut == "" and shown <= 1: The stone blazes. Light runs up the elder's sleeve, and he takes a step back. The disciple with the list forgets to shout. "A single root," the elder says at last, very quietly. "Heaven sends us one of these in ten years."}
 {seen_mut == "" and shown == 2: The stone glows in two clean colours. "Two elements," calls the disciple. The elder nods. "Good ground to build on."}
 {seen_mut == "" and shown == 3: The stone glows, a little muddy. "Three elements!" The elder makes a mark. "Enough, if you work."}
-{seen_mut == "" and shown >= 4: Dim colours chase each other through the stone. "{shown == 4: Four|Five} elements!" Someone behind you laughs. The elder does not. "Roots are where you start," he says. "Not where you stop."}
+{seen_mut == "" and shown >= 4: Dim colours chase each other through the stone. "{shown == 4:Four|Five} elements!" Someone behind you laughs. The elder does not. "Roots are where you start," he says. "Not where you stop."}
 Those who are marked go to the sparring ground, where outer disciples wait with wooden swords.
 + [Step onto the sparring ground]
     Your opponent is a year or two older, and he has done this before. He bows. # fight: exam_spar

@@ -23,6 +23,7 @@ func _run() -> void:
 	_people()
 	_years()
 	_menus()
+	_pictures()
 	await _screen()
 	_city()
 	await _city_screen()
@@ -207,6 +208,22 @@ func _screen() -> void:
 	await process_frame
 
 ## DESIGN/28: Qinghe City, three districts and thirty people.
+## L3.2: every place on the map has a picture of its own; no two are the same.
+func _pictures() -> void:
+	var seen := {}
+	for id in WorldMap.LOCATIONS:
+		var p := WorldMap.picture(id)
+		check(ResourceLoader.exists(p), id + " has its own picture")
+		if ResourceLoader.exists(p):
+			var t: Texture2D = load(p)
+			var h := t.get_image().get_data().size() * 7 + hash(t.get_image().get_data())
+			check(t.get_width() == 1600 and t.get_height() == 900 and not seen.has(h), "%s: 1600x900 and like no other place" % id)
+			seen[h] = id
+	var l := new_life(5)
+	for id in ["hunters_camp", "xuesha_sect"]:
+		l.c.location = id
+		check(Cast.place(l, "no_such_event", "").path == WorldMap.picture(id), "an event without its own scene plays at " + id)
+
 func _city() -> void:
 	var loc := "qinghe_city"
 	var l := new_life(21)

@@ -156,6 +156,8 @@ func _all_screens() -> void:
 		await _town_screens()
 	if _want("city"):
 		await _city_screens()
+	if _want("places"):
+		await _place_screens()
 	if _want("char"):
 		await _char_screens()
 	if _want("hub"):
@@ -297,6 +299,20 @@ func _city_screens() -> void:
 	h._town_spot("moon")
 	await _shot("city_moon_18", h)
 	await _drop(h)
+
+## L3.2: every place with its own picture, and an event that plays in front of one.
+func _place_screens() -> void:
+	for id in WorldMap.LOCATIONS:
+		if not Town.has(id):
+			_life("wanbao_city", id)
+			var h: Control = await _scene("res://scenes/residence.tscn")
+			await _shot("place_" + id, h)
+			await _drop(h)
+	_life("wanbao_city", "xuesha_sect")
+	var e: Control = await _scene("res://scenes/residence.tscn")
+	e._play_event("road_cultivator")
+	await _shot("place_event", e, 8)
+	await _drop(e)
 
 ## L1.7: the town picture on a crowded day (hurt, with a task and a peddler), its menus, a burned village, the woods.
 func _town_screens() -> void:

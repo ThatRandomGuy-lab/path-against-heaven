@@ -131,8 +131,7 @@ func show_home(id: String) -> void:
 	home = id
 	for k in btns:
 		btns[k].button_pressed = k == id
-	var kind := String(WorldMap.loc(id).kind)
-	art.texture = load("res://art/backdrops/%s.jpg" % kind) if ResourceLoader.exists("res://art/backdrops/%s.jpg" % kind) else null
+	art.texture = load(WorldMap.picture(id))
 	for ch in panel_text.get_children():
 		panel_text.remove_child(ch)
 		ch.queue_free()

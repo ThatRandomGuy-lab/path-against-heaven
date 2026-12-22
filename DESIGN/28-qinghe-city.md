@@ -1,6 +1,6 @@
 # 28 · Qinghe City 清河城 (L3.1)
 
-State: **decided with you 2026-12-22 (two question rounds). Part a is in the game; parts b to e wait for your yes on the details below.** Picture: `DESIGN/shots/kit/qinghe_city.jpg`. Art tool: `tools/building_parts/city.py`.
+State: **decided with you 2026-12-22 (two question rounds). Part a is in the game; you approved the details of parts b to e the same day.** Picture: `DESIGN/shots/kit/qinghe_city.jpg`. Art tool: `tools/building_parts/city.py`.
 
 ## Your decisions
 | Topic | Decision |
@@ -34,8 +34,7 @@ State: **decided with you 2026-12-22 (two question rounds). Part a is in the gam
 
 Same rules as in Willow Ferry: made by dice of their own, all adults, they move around, grow old, die and are followed by others. Rich people wear better robes.
 
-## b · Prices (next)
-*Filled in by me; tell me what to change.*
+## b · Prices (approved, next)
 
 | Cause | What moves | How much | How long |
 |---|---|---|---|
@@ -53,7 +52,7 @@ Same rules as in Willow Ferry: made by dice of their own, all adults, they move 
 - One day every four months, 4 to 6 goods: gear, rare pills, a manual now and then, materials. The list hangs out ten days before.
 - Three to five rivals with a face, a purse and a temper: careful, greedy, proud, sly (drives you up and drops out). You raise a little, raise a lot, or stop.
 - You can hand in up to two finds of your own; the house keeps 10%.
-- Outbid a proud rival by a lot, and they may wait for you on the road.
+- Outbid a proud rival by a lot, and about one time in three they wait for you on the road: a fight, or you talk or pay your way out. *(Your choice: "Sometimes an ambush".)*
 
 ## d · The law (after c)
 | Infamy | What happens |
@@ -64,10 +63,10 @@ Same rules as in Willow Ferry: made by dice of their own, all adults, they move 
 | 100 and more | guards want to arrest you: pay double, talk (Charm), flee, or fight |
 
 - City jobs and good deeds bring infamy down (−5 to −15 each). The tavern and the harbour still deal with you.
-- A lost fight means the cells: 60 days and half your spirit stones, never your gear.
+- A lost fight means the cells: 60 days and half your spirit stones, never your gear. Infamy −40 after that. *(Your choice: "60 days in the cells".)*
 
 ## e · Requests (after d)
-- Each day some of the 30 have a wish: bring something, carry a letter to another town, find out who steals from the stall, settle a quarrel. One at a time.
+- Two or three of the 30 have a wish each month *(your choice)*; a small mark in the People list shows who: bring something, carry a letter to another town, find out who steals from the stall, settle a quarrel. One at a time.
 - Reward: 3 to 15 spirit stones or a small thing, and they remember it: a friendlier greeting, a small discount, a tip.
 
 ## The pleasure house

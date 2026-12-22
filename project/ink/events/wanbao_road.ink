@@ -260,7 +260,7 @@ The pass is too quiet. Then a rope-net of Qi snaps up out of the dust, and three
 # cg: ev_road_cultivator
 # kind: adult
 At dusk you see a small fire off the road, and beside it a lone cultivator roasting a hare. {male: She is about twenty-nine, in a travel-stained blue robe, with a sword in a sharkskin sheath and a laugh that carries.|He is about thirty-one, broad-shouldered in a travel-stained blue robe, with a sword in a sharkskin sheath and a laugh that carries.}
-"{male: Lan Qiu|Shen Ye}, rogue cultivator, no sect, no fixed abode, no manners." {male: She|He} waves the spit. "There's enough hare for two. Sit, before I change my mind."
+"{male:Lan Qiu|Shen Ye}, rogue cultivator, no sect, no fixed abode, no manners." {male: She|He} waves the spit. "There's enough hare for two. Sit, before I change my mind."
 + [Share the fire and the hare]
     You trade stories until the fire burns low: sects you have both learned to dislike, roads you have both walked, a teahouse in Cloudmist that you will both swear by.
     -> road_cultivator_night

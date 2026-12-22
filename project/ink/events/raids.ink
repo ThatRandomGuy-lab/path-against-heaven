@@ -14,7 +14,7 @@
 # kind: world
 Smoke on the horizon, and the smell of it on the wind before you see the roofs. Red-robed cultivators of the Xuesha Sect are walking through {location == "willow_ferry": Willow Ferry|Qinghe Outskirts} with ropes over their shoulders, choosing.
 A Qingxu patrol disciple and a handful of villagers with fishing spears hold the square. They will not hold it long.
-{xuesha: One of the red robes sees the blood-sigil at your belt and grins. "{male: Senior Brother {surname}!|Senior Sister {surname}!} The elders want thirty heads from this one. Help us, or stand aside."}
+{xuesha: One of the red robes sees the blood-sigil at your belt and grins. "{male:Senior Brother {surname}!|Senior Sister {surname}!} The elders want thirty heads from this one. Help us, or stand aside."}
 + [Stand with the villagers]
     You step into the square between the ropes and the spears. # fight: raid_raiders
     {won:
@@ -48,7 +48,7 @@ A Qingxu patrol disciple and a handful of villagers with fishing spears hold the
     ~ dao(-0.03)
     -> END
 + {xuesha} [Stand aside]
-    "{male: Suit yourself, senior brother.|Suit yourself, senior sister.}" The ropes go on filling.
+    "{male:Suit yourself, senior brother.|Suit yourself, senior sister.}" The ropes go on filling.
     -> END
 
 === raid_road ===

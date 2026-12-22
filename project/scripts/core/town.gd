@@ -12,7 +12,7 @@ const TOWNS := {
 			["home", "home", 850, 944, 0.74], ["gate", "gate", 1610, 948, 0.92], ["ferry", "", 330, 560, 1.0]],
 		"names": {"tavern": "The Moored Boat (tavern)", "clinic": "Clinic", "shop": "Shop", "home": "Village homes", "gate": "Village gate", "ferry": "Ferry landing"},
 		"area": {"ferry": Rect2(236, 372, 420, 190)},
-		"wild": {"name": "Willow woods", "art": "res://art/backdrops/ground.jpg",
+		"wild": {"name": "Willow woods", "art": "res://art/backdrops/willow_woods.jpg",
 			"spots": {"boars": ["Boar tracks", Rect2(860, 640, 460, 330)], "back": ["Back to the village", Rect2(40, 760, 420, 210)]}},
 		"clinic": "willow_clinic", "own": "home",
 	},
