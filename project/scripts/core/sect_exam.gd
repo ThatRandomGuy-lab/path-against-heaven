@@ -176,6 +176,14 @@ static func true_tier(l: Life) -> int:
 static func shown_tier(l: Life) -> int:
 	return l.c.shown_root if l.c.shown_root > 0 else true_tier(l)
 
+## DESIGN/27: the mutation of your root: "" none, "fusion" (rare), "heaven" (very rare) or "chaos" (legendary).
+static func true_mutation(l: Life) -> String:
+	return String(Talents.MUT_KIND.get(Talents.mutation(l.c.root), ""))
+
+## The mutation the sect knows of. A root on record in place of the true one is always a plain root.
+static func shown_mutation(l: Life) -> String:
+	return "" if l.c.shown_root > 0 else true_mutation(l)
+
 static func has_talisman(l: Life) -> bool:
 	return int(l.c.items.get(TALISMAN, 0)) > 0
 
@@ -195,6 +203,15 @@ static func show_root(l: Life, tier: int) -> String:
 	l.world.erase("exam_pending_root")
 	if tier <= true_tier(l):
 		return "true"
+	return _hide(l, tier)
+
+## Ink hide_mutation(): the stone shall find your elements, but not that the root is a mutated one.
+static func hide_mutation(l: Life) -> String:
+	l.c.shown_root = 0
+	l.world.erase("exam_pending_root")
+	return "true" if true_mutation(l) == "" else _hide(l, true_tier(l))
+
+static func _hide(l: Life, tier: int) -> String:
 	var p := hide_chance(l, tier)
 	if has_talisman(l):
 		l.c.items[TALISMAN] = int(l.c.items[TALISMAN]) - 1
@@ -213,9 +230,23 @@ static func exam_silence(l: Life) -> void:
 		l.world.erase("exam_pending_root")
 
 # ---------------------------------------------------------------- the result
-## The rank a root of `tier` elements earns by itself.
-static func base_rank(tier: int) -> String:
-	return "inner" if tier <= 1 else ("outer" if tier <= 3 else "servant")
+## The rank a root of `tier` elements earns by itself. A fused root ranks one step higher; dark, light, space, time and
+## chaos always make an inner disciple.
+static func base_rank(tier: int, mutation := "") -> String:
+	if tier <= 1 or mutation in ["heaven", "chaos"]:
+		return "inner"
+	if mutation == "fusion":
+		return "inner" if tier <= 3 else "outer"
+	return "outer" if tier <= 3 else "servant"
+
+## Whose gift a root earns: a fused root gets the gift of one element fewer, the rarest ones the best gift.
+static func gift_tier(tier: int, mutation := "") -> int:
+	return 1 if mutation in ["heaven", "chaos"] else maxi(1, tier - 1) if mutation == "fusion" else tier
+
+## The rank after a lost test: one step lower, or "" (sent home) for servants and for a plain root of three elements.
+static func lost_rank(tier: int, mutation := "") -> String:
+	var rank := base_rank(tier, mutation)
+	return "outer" if rank == "inner" else "servant" if rank == "outer" and (tier <= 2 or mutation != "") else ""
 
 ## Ink exam_result(score): 0 lost, 1 passed, 2 passed strongly. Joins the sect here and returns what is read
 ## aloud, or "" when the sect sends you home.
@@ -224,9 +255,10 @@ static func exam_result(l: Life, score: int) -> String:
 	if not EXAMS.has(loc) or l.c.sect != "":
 		return ""
 	var tier := shown_tier(l)
-	var rank := base_rank(tier)
+	var mut := shown_mutation(l)
+	var rank := base_rank(tier, mut)
 	if score <= 0:
-		rank = String({1: "outer", 2: "servant"}.get(tier, ""))
+		rank = lost_rank(tier, mut)
 		if rank == "":
 			l.c.shown_root = 0
 			return ""
@@ -237,7 +269,7 @@ static func exam_result(l: Life, score: int) -> String:
 	var e: Dictionary = EXAMS[loc]
 	if String(e.sect) == "Xuesha Sect":
 		l.c.flags["sutra_blood"] = true   # every Xuesha disciple is taught the Blood Devouring Sutra
-	var gift := _give(l, tier)
+	var gift := _give(l, gift_tier(tier, mut))
 	var rk := Cultivation.rank_with_article(rank)
 	l.c.add_log("Passed the entrance examination of the %s and joined as %s." % [e.sect, rk], true)
 	return "\"%s,\" it is read aloud. You are %s of the %s %s now.%s%s A room is yours on the mountain (Qi %.1f)." % [
@@ -297,8 +329,7 @@ static func root_unveil(l: Life, how: String) -> String:
 	l.world.erase("root_due")
 	if l.c.sect == "":
 		return ""
-	var tier := true_tier(l)
-	var want := base_rank(tier)
+	var want := base_rank(true_tier(l), true_mutation(l))
 	var parts := []
 	if Cultivation.rank_order(want) > Cultivation.rank_order(l.c.rank):
 		l.c.rank = want
@@ -306,7 +337,7 @@ static func root_unveil(l: Life, how: String) -> String:
 	else:
 		parts.append("Your rank stays as it is: %s." % Cultivation.rank_name(l.c.rank))
 	if how == "self":
-		var gift := _give(l, tier)
+		var gift := _give(l, gift_tier(true_tier(l), true_mutation(l)))
 		if gift != "":
 			parts.append("The hall makes up what it owes you: %s." % gift)
 	l.c.add_log("The %s learned your true spiritual root." % l.c.sect, true)

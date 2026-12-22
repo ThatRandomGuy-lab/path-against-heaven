@@ -102,7 +102,8 @@ All three of them notice you at the same moment.
 # kind: mission
 The steward of the hall is halfway through the morning's list when you walk up to the Spirit-root Testing Stone and put your palm on it. "You have been tested, {surname}," he says without looking up. "The stone will not change its mind."
 You stop holding your breath. You have been holding it since the day you joined.
-{root_tier <= 1: Light fills the hall to the rafters. The steward's brush rolls off the table and across the floor, and nobody picks it up.|The stone burns brighter, and clearer, than the root in the steward's book. He looks at the page. He looks at the stone.}
+{mut != "": The stone goes dark. Then it finds {mut_name}, and that light belongs to none of the five elements. The steward gets to his feet without noticing it.}
+{mut == "": {root_tier <= 1: Light fills the hall to the rafters. The steward's brush rolls off the table and across the floor, and nobody picks it up.|The stone burns brighter, and clearer, than the root in the steward's book. He looks at the page. He looks at the stone.}}
 "You hid this," he says at last. "From us?" Behind him, the whispering has already reached the door.
 + ["I wanted to be judged by my hands first."]
     Some of the older disciples nod. That is an answer they can respect.
@@ -110,7 +111,7 @@ You stop holding your breath. You have been holding it since the day you joined.
     A few people in the crowd suddenly find the floor very interesting.
 - ~ temp change = root_unveil("self")
 {change}
-{sect == "Xuanji Sect" and root_tier <= 1: That evening, a basket of rare fruit is waiting at your door, with a card in an old man's elegant hand. *What a fine child. Come and drink tea with me.*}
+{sect == "Xuanji Sect" and (root_tier <= 1 or mut == "heaven" or mut == "chaos"): That evening, a basket of rare fruit is waiting at your door, with a card in an old man's elegant hand. *What a fine child. Come and drink tea with me.*}
 -> END
 
 === root_discovered ===

@@ -140,7 +140,7 @@ func _show(t: String) -> void:
 func _overview() -> void:
 	_h("%s · %s" % [c.standing(), "Male" if c.gender == "male" else "Female"])
 	if c.shown_root > 0:
-		_t("The sect's book says your root has %d elements. It does not know the truth." % c.shown_root, 20, Color(0.24, 0.13, 0.38))
+		_t("The sect's book says your root has %s. It does not know the truth." % ("one plain element" if c.shown_root == 1 else "%d plain elements" % c.shown_root), 20, Color(0.24, 0.13, 0.38))
 	var bar := ProgressBar.new()
 	bar.custom_minimum_size = Vector2(1390, 30)
 	bar.max_value = 1.0

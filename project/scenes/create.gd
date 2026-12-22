@@ -46,7 +46,6 @@ var _fallback_name := {}     # the name used while both boxes are empty (kept, s
 var choice_used := false     # Choice mode was visited: a Fate re-roll must not change its base attributes
 var choice_base := {}        # Choice's base attributes once a Fate re-roll has replaced the rolled ones
 var gender_btns := {}
-var portrait: PersonPortrait
 var look := {}               # PersonLook of the new life; the Look page changes it
 var look_rng := RandomNumberGenerator.new()   # its own dice, so a look never changes a root or a talent
 var look_page: LookPage
@@ -231,9 +230,13 @@ func _build_identity(pv: VBoxContainer) -> void:
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UiTheme._flat(Color(0.72, 0.76, 0.7), Color(0.75, 0.6, 0.3), 2, 3, 4.0))
 	row.add_child(frame)
-	portrait = PersonPortrait.new()
-	portrait.custom_minimum_size = Vector2(440, 640)
-	frame.add_child(portrait)
+	var view := TextureRect.new()   # DESIGN/27: no face before you make one; the mountains you will climb
+	view.texture = load("res://art/places/mountain_ledge.jpg")
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	view.clip_contents = true
+	view.custom_minimum_size = Vector2(440, 640)
+	frame.add_child(view)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 14)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -317,14 +320,12 @@ func _full_name() -> String:
 func _build_look(pv: VBoxContainer) -> void:
 	look_page = LookPage.new()
 	look_page.rng = look_rng
-	look_page.changed.connect(func(): portrait.show_look(look, START_AGE, 100.0))
 	pv.add_child(look_page)
 
 ## A whole new look: at the start, and when the gender changes.
 func _roll_look() -> void:
 	look = PersonLook.make_hero(look_rng, gender, START_AGE)
 	look_page.open(look, START_AGE)
-	portrait.show_look(look, START_AGE, 100.0)
 
 # ---------------------------------------------------------------- page 3: your home on the map (M1b.3)
 func _build_home(pv: VBoxContainer) -> void:

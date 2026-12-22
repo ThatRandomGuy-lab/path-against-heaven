@@ -145,7 +145,7 @@ func _parse_story() -> void:
 	story = InkStory.new(FileAccess.get_file_as_string("res://ink/events.ink.json"))
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
 			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent",
-			"show_root", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join",
+			"show_root", "hide_mutation", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join",
 			"task_done", "rank_up", "late_enter", "like", "trait", "remember", "look_set"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
@@ -175,7 +175,8 @@ func _set_story_vars() -> void:
 			["sect", sect], ["twist", int(trip.get("twist", 1))], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
 			["spring", life.spring_flowing()], ["raid", World.raid_active(life)], ["dark", GameSettings.dark],
 			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)],
-			["shown", SectExam.shown_tier(life)], ["hid", ""], ["hp", 1.0], ["veil", SectExam.has_talisman(life)]]:
+			["mut", SectExam.true_mutation(life)], ["mut_name", Talents.el_name(Talents.mutation(c.root))], ["seen_mut", SectExam.shown_mutation(life)],
+			["veiled", c.shown_root > 0], ["shown", SectExam.shown_tier(life)], ["hid", ""], ["hp", 1.0], ["veil", SectExam.has_talisman(life)]]:
 		vs.set_variable(kv[0], kv[1])
 
 func _open() -> void:
@@ -553,6 +554,9 @@ func _x_hide_chance(tier):   # read only: Ink may call it while looking ahead
 
 func _x_show_root(tier):
 	return SectExam.show_root(life, int(tier))
+
+func _x_hide_mutation():
+	return SectExam.hide_mutation(life)
 
 func _x_exam_silence():
 	SectExam.exam_silence(life)

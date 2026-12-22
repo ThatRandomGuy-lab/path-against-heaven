@@ -320,7 +320,7 @@ An inner disciple is waiting on the other side of the gate, and has already draw
 # kind: mission
 They ring the bell once for each core disciple the sect has ever had, and it takes a while. A Foundation of your own, a record of work as long as an arm, and now a slip of white jade with nothing on it yet.
 "From today you speak for the {sect} when you leave the mountain," says the elder with the carving knife. "What you do in the world, we will have done. Is there anything you want to tell us before I cut the name?"
-{shown > root_tier: The jade is cool in your hand. They still have the wrong root written in their book.}
+{veiled: The jade is cool in your hand. They still have the wrong root written in their book.}
 + ["Only that I will remember who I swept floors with."]
     There is a rustle at the back of the hall, where the servant disciples are standing. Somebody there has started to cry, and is being shushed.
     ~ dao(0.03)

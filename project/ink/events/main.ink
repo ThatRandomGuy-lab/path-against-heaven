@@ -43,6 +43,7 @@ EXTERNAL raid_lead(won)
 EXTERNAL buy_captive()
 EXTERNAL hide_chance(tier)
 EXTERNAL show_root(tier)
+EXTERNAL hide_mutation()
 EXTERNAL exam_silence()
 EXTERNAL exam_result(score)
 EXTERNAL recommend(loc)
@@ -87,6 +88,10 @@ VAR raid = false
 VAR dark = false
 VAR xuesha = false
 VAR root_tier = 1      // the true root: 1 single or mutated .. 5 elements
+VAR mut = ""           // DESIGN/27: the mutation of your root: "", "fusion", "heaven" or "chaos"
+VAR mut_name = ""      // "Lightning", "Space" ...
+VAR seen_mut = ""      // the mutation the sect knows of ("" while it is hidden)
+VAR veiled = false     // the sect has a wrong root on record
 VAR shown = 1          // M1b.3: the root the sect believes you have
 VAR hid = ""           // what show_root answered: "true", "hidden" or "caught"
 VAR hp = 1.0           // health left after the last fight, 0..1

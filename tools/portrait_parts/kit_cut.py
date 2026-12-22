@@ -11,11 +11,11 @@ def poly(p,mirror=None):
     return np.asarray(m)>0
 def hsv(a): return np.moveaxis(np.asarray(Image.fromarray(a.astype('uint8')).convert('HSV')).astype(np.float32)/255,2,0)
 class Pic:
-    def __init__(s,path,fix=None):
+    def __init__(s,path,fix=None,tol=42):
         im=Image.open(path).convert('RGB'); 
         if fix: im=fix(im)
         s.a=np.asarray(im).astype(np.float32); bg=np.median(s.a[20:120,10:90].reshape(-1,3),0)
-        dist=np.abs(s.a-bg).max(2); lab,c=nd.label(dist<42); sz=nd.sum(dist<42,lab,range(1,c+1)); back=np.isin(lab,1+np.where(sz>12)[0])
+        dist=np.abs(s.a-bg).max(2); lab,c=nd.label(dist<tol); sz=nd.sum(dist<tol,lab,range(1,c+1)); back=np.isin(lab,1+np.where(sz>12)[0])
         near=dil(back,4); al=np.where(back,0,np.where(near,np.clip((dist-26)/130,0,1),1)); q=np.clip(al,.15,1)[...,None]
         s.a=np.where((near&~back)[...,None],np.clip((s.a-(1-q)*bg)/q,0,255),s.a)                       # take the backdrop's colour out of the edge
         g=near&(s.a[...,1]>np.maximum(s.a[...,0],s.a[...,2])); s.a[...,1][g]=np.maximum(s.a[...,0],s.a[...,2])[g]

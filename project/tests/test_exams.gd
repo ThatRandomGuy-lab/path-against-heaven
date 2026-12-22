@@ -220,12 +220,73 @@ func _ranks() -> void:
 				if l.c.caves.get("qingxu_sect", {}).is_empty() or SectExam.exam_result(l, 2) != "" or l.c.spirit_stones - stones != int(g[0]):
 					bad.append(key + " room/twice")
 	check(bad.is_empty(), "every rank result for each root tier × score × hidden or not, gifts given once (%d cases) %s" % [n, str(bad.slice(0, 6))])
+	_mutated()
 	check(Talents.tier({"elements": {"lightning": 90}, "fused": ["earth", "water"]}) == 1, "a mutated single root counts as one element")
 	check(Cultivation.rank_name("inner") == "inner disciple" and Cultivation.rank_name("guest") == "guest elder" and Cultivation.rank_with_article("inner") == "an inner disciple", "one helper names the ranks")
 	var z := mk("puppet_village", 39, 3)
 	z.c.location = "xuesha_sect"
 	SectExam.exam_result(z, 1)
 	check(bool(z.c.flags.get("sutra_blood", false)) and z.has_sect_store() and z.ground_open("blood_pens") and z.home_place() == "xuesha_sect" and z.c.standing() == "Xuesha Sect · outer disciple", "joining Xuesha teaches the Blood Devouring Sutra")
+
+## DESIGN/27: a mutated root counts by its rarity; the mutation alone can be hidden too.
+func _mutated() -> void:
+	var fused := {1: {"elements": {"lightning": 90}, "fused": ["earth", "water"]}, 2: {"elements": {"lightning": 80, "fire": 40}, "fused": ["earth", "water"]},
+		3: {"elements": {"ice": 70, "fire": 40, "wood": 30}, "fused": ["metal", "water"]}, 4: {"elements": {"ice": 60, "fire": 40, "wood": 30, "earth": 20}, "fused": ["metal", "water"]}}
+	var bad := []
+	# elements -> [lost, passed, strong], gift stones
+	var table := {1: [["outer", "inner", "inner"], 100], 2: [["outer", "inner", "inner"], 100], 3: [["outer", "inner", "inner"], 50], 4: [["servant", "outer", "inner"], 30]}
+	var plain := {1: ["outer", "inner", "inner"], 2: ["servant", "outer", "inner"], 3: ["", "outer", "inner"], 4: ["", "servant", "outer"]}
+	for t in fused:
+		for score in 3:
+			var l := mk("qinghe_city", 300 + t * 10 + score)
+			l.c.root = (fused[t] as Dictionary).duplicate(true)
+			l.c.location = "qingxu_sect"
+			var st := l.c.spirit_stones
+			SectExam.exam_result(l, score)
+			if l.c.rank != table[t][0][score] or l.c.spirit_stones - st != int(table[t][1]):
+				bad.append("fused %d score %d: %s +%d" % [t, score, l.c.rank, l.c.spirit_stones - st])
+			var h := mk("qinghe_city", 400 + t * 10 + score)
+			h.c.root = (fused[t] as Dictionary).duplicate(true)
+			h.c.location = "qingxu_sect"
+			h.c.shown_root = t   # the mutation hidden, the elements shown
+			SectExam.exam_result(h, score)
+			if h.c.rank != (plain[t][score] if plain[t][score] != "" else "none"):
+				bad.append("hidden %d score %d: %s" % [t, score, h.c.rank])
+	for el in ["dark", "light", "space", "time", "chaos"]:
+		for n in [1, 3, 5]:
+			for score in 3:
+				var l := mk("qinghe_city", 500 + n)
+				var els := {el: 80}
+				for f in ["fire", "wood", "earth", "metal"].slice(0, n - 1):
+					els[f] = 30
+				l.c.root = {"elements": els, "fused": []}
+				l.c.location = "xuanji_sect"
+				var st := l.c.spirit_stones
+				SectExam.exam_result(l, score)
+				if l.c.rank != ("outer" if score == 0 else "inner") or l.c.spirit_stones - st != 100 or int(l.c.items.get("foundation_pill", 0)) != 1:
+					bad.append("%s %d score %d: %s" % [el, n, score, l.c.rank])
+	check(bad.is_empty(), "mutated roots by rarity: a fused root one step higher, the rarest always inner with the best gift, a lost test costs one rank, hidden = like a plain root %s" % str(bad.slice(0, 6)))
+	var seen := {}
+	for k in 60:
+		var l := mk("qinghe_city", 800 + k)
+		l.c.root = (fused[3] as Dictionary).duplicate(true)
+		l.c.location = "qingxu_sect"
+		var res := SectExam.hide_mutation(l)
+		seen[res] = true
+		if res == "caught":
+			if SectExam.shown_mutation(l) != "fusion":
+				seen["bad caught"] = true
+			SectExam.exam_silence(l)
+		if l.c.shown_root != 3 or SectExam.shown_mutation(l) != "" or SectExam.shown_tier(l) != 3:
+			seen["bad"] = true
+		l.c.sect = "Qingxu Sect"
+		l.c.rank = "outer"
+		var line := SectExam.root_unveil(l, "self")
+		if l.c.rank != "inner" or l.c.shown_root != 0 or not line.contains("inner disciple"):
+			seen["bad reveal"] = true
+	check(seen.size() == 2 and seen.has("hidden") and seen.has("caught"), "the mutation alone can be hidden, bought quiet, and shown later %s" % str(seen.keys()))
+	var none := mk("qinghe_city", 900)
+	check(SectExam.hide_mutation(none) == "true" and none.c.shown_root == 0, "a plain root has no mutation to hide")
 
 # ---------------------------------------------------------------- revealing
 func _gifts_and_reveal() -> void:
@@ -466,13 +527,15 @@ func _walk() -> void:
 	var runs := 0
 	for id in events:
 		var loc: String = events[id]
-		for tier in [1, 3, 5]:
+		for tier in [1, 3, 5, 13, 23]:   # 13 and 23: three elements, one of them fused or heaven-born
 			for v in 8:   # v: rich or poor, strong or weak fights, won or lost, gifted or dull
 				var exam: bool = String(id).begins_with("exam_")
-				if not exam and v > 3:
+				if not exam and v > 3 or tier > 10 and not (exam or id == "root_reveal"):
 					continue
 				var setup := func() -> Life:
-					var l := mk("qinghe_city", 300 + v * 13 + tier, tier)
+					var l := mk("qinghe_city", 300 + v * 13 + tier, tier % 10)
+					if tier > 10:
+						l.c.root = {"elements": {"ice" if tier == 13 else "space": 70, "fire": 40, "wood": 30}, "fused": ["metal", "water"] if tier == 13 else []}
 					l.c.location = loc
 					l.c.spirit_stones = 100 if v % 2 == 0 else 0
 					p.auto_win = 1.0 if v < 4 else 0.0
@@ -482,7 +545,7 @@ func _walk() -> void:
 					if id in ["root_reveal", "root_discovered"]:
 						l.c.sect = "Qingxu Sect"
 						l.c.rank = "outer"
-						l.c.shown_root = 5 if tier < 5 else 0
+						l.c.shown_root = 5 if tier < 5 else 3 if tier > 10 else 0
 					if id == "guest_elder":
 						l.c.realm = 2
 						l.c.layer = 0
