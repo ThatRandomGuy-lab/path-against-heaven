@@ -127,6 +127,42 @@ painted=body&~ghost&~hip
 robe=painted&(B[...,1]>B[...,0]+28)&(B[...,1]<200)&(yy>=belt_line)&(yy<U_['top']+150)&~poly(M['leg_front'])&~T
 top_=((painted|under)&(yy>=wy-26)&(yy<belt_line))|belt_hole|trim
 pel=top_|(seat&(yy>=belt_line))|robe
+# ---- one smooth back line from armpit to belt, then the seat runs out from under the belt in a curve
+xs_=np.arange(W)[None,:]*np.ones((H,1),int)
+def right_of(m,y): return int(xs_[y][m[y]].max())
+bx=int(np.median([right_of(top_&(xx<=ex1+12),y) for y in range(wy+8,int(ey1)-12) if (top_&(xx<=ex1+12))[y].any()]))
+by=int(round(ey1))   # lower belt edge at the back
+line_=bez((sr-1,py),(sr-2,py+(wy-py)*.55),(bx,wy+4))+[(bx,by+2)]
+ys_=np.arange(py,by+1); xl=np.interp(ys_,[q[1] for q in line_],[q[0] for q in line_])
+edge_x=np.full(H,W+1.0); edge_x[ys_]=xl
+inside=(xx>px-50)&(xx<=edge_x[:,None])&(yy>=py)&(yy<=by)
+beyond=(xx>edge_x[:,None])&(yy>=py)&(yy<belt_line)
+new_c=inside&(yy<wy)&~chest&~hair&~head; chest=(chest|new_c)&~beyond
+B[new_c]=np.median(B[under_arm],axis=0) if under_arm.any() else jade
+new_p=inside&(yy>=wy-26)&(yy<belt_line)&~pel; B=cel(B,new_p,pel&(yy>=wy-26)&(yy<belt_line)&(xx>bx-60),(20,1),5)
+pel=(pel|new_p)&~beyond
+ink_=Image.new('L',(W,H),0); ImageDraw.Draw(ink_).line(line_,fill=255,width=11,joint='curve')
+stroke=(np.asarray(ink_)>0)&(xx>edge_x[:,None]-5)&(xx<=edge_x[:,None])&(yy>=py)&(yy<belt_line)
+B[stroke&(chest|pel)]=INK
+# seat: from the belt's own width out to the painted hip
+y2=by+95; x2=right_of(seat,y2); slope=(right_of(seat,y2+50)-x2)/50.0
+flare=bez((bx-2,by-4),(max(bx,x2-slope*48),by+46),(x2,y2))
+fx=np.interp(np.arange(H),[q[1] for q in flare],[q[0] for q in flare])[:,None]
+over=(xx>fx)&(yy>=by-4)&(yy<y2)&(xx>hf[0])
+under_belt=(xx>bx)&(yy>=wy)&(yy<by-4)
+seat&=~over; pel&=~(over|under_belt)
+# the waist top leans inward, so no corner stays behind when the chest bends over it
+lean_x=bx-(wy+4-yy)*.45
+pel&=~((yy<wy+4)&(yy>=wy-30)&(xx>lean_x))
+B[pel&(yy<wy+4)&(yy>=wy-30)&(xx>lean_x-5)]=INK
+# thin hooks left on the chest front where the far arm was cut out
+rr=9; dk=(np.mgrid[-rr:rr+1,-rr:rr+1]**2).sum(0)<=rr*rr
+front=(xx<px-SR-40)&(yy>py)
+chest&=nd.binary_opening(chest,structure=dk)|~front
+if J.get('front_trim'):   # front edge of the shirt: what is left of this line is the far sleeve's leftover
+    ft=[tuple(q) for q in J['front_trim']]; cut_=poly([(ft[0][0]-90,ft[0][1])]+ft+[(ft[-1][0]-90,ft[-1][1])])
+    chest&=~cut_; pel&=~cut_
+    ink_=Image.new('L',(W,H),0); ImageDraw.Draw(ink_).line(ft,fill=255,width=9,joint='curve'); B[(np.asarray(ink_)>0)&~cut_&(chest|pel)]=INK
 pb=B.copy(); below=seat&(yy>=belt_line); pb[below]=U[below]
 edge=below&~nd.binary_erosion(pel,iterations=4)&(xx>hf[0])&(yy<=hf[1]); pb[edge]=INK   # the back line; no ink across cloth
 Un=U.copy(); Un[thigh_n&~nd.binary_erosion(thigh_n,iterations=4)&(xx>hf[0]+Rn*.4)&(yy<hf[1]+low)]=INK   # the thigh carries the back line with it
