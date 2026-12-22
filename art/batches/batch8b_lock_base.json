@@ -1,0 +1,76 @@
+{
+ "batch": "batch8b_lock_base",
+ "buzz_cap": 36,
+ "jobs": [
+  {
+   "id": "LOCK-bai",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98300,
+   "recipe": "test_mix",
+   "prompt": "1woman, solo, adult woman, mature female, elegant mature face, {BAI}, calm serious expression, upper body, looking at viewer, plain light background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, curved sword, fantasy sword, glowing sword"
+  },
+  {
+   "id": "LOCK-elder",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98301,
+   "recipe": "test_mix",
+   "prompt": "1man, solo, old man, elderly sect elder, long grey beard, grey hair in a topknot with a simple wooden hairpin, wrinkled face, stern eyes, deep green and white layered daoist robe, holding a jade slip, upper body, looking at viewer, plain light background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", crown, staff, scepter, katana, curved sword, fantasy sword, glowing sword"
+  },
+  {
+   "id": "LOCK-xuesha",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98302,
+   "recipe": "test_mix",
+   "prompt": "1woman, solo, adult woman, mature female, 32 years old, sharp mature face, defined cheekbones, short wavy black hair with one white streak, dark brown eyes, sharp smirk, dark crimson high-collared robe with black iron shoulder guards, bone hairpin, upper body, looking at viewer, plain light background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", young, cute, round face, katana, curved sword, fantasy sword, glowing sword"
+  },
+  {
+   "id": "LOCK-sect",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 98303,
+   "recipe": "test_mix",
+   "prompt": "scenery, no humans, xuanji sect, (jade-green tiled roofs:1.3), white stone chinese palace halls and pagodas on many cloud-wrapped cliffs, stone bridges, pine trees, sea of clouds, blue sky, detailed background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", person, people, 1girl, 1boy, japanese castle, orange sky, sunset"
+  },
+  {
+   "id": "BASE-m-0",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98310,
+   "recipe": "test_mix",
+   "prompt": "1man, solo, adult man, 24 years old, handsome calm face, dark grey eyes, plain black hair pulled back tightly, ears visible, forehead visible, plain white inner robe collar, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, plain light grey background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", hair over face, bangs, earrings, hat, beard, tilted head, from side"
+  },
+  {
+   "id": "BASE-m-1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98311,
+   "recipe": "test_mix",
+   "prompt": "1man, solo, adult man, 24 years old, handsome calm face, dark grey eyes, plain black hair pulled back tightly, ears visible, forehead visible, plain white inner robe collar, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, plain light grey background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", hair over face, bangs, earrings, hat, beard, tilted head, from side"
+  },
+  {
+   "id": "BASE-m-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98312,
+   "recipe": "test_mix",
+   "prompt": "1man, solo, adult man, 24 years old, handsome calm face, dark grey eyes, plain black hair pulled back tightly, ears visible, forehead visible, plain white inner robe collar, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, plain light grey background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", hair over face, bangs, earrings, hat, beard, tilted head, from side"
+  }
+ ]
+}

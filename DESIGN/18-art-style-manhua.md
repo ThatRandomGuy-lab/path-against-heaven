@@ -1,6 +1,6 @@
 # 18 · Art style change: 2D manhua (draft, 2026-12-22)
 
-State: **style test done, waiting for your pick.** Nothing in the game changes until this doc is approved.
+State: **style C locked (you), parts pilot passed.** The full redo needs your approval of the plan below and starts after the M1b.2c playtest.
 
 ## Your answers (you)
 | Question | Answer |
@@ -27,10 +27,45 @@ Sheets in `DESIGN/shots/style-test/`. Recipes in `art/style_lock.json`, marked T
 - Women must read clearly as adults, with mature faces that match their written age.
 - Backdrops must keep the sect's own look (Xuanji: jade halls).
 
-## Mix and match: how it has to work *proposed*
-Separately generated parts do not line up. Instead: one base head and body per gender, drawn straight on; each hair, robe and face is **painted over that same base**, then cut out. Pilot first: 1 gender, 3 hairs, 3 eye sets, 2 robes. If the pilot looks patchy, fall back to finished portraits with colour choices.
-The hero starts at 15–16: creation portraits stay fully clothed and non-sexual, and are never used in adult scenes.
+## Decisions (you, 2026-12-22)
+| Topic | Decision |
+|---|---|
+| Style | **C Refined for the whole game.** Recipe `manhua` in `art/style_lock.json` |
+| Scope | Everything redrawn |
+| Creation | Mix and match, **Large**: 12+ hairstyles, 8 faces, 8 eye sets, 8 robes per gender, plus scars, marks and jewellery; colours changed in code |
+| Robe in play | Your **sect and rank** set it; you can switch back to the robe you chose |
+| Fighting figure | **Full match**: every hairstyle and robe is also drawn and rigged for combat |
 
-## Open
-1. Which style: A, B, C, or C with B for villains and big moments?
-2. The order and Buzz cost of the full redo: planned after the pick and the parts pilot.
+## Parts pilot (batches 8b + 8c, 88 of 90 Buzz)
+Sheets 6 and 7 in `DESIGN/shots/style-test/`.
+
+| Try | Result |
+|---|---|
+| Paint over the base at strength 0.35 (eyes) | ✅ Perfect alignment, eye sets usable at once |
+| Paint over the base at 0.5 (hair, robes) | ❌ Aligned, but nothing changed |
+| Rough guide shape, then 0.6 | ◐ New shapes, aligned, but flat and stiff |
+| **Second pass over that at 0.72, detailed prompt** | ✅ Full style C quality, still aligned |
+| Assembly (robe + hair + eyes from different pictures) | ✅ Reads as one drawing. Needs clean cut-outs and one shared skin tone |
+
+**Method for the full set:** base → guide (`tools/portrait_parts/guides.py`, free) → pass 1 (0.6) → pass 2 (0.72) → cut-out. That is 8 Buzz per hair or robe, 4 per eye set.
+
+**Still unproven:** cutting hair out cleanly, recolouring in code, faces with different shapes under every hairstyle, the female base, and the fighting-figure match.
+
+## Full redo: rough size *proposed*
+| Part | Buzz (rough, with redos) |
+|---|---|
+| Creation parts, both genders | 900 |
+| Fighting figures to match (the largest job in work hours) | 500 |
+| Named and generic NPCs | 300 |
+| Events (42), backdrops (14), start cards, map, title | 400 |
+| Beasts, ground, props | 300 |
+| Items and icons (about 170) | 1,000 |
+| Combat effects (about 120) | 1,100–1,600 |
+| UI pieces | 100 |
+| **Total** | **about 4,600–5,100** of the 16,300 left |
+
+Order *proposed*: creation parts → fighting figures → NPCs and events → backdrops, map → beasts → items and icons → effects → UI. Each step is dry-run and approved on its own.
+
+**Main risk: "Full match" with "Large".** 12 hairstyles and 8 robes per gender must each move in idle, run, dash, attacks, cast and hurt. One hairstyle and one robe get rigged and judged first; if that is too slow, the fighter falls back to a rough hair shape plus colours.
+
+The hero starts at 15–16: creation portraits stay fully clothed and non-sexual, and are never used in adult scenes.
