@@ -6,9 +6,10 @@ var name := "Lin Mo"            # the full name, "Surname Given"
 var surname := "Lin"
 var given := "Mo"
 var gender := "male"
-var start := "qingxu"            # M1b.2c: qingxu | xuanji | xuesha | wanderer (Cultivation.STARTS)
+var start := "qingxu"            # M1b.3: a home (Cultivation.HOMES); old saves: qingxu | xuanji | xuesha | wanderer (STARTS)
 var sect := "Qingxu Sect"        # "" for the Wanderer
-var rank := "servant"            # servant | outer | inner | none
+var rank := "servant"            # servant | outer | inner | guest | none (Cultivation.RANKS)
+var shown_root := 0              # M1b.3: elements the sect believes your root has; 0 = nothing hidden
 var contribution := 0            # M1b.2c 2.3: sect contribution points 贡献点 (Mission Hall)
 var root := {"elements": {"fire": 50}, "fused": []}   # M1b.2: element -> purity 1..100 (Talents)
 var root_mode := "fate"          # fate (rolled, +5 Fortune) | choice
@@ -173,7 +174,7 @@ func rebuild_chronicle() -> void:
 
 func to_dict() -> Dictionary:
 	var d := {}
-	for k in ["name", "surname", "given", "gender", "start", "sect", "rank", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
+	for k in ["name", "surname", "given", "gender", "start", "sect", "rank", "shown_root", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
 			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
 			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "chronicle", "stats"]:
@@ -196,6 +197,7 @@ static func from_dict(d: Dictionary) -> Cultivator:
 		if t.has("stage"):
 			t["stage"] = int(t.stage)
 	c.foundation = int(c.foundation)
+	c.shown_root = int(c.shown_root)
 	for slot in Gear.SLOTS:
 		if not c.equipped.has(slot):
 			c.equipped[slot] = ""
@@ -205,17 +207,23 @@ static func from_dict(d: Dictionary) -> Cultivator:
 	c.seed_mult = float(c.seed_mult)
 	return c
 
-## A new life from the creation screen. p_start is one of Cultivation.STARTS.
+## "Wanderer", or the sect and your rank in it.
+func standing() -> String:
+	return "Wanderer" if sect == "" else "%s · %s" % [sect, Cultivation.rank_name(rank)]
+
+## A new life. p_start is one of Cultivation.HOMES (the creation screen); an old start id (STARTS) builds the
+## life an old save holds, for tests.
 ## talents: optional {"physique", "bone", "eye", "attrs"} from the creation screen; anything missing is rolled.
 static func create(p_name: String, p_gender: String, p_start: String, p_root: Dictionary, p_mode: String,
 		p_difficulty: String, p_death_mode: String, rng: RandomNumberGenerator, talents := {}) -> Cultivator:
 	var c := Cultivator.new()
-	var sd: Dictionary = Cultivation.STARTS[p_start]
+	var home := Cultivation.HOMES.has(p_start)
+	var sd: Dictionary = Cultivation.start_data(p_start)
 	c.set_name_from(p_name)
 	c.gender = p_gender
 	c.start = p_start
-	c.sect = String(sd.sect)
-	c.rank = String(sd.rank)
+	c.sect = "" if home else String(sd.sect)
+	c.rank = "none" if home else String(sd.rank)
 	c.root = p_root
 	c.root_mode = p_mode
 	c.seed_base = Cultivation.seed_base_for(p_root)
@@ -246,9 +254,11 @@ static func create(p_name: String, p_gender: String, p_start: String, p_root: Di
 		c.flags[f] = bool(sd.kit[f])
 	c.location = WorldMap.start_location(p_start)
 	c.caves = {c.location: {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
-	c.add_log("Born %d years before the story begins. %s." % [roundi(start_age), String(sd.name)], true)
+	c.add_log("Born %d years before the story begins. %s." % [roundi(start_age), ("Home: " + String(sd.name)) if home else String(sd.name)], true)
 	c.add_log("Spiritual root: %s." % Talents.root_name(p_root))
 	for pair in c.talent_slots():
 		if not (pair[1] as Dictionary).is_empty():
 			c.add_log("%s: %s." % [Talents.KIND_NAME[pair[0]], Talents.label(pair[0], pair[1])], true)
+	if home:   # M1b.3: the day the recruiting elder comes to your door
+		c.flags["recruit_day"] = floorf(rng.randf_range(SectExam.RECRUIT_FROM, SectExam.RECRUIT_TO + 1.0))
 	return c

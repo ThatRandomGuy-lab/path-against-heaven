@@ -1,7 +1,7 @@
 extends SceneTree
-## M1b.2c 1.8: Qi Condensation pace, per start (DESIGN/15 §3). Faster base cultivation for QC only
-## (Cultivation.REALM_GAIN) and the re-tuned black seed should give every start a median QC life of 20–30 real
-## minutes, reaching Foundation at about 20–23. This suite runs 20 rolled lives per start with the balance bot
+## M1b.2c 1.8: Qi Condensation pace, per home (DESIGN/15 §3; M1b.3 homes and examinations). Faster base cultivation for QC only
+## (Cultivation.REALM_GAIN) and the re-tuned black seed should give every home a median QC life of 20–30 real
+## minutes, reaching Foundation at about 20–23. This suite runs 20 rolled lives per home with the balance bot
 ## (tests/balance_bot.gd); the tier order is checked in test_life_balance_tiers.gd.
 const Bot = preload("res://tests/balance_bot.gd")
 var fails := 0
@@ -12,6 +12,8 @@ func check(c: bool, m: String) -> void:
 func _initialize() -> void:
 	var report := []
 	var by_tier := {}
+	var ranks := {}
+	var hides := {}
 	for start in Bot.STARTS:
 		var ages := []
 		var years := []
@@ -20,7 +22,9 @@ func _initialize() -> void:
 		var fe := 0
 		for k in Bot.LIVES_PER_START:
 			var r := Bot.live(start, 1000 + k * 37)
-			all_min.append(r.minutes)
+			all_min.append(r.minutes - r.exam_min)
+			ranks[r.rank] = int(ranks.get(r.rank, 0)) + 1
+			hides[r.hid] = int(hides.get(r.hid, 0)) + 1
 			var tkey: String = r.tier
 			if not by_tier.has(tkey):
 				by_tier[tkey] = {"age": [], "years": [], "min": [], "fe": 0, "n": 0}
@@ -29,10 +33,10 @@ func _initialize() -> void:
 				fe += 1
 				ages.append(r.age)
 				years.append(r.qc_years)
-				mins.append(r.minutes)
+				mins.append(r.minutes - r.exam_min)   # core loop only: the examination is story content
 				by_tier[tkey].age.append(r.age)
 				by_tier[tkey].years.append(r.qc_years)
-				by_tier[tkey].min.append(r.minutes)
+				by_tier[tkey].min.append(r.minutes - r.exam_min)
 				by_tier[tkey].fe += 1
 		all_min.sort()
 		var med_age := Bot.median(ages)
@@ -45,6 +49,7 @@ func _initialize() -> void:
 		check(fe >= 18, "%s reaches Foundation in at least 18/20 lives (%d/%d)" % [start, fe, Bot.LIVES_PER_START])
 		check(med_min >= 20.0 and med_min <= 30.0, "%s: median Qi Condensation life is 20–30 min (%.1f min)" % [start, med_min])
 	print("INFO by root tier, random rolls over all starts (%d lives):" % (Bot.STARTS.size() * Bot.LIVES_PER_START))
+	print("INFO examinations: rank at entry %s · root shown %s" % [str(ranks), str(hides)])
 	for tkey in ["Heavenly single", "Earth-grade dual", "Human-grade triple", "Pseudo four", "Pseudo five", "Mutated root"]:
 		if not by_tier.has(tkey):
 			continue

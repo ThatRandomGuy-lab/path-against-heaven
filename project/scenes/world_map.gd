@@ -151,7 +151,7 @@ func _show_place(id: String) -> void:
 	var cv: Dictionary = c.caves.get(id, {})
 	var qi_line := "Qi density %.1f" % float(L.qi)
 	if not cv.is_empty():
-		qi_line += "  ·  your %s here: %.1f" % [("hut" if id == "qinghe_outskirts" else "cave") if cv.kind == "own" else "rented room", float(cv.qi)]
+		qi_line += "  ·  your %s here: %.1f" % [life.dwelling(id) if cv.kind == "own" else "rented room", float(cv.qi)]
 	if id == "spirit_spring" and life.spring_flowing():
 		qi_line = "Qi density 2.0 (the spring runs with Qi!)"
 	var pels := WorldMap.place_elements(id)
@@ -365,6 +365,8 @@ class MapLayer extends Control:
 		var best := ""
 		var bd := 30.0
 		for id in WorldMap.LOCATIONS:
+			if not WorldMap.shown(screen.life.c, id):
+				continue
 			var d: float = screen.map_pos(id).distance_to(p)
 			if d < bd:
 				bd = d
@@ -395,6 +397,8 @@ class MapLayer extends Control:
 		for m in WorldMap.MIST:
 			out.append(_text_rect(font, "%s (unexplored)" % m[0], 16, Vector2(m[1].x * size.x, m[1].y * size.y)))
 		for id in WorldMap.LOCATIONS:
+			if not WorldMap.shown(screen.life.c, id):
+				continue
 			var p: Vector2 = screen.map_pos(id)
 			out.append(["%s marker" % WorldMap.LOCATIONS[id].name, Rect2(p - Vector2(20, 20), Vector2(40, 40))])
 			out.append(_text_rect(font, String(WorldMap.LOCATIONS[id].name), 17, p + Vector2(0, 34)))
@@ -427,6 +431,8 @@ class MapLayer extends Control:
 		elif life.world.has("travel"):
 			route = [life.c.location] + Array(life.world.travel.get("path", []))
 		for r in WorldMap.ROADS:
+			if not (WorldMap.shown(life.c, r[0]) and WorldMap.shown(life.c, r[1])):
+				continue
 			var a: Vector2 = screen.map_pos(r[0])
 			var b: Vector2 = screen.map_pos(r[1])
 			var on_route := false
@@ -445,6 +451,8 @@ class MapLayer extends Control:
 			draw_string(font, mid + Vector2(4, -4), dt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.3, 0.22, 0.15))
 		# places
 		for id in WorldMap.LOCATIONS:
+			if not WorldMap.shown(life.c, id):
+				continue
 			var L: Dictionary = WorldMap.LOCATIONS[id]
 			var p2: Vector2 = screen.map_pos(id)
 			var rad := 17.0 if (id == hover or id == screen.selected) else 14.0

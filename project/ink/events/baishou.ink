@@ -14,7 +14,7 @@ Curled around the hollow, nose on its paws, sleeps the wolf king of this pack. I
 + [§fate:a twig is waiting under the moss§Creep in and take the herb]
     ~ temp quiet = chance(0.45 + ladder * 0.03)
     {quiet:
-        You move the way Qingxu servant disciples move past sleeping elders: weight on the outside of the foot, breath held in the belly. Your fingers close around the stem. The wolf king's ear twitches, and then it sighs and sleeps on.
+        You move the way servant disciples move past sleeping elders: weight on the outside of the foot, breath held in the belly. Your fingers close around the stem. The wolf king's ear twitches, and then it sighs and sleeps on.
         -> herb_guardian_prize
     - else:
         A twig cracks like a firecracker. Three pairs of yellow eyes open at once. # fight: herb_guardian

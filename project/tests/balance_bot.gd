@@ -23,6 +23,9 @@ extends RefCounted
 ## activity is taken half the time) or "full" (always) also plays stage 2 content through the game's own
 ## functions and EventPanel (class Run below). Profile "" (the default) is the bot above, unchanged. Content
 ## draws its randomness from its own streams; l.rng is swapped for one of them around content actions.
+## M1b.3: lives start in the six homes. The bot waits for the recruiter, takes the letter, walks to the sect and
+## sits the examination (half show their root, half press it down; the test's outcome is its own stream), then
+## lives from the sect's room. Sent home, it stays where it was born.
 ## Not modelled: loot from human foes in event fights (auto fights give no stones or spoils), the dark path,
 ## gear and attribute pills. The Blood Altar is never entered in Qi Condensation.
 
@@ -33,7 +36,9 @@ const SEC_BREAK := 8.0
 const SEC_TRIB := 240.0
 const SEC_MISC := 10.0        # store / items visits, a rest
 const SEC_LEG := 4.0          # one road leg on the map
-const STARTS := ["qingxu", "xuanji", "xuesha", "wanderer"]
+const STARTS := ["qinghe_city", "willow_ferry", "hunters_camp", "cloudmist_town", "puppet_village", "wanbao_city"]
+const EXAM_LOSS := 0.2        # the entrance test: lost / passed / passed strongly
+const EXAM_STRONG := 0.4
 const CHUNK_YEARS := 0.25     # 3 months of seclusion between hunts
 const CHUNK_DAYS := CHUNK_YEARS * 360.0
 const SKIP_FAR_HUNTS := true   # a far ground (>20 road days) is hunted only half the time
@@ -67,8 +72,9 @@ const SOURCES := ["hunts", "materials", "missions", "realms", "bounties", "event
 const PAID_CHOICES := {"Buy a round": 5, "Ask Ma Ju": 30, "Buy your way out": 300, "Pay the three": 3, "Throw them 30": 30,
 	"Ransom a family": 80, "Bid on the Foundation Pill": 260, "Bid on the Enlightenment Tea": 200, "Bid on the sealed box": 150,
 	"Buy a jar": 3, "Look at the map-seller": 10, "Share tea": 10, "Buy the woman": 8, "Pay the twenty": 20, "Pay fifty": 50,
-	"Buy a puppet's eye": 40}
-const WALK_AWAY := ["Leave", "Back out", "Back away", "Not today", "Not yet", "Not now", "Turn back", "Retreat", "Refuse", "Give up", "Come back"]
+	"Buy a puppet's eye": 40, "“A poor traveller": 40, "“Then write quickly": 40, "Let him name it": 40}
+const WALK_AWAY := ["Leave", "Back out", "Back away", "Not today", "Not yet", "Not now", "Turn back", "Retreat", "Refuse", "Give up", "Come back",
+	"Thank him", "Bow, and leave", "Look at the puppets"]
 
 static func go(l: Life, dest: String) -> float:
 	## Walk the roads (the calendar runs; 20% passive cultivation on the way). Returns real seconds spent.
@@ -84,6 +90,65 @@ static func tier_key(root: Dictionary) -> String:
 	if Talents.mutation(root) != "":
 		return "Mutated root"
 	return ["", "Heavenly single", "Earth-grade dual", "Human-grade triple", "Pseudo four", "Pseudo five"][Talents.tier(root)]
+
+## The recruiter, the letter and the examination (M1b.3). Returns {home, secs, hid, rank}.
+static func enrol(l: Life, seed_val: int) -> Dictionary:
+	var out := {"home": WorldMap.start_location(l.c.start), "secs": 0.0, "hid": "", "rank": ""}
+	var at := float(l.c.flags.get("recruit_day", -1.0))
+	if at < 0.0:
+		return out
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val * 71 + 13
+	l.pass_time(at - l.c.day)
+	var ev := SectExam.take_quiet(l)
+	if ev == "":
+		return out
+	var loc := String(Cultivation.HOMES[l.c.start].sect)
+	if loc == "":
+		loc = SectExam.EXAMS.keys()[rng.randi_range(0, 2)]
+	SectExam.recommend(l, loc)
+	out.secs = SEC_EVENT + go(l, loc)
+	if SectExam.begin(l, loc) == "":
+		return out
+	var tier := SectExam.true_tier(l)
+	var show := tier
+	if seed_val % 2 == 0 and tier < 4:
+		show = 2 if tier < 2 else 4
+	out.hid = SectExam.show_root(l, show)
+	if out.hid == "caught":
+		if l.c.spirit_stones >= 40:
+			l.c.spirit_stones -= 40
+			SectExam.exam_silence(l)
+		else:
+			l.world.flags["root_mark"] = true
+	var roll := rng.randf()
+	var score := 0 if roll < EXAM_LOSS else (2 if roll > 1.0 - EXAM_STRONG else 1)
+	SectExam.exam_result(l, score)
+	if loc == "xuesha_sect":
+		l.c.injury_days = maxf(l.c.injury_days, [20.0, 6.0, 3.0][score])
+	elif loc == "qingxu_sect" and score == 0:
+		l.c.injury_days = maxf(l.c.injury_days, 5.0)
+	out.secs += SEC_EVENT + SEC_EVENT_FIGHT
+	out.rank = l.c.rank
+	if l.c.sect != "":
+		out.home = loc
+	else:
+		out.secs += go(l, out.home)
+	return out
+
+## The nearest market that sells the Foundation Pill: [location, market id].
+static func pill_market(from: String) -> Array:
+	var best := ["qinghe_city", "qinghe"]
+	var best_d := 1e9
+	for id in WorldMap.LOCATIONS:
+		var mk := String(WorldMap.LOCATIONS[id].services.get("market", ""))
+		if mk == "" or not (WorldMap.MARKETS[mk].stock as Array).has("foundation_pill"):
+			continue
+		var d := float(WorldMap.route(from, id).get("days", 999))
+		if d < best_d:
+			best_d = d
+			best = [id, mk]
+	return best
 
 static func money_ground(l: Life, home_loc := "") -> String:
 	## For farming Foundation Pill money: the nearest ground you may enter now (a sensible player does not
@@ -137,10 +202,11 @@ static func top_up_pills(l: Life, home: String, w: Run = null) -> float:
 		if l.c.spirit_stones > l.price("foundation_pill", "sect") + 80 and not l.c.bar_full():
 			l.buy("qi_gathering", "sect")
 			l.use_item("qi_gathering")
-	elif l.c.spirit_stones > l.price("foundation_pill", "qinghe") + 120 and not l.c.bar_full():
-		secs += (w.go("qinghe_city") if w != null else go(l, "qinghe_city")) + SEC_MISC
-		while l.c.spirit_stones > l.price("foundation_pill", "qinghe") + 30 and not l.c.bar_full():
-			l.buy("qi_gathering", "qinghe")
+	elif l.c.spirit_stones > l.price("foundation_pill", pill_market(home)[1]) + 120 and not l.c.bar_full():
+		var mk := pill_market(home)
+		secs += (w.go(mk[0]) if w != null else go(l, mk[0])) + SEC_MISC
+		while l.c.spirit_stones > l.price("foundation_pill", mk[1]) + 30 and not l.c.bar_full():
+			l.buy("qi_gathering", mk[1])
 			l.use_item("qi_gathering")
 		secs += w.go(home) if w != null else go(l, home)
 	return secs
@@ -177,9 +243,16 @@ static func live(start: String, seed_val: int, root_override := {}, plain := fal
 	var s_trib := 0.0
 	var s_misc := 0.0
 	var turn := 0
+	var joined := enrol(l, seed_val)
+	home = joined.home
+	secs += joined.secs
+	s_misc += joined.secs
 	var w: Run = null
 	if profile != "":
 		w = Run.new(l, panel, profile, seed_val, home)
+		if l.c.sect != "":
+			w.count("entrance_exam")
+			w.count("joined_a_sect")
 	while l.c.alive and l.c.realm < 2 and turn < 3000:
 		turn += 1
 		if w != null:
@@ -196,10 +269,11 @@ static func live(start: String, seed_val: int, root_override := {}, plain := fal
 				var won := rng_trib.randf() < 0.75
 				l.apply_fight({"fight": "tribulation", "result": "victory" if won else "defeat"})
 				continue
-			var store := "sect" if l.has_sect_store() else "qinghe"
+			var mk := pill_market(home)
+			var store: String = "sect" if l.has_sect_store() else mk[1]
 			if l.c.spirit_stones >= l.price("foundation_pill", store):
-				if store == "qinghe":
-					var go_s := w.go("qinghe_city") if w != null else go(l, "qinghe_city")
+				if store != "sect":
+					var go_s := w.go(mk[0]) if w != null else go(l, mk[0])
 					secs += go_s
 					s_misc += go_s
 				l.buy("foundation_pill", store)
@@ -261,7 +335,7 @@ static func live(start: String, seed_val: int, root_override := {}, plain := fal
 			s_misc += pill_s
 	var out := {"fe": l.c.realm >= 2, "age": l.c.age_years(), "qc_years": l.c.day / Cultivation.DAYS_PER_YEAR, "grade": l.c.foundation,
 		"alive": l.c.alive, "stones": l.c.spirit_stones, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions, "rests": rests,
-		"tier": tier_key(cv.root), "seed_base": cv.seed_base, "secs": {"fight": s_fight, "secl": s_secl, "break": s_break, "trib": s_trib, "misc": s_misc}}
+		"tier": tier_key(cv.root), "seed_base": cv.seed_base, "rank": joined.rank, "hid": joined.hid, "exam_min": float(joined.secs) / 60.0, "secs": {"fight": s_fight, "secl": s_secl, "break": s_break, "trib": s_trib, "misc": s_misc}}
 	if w != null:
 		w.finish(out, turn >= 3000)
 	return out
@@ -449,7 +523,7 @@ class Run extends RefCounted:
 	func pill_reserve() -> int:
 		if int(l.c.items.get("foundation_pill", 0)) > 0:
 			return 0
-		return l.price("foundation_pill", "sect" if l.has_sect_store() else "qinghe")
+		return l.price("foundation_pill", "sect" if l.has_sect_store() else Outer.pill_market(home)[1])
 
 	func _affordable(label: String) -> bool:
 		for k in PAID_CHOICES:

@@ -112,7 +112,8 @@ static func _make(l: Life) -> Dictionary:
 		kind = "raid"   # M1b.2c 2.5: the Xuesha Mission Hall posts a raid while the raids last
 	match kind:
 		"raid":
-			var v: String = World.RAID_VILLAGES[rng.randi_range(0, World.RAID_VILLAGES.size() - 1)]
+			var villages := World.raid_villages(l)
+			var v: String = villages[rng.randi_range(0, villages.size() - 1)]
 			m.merge({"kind": "raid", "dest": v, "need": 1, "days": 45, "cp": 40, "stones": 30,
 				"title": "Lead the raid on %s" % WorldMap.loc(v).get("name", v)})
 		"hunt":

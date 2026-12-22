@@ -193,7 +193,7 @@ func _initialize() -> void:
 	for loc in ["xuanji_sect", "xuesha_sect"]:
 		var n := mk("wanderer", 64 + wn)
 		n.c.location = loc
-		SectExam.join(n)
+		SectExam._enter(n, loc, "servant")
 		n.c.contribution = 100
 		n.c.layer = 5
 		var ready := MissionHall.hall_here(n) and MissionHall.can_take_exam(n)

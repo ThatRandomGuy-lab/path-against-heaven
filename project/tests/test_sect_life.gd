@@ -95,15 +95,15 @@ func _initialize() -> void:
 
 	# ---- Wanderer: the grave
 	var g := mk("wanderer", 5)
-	g.c.location = "qinghe_outskirts"
-	check(can_fire(g, "wanderer_grave"), "Wanderer: the grave behind the hut can fire")
+	g.c.location = "willow_ferry"
+	check(can_fire(g, "wanderer_grave"), "Wanderer: the grave above the ferry can fire")
 	var m0 := g.c.manuals.size()
 	p.play(g, "wanderer_grave", func(): pass)
 	_press(p, "Rebury him")
 	_press(p, "Continue")
 	check(g.c.manuals.size() == m0 + 1, "reburying Old Gu: he teaches you a manual in a dream")
 	var g2 := mk("qingxu", 6)
-	g2.c.location = "qinghe_outskirts"
+	g2.c.location = "willow_ferry"
 	check(not can_fire(g2, "wanderer_grave"), "it is the Wanderer's hut only")
 
 	# ---- the Wanbao auction

@@ -35,7 +35,7 @@ Mist lies on the river like spilled rice water. The ferryman at Willow Ferry is 
     You spend the morning with your hands in cold river water, untangling knots a mortal would curse at. The ferryman watches you work with something close to respect.
     ~ wait(1)
     ~ dao(0.02)
-    "Hands that do not mind work," he says when you finish. "Rare in your kind. Cross for free, and come back when your sect forgets to feed you."
+    "Hands that do not mind work," he says when you finish. "Rare in your kind. Cross for free, and come back when {sect == "": your purse is empty again|your sect forgets to feed you}."
     -> END
 
 === village_boars ===
@@ -95,7 +95,7 @@ He glances at the sword at your hip, then at his own empty hands. "We can pay tw
 # kind: world
 Willow Ferry has become a fortress made of carts and fishing boats. Smoke rises from the north bank, where the Baishou Beast Tide has already eaten two hamlets.
 The headman is on the barricade with a fishing spear. When he sees you, his face breaks open with relief.
-{flag("ferry_friend"): "The boar-hunter! Heaven still remembers us." | "Immortal, the beasts come at dusk. Whatever your sect pays you, we will pay more. Please."}
+{flag("ferry_friend"): "The boar-hunter! Heaven still remembers us." | "Immortal, the beasts come at dusk. {sect == "": We cannot pay much, but we will pay.|Whatever your sect pays you, we will pay more.} Please."}
 + [§fate:fire on the river, and the ferry stands if you do§Hold the barricade at dusk]
     Dusk comes red. The first wolves reach the carts before the last light leaves the river, and behind them come boars, and above them a thunder hawk screaming like tearing silk. # fight: tide
     {won:

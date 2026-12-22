@@ -17,6 +17,7 @@ var prose: RichTextLabel
 var choices_box: VBoxContainer
 var auto := false        # tests and bots: fights resolve at once (won by chance), no scene change
 var auto_win := 0.7
+var auto_hp := 0.5     # health left after an automatic victory (above 0.6 is a strong showing)
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -96,6 +97,7 @@ func resume(l: Life, result: Dictionary, done: Callable) -> void:
 	_load_story()
 	story.state.load_json(String(pe.get("state", "")))
 	story.variables_state.set_variable("won", String(result.get("result", "")) == "victory")
+	story.variables_state.set_variable("hp", float(result.get("hp_frac", 0.0)))
 	_open()
 	prose.append_text("[color=#5a3a20][i]%s[/i][/color]\n\n" % "\n".join(lines))
 	if not life.c.alive:
@@ -115,16 +117,18 @@ func _load_story() -> void:
 func _parse_story() -> void:
 	story = InkStory.new(FileAccess.get_file_as_string("res://ink/events.ink.json"))
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
-			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent"]:
+			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent",
+			"show_root", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
+	story.bind_external_function("hide_chance", self, "_x_hide_chance", true)
 	story.bind_external_function("adult_ok", self, "_x_adult_ok", true)
 	story.bind_external_function("attr", self, "_x_attr", true)
 	story.bind_external_function("talent", self, "_x_talent", true)
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
 	story.bind_external_function("captives", self, "_x_captives", true)
-	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "exam_join", "intimidate", "cp", "give_captive"]:
+	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 
 func _set_story_vars() -> void:
@@ -137,7 +141,8 @@ func _set_story_vars() -> void:
 			["toggle18", GameSettings.adult], ["name", c.name], ["surname", c.address_surname()], ["given", c.address_given()], ["male", c.gender == "male"],
 			["sect", c.sect], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
 			["spring", life.spring_flowing()], ["raid", World.raid_active(life)], ["dark", GameSettings.dark],
-			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)]]:
+			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)],
+			["shown", SectExam.shown_tier(life)], ["hid", ""], ["hp", 1.0], ["veil", SectExam.has_talisman(life)]]:
 		vs.set_variable(kv[0], kv[1])
 
 func _open() -> void:
@@ -235,14 +240,17 @@ func _start_fight(enc: String) -> void:
 	if not kneel.is_empty():
 		prose.append_text("[i]%s[/i]\n\n" % "\n".join(kneel))
 		story.variables_state.set_variable("won", true)
+		story.variables_state.set_variable("hp", 1.0)
 		_continue()
 		return
 	if auto:
 		var won := life.rng.randf() < auto_win
+		var hp_left := auto_hp if won else 0.0
 		var lines := life.apply_fight({"fight": "event:" + enc, "result": "victory" if won else "defeat", "kills": {},
-			"spirit_stones": 0, "cores": 0, "hp_frac": 0.5 if won else 0.0})
+			"spirit_stones": 0, "cores": 0, "hp_frac": hp_left})
 		prose.append_text("[i]%s[/i]\n\n" % "\n".join(lines))
 		story.variables_state.set_variable("won", won)
+		story.variables_state.set_variable("hp", hp_left)
 		_continue()
 		return
 	life.world["pending_event"] = {"id": event_id, "state": story.state.to_json(), "return": return_scene}
@@ -439,9 +447,28 @@ func _x_give_captive():
 	Demonic.karma(life, -6.0)
 	return true
 
-## M1b.2c 2.6: you passed a sect's entrance examination here.
-func _x_exam_join():
-	return SectExam.join(life)
+## M1b.3: the examination, the recruiter's letter, the hidden root and the guest seat (SectExam).
+func _x_hide_chance(tier):   # read only: Ink may call it while looking ahead
+	return SectExam.hide_chance(life, int(tier))
+
+func _x_show_root(tier):
+	return SectExam.show_root(life, int(tier))
+
+func _x_exam_silence():
+	SectExam.exam_silence(life)
+	return true
+
+func _x_exam_result(score):
+	return SectExam.exam_result(life, int(score))
+
+func _x_recommend(loc):
+	return SectExam.recommend(life, String(loc))
+
+func _x_root_unveil(how):
+	return SectExam.root_unveil(life, String(how))
+
+func _x_guest_join():
+	return SectExam.guest_join(life)
 
 ## Buy a caged captive at Puppet Village (dark path only).
 func _x_buy_captive():

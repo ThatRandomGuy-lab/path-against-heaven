@@ -25,7 +25,7 @@ const LOCATIONS := {
 	# --- Qinghe Kingdom (Qingxu servant start)
 	"qingxu_sect": {"name": "Qingxu Sect", "region": "qinghe", "kind": "sect", "pos": Vector2(0.21, 0.71), "qi": 0.9,
 		"services": {"sect": "Qingxu Sect"},
-		"desc": "A small, poor, righteous sect on a terraced hill. Your servant's hut leans against the herb garden wall."},
+		"desc": "A small, poor, righteous sect on a terraced hill, its herb gardens stepped down the slope."},
 	"qinghe_city": {"name": "Qinghe City", "region": "qinghe", "kind": "town", "pos": Vector2(0.33, 0.77), "qi": 0.6,
 		"services": {"market": "qinghe", "inn": true, "tavern": true},
 		"desc": "The river capital of a mortal kingdom. Cultivators are rare here and treated like lords."},
@@ -134,10 +134,10 @@ const MARKETS := {
 		"gear": ["robe_mortal", "boots_mortal", "belt_mortal"]},
 	"cloudmist": {"name": "Cloudmist Market", "buy": 1.0, "sell": 1.0, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor", "incense", "enlightenment_tea", "soul_jade", "tempering_herbs", "purification_pill"],
 		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "fly_wind", "head_spirit", "belt_spirit", "boots_spirit", "ring_charm", "art_bell", "art_needles"]},
-	"puppet": {"name": "Puppet Village Black Market", "buy": 0.95, "sell": 0.9, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_bind", "tal_meteor", "tempering_herbs", "poison_seal_pill", "purification_pill",
+	"puppet": {"name": "Puppet Village Black Market", "buy": 0.95, "sell": 0.9, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_bind", "tal_meteor", "tempering_herbs", "poison_seal_pill", "purification_pill", "veil_talisman",
 			"blood_sutra", "graft_canon", "lamp_scroll", "soul_lamp", "marrow_pill"],
 		"gear": ["weapon_mortal", "robe_mortal", "robe_spirit", "acc_tiger", "art_banner", "art_seal", "boots_spirit"]},
-	"wanbao": {"name": "Wanbao Grand Market", "buy": 0.95, "sell": 1.25, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor", "tempering_pill", "mending_pill", "incense", "pure_heart_pill", "enlightenment_tea", "soul_jade", "jade_face_pill", "qi_thread_pill", "longevity_fruit", "purification_pill", "sun_flame_fruit", "frost_spirit_jade", "poison_seal_pill"],
+	"wanbao": {"name": "Wanbao Grand Market", "buy": 0.95, "sell": 1.25, "stock": ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "tal_edge", "tal_bind", "tal_meteor", "tempering_pill", "mending_pill", "incense", "pure_heart_pill", "enlightenment_tea", "soul_jade", "jade_face_pill", "qi_thread_pill", "longevity_fruit", "purification_pill", "sun_flame_fruit", "frost_spirit_jade", "poison_seal_pill", "veil_talisman"],
 		"gear": ["weapon_mortal", "robe_mortal", "weapon_spirit", "robe_spirit", "acc_jade", "acc_tiger", "acc_wind", "fly_wind", "fly_cloud",
 			"head_spirit", "belt_spirit", "boots_spirit", "ring_charm", "ring_fortune", "art_bell", "art_mirror", "art_seal", "art_needles", "head_earth", "art_gourd"]},
 	"peddler": {"name": "Travelling Peddler", "buy": 1.3, "sell": 0.8, "stock": ["qi_gathering", "healing_pill", "pill_vitality", "pill_qi", "tal_edge"],
@@ -149,9 +149,13 @@ const ROOM_RENT := 40         # spirit stones per month
 const START_CAVE_QI := 1.0    # every start's own cave (your call: the pace was balanced on it)
 const OPEN_AIR_RISK := 3.0    # seclusion outside a cave: interruptions ×3
 
-## M1b.2c: the start's location, from Cultivation.STARTS (no more scanning services.cave).
+## Where a life began (M1b.3: a home, or an old save's start).
 static func start_location(start: String) -> String:
-	return String((Cultivation.STARTS.get(start, {}) as Dictionary).get("location", "qingxu_sect"))
+	return String(Cultivation.start_data(start).get("location", "qingxu_sect"))
+
+## M1b.3: Qinghe Outskirts is on the map only for the cultivator who holds the hut there.
+static func shown(c: Cultivator, id: String) -> bool:
+	return id != "qinghe_outskirts" or c.caves.has(id) or c.location == id
 
 static func loc(id: String) -> Dictionary:
 	return LOCATIONS.get(id, {})

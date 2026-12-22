@@ -309,12 +309,12 @@ func _full_name() -> String:
 
 # ---------------------------------------------------------------- page 2: the four start cards
 func _build_starts(pv: VBoxContainer) -> void:
-	pv.add_child(_wrap("Your start decides where your story begins, not how strong you are.", 19, 900))
+	pv.add_child(_wrap("Your home decides where your story begins, not how strong you are. You have no sect yet.", 19, 900))
 	var row := _row(20)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	pv.add_child(row)
 	for st_id in ["qingxu", "xuanji", "xuesha", "wanderer"]:
-		var d: Dictionary = Cultivation.STARTS[st_id]
+		var d: Dictionary = Cultivation.HOMES[Cultivation.CARD_HOMES[st_id]]   # M1b.3: each card is a home
 		var b := Button.new()
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
@@ -831,10 +831,10 @@ func _refresh(restart_stone := false, flip := "") -> void:
 		var shown := Attributes.fortune_word(v2) if k == "fortune" else "%d [color=#5e4426]%s[/color]" % [roundi(v2), Attributes.grade(v2)]
 		cells.append("[cell]%s [b]%s[/b]   [/cell]" % [Attributes.NAME[k].replace("Divine Sense", "Div. Sense").replace("Comprehension", "Compr."), shown])
 	attr_label.text = "[table=3]" + "".join(cells) + "[/table]"
-	var sd: Dictionary = Cultivation.STARTS[start]
+	var sd: Dictionary = Cultivation.HOMES[Cultivation.CARD_HOMES[start]]
 	var lines := []
 	lines.append("[b]%s[/b] · %s" % [_display_name(), gender.capitalize()])
-	lines.append("Start: %s (%s)" % [sd.name, sd.sect if String(sd.sect) != "" else "no sect"])
+	lines.append("Home: %s (no sect yet)" % sd.name)
 	lines.append("Destiny: %s" % ("Fate (rolled, +5 hidden Fortune)" if fate else "Choice (12 points)"))
 	for k in ["physique", "bone", "eye"]:
 		var tid := String((tl[k] as Dictionary).get("id", ""))
@@ -886,7 +886,7 @@ func _make_cultivator() -> Cultivator:
 	var names := _name_parts()
 	var t := _current_talents()
 	t["attrs"] = _current_attrs()
-	var cv := Cultivator.create(_full_name(), gender, start, _current_root(), root_mode, difficulty,
+	var cv := Cultivator.create(_full_name(), gender, Cultivation.CARD_HOMES[start], _current_root(), root_mode, difficulty,
 		death_mode if difficulty == "cultivator" else ("legacy" if difficulty == "heaven" else "restart"), rng, t)
 	cv.set_names(names.surname, names.given)   # keeps a two-word surname or given name as typed
 	return cv

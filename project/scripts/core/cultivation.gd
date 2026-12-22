@@ -34,6 +34,42 @@ const STARTS := {
 		"blurb": "No sect, no master: a rented hut on the edge of Qinghe's rice fields and the whole map open to you."},
 }
 
+## M1b.3 (DESIGN/19 §3, §10): a new life picks a home on the map. Homes differ in place and money, not in
+## strength: no sect, one small room (WorldMap.START_CAVE_QI). `sect` is the nearest sect's gate ("" for Wanbao,
+## where all three recruit). STARTS above stays only so that old saves load and read correctly.
+const HOMES := {
+	"qinghe_city": {"name": "Qinghe City", "location": "qinghe_city", "stones": 40, "danger": "Low", "sect": "qingxu_sect",
+		"blurb": "The river capital of a mortal kingdom: safe, with a market, and thin Qi around it."},
+	"willow_ferry": {"name": "Willow Ferry", "location": "willow_ferry", "stones": 30, "danger": "Low", "sect": "qingxu_sect",
+		"blurb": "A quiet fishing village among the water places, halfway to Wanbao City."},
+	"hunters_camp": {"name": "Hunters' Camp", "location": "hunters_camp", "stones": 30, "danger": "Medium", "sect": "qingxu_sect",
+		"blurb": "A hunters' fire at the edge of Baishou Forest: wolves next door and pelts to sell."},
+	"cloudmist_town": {"name": "Cloudmist Town", "location": "cloudmist_town", "stones": 60, "danger": "Medium", "sect": "xuanji_sect",
+		"blurb": "A rich market town under the sect peaks. It pays tribute to the Xuanji Sect."},
+	"puppet_village": {"name": "Puppet Village", "location": "puppet_village", "stones": 40, "danger": "High", "sect": "xuesha_sect",
+		"blurb": "A black market in the blood marsh, and cruel neighbours."},
+	"wanbao_city": {"name": "Wanbao City", "location": "wanbao_city", "stones": 80, "danger": "High", "sect": "",
+		"blurb": "The lawless free city: everything is for sale, and no law but your own."},
+}
+## The start cards of the creation screen (until its map page) and the home each one stands for.
+const CARD_HOMES := {"qingxu": "qinghe_city", "xuanji": "cloudmist_town", "xuesha": "puppet_village", "wanderer": "willow_ferry"}
+
+## M1b.3: sect ranks. "guest" is a guest elder 客卿.
+const RANKS := {"none": "no sect", "servant": "servant disciple", "outer": "outer disciple", "inner": "inner disciple", "guest": "guest elder"}
+
+static func rank_name(rank: String) -> String:
+	return String(RANKS.get(rank, rank))
+
+static func rank_with_article(rank: String) -> String:
+	return "%s %s" % ["an" if rank in ["outer", "inner"] else "a", rank_name(rank)]
+
+static func rank_order(rank: String) -> int:
+	return ["none", "servant", "outer", "inner", "guest"].find(rank)
+
+## Where a life began: a home, or one of the old starts.
+static func start_data(id: String) -> Dictionary:
+	return HOMES[id] if HOMES.has(id) else STARTS.get(id, {})
+
 ## Hub items (used at the residence). Combat quick items keep their ids from Arts.ITEMS.
 ## cost = sect-store price; market = town-market price (0 = not sold there: sect-only)
 const HUB_ITEMS := {
@@ -64,6 +100,8 @@ const HUB_ITEMS := {
 	"lamp_scroll": {"name": "Soul-Transfer Lamp Art", "cost": 4200, "market": 6000, "desc": "A demonic art: with a Soul Lamp and a captive, escape death into the captive's body (needs Soul 50)."},
 	"soul_lamp": {"name": "Soul Lamp", "cost": 600, "market": 800, "desc": "Prepared for the Soul-Transfer Lamp Art. Burns once."},
 	"marrow_pill": {"name": "Marrow-Setting Pill", "cost": 240, "market": 320, "desc": "Taken before a graft: +15% success."},
+	# M1b.3: hiding your root at a Testing Stone (black market)
+	"veil_talisman": {"name": "Root-Veiling Talisman 敛根符", "cost": 0, "market": 90, "desc": "Carry it to a Testing Stone: hiding your root is much easier. Used up when you hide."},
 }
 ## M1b.2: which attribute pill raises what.
 const ATTR_PILLS := {"pure_heart_pill": {"dao_heart": 6.0}, "enlightenment_tea": {"comprehension": 2.0},

@@ -211,7 +211,7 @@ func _build_actions() -> void:
 	var cave := life.cave_here()
 	var sec := "Seclude in the open (Qi %.1f, risky)" % life.density
 	if not cave.is_empty():
-		sec = ("Seclude in your %s (Qi %.1f)" % ["hut" if c.location == "qinghe_outskirts" else "cave", life.density]) if String(cave.kind) == "own" else "Seclude in your Quiet Room (Qi %.1f)" % life.density
+		sec = ("Seclude in your %s (Qi %.1f)" % [life.dwelling(c.location), life.density]) if String(cave.kind) == "own" else "Seclude in your Quiet Room (Qi %.1f)" % life.density
 	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
 	cult.append(["练", "Train (body, sense, Dao, Qi)", _open_training])
 	cult.append(["锻", "Forge body (stage %d / 9)" % Forging.stage(c), _open_forging])
@@ -231,6 +231,11 @@ func _build_actions() -> void:
 	if gt != "":
 		var exam_go := func(): _play_event(SectExam.begin(life, c.location))
 		here.append(["考", gt, exam_go if SectExam.blocked(life, c.location) == "" else Callable()])
+	var letter := SectExam.letter_text(life)   # M1b.3: the recruiter's Recommendation Letter
+	if letter != "":
+		here.append(["帖", letter, _to_map])
+	if SectExam.guest_open(life, c.location):
+		here.append(["客", "Ask for a guest seat 客卿", func(): _play_event("guest_elder")])
 	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
 		here.append(["任", "Mission Hall · %d contribution" % c.contribution, func(): _open_missions()])
 	if life.peddler_here():
@@ -280,7 +285,7 @@ func _refresh() -> void:
 	var pels := WorldMap.place_elements(c.location)
 	place_desc.text = "%s\nQi density %.1f%s%s." % [L.get("desc", ""), life.density,
 		(" · element %s (your seclusion ×%.2f)" % [" + ".join(pels.map(func(e): return Talents.el_name(e))), life.place_mult()]) if not pels.is_empty() else "",
-		(" · your %s" % ("hut" if c.location == "qinghe_outskirts" else "cave") if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
+		(" · your %s" % life.dwelling(c.location) if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
 	var kind := String(L.get("kind", "town"))
 	var bp := "res://art/backdrops/%s.jpg" % c.location   # M1b.2c 2.9: a place's own painting (secret realms, the hut)
 	if not ResourceLoader.exists(bp):
@@ -289,14 +294,14 @@ func _refresh() -> void:
 	back_art.texture = place_img.texture
 	place_img.visible = place_img.texture != null
 	_build_actions()
+	_quiet_event.call_deferred()
 	for ch in stat_box.get_children():
 		ch.queue_free()
-	var st: Dictionary = Cultivation.STARTS[c.start]
 	var who := Ui.label(c.name, 34)
 	who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # "Surname Given" can be long
 	who.custom_minimum_size = Vector2(380, 0)
 	stat_box.add_child(who)
-	stat_box.add_child(Ui.label("%s · %s" % [st.name, "Male" if c.gender == "male" else "Female"], 22))
+	stat_box.add_child(Ui.label("%s · %s" % [c.standing(), "Male" if c.gender == "male" else "Female"], 22))
 	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % Cultivation.FOUNDATION[c.foundation] if c.foundation >= 0 else ""), Vector2(390, 50), 28))
 	bar = ProgressBar.new()
 	bar.custom_minimum_size = Vector2(390, 26)
@@ -528,6 +533,9 @@ func _lapse_advance(days: float) -> void:
 			return
 		"event":
 			_lapse_end("Your seclusion is interrupted.", String(r.event_id) in ["beast", "visitor"])
+			return
+		"recruit":
+			_lapse_end("Someone is asking for you outside. You leave your seclusion.")
 			return
 	if lapse_days_left <= 0.0001:
 		_lapse_end("You complete your seclusion.")
@@ -813,6 +821,10 @@ func _open_missions(msg := "") -> void:
 	_art("res://art/backdrops/board_mission.jpg", 200)   # M1b.2c 2.9
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
+	if c.shown_root > 0:   # M1b.3: the truth can be told at any time
+		_btn("Show your true root", func():
+			_close_dialog()
+			_play_event("root_reveal"))
 	if MissionHall.is_servant(life):
 		_text("Servant chores (杂役): no fighting, a little contribution. A servant with %d contribution at %s may sit the outer-disciple examination." % [MissionHall.PROMOTE_CP, Cultivation.realm_label(1, MissionHall.PROMOTE_LAYER)], 19, Color(0.24, 0.18, 0.13))
 		for ch in MissionHall.CHORES:
@@ -1121,6 +1133,15 @@ func _after_event() -> void:
 	_refresh()
 	if not c.alive:
 		_death_screen()
+
+## M1b.3: the recruiting elder, or the sect asking about your root, at the first quiet moment (nothing else open).
+func _quiet_event() -> void:
+	await get_tree().process_frame   # anything the arrival or a button opens goes first
+	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or life.world.has("spoils"):
+		return
+	var ev := SectExam.take_quiet(life)
+	if ev != "":
+		_play_event(ev)
 
 ## Ask the director for an event at this place (entering, resting).
 func _trigger(trigger: String) -> void:

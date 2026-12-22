@@ -140,8 +140,9 @@ func _show(t: String) -> void:
 
 # ---------------------------------------------------------------- tabs
 func _overview() -> void:
-	var st: Dictionary = Cultivation.STARTS[c.start]
-	_h("%s · %s" % [st.name, "Male" if c.gender == "male" else "Female"])
+	_h("%s · %s" % [c.standing(), "Male" if c.gender == "male" else "Female"])
+	if c.shown_root > 0:
+		_t("The sect's book says your root has %d elements. It does not know the truth." % c.shown_root, 20, Color(0.24, 0.13, 0.38))
 	var bar := ProgressBar.new()
 	bar.custom_minimum_size = Vector2(1100, 30)
 	bar.max_value = 1.0
