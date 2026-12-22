@@ -112,12 +112,15 @@ func _initialize() -> void:
 			for r2 in ["end_l", "end_r"]: need.append([pl.walls, r2])
 			for r2 in ["roof_l", "roof_m1", "roof_m2", "roof_m3", "roof_r"]: need.append([pl.roof, r2])
 			for e in pl.get("extras", []): need.append(["village", e[0]])
+		var boards: Array = pl.get("signs", [])
+		for sg in boards:
+			if sg[0] != "": need.append(["village", sg[0]])
 		for n in need:
 			if Building.meta(n[0], n[1]).is_empty() or not ResourceLoader.exists("%s%s/%s.png" % [Building.DIR, n[0], n[1]]):
 				gone.append("%s: %s" % [k, str(n)])
 		var bld := Building.new()
 		bld.build(pl)
-		if bld.get_child_count() != need.size() - (0 if pl.has("single") else 5 - (pl.bays as Array).size()) + (8 if pl.get("floors", 1) == 2 else 0):
+		if bld.get_child_count() != need.size() - (0 if pl.has("single") else 5 - (pl.bays as Array).size()) + (8 if pl.get("floors", 1) == 2 else 0) + boards.size():   # each board has its writing
 			gone.append("%s: %d pieces" % [k, bld.get_child_count()])
 		bld.free()
 	check(gone.is_empty(), "%d buildings: every part exists and is placed (%s)" % [Building.PLANS.size(), str(gone)])
