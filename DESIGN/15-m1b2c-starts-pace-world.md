@@ -257,6 +257,8 @@ The proposed seed table (×1.0 / 0.6 / 0.35 / 0.15) over-corrects: root speed ×
 | 2.10e | **Screens** at 1920×1080 and 2520×1080: creation pages, hub, map, Mission Hall, Bounty Hall, an event, character tabs, combat. | M | No clipped or overlapping text. |
 | 2.10f | **Windows build** as a release export, smoke-tested; label M1b.2c; `DESIGN/M1b2c-report.md` and a one-page `DESIGN/M1b2c-playtest.md`. | M | The zip is delivered; every acceptance line in §9 is ticked or explained. |
 
+**Found by the lead while writing the checklist (2026-12-22):** `GameSettings.dark` has **no button in Settings**, so "Lead the raid", the Xuesha raid missions and buying a captive cannot be reached in the real game (tests set the flag directly). **Added to 2.10d:** a "Dark path" button beside the 18+ one, **off by default**, saved, with a one-line explanation, and a test that presses it.
+
 Order: a → (numbers to the user) → b → c, d → e → f. Buzz: none.
 
 **Risks**
