@@ -2,6 +2,8 @@
 
 **Status:** working reference, 2026-12-22 · **Owner:** lead writer and every agent that writes story text.
 
+**Update 2026-12-23 (you):** more weight, rank and awe; clearly different voices; two text lengths; short lines that follow the relationship. New: §3.5, §4.6–4.8, §5.5. It applies to new text and to rewrites. Events already in the game stay as they are until you ask for a rewrite.
+
 **Your choices (2026-12-22):** repo doc in `DESIGN/` **(you)** · general craft + PAH specifics **(you)** · project adult rules linked to the QA prompt **(you)** · full reference with worked examples **(you)**. Fill-ins are *proposed*.
 
 **Read with:**
@@ -194,6 +196,24 @@ A full worked event is in §8.3.
 
 **Why it works:** a concrete picture and a wrongness (two disciples pretending not to watch), a hidden value (the slip), a pressure that starts before the player acts, and four stances that each cost or risk something.
 
+#### 3.5 Two lengths
+
+A text the player meets ten times must be quick. A scene they meet once may take its time.
+
+| | Common event (has a cooldown) | Key scene (`# once`, a person's scene, exam, realm, breakthrough) |
+|---|---|---|
+| Before the first choice | 1–2 paragraphs, about 50 words in all | 2–5 paragraphs, about 150 words |
+| One paragraph | 10–25 words | up to 50 words |
+| Choice label | 2–6 words, plus the requirement | up to 12 words |
+| After a choice | 1 short paragraph | 1–3 paragraphs |
+| Details | one good one | several, each doing a job |
+
+These are targets, not limits for the lint. On 2026-12-23 the middle paragraph in our events was 27 words and the middle choice 7, for every kind of event alike.
+
+- Cut in this order: the second comparison, the clever closing line, stage business (peeling, splicing, leaning), then the weather.
+- A short choice is still a stance: "Kneel", "Draw your sword", "Name the thief". Never "Accept", "Confirm" or "Continue".
+- A common event may have 2–3 different openings, so that it does not repeat word for word.
+
 ### 4. Dialogue
 
 #### 4.1 Address and intent
@@ -204,9 +224,9 @@ Xianxia dialogue differs from modern speech mostly in **address** and **economy*
 2. **Register follows power and relationship.** An elder says "little friend" when testing you and your name when serious. A young master calls a servant by rank or nothing at all. A friend uses your name.
 3. **Keep modern filler out.** No "okay", "guys", "cool", "honestly", "basically", "no worries", "you got this". Translate the intent: "Fine." "Agreed." "As you say." "We'll see."
 4. **Contractions and fragments are welcome.** Real people speak in them. The setting only changes the words, not the humanity.
-5. **Politeness can carry the threat.** The scariest lines stay pleasant: "I supervised. Supervision is contribution." / "The river does not care how strong you are. Neither do I."
-6. **Let the weak speak with dignity.** Mortals are not props. A ferryman or an old herb seller can outclass a cultivator in one line.
-7. **Don't give everyone the same wit.** Build a voice card and hold it.
+5. **Politeness can carry the threat, for some people.** It belongs to the cunning and the very powerful. The proud, the hot-tempered and the grieving threaten openly (§4.6). Pleasant ones: "I supervised. Supervision is contribution." / "The river does not care how strong you are. Neither do I."
+6. **Let the weak speak with dignity.** Mortals are not props. They can be brave, stubborn or right without being clever: most speak plainly, and most are afraid of cultivators.
+7. **Don't give everyone the same wit.** Build a voice card and hold it. The wit budget is in §4.6.
 
 #### 4.2 Voice card (5 points, from the QA prompt)
 
@@ -240,7 +260,7 @@ The rule from `ADULT_WRITING_QA_PROMPT.md`: **narration is free and blunt; dialo
 |---|---|---|
 | "Greetings, honorable cultivator. I would like to request assistance regarding a matter of great importance." | "Fellow Daoist. My son took the herd up the north path yesterday. Only the herd came back." | Plain, specific; urgency shown, not announced. |
 | "You are courting death! I will kill you!" | "Take your hand off my sword. You have until I finish this cup to decide." | Concrete, controlled threat; save the stock line for a real moment. |
-| "I am very angry that you stole my contribution points!" | "Supervision is contribution. Is that what the outer disciples are taught now?" | Uses the world's logic; dry beats loud. |
+| "I am very angry that you stole my contribution points!" | "Supervision is contribution. Is that what the outer disciples are taught now?" | Uses the world's logic. Dry suits this speaker; a hot-tempered one would shout, and should. |
 | "This pill is very valuable. You should buy it." | "Seven-year blood-root. Twenty spirit stones to anyone who knows what they're holding. Two is robbery." | Dialogue does work: names it, prices it, shows knowledge. |
 | "I cannot accept this gift because I have not earned it." | "Keep it. I only did what the sect would have paid me for." | Character through action; no stiff "cannot accept". |
 | "I love you and want to be your dual cultivation partner forever." | "When I leave this mountain, I want the road to have you in it." | Keeps the xianxia register; no modern declaration. |
@@ -258,6 +278,89 @@ The rule from `ADULT_WRITING_QA_PROMPT.md`: **narration is free and blunt; dialo
 - Event prose house style: present tense, second person ("you").
 - No `&` in narration or labels. Choice labels are sentence-case actions.
 - The outcome should add something; do not repeat the choice label back as narration.
+
+#### 4.6 Different voices
+
+**The test:** cover the names. If two people could swap their lines, rewrite one of them.
+
+Add these five to the voice card of §4.2. They matter in every scene, not only in adult ones:
+
+6. **Sentence length:** clipped, plain, or long and formal.
+7. **Address:** what they call people above, beside and below them.
+8. **Temper:** what they do when crossed: shout, go cold, bargain, beg, leave.
+9. **Humour:** none, dry, warm or cruel. Most people: none.
+10. **Want and secret:** what they want in this scene, and what they will not say aloud.
+
+**Wit budget:** at most one witty speaker in a scene, and at most one clever line in a common event. Wit is a trait of a few people, such as Granny Mei. It is not the voice of the world.
+
+| Who | How they talk | Refusing you | Angry |
+|---|---|---|---|
+| **Sect elder** | Formal, complete sentences; states, never argues | "You have not earned the right to ask." | "Three years of teaching, and this is what you bring before me. Kneel." |
+| **Proud senior disciple** | Commands; speaks of rank and family | "A servant does not bargain with me." | "You dare lay a hand on me? Do you want your whole hall punished?" |
+| **Hot-tempered cultivator** | Loud, direct, no hidden meaning | "No! Ask me again and I'll throw you out myself!" | "You killed my brother! Draw your sword!" |
+| **Cunning cultivator** | Pleasant, indirect; every favour has a price | "I would love to help. What a pity my memory is so poor." | "I see. Then I was wrong about you. I am seldom wrong twice." |
+| **Honest swordsman** | Few words, no irony | "No. I gave my word." | "Enough. Outside." |
+| **Villager** | Plain, careful, a little afraid | "Forgive me, Immortal. If I give you the grain, we don't eat." | "Kill me, then! You've taken everything else!" |
+| **Merchant** | Numbers, flattery, bargaining | "For that price? My ancestors would climb out of their graves." | "Guards! This one doesn't pay!" |
+
+**Say it out loud sometimes.** Grudges, oaths, grief and gratitude are spoken openly in this genre. "You saved my life. Until I repay it, my sword is yours" is not too much. Hidden feeling is for people who have a reason to hide it.
+
+**Phrases to ration.** "As if" and "laughs" each stand about 32 times in our events. Also watch: "for a long moment", "without looking up", "says pleasantly", "you'll do", and "..., which is worse".
+
+#### 4.7 Lines that follow the relationship
+
+For the living world (L4) people need short lines, 8–20 words, chosen by **what happened**, **who they are to you** and **their nature**. Write one line for each nature, never one line for all. The placeholders are filled in by the game.
+
+| What happened | Hot | Calm | Proud | Cunning |
+|---|---|---|---|---|
+| **You killed their sworn brother** | "{name} was my brother! Today you answer for it!" | "{name} is dead by your hand. I have come to settle it." | "You killed one of mine. I will not have it said that I let you live." | "I drank to {name} last night. Tonight I thought we might drink together." |
+| **You saved their life** | "I owe you my life! Tell me who to fight!" | "I have not forgotten that day. Call, and I will come." | "Do not think I need saving twice. But I pay my debts." | "A life is an expensive thing to owe. Let us settle it early." |
+| **You owe them spirit stones** | "Where are my spirit stones? I've waited long enough!" | "The month has passed. I would like to be repaid." | "Must I ask you like a beggar? Pay what you owe." | "No hurry. I only mentioned the debt to two or three people." |
+| **You passed them in realm** | "Again? Wait for me! I'll catch up, I swear it!" | "Your Qi is deeper than mine now. Well done." | "Foundation Establishment. ... Heaven must be blind." | "Senior now, is it? I always said you were a friend of mine." |
+| **You broke your word to them** | "Liar! You looked me in the eye and swore it!" | "You gave me your word. I will not ask for it again." | "I trusted you once. That was my shame, not yours." | "Oh, I'm not angry. I am only going to remember it." |
+
+- Always name the person or the deed, so that the player knows which old act has come back.
+- A calm person's line may be the most frightening, but only because the hot one next to it shouts.
+- Deeds keep their weight: no jokes about a death from the person who mourns it.
+
+#### 4.8 Which rules of the QA prompt hold outside adult scenes
+
+`ADULT_WRITING_QA_PROMPT.md` was written for adult scenes in modern settings. In ordinary PAH scenes:
+
+| Rule in the prompt | Here |
+|---|---|
+| Speech sounds like a real person talking; every voice its own | **Holds.** |
+| No clipped movie-trailer lines | **Holds**, and matters most: one clipped line in a scene, not five |
+| No recycled lines; no adverbs propping up weak lines; nobody knows what they cannot know | **Holds.** |
+| Filler words, slang, contractions everywhere | **Only for those it suits.** Villagers and friends, yes. Elders and formal speech, no. Never modern filler |
+| Very plain narration, no metaphors | **Softened.** Plain words, but one clear image per paragraph is welcome, and big moments may have grandeur |
+| Titles replaced by names or labels | **Does not hold.** Titles are face: "Elder Fang", "Senior Brother Zhao" |
+
+#### 4.9 Three rewrites of our own events (examples, not in the game)
+
+**A proud senior** (`qingxu_credit`): from quiet irony to open rank.
+
+| Now | Rewritten |
+|---|---|
+| Senior Brother Zhao is leaning in the doorway, peeling a spirit tangerine. "Servants don't earn contribution for chores they were ordered to do," he says pleasantly. "I supervised. Supervision is contribution." | Senior Brother Zhao fills the doorway. The servants bow, and keep their heads down. "A servant dares to question my name in the ledger?" he says. "Kneel, and I will forget I heard it." |
+
+Choices: "Kneel" · "Call him a thief before the hall" · "Bring the steward your tallies (Comprehension 20)". The player now feels the rank first, and the choice has a sting.
+
+**A common event** (`ferry_toll`): from a small story to a quick stop with one good line.
+
+| Now | Rewritten |
+|---|---|
+| Mist lies on the river like spilled rice water. The ferryman at Willow Ferry is older than his boat, and his boat is older than the kingdom. "Three spirit stones to cross, young Immortal," he says, not looking up from the rope he is splicing. "The river does not care how strong you are. Neither do I." | Mist covers the river. The old ferryman bows when he sees your sword, but he does not step aside. "Three spirit stones, young Immortal. I ask it of everyone. I have grandchildren to feed." |
+
+He is now a villager: polite, a little afraid, and still brave enough to ask. The wit has gone, so the player notices it when somebody else has it.
+
+**A frightened village** (`village_boars`): the plea said aloud.
+
+| Now | Rewritten |
+|---|---|
+| "Immortal, please. Two iron-hide boars came down from the hills. They have torn up the millet and gored Old Wu's ox. Our spears bend on them." | The headman goes down on his knees in the mud. "Immortal, save us! Two iron-hide boars are in the millet. If we lose the field, the children starve this winter." |
+
+Same facts, but now the player knows what is at stake and how far above these people a cultivator stands.
 
 ### 5. Donghua & manhua rhythm
 
@@ -300,6 +403,23 @@ Six beats: **intent → first clash → reversal → cost → last exchange → 
 | Rescue / loyalty | Warmth | We care about the people before the fight | Companions are not trophies |
 | Clever one-up | Delight | The clue was on the page earlier | No mind-reading |
 | Temptation taken or refused | Character | Both choices are real and cost something | No moralising narrator |
+
+#### 5.5 Awe
+
+Cultivators defy Heaven. The big moments must feel bigger than the people in them: a breakthrough, a tribulation, a released pressure, an old master, the opening of a realm, the Heaven-Envoy.
+
+1. **Stillness first.** The birds stop. The lamps lean away. People kneel before they know why.
+2. **Scale.** Compare it with mountains, seasons and lifetimes, not with household things.
+3. **One grand image,** then a plain sentence. Never three images in a row.
+4. **The body answers:** knees, breath, blood in the mouth.
+5. **A witness of rank** reacts. When an elder stands up, everybody understands.
+6. **No joke until it is over.** Warmth and humour come back in the aftermath.
+
+> The clouds above the peak turn, slowly, around a single point. The point is you.
+> On the terraces below, three hundred disciples go to their knees. Not one of them was ordered to.
+> The first lightning falls.
+
+Keep this for real peaks. If every pill brings thunder, thunder means nothing.
 
 ### 6. Tropes: use and abuse
 
@@ -513,20 +633,27 @@ The herb stall at the mouth of Wanbao Grand Market has one blood-root left, shri
 - [ ] Gender address uses `{male: ...|...}` where it comes up.
 - [ ] Terms, realm formats, prices and names match `DESIGN/16` ("spirit stones", "cave abode", "secret realm", "Vitality", "cultivation base").
 - [ ] No modern filler, no `&` in labels or narration, no "boy"/"girl" for adults, no age words for captives.
+- [ ] Voices: with the names covered, every speaker can still be told apart; at most one witty speaker (§4.6).
+- [ ] Rank shows in how people address each other, and in who may refuse whom.
+- [ ] Length fits the kind of event (§3.5); no closing one-liner after every paragraph.
+- [ ] Big moments have awe, and no joke at the peak (§5.5).
 - [ ] Tone is grim with warmth: at least one human detail; no moralising narrator.
 - [ ] Adult/dark: `# adult` calls `adult_ok(...)`; 18+ toggle respected; dark content behind `{dark}`/toggle; every participant clearly 18+.
 - [ ] Ink lints clean (`node tools/inkc/ink_build.js`); full tests pass before calling a task done.
 - [ ] `# id`, tags, `# cg` and `# kind` are valid and fit the director's pools; the id never changes.
 
-### Quick card: ten rules
+### Quick card: thirteen rules
 
 1. Cultivation is the ladder; face is the currency; Heaven is the order to defy.
 2. Earn the face-slap: real pressure first, a shown method, witnesses after.
 3. Start on the problem. Cut the walk there.
 4. Every choice is a stance and a price.
 5. Show the gate and mirror the lock.
-6. Threats hit harder when the voice stays quiet.
+6. Threats fit the speaker: the cunning stay quiet, the proud command, the hot-tempered shout.
 7. A feat needs a witness; a victory needs a cost; a shortcut needs a hunter.
 8. One paragraph = one panel; one scene = one strong feeling.
 9. Write for the illustration and the ear: concrete picture, spoken line.
 10. Xianxia words, natural speech, grim with warmth. Adult and dark content only by the rules.
+11. Cover the names: you must still know who is speaking.
+12. Common events are short; big scenes get room.
+13. Heaven, elders and breakthroughs inspire awe. No jokes at the peak.
