@@ -22,7 +22,7 @@
    "gender": "male",
    "name": "Long and loose",
    "weight": 3,
-   "painted": false
+   "painted": true
   },
   {
    "id": "high_tail",
@@ -30,7 +30,7 @@
    "gender": "male",
    "name": "High ponytail",
    "weight": 4,
-   "painted": false
+   "painted": true
   },
   {
    "id": "low_tail",
@@ -70,7 +70,7 @@
    "gender": "male",
    "name": "Wild and spiky",
    "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "short",
@@ -102,7 +102,7 @@
    "gender": "female",
    "name": "Half-up bun",
    "weight": 5,
-   "painted": false
+   "painted": true
   },
   {
    "id": "long_loose",
@@ -134,7 +134,7 @@
    "gender": "female",
    "name": "High ponytail",
    "weight": 4,
-   "painted": false
+   "painted": true
   },
   {
    "id": "high_bun",
@@ -174,7 +174,7 @@
    "gender": "female",
    "name": "Short and wavy",
    "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "twin_tails",
@@ -211,7 +211,7 @@
    "gender": "male",
    "name": "Sharp",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -224,7 +224,7 @@
    "gender": "male",
    "name": "Gentle",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -456,7 +456,7 @@
    "gender": "female",
    "name": "Gentle",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -521,7 +521,7 @@
    "gender": "female",
    "name": "Plain",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",

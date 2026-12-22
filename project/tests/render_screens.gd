@@ -9,7 +9,6 @@ extends SceneTree
 ## "SCROLL" lines (not findings) name the screens whose content needs a vertical scroll.
 ## Shots land in user:// as screen_<size>_t<text>_<name>.png. All six combinations run by default; one of them:
 ## SHOT_SIZE=1920x1080 TEXT=168 xvfb-run -a godot --rendering-driver opengl3 --fixed-fps 20 -s res://tests/render_screens.gd
-const FakeYouth := preload("res://tests/fake_youth.gd")
 var sub: SubViewport
 var tag := ""
 var bad := 0
@@ -375,28 +374,30 @@ func _map_screens() -> void:
 	await _shot("map_ambush", h)
 	await _drop(h)
 
-## DESIGN/25: the Look page, every group, both genders, with today's stand-in portrait and with youth faces.
+## DESIGN/25: the Look page, every group, both genders, and once as it is without any youth face.
 func _look_screens() -> void:
-	for faces in ["", "_faces"]:
-		if faces != "":
-			FakeYouth.on()
-		var h: Control = await _scene("res://scenes/create.tscn")
-		for g in ["male", "female"]:
-			h.look_rng.seed = 5
-			h.gender = "" if h.gender == g else h.gender
-			h._set_gender(g)
-			h._go(h.LOOK)
-			for tab in h.look_page.GROUPS:
-				h.look_page.show_group(tab)
-				h.look_page.locks["Clothes"].button_pressed = tab == "Clothes"
-				await _shot("look%s_%s_%s" % [faces, g, String(tab).to_lower()], h)
+	var h: Control = await _scene("res://scenes/create.tscn")
+	for g in ["male", "female"]:
+		h.look_rng.seed = 5
+		h.gender = "" if h.gender == g else h.gender
+		h._set_gender(g)
+		h._go(h.LOOK)
+		for tab in h.look_page.GROUPS:
+			h.look_page.show_group(tab)
+			h.look_page.locks["Clothes"].button_pressed = tab == "Clothes"
+			await _shot("look_%s_%s" % [g, String(tab).to_lower()], h)
 			_look_fits(h)
-			h.look_page.preset("heavy" if g == "male" else "strong")
-			await _shot("look%s_%s_preset" % [faces, g], h)
-		h._go(h.NAME)
-		await _shot("look%s_name" % faces, h)
-		await _drop(h)
-	FakeYouth.off()
+		h.look_page.preset("heavy" if g == "male" else "strong")
+		await _shot("look_%s_preset" % g, h)
+	h._go(h.NAME)
+	await _shot("look_name", h)
+	PersonLook.no_youth = true
+	h._go(h.LOOK)
+	h.look_page.show_group("Hair")
+	await _shot("look_standin", h)
+	_look_fits(h)
+	PersonLook.no_youth = false
+	await _drop(h)
 
 ## The page needs no scrolling.
 func _look_fits(h: Control) -> void:
