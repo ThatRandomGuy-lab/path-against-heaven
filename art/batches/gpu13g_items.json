@@ -1,0 +1,866 @@
+{
+ "batch": "gpu13g_items",
+ "buzz_cap": 0,
+ "jobs": [
+  {
+   "id": "IT-herb-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135000,
+   "mature": false,
+   "prompt": "game item icon, a single blue spirit grass with glowing tips, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135010,
+   "mature": false,
+   "prompt": "game item icon, a single red ginseng root with small leaves, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135020,
+   "mature": false,
+   "prompt": "game item icon, a single golden lotus flower, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135030,
+   "mature": false,
+   "prompt": "game item icon, a single purple snake-shaped vine, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135040,
+   "mature": false,
+   "prompt": "game item icon, a single white frost flower, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135050,
+   "mature": false,
+   "prompt": "game item icon, a single black ghost mushroom, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135060,
+   "mature": false,
+   "prompt": "game item icon, a single cluster of jade bamboo shoots, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135070,
+   "mature": false,
+   "prompt": "game item icon, a single fiery red fruit on a branch, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-08",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135080,
+   "mature": false,
+   "prompt": "game item icon, a single silver moon orchid, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-09",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135090,
+   "mature": false,
+   "prompt": "game item icon, a single green dragon-scale cactus, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-10",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135100,
+   "mature": false,
+   "prompt": "game item icon, a single blood-red lily, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-herb-11",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135110,
+   "mature": false,
+   "prompt": "game item icon, a single thousand-year lingzhi mushroom, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135120,
+   "mature": false,
+   "prompt": "game item icon, a single lump of blue spirit iron ore, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135130,
+   "mature": false,
+   "prompt": "game item icon, a single dark meteor iron chunk, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135140,
+   "mature": false,
+   "prompt": "game item icon, a single glowing red fire crystal, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135150,
+   "mature": false,
+   "prompt": "game item icon, a single clear ice crystal cluster, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135160,
+   "mature": false,
+   "prompt": "game item icon, a single golden sand in a small dish, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135170,
+   "mature": false,
+   "prompt": "game item icon, a single purple thunder stone, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135180,
+   "mature": false,
+   "prompt": "game item icon, a single green jade block, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135190,
+   "mature": false,
+   "prompt": "game item icon, a single black star-speckled stone, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-08",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135200,
+   "mature": false,
+   "prompt": "game item icon, a single white bone-like coral, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-ore-09",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135210,
+   "mature": false,
+   "prompt": "game item icon, a single copper ore chunk, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-beast-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135220,
+   "mature": false,
+   "prompt": "game item icon, a single large curved beast fang, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-beast-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135230,
+   "mature": false,
+   "prompt": "game item icon, a single bundle of silver wolf fur, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-beast-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135240,
+   "mature": false,
+   "prompt": "game item icon, a single glowing round beast core, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-beast-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135250,
+   "mature": false,
+   "prompt": "game item icon, a single blue serpent scales, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-beast-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135260,
+   "mature": false,
+   "prompt": "game item icon, a single eagle feather with golden edge, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-beast-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135270,
+   "mature": false,
+   "prompt": "game item icon, a single small jar of beast blood with a sealed lid, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-beast-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135280,
+   "mature": false,
+   "prompt": "game item icon, a single horned boar tusk, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-beast-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135290,
+   "mature": false,
+   "prompt": "game item icon, a single piece of thick brown beast hide, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-pill-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135300,
+   "mature": false,
+   "prompt": "game item icon, a single round golden pill on a small jade dish, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-pill-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135310,
+   "mature": false,
+   "prompt": "game item icon, a single round red pill on a small jade dish, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-pill-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135320,
+   "mature": false,
+   "prompt": "game item icon, a single round blue pill on a small jade dish, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-pill-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135330,
+   "mature": false,
+   "prompt": "game item icon, a single round black pill on a small jade dish, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-pill-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135340,
+   "mature": false,
+   "prompt": "game item icon, a single round green pill on a small jade dish, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-pill-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135350,
+   "mature": false,
+   "prompt": "game item icon, a single white jade pill bottle with a red stopper, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-pill-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135360,
+   "mature": false,
+   "prompt": "game item icon, a single small gourd pill bottle, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-pill-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135370,
+   "mature": false,
+   "prompt": "game item icon, a single set of three pearl-like pills in an open box, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135380,
+   "mature": false,
+   "prompt": "game item icon, a single bronze pill furnace with three legs, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135390,
+   "mature": false,
+   "prompt": "game item icon, a single yellow paper talisman with a red swirl pattern, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135400,
+   "mature": false,
+   "prompt": "game item icon, a single blue paper talisman with a silver swirl pattern, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135410,
+   "mature": false,
+   "prompt": "game item icon, a single round bronze formation disc, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135420,
+   "mature": false,
+   "prompt": "game item icon, a single set of small formation flags, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135430,
+   "mature": false,
+   "prompt": "game item icon, a single jade slip with golden pattern, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135440,
+   "mature": false,
+   "prompt": "game item icon, a single old bound martial manual, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135450,
+   "mature": false,
+   "prompt": "game item icon, a single rolled scroll with a red ribbon, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-08",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135460,
+   "mature": false,
+   "prompt": "game item icon, a single wooden sect token with a tassel, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-09",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135470,
+   "mature": false,
+   "prompt": "game item icon, a single black iron token with a red tassel, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-10",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135480,
+   "mature": false,
+   "prompt": "game item icon, a single jade token with a white tassel, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-11",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135490,
+   "mature": false,
+   "prompt": "game item icon, a single storage ring with a blue stone, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-12",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135500,
+   "mature": false,
+   "prompt": "game item icon, a single embroidered storage pouch, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-13",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135510,
+   "mature": false,
+   "prompt": "game item icon, a single smith's hammer, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-14",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135520,
+   "mature": false,
+   "prompt": "game item icon, a single stone mortar and pestle, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-tool-15",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135530,
+   "mature": false,
+   "prompt": "game item icon, a single brush and ink stone, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135540,
+   "mature": false,
+   "prompt": "game item icon, a single jade hairpin, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135550,
+   "mature": false,
+   "prompt": "game item icon, a single silver bracelet with a pearl, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135560,
+   "mature": false,
+   "prompt": "game item icon, a single painted folding fan, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135570,
+   "mature": false,
+   "prompt": "game item icon, a single embroidered handkerchief, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135580,
+   "mature": false,
+   "prompt": "game item icon, a single small carved wooden bird, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135590,
+   "mature": false,
+   "prompt": "game item icon, a single wine jar with a red cloth lid, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135600,
+   "mature": false,
+   "prompt": "game item icon, a single box of tea leaves, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135610,
+   "mature": false,
+   "prompt": "game item icon, a single bamboo flute, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-08",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135620,
+   "mature": false,
+   "prompt": "game item icon, a single sugar-coated hawthorn on a stick, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-09",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135630,
+   "mature": false,
+   "prompt": "game item icon, a single scented sachet with a tassel, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-10",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135640,
+   "mature": false,
+   "prompt": "game item icon, a single guqin on a stand, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-gift-11",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135650,
+   "mature": false,
+   "prompt": "game item icon, a single bouquet of plum blossom twigs, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-food-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135660,
+   "mature": false,
+   "prompt": "game item icon, a single steaming bowl of noodles, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-food-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135670,
+   "mature": false,
+   "prompt": "game item icon, a single plate of steamed buns, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-food-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135680,
+   "mature": false,
+   "prompt": "game item icon, a single roasted fish on a plate, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-food-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135690,
+   "mature": false,
+   "prompt": "game item icon, a single clay pot of soup, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-food-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135700,
+   "mature": false,
+   "prompt": "game item icon, a single basket of peaches, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-food-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135710,
+   "mature": false,
+   "prompt": "game item icon, a single rice in a wooden bowl, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-food-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135720,
+   "mature": false,
+   "prompt": "game item icon, a single roasted spirit beast leg on a plate, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-food-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135730,
+   "mature": false,
+   "prompt": "game item icon, a single plate of moon cakes, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135740,
+   "mature": false,
+   "prompt": "game item icon, a single straight jian sword with a blue tassel, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135750,
+   "mature": false,
+   "prompt": "game item icon, a single broad curved dao sabre, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135760,
+   "mature": false,
+   "prompt": "game item icon, a single long spear with a red tassel, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135770,
+   "mature": false,
+   "prompt": "game item icon, a single pair of iron fans, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135780,
+   "mature": false,
+   "prompt": "game item icon, a single wooden bow with golden tips, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135790,
+   "mature": false,
+   "prompt": "game item icon, a single black iron staff, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135800,
+   "mature": false,
+   "prompt": "game item icon, a single pair of short daggers, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135810,
+   "mature": false,
+   "prompt": "game item icon, a single spirit whip with a jade handle, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-08",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135820,
+   "mature": false,
+   "prompt": "game item icon, a single war hammer with a stone head, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-09",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135830,
+   "mature": false,
+   "prompt": "game item icon, a single chain sickle, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-10",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135840,
+   "mature": false,
+   "prompt": "game item icon, a single glowing ice sword, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  },
+  {
+   "id": "IT-weapon-11",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 135850,
+   "mature": false,
+   "prompt": "game item icon, a single dark blood-red sabre, centered, isolated on a plain white background, soft painterly shading, no text",
+   "neg_extra": ", multiple items, pattern, scenery, background scene, table, hand, person, text, frame, cropped, face, creature"
+  }
+ ]
+}

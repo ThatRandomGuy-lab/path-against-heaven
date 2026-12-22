@@ -1,0 +1,166 @@
+{
+ "batch": "gpu13h_grounds",
+ "buzz_cap": 0,
+ "jobs": [
+  {
+   "id": "GR-00",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136000,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, short green grass with small flowers, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-01",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136010,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, packed brown dirt with small stones, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-02",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136020,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, grey flagstone paving, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-03",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136030,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, white marble tiles with thin gold lines, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-04",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136040,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, black stone tiles with thin red cracks, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-05",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136050,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, fresh snow with faint drifts, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-06",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136060,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, blue ice with thin cracks, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-07",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136070,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, golden desert sand ripples, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-08",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136080,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, wet dark marsh mud with moss, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-09",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136090,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, red clay earth, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-10",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136100,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, volcanic ash with glowing cracks, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-11",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136110,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, old wooden floor planks, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-12",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136120,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, fallen autumn leaves on earth, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-13",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136130,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, shallow clear water over pebbles, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-14",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136140,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, mossy forest floor with roots, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  },
+  {
+   "id": "GR-15",
+   "size": "square",
+   "env": true,
+   "quantity": 4,
+   "seed": 136150,
+   "mature": false,
+   "prompt": "seamless game ground texture, straight top-down view, polished jade floor tiles, even lighting, no objects",
+   "neg_extra": ", horizon, perspective, objects, buildings, text, frame, footprints"
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "batch": "gpu13d_lands",
+ "buzz_cap": 0,
+ "jobs": [
+  {
+   "id": "LD-qingxu_mountain",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133000,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, blue-roofed sect halls climbing a snowy mountain, long stone stairs, pine trees, clouds below, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-xuanji_mountain",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133020,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, jade-green sect palaces on floating rocks linked by stone bridges, golden formation rings in the sky, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-xuesha_mountain",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133040,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, black and red cult fortress on a jagged red mountain, chains between towers, red moon, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-wanbao_city",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133060,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, huge rich trading city with golden roofs, canals, tall treasure tower, many flying ships, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-cloudmist_town",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133080,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, small town of wooden houses on stilts in thick white mist, rope bridges, bamboo forest, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-puppet_village",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133100,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, strange quiet village with hanging wooden charms, red threads between houses, grey light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-hunters_camp",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133120,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, hunters' camp at a forest edge, leather tents, palisade, drying hides, smoke, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-qinghe_city",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133140,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, ancient river city with grey walls, drum tower, canals with bridges, morning mist, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-willow_ferry",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133160,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, small fishing village with willows and a wooden pier on a wide calm river, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-wanyao_forest",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133180,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, ancient dark forest with giant twisted trees, glowing mushrooms, mist, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-snow_waste",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133200,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, endless snow plain with blue ice spikes, northern lights, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-desert",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133220,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, golden desert with half-buried stone ruins, distant sandstorm, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-steppe",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133240,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, wide windy grass steppe with felt tents and banner poles without writing, far mountains, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-coast",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133260,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, rocky sea coast with a harbour town, junk ships, stormy green waves, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-islands",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133280,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, cluster of misty sea islands with a lighthouse pagoda, turquoise water, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-volcano",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133300,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, black volcanic land with rivers of lava, dead trees, ash in the air, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-marsh",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133320,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, poison marsh with green mist, dead trees, wooden walkway, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-spirit_lake",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133340,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, clear spirit lake with floating lotus, small islands with pavilions, soft light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-bamboo",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133360,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, tall bamboo forest with a stone path and shafts of green light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-canyon",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133380,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, deep red canyon with hanging bridges and cave dwellings in the walls, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-ancient_battlefield",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133400,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, ancient battlefield with giant broken swords stuck in the earth, grey sky, crows' feathers, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels, gore, corpse, skeleton"
+  },
+  {
+   "id": "LD-sword_tomb",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133420,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, valley full of thousands of old swords stuck in the ground, cold mist, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-cloud_sea",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133440,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, sea of clouds with floating mountain peaks, waterfalls falling into the sky, cranes far away, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-underworld_gate",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133460,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, giant dark stone gate in a cavern, blue ghost fire, river of mist, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-spirit_mine",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133480,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, open spirit stone mine with glowing blue crystals, wooden scaffolds, carts, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-farm_fields",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133500,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, terraced rice fields around a small farming village, sunny morning, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-crossroads",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133520,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, mountain crossroads with a small roadside shrine and a stone milestone without writing, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-rope_bridge",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133540,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, long rope bridge over a deep misty gorge, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-river_gorge",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133560,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, river gorge with tall limestone cliffs, small fishing raft, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "LD-autumn_forest",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 133580,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, autumn maple forest with a stream and fallen leaves, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  }
+ ]
+}

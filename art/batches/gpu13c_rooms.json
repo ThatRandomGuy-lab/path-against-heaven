@@ -1,0 +1,326 @@
+{
+ "batch": "gpu13c_rooms",
+ "buzz_cap": 0,
+ "jobs": [
+  {
+   "id": "RM-shop_general",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132000,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a general store, shelves with jars, ropes, baskets and cloth, long wooden counter, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-shop_apothecary",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132020,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside an apothecary, wall of small herb drawers, scales, dried herbs hanging, counter, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-shop_weapons",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132040,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a weapon shop, racks with swords and spears, anvil in the corner, warm forge light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-shop_armour",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132060,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a tailor and armour shop, robes on wooden stands, bolts of silk, large mirror, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-shop_talismans",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132080,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a talisman shop, yellow blank paper talismans on strings, ink stones, candles, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-shop_books",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132100,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside an old book shop, tall shelves with scrolls and bound books, ladder, dusty light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-shop_pills",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132120,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a pill pavilion, jade bottles on lacquered shelves, small pill furnace, elegant counter, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-shop_beasts",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132140,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a spirit beast shop, empty wooden pens and cages, straw, feed sacks, skylight, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-shop_antiques",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132160,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside an antique and treasure shop, bronze mirrors, vases, locked glass cases, golden light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-black_market",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132180,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, hidden cellar market, covered stalls, green lamps, curtains, crates, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-pawnshop",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132200,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a pawnshop with a high counter and iron bars, scales, ledgers, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-tavern",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132220,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a two-storey tavern, wooden tables, wine jars, lanterns, stairs, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-teahouse",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132240,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a quiet tea house, low tables, bamboo blinds, river view, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-inn_room",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132260,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, simple clean inn room, bed with blue curtains, wash basin, window to a street at evening, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-clinic",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132280,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a healer's clinic, treatment bed, herb jars, acupuncture chart without text, clean light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-auction",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132300,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a large auction house, raised stage, balconies with curtains, chandeliers of lanterns, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-bounty_hall",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132320,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a bounty hall, large notice board with blank papers, weapon racks, long desk, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-mission_hall",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132340,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a sect mission hall, wall of blank wooden tablets, high desk, blue banners without writing, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-scripture_hall",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132360,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a sect scripture pavilion, round shelves with jade slips, floating soft lights, spiral stairs, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-alchemy_room",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132380,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, alchemy room with a great bronze pill furnace, fire channels in the floor, shelves with herbs, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-forge",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132400,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, artifact forge with a dragon-shaped furnace, anvils, hanging tools, glowing metal, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-magistrate",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132420,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a magistrate's office, raised desk, drums, wooden railings, painted screen of the sea and sun, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-dock_warehouse",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132440,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a river dock warehouse, crates, sacks, nets, open gate to the water, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-home_poor",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132460,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a poor village house, clay stove, straw mats, one small table, light through cracks, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-home_middle",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132480,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a comfortable town house, wooden furniture, painted screen, tea set, garden door, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-home_rich",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132500,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a rich clan hall, carved chairs in two rows, ancestral altar, silk carpets, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-bathhouse",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132520,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside an empty hot spring bath house, steaming stone pool, bamboo screens, lanterns, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-music_house",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132540,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside an elegant music house, small stage with a guqin on a stand, silk curtains, evening light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-gambling",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132560,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a gambling den, round tables with dice and tiles, smoke, red lamps, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-prison",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132580,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, stone prison corridor with empty cells, iron bars, torches, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-temple",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132600,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a small earth god temple, incense, offering table, faded wall paintings, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "RM-training_yard",
+   "size": "landscape",
+   "quantity": 4,
+   "seed": 132620,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, sect training yard with wooden practice dummies, weapon racks, stone floor, mountains behind, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  }
+ ]
+}

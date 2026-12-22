@@ -1,0 +1,206 @@
+{
+ "batch": "gpu14f_beasts",
+ "buzz_cap": 0,
+ "jobs": [
+  {
+   "id": "BEAST-00",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149000,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, huge iron-bristled boar with long tusks, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-01",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149010,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, white spirit wolf with blue flame markings, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-02",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149020,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, black wolf with golden lightning stripes, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-03",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149030,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, giant grey ape with stone armour on its arms, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-04",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149040,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, green horned serpent, coiled, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-05",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149050,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, red-crowned giant crane, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-06",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149060,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, black tiger with violet eyes, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-07",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149070,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, nine-tailed white fox, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-08",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149080,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, stone turtle with a mossy shell, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-09",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149090,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, fire lion with a burning mane, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-10",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149100,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, ice bear with crystal spikes, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-11",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149110,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, three-eyed raven, wings open, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-12",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149120,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, golden carp dragon, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-13",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149130,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, giant centipede with a red shell, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-14",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149140,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, moon rabbit with silver horns, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-15",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149150,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, young azure dragon, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-16",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149160,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, thunder hawk, wings open, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-17",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149170,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, marsh toad with glowing warts, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-18",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149180,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, ghost deer with antlers of light, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  },
+  {
+   "id": "BEAST-19",
+   "size": "square",
+   "quantity": 4,
+   "seed": 149190,
+   "recipe": "manhua",
+   "mature": false,
+   "prompt": "no humans, single creature, full body, side view, ancient tree spirit with a wooden face, spirit beast, powerful pose, game enemy art, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "neg_extra": ", people, 1girl, 1boy, rider, saddle, scenery, cropped, multiple creatures, text, gore"
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "batch": "gpu13b_story_scenes",
+ "buzz_cap": 0,
+ "jobs": [
+  {
+   "id": "ST-liu_gatehouse",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131000,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, small gatehouse room at a mountain sect gate, wooden bench, wine gourds on a shelf, brazier, snow outside the window, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-liu_gate_night",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131020,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, mountain sect gate at night with stone steps and one hanging lantern, falling snow, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-suwan_laundry",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131040,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, sunny washing yard of a sect, white sheets on lines, wooden tubs, a well, mountains behind, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-suwan_herbs",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131060,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, terraced herb garden on a mountain slope, bamboo fences, baskets, morning sun, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-zhou_courtyard",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131080,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, rich private courtyard of a proud young master, carved doors, potted pines, polished stone floor, gold details, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-fang_lawhall",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131100,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, stern law hall with a raised judge's seat, black pillars, bronze scales, cold light from high windows, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-fang_study",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131120,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, elder's dark study with bamboo behind the window, desk with ledgers, incense burner, locked cabinet, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-shen_study",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131140,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, bright scholar's study full of jade slips and star charts, round window, green curtains, formation disc on a table, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-shen_formation",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131160,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, stone terrace with a glowing golden formation circle on the floor, jade pillars, evening sky, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-bai_lake",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131180,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, frozen lake with a small white pavilion, snow-covered pines, pale moon, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-bai_swordhall",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131200,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, quiet white training hall with sword racks, paper windows, winter light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-xiao_terrace",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131220,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, golden sword terrace high over the clouds, stone railing with carved dragons, sunrise, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-qin_cave",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131240,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, patriarch's vast cave hall, golden crane reliefs, still pool, a single stone seat in a beam of light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-mei_sewing",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131260,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, cosy sewing room of an old seamstress, spools of thread, cloth bolts, small dolls on shelves, oil lamp, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-chiyao_theatre",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131280,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, small puppet theatre with a dark red curtain, stage lamps, puppets hanging on strings, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-xuelang_pit",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131300,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, sunken fighting pit with red sand and iron rails, torches, black stone seats around it, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels, gore, corpse, blood"
+  },
+  {
+   "id": "ST-kurong_throne",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131320,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, black throne room with a throne of thorny dead branches, red light through narrow windows, long steps, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels, gore, corpse"
+  },
+  {
+   "id": "ST-youth_room",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131340,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, simple small sect dormitory room, narrow wooden bed, folded blanket, candle, tiny window with mountains, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-outer_room",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131360,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, tidy sect room with a meditation mat, sword stand, low table with tea, paper screen, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-inner_courtyard",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131380,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, peaceful private courtyard house of an inner disciple, plum tree, small pond, stone lantern, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-cave_plain",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131400,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, simple cultivation cave with a stone bed, meditation mat, small spring, soft lamp light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-cave_rich",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131420,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, beautiful cultivation cave with glowing spirit crystals, jade bed, waterfall curtain, blue light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-tribulation",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131440,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, bare mountain top under black storm clouds with violet lightning, cracked ground, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-wedding_hall",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131460,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, festive hall decorated with red silk and candles, two empty wooden chairs, flower petals on the floor, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-grave_family",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131480,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, small family grave on a green hill with incense and fruit, wide river valley, calm evening, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  },
+  {
+   "id": "ST-nursery",
+   "size": "portrait",
+   "quantity": 4,
+   "seed": 131500,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, warm family room of a cultivator home, wooden cradle, toys, sunlight through paper windows, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, person, 1girl, 1boy, crowd, silhouette, statue of a person, face, animal, torii, japanese, text, letters, sign text, frame, border, modern, car, multiple views, comic, panels"
+  }
+ ]
+}

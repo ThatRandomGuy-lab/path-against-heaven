@@ -4,6 +4,7 @@
   python3 tools/gpu_gen.py pack BATCH... [-o bundle.zip]   # in the repo: zip what the GPU machine needs
   python3 tools/gpu_gen.py dry  BATCH...                   # list the images that would be made
   python3 tools/gpu_gen.py run  BATCH... [--takes N] [--ids ID,ID] [--sampler NAME]
+  PAH_PORT=8189 python3 tools/gpu_gen.py run BATCH...      # a second run beside the first
 
 `run` is the only command for the GPU machine. It installs ComfyUI, downloads the checkpoints, makes
 the images into art/raw/gpu/<batch>/ and zips them as gpu_results.zip. Run it again to resume.
@@ -21,7 +22,8 @@ import civitai_gen  # same prompts and tag blocks as the Civitai runs
 
 COMFY = os.path.join(ROOT, ".comfyui")
 COMFY_TAG = "v0.49.0"
-URL = "http://127.0.0.1:8188"
+PORT = os.environ.get("PAH_PORT", "8188")   # another port runs a second ComfyUI beside the first
+URL = "http://127.0.0.1:" + PORT
 OUT = os.path.join(ROOT, "art", "raw", "gpu")
 # Civitai model versions whose download needs no API key, with the sampler for each.
 MODELS = {
@@ -56,12 +58,14 @@ def load_jobs(batches, only=None):
                 jobs.append({"batch": batch, "id": jid, "prompt": prompt, "neg": neg, "width": w, "height": h,
                              "steps": recipe["steps"], "cfg": recipe["cfgScale"], "version": version,
                              "seed": int(seed), "quantity": int(j.get("quantity", 1)),
-                             "init": j.get("init_image"), "strength": float(j.get("strength", 0.55))})
+                             "init": j.get("init_image"), "strength": float(j.get("strength", 0.55)),
+                             "mask": j.get("mask") if j.get("init_image") else None})
     return jobs, skipped
 
 
-def workflow(job, seed, sampler=None, init_name=None):
-    """The ComfyUI graph for one image. With init_name it paints over that picture."""
+def workflow(job, seed, sampler=None, init_name=None, mask_name=None):
+    """The ComfyUI graph for one image. With init_name it paints over that picture; with mask_name only where the
+    mask is white, and everything else stays exactly as it was."""
     name, scheduler = MODELS[job["version"]]
     g = {
         "ckpt": ("CheckpointLoaderSimple", {"ckpt_name": "civitai_%s.safetensors" % job["version"]}),
@@ -79,6 +83,13 @@ def workflow(job, seed, sampler=None, init_name=None):
         g["scale"] = ("ImageScale", {"image": ["load", 0], "upscale_method": "lanczos", "width": job["width"],
                                      "height": job["height"], "crop": "disabled"})
         g["latent"] = ("VAEEncode", {"pixels": ["scale", 0], "vae": ["ckpt", 2]})
+        if mask_name:
+            g["mask"] = ("LoadImageMask", {"image": mask_name, "channel": "red"})
+            g["masked"] = ("SetLatentNoiseMask", {"samples": ["latent", 0], "mask": ["mask", 0]})
+            g["sample"][1]["latent_image"] = ["masked", 0]
+            g["paste"] = ("ImageCompositeMasked", {"destination": ["scale", 0], "source": ["decode", 0], "x": 0, "y": 0,
+                                                   "resize_source": False, "mask": ["mask", 0]})
+            g["save"][1]["images"] = ["paste", 0]
     else:
         g["latent"] = ("EmptyLatentImage", {"width": job["width"], "height": job["height"], "batch_size": 1})
     return {k: {"class_type": c, "inputs": i} for k, (c, i) in g.items()}
@@ -142,8 +153,8 @@ def start_server(extra=()):
         return
     except (OSError, RuntimeError):
         pass
-    log = os.path.join(ROOT, "comfyui.log")
-    proc = subprocess.Popen([sys.executable, "main.py", "--listen", "127.0.0.1", "--port", "8188",
+    log = os.path.join(ROOT, "comfyui.log" if PORT == "8188" else "comfyui_%s.log" % PORT)
+    proc = subprocess.Popen([sys.executable, "main.py", "--listen", "127.0.0.1", "--port", PORT,
                              "--disable-auto-launch", *extra],
                             cwd=COMFY, stdout=open(log, "w"), stderr=subprocess.STDOUT)
     atexit.register(proc.terminate)
@@ -190,8 +201,9 @@ def save_jpg(png, path):
 def run(jobs, takes, sampler):
     todo, missing = [], set()
     for job in jobs:
-        if job["init"] and not os.path.exists(os.path.join(ROOT, job["init"])):
-            missing.add(job["init"])
+        lost = [f for f in (job["init"], job["mask"]) if f and not os.path.exists(os.path.join(ROOT, f))]
+        if lost:
+            missing.update(lost)
             continue
         for t in range(job["quantity"] * takes):
             path = os.path.join(OUT, job["batch"], "%s_%d.jpg" % (job["id"], t))
@@ -208,13 +220,16 @@ def run(jobs, takes, sampler):
     os.makedirs(in_dir, exist_ok=True)
     failed, in_a_row, start = 0, 0, time.time()
     for n, (job, t, path) in enumerate(todo, 1):
-        init_name = None
+        init_name = mask_name = None
         if job["init"]:
             init_name = "%s_%s%s" % (job["batch"], job["id"], os.path.splitext(job["init"])[1])
             shutil.copy(os.path.join(ROOT, job["init"]), os.path.join(in_dir, init_name))
+            if job["mask"]:
+                mask_name = os.path.basename(job["mask"])
+                shutil.copy(os.path.join(ROOT, job["mask"]), os.path.join(in_dir, mask_name))
         os.makedirs(os.path.dirname(path), exist_ok=True)
         try:
-            save_jpg(make(workflow(job, job["seed"] + t, sampler, init_name)), path)
+            save_jpg(make(workflow(job, job["seed"] + t, sampler, init_name, mask_name)), path)
         except RuntimeError as e:
             failed, in_a_row = failed + 1, in_a_row + 1
             print("%d/%d %s take %d FAILED: %s" % (n, len(todo), job["id"], t, e), flush=True)
@@ -235,7 +250,7 @@ def run(jobs, takes, sampler):
 def zip_results():
     if not os.path.isdir(OUT):
         return
-    target = os.path.join(ROOT, "gpu_results.zip")
+    target = os.path.join(ROOT, "gpu_results.zip" if PORT == "8188" else "gpu_results_%s.zip" % PORT)
     with zipfile.ZipFile(target, "w") as z:
         for d, _, files in os.walk(OUT):
             for f in sorted(files):
@@ -251,7 +266,7 @@ def pack(batches, target):
         files.append("art/manifest.json")
     files += ["art/batches/%s.json" % b for b in batches]
     missing = []
-    for i in sorted({j["init"] for j in jobs if j["init"]}):
+    for i in sorted({j[k] for j in jobs for k in ("init", "mask") if j[k]}):
         (files if os.path.exists(os.path.join(ROOT, i)) else missing).append(i)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
