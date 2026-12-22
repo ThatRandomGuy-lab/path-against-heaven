@@ -35,6 +35,8 @@
 
 - 2026-12-22: "build Willow Ferry this way" (you): five buildings, menus with the owner's portrait, ten villagers. *Filled in by me:* the clinic's fee stays below the price of a healing pill; villagers grow old and are followed by others; the old page stays behind "Cultivate & tasks".
 
+- 2026-12-22: **L2 started** (you): the executor builds the main tasks, the orchestrator paints, polishes and reviews. First task: character creation with parts and sliders (`DESIGN/25`). Your look changes only through events. Old saves start fresh. Not taken over: waist, hips and bust sliders before 18 (hard rule); muscle opens instead. Art approved: 16 Buzz youth faces, 48 fight figures, up to 60 faces and hair, up to 12 ground for Qinghe City.
+
 ## L1 status (test region)
 | Task | Status |
 |---|---|
