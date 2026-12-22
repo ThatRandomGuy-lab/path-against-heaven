@@ -1,0 +1,51 @@
+{
+ "batch": "batch7c_rerolls",
+ "buzz_cap": 32,
+ "jobs": [
+  {
+   "id": "EV3b-garden_ape",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 97400,
+   "prompt": "a huge grey stone-armed spirit ape, gorilla-like beast with rocky arms, a broken iron chain on its wrist, leaping over a white jade balustrade on a chinese mountain sect terrace, lotus pond below, small disciples in blue robes scattering in the background, action scene, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli, human focus, 1boy, 1girl, solo human"
+  },
+  {
+   "id": "EV3b-mission_escort",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 97401,
+   "prompt": "a caravan of three wooden ox carts loaded with crates on a forest road at dusk, a young cultivator in plain grey robes with a drawn sword standing in front of the carts, several masked bandits with sabres charging out of the trees, dynamic action scene, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli, railway, train tracks, antlers"
+  },
+  {
+   "id": "EV3b-exam_xuesha",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97402,
+   "prompt": "a deep muddy pit in a red swamp below a dark chinese fortress gate with red banners, a long wooden ladder going down into the pit, glowing wolf eyes in the darkness at the bottom, a disciple in red robes standing on the rim holding a basket, red fog, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli, torii, japanese shrine, shimenawa, japanese architecture, samurai"
+  },
+  {
+   "id": "EV3b-raid_village",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97403,
+   "prompt": "a chinese riverside village burning at dusk, thick smoke rising from thatched roofs, raiders in blood-red robes dragging ropes through the village square, a sect disciple in white with a sword and adult villagers with fishing spears standing their ground, chaos, action scene, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli, empty street, calm"
+  },
+  {
+   "id": "EV3b-realm_shrine",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97404,
+   "prompt": "a ruined ancient chinese taoist temple deep in a misty forest, curved chinese roof with broken tiles, red lacquered pillars faded and cracked, a large bronze incense cauldron tipped over, mossy stone steps, golden light glowing behind the temple doors, two huge wild boars wallowing in a stone pool in the courtyard, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli, torii, japanese shrine, shimenawa, japanese architecture, samurai"
+  }
+ ]
+}

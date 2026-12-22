@@ -37,7 +37,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_pickpocket",
+   "cg": "ev_red_silk",
    "adult": false,
    "dark": false,
    "kind": "bounty"
@@ -51,7 +51,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_bone_digger",
+   "cg": "ev_hu",
    "adult": false,
    "dark": false,
    "kind": "bounty"
@@ -93,7 +93,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_elder_test",
+   "cg": "ev_exam_qingxu",
    "adult": false,
    "dark": false,
    "kind": "mission"
@@ -107,7 +107,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_hermit_chess",
+   "cg": "ev_exam_xuanji",
    "adult": false,
    "dark": false,
    "kind": "mission"
@@ -121,7 +121,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_sacrifice",
+   "cg": "ev_exam_xuesha",
    "adult": false,
    "dark": false,
    "kind": "mission"
@@ -135,7 +135,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_ambush_bandits",
+   "cg": "ev_mission_escort",
    "adult": false,
    "dark": false,
    "kind": "mission"
@@ -149,7 +149,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_elder_test",
+   "cg": "ev_outer_exam",
    "adult": false,
    "dark": false,
    "kind": "mission"
@@ -219,7 +219,7 @@
    "cond": "raid_village()",
    "once": false,
    "cooldown": 20,
-   "cg": "ev_tide_ferry",
+   "cg": "ev_raid_village",
    "adult": false,
    "dark": false,
    "kind": "world"
@@ -233,7 +233,7 @@
    "cond": "raid and sect != \"Xuesha Sect\"",
    "once": false,
    "cooldown": 30,
-   "cg": "ev_ambush_bandits",
+   "cg": "ev_raid_road",
    "adult": false,
    "dark": false,
    "kind": "world"
@@ -247,7 +247,7 @@
    "cond": "raid",
    "once": false,
    "cooldown": 60,
-   "cg": "ev_puppet_offer",
+   "cg": "ev_raid_cages",
    "adult": false,
    "dark": false,
    "kind": "dark"
@@ -261,7 +261,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_sect_summons",
+   "cg": "ev_realm_shrine",
    "adult": false,
    "dark": false,
    "kind": "realm"
@@ -275,7 +275,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_hermit_chess",
+   "cg": "ev_realm_abode",
    "adult": false,
    "dark": false,
    "kind": "realm"
@@ -289,7 +289,7 @@
    "cond": "",
    "once": false,
    "cooldown": 0,
-   "cg": "ev_sacrifice",
+   "cg": "ev_realm_altar",
    "adult": false,
    "dark": false,
    "kind": "realm"
@@ -303,7 +303,7 @@
    "cond": "sect == \"Qingxu Sect\" and rank == \"servant\"",
    "once": true,
    "cooldown": 0,
-   "cg": "ev_elder_test",
+   "cg": "ev_qingxu_ledger",
    "adult": false,
    "dark": false,
    "kind": "story"
@@ -317,7 +317,7 @@
    "cond": "sect == \"Xuanji Sect\"",
    "once": false,
    "cooldown": 540,
-   "cg": "ev_open_beast",
+   "cg": "ev_garden_ape",
    "adult": false,
    "dark": false,
    "kind": "story"
@@ -331,7 +331,7 @@
    "cond": "sect == \"Xuesha Sect\"",
    "once": false,
    "cooldown": 360,
-   "cg": "ev_sacrifice",
+   "cg": "ev_blood_tithe",
    "adult": false,
    "dark": false,
    "kind": "dark"
@@ -345,7 +345,7 @@
    "cond": "start == \"wanderer\"",
    "once": true,
    "cooldown": 0,
-   "cg": "ev_black_seed",
+   "cg": "ev_old_grave",
    "adult": false,
    "dark": false,
    "kind": "fortune"
@@ -359,7 +359,7 @@
    "cond": "",
    "once": false,
    "cooldown": 360,
-   "cg": "ev_pickpocket",
+   "cg": "ev_auction",
    "adult": false,
    "dark": false,
    "kind": "place"

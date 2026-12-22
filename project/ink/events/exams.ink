@@ -6,7 +6,7 @@
 # title: The Qingxu Entrance Examination
 # trigger: mission
 # location: qingxu_sect
-# cg: ev_elder_test
+# cg: ev_exam_qingxu
 # kind: mission
 Three hundred young hopefuls stand in the white-stone square below the Qingxu gate, and an elder in grey walks down the lines with a root-reading crystal, touching each palm in turn.
 When the crystal touches yours it {root_tier <= 1: blazes so bright that the elder steps back and the whole square goes quiet|{root_tier <= 2: glows a clean, strong colour, and the elder nods|{root_tier <= 3: glows, a little muddy|flickers, five dim colours chasing each other}}}.
@@ -36,7 +36,7 @@ Those who are marked are sent to the sparring ground, where outer disciples wait
 # title: The Xuanji Entrance Examination
 # trigger: mission
 # location: xuanji_sect
-# cg: ev_hermit_chess
+# cg: ev_exam_xuanji
 # kind: mission
 The Xuanji Sect does not care how hard you hit. Behind the jade gate is a courtyard of nine stone pillars, each carved with a different turning of the same formation, and a stick of incense burning in front of each.
 "Find the one pillar that does not belong," says the examiner, a young woman with ink on her fingers. "Before the incense burns out."
@@ -72,7 +72,7 @@ The Xuanji Sect does not care how hard you hit. Behind the jade gate is a courty
 # title: The Xuesha Entrance Examination
 # trigger: mission
 # location: xuesha_sect
-# cg: ev_sacrifice
+# cg: ev_exam_xuesha
 # kind: mission
 The Xuesha Sect's examination has no lines and no crystals. There is a pit in the red mud below the gate, and a ladder, and an inner disciple who takes every pill and healing salve you carry and drops them in a basket.
 "You get them back if you climb out," he says. "Go down."

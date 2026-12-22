@@ -1,0 +1,168 @@
+{
+ "batch": "batch7a_events",
+ "buzz_cap": 80,
+ "jobs": [
+  {
+   "id": "EV3-realm_shrine",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97100,
+   "prompt": "an overgrown ancient taoist shrine in a misty forest, mossy stone steps leading up to a crumbling hall, toppled bronze incense burners, faint golden light leaking from behind the hall doors, two huge iron-bristled boars wallowing in an old offering pool, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-realm_abode",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97101,
+   "prompt": "the carved stone door of an ancient immortal's cave abode half buried by a rockslide in a mountain ravine, cloud patterns carved on the door, a faint glowing seal formation on it, giant stone-armed apes resting on the rubble, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-realm_altar",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97102,
+   "prompt": "a blood-red mist over a dark marsh, a stair of red stone descending to a huge black altar with glowing red runes, three hooded cultists in red robes sharpening knives on a gravestone in the foreground, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-mission_escort",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97103,
+   "prompt": "a sect caravan of wooden carts on a forest road at dusk, a young cultivator in plain robes with a drawn sword guarding the carts, masked raiders charging out of the trees, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-outer_exam",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97104,
+   "prompt": "1boy, adult man, senior sect disciple in white and blue robes holding a sword in a dueling stance on a stone training ground of a mountain sect, a stern steward with a ledger watching from the steps, morning mist, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-red_silk",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97105,
+   "prompt": "1girl, solo, adult woman, late twenties, elegant female thief in a travel-stained dark robe with a long red silk sash, sitting in a teahouse yard raising a teacup, sly smile, a strip of red silk tied to a signpost behind her, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-hu",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97106,
+   "prompt": "1boy, solo, adult man, short cheerful middle-aged bone digger in a grey hood, round smiling face, holding a small carved jade box, behind a busy night market stall, lanterns, sinister green glow from the box, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-raid_village",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97107,
+   "prompt": "a riverside chinese village under attack at dusk, smoke rising from thatched roofs, cultivators in blood-red robes with ropes walking through the square, a lone sect disciple and villagers with fishing spears holding the square, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-raid_road",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97108,
+   "prompt": "a narrow pine-forest road, three cultivators in blood-red robes blocking the way, one holding a glowing net, a wooden cart with an iron cage behind them, adults inside the cage, tense atmosphere, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-raid_cages",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97109,
+   "prompt": "a grim village square at dusk crowded with wooden cages holding adult captives, a flesh broker in an oiled leather apron holding a price board, red paper lanterns, eerie puppets watching from doorways, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-exam_qingxu",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97110,
+   "prompt": "hundreds of young adult hopefuls standing in lines in a white stone square below a grand mountain sect gate, an old elder in grey robes holding a glowing root-reading crystal to a young man's palm, the crystal blazing with light, clouds, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-exam_xuanji",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97111,
+   "prompt": "a courtyard of nine carved stone pillars engraved with formation patterns, incense sticks burning before each pillar, a young woman examiner with ink-stained fingers watching, jade sect halls on misty peaks behind, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-exam_xuesha",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97112,
+   "prompt": "a deep pit in red mud below a dark sect gate in a blood marsh, a wooden ladder, glowing eyes of wolves in the dark at the bottom of the pit, an inner disciple in red robes looking down from the rim holding a basket, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-qingxu_ledger",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97113,
+   "prompt": "1boy, adult man, smug senior sect disciple in white and blue robes leaning in the doorway of a simple servants' hall, peeling a glowing tangerine, a wooden ledger board on the wall, baskets of spirit herbs on the floor, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-garden_ape",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97114,
+   "prompt": "a huge stone-armed spirit ape with a broken chain on its wrist leaping over a jade balustrade on a mountain sect terrace, lotus pond, disciples in blue robes scattering, a garden keeper running up the stairs, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-blood_tithe",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97115,
+   "prompt": "an old fat demonic sect elder in red robes standing beside a large black iron basin outside a dark hall, fingers laced over his belly, red lanterns, red mist, ominous calm, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-old_grave",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97116,
+   "prompt": "a rain-washed hillside behind a small thatched hut at dawn, an old tilted gravestone with worn characters, the earth fallen in, a bundle wrapped in oiled silk showing through the mud, a faint ghostly old man in a straw hat sitting on the stone, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  },
+  {
+   "id": "EV3-auction",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 97117,
+   "prompt": "the grand upper hall of a lavish chinese auction house at night, silk screens and private boxes, an auctioneer on a stage presenting a gold-sealed pill box, a lacquered box and a teapot on a pedestal, many cultivators watching, lanterns, detailed background, atmospheric lighting, illustration",
+   "mature": false,
+   "neg_extra": ", text, watermark, multiple views, split screen, comic, panels, gore, blood splatter, nudity, child, loli"
+  }
+ ]
+}

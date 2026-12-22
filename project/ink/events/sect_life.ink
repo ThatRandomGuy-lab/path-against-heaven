@@ -8,7 +8,7 @@
 # cond: sect == "Qingxu Sect" and rank == "servant"
 # once
 # weight: 25
-# cg: ev_elder_test
+# cg: ev_qingxu_ledger
 # kind: story
 The Outer Affairs ledger hangs on the wall of the servants' hall, and beside the month's herb harvest — the harvest you hauled up the mountain, basket by basket — is written a name that is not yours: Zhao Feng, outer disciple.
 Senior Brother Zhao is leaning in the doorway, peeling a spirit tangerine. "Servants don't earn contribution for chores they were ordered to do," he says pleasantly. "I supervised. Supervision is contribution."
@@ -49,7 +49,7 @@ Senior Brother Zhao is leaning in the doorway, peeling a spirit tangerine. "Serv
 # cond: sect == "Xuanji Sect"
 # weight: 12
 # cooldown: 540
-# cg: ev_open_beast
+# cg: ev_garden_ape
 # kind: story
 A bell clangs from the terraces below, three short strokes: something has escaped from the Beast Garden. A moment later a Stone-arm Spirit Ape comes over the jade balustrade with a broken chain on one wrist and a junior disciple's sleeve in its teeth.
 The garden keeper is shouting from far down the stairs. "Alive! Elder Mo paid for that one! Alive!"
@@ -83,7 +83,7 @@ The garden keeper is shouting from far down the stairs. "Alive! Elder Mo paid fo
 # cond: sect == "Xuesha Sect"
 # weight: 14
 # cooldown: 360
-# cg: ev_sacrifice
+# cg: ev_blood_tithe
 # kind: dark
 Elder Hong of the Xuesha Sect keeps a basin of black iron outside his hall, and every inner disciple fills it once a year. He is waiting beside it today, fingers laced over his belly.
 "The ancestors are thirsty, {name}. A bowl from your own wrist. Or —" his eyes go to the cells below the hall "— a substitute, if you have one. The sect is not particular about whose blood. Only that it is generous."
@@ -118,7 +118,7 @@ Elder Hong of the Xuesha Sect keeps a basin of black iron outside his hall, and 
 # cond: start == "wanderer"
 # once
 # weight: 30
-# cg: ev_black_seed
+# cg: ev_old_grave
 # kind: fortune
 Three days of rain have washed half the hill behind your hut into the ditch, and with it the top of a grave nobody remembered. A tilted stone, a few characters still legible: Gu, wandering cultivator, who asked nothing of heaven.
 Under the stone the earth has fallen in, and something wrapped in oiled silk shows through the mud.
@@ -159,7 +159,7 @@ Under the stone the earth has fallen in, and something wrapped in oiled silk sho
 # location: wanbao_city
 # weight: 10
 # cooldown: 360
-# cg: ev_pickpocket
+# cg: ev_auction
 # kind: place
 Once a year the Wanbao Pavilion opens its upper hall for the Myriad Treasures Auction 万宝拍卖会. Silk screens, jade tokens, a hundred cultivators pretending not to look at each other. You get a token at the door because you look like you might have money.
 Tonight's lots: a Foundation Pill in a gold-sealed box; an Enlightenment Tea from a Yunmu hermit; and a lacquered box "of unknown contents, recovered from a secret realm," sold sealed.

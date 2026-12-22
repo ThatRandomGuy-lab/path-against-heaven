@@ -1,0 +1,106 @@
+{
+ "batch": "batch7b_scenes",
+ "buzz_cap": 60,
+ "jobs": [
+  {
+   "id": "BG3-ancient_shrine",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 97200,
+   "prompt": "an overgrown ancient taoist shrine deep in a misty forest, mossy stone steps, crumbling hall with faint golden light, toppled incense burners, wide view, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "BG3-fallen_abode",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 97201,
+   "prompt": "the half-buried carved stone door of an ancient immortal's cave abode in a rocky mountain ravine, cloud carvings, faint glowing seal, wide view, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "BG3-blood_altar",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 97202,
+   "prompt": "a dark marsh under blood-red mist, a stair of red stone leading down to a vast black altar with glowing red runes, dead trees, wide view, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "BG3-qinghe_outskirts",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 97203,
+   "prompt": "a small thatched wanderer's hut on a hillside at the edge of farmland, a simple meditation mat under a pine, a distant river town, morning light, wide view, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "BG3-board_mission",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 97204,
+   "prompt": "the wooden mission board of a cultivation sect's mission hall, rows of hanging wooden mission tablets with red tassels, a counter with ledgers and an abacus, lanterns, interior, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "BG3-board_bounty",
+   "size": "landscape",
+   "env": true,
+   "quantity": 1,
+   "seed": 97205,
+   "prompt": "a bounty hall in a lawless city, a wall covered with wanted posters and red-stamped notices, sacks of spirit stones on a counter, lanterns, interior, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "CARD-qingxu",
+   "size": "portrait",
+   "env": true,
+   "quantity": 1,
+   "seed": 97300,
+   "prompt": "a humble servant's hut beside a terraced herb garden below a white-stone mountain sect, a broom and baskets of herbs, morning mist, pine trees, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "CARD-xuanji",
+   "size": "portrait",
+   "env": true,
+   "quantity": 1,
+   "seed": 97301,
+   "prompt": "jade halls and pavilions on misty peaks, a spirit beast garden with a white crane and a stone ape behind a jade fence, a sect store with scrolls, clouds, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "CARD-xuesha",
+   "size": "portrait",
+   "env": true,
+   "quantity": 1,
+   "seed": 97302,
+   "prompt": "a dark sect fortress above a blood-red marsh, red lanterns, a black iron basin and red banners, ominous red mist at dusk, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  },
+  {
+   "id": "CARD-wanderer",
+   "size": "portrait",
+   "env": true,
+   "quantity": 1,
+   "seed": 97303,
+   "prompt": "a lonely dirt road winding through farmland toward distant mountains, a small thatched hut on a hillside, a walking staff and a travel bundle by a milestone, sunrise, no people",
+   "mature": false,
+   "neg_extra": ", text, watermark, people, person, crowd, frame, border"
+  }
+ ]
+}

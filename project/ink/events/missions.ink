@@ -6,7 +6,7 @@
 # id: mission_escort
 # title: The Caravan's Last Stretch
 # trigger: mission
-# cg: ev_ambush_bandits
+# cg: ev_mission_escort
 # kind: mission
 The sect caravan is in sight of {location == "wanbao_city": the city gates|the end of the road} when the drivers start whispering. Three figures step out from behind the last bend, faces wrapped, blades already drawn. "Leave the carts," one calls, "and you can keep walking."
 + [Stand in front of the carts]
@@ -34,7 +34,7 @@ The sect caravan is in sight of {location == "wanbao_city": the city gates|the e
 # title: The Outer-Disciple Examination
 # trigger: mission
 # location: qingxu_sect
-# cg: ev_elder_test
+# cg: ev_outer_exam
 # kind: mission
 The Outer Affairs Steward reads your record twice, as if the numbers might change. "A servant with a hundred points of contribution and five layers of Qi Condensation. It happens. Not often." He nods to a senior brother waiting by the training ground. "Show us you can hold a sword as well as a broom."
 + [Step onto the training ground]

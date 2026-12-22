@@ -29,9 +29,9 @@ var page := 0
 
 const STEPS := ["Name", "Start", "Root", "Talents", "Begin"]
 const PAGE_TITLES := ["Who are you?", "Where does your story begin?", "Your spiritual root", "Talents and attributes", "The last choices"]
-## Placeholder card art from earlier rounds until the stage 2 art pass paints the four starts.
-const START_ART := {"qingxu": "res://art/bg/arena_qingxu_gate.jpg", "xuanji": "res://art/backdrops/sect.jpg",
-	"xuesha": "res://art/events/ev_sacrifice.jpg", "wanderer": "res://art/events/ev_road_cultivator.jpg"}
+## M1b.2c 2.9: the four start cards (painted scenes, not the hero).
+const START_ART := {"qingxu": "res://art/cards/start_qingxu.jpg", "xuanji": "res://art/cards/start_xuanji.jpg",
+	"xuesha": "res://art/cards/start_xuesha.jpg", "wanderer": "res://art/cards/start_wanderer.jpg"}
 const DIFFS := [["mortal", "Mortal", "Soft lifespan, gentler tribulations."],
 	["cultivator", "Cultivator", "The main mode: a hard lifespan."],
 	["heaven", "Heaven-Defier", "Permanent death, one ironman save."]]

@@ -10,7 +10,7 @@
 # weight: 60
 # cond: raid_village()
 # cooldown: 20
-# cg: ev_tide_ferry
+# cg: ev_raid_village
 # kind: world
 Smoke on the horizon, and the smell of it on the wind before you see the roofs. Red-robed cultivators of the Xuesha Sect are walking through {location == "willow_ferry": Willow Ferry|Qinghe Outskirts} with ropes over their shoulders, choosing.
 A Qingxu patrol disciple and a handful of villagers with fishing spears hold the square. They will not hold it long.
@@ -59,7 +59,7 @@ A Qingxu patrol disciple and a handful of villagers with fishing spears hold the
 # weight: 25
 # cond: raid and sect != "Xuesha Sect"
 # cooldown: 30
-# cg: ev_ambush_bandits
+# cg: ev_raid_road
 # kind: world
 A net drops out of a pine tree, and you cut through it a breath before it closes. Three Xuesha raiders step onto the road. Behind them, a cart with a cage on it, and faces in the cage.
 "A cultivator!" says the one with the net. "Worth ten mortals. Come quietly."
@@ -124,7 +124,7 @@ A net drops out of a pine tree, and you cut through it a breath before it closes
 # weight: 50
 # cond: raid
 # cooldown: 60
-# cg: ev_puppet_offer
+# cg: ev_raid_cages
 # kind: dark
 The raid season has filled Puppet Village's square with cages. A flesh broker in an oiled apron walks between them with a price board, and the people inside watch him the way a field watches the sky.
 "Fresh from the Qinghe villages," he says. "Mortals for the altar, a few cultivators for the discerning. Strong roots on some of them, if you have a knife."

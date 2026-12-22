@@ -11,7 +11,7 @@
 # title: Ancient Shrine Secret Realm
 # trigger: realm
 # location: ancient_shrine
-# cg: ev_sect_summons
+# cg: ev_realm_shrine
 # kind: realm
 {realm_first("ancient_shrine"): -> realm_shrine_go | -> realm_shrine_reopened}
 
@@ -122,7 +122,7 @@ The boars lower their heads and come at you across the flagstones. # fight: real
 # title: Fallen Immortal's Cave Abode
 # trigger: realm
 # location: fallen_abode
-# cg: ev_hermit_chess
+# cg: ev_realm_abode
 # kind: realm
 {realm_first("fallen_abode"): -> realm_abode_go | -> realm_abode_reopened}
 
@@ -239,7 +239,7 @@ The apes beat their chests and pick up stones. # fight: realm_abode_apes
 # title: Blood Altar Secret Realm
 # trigger: realm
 # location: blood_altar
-# cg: ev_sacrifice
+# cg: ev_realm_altar
 # kind: realm
 {realm_first("blood_altar"): -> realm_altar_go | -> realm_altar_reopened}
 

@@ -5,7 +5,7 @@
 # id: bounty_red_silk
 # title: The Red-Silk Thief
 # trigger: mission
-# cg: ev_pickpocket
+# cg: ev_red_silk
 # kind: bounty
 A strip of red silk is tied to the signpost at the edge of town, fluttering. Someone has written under it, in neat characters: "Whoever is hunting me, I am at the teahouse. Pay for the tea."
 At the teahouse a slim woman in a travel-stained red sash raises her cup to you. "The hall is offering three hundred? I am insulted. Sit, or draw."
@@ -28,7 +28,7 @@ At the teahouse a slim woman in a travel-stained red sash raises her cup to you.
 # id: bounty_hu
 # title: Bone-Digger Hu
 # trigger: mission
-# cg: ev_bone_digger
+# cg: ev_hu
 # kind: bounty
 You find him behind the market, haggling over the price of a jade box with a man who has no eyebrows. Bone-Digger Hu is short and cheerful, and his apprentice carries the sack.
 He sees you and his smile widens. "Ah. You are the hall's dog. Or are you a customer? Either way, you have something I would like to see."

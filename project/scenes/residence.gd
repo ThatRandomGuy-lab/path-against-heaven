@@ -284,7 +284,9 @@ func _refresh() -> void:
 		(" · element %s (your seclusion ×%.2f)" % [" + ".join(pels.map(func(e): return Talents.el_name(e))), life.place_mult()]) if not pels.is_empty() else "",
 		(" · your %s" % ("hut" if c.location == "qinghe_outskirts" else "cave") if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
 	var kind := String(L.get("kind", "town"))
-	var bp := "res://art/backdrops/%s.jpg" % ("spot" if kind == "ruin" else kind)
+	var bp := "res://art/backdrops/%s.jpg" % c.location   # M1b.2c 2.9: a place's own painting (secret realms, the hut)
+	if not ResourceLoader.exists(bp):
+		bp = "res://art/backdrops/%s.jpg" % ("spot" if kind == "ruin" else kind)
 	place_img.texture = load(bp) if ResourceLoader.exists(bp) else null
 	back_art.texture = place_img.texture
 	place_img.visible = place_img.texture != null
@@ -835,6 +837,7 @@ func _quick_name(id: String) -> String:
 ## hand-ins, the outer-disciple examination and the Contribution Exchange.
 func _open_missions(msg := "") -> void:
 	_open_dialog("%s Mission Hall · %d contribution" % [c.sect, c.contribution])
+	_art("res://art/backdrops/board_mission.jpg", 200)   # M1b.2c 2.9
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
 	if MissionHall.is_servant(life):
@@ -898,6 +901,7 @@ func _challenge_king(g: String) -> void:
 ## M1b.2c 2.4: Wanbao's Bounty Hall 悬赏堂: the named targets, and your own notice once you are wanted.
 func _open_bounties(msg := "") -> void:
 	_open_dialog("Wanbao Bounty Hall 悬赏堂 · %d spirit stones" % c.spirit_stones)
+	_art("res://art/backdrops/board_bounty.jpg", 200)
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
 	_text("The hall pays whoever brings the head, and asks no questions.", 19, Color(0.24, 0.18, 0.13))
