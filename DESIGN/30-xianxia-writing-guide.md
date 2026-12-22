@@ -381,7 +381,7 @@ Also flagged in the proofread: gentleman, pockets, customer, tea-house, slave ca
 | `# cooldown: N` | Days before it can repeat | `# cooldown: 720` |
 | `# once` | Once per save/world | `# once` |
 | `# cg:` | Event illustration id | `# cg: ev_ferry_toll` |
-| `# kind:` | Director/journal colour: `place`, `ambush`, `world`, `mission`, `fortune`, `story`, `fight`, `rumour`, `bounty`, `adult`, `dark`, `realm` | `# kind: fortune` |
+| `# kind:` | Director/journal colour: `place`, `ambush`, `world`, `mission`, `fortune`, `story`, `fight`, `rumour`, `bounty`, `adult`, `dark`, `realm`, and for Qinghe City `law`, `job`, `wish` | `# kind: fortune` |
 | `# adult` | 18+ event; the body must call `adult_ok(...)` (lint-checked) | `# adult` |
 | `# dark` | Dark-path marker; pair with a dark condition or `{dark}` choice | `# dark` |
 

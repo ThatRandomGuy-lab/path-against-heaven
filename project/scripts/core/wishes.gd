@@ -230,6 +230,7 @@ static func finish(l: Life, how := "yes") -> String:
 		var k := "%s|%d" % [m.role, int(p.gen)]
 		d.friends[k] = int(d.friends.get(k, 0)) + 1
 		got += " %s will remember it." % p.name
+		l.c.add_log("Kept a promise to %s, %s in Qinghe City." % [p.name, Town.job(p).to_lower()])
 	l.c.stats["wishes"] = int(l.c.stats.get("wishes", 0)) + 1
 	return got
 

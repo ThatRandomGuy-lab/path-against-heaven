@@ -9,6 +9,7 @@
 # kind: ambush
 A carriage stands across the road with its curtains drawn. When you come near, {grudge("name")} steps down, still in the robe from the auction hall. Two hired fighters get up from the grass beside the wheels.
 "The {grudge("item")}," says {grudge("name")}. "I wanted it, and you knew it. You threw spirit stones at me in front of half the city until I had to sit down."
++ {attr("charm") < 18} [§lock:Charm 18§Give them their face back] -> END
 + {attr("charm") >= 18} [Give them their face back (Charm 18)]
     You bow, deeper than you have to. In the city, you say, they already tell it differently: you paid far too much, and {grudge("name")} was the only one in the hall wise enough to stop.
     There is a long silence. "They say that?" The curtain moves. "Well. It is only the truth." The carriage makes room for you.
@@ -56,6 +57,7 @@ A carriage stands across the road with its curtains drawn. When you come near, {
 # kind: law
 The gate captain does not look at your face first. The captain looks at a sheet of paper, and then at your face.
 "{name}. It says so here." Two guards behind them find something interesting on the wall. "There is a fee for people on this list. {law("fine")} spirit stones, one for each thing we have heard about you. Then you are a guest like any other, for two months."
++ {stones < law("fine")} [§lock:You need {law("fine")} spirit stones§Pay the fine] -> END
 + {stones >= law("fine")} [Pay the fine: {law("fine")} spirit stones]
     The captain counts, nods, and turns the sheet over. "Welcome to Qinghe City."
     {gate_end("paid")}
@@ -90,6 +92,7 @@ The gate is very quiet. The fruit sellers have pulled their carts back against t
     {gate_end("double")}
     -> END
 + {stones < law("double")} [§lock:You need {law("double")} spirit stones§Buy your way in] -> END
++ {attr("charm") < 25} [§lock:Charm 25§Laugh, and ask who drew you with such ears] -> END
 + {attr("charm") >= 25} [Laugh, and ask who drew you with such ears (Charm 25)]
     One of the guards laughs before he can stop himself. By the time you have told them about the real villain, who has your nose but none of your manners, the captain is rubbing both eyes. "Go. Go in. If I hear one thing about you this month, one, I will draw the next one myself."
     {gate_end("talked")}
@@ -188,6 +191,7 @@ You find them where the reeds come close to the road. They have a rope across it
 + [Step over the rope]
     "Your money or..." begins the first. "I wanted to say it!" says the second, and then they see your face, and draw. # fight: city_robbers
     -> city_road_after
++ {not talent("tyrant") and attr("body") < 30} [§lock:Body 30§Pick up the cart that lies across the ditch, and put it down again] -> END
 + {talent("tyrant") or attr("body") >= 30} [Pick up the cart that lies across the ditch, and put it down again (Body 30)]
     You put the cart back on its wheels with one hand, quietly, and look at them. There is a long silence. They put their knives on the ground, beside each other, very neatly, and walk ahead of you to the city.
     {job_done("road")}
@@ -215,6 +219,7 @@ The river has eaten a hole into the harbour wall, as wide as two carts. The fore
     By the third day nobody asks who you are. By the tenth somebody keeps a place for you at the soup. On the twentieth the hole is gone, and the foreman scratches a small sign into the last stone. It is yours, more or less. It looks like a duck.
     {job_done("wall")}
     -> END
++ {attr("qi_control") < 20} [§lock:Qi Control 20§Lift the big stones with your Qi] -> END
 + {attr("qi_control") >= 20} [Lift the big stones with your Qi (Qi Control 20)]
     ~ wait(12)
     The first stone rises by itself, and forty people stop breathing. After that they only show you where. In twelve days it is done. "Come back," says the foreman. "Come back every year."
@@ -243,6 +248,7 @@ You look at the place where the {wish("goods")} are kept.
 - else:
     Nothing is broken. The cloth was lifted and laid back carefully, even the fold is right. And on the board lie two copper coins that were not there in the evening.
 }
++ {attr("divine_sense") < 18} [§lock:Divine Sense 18§Close your eyes and listen to the whole street] -> END
 + {attr("divine_sense") >= 18} [Close your eyes and listen to the whole street (Divine Sense 18)]
     You let your sense run over the stones like water. It does not take long.
     -> wish_thief_found
@@ -301,6 +307,7 @@ You stare at the wrong shadow until your eyes water. Behind you there is a small
     It is about the boat race. They had a bet, five spirit stones, and both boats sank. "Mine sank later," says {wish("giver")}. "Mine sank further ahead," says {wish("other")}.
 }
 Then they both look at you.
++ {attr("charm") < 15} [§lock:Charm 15§Sit them down at one table, and order for three] -> END
 + {attr("charm") >= 15} [Sit them down at one table, and order for three (Charm 15)]
     You ask about something else: the first winter here, the year of the big flood, who pulled whom out of the water. By the second cup they are correcting each other's stories, and by the third they are correcting yours.
     {wish_end("yes")}
@@ -316,6 +323,7 @@ Then they both look at you.
         {wish_end("no")}
         -> END
     }
++ {stones < 5} [§lock:You need 5 spirit stones§Put five spirit stones on the crate between them] -> END
 + {stones >= 5} [Put five spirit stones on the crate between them]
     ~ money(-5)
     "The city has settled it," you say, "and the city pays." It is not true, and all three of you know it. {wish("other")} pushes two of the stones across. {wish("giver")} pushes one back. It takes a while until the sum is right, and by then they are talking.

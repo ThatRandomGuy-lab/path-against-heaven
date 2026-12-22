@@ -88,7 +88,7 @@ func _gate(p: EventPanel) -> void:
 	var poor := new_life(4, 70.0)
 	poor.c.spirit_stones = 12
 	p.play(poor, "city_fine", func(): pass)
-	check(not _labels(p).any(func(t): return String(t).contains("Pay the fine")), "whoever has too little cannot pay in full")
+	check(p.choices_box.get_children().any(func(b): return b is Button and not b.is_queued_for_deletion() and b.disabled and b.text.contains("Pay the fine")), "whoever has too little cannot pay in full")
 	_press(p, "Turn out your purse")
 	check(poor.c.spirit_stones == 0 and CityLaw.at_gate(poor) == "", "they take what there is, never more")
 	var got := {}
