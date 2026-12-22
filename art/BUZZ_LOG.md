@@ -782,3 +782,9 @@
 | 2026-12-22 13:56 | batch11a_people_kit2 | KIT2-f-wavy | 4.0 | succeeded |
 | 2026-12-22 13:57 | batch11a_people_kit2 | KIT2-m-wild-2 | 4.0 | succeeded |
 | 2026-12-22 13:57 | batch11a_people_kit2 | KIT2-m-sharp-2 | 4.0 | succeeded |
+| 2026-12-22 14:08 | batch11b_fighters | FHAIR-m_c1 | 4.0 | succeeded |
+| 2026-12-22 14:08 | batch11b_fighters | FHAIR-f_adult | 4.0 | succeeded |
+| 2026-12-22 14:08 | batch11b_fighters | FHAIR-f_youth | 4.0 | succeeded |
+| 2026-12-22 14:10 | batch11b_fighters | FVILL-m_c1 | 4.0 | succeeded |
+| 2026-12-22 14:11 | batch11b_fighters | FVILL-f_adult | 4.0 | succeeded |
+| 2026-12-22 14:11 | batch11b_fighters | FVILL-f_youth | 4.0 | succeeded |

@@ -1,5 +1,5 @@
 extends SceneTree
-## L1.3: body shapes side by side. ROWS picks the sheet: "presets", "moves", "sliders" or "people". OUT = png path.
+## L1.3: body shapes side by side. ROWS picks the sheet: "presets", "moves", "sliders", "hair" or "people". OUT = png path.
 const S := 0.27
 func _initialize() -> void:
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
@@ -16,6 +16,17 @@ func _initialize() -> void:
 			var col: Array = Looks.robe(keys[i / 9], ["servant", "outer", "inner"][rng.randi_range(0, 2)])
 			var f := PersonLook.figure(p, age, 80.0, col)
 			_one(f.rig, f.body, col, Vector2(110 + (i % 9) * 212, 335 + (i / 9) * 350), "idle", 0.6 + i * 0.1, "%d" % age, f.hair)
+	elif mode == "hair":   # every hairstyle, in the uniform and in village clothes, standing and moving
+		var mv2 := [["idle", 0.6], ["run", 0.25], ["atk_sword_0", 0.1], ["hurt_heavy", 0.1]]
+		var row2 := 0
+		for g in ["m_c1", "f_adult", "f_youth"]:
+			var styles: Array = [""] + (JSON.parse_string(FileAccess.get_file_as_string("res://art/rigs/%s/rig.json" % g)).hair as Dictionary).keys()
+			for i in 12:
+				var village := i % 2 == 1
+				var at := Vector2(80 + i * 160, 335 + row2 * 350)
+				var m2: Array = mv2[(i / 2 + i) % 4]
+				_one(g + ("_village" if village else ""), {}, [0.09, 0.3, 1.25] if village else robe, at, m2[0], m2[1], styles[i / 2], [Color(0.2, 0.19, 0.25), Color(0.4, 0.26, 0.16), Color(0.55, 0.16, 0.12)][i % 3], styles[i / 2])
+			row2 += 1
 	elif mode == "moves":
 		var mv := [["idle", 0.6], ["run", 0.1], ["run", 0.4], ["atk_sword_0", 0.1], ["atk_spear_1", 0.12], ["atk_palm_0", 0.1], ["tech_divine", 0.6], ["hurt_heavy", 0.1]]
 		var who := [["m_c1", BodyShape.PRESETS.strong], ["m_c1", BodyShape.PRESETS.heavy], ["f_adult", BodyShape.aged({}, 1.0)]]
@@ -44,10 +55,10 @@ func _initialize() -> void:
 	root.get_texture().get_image().save_png(OS.get_environment("OUT"))
 	quit()
 
-func _one(rig_name: String, body: Dictionary, robe: Array, at: Vector2, mv: String, t: float, txt: String, hair := Color(0, 0, 0, 0)) -> void:
+func _one(rig_name: String, body: Dictionary, robe: Array, at: Vector2, mv: String, t: float, txt: String, hair := Color(0, 0, 0, 0), style := "") -> void:
 	var h := Node2D.new(); h.position = at; root.add_child(h)
 	var r := CutoutRig.new(); h.add_child(r)
-	r.load_rig(rig_name, S, body)
+	r.load_rig(rig_name, S, body, style)
 	r.apply_look({"robe": robe, "hair": hair if hair.a > 0.0 else Looks.HAIR if not body.has("stoop") else Color(0.7, 0.7, 0.72)})
 	if mv.begins_with("atk_s"):
 		r.set_weapon("combo_sword_fire" if mv.contains("sword") else "combo_spear_fire", mv.get_slice("_", 1))

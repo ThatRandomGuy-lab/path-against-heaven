@@ -16,14 +16,28 @@ var _shape := {}           # BodyShape.solve() of this person ({} = the painted 
 var _shape_src := {}       # the rig's parts before the limbs moved
 var _stoop := 0.0          # 0..1: an old back
 
+var _hang := false         # the hair falls down the back (hung from the chest, at the head) instead of a ponytail
+
 ## `body` = BodyShape sliders of this person ({} = the painted body; beasts have none).
-func load_rig(rig_name: String, scale_px: float = 0.45, body := {}) -> void:
+## `hair` = a hairstyle of this rig (rig.json "hair"); "" or an unknown one = the painted ponytail.
+func load_rig(rig_name: String, scale_px: float = 0.45, body := {}, hair := "") -> void:
 	var dir := "res://art/rigs/%s/" % rig_name
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "rig.json"))
 	if String(data.get("type", "")) == "serpent":
 		_load_serpent(dir, data, scale_px)
 		return
 	var parts: Dictionary = data.parts
+	var style: Dictionary = data.get("hair", {}).get(hair, {})
+	var tex := {}
+	if not style.is_empty():
+		parts.head.merge(style.head, true)
+		tex["head"] = "hair/%s" % hair
+		parts.erase("hair_back")
+		_hang = style.back != null
+		if _hang:   # over the back, under the near arm; it hangs from the head but turns by itself
+			parts["hair_back"] = {"parent": "chest", "z": 5, "attach": {"to": "head", "at": style.back.pivot}}
+			parts.hair_back.merge(style.back)
+			tex["hair_back"] = "hair/%s_back" % hair
 	if not body.is_empty() and parts.has("pelvis"):
 		_shape = BodyShape.solve(body, parts)
 		_shape_src = parts
@@ -37,7 +51,7 @@ func load_rig(rig_name: String, scale_px: float = 0.45, body := {}) -> void:
 		var bone := Node2D.new()
 		bone.name = pname
 		var spr := Sprite2D.new()
-		spr.texture = load(dir + pname + ".png")
+		spr.texture = load(dir + String(tex.get(pname, pname)) + ".png")
 		spr.centered = false
 		spr.offset = Vector2(p.origin[0] - p.pivot[0], p.origin[1] - p.pivot[1])
 		bone.add_child(spr)
@@ -329,7 +343,7 @@ func _apply(p: Dictionary, ctx: Dictionary, dt: float) -> void:
 	# the back arm is placed after the legs may have moved the pelvis
 	for a in _attach:
 		var bone: Node2D = a[0]
-		bone.position = _local_point(bone.get_parent(), a[1], a[2] + Vector2(-float(p["br"]), 0.0))
+		bone.position = _local_point(bone.get_parent(), a[1], a[2] + Vector2(0.0 if bone.name == "hair_back" else -float(p["br"]), 0.0))
 	_two_hands(dt)
 	_springs(p, ctx, dt)
 
@@ -477,6 +491,8 @@ func _springs(p: Dictionary, ctx: Dictionary, dt: float) -> void:
 		"sash_tail": [-pv * 0.9 - float(p["ch"]) * 0.2, 55.0, 5.0, 35.0, 0.045, -(acc * 0.015 + vy * 0.35)],
 		"apron": [-pv * 0.9, 110.0, 13.0, 18.0, 0.018, -(acc * 0.006 + vy * 0.1)],
 	}
+	if _hang:   # hanging hair is heavier: it stays upright and trails a little
+		specs["hair_back"] = [-(pv + float(p["ch"])) * 0.85 + 2.0, 60.0, 8.0, 40.0, 0.04, -(acc * 0.009 + vy * 0.2)]
 	for b in specs:
 		if not bones.has(b):
 			continue
