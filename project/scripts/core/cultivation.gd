@@ -163,6 +163,16 @@ static func ordinal(n: int) -> String:
 	return "%dth" % n
 
 ## The Qi Condensation layer read back from a label ("Qi Condensation, 6th Layer" → 6; 0 if none).
+## DESIGN/17: "Qi Condensation, 6th Layer" → "QC 6"; "Foundation Establishment, Middle Stage · Beast King" → "FE Middle · Beast King".
+static func short_realm(r: String) -> String:
+	var head := r.get_slice(" · ", 0)
+	var tail := r.substr(head.length())
+	if head.contains(" Layer"):
+		head = "%s %d" % [head.get_slice(",", 0), layer_of(head)]
+	else:
+		head = head.replace(", ", " ").replace(" Stage", "")
+	return (head + tail).replace("Qi Condensation", "QC").replace("Foundation Establishment", "FE").replace("Foundation", "FE").replace("Core Formation", "CF").replace("Nascent Soul", "NS")
+
 static func layer_of(label: String) -> int:
 	var m := RegEx.create_from_string("(\\d+)").search(label)
 	return int(m.get_string(1)) if m else 0

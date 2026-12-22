@@ -154,6 +154,15 @@ static func apply(tree: SceneTree) -> void:
 
 ## A red seal badge (realm, foundation grade): the generated seal texture with brush text, or a flat red box.
 static func seal(text: String, size := Vector2(170, 64), font_size := 26) -> Control:
+	# DESIGN/17: long realm labels ("Foundation Establishment, Middle Stage · Superior") break onto two lines
+	# instead of shrinking past reading size; the seal grows taller to hold them.
+	var full := Ui.fs(font_size)
+	if brush_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(full * 0.8)).x > size.x - minf(34.0, size.x * 0.2):
+		for sep in [", ", " · "]:
+			var at := text.find(sep)
+			if at > 0:
+				text = text.substr(0, at) + ("," if sep == ", " else "") + "\n" + text.substr(at + sep.length())
+				break
 	var holder := Control.new()
 	holder.custom_minimum_size = size
 	var t := tex("seal")
@@ -174,8 +183,19 @@ static func seal(text: String, size := Vector2(170, 64), font_size := 26) -> Con
 	l.add_theme_font_override("font", brush_font())
 	# shrink the brush text until it fits inside the seal (bigger Text size settings)
 	var fsz := Ui.fs(font_size)
-	while fsz > 12 and brush_font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x > size.x - minf(34.0, size.x * 0.2):
+	var widest := func(n: int) -> float:
+		var w := 0.0
+		for ln in text.split("\n"):
+			w = maxf(w, brush_font().get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, n).x)
+		return w
+	while fsz > 12 and float(widest.call(fsz)) > size.x - minf(34.0, size.x * 0.2):
 		fsz -= 1
+	var lines := text.count("\n") + 1
+	if lines > 1:
+		size.y = maxf(size.y, lines * fsz * 1.2 + 16.0)
+		holder.custom_minimum_size = size
+		for ch in holder.get_children():
+			(ch as Control).size = size
 	l.add_theme_font_size_override("font_size", fsz)
 	l.add_theme_color_override("font_color", Color(1, 0.95, 0.88))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

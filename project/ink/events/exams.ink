@@ -8,7 +8,7 @@
 # location: qingxu_sect
 # cg: ev_exam_qingxu
 # kind: mission
-Three hundred young hopefuls stand in the white-stone square below the Qingxu gate, and an elder in grey walks down the lines with a root-reading crystal, touching each palm in turn.
+Three hundred young hopefuls stand in the white-stone square below the Qingxu gate, and an elder in grey walks down the lines with a Spirit-root Testing Stone, touching each palm in turn.
 When the crystal touches yours it {root_tier <= 1: blazes so bright that the elder steps back and the whole square goes quiet|{root_tier <= 2: glows a clean, strong colour, and the elder nods|{root_tier <= 3: glows, a little muddy|flickers, five dim colours chasing each other}}}.
 {root_tier <= 1: "A single root," the elder says softly. "Heaven sends us one of these in ten years." | {root_tier >= 4: Someone behind you laughs. The elder does not. "Roots are where you start," he says. "Not where you stop. Next."|"Next," the elder says, and makes a mark.}}
 Those who are marked are sent to the sparring ground, where outer disciples wait with wooden swords.

@@ -139,7 +139,7 @@ func _ready() -> void:
 	out.add_theme_font_size_override("font_size", Ui.fs(24))
 	box.add_child(out)
 	var help := Label.new()
-	help.text = "WASD move · mouse aim · LMB basic art · RMB/Q/E techniques · R divine art · F mystical ability · Space movement art · Shift ward\n1–5 pouch items · Tab swap technique set · T auto-battle · X (hold) flee · F1/F2/F3 companion commands · G take over · L technique set · Esc pause menu"
+	help.text = "WASD move · mouse aim · LMB Basic Art · RMB/Q/E techniques · R Divine Art · F Mystical Ability · Space movement art · Shift Ward\nV/B/N awakened abilities · Z/C artifacts · 1–5 pouch items · Tab swap technique set · T auto-battle · X (hold) flee\nF1/F2/F3 companion commands · G take over · L technique set · Esc pause menu"
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.add_theme_font_size_override("font_size", Ui.fs(19))
 	help.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))

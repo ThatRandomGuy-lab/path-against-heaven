@@ -44,7 +44,7 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
 | The Xuesha raids | 血煞宗劫掠 | The Blood Fiend Sect's captive-taking season in the Qinghe Kingdom (2.5). |
 | Flesh broker | 人贩 | The cage-keeper who sells captives at Puppet Village (2.5). |
-| Root-reading crystal | 测灵石 | The Qingxu examination's first test (2.6). |
+| Spirit-root Testing Stone | 测灵石 | Reads a spiritual root: the creation ceremony and the Qingxu examination's first test (2.6). |
 | The Blood Pit | 血池 | The Xuesha entrance examination (2.6). |
 | Myriad Treasures Auction | 万宝拍卖会 | Wanbao Pavilion's yearly auction (2.8). |
 | Beast Garden | 灵兽园 | Xuanji Sect's spirit-beast pens (2.8). |
@@ -112,3 +112,14 @@ QC / FE / CF / NS only in tight HUD chips and tables, never in sentences. "Found
 | Heavenly tribulation / lightning tribulation | 天劫 / 雷劫 | |
 | Go | 围棋 | The board game (never "chess" for black and white stones). |
 | Face-slapping, courting death | 打脸 / 找死 | Tone of arrogant NPCs. Use sparingly. |
+
+## Writing rules for events (DESIGN/17 P.2, 2026-12-22)
+- **Money is always "spirit stones"**, in dialogue, choice labels and results ("Pay fifty spirit stones"). Plain "stones" only for real rocks.
+- **Lock hints use one wording:** `§lock:You need N spirit stones§…`; stat locks name the stat and number (`§lock:Divine Sense 22§…`).
+- **Address by the player's gender** with Ink's `male` variable: `{male: Senior brother|Senior sister}`.
+- **A pack's leader is a "wolf king"** (lower case: "the wolf king of this pack"); a named beast king is title-cased ("the Silvermane Wolf King"). The combat enemy keeps the name "Alpha Wolf".
+- **Adults are never "boy" or "girl"** ("a youth of about twenty"); captives and other dark-path characters get no age words at all.
+- **Coercive content (captives, raids that take people) needs the dark-path toggle**: `{dark}` in Ink, `GameSettings.dark` in code.
+- **Heavenly Eye 天眼 hints:** `§fate:hint§label` at the start of a choice; shown only to a Heavenly Eye.
+- Event ids (knot names) are never renamed for wording: saves and the director refer to them (e.g. `hermit_chess` stays, its title is "The Hermit's Game of Go").
+

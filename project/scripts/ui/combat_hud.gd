@@ -114,7 +114,7 @@ func _portrait(c: Vector2, rad: float, t: Texture2D, glyph: String, ring := GOLD
 	draw_arc(c, rad + 2, 0, TAU, 48, ring, 3.0, true)
 
 func _short_realm(r: String) -> String:
-	return r.replace("Qi Condensation", "QC").replace("Foundation Establishment", "FE").replace("Foundation", "FE").replace("Core Formation", "CF")
+	return Cultivation.short_realm(r)
 
 func _status_list(a: Actor) -> Array:
 	var list: Array = []

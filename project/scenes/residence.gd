@@ -653,7 +653,7 @@ func _open_breakthrough() -> void:
 				life.autosave("tribulation")
 				get_tree().change_scene_to_file("res://scenes/combat.tscn"))
 		else:
-			_text("You have no Foundation Pill. %s" % ("Your Treasure Pavilion sells it for %d stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao Grand Market %d stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
+			_text("You have no Foundation Pill. %s" % ("Your Treasure Pavilion sells it for %d spirit stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao Grand Market %d spirit stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
 	if not life.can_minor() and not life.can_major():
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
 	if c.realm >= 2 and c.foundation >= 0:
@@ -812,7 +812,7 @@ func _open_missions(msg := "") -> void:
 	if MissionHall.is_servant(life):
 		_text("Servant chores (杂役): no fighting, a little contribution. A servant with %d contribution at %s may sit the outer-disciple examination." % [MissionHall.PROMOTE_CP, Cultivation.realm_label(1, MissionHall.PROMOTE_LAYER)], 19, Color(0.24, 0.18, 0.13))
 		for ch in MissionHall.CHORES:
-			_btn("%s · %d days · +%d contribution, +%d stones" % [ch.title, int(ch.days), int(ch.cp), int(ch.stones)], func():
+			_btn("%s · %d days · +%d contribution, +%d spirit stones" % [ch.title, int(ch.days), int(ch.cp), int(ch.stones)], func():
 				var r := MissionHall.do_chore(life, String(ch.id))
 				if not c.alive:
 					_close_dialog()
@@ -840,7 +840,7 @@ func _open_missions(msg := "") -> void:
 		if bd.is_empty():
 			_text("The board is bare until next month.", 20, Color(0.24, 0.18, 0.13))
 		for m in bd:
-			var b := _btn("%s · %d days · +%d contribution, +%d stones" % [m.title, int(m.days), int(m.cp), int(m.stones)], func():
+			var b := _btn("%s · %d days · +%d contribution, +%d spirit stones" % [m.title, int(m.days), int(m.cp), int(m.stones)], func():
 				MissionHall.accept(life, int(m.id))
 				_open_missions())
 			b.disabled = not MissionHall.can_accept(life)
@@ -892,10 +892,10 @@ func _open_bounties(msg := "") -> void:
 		_text("WANTED: %s — %d spirit stones" % [c.name, BountyHall.notice_price(life)], 26, Color(0.55, 0.08, 0.05))
 		_text("Your own notice hangs among the others (infamy %d)." % roundi(c.infamy), 19)
 		var wc := BountyHall.withdraw_cost(life)
-		var wb := _btn("Pay %d stones to have it quietly withdrawn (infamy −%d)" % [wc, int(BountyHall.WITHDRAW_POINTS)], func(): _open_bounties(BountyHall.withdraw(life)))
+		var wb := _btn("Pay %d spirit stones to have it quietly withdrawn (infamy −%d)" % [wc, int(BountyHall.WITHDRAW_POINTS)], func(): _open_bounties(BountyHall.withdraw(life)))
 		wb.disabled = c.spirit_stones < wc
 		var why := BountyHall.can_forge(life)
-		var fb := _btn("Buy a burned corpse (%d stones) and claim the bounty on yourself%s" % [BountyHall.FORGE_COST, "" if why == "" else "   (%s)" % why], func(): _open_bounties(BountyHall.forge(life)))
+		var fb := _btn("Buy a burned corpse (%d spirit stones) and claim the bounty on yourself%s" % [BountyHall.FORGE_COST, "" if why == "" else "   (%s)" % why], func(): _open_bounties(BountyHall.forge(life)))
 		fb.disabled = why != ""
 		_text("A forged claim passes for sure with Charm or Divine Sense %d; otherwise it is a gamble, and a failure doubles your infamy." % int(BountyHall.FORGE_STAT), 18, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
@@ -909,7 +909,7 @@ func _open_store(store := "market") -> void:
 		for m in c.materials.keys():
 			var n := int(c.materials[m])
 			var each := int(round(int(Cultivation.MATERIAL_PRICES.get(m, 3)) * mult))
-			Ui.with_icon(_btn("Sell %s ×%d — %d stones each (%d)" % [m, n, each, n * each], func():
+			Ui.with_icon(_btn("Sell %s ×%d — %d spirit stones each (%d)" % [m, n, each, n * each], func():
 				life.sell_material(m, -1, store)
 				_refresh()
 				_open_store(store)), m)
@@ -918,7 +918,7 @@ func _open_store(store := "market") -> void:
 		var p := life.price(id, store)
 		if p <= 0:
 			continue
-		var b := _btn("Buy %s — %d stones: %s" % [it.name, p, it.desc], func():
+		var b := _btn("Buy %s — %d spirit stones: %s" % [it.name, p, it.desc], func():
 			if life.buy(id, store):
 				_refresh()
 				_open_store(store))
@@ -928,7 +928,7 @@ func _open_store(store := "market") -> void:
 		var p2 := life.price(q, store)
 		if p2 <= 0:
 			continue
-		var b2 := _btn("Buy %s — %d stones (pouch item)" % [_quick_name(q), p2], func():
+		var b2 := _btn("Buy %s — %d spirit stones (pouch item)" % [_quick_name(q), p2], func():
 			if life.buy(q, store):
 				_refresh()
 				_open_store(store))
@@ -937,7 +937,7 @@ func _open_store(store := "market") -> void:
 	# M1b.2b: the dark market sells mortal captives to those who know the Blood Devouring Sutra
 	if store == "puppet" and Demonic.knows(c, "sutra_blood"):
 		var cp := 120
-		var cb := _btn("Buy a mortal captive — %d stones (for the blood altar; you hold %d)" % [cp, Demonic.captives(c).size()], func():
+		var cb := _btn("Buy a mortal captive — %d spirit stones (for the blood altar; you hold %d)" % [cp, Demonic.captives(c).size()], func():
 			if c.spirit_stones >= cp:
 				c.spirit_stones -= cp
 				c.flags["captives"] = Demonic.captives(c) + [{"kind": "mortal", "name": "a mortal captive", "realm": 0, "layer": 0}]
@@ -952,7 +952,7 @@ func _open_store(store := "market") -> void:
 		for gid in gear_list:
 			var gp := life.gear_price(gid, store)
 			var own := int(c.gear.get(gid, 0))
-			var gb := _btn("Buy %s — %d stones: %s%s" % [Gear.item_name(gid, c.form), gp, Gear.describe(gid), "  (you own %d)" % own if own > 0 else ""], func():
+			var gb := _btn("Buy %s — %d spirit stones: %s%s" % [Gear.item_name(gid, c.form), gp, Gear.describe(gid), "  (you own %d)" % own if own > 0 else ""], func():
 				if life.buy_gear(gid, store):
 					life.autosave()
 					_refresh()
@@ -965,7 +965,7 @@ func _open_store(store := "market") -> void:
 			if spare <= 0:
 				continue
 			var sp := int(round(int(Gear.ITEMS[gid].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0))))
-			_btn("Sell spare %s — %d stones" % [Gear.item_name(gid, c.form), sp], func():
+			_btn("Sell spare %s — %d spirit stones" % [Gear.item_name(gid, c.form), sp], func():
 				life.sell_gear(gid, store)
 				life.autosave()
 				_refresh()
@@ -985,7 +985,7 @@ func _open_rooms() -> void:
 		_text("Your room is paid until %s." % Life.date_text(float(cv.until)), 20, Color(0.2, 0.35, 0.2))
 	for m in [1, 3, 6, 12]:
 		var cost: int = WorldMap.ROOM_RENT * m
-		var b := _btn("Rent %d month%s — %d stones" % [m, "" if m == 1 else "s", cost], func():
+		var b := _btn("Rent %d month%s — %d spirit stones" % [m, "" if m == 1 else "s", cost], func():
 			if life.rent_room(m):
 				life.autosave()
 				_close_dialog())
@@ -999,7 +999,7 @@ func _open_tavern() -> void:
 		_btn("Leave", _close_dialog)
 		return
 	c.spirit_stones -= 3
-	_text("You buy a jar of wine (3 stones) and listen.", 21, Color(0.24, 0.18, 0.13))
+	_text("You buy a jar of wine (3 spirit stones) and listen.", 21, Color(0.24, 0.18, 0.13))
 	var heard := life.tavern_rumours()
 	if heard.is_empty():
 		_text("Nothing you haven't heard already.", 21)

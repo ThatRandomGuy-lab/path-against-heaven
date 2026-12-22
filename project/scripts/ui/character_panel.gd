@@ -126,7 +126,7 @@ func _show(t: String) -> void:
 	tab = t
 	for b in tab_row.get_children():
 		(b as Button).set_pressed_no_signal(b.text == t)
-	title_l.text = "%s\n%s%s" % [c.name, c.label(), ("\n%s Foundation" % Cultivation.FOUNDATION[c.foundation]) if c.foundation >= 0 else ""]
+	title_l.text = "%s\n%s%s" % [c.name, c.label().replace(", ", ",\n"), ("\n%s Foundation" % Cultivation.FOUNDATION[c.foundation]) if c.foundation >= 0 else ""]
 	_clear()
 	match t:
 		"Overview": _overview()
