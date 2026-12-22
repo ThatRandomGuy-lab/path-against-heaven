@@ -104,7 +104,7 @@ static func recover_talent(l: Life) -> String:
 	l.world.flags.erase("bone_thief")
 	if not (l.c.get(k) as Dictionary).is_empty():
 		l.c.spirit_stones += 300
-		return "In Hu's jade box is your own %s, but something else has grown in its place. A Wanbao physician buys it for 300 stones." % nm
+		return "In Hu's jade box is your own %s, but something else has grown in its place. A Wanbao physician buys it for 300 spirit stones." % nm
 	l.c.set(k, (st.talent as Dictionary).duplicate())
 	l.c._mods_key = ""
 	l.c.add_log("Took back your %s from Bone-Digger Hu." % nm, true)
@@ -126,8 +126,8 @@ static func withdraw(l: Life) -> String:
 		return ""
 	l.c.spirit_stones -= cost
 	l.c.infamy = maxf(0.0, l.c.infamy - WITHDRAW_POINTS)
-	l.c.add_log("Paid the Bounty Hall %d stones to quietly withdraw your notice." % cost, true)
-	return "A clerk takes your stones and your notice comes down from the board. Infamy −%d." % int(WITHDRAW_POINTS)
+	l.c.add_log("Paid the Bounty Hall %d spirit stones to quietly withdraw your notice." % cost, true)
+	return "A clerk takes your spirit stones and your notice comes down from the board. Infamy −%d." % int(WITHDRAW_POINTS)
 
 static func can_forge(l: Life) -> String:
 	if not wanted(l):
@@ -135,7 +135,7 @@ static func can_forge(l: Life) -> String:
 	if l.c.day < float(data(l).forged_day) + FORGE_COOLDOWN:
 		return "the hall still remembers your last claim"
 	if l.c.spirit_stones < FORGE_COST:
-		return "a corpse costs %d stones" % FORGE_COST
+		return "a corpse costs %d spirit stones" % FORGE_COST
 	return ""
 
 ## Forge a claim on your own head: a burned corpse, your token, a stranger's story.
@@ -151,7 +151,7 @@ static func forge(l: Life) -> String:
 		l.c.infamy = maxf(0.0, l.c.infamy - 30.0)
 		l.c.spirit_stones += pay
 		l.c.add_log("Collected half the bounty on your own head with a forged claim and a stranger's corpse.", true)
-		return "The clerk lifts the sheet, sniffs, and stamps the claim. You walk out with half your own bounty (%d stones). Infamy −30." % pay
+		return "The clerk lifts the sheet, sniffs, and stamps the claim. You walk out with half your own bounty (%d spirit stones). Infamy −30." % pay
 	l.c.infamy *= 2.0
 	l.c.add_log("A forged claim on your own head was seen through. Your notice now hangs in red.", true)
 	return "The clerk looks at the corpse, then at you, and rings a bell. You get out of Wanbao, but by evening your notice hangs in red ink. Infamy doubled."
@@ -159,7 +159,7 @@ static func forge(l: Life) -> String:
 static func journal(l: Life) -> Array:
 	var out := []
 	if taken(l) != "":
-		out.append("Bounty: %s — last seen at %s (%d stones)" % [TARGETS[taken(l)].name, WorldMap.loc(String(data(l).where)).get("name", ""), int(TARGETS[taken(l)].reward)])
+		out.append("Bounty: %s — last seen at %s (%d spirit stones)" % [TARGETS[taken(l)].name, WorldMap.loc(String(data(l).where)).get("name", ""), int(TARGETS[taken(l)].reward)])
 	if wanted(l):
 		out.append("You are wanted at the Wanbao Bounty Hall: %d spirit stones on your head." % notice_price(l))
 	return out

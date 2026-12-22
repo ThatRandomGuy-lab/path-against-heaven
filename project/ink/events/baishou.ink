@@ -10,11 +10,11 @@
 # cg: ev_herb_guardian
 # kind: fortune
 Where an old oak has split in two, a hollow full of moss glows faintly blue. A spirit herb grows there with seven leaves, each leaf veined with silver. Even from here you can smell it, cold and green like snowmelt.
-Curled around the hollow, nose on its paws, sleeps a wolf alpha. Its ribs rise and fall. Two younger wolves doze a little further off.
+Curled around the hollow, nose on its paws, sleeps the wolf king of this pack. Its ribs rise and fall. Two younger wolves doze a little further off.
 + [§fate:a twig is waiting under the moss§Creep in and take the herb]
     ~ temp quiet = chance(0.45 + ladder * 0.03)
     {quiet:
-        You move the way the Qingxu servants move past sleeping elders: weight on the outside of the foot, breath held in the belly. Your fingers close around the stem. The alpha's ear twitches, and then it sighs and sleeps on.
+        You move the way Qingxu servant disciples move past sleeping elders: weight on the outside of the foot, breath held in the belly. Your fingers close around the stem. The wolf king's ear twitches, and then it sighs and sleeps on.
         -> herb_guardian_prize
     - else:
         A twig cracks like a firecracker. Three pairs of yellow eyes open at once. # fight: herb_guardian
@@ -27,13 +27,13 @@ Curled around the hollow, nose on its paws, sleeps a wolf alpha. Its ribs rise a
         }
     }
 + {talent("dragon_bone")} [Walk in and let them smell the dragon (True Dragon Bone)]
-    The alpha wakes as you step into the clearing. It looks at you for a long moment, then gets up, stretches, and leads its pack away into the ferns without a sound.
+    The wolf king wakes as you step into the clearing. It looks at you for a long moment, then gets up, stretches, and leads its pack away into the ferns without a sound.
     -> herb_guardian_prize
 + {talent("ethereal")} [Send your soul in first, to learn how deeply they sleep (Ethereal Soul Body)]
-    Your soul drifts over the hollow like mist. The alpha dreams of running; the young ones dream of nothing at all. You know exactly where to put each foot.
+    Your soul drifts over the hollow like mist. The wolf king dreams of running; the young ones dream of nothing at all. You know exactly where to put each foot.
     -> herb_guardian_prize
 + [§fate:three wolves, one herb§Challenge the wolves openly]
-    You step into the clearing and let your qi flare. The alpha is on its feet before you finish the breath. # fight: herb_guardian
+    You step into the clearing and let your Qi flare. The wolf king is on its feet before you finish the breath. # fight: herb_guardian
     {won:
         -> herb_guardian_prize
     - else:
@@ -47,7 +47,7 @@ Curled around the hollow, nose on its paws, sleeps a wolf alpha. Its ribs rise a
 === herb_guardian_prize ===
 The herb comes out of the moss with a sound like a sigh.
 + [Swallow it raw]
-    Cold qi floods your meridians, so sharp it is almost pain, then warm, then simply yours.
+    Cold Qi floods your meridians, so sharp it is almost pain, then warm, then simply yours.
     ~ insight(0.25)
     ~ log("Ate a seven-leaf spirit herb raw in Baishou Forest.")
     -> END
@@ -67,22 +67,22 @@ The herb comes out of the moss with a sound like a sigh.
 # cg: ev_hunters_tale
 # kind: rumour
 The Hunters' Camp has no tavern, only a long fire, a cauldron of something with antlers in it, and a dozen men and women who smell of blood and pine resin.
-A one-eyed huntress named Ma Ju is telling the newcomers about the wolf king. "Silver mane, eyes like moons. Bit my brother in half at the Three Stones and then sat down to watch the sunset."
-+ [Buy the fire a round and listen]
+A one-eyed huntress named Ma Ju is telling the newcomers about the Wolf King. "Silver mane, eyes like moons. Bit my brother in half at the Three Stones and then sat down to watch the sunset."
++ [Buy a round for the fire and listen]
     ~ money(-5)
     The wine loosens every tongue. You learn that the Silvermane sleeps where three standing stones lean together, that boars avoid the eastern hills before rain, and that serpents have been seen far from the marsh this year.
     ~ rumour("Baishou hunters say the Silvermane Wolf King dens where three standing stones lean together.")
     -> END
 + {not spring} [Ask Ma Ju about the hidden Spirit Spring]
-    Her single eye narrows. "Who told you that?" Then she laughs. "Fine. The spring wakes if you feed it a beast core at the new moon. Thirty stones and I'll draw you the way, and the moon times."
-    + + {stones >= 30} [Pay her thirty stones]
+    Her single eye narrows. "Who told you that?" Then she laughs. "Fine. The spring wakes if you feed it a beast core at the new moon. Thirty spirit stones and I'll draw you the way, and tell you which night."
+    + + {stones >= 30} [Pay her thirty spirit stones]
         ~ money(-30)
         ~ spring_flow(60)
-        Her map is drawn in charcoal on a scrap of hide. Three nights later, you stand at a cold pool among the roots, drop a core into the water, and watch it begin to glow. The Spirit Spring runs with qi. It will not last long.
+        Her map is drawn in charcoal on a scrap of hide. Three nights later, you stand at a cold pool among the roots, drop the beast core into the water, and watch it begin to glow. The Spirit Spring runs with Qi. It will not last long.
         ~ log("Woke the Spirit Spring in Baishou Forest with a beast core, using Ma Ju's map.")
         -> END
     + + {stones < 30} [§lock:You need 30 spirit stones§Pay her thirty stones] -> END
-    + + [Thank her and keep your stones]
+    + + [Thank her and keep your spirit stones]
         "Suit yourself." She turns back to the fire. "The spring doesn't care who's poor."
         -> END
 + {spring} [§lock:The Spirit Spring is already running§Ask Ma Ju about the hidden Spirit Spring] -> END

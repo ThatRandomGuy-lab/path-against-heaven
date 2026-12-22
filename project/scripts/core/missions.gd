@@ -95,7 +95,7 @@ static func _make(l: Life) -> Dictionary:
 	if hunts.is_empty():
 		hunts = [s.hunts[0]]
 	var kind: String = ["hunt", "gather", "deliver", "escort"][rng.randi_range(0, 3)]
-	if String(l.c.sect) == "Xuesha Sect" and World.raid_active(l) and not (d.board as Array).any(func(b): return String(b.kind) == "raid"):
+	if String(l.c.sect) == "Xuesha Sect" and GameSettings.dark and World.raid_active(l) and not (d.board as Array).any(func(b): return String(b.kind) == "raid"):
 		kind = "raid"   # M1b.2c 2.5: the Xuesha Mission Hall posts a raid while the raids last
 	match kind:
 		"raid":
@@ -262,7 +262,7 @@ static func exam_needs(l: Life) -> String:
 
 static func promote(l: Life) -> void:
 	l.c.rank = "outer"
-	l.c.add_log("Passed the outer-disciple examination of the %s: no longer a servant." % l.c.sect, true)
+	l.c.add_log("Passed the outer-disciple examination of the %s: no longer a servant disciple." % l.c.sect, true)
 
 # ---------------------------------------------------------------- the Contribution Exchange
 static func exchange(l: Life) -> Array:
@@ -316,7 +316,7 @@ static func journal(l: Life) -> Array:
 		var prog := ""
 		match String(m.kind):
 			"hunt": prog = "%d / %d" % [int(m.have), int(m.need)]
-			"gather": prog = "%d / %d in your bags" % [mini(int(l.c.materials.get(String(m.mat), 0)), int(m.need)), int(m.need)]
+			"gather": prog = "%d / %d in your storage pouch" % [mini(int(l.c.materials.get(String(m.mat), 0)), int(m.need)), int(m.need)]
 			_: prog = "go to %s" % WorldMap.loc(String(m.dest)).get("name", m.dest)
 		out.append("%s — %s · due %s (+%d contribution)" % [m.title, prog, Life.date_text(float(m.deadline)), int(m.cp)])
 	return out

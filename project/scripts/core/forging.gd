@@ -6,9 +6,9 @@ extends RefCounted
 ## Wood in beast-blood baths). The Vajra Body forges at half cost and is never hurt by a failure.
 
 const BATHS := {
-	"flame": {"name": "flame bath", "where": "a Fire place (Qingxu Sect)", "els": ["fire", "magma"], "root": ["fire", "magma"]},
-	"thunder": {"name": "thunder bath", "where": "a Lightning place (Thundercloud Cliffs)", "els": ["lightning"], "root": ["metal", "lightning"]},
-	"cold": {"name": "cold-pool bath", "where": "a Water place (Willow Ferry, Cloudmist Town, the Spirit Spring, the marsh)", "els": ["water", "ice"], "root": ["water", "ice"]},
+	"flame": {"name": "flame bath", "where": "a Fire-element place (Qingxu Sect)", "els": ["fire", "magma"], "root": ["fire", "magma"]},
+	"thunder": {"name": "thunder bath", "where": "a Lightning-element place (Thundercloud Cliffs)", "els": ["lightning"], "root": ["metal", "lightning"]},
+	"cold": {"name": "cold-pool bath", "where": "a Water-element place (Willow Ferry, Cloudmist Town, the Spirit Spring, the marsh)", "els": ["water", "ice"], "root": ["water", "ice"]},
 	"beast": {"name": "beast-blood bath", "where": "a hunting ground or the Hunters' Camp", "els": [], "root": ["wood"]},
 }
 const STAGES := [

@@ -8,8 +8,8 @@ const REGIONS := {
 	"qinghe": {"name": "Qinghe Kingdom", "zh": "清河国", "band": "Qi Condensation, Layers 1–8", "stance": "Protected", "label": Vector2(0.13, 0.965)},
 	"baishou": {"name": "Baishou Forest", "zh": "百兽林", "band": "Qi Condensation – Core Formation", "stance": "No mortals", "label": Vector2(0.2, 0.12)},
 	"yunmu": {"name": "Yunmu Mountains", "zh": "云幕山", "band": "Qi Condensation, Layer 8 – Foundation Establishment", "stance": "Tribute", "label": Vector2(0.72, 0.06)},
-	"xuezhao": {"name": "Xuezhao Marsh", "zh": "血沼", "band": "Foundation – Core Formation", "stance": "Enslaved", "label": Vector2(0.77, 0.93)},
-	"wanbao": {"name": "Wanbao City", "zh": "万宝城", "band": "all realms", "stance": "Indifferent", "label": Vector2(0.46, 0.5)},
+	"xuezhao": {"name": "Xuezhao Marsh", "zh": "血沼", "band": "Foundation Establishment – Core Formation", "stance": "Enslaved", "label": Vector2(0.77, 0.93)},
+	"wanbao": {"name": "Wanbao City", "zh": "万宝城", "band": "All realms", "stance": "Indifferent", "label": Vector2(0.46, 0.5)},
 }
 
 ## Regions still in the mist (later content): shown on the map edge, not reachable.
@@ -50,7 +50,7 @@ const LOCATIONS := {
 		"services": {},
 		"desc": "A hidden spring. Most years it is only cold water. Some years it runs with spirit qi."},
 	"deep_forest": {"name": "Deep Forest", "region": "baishou", "kind": "ground", "pos": Vector2(0.27, 0.2), "qi": 1.4,
-		"services": {}, "closed": "Beasts of Foundation and Core Formation rule here. Beyond your realm (later content).",
+		"services": {}, "closed": "Spirit beasts of Foundation Establishment and Core Formation rule here. Beyond your realm (later content).",
 		"desc": "Trees older than sects. Nobody returns from here without a Foundation."},
 	# --- Yunmu Mountains (Xuanji outer disciple start)
 	"xuanji_sect": {"name": "Xuanji Sect", "region": "yunmu", "kind": "sect", "pos": Vector2(0.7, 0.22), "qi": 1.0,
@@ -70,7 +70,7 @@ const LOCATIONS := {
 		"desc": "Sheer peaks above the clouds. Thunder hawks nest where the lightning falls."},
 	"hermits_peak": {"name": "Hermit's Peak", "region": "yunmu", "kind": "spot", "pos": Vector2(0.88, 0.32), "qi": 1.2,
 		"services": {},
-		"desc": "A lonely peak with an old pine and a stone chessboard."},
+		"desc": "A lonely peak with an old pine and a stone Go board."},
 	# --- Xuezhao Marsh (Xuesha disciple start)
 	"xuesha_sect": {"name": "Xuesha Sect", "region": "xuezhao", "kind": "sect", "pos": Vector2(0.79, 0.79), "qi": 1.0,
 		"services": {"sect": "Xuesha Sect"},

@@ -44,10 +44,10 @@ The Xuanji Sect does not care how hard you hit. Behind the jade gate is a courty
     The pattern unfolds in your mind like a sutra: eight turnings follow the trigrams in order, and one turns back on itself. You touch the seventh pillar before the first finger of ash falls.
     -> exam_xuanji_pass
 + {attr("comprehension") < 22} [§lock:Comprehension 22§Read the formation's logic]
-+ {attr("divine_sense") >= 22} [Feel which pillar's qi runs backwards (Divine Sense 22)]
++ {attr("divine_sense") >= 22} [Feel which pillar's Qi runs backwards (Divine Sense 22)]
     You close your eyes. Eight pillars hum together. One hums a fraction late, like a drummer who missed the beat.
     -> exam_xuanji_pass
-+ {attr("divine_sense") < 22} [§lock:Divine Sense 22§Feel which pillar's qi runs backwards]
++ {attr("divine_sense") < 22} [§lock:Divine Sense 22§Feel which pillar's Qi runs backwards]
 + [Ask to sit with the pillars as long as it takes]
     The examiner raises an eyebrow, then lights a second stick of incense for you, and a third, and stops counting. You sit in the courtyard for ten days.
     ~ wait(10)

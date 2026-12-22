@@ -15,7 +15,7 @@ func _initialize() -> void:
 	check(Attributes.NAME.vitality == "Life Force" and Attributes.DESC.body.contains("Max Vitality"), "the attribute is Life Force; health is Vitality")
 	check(String(Talents.data("bone", "kirin").name) == "Qilin Bone" and String(Talents.data("physique", "emperor").cn) == "古帝体", "Qilin Bone; 古帝体")
 	# no banned words left in player text (GDScript strings; comments and code ids excluded)
-	var banned := ["HP ", " HP", "Loadout", "Kirin", "sect store", "Sect store", "dark market", "Golden Disciple", "Loot", "(2c", "phase)"]
+	var banned := ["HP ", " HP", "\"HP\"", "Loadout", "Kirin", "sect store", "Sect store", "dark market", "Golden Disciple", "Loot", "(2c", "phase)"]
 	var hits := []
 	for dir in ["res://scripts/core", "res://scripts/ui", "res://scripts/combat", "res://scenes"]:
 		for f in DirAccess.get_files_at(dir):
@@ -35,5 +35,17 @@ func _initialize() -> void:
 					if at >= 0 and code.count("\"", 0, at) % 2 == 1:
 						hits.append("%s:%d %s" % [f, ln, b])
 	check(hits.is_empty(), "no HP / Loadout / Kirin / sect store / dark market / Golden Disciple / Loot / dev markers in GDScript text %s" % str(hits.slice(0, 8)))
+	# Ink events (P.2): the story text follows the same names
+	var ink_banned := ["chess", "Golden Disciple", "dark market", "wolf alpha", "Truth Eye", "sect store", "slave cart", "tea-house", "customer", "gentleman", "wandering cultivator", "§lock:You do not", "§lock:You have fewer"]
+	var ink_hits := []
+	for f in DirAccess.get_files_at("res://ink/events"):
+		if f.ends_with(".ink"):
+			var txt := FileAccess.get_file_as_string("res://ink/events/" + f).replace("hermit_chess", "")   # the event id stays (saves, director)
+			for b in ink_banned:
+				if txt.contains(b):
+					ink_hits.append("%s: %s" % [f, b])
+	check(ink_hits.is_empty(), "no chess / Golden Disciple / wolf alpha / Truth Eye / modern words / old lock wording in the Ink events %s" % str(ink_hits))
+	var raids := FileAccess.get_file_as_string("res://ink/events/raids.ink")
+	check(raids.contains("+ {xuesha and dark} [Lead the raid]"), "leading a raid needs the dark-path toggle")
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

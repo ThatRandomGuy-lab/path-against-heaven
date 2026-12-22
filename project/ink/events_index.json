@@ -505,7 +505,7 @@
    "kind": "story"
   },
   "hermit_chess": {
-   "title": "The Hermit's Chess Game",
+   "title": "The Hermit's Game of Go",
    "trigger": "enter",
    "region": "",
    "location": "hermits_peak",

@@ -313,7 +313,7 @@ func emperor_surrender(enc: String) -> Array:
 		return []
 	var stones := rng.randi_range(20, 60) * (1 + c.realm)
 	c.spirit_stones += stones
-	c.add_log("Under the pressure of your Emperor Physique, the ambushers knelt and gave up their pouch (%d stones)." % stones)
+	c.add_log("Under the pressure of your Emperor Physique, the ambushers knelt and gave up their pouch (%d spirit stones)." % stones)
 	return ["Your bloodline's pressure falls on them like a mountain. They kneel before a single blow is struck and empty their pouches: +%d spirit stones." % stones]
 
 ## M1b.2c 2.7: Tyrant Body ("tyrant", Body 22) or Fiend Eye ("fiend", Divine Sense 22) intimidation.
@@ -562,7 +562,7 @@ func tavern_rumours() -> Array:
 		"Wanbao's Grand Market pays a quarter more for beast materials than anywhere else.",
 		"Cloudmist and Wanbao sell Wind-Riding Swords: a cultivator who can fly halves every journey.",
 		"A Foundation-Mending Pill sits in a Wanbao display case. They say it costs as much as a small sect.",
-		"A caravan guard swears the old shrine north of Qinghe City glows at night.",
+		"A caravan guard swears the old shrine north-west of Qinghe City glows at night.",
 		"Somewhere in the Yunmu Mountains an old cave abode has collapsed, and things are crawling out of it.",
 		"The Xuesha Sect is buying medicine by the cartload. Nobody buys that much medicine for nothing.",
 		"A Foundation built with an overfull dantian is sturdier. Patient cultivators wait before the tribulation.",
@@ -1296,5 +1296,5 @@ func die(cause: String) -> void:
 		return
 	c.alive = false
 	c.cause_of_death = cause
-	c.add_log("Died: %s." % cause, true)
+	c.add_log("Died of %s." % cause, true)
 	autosave()

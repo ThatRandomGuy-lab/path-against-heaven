@@ -120,13 +120,13 @@ Elder Hong of the Xuesha Sect keeps a basin of black iron outside his hall, and 
 # weight: 30
 # cg: ev_old_grave
 # kind: fortune
-Three days of rain have washed half the hill behind your hut into the ditch, and with it the top of a grave nobody remembered. A tilted stone, a few characters still legible: Gu, wandering cultivator, who asked nothing of heaven.
+Three days of rain have washed half the hill behind your hut into the ditch, and with it the top of a grave nobody remembered. A tilted stone, a few characters still legible: Gu, rogue cultivator, who asked nothing of heaven.
 Under the stone the earth has fallen in, and something wrapped in oiled silk shows through the mud.
 + [§fate:an old man's thanks, in a dream§Rebury him properly, silk and all]
     You dig a new grave higher up the hill, out of the rain's way, and lay the bundle on his chest. That night you dream of an old man in a straw hat who shows you, very patiently, how he used to hold his hands.
     ~ manual("spirit")
     ~ dao(0.04)
-    ~ log("Reburied Old Gu, a wandering cultivator, behind your hut. He taught you an art in a dream.")
+    ~ log("Reburied Old Gu, a rogue cultivator, behind your hut. He taught you an art in a dream.")
     -> END
 + {talent("ethereal")} [Ask him what he wants (Ethereal Soul Body)]
     His shade is sitting on his own stone, watching the rain. "To be left alone," he says, "and for somebody to use what I learned." He tells you where to dig, and what to read first.
@@ -163,18 +163,18 @@ Under the stone the earth has fallen in, and something wrapped in oiled silk sho
 # kind: place
 Once a year the Wanbao Pavilion opens its upper hall for the Myriad Treasures Auction 万宝拍卖会. Silk screens, jade tokens, a hundred cultivators pretending not to look at each other. You get a token at the door because you look like you might have money.
 Tonight's lots: a Foundation Pill in a gold-sealed box; an Enlightenment Tea from a Yunmu hermit; and a lacquered box "of unknown contents, recovered from a secret realm," sold sealed.
-+ {stones >= 260} [§fate:the price you would pay anyway§Bid on the Foundation Pill (260)]
++ {stones >= 260} [§fate:the price you would pay anyway§Bid on the Foundation Pill (260 spirit stones)]
     ~ money(-260)
     ~ give("foundation_pill", 1)
     Two Xuanji disciples bid against you up to 250 and then stop, sulking. The gold seal is real.
     -> END
-+ {stones < 260} [§lock:260 spirit stones§Bid on the Foundation Pill] -> END
-+ {stones >= 200} [Bid on the Enlightenment Tea (200)]
++ {stones < 260} [§lock:You need 260 spirit stones§Bid on the Foundation Pill (260 spirit stones)] -> END
++ {stones >= 200} [Bid on the Enlightenment Tea (200 spirit stones)]
     ~ money(-200)
     ~ give("enlightenment_tea", 1)
     Nobody else wants it as much as you do. The auctioneer looks faintly disappointed.
     -> END
-+ {stones >= 150} [§fate:luck decides; the eye decides better§Bid on the sealed box (150)]
++ {stones >= 150} [§fate:luck decides; the eye decides better§Bid on the sealed box (150 spirit stones)]
     ~ money(-150)
     {talent("truth_eye") or talent("heaven_eye") or chance(0.4 + 0.01 * attr("fortune")):
         Inside, on faded silk: a Soul-Nourishing Jade the size of a quail's egg, and a second one under it. The auctioneer's smile slips.

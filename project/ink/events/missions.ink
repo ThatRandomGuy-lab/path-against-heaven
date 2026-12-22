@@ -36,7 +36,7 @@ The sect caravan is in sight of {location == "wanbao_city": the city gates|the e
 # location: qingxu_sect
 # cg: ev_outer_exam
 # kind: mission
-The Outer Affairs Steward reads your record twice, as if the numbers might change. "A servant with a hundred points of contribution and five layers of Qi Condensation. It happens. Not often." He nods to a senior brother waiting by the training ground. "Show us you can hold a sword as well as a broom."
+The Outer Affairs Steward reads your record twice, as if the numbers might change. "A servant disciple with a hundred contribution points and five layers of Qi Condensation. It happens. Not often." He nods to a senior brother waiting by the training ground. "Show us you can hold a sword as well as a broom."
 + [Step onto the training ground]
     The senior brother bows, and then he is not polite at all. # fight: outer_exam
     {won:
@@ -67,5 +67,5 @@ The Outer Affairs Steward reads your record twice, as if the numbers might chang
 
 === outer_exam_pass ===
 ~ promote()
-"From today you are an outer disciple of the Qingxu Sect." The steward hands you a jade token. The sect store will serve you now, and the Mission Hall will give you real work.
+"From today you are an outer disciple of the Qingxu Sect." The steward hands you a jade token. The Treasure Pavilion will serve you now, and the Mission Hall will give you real work.
 -> END

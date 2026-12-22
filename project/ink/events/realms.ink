@@ -52,8 +52,8 @@ The hall doors have no handle and no lock, only a riddle cut into the wood in an
     ~ insight(0.2)
     -> realm_shrine_door_open
 + {attr("comprehension") < 22} [§lock:Comprehension 22§Answer the riddle]
-+ {talent("truth_eye")} [Look through the riddle with your Truth Eye]
-    Your Truth Eye sees the answer burned into the grain: the doors are only waiting for the word "fire". You say it, and they open.
++ {talent("truth_eye")} [Look through the riddle with your Truth-Seeing Eye]
+    Your Truth-Seeing Eye sees the answer burned into the grain: the doors are only waiting for the word "fire". You say it, and they open.
     ~ insight(0.1)
     -> realm_shrine_door_open
 + {attr("body") >= 22} [Force the doors (Body 22)]
@@ -87,7 +87,7 @@ They come at you from both sides, the self-styled keeper and his sworn brother. 
 }
 
 === realm_shrine_inheritance ===
-With the squatters gone, the pine stands alone. A single red fruit hangs where its branches meet the light, warm as a coal. Below it, on the old altar, someone long ago left a jade box and a pouch of stones.
+With the squatters gone, the pine stands alone. A single red fruit hangs where its branches meet the light, warm as a coal. Below it, on the old altar, someone long ago left a jade box and a pouch of spirit stones.
 The Sun-Flame Fruit is pure yang fire. A cultivator with yin-cursed meridians would trade a sect for it.
 ~ give("sun_flame_fruit", 1)
 ~ give("foundation_pill", 1)
@@ -154,8 +154,8 @@ The first boulder is already in the air. # fight: realm_abode_apes
 
 === realm_abode_corridor ===
 Past the door, a long corridor runs into the mountain. The floor tiles are carved with clouds too, and some of them are not quite flush.
-+ {attr("divine_sense") >= 22} [Sweep the corridor with your divine sense (Divine Sense 22)]
-    Your divine sense finds the pressure formation under every third tile. You walk the safe ones like a dance step, and nothing stirs.
++ {attr("divine_sense") >= 22} [Sweep the corridor with your Divine Sense (Divine Sense 22)]
+    Your Divine Sense finds the pressure formation under every third tile. You walk the safe ones like a dance step, and nothing stirs.
     -> realm_abode_corridor_done
 + {attr("divine_sense") < 22} [§lock:Divine Sense 22§Sweep the corridor with your divine sense]
 + {talent("truth_eye") or talent("heaven_eye") or talent("ethereal")} [{talent("ethereal"): Send your soul down the corridor first|Read the formation with your eyes}]
@@ -174,7 +174,7 @@ Past the door, a long corridor runs into the mountain. The floor tiles are carve
 === realm_abode_door ===
 The corridor ends at a round stone door as wide as a cart. Beside it, a narrow crawlway leads off into the dark.
 + {attr("body") >= 25} [Roll the stone door aside (Body 25)]
-    It takes all your strength and then a little more. The door grinds open on a side chamber: the master's herb store, mostly dust, but one jade case has kept its seal.
+    It takes all your strength and then a little more. The door grinds open on a side chamber: the master's herb storeroom, mostly dust, but one jade case has kept its seal.
     ~ give("soul_jade", 1)
     -> realm_abode_door_done
 + {attr("body") < 25} [§lock:Body 25§Roll the stone door aside]
@@ -212,7 +212,7 @@ A jade slip floats from the skeleton's lap into your hand. When you look back, t
 ~ money(120)
 ~ log("Received the inheritance of the Fallen Immortal's Cave Abode; it is now your cave.")
 ~ realm_clear("fallen_abode")
-The jade slip holds {art_name}. The cave abode is yours now, its spirit-gathering formation still turning: qi 1.3, the best seclusion you know of.
+The jade slip holds {art_name}. The cave abode is yours now, its spirit-gathering formation still turning: Qi 1.3, the best seclusion you know of.
 -> END
 
 === realm_abode_reopened ===
@@ -310,7 +310,7 @@ The keeper wipes his long knife on his sleeve and steps down from the altar. # f
 }
 
 === realm_altar_inheritance ===
-Under the altar slab, wrapped in skin that is not leather, lies a scroll: the Heaven-Stealing Graft Canon, an art for cutting a root, a physique or a bone from one body and setting it in another. Beside it is a Soul Lamp, and the keeper's purse.
+Under the altar slab, wrapped in skin that is not leather, lies a scroll: the Heaven-Stealing Graft Canon, an art for cutting a root, a physique or a bone from one body and setting it in another. Beside it is a Soul Lamp, and the keeper's pouch.
 The altar is yours now. Anyone who knows the Blood Devouring Sutra can offer captives here.
 ~ give("graft_canon", 1)
 ~ give("soul_lamp", 1)
@@ -327,7 +327,7 @@ New cultists have found the altar, as they do every year.
 === realm_altar_reopened_fight ===
 They reach for their knives. # fight: realm_altar_cultists
 {won:
-    Their purses and pills are yours.
+    Their pouches and pills are yours.
     ~ money(120)
     ~ give("marrow_pill", 1)
     ~ realm_clear("blood_altar")

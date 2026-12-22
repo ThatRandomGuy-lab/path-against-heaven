@@ -14,7 +14,7 @@
 # kind: world
 Smoke on the horizon, and the smell of it on the wind before you see the roofs. Red-robed cultivators of the Xuesha Sect are walking through {location == "willow_ferry": Willow Ferry|Qinghe Outskirts} with ropes over their shoulders, choosing.
 A Qingxu patrol disciple and a handful of villagers with fishing spears hold the square. They will not hold it long.
-{xuesha: One of the red robes sees the blood-sigil at your belt and grins. "Senior brother! The elders want thirty heads from this one. Help us, or stand aside."}
+{xuesha: One of the red robes sees the blood-sigil at your belt and grins. "{male: Senior brother!|Senior sister!} The elders want thirty heads from this one. Help us, or stand aside."}
 + [Stand with the villagers]
     You step into the square between the ropes and the spears. # fight: raid_raiders
     {won:
@@ -32,7 +32,7 @@ A Qingxu patrol disciple and a handful of villagers with fishing spears hold the
         ~ injure(20)
     }
     -> END
-+ {xuesha} [Lead the raid]
++ {xuesha and dark} [Lead the raid]
     You draw on the patrol disciple instead, and the red robes cheer. # fight: raid_defenders
     {won:
         By evening the ropes are full. The village burns behind you as you walk the captives toward the marsh, and one of them is yours to keep.
@@ -48,7 +48,7 @@ A Qingxu patrol disciple and a handful of villagers with fishing spears hold the
     ~ dao(-0.03)
     -> END
 + {xuesha} [Stand aside]
-    "Suit yourself, senior brother." The ropes go on filling.
+    "{male: Suit yourself, senior brother.|Suit yourself, senior sister.}" The ropes go on filling.
     -> END
 
 === raid_road ===
@@ -69,9 +69,9 @@ A net drops out of a pine tree, and you cut through it a breath before it closes
         You break the cage lock with your heel. The captives scatter into the fields without a word, except one old woman who presses a pouch of copper and two spirit stones into your hands.
         ~ money(25)
         ~ dao(0.02)
-        ~ log("Freed a slave cart of the Xuesha raiders on the Qinghe road.")
+        ~ log("Freed a cart of captives from the Xuesha raiders on the Qinghe road.")
     - else:
-        You come to on the road, alone, with a net-burn across your face. The cart is gone, and so is your purse.
+        You come to on the road, alone, with a net-burn across your face. The cart is gone, and so is your pouch.
         ~ injure(12)
         ~ money(-20)
     }
@@ -134,7 +134,7 @@ The raid season has filled Puppet Village's square with cages. A flesh broker in
     ~ dao(0.05)
     ~ log("Ransomed a captive family at Puppet Village.")
     -> END
-+ {stones < 80} [§lock:80 spirit stones§Ransom a family] -> END
++ {stones < 80} [§lock:You need 80 spirit stones§Ransom a family] -> END
 + [Break the cages]
     You put your fist through the first lock, and the broker's men come running. # fight: raid_cages
     {won:
@@ -149,8 +149,8 @@ The raid season has filled Puppet Village's square with cages. A flesh broker in
     -> END
 + {dark and stones >= 120} [Buy a captive cultivator (120 spirit stones)]
     ~ temp ok = buy_captive()
-    {ok: The broker loops a binding cord around the wrists of a young outer disciple from some minor sect and puts the end of it in your hand. "Strong roots," he says again, and winks.}
+    {ok: The broker loops a binding cord around the wrists of an outer disciple from some minor sect and puts the end of it in your hand. "Strong roots," he says again, and winks.}
     -> END
-+ {dark and stones < 120} [§lock:120 spirit stones§Buy a captive cultivator] -> END
++ {dark and stones < 120} [§lock:You need 120 spirit stones§Buy a captive cultivator] -> END
 + [Walk on]
     -> END

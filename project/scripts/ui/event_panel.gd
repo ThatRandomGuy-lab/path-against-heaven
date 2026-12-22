@@ -131,7 +131,7 @@ func _load_story() -> void:
 
 func _open() -> void:
 	var meta: Dictionary = Director.index().get(event_id, {})
-	title_l.text = String(meta.get("title", "An encounter"))
+	title_l.text = String(meta.get("title", "An Encounter"))
 	_set_cg(String(meta.get("cg", "")))
 	prose.clear()
 	for ch in choices_box.get_children():

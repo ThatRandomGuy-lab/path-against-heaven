@@ -22,7 +22,7 @@ func _initialize() -> void:
 	life.c.gear = {"weapon_spirit": 1, "robe_mortal": 1, "acc_jade": 1, "fly_wind": 1}
 	life.c.equipped = {"weapon": "weapon_spirit", "robe": "robe_mortal", "accessory": "acc_jade", "flying": "fly_wind"}
 	life.c.spirit_stones = 1200
-	life.c.add_log("Won a cave abode on Hermit's Peak from a hermit at chess.", true)
+	life.c.add_log("Won a cave abode on Hermit's Peak from a hermit at Go.", true)
 	var hub: Node = load("res://scenes/residence.tscn").instantiate()
 	root.add_child(hub)
 	await process_frame

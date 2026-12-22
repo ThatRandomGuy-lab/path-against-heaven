@@ -99,6 +99,14 @@ func _initialize() -> void:
 	var x := mk("xuesha", 3)
 	World.raid(x).merge({"stage": "active", "end": x.c.day + 90.0, "count": 1}, true)
 	x.c.location = "xuesha_sect"
+	GameSettings.dark = false   # DESIGN/17: leading a raid takes captives, so it lives behind the dark toggle
+	check(not MissionHall.board(x).any(func(m): return String(m.kind) == "raid"), "without the dark path the Xuesha hall posts no raid mission")
+	x.c.location = "willow_ferry"
+	p.play(x, "raid_village", func(): pass)
+	check(not _labels(p).any(func(s): return String(s).begins_with("Lead the raid")) and _labels(p).size() >= 2, "and a Xuesha disciple without it cannot lead the raid, but keeps the other choices")
+	x.c.location = "xuesha_sect"
+	GameSettings.dark = true
+	MissionHall.data(x).merge({"board": [], "board_day": -999.0}, true)   # the board is drawn once; draw it again with the dark path on
 	var bd := MissionHall.board(x)
 	var rm: Array = bd.filter(func(m): return String(m.kind) == "raid")
 	check(rm.size() == 1, "the Xuesha Mission Hall posts a raid mission (%s)" % (String(rm[0].title) if rm.size() > 0 else "none"))

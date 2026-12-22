@@ -12,19 +12,19 @@
 Wanbao's Ten-Thousand-Lantern Street is so crowded that the lanterns seem to be holding the people up. Somewhere between a stall of singing crickets and a stall of flying swords, a feather-light touch brushes your sleeve.
 ~ temp caught = talent("truth_eye") or attr("divine_sense") >= 24 or chance(0.4 + ladder * 0.04)
 {caught:
-    Your hand closes on a thin wrist. The thief is a boy of about twenty with a scholar's face and a beggar's clothes, and he is already smiling.
-    "Ah. You're one of the awake ones." He doesn't struggle. "I could take you to someone who sells talismans for half what the Pavilion charges. Or you could hand me to the watch, who will give you ten stones and me a beating."
+    Your hand closes on a thin wrist. The thief is a youth of about twenty with a scholar's face and a beggar's clothes, and he is already smiling.
+    "Ah. You're one of the awake ones." He doesn't struggle. "I could take you to someone who sells talismans for half what the Wanbao Pavilion charges. Or you could hand me to the watch, who will give you ten spirit stones and me a beating."
     + [Hand him to the city watch]
-        The watch captain counts out ten stones like each one hurts him personally.
+        The watch captain counts out ten spirit stones like each one hurts him personally.
         ~ money(10)
         -> END
     + [Let him lead you to his "friend"]
         His friend runs a stall behind a dye-works, and the talismans really are cheap. Probably stolen. Certainly real.
-        + + {stones >= 12} [Buy a Sharp Edge Talisman for 12 stones]
+        + + {stones >= 12} [Buy a Sharp Edge Talisman for 12 spirit stones]
             ~ money(-12)
             ~ give("tal_edge", 1)
             -> END
-        + + {stones < 12} [§lock:You need 12 spirit stones§Buy a Sharp Edge Talisman for 12 stones] -> END
+        + + {stones < 12} [§lock:You need 12 spirit stones§Buy a Sharp Edge Talisman for 12 spirit stones] -> END
         + + [Buy nothing]
             -> END
     + [Let him go]
@@ -32,7 +32,7 @@ Wanbao's Ten-Thousand-Lantern Street is so crowded that the lanterns seem to be 
         ~ dao(0.02)
         -> END
 - else:
-    By the time you notice, your purse is lighter and the crowd has closed like water over a stone.
+    By the time you notice, your pouch is lighter and the crowd has closed like water over a stone.
     ~ money(-8)
     -> END
 }
@@ -46,11 +46,11 @@ Wanbao's Ten-Thousand-Lantern Street is so crowded that the lanterns seem to be 
 # cg: ev_tavern_gossip
 # kind: rumour
 The tavern is full of travellers who have seen more than they should and say more than they mean to.
-A drunk caravan guard is insisting that a ruined shrine north of Qinghe City glows at night. A woman in Xuesha red says, too loudly, that her sect will not stay in the marsh forever. Someone at the back is selling a map to a secret realm that almost certainly does not exist.
+A drunk caravan guard is insisting that a ruined shrine north-west of Qinghe City glows at night. A woman in Xuesha red says, too loudly, that her sect will not stay in the marsh forever. Someone at the back is selling a map to a secret realm that almost certainly does not exist.
 + [Buy a jar and listen]
     ~ money(-3)
     You drink slowly and listen well.
-    ~ rumour("A caravan guard swears the old shrine north of Qinghe City glows at night.")
+    ~ rumour("A caravan guard swears the old shrine north-west of Qinghe City glows at night.")
     -> END
 + [Ask about the beasts]
     {tide: "The tide's on us," a hunter says. "Willow Ferry's begging for swords." | "Quiet for now," a hunter says. "That's what worries me."}
@@ -81,13 +81,13 @@ A drunk caravan guard is insisting that a ruined shrine north of Qinghe City glo
 # kind: adult
 The House of Drifting Lanterns floats on a black pond in the middle of Wanbao, three storeys of paper walls and red silk, joined to the street by a single arched bridge.
 The woman who meets you at the top of the bridge introduces herself as Yue Lan. She is perhaps twenty-seven, in layered violet silk, with a cultivator's straight spine and a courtesan's patient eyes.
-"A cultivator," she says, pleased. "We see so few of you who come for the music and not only the rest. Tea first. Everything else, only if we both wish it."
+"A cultivator," she says, pleased. "We see so few of you who come for the music and not only for the rest. Tea first. Everything else, only if we both wish it."
 + [Share tea and listen to her play the guqin]
     She plays "Plum Blossoms in Three Variations" and then something older that you do not know. Between songs, she tells you that the Xuesha disciples have been buying a great deal of medicine lately, which is interesting, and that the Wanbao Pavilion is afraid of something, which is more interesting.
     ~ money(-10)
     ~ rumour("Yue Lan of the Drifting Lanterns says the Xuesha Sect is buying medicine by the cartload.")
     -> END
-+ [Ask whether she would spend the night with you (30 stones)]
++ [Ask whether she would spend the night with you (30 spirit stones)]
     -> pleasure_house_night
 + [Thank her and leave]
     She bows, unoffended. "The lanterns are lit every night," she says. "Come back when you are less tired, Immortal."
@@ -127,11 +127,11 @@ The woman who meets you at the top of the bridge introduces herself as Yue Lan. 
 # kind: ambush
 Where the road narrows between two boulders, a man is sitting on a rock eating a peach. His robe is the faded grey of a disciple whose sect threw him out, and his sword lies across his knees.
 "Ah, a fellow Daoist!" He wipes his chin. "This road belongs to me today. The toll is twenty spirit stones. Very reasonable. Cheaper than a funeral."
-+ {stones >= 20} [Pay the twenty stones]
++ {stones >= 20} [Pay the twenty spirit stones]
     ~ money(-20)
-    He bows like a gentleman and steps aside. "May your road be smooth, and your pockets fuller next time."
+    He bows with a scholar's courtesy and steps aside. "May your road be smooth, and your pouch fuller next time."
     -> END
-+ {stones < 20} [§lock:You do not have 20 spirit stones§Pay the twenty stones] -> END
++ {stones < 20} [§lock:You need 20 spirit stones§Pay the twenty spirit stones] -> END
 + [§fate:words can fill a belly, sometimes§Talk him out of it]
     ~ temp talked = chance(0.3 + ladder * 0.03)
     {talked:
@@ -181,7 +181,7 @@ Where the road narrows between two boulders, a man is sitting on a rock eating a
 
 === ambush_toll_after ===
 {won:
-    The road is yours again. His pouch holds less than twenty stones, which explains a good deal about him.
+    The road is yours again. His pouch holds less than twenty spirit stones, which explains a good deal about him.
     ~ log("Killed a rogue cultivator who tried to rob you on the road.")
 - else:
     You wake at the roadside with your pouch gone and a peach stone placed neatly on your chest.
@@ -198,17 +198,17 @@ Where the road narrows between two boulders, a man is sitting on a rock eating a
 # cond: (region == "yunmu" or region == "xuezhao") and ladder >= 5
 # cg: ev_ambush_bandits
 # kind: ambush
-The pass is too quiet. Then a rope-net of qi snaps up out of the dust, and three figures rise from behind the rocks: two sword-bearers in mismatched armour and a woman whose hands are dripping with water that does not fall.
-"Fifty stones, or your bones," says the biggest. "We're not fussy about which."
-+ {stones >= 50} [Pay fifty stones]
+The pass is too quiet. Then a rope-net of Qi snaps up out of the dust, and three figures rise from behind the rocks: two sword cultivators in mismatched armour and a woman whose hands are dripping with water that does not fall.
+"Fifty spirit stones, or your bones," says the biggest. "We're not fussy about which."
++ {stones >= 50} [Pay fifty spirit stones]
     ~ money(-50)
     They let you pass and argue about the split before you are out of earshot.
     -> END
-+ {stones < 50} [§lock:You do not have 50 spirit stones§Pay fifty stones] -> END
++ {stones < 50} [§lock:You need 50 spirit stones§Pay fifty spirit stones] -> END
 + [Break through the net and run]
     ~ temp fled = chance(0.4)
     {fled:
-        You tear the net with a burst of qi that leaves your meridians burning, and you are gone down the slope before they can follow.
+        You tear the net with a burst of Qi that leaves your meridians burning, and you are gone down the slope before they can follow.
         ~ injure(10)
         -> END
     - else:
@@ -237,12 +237,12 @@ The pass is too quiet. Then a rope-net of qi snaps up out of the dust, and three
         -> ambush_bandits_after
     }
 + [§fate:three of them, and their packs are full§Fight all three]
-    You draw. The water-woman smiles. # fight: bandits
+    You draw. The water cultivator smiles. # fight: bandits
     -> ambush_bandits_after
 
 === ambush_bandits_after ===
 {won:
-    The pass is quiet again, the right kind of quiet this time. Whatever they took from other travellers is in their packs now, and now it is yours.
+    The pass is quiet again, the right kind of quiet this time. Whatever they took from other travellers is in their packs, and now it is yours.
     ~ log("Cut through three bandit cultivators at a mountain pass.")
 - else:
     They take everything they can find and leave you on the rocks for the hawks. The hawks are not interested.
@@ -260,9 +260,9 @@ The pass is too quiet. Then a rope-net of qi snaps up out of the dust, and three
 # cg: ev_road_cultivator
 # kind: adult
 At dusk you see a small fire off the road, and beside it a lone cultivator roasting a hare. {male: She is about twenty-nine, in a travel-stained blue robe, with a sword in a sharkskin sheath and a laugh that carries.|He is about thirty-one, broad-shouldered in a travel-stained blue robe, with a sword in a sharkskin sheath and a laugh that carries.}
-"{male: Lan Qiu|Shen Ye}, wandering cultivator, no sect, no fixed abode, no manners." {male: She|He} waves the spit. "There's enough hare for two. Sit, before I change my mind."
+"{male: Lan Qiu|Shen Ye}, rogue cultivator, no sect, no fixed abode, no manners." {male: She|He} waves the spit. "There's enough hare for two. Sit, before I change my mind."
 + [Share the fire and the hare]
-    You trade stories until the fire burns low: sects you have both learned to dislike, roads you have both walked, a tea-house in Cloudmist that you will both swear by.
+    You trade stories until the fire burns low: sects you have both learned to dislike, roads you have both walked, a teahouse in Cloudmist that you will both swear by.
     -> road_cultivator_night
 + [Wave and keep walking]
     "Your loss!" {male: she|he} calls cheerfully, and goes back to the hare.
@@ -279,7 +279,7 @@ The stars come out sharp and cold. {male: Lan Qiu|Shen Ye} pulls a blanket aroun
         You wake at dawn with frost on the blanket and {male: her|his} arm across your chest. {male: She|He} is already awake, watching the sky turn pale.
         "Good road to you," {male: she|he} says when you part at the crossroads, "and good company the next time it's cold."
         ~ dao(0.02)
-        ~ log("Shared a fire and a blanket with a wandering cultivator on the road.")
+        ~ log("Shared a fire and a blanket with a rogue cultivator on the road.")
     - else:
         You share the blanket and talk until you both fall asleep, back to back against the cold.
     }
@@ -295,12 +295,12 @@ The stars come out sharp and cold. {male: Lan Qiu|Shen Ye} pulls a blanket aroun
 # weight: 10
 # cg: ev_open_beast
 # kind: fight
-{open_air: You are sitting in the open with your eyes closed and your qi turning slowly when you feel it: breath on the back of your neck. | Your seclusion breaks at the sound of claws on the stone at your cave mouth.}
-A spirit beast has smelled the qi you are gathering, and it is hungry for it.
+{open_air: You are sitting in the open with your eyes closed and your Qi turning slowly when you feel it: breath on the back of your neck. | Your seclusion breaks at the sound of claws on the stone at your cave mouth.}
+A spirit beast has smelled the Qi you are gathering, and it is hungry for it.
 + [Rise and fight]
     You open your eyes. The beast is already moving. # fight: curious_beast
     {won:
-        You finish your seclusion with its core in your hand.
+        You finish your seclusion with its beast core in your hand.
     - else:
         You drive it off at last, but the seclusion is broken, and so is something in your left arm.
         ~ injure(20)
@@ -331,7 +331,7 @@ A spirit beast has smelled the qi you are gathering, and it is hungry for it.
 # weight: 8
 # cg: ev_open_thief
 # kind: fight
-Deep in seclusion, your senses are wide and thin as mist. Something moves through that mist: a careful, practised step, and a hand reaching for the pouch at your side.
+Deep in seclusion, your senses are wide and thin as mist. Something moves through that mist: a careful, practised step, and a hand reaching for the storage pouch at your side.
 + [Seize the hand]
     Your eyes open. The thief is a cultivator, and he is not happy to see them open. # fight: thief
     {won:
@@ -349,7 +349,7 @@ Deep in seclusion, your senses are wide and thin as mist. Something moves throug
     -> END
 + {attr("divine_sense") < 22} [§lock:Divine Sense 22§Bind his hand with your senses] -> END
 + [Let him take it; do not break your cultivation]
-    You let the pouch go. The qi in your meridians never wavers, and when you finally open your eyes at dawn, you are lighter in purse and in spirit.
+    You let the pouch go. The Qi in your meridians never wavers, and when you finally open your eyes at dawn, you are lighter in pouch and in spirit.
     ~ money(-15)
     ~ insight(0.05)
     -> END
@@ -365,7 +365,7 @@ Deep in seclusion, your senses are wide and thin as mist. Something moves throug
 A paper crane slips through the crack of your sealed cave door and unfolds itself on the floor, smelling of {sect == "Xuanji Sect": jade incense|{sect == "Xuesha Sect": old blood|pine resin and ink}}.
 "{sect} summons its disciples to the main hall," it says in a dry voice. "Absence will be noted."
 + [Answer the summons]
-    It is a long ceremony about nothing in particular. You are noticed being present, which is the point. A senior gives each disciple a pill for their patience.
+    It is a long ceremony about nothing in particular. You are noticed being present, which is the point. A senior brother gives each disciple a pill for their patience.
     ~ give("qi_gathering", 1)
     ~ wait(3)
     -> END

@@ -166,7 +166,7 @@ func _overview() -> void:
 	grid0.add_theme_constant_override("v_separation", 2)
 	box.add_child(grid0)
 	var spec := Arts.basic_spec(c.form, c.element(), {"affixes": [], "mastery": 5}, float(hs.power))
-	for pair in [["Attack", "×%.2f (%d / hit)" % [float(hs.power), roundi(float(spec.dmg))]], ["HP", "%d" % roundi(float(hs.hp))],
+	for pair in [["Attack", "×%.2f (%d / hit)" % [float(hs.power), roundi(float(spec.dmg))]], ["Vitality", "%d" % roundi(float(hs.hp))],
 			["Qi", "%d (+%.1f/s)" % [roundi(100.0 * float(hs.get("qi_max", 1.0))), 7.0 * (1.0 + float(hs.qi_regen))]],
 			["Defence", "−%d%% damage taken" % roundi(float(hs.dr) * 100.0)], ["Crit", "%d%% · ×%.1f" % [roundi(float(hs.crit) * 100.0), 1.0 + float(hs.get("crit_dmg", 0.8))]],
 			["Move", "%d" % roundi(330.0 * (1.0 + float(gt.move)))], ["Divine Sense", "×%.2f pool" % float(hs.get("ds_max", 1.0))],

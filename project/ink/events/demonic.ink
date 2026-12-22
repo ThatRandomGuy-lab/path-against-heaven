@@ -69,7 +69,7 @@ Three figures in white and blue stand across the road where it narrows between t
 # cg: ev_bone_digger
 # kind: ambush
 A man in a grey hood falls into step beside you as if he has always been there. A sack of pale bones knocks against his back. His eyes are a dull, wet green.
-"Forgive me," he says pleasantly. "I could smell it from the next valley. You carry something rare in you, friend. I would like to have it."
+"Forgive me," he says pleasantly. "I could smell it from the next valley. You carry something rare in you, little friend. I would like to have it."
 His jade knife is already in his hand.
 + [Fight him] # fight: bone_digger
     -> bone_digger_after
@@ -88,7 +88,7 @@ His jade knife is already in his hand.
 
 === bone_digger_after ===
 {won:
-    The bone digger lies still. His sack holds other people's gifts, cut out and dried. You bury them.
+    The bone digger lies still. His sack holds other people's talents, cut out and dried. You bury them.
     ~ log("Killed a bone digger who came for your talent.")
 - else:
     ~ temp lost = lose_talent()

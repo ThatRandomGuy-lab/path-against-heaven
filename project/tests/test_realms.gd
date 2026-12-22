@@ -107,13 +107,13 @@ func _initialize() -> void:
 	p.play(b, "realm_shrine", func(): pass)
 	var lk := _texts(p)
 	check(lk.any(func(s): return s.contains("Comprehension 22") and s.ends_with("[locked]")) and lk.any(func(s): return s.contains("Body 22") and s.ends_with("[locked]")) and lk.any(func(s): return s.begins_with("Sit before the door")), "with low stats the riddle and the door show locked (Comprehension 22, Body 22), and the slow way stays open %s" % str(lk))
-	check(not lk.any(func(s): return s.contains("Truth Eye")), "no Truth Eye option without the Truth Eye")
+	check(not lk.any(func(s): return s.contains("Truth-Seeing Eye")), "no Truth-Seeing Eye option without the talent")
 	_press(p, "Leave and think")
 	_press(p, "Continue")
 	b.c.eye = {"id": "truth_eye", "stage": 0}
 	b.c._mods_key = ""
 	p.play(b, "realm_shrine", func(): pass)
-	check(_texts(p).any(func(s): return s.contains("Truth Eye")), "the Truth Eye sees through the riddle")
+	check(_texts(p).any(func(s): return s.contains("Truth-Seeing Eye")), "the Truth-Seeing Eye sees through the riddle")
 	_press(p, "Leave and think")
 	_press(p, "Continue")
 
@@ -132,7 +132,7 @@ func _initialize() -> void:
 	var cave: Dictionary = c.c.caves.get("fallen_abode", {})
 	check(not cave.is_empty() and is_equal_approx(float(cave.qi), 1.3) and String(cave.kind) == "own", "the inheritance makes the abode your cave at qi 1.3")
 	check(c.c.manuals.size() == manuals0 + 1 and String(c.c.manuals[-1].grade) == "spirit" and String(c.c.manuals[-1].form) != "sword", "the inheritance manual is spirit-grade, in a form you did not have (%s)" % String(c.c.manuals[-1].get("name", "")))
-	check(t3.contains("remnant soul") and t3.contains("qi 1.3"), "the remnant soul speaks and the cave's qi is named")
+	check(t3.contains("remnant soul") and t3.contains("Qi 1.3"), "the remnant soul speaks and the cave's qi is named")
 	check(t3.begins_with("The bronze puppet") or t3.contains("The bronze puppet folds") or t3.contains("Three hundred years"), "resuming at stage 3 goes straight to the puppet")
 	c.c.location = "fallen_abode"
 	check(not c.cave_here().is_empty() and float(c.cave_here().qi) == 1.3, "secluding at the abode uses your new cave")

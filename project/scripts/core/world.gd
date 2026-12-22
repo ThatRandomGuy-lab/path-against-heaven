@@ -52,7 +52,7 @@ static func _spring(l: Life) -> void:
 		return
 	if l.rng.randf() < 0.012:   # ≈ once every 7 years
 		l.world.flags["spring_until"] = l.c.day + 90.0
-		l.add_rumour("Hunters swear the hidden Spirit Spring in Baishou runs with Qi again. It never lasts long.")
+		l.add_rumour("Hunters swear the hidden Spirit Spring in Baishou Forest runs with Qi again. It never lasts long.")
 
 # ---------------------------------------------------------------- M1b.2c 2.5: the Xuesha raids 血煞宗劫掠
 ## Your answers (2026-12-22): every 3–5 years (the first 1.5–3 years into a life), 3 months, rumoured 1–2 months
@@ -132,7 +132,7 @@ static func _burn(l: Life, v: String) -> void:
 	var cv: Dictionary = l.c.caves.get(v, {})
 	if not cv.is_empty():
 		cv["ruined_until"] = l.c.day + HUT_RUIN_DAYS
-		l.news.append("Raiders burned %s while you were away. Your hut there is ashes; it will take a month to rebuild." % WorldMap.loc(v).name)
+		l.news.append("Raiders burned %s while you were away. Your hut there lies in ashes; it will take a month to rebuild." % WorldMap.loc(v).name)
 
 ## A burned village's inn stays closed for a year.
 static func burned(l: Life, v: String) -> bool:

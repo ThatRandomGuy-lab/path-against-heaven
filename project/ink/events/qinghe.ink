@@ -10,21 +10,21 @@
 # cg: ev_ferry_toll
 # kind: place
 Mist lies on the river like spilled rice water. The ferryman at Willow Ferry is older than his boat, and his boat is older than the kingdom.
-"Three stones to cross, young immortal," he says, not looking up from the rope he is splicing. "The river does not care how strong you are. Neither do I."
+"Three spirit stones to cross, young Immortal," he says, not looking up from the rope he is splicing. "The river does not care how strong you are. Neither do I."
 + {stones >= 3} [§fate:he speaks to the water when he is paid§Pay the three spirit stones]
     ~ money(-3)
-    He pockets the stones without counting them. Halfway across, he speaks to the water rather than to you.
+    He tucks the spirit stones into his sleeve without counting them. Halfway across, he speaks to the water rather than to you.
     "The beasts in Baishou have been restless. My grandson saw a wolf the size of an ox drinking at the north bank." He spits. "When the forest moves, the ferry gets busy. Busy with the dead."
-    ~ rumour("The Willow Ferry ferryman says Baishou's beasts grow restless; one wolf drank at the river like an ox.")
+    ~ rumour("The ferryman at Willow Ferry says the beasts of Baishou Forest grow restless; one wolf drank at the river like an ox.")
     -> END
-+ {stones < 3} [§lock:You have fewer than 3 spirit stones§Pay the three spirit stones] -> END
-+ {ladder >= 5} [Let your qi rise, and let him see what you are]
++ {stones < 3} [§lock:You need 3 spirit stones§Pay the three spirit stones] -> END
++ {ladder >= 5} [Let your Qi rise, and let him see what you are]
     The air around you tightens. The splicing rope goes still in his hands.
     For a long moment the old man looks at you, then he laughs, a dry sound like reeds.
     "Fine. Fine. Sit at the front where the spray is worst, Immortal. Free passage for the brave." He poles you across himself, humming an old Qinghe tune about a fox who married a magistrate.
     ~ dao(-0.01)
     -> END
-+ {ladder < 5} [§lock:Your qi is too thin to impress anyone (Qi Condensation 5)§Let your qi rise, and let him see what you are] -> END
++ {ladder < 5} [§lock:Your Qi is too thin to impress anyone (Qi Condensation 5)§Let your Qi rise, and let him see what you are] -> END
 + {attr("charm") >= 20} [Trade him a story for the crossing (Charm 20)]
     You tell him the one about the fox who married the magistrate, but from the magistrate's side. He laughs so hard he nearly loses the pole.
     "Free, free. And this, for the story." He presses a pill wrapped in lotus leaf into your palm. "A Qingxu disciple paid me with it once. I never had the stomach."
@@ -50,12 +50,12 @@ Mist lies on the river like spilled rice water. The ferryman at Willow Ferry is 
 # kind: fight
 The headman of Willow Ferry meets you at the gate with his hat in his hands and mud to his knees.
 "Immortal, please. Two iron-hide boars came down from the hills. They have torn up the millet and gored Old Wu's ox. Our spears bend on them."
-He glances at the sword at your hip, then at his own empty hands. "We can pay twenty-five stones. It is all the village has."
+He glances at the sword at your hip, then at his own empty hands. "We can pay twenty-five spirit stones. It is all the village has."
 + [§fate:iron bristles, and a village that remembers§Hunt the boars]
     You follow the trail of uprooted millet to the riverbank. The boars are waiting for you, bristles raised like iron needles. # fight: village_boars
     {won:
         The second boar falls into the irrigation ditch with a sound like a dropped cart. Children who were told to stay indoors cheer from the rooftops.
-        The headman presses a cloth bundle of stones into your hands and bows until his forehead nearly touches the mud.
+        The headman presses a cloth bundle of spirit stones into your hands and bows until his forehead nearly touches the mud.
         ~ money(25)
         ~ setflag("ferry_friend")
         ~ log("Killed two iron-hide boars that were ravaging Willow Ferry's fields.")
@@ -72,7 +72,7 @@ He glances at the sword at your hip, then at his own empty hands. "We can pay tw
     ~ log("Drove two iron-hide boars out of Willow Ferry with the True Dragon Bone's presence.")
     -> END
 + {attr("divine_sense") >= 20} [§fate:no blood, and the boars never come back§Find them with your senses and drive them off without a fight (Divine Sense 20)]
-    You find them by their heat: two great slow furnaces under the hazel. A pulse of qi, aimed like a thrown stone, and they crash away up the hill and keep going.
+    You find them by their heat: two great slow furnaces under the hazel. A pulse of Qi, aimed like a thrown stone, and they crash away up the hill and keep going.
     The headman pays you anyway, and bows twice.
     ~ money(25)
     ~ setflag("ferry_friend")
@@ -128,7 +128,7 @@ You dream of a mountain made of nine steps, each step a sect, each sect a ruin. 
 "Again you are small," he says. "Again you are slow. Good. Slow roots go deep."
 The black seed in your dantian turns once, like a sleeper rolling over.
 + [§fate:power, paid for in pain§Reach for the man in black]
-    You climb. Every step tears something in your meridians, and every tear fills with cold, dark qi. When you wake, your sheets are soaked through, and your cultivation has moved.
+    You climb. Every step tears something in your meridians, and every tear fills with cold, dark Qi. When you wake, your sheets are soaked through, and your cultivation has moved.
     ~ insight(0.2)
     ~ injure(15)
     ~ log("Dreamed of the nine-stepped mountain. The black seed answered.")
