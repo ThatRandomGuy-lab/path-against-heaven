@@ -11,7 +11,7 @@
 # cg: ev_elder_test
 # kind: story
 Elder Mo of the Xuanji Sect is waiting for you on the Cloud-Washing Terrace, hands folded inside his sleeves, smiling the way the Xuanji elders always smile.
-"Core Disciple {name}. The Patriarch asks how his hope is growing." His eyes measure you like a merchant measuring silk. "Show me. Answer a question, or spar with my attendant. Your choice."
+"Core Disciple {surname}. The Patriarch asks how his hope is growing." His eyes measure you like a merchant measuring silk. "Show me. Answer a question, or spar with my attendant. Your choice."
 + [Answer his question]
     "What is the difference," Elder Mo asks, "between a sword that cuts and a sword that is never drawn?"
     + + ["The drawn sword has already chosen its enemy."]

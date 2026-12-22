@@ -302,3 +302,10 @@ Medians over 20 lives per start; everyone reaches Foundation, no deaths, no stal
 
 ### 2.10 closed (2026-12-22)
 2.10d: "Dark path" switch in Settings (off by default), extra play-through tests. 2.10e: all five screen defects fixed, `tests/render_screens.gd` scans every screen. 2.10f: Windows build exported and its package run (title, creation, combat: no errors); 30 suites pass on the same code. Delivered with the checklist.
+
+## 12. M1b.2c playtest, round 1 (you, 2026-12-22): fix before you play on
+| Your note | Decision | Rules *proposed* |
+|---|---|---|
+| "Names should be surname and name, like Chinese names" | **Two boxes, surname first, plus a random button.** Letters only. People address you by situation (`DESIGN/16`) | About 60 real surnames including double ones (Ouyang, Sima, Shangguan…); at least 40 given names each for men and women, one or two syllables ("Mo", "Qingyun"). A name you typed is never replaced; an untouched default or random name changes with the gender. An empty box is allowed for one of the two; both empty gives a random name. Old saves: the first word is the surname |
+| "Page 3, back to 2, page 3 again: my stats stay the same" | **Going back and returning rolls again, with all rerolls restored** | Fate only. Coming **forward** onto page 3 again rolls a new root; coming forward onto page 4 again rolls new talents and attributes; that page's rerolls refill and its ceremony plays. Going **back** onto a page, or jumping over it with the step bar, changes nothing, so you can look back from page 5 without losing your roll. In Choice nothing you picked or placed is lost. One line on the page says so |
+| "Please check all pages" | Every page is tested forward, back, by step bar, and through the menu | Name, gender, start, difficulty, death mode and slot always stay as set; leaving to the menu starts afresh |

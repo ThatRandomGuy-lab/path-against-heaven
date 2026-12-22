@@ -122,4 +122,4 @@ QC / FE / CF / NS only in tight HUD chips and tables, never in sentences. "Found
 - **Coercive content (captives, raids that take people) needs the dark-path toggle**: `{dark}` in Ink, `GameSettings.dark` in code.
 - **Heavenly Eye 天眼 hints:** `§fate:hint§label` at the start of a choice; shown only to a Heavenly Eye.
 - Event ids (knot names) are never renamed for wording: saves and the director refer to them (e.g. `hermit_chess` stays, its title is "The Hermit's Game of Go").
-
+- **How people address the player (you, 2026-12-22):** the surname comes first in every name ("Lin Mo": Lin is the surname). Fellow disciples: "Senior Brother / Senior Sister {surname}" or "Junior Brother / Junior Sister {surname}". Elders and sect officers: "Disciple {surname}". Strangers and other cultivators: "Fellow Daoist {surname}". Older masters being kind: "little friend". Close friends, companions and family: `{given}`. The full `{name}` is for ledgers, notices and formal announcements. Names are shown in letters only, without characters.

@@ -86,7 +86,7 @@ The garden keeper is shouting from far down the stairs. "Alive! Elder Mo paid fo
 # cg: ev_blood_tithe
 # kind: dark
 Elder Hong of the Xuesha Sect keeps a basin of black iron outside his hall, and every inner disciple fills it once a year. He is waiting beside it today, fingers laced over his belly.
-"The ancestors are thirsty, {name}. A bowl from your own wrist. Or —" his eyes go to the cells below the hall "— a substitute, if you have one. The sect is not particular about whose blood. Only that it is generous."
+"The ancestors are thirsty, Disciple {surname}. A bowl from your own wrist. Or —" his eyes go to the cells below the hall "— a substitute, if you have one. The sect is not particular about whose blood. Only that it is generous."
 + [§fate:weak for a week, and the elder pleased§Fill the basin from your own wrist]
     The knife is ceremonial and very sharp. When it is done you can barely stand, and Elder Hong pats your cheek.
     ~ injure(15)
