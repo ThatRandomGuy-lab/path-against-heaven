@@ -703,6 +703,7 @@ const BEAST_ELEMENT := {"wolf": "wood", "boar": "earth", "ape": "earth", "serpen
 const ENCOUNTERS := {
 	"rogue_toll": {"name": "Ambush · a rogue cultivator", "enemies": [["rogue", 1]]},
 	"bandits": {"name": "Ambush · bandit cultivators at the pass", "enemies": [["rogue", 2], ["caster", 1]]},
+	"auction_blades": {"name": "Ambush · the bidder's hired blades", "enemies": [["rogue", 1], ["caster", 1]], "names": {"rogue": "Hired Blade", "caster": "Hired Adept"}},
 	"thief": {"name": "A thief in the night", "enemies": [["rogue", 1]]},
 	"village_boars": {"name": "Willow Ferry · boars in the fields", "ground": "hills", "enemies": [["boar", 2]]},
 	"herb_guardian": {"name": "Baishou · the herb's guardian", "ground": "baishou", "enemies": [["wolf_alpha", 1], ["wolf", 2]]},

@@ -298,6 +298,38 @@ func _city_screens() -> void:
 	h._refresh()
 	h._town_spot("moon")
 	await _shot("city_moon_18", h)
+	h._close_dialog()
+	# the auction (DESIGN/28 c): between sales, the list, the sale, sold to you, and the proud loser on the road
+	h._town_spot("auction")
+	l.c.day = Auction.day_of(Auction.next(l)) - 6.0
+	l.c.spirit_stones = 1640
+	l.c.gear["weapon_earth"] = 1
+	l.c.gear["acc_wind"] = 1
+	Auction.sale(l).crowd = [{"i": 1, "purse": 2400}, {"i": 0, "purse": 700}, {"i": 3, "purse": 1200}, {"i": 6, "purse": 1500}, {"i": 7, "purse": 1300}]
+	h._town_spot("auction")
+	await _shot("city_auction_door", h)
+	h._close_dialog()
+	h.auction_panel.open(l)
+	await _shot("city_auction_list", h)
+	Auction.hand_in(l, {"kind": "gear", "id": "weapon_earth"})
+	l.c.day += 6.0
+	h.auction_panel.open(l)
+	h.auction_panel._next()
+	await _shot("city_auction_yours", h)
+	h.auction_panel._next()
+	h.auction_panel._bid(false)
+	await _shot("city_auction_bid", h)
+	for i in 40:
+		h.auction_panel._bid(true)
+	await _shot("city_auction_won", h)
+	Auction.close(l)
+	h.auction_panel.close_panel()
+	l.world["grudge"] = {"who": 1, "item": "Cloud-Silk Belt", "price": 390, "until": l.c.day + 9.0}
+	h._play_event("auction_grudge")
+	await _shot("city_auction_grudge", h)
+	h.events.visible = false
+	l.world.erase("grudge")
+	l.c.day += 1.0
 	# the busiest price board: a raid, a tide fading and a lot sold (DESIGN/28 b)
 	l.world["raid"] = {"stage": "active", "end": l.c.day + 60.0}
 	l.world.tide = {"stage": "", "end": l.c.day - 20.0}

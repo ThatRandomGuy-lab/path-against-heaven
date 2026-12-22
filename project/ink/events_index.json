@@ -1294,6 +1294,20 @@
    "layer": 9,
    "like": -100
   },
+  "auction_grudge": {
+   "title": "A Bidder Who Cannot Lose",
+   "trigger": "service",
+   "region": "",
+   "location": "",
+   "weight": 1,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_ambush_toll",
+   "adult": false,
+   "dark": false,
+   "kind": "ambush"
+  },
   "ferry_toll": {
    "title": "The Ferryman's Toll",
    "trigger": "travel",

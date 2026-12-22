@@ -59,7 +59,7 @@
 | 3.1a Qinghe City: three districts, 14 places, 30 people, shops split up | ✅ in the game (`DESIGN/shots/kit/qinghe_city.jpg`) |
 | 3.2 A picture of its own for every place on the map, by mix and match (`DESIGN/29`, 0 Buzz) | ✅ in the game (`DESIGN/shots/kit/places.jpg`) |
 | 3.1b Prices that move, with reasons, and the guild's price board | ✅ in the game |
-| 3.1c Auction with live bidding | 🔨 approved (a proud loser ambushes you about one time in three) |
+| 3.1c Auction with live bidding, and a proud loser on the road | ✅ in the game (`DESIGN/shots/kit/auction.jpg`) |
 | 3.1d City lord's hall and the law | ⬜ approved (60 days in the cells); no business yet |
 | 3.1e Small requests | ⬜ approved (2 or 3 people a month) |
 | 3.1f Tests, balance, playtest build 6 | ⬜ |
@@ -69,6 +69,8 @@
 **Checks (2026-12-22, 3.2):** all 35 suites and the look test pass; the town test checks that every place has its own picture. The new `places` screens pass at 140, 168 and 190% text, normal and wide. The bullet test and balance suites were not run again: no rule and no fight changed.
 
 **Checks (2026-12-22, 3.1b):** all 36 suites pass, with the new price test (4,228 checks). The life simulations pass: all six home towns, 20 of 20 lives reach Foundation in each group, at 20 to 22 years. The city screens pass at 140, 168 and 190% text.
+
+**Checks (2026-12-22, 3.1c):** all 37 suites and the look test pass, with the new auction test (13,152 checks). The city screens pass at 100, 140, 168 and 190% text. No shop price and no fight rule changed, so the life simulations were not run again.
 
 ## L2 status (people kit)
 | Task | Status |

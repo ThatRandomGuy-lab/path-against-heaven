@@ -290,7 +290,9 @@ func _leg_done() -> void:
 		_next_leg()
 		return
 	# a travel event may fire on each leg (the director decides)
-	var ev := Director.pick(life, "travel", {"leg_to": leg_dest})
+	var ev := Auction.road(life)   # DESIGN/28 c: a proud bidder you shamed
+	if ev == "":
+		ev = Director.pick(life, "travel", {"leg_to": leg_dest})
 	if ev != "" and String(c.eye.get("id", "")) == "hawk_eye" and String(Director.kind_of(ev)) == "ambush":
 		_hawk_choice(ev)   # Hawk-Spirit Eye: you see it coming
 		return
@@ -323,6 +325,8 @@ func _hawk_choice(ev: String) -> void:
 		close.call()
 		life.pass_time(1.0, true, Cultivation.ROAD_RATE)
 		c.add_log("Saw an ambush coming and took a detour.")
+		if ev == "auction_grudge":
+			Auction.grudge_end(life, "talked")
 		_next_leg())
 	b1.toggle_mode = false
 	v.add_child(b1)

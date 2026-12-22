@@ -45,7 +45,7 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Qinghe City | 清河城 | The river capital; districts East Market 东市, Upper Town 上城, Harbour 清河埠 (DESIGN/28). |
 | Hundred Goods Store / Cold Iron Smithy / Returning Spring Pill Hall | 百货铺 / 寒铁铺 / 回春堂 | Its three shops. |
 | Drunken Moon Tavern | 醉月楼 | Its tavern in the East Market. |
-| Jade Hammer Auction House | 玉槌拍卖行 | Its auction house (not Wanbao's 万宝拍卖会). |
+| Jade Hammer Auction House | 玉槌拍卖行 | Its auction house (not Wanbao's 万宝拍卖会). Three sales a year; goods are "lots" 拍品, the end is "the jade hammer falls" 落槌. |
 | City Lord's Hall | 城主府 | Seat of the city lord 城主 in the Upper Town. |
 | Moon-Viewing Pavilion | 望月楼 | The pleasure house; adults only. |
 | Merchants' Guild / Boatmen's Inn | 商会 / 客栈 | In the harbour. |

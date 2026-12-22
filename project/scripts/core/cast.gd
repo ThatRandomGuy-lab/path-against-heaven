@@ -6,7 +6,7 @@ extends RefCounted
 ##   scenes: event -> place, where it differs from the event's own picture
 ##   cast:   event -> people. A person: g (m, f, o = not the hero's, anything else = either), age, span (lifespan), face, hair [id, colour], eyes, skin, cloth, robe, hue, beard,
 ##           mark, mark_col; sect + rank ("own" = yours, "here" = the sect of this place); "town" = that villager if there is
-##           one here. What is missing is rolled: "as" gives the same person in every life, else it is somebody new each life.
+##           one here; "bidder" = whoever you shamed at the auction. What is missing is rolled: "as" gives the same person in every life, else it is somebody new each life.
 
 static var _data := {}
 
@@ -32,6 +32,9 @@ static func people(l: Life, event: String, cg: String) -> Array:
 	return data().cast.get(event, []).map(func(d): return layers(l, event, d))
 
 static func layers(l: Life, event: String, d: Dictionary) -> Array:
+	if d.has("bidder"):   # the proud loser of the last sale
+		var b := Auction.rival(l)
+		return PersonLook.portrait(b.look, Town.age(l, b), Town.LIFESPAN, b.dress)
 	if d.has("town") and Town.has(l.c.location):
 		for p in Town.folk(l, l.c.location):
 			if p.role == d.town:

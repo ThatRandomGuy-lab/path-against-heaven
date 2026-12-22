@@ -63,11 +63,28 @@ Same rules as in Willow Ferry: made by dice of their own, all adults, they move 
 - Harvests and high water use dice of their own, so they never change the rest of a life.
 - Checks: 4,228 in `tests/test_prices.gd`, among them 12 years of days with four levels of Charm: the cheapest shop always asks more than the best buyer pays.
 
-## c · Auction (after b)
+## c · Auction (in the game, `shots/kit/auction.jpg`)
 - One day every four months, 4 to 6 goods: gear, rare pills, a manual now and then, materials. The list hangs out ten days before.
 - Three to five rivals with a face, a purse and a temper: careful, greedy, proud, sly (drives you up and drops out). You raise a little, raise a lot, or stop.
 - You can hand in up to two finds of your own; the house keeps 10%.
 - Outbid a proud rival by a lot, and about one time in three they wait for you on the road: a fight, or you talk or pay your way out. *(Your choice: "Sometimes an ambush".)*
+
+**As built** (`project/scripts/core/auction.gd`, hall `scripts/ui/auction_panel.gd`):
+
+| | |
+|---|---|
+| Sale days | day 75, 195 and 315 of each year; you can stay at the inn until the list, and until the sale |
+| Goods | spirit-grade gear and artifacts, sometimes earth grade (more often once you reach Foundation); rare pills; a manual; a bundle of materials. The best comes last. No Foundation Pills |
+| Bidders | nine regulars per life, 3 to 5 come each time. They grow old, die and are followed by others |
+| First price, steps | half of the worth; one step = 5% of the worth; "raise by a lot" = five steps |
+| What it costs you | without you things go for about 83% of their worth; step by step you pay about 99%; big raises about 113%, but the careful give up |
+| Sly ones | bid against you up to 90% of the worth, then stop smiling and stop bidding |
+| Your eyes | a Truth-Seeing Eye reads everybody's limit; Divine Sense 20 sees who is close to the end |
+| Your finds | up to two; about 64% of the worth, never above 72%, minus the house's tenth. A shop pays 40%. No sale can beat what a shop asks, so buying to resell does not pay |
+| You stay away | the house sells your finds and keeps the money for you |
+| The proud loser | only after a big raise against a proud bidder, one time in three, for 40 days: talk (Charm 18 works for sure), pay 40% of the price, or fight two hired blades. Beat them, and that bidder is careful from then on |
+
+Checks: 13,152 in `tests/test_auction.gd`.
 
 ## d · The law (after c)
 | Infamy | What happens |

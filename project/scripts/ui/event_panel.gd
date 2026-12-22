@@ -160,6 +160,8 @@ func _parse_story() -> void:
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
 	story.bind_external_function("captives", self, "_x_captives", true)
+	story.bind_external_function("grudge", self, "_x_grudge", true)
+	story.bind_external_function("grudge_end", self, "_x_grudge_end", false)
 	story.bind_external_function("look", self, "_x_look", true)
 	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
@@ -537,6 +539,17 @@ func _x_intimidate(kind):
 func _x_cp(n):
 	MissionHall.add_cp(life, int(n))
 	return life.c.contribution
+
+## DESIGN/28 c: the proud bidder on the road: "name", "item" or "fee".
+func _x_grudge(what):
+	match String(what):
+		"fee": return Auction.demand(life)
+		"item": return String(life.world.get("grudge", {}).get("item", "prize"))
+	return String(Auction.rival(life).get("name", "The bidder"))
+
+func _x_grudge_end(how):
+	Auction.grudge_end(life, String(how))
+	return true
 
 func _x_captives():
 	return (life.c.flags.get("captives", []) as Array).size()

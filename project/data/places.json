@@ -179,6 +179,8 @@
   {"as": "Elder Mo", "foe": "Mo", "g": "m", "sect": "Xuanji Sect", "rank": "elder", "face": "gentle", "hair": ["half_up", "a8a8b0"], "beard": "long", "age": 290, "span": 500}],
  "puppet_offer": [
   {"as": "red mask", "g": "m", "face": "calm", "hair": ["long_loose", "1f1a21"], "cloth": "8a3a38", "mark": "mask", "age": 40, "span": 250}],
+ "auction_grudge": [
+  {"bidder": true, "g": "", "age": 35, "span": 120}],
  "road_cultivator": [
   {"as": "campfire rogue", "g": "o", "robe": "village", "cloth": "5b7590", "face": "gentle", "hair": ["high_tail", "33261f"], "age": 29, "span": 130}],
  "hunters_tale": [

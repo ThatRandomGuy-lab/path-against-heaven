@@ -18,6 +18,7 @@ var bt_btn: Button
 var act_box: VBoxContainer
 var nav_box: VBoxContainer
 var people_panel: PeoplePanel
+var auction_panel: AuctionPanel
 var place_title: Label
 var place_desc: Label
 var place_img: TextureRect
@@ -258,6 +259,13 @@ func _build() -> void:
 	age_page = ComingOfAge.new()   # DESIGN/25
 	add_child(age_page)
 	age_page.closed.connect(_refresh)
+	auction_panel = AuctionPanel.new()   # DESIGN/28 c
+	add_child(auction_panel)
+	auction_panel.closed.connect(func():
+		if not c.alive:
+			_death_screen()
+			return
+		_news())
 	people_panel = PeoplePanel.new()   # M1b.3 E
 	add_child(people_panel)
 	people_panel.closed.connect(_refresh)
@@ -1395,15 +1403,43 @@ func _town_moon() -> void:
 	b.disabled = c.spirit_stones < Town.MOON_FEE
 	_btn("Leave", _close_dialog)
 
-## The auction house and the city lord's hall: people to meet. Sales and city business come with parts c and d.
+## The auction house and the city lord's hall.
 func _town_hall(id: String) -> void:
 	_open_dialog(Town.place_name(c.location, id))
 	if id == "auction":
-		_text("Rows of empty chairs before a small stage. On a cushion lies a hammer of green jade.", 21, Color(0.24, 0.18, 0.13))
-		_text("The next sale is still being prepared.")
+		_auction_hall()
+		return
 	else:
 		_text("Red pillars, a cool stone floor, and a long bench for people who wait.", 21, Color(0.24, 0.18, 0.13))
 		_text("Today there is no business for you here.")
+	_btn("Leave", _close_dialog)
+
+## DESIGN/28 c: the auction house between two sales, and the door to the hall when the list hangs out.
+func _auction_hall() -> void:
+	var kept := Auction.collect(life)
+	var days := Auction.days_left(life)
+	var ph := Auction.phase(life)
+	_text("Rows of chairs before a small stage. On a cushion lies a hammer of green jade." if ph != "today" else "Every chair is taken but one. On a cushion lies a hammer of green jade.", 21, Color(0.24, 0.18, 0.13))
+	if kept > 0:
+		_text("\"Your things found a buyer while you were away.\" The clerk counts out %d spirit stones." % kept, 21, Color(0.12, 0.33, 0.16))
+		life.autosave()
+	if ph == "":
+		var wait := days - int(Auction.LIST_DAYS)
+		_text("The next sale is in %d days. The list of goods hangs out ten days before, and until then nobody says a word." % days)
+		_btn("Stay at the inn until the list hangs out (%d day%s)" % [wait, "" if wait == 1 else "s"], func():
+			var ok := life.pass_time(float(wait))
+			life.autosave()
+			if not ok:
+				_close_dialog()
+				_death_screen()
+				return
+			_news()
+			_town_hall("auction"))
+	else:
+		_text("The sale is today." if ph == "today" else "The next sale is in %d day%s, and the list of goods hangs by the door." % [days, "" if days == 1 else "s"])
+		_btn("Go in: goods, bidders and your own finds", func():
+			_close_dialog()
+			auction_panel.open(life))
 	_btn("Leave", _close_dialog)
 
 func _town_clinic() -> void:
@@ -1537,6 +1573,8 @@ func _open_journal() -> void:
 		_text("· " + String(ln), 20)
 	if c.sect != "":
 		_text("Contribution: %d points (%s)" % [c.contribution, c.sect], 20, Color(0.24, 0.18, 0.13))
+	for ln in Auction.journal(life):
+		_text("· " + String(ln), 20)
 	for ln in BountyHall.journal(life):
 		_text("· " + String(ln), 20, Color(0.45, 0.12, 0.06))
 	_text("Your Chronicle is in the character screen (C).", 19, Color(0.24, 0.18, 0.13))
@@ -1582,9 +1620,9 @@ func _open_character(start := "Overview") -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode <= KEY_9 and town.visible and not town.wild and not dialog.visible \
-			and not char_panel.visible and not people_panel.visible and not events.visible and not settings.visible and not age_page.visible:
+			and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not events.visible and not settings.visible and not age_page.visible:
 		town.step(e.keycode - KEY_1)   # the districts of a city
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
 		_open_character()
 		get_viewport().set_input_as_handled()
 
@@ -1605,7 +1643,7 @@ func _after_event() -> void:
 ## M1b.3: the recruiting elder, or the sect asking about your root, at the first quiet moment (nothing else open).
 func _quiet_event() -> void:
 	await get_tree().process_frame   # anything the arrival or a button opens goes first
-	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or age_page.visible or life.world.has("spoils"):
+	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or auction_panel.visible or age_page.visible or life.world.has("spoils"):
 		return
 	if life.coming_of_age():
 		age_page.open(life)
