@@ -9230,5 +9230,285 @@
     "seed": null
    }
   ]
+ },
+ "STY-cel-bai": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022013837-30wj",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98100,
+  "prompt": "masterpiece, best quality, 2d, flat color, cel shading, clean thin lineart, crisp outlines, simple two-tone shading, matte skin, soft muted palette, chinese manhua style, xianxia, 1woman, solo, adult woman, mature female, long straight silver-white hair, half-up hairstyle with a jade hairpin, pale blue eyes, cold elegant beautiful face, white and pale-blue layered hanfu with silver cloud embroidery, slender chinese jian sword at the hip, slim figure, calm serious expression, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-cel-bai_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-cel-tuoba": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022029032-pyr8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98101,
+  "prompt": "masterpiece, best quality, 2d, flat color, cel shading, clean thin lineart, crisp outlines, simple two-tone shading, matte skin, soft muted palette, chinese manhua style, xianxia, 1man, solo, adult man, tall broad muscular tanned man, messy dark red braided long hair with bone beads, golden eyes, red war paint stripe across the nose, fur-trimmed crimson and black clan coat over leather armour, huge curved saber on his back, confident grin, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-cel-tuoba_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-cel-elder": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022037092-gshe",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98102,
+  "prompt": "masterpiece, best quality, 2d, flat color, cel shading, clean thin lineart, crisp outlines, simple two-tone shading, matte skin, soft muted palette, chinese manhua style, xianxia, 1man, solo, old man, elderly sect elder, long grey beard, grey hair in a topknot with a wooden crown, wrinkled face, stern eyes, deep green and white layered daoist robe, holding a jade slip, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-cel-elder_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-cel-xuesha": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022049854-qost",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98103,
+  "prompt": "masterpiece, best quality, 2d, flat color, cel shading, clean thin lineart, crisp outlines, simple two-tone shading, matte skin, soft muted palette, chinese manhua style, xianxia, 1woman, solo, adult woman, mature female, 32 years old, short wavy black hair with one white streak, dark brown eyes, sharp smirk, dark crimson high-collared robe with black iron shoulder guards, bone hairpin, blood-red talisman in hand, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-cel-xuesha_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-cel-fighter": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022112689-jbxz",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98104,
+  "prompt": "masterpiece, best quality, 2d, flat color, cel shading, clean thin lineart, crisp outlines, simple two-tone shading, matte skin, soft muted palette, chinese manhua style, xianxia, 1man, solo, adult man, 24 years old, black hair in a high topknot, white and grey sleeved martial robe, black sash, cloth wrist wraps, black boots, holding a straight chinese jian sword, full body, standing, side view, feet visible, white background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-cel-fighter_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-cel-sect": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022133317-dhve",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98105,
+  "prompt": "masterpiece, best quality, 2d, flat color, cel shading, clean thin lineart, crisp outlines, simple two-tone shading, matte skin, soft muted palette, chinese manhua style, xianxia, scenery, no humans, chinese mountain sect, jade-green tiled halls and pagodas on cloud-wrapped cliffs, stone stairs, pine trees, sea of clouds, wide shot, background art",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-cel-sect_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-cel-wolfking": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022143636-e27b",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98106,
+  "prompt": "masterpiece, best quality, 2d, flat color, cel shading, clean thin lineart, crisp outlines, simple two-tone shading, matte skin, soft muted palette, chinese manhua style, xianxia, no humans, giant silver-maned wolf king standing between three tall standing stones in a dark forest at night, full moon, glowing pale eyes, pale mist, full body",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-cel-wolfking_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-ink-bai": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022157844-g24o",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98100,
+  "prompt": "masterpiece, best quality, 2d, chinese manhua style, bold ink outlines, thick black lineart, varied line weight, hatching, hard cel shading, high contrast shadows, vivid colors, dramatic lighting, xianxia, 1woman, solo, adult woman, mature female, long straight silver-white hair, half-up hairstyle with a jade hairpin, pale blue eyes, cold elegant beautiful face, white and pale-blue layered hanfu with silver cloud embroidery, slender chinese jian sword at the hip, slim figure, calm serious expression, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-ink-bai_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-ink-tuoba": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022217355-zx8j",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98101,
+  "prompt": "masterpiece, best quality, 2d, chinese manhua style, bold ink outlines, thick black lineart, varied line weight, hatching, hard cel shading, high contrast shadows, vivid colors, dramatic lighting, xianxia, 1man, solo, adult man, tall broad muscular tanned man, messy dark red braided long hair with bone beads, golden eyes, red war paint stripe across the nose, fur-trimmed crimson and black clan coat over leather armour, huge curved saber on his back, confident grin, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-ink-tuoba_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-ink-elder": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022238518-retk",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98102,
+  "prompt": "masterpiece, best quality, 2d, chinese manhua style, bold ink outlines, thick black lineart, varied line weight, hatching, hard cel shading, high contrast shadows, vivid colors, dramatic lighting, xianxia, 1man, solo, old man, elderly sect elder, long grey beard, grey hair in a topknot with a wooden crown, wrinkled face, stern eyes, deep green and white layered daoist robe, holding a jade slip, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-ink-elder_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-ink-xuesha": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022246138-2ssa",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98103,
+  "prompt": "masterpiece, best quality, 2d, chinese manhua style, bold ink outlines, thick black lineart, varied line weight, hatching, hard cel shading, high contrast shadows, vivid colors, dramatic lighting, xianxia, 1woman, solo, adult woman, mature female, 32 years old, short wavy black hair with one white streak, dark brown eyes, sharp smirk, dark crimson high-collared robe with black iron shoulder guards, bone hairpin, blood-red talisman in hand, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-ink-xuesha_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-ink-fighter": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022305048-4kgs",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98104,
+  "prompt": "masterpiece, best quality, 2d, chinese manhua style, bold ink outlines, thick black lineart, varied line weight, hatching, hard cel shading, high contrast shadows, vivid colors, dramatic lighting, xianxia, 1man, solo, adult man, 24 years old, black hair in a high topknot, white and grey sleeved martial robe, black sash, cloth wrist wraps, black boots, holding a straight chinese jian sword, full body, standing, side view, feet visible, white background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-ink-fighter_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-ink-sect": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022314512-qw6h",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98105,
+  "prompt": "masterpiece, best quality, 2d, chinese manhua style, bold ink outlines, thick black lineart, varied line weight, hatching, hard cel shading, high contrast shadows, vivid colors, dramatic lighting, xianxia, scenery, no humans, chinese mountain sect, jade-green tiled halls and pagodas on cloud-wrapped cliffs, stone stairs, pine trees, sea of clouds, wide shot, background art",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-ink-sect_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-ink-wolfking": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022326187-cqwv",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98106,
+  "prompt": "masterpiece, best quality, 2d, chinese manhua style, bold ink outlines, thick black lineart, varied line weight, hatching, hard cel shading, high contrast shadows, vivid colors, dramatic lighting, xianxia, no humans, giant silver-maned wolf king standing between three tall standing stones in a dark forest at night, full moon, glowing pale eyes, pale mist, full body",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-ink-wolfking_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-mix-bai": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022427350-ycu7",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, long straight silver-white hair, half-up hairstyle with a jade hairpin, pale blue eyes, cold elegant beautiful face, white and pale-blue layered hanfu with silver cloud embroidery, slender chinese jian sword at the hip, slim figure, calm serious expression, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-mix-bai_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-mix-wolfking": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022427685-oxit",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98106,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, giant wolf king with thick (silver-white fur:1.3) and a long silver mane, standing between three tall standing stones in a moonlit forest, full moon, pale glowing eyes, pale mist, full body",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-mix-wolfking_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-mix-tuoba": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022427367-9jrs",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98101,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 33 years old, tall broad muscular tanned man, messy dark red braided long hair with bone beads, golden eyes, red war paint stripe across the nose, fur-trimmed crimson and black clan coat over leather armour, huge curved saber on his back, (dark red hair:1.3), tanned skin, broad curved chinese dao saber on his back, confident grin, facing viewer, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-mix-tuoba_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-mix-sect": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022427449-6zm3",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98105,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, scenery, no humans, chinese mountain sect, jade-green tiled halls and pagodas on cloud-wrapped cliffs, stone stairs, pine trees, sea of clouds, wide shot, background art, blue sky, full background, detailed background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-mix-sect_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-mix-xuesha": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022427709-vkm5",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98103,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 32 years old, short wavy black hair with one white streak, dark brown eyes, sharp smirk, dark crimson high-collared robe with black iron shoulder guards, bone hairpin, blood-red talisman in hand, upper body, looking at viewer, plain light background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-mix-xuesha_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "STY-mix-fighter": {
+  "batch": "batch8a_style_test",
+  "workflow": "1744820-20261222022427345-65ov",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 98104,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, black hair in a high topknot, white and blue-grey sleeved martial robe, black sash, cloth wrist wraps, black boots, holding a (straight double-edged chinese jian sword:1.3) with a tassel, full body, standing, three-quarter view, feet visible, white background, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch8a_style_test/STY-mix-fighter_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

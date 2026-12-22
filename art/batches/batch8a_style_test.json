@@ -1,0 +1,206 @@
+{
+ "batch": "batch8a_style_test",
+ "buzz_cap": 90,
+ "jobs": [
+  {
+   "id": "STY-cel-bai",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98100,
+   "recipe": "test_cel",
+   "prompt": "1woman, solo, adult woman, mature female, {BAI}, calm serious expression, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ""
+  },
+  {
+   "id": "STY-cel-tuoba",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98101,
+   "recipe": "test_cel",
+   "prompt": "1man, solo, adult man, {TUOBA}, confident grin, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ""
+  },
+  {
+   "id": "STY-cel-elder",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98102,
+   "recipe": "test_cel",
+   "prompt": "1man, solo, old man, elderly sect elder, long grey beard, grey hair in a topknot with a wooden crown, wrinkled face, stern eyes, deep green and white layered daoist robe, holding a jade slip, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ", young"
+  },
+  {
+   "id": "STY-cel-xuesha",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98103,
+   "recipe": "test_cel",
+   "prompt": "1woman, solo, adult woman, mature female, 32 years old, short wavy black hair with one white streak, dark brown eyes, sharp smirk, dark crimson high-collared robe with black iron shoulder guards, bone hairpin, blood-red talisman in hand, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ""
+  },
+  {
+   "id": "STY-cel-fighter",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98104,
+   "recipe": "test_cel",
+   "prompt": "1man, solo, adult man, 24 years old, black hair in a high topknot, white and grey sleeved martial robe, black sash, cloth wrist wraps, black boots, holding a straight chinese jian sword, full body, standing, side view, feet visible, white background, simple background",
+   "mature": false,
+   "neg_extra": ", cropped, close-up"
+  },
+  {
+   "id": "STY-cel-sect",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 98105,
+   "recipe": "test_cel",
+   "prompt": "scenery, no humans, chinese mountain sect, jade-green tiled halls and pagodas on cloud-wrapped cliffs, stone stairs, pine trees, sea of clouds, wide shot, background art",
+   "mature": false,
+   "neg_extra": ", person, people, 1girl, 1boy"
+  },
+  {
+   "id": "STY-cel-wolfking",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 98106,
+   "recipe": "test_cel",
+   "prompt": "no humans, giant silver-maned wolf king standing between three tall standing stones in a dark forest at night, full moon, glowing pale eyes, pale mist, full body",
+   "mature": false,
+   "neg_extra": ", person, people, 1girl, 1boy"
+  },
+  {
+   "id": "STY-ink-bai",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98100,
+   "recipe": "test_ink",
+   "prompt": "1woman, solo, adult woman, mature female, {BAI}, calm serious expression, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ""
+  },
+  {
+   "id": "STY-ink-tuoba",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98101,
+   "recipe": "test_ink",
+   "prompt": "1man, solo, adult man, {TUOBA}, confident grin, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ""
+  },
+  {
+   "id": "STY-ink-elder",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98102,
+   "recipe": "test_ink",
+   "prompt": "1man, solo, old man, elderly sect elder, long grey beard, grey hair in a topknot with a wooden crown, wrinkled face, stern eyes, deep green and white layered daoist robe, holding a jade slip, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ", young"
+  },
+  {
+   "id": "STY-ink-xuesha",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98103,
+   "recipe": "test_ink",
+   "prompt": "1woman, solo, adult woman, mature female, 32 years old, short wavy black hair with one white streak, dark brown eyes, sharp smirk, dark crimson high-collared robe with black iron shoulder guards, bone hairpin, blood-red talisman in hand, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ""
+  },
+  {
+   "id": "STY-ink-fighter",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98104,
+   "recipe": "test_ink",
+   "prompt": "1man, solo, adult man, 24 years old, black hair in a high topknot, white and grey sleeved martial robe, black sash, cloth wrist wraps, black boots, holding a straight chinese jian sword, full body, standing, side view, feet visible, white background, simple background",
+   "mature": false,
+   "neg_extra": ", cropped, close-up"
+  },
+  {
+   "id": "STY-ink-sect",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 98105,
+   "recipe": "test_ink",
+   "prompt": "scenery, no humans, chinese mountain sect, jade-green tiled halls and pagodas on cloud-wrapped cliffs, stone stairs, pine trees, sea of clouds, wide shot, background art",
+   "mature": false,
+   "neg_extra": ", person, people, 1girl, 1boy"
+  },
+  {
+   "id": "STY-ink-wolfking",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 98106,
+   "recipe": "test_ink",
+   "prompt": "no humans, giant silver-maned wolf king standing between three tall standing stones in a dark forest at night, full moon, glowing pale eyes, pale mist, full body",
+   "mature": false,
+   "neg_extra": ", person, people, 1girl, 1boy"
+  },
+  {
+   "id": "STY-mix-bai",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98100,
+   "recipe": "test_mix",
+   "prompt": "1woman, solo, adult woman, mature female, {BAI}, calm serious expression, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ""
+  },
+  {
+   "id": "STY-mix-tuoba",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98101,
+   "recipe": "test_mix",
+   "prompt": "1man, solo, adult man, 33 years old, {TUOBA}, (dark red hair:1.3), tanned skin, broad curved chinese dao saber on his back, confident grin, facing viewer, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ", black hair, from behind, from side, pale skin"
+  },
+  {
+   "id": "STY-mix-xuesha",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98103,
+   "recipe": "test_mix",
+   "prompt": "1woman, solo, adult woman, mature female, 32 years old, short wavy black hair with one white streak, dark brown eyes, sharp smirk, dark crimson high-collared robe with black iron shoulder guards, bone hairpin, blood-red talisman in hand, upper body, looking at viewer, plain light background, simple background",
+   "mature": false,
+   "neg_extra": ""
+  },
+  {
+   "id": "STY-mix-fighter",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 98104,
+   "recipe": "test_mix",
+   "prompt": "1man, solo, adult man, 24 years old, black hair in a high topknot, white and blue-grey sleeved martial robe, black sash, cloth wrist wraps, black boots, holding a (straight double-edged chinese jian sword:1.3) with a tassel, full body, standing, three-quarter view, feet visible, white background, simple background",
+   "mature": false,
+   "neg_extra": ", cropped, close-up, curved sword"
+  },
+  {
+   "id": "STY-mix-sect",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 98105,
+   "recipe": "test_mix",
+   "prompt": "scenery, no humans, chinese mountain sect, jade-green tiled halls and pagodas on cloud-wrapped cliffs, stone stairs, pine trees, sea of clouds, wide shot, background art, blue sky, full background, detailed background",
+   "mature": false,
+   "neg_extra": ", person, people, 1girl, 1boy, white background, japanese castle"
+  },
+  {
+   "id": "STY-mix-wolfking",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 98106,
+   "recipe": "test_mix",
+   "prompt": "no humans, giant wolf king with thick (silver-white fur:1.3) and a long silver mane, standing between three tall standing stones in a moonlit forest, full moon, pale glowing eyes, pale mist, full body",
+   "mature": false,
+   "neg_extra": ", person, people, black fur, black wolf"
+  }
+ ]
+}

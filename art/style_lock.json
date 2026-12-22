@@ -112,6 +112,33 @@
    "cfgScale": 2,
    "prefix": "game prop asset, single isolated object, hand-painted chinese ink wash style with light colour wash, soft painterly brushwork, muted natural colours, die-cut sticker on a pure white background, ",
    "neg": "landscape, scenery, background, horizon, mountains, sky, clouds, water, river, field, meadow, ground plane, multiple objects, frame, border, text, watermark, signature, photo, 3d render, people, person, animal"
+  },
+  "test_cel": {
+   "model": "urn:air:sdxl:checkpoint:civitai:827184@2883731",
+   "ecosystem": "sdxl",
+   "steps": 28,
+   "cfgScale": 6,
+   "_note": "TEST 2026-12-22 (not locked): clean cel-shaded manhua",
+   "prefix": "masterpiece, best quality, 2d, flat color, cel shading, clean thin lineart, crisp outlines, simple two-tone shading, matte skin, soft muted palette, chinese manhua style, xianxia, ",
+   "neg": "worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, extra limbs, watermark, signature, text, artist name, logo, username, child, loli, shota, kid, teenager, underage, young child, chibi, aged down, school uniform, nsfw, nude, nipples, photorealistic, realistic, 3d, render, glossy skin, oily skin, shiny skin, airbrushed, multiple views, comic panels, speech bubble, sound effects, frame, border"
+  },
+  "test_ink": {
+   "model": "urn:air:sdxl:checkpoint:civitai:827184@2883731",
+   "ecosystem": "sdxl",
+   "steps": 28,
+   "cfgScale": 6,
+   "_note": "TEST 2026-12-22 (not locked): bold ink manhua",
+   "prefix": "masterpiece, best quality, 2d, chinese manhua style, bold ink outlines, thick black lineart, varied line weight, hatching, hard cel shading, high contrast shadows, vivid colors, dramatic lighting, xianxia, ",
+   "neg": "worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, extra limbs, watermark, signature, text, artist name, logo, username, child, loli, shota, kid, teenager, underage, young child, chibi, aged down, school uniform, nsfw, nude, nipples, photorealistic, realistic, 3d, render, glossy skin, oily skin, shiny skin, airbrushed, multiple views, comic panels, speech bubble, sound effects, frame, border"
+  },
+  "test_mix": {
+   "model": "urn:air:sdxl:checkpoint:civitai:827184@2883731",
+   "ecosystem": "sdxl",
+   "steps": 28,
+   "cfgScale": 6,
+   "_note": "TEST 2026-12-22 (not locked): refined, between clean and bold",
+   "prefix": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, ",
+   "neg": "worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, extra limbs, watermark, signature, text, artist name, logo, username, child, loli, shota, kid, teenager, underage, young child, chibi, aged down, school uniform, nsfw, nude, nipples, photorealistic, realistic, 3d, render, glossy skin, oily skin, shiny skin, airbrushed, multiple views, comic panels, speech bubble, sound effects, frame, border, monochrome, greyscale, limited palette, white skin, unfinished, coloring book, dark face, face in shadow, silhouette, katana, samurai, japanese clothes, kimono"
   }
  },
  "_note4": "2026-12-19: recipes added for user-supplied models: ink15 (SD1.5 DreamShaper 8 + Chinese Ink Painting LoRA), tree15 (+ Game tree LoRA), icon (Game icon Institute XL, 2dguofeng style)."
