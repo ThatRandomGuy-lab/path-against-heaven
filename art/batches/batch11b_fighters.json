@@ -1,0 +1,78 @@
+{
+ "batch": "batch11b_fighters",
+ "buzz_cap": 48,
+ "jobs": [
+  {
+   "id": "FHAIR-m_c1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 106001,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fhair_m_c1.png",
+   "strength": 0.5,
+   "mature": false,
+   "prompt": "1man, adult man, 24 years old, tied topknot bun, half-up topknot with side lock, short messy hair, long loose straight hair, wild shaggy hair, side view profile facing left, head and collar, solid blue hair, jade-green xianxia robe with high collar, cel shading, firm clean black outlines, hair strands, glossy hair, character design sheet, five heads of the same person with different hairstyles and separate loose hair pieces, (flat plain bright green background:1.2), green screen, simple background",
+   "neg_extra": ", front view, looking at viewer, body, hands, weapon, hat, crown, text, labels, gradient background, green hair, black hair, animal ears, 1girl, female"
+  },
+  {
+   "id": "FHAIR-f_adult",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 106002,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fhair_f_adult.png",
+   "strength": 0.5,
+   "mature": false,
+   "prompt": "1woman, adult woman, 26 years old, tied bun with golden hairpin, long loose straight hair, bangs with braid, half-up bun, long wavy hair, side view profile facing left, head and collar, solid blue hair, jade-green xianxia robe with high collar, cel shading, firm clean black outlines, hair strands, glossy hair, character design sheet, five heads of the same person with different hairstyles and separate loose hair pieces, (flat plain bright green background:1.2), green screen, simple background",
+   "neg_extra": ", front view, looking at viewer, body, hands, weapon, hat, crown, text, labels, gradient background, green hair, black hair, animal ears, 1boy, male"
+  },
+  {
+   "id": "FHAIR-f_youth",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 106003,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fhair_f_youth.png",
+   "strength": 0.5,
+   "mature": false,
+   "prompt": "1woman, adult woman, 20 years old, natural face without makeup, tied bun with golden hairpin, long loose straight hair, bangs with braid, half-up bun, long wavy hair, side view profile facing left, head and collar, solid blue hair, jade-green xianxia robe with high collar, cel shading, firm clean black outlines, hair strands, glossy hair, character design sheet, five heads of the same person with different hairstyles and separate loose hair pieces, (flat plain bright green background:1.2), green screen, simple background",
+   "neg_extra": ", front view, looking at viewer, body, hands, weapon, hat, crown, text, labels, gradient background, green hair, black hair, animal ears, 1boy, male, makeup, lipstick"
+  },
+  {
+   "id": "FVILL-m_c1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106101,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fvill_m_c1.png",
+   "strength": 0.45,
+   "mature": false,
+   "prompt": "1man, solo, adult man, 24 years old, full body, standing, side view facing left, plain poor villager's jade-green hemp tunic with long sleeves, cream crossed collar, wide brown cloth sash with a knot and two cloth tails, plain jade-green front panel without decoration, beige cloth wrist wraps, blue-grey trousers, tall black boots, solid blue hair in a high flowing ponytail, plain white background, simple background, firm clean black outlines",
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, gradient hair, embroidery, silver pattern, ornament, buttons, leather belt, metal buckle, bracers, gloves, camouflage, 1girl"
+  },
+  {
+   "id": "FVILL-f_adult",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106102,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fvill_f_adult.png",
+   "strength": 0.45,
+   "mature": false,
+   "prompt": "1woman, solo, adult woman, 26 years old, closed modest robe, full body, standing, side view facing left, plain poor villager's jade-green hemp tunic with long sleeves, cream crossed collar, wide brown cloth sash with a knot and two cloth tails, plain jade-green front panel without decoration, beige cloth wrist wraps, blue-grey trousers, tall black boots, solid blue hair in a high flowing ponytail, plain white background, simple background, firm clean black outlines",
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, gradient hair, embroidery, silver pattern, ornament, buttons, leather belt, metal buckle, bracers, gloves, camouflage, cleavage, midriff, high heels, male, 1boy"
+  },
+  {
+   "id": "FVILL-f_youth",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106103,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fvill_f_youth.png",
+   "strength": 0.45,
+   "mature": false,
+   "prompt": "1woman, solo, adult woman, 20 years old, slender build, closed modest robe, full body, standing, side view facing left, plain poor villager's jade-green hemp tunic with long sleeves, cream crossed collar, wide brown cloth sash with a knot and two cloth tails, plain jade-green front panel without decoration, beige cloth wrist wraps, blue-grey trousers, tall black boots, solid blue hair in a high flowing ponytail, plain white background, simple background, firm clean black outlines",
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, gradient hair, embroidery, silver pattern, ornament, buttons, leather belt, metal buckle, bracers, gloves, camouflage, cleavage, midriff, high heels, male, 1boy, curvy, large breasts, makeup"
+  }
+ ]
+}

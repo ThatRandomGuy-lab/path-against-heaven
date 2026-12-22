@@ -11513,6 +11513,118 @@
    }
   ]
  },
+ "FHAIR-m_c1": {
+  "batch": "batch11b_fighters",
+  "workflow": "1744820-20261222140743182-lw7b",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106001,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, adult man, 24 years old, tied topknot bun, half-up topknot with side lock, short messy hair, long loose straight hair, wild shaggy hair, side view profile facing left, head and collar, solid blue hair, jade-green xianxia robe with high collar, cel shading, firm clean black outlines, hair strands, glossy hair, character design sheet, five heads of the same person with different hairstyles and separate loose hair pieces, (flat plain bright green background:1.2), green screen, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch11b_fighters/FHAIR-m_c1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FHAIR-f_adult": {
+  "batch": "batch11b_fighters",
+  "workflow": "1744820-20261222140802664-ereu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106002,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, adult woman, 26 years old, tied bun with golden hairpin, long loose straight hair, bangs with braid, half-up bun, long wavy hair, side view profile facing left, head and collar, solid blue hair, jade-green xianxia robe with high collar, cel shading, firm clean black outlines, hair strands, glossy hair, character design sheet, five heads of the same person with different hairstyles and separate loose hair pieces, (flat plain bright green background:1.2), green screen, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch11b_fighters/FHAIR-f_adult_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FHAIR-f_youth": {
+  "batch": "batch11b_fighters",
+  "workflow": "1744820-20261222140817033-d2zm",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106003,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, adult woman, 20 years old, natural face without makeup, tied bun with golden hairpin, long loose straight hair, bangs with braid, half-up bun, long wavy hair, side view profile facing left, head and collar, solid blue hair, jade-green xianxia robe with high collar, cel shading, firm clean black outlines, hair strands, glossy hair, character design sheet, five heads of the same person with different hairstyles and separate loose hair pieces, (flat plain bright green background:1.2), green screen, simple background",
+  "images": [
+   {
+    "path": "art/raw/batch11b_fighters/FHAIR-f_youth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FVILL-m_c1": {
+  "batch": "batch11b_fighters",
+  "workflow": "1744820-20261222140940246-31v7",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106101,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, full body, standing, side view facing left, plain poor villager's jade-green hemp tunic with long sleeves, cream crossed collar, wide brown cloth sash with a knot and two cloth tails, plain jade-green front panel without decoration, beige cloth wrist wraps, blue-grey trousers, tall black boots, solid blue hair in a high flowing ponytail, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch11b_fighters/FVILL-m_c1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FVILL-f_adult": {
+  "batch": "batch11b_fighters",
+  "workflow": "1744820-20261222141053339-nczf",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106102,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, 26 years old, closed modest robe, full body, standing, side view facing left, plain poor villager's jade-green hemp tunic with long sleeves, cream crossed collar, wide brown cloth sash with a knot and two cloth tails, plain jade-green front panel without decoration, beige cloth wrist wraps, blue-grey trousers, tall black boots, solid blue hair in a high flowing ponytail, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch11b_fighters/FVILL-f_adult_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FVILL-f_youth": {
+  "batch": "batch11b_fighters",
+  "workflow": "1744820-20261222141105152-csqa",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106103,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, 20 years old, slender build, closed modest robe, full body, standing, side view facing left, plain poor villager's jade-green hemp tunic with long sleeves, cream crossed collar, wide brown cloth sash with a knot and two cloth tails, plain jade-green front panel without decoration, beige cloth wrist wraps, blue-grey trousers, tall black boots, solid blue hair in a high flowing ponytail, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch11b_fighters/FVILL-f_youth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TOWN-qinghe-0": {
+  "batch": "batch11c_qinghe_city",
+  "workflow": "1744820-20261222142048638-vsbo",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 103100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, background art for a game, elevated front view of an empty street quarter in an ancient chinese river city, no buildings in the foreground, two wide grey flagstone streets with short grass between them, a calm canal with stone banks and a small stone bridge behind the streets, a long grey brick city wall with battlements behind the canal, many small distant tiled rooftops and one tall red drum tower far behind the wall, round leafy trees, misty mountains, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch11c_qinghe_city/TOWN-qinghe-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TOWN-qinghe-1": {
+  "batch": "batch11c_qinghe_city",
+  "workflow": "1744820-20261222142058637-vd3r",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 103101,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, background art for a game, elevated front view of an empty street quarter in an ancient chinese river city, no buildings in the foreground, two wide grey flagstone streets with short grass between them, a calm canal with stone banks and a small stone bridge behind the streets, a long grey brick city wall with battlements behind the canal, many small distant tiled rooftops and one tall red drum tower far behind the wall, round leafy trees, misty mountains, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch11c_qinghe_city/TOWN-qinghe-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
  "AGE-m-calm-mature": {
   "batch": "batch12a_ageing_test",
   "workflow": "1744820-20261222143757939-35rq",

@@ -129,7 +129,7 @@
    "seed": 106570,
    "recipe": "manhua",
    "init_image": "art/raw/guides/age_f_gentle_youth.png",
-   "strength": 0.46,
+   "strength": 0.5,
    "prompt": "1woman, solo, young woman, 20 years old, natural face without makeup, round friendly face, soft curved eyebrows, natural black eyebrows, large clear eyes, brown eyes, natural pale lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
    "mature": false,
    "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1boy, male, bun, ponytail, braid, eyeliner, eyeshadow, blush, heavy makeup, red lips, wrinkles, old, cleavage"
@@ -141,7 +141,7 @@
    "seed": 106577,
    "recipe": "manhua",
    "init_image": "art/raw/guides/age_f_plain_youth.png",
-   "strength": 0.46,
+   "strength": 0.55,
    "prompt": "1woman, solo, young woman, 20 years old, natural face without makeup, plain tanned face, broad cheekbones, freckles, thick straight black eyebrows, determined eyes, brown eyes, natural pale lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, steady honest expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
    "mature": false,
    "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1boy, male, bun, ponytail, braid, eyeliner, eyeshadow, blush, heavy makeup, red lips, wrinkles, old, cleavage"

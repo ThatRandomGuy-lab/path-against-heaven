@@ -787,3 +787,11 @@
 | 2026-12-22 14:38 | batch12a_ageing_test | AGE-m-calm-old | 4.0 | succeeded |
 | 2026-12-22 14:38 | batch12a_ageing_test | AGE-f-proud-middle | 4.0 | succeeded |
 | 2026-12-22 14:39 | batch12a_ageing_test | AGE-f-proud-old | 4.0 | succeeded |
+| 2026-12-22 14:08 | batch11b_fighters | FHAIR-m_c1 | 4.0 | succeeded |
+| 2026-12-22 14:08 | batch11b_fighters | FHAIR-f_adult | 4.0 | succeeded |
+| 2026-12-22 14:08 | batch11b_fighters | FHAIR-f_youth | 4.0 | succeeded |
+| 2026-12-22 14:10 | batch11b_fighters | FVILL-m_c1 | 4.0 | succeeded |
+| 2026-12-22 14:11 | batch11b_fighters | FVILL-f_adult | 4.0 | succeeded |
+| 2026-12-22 14:11 | batch11b_fighters | FVILL-f_youth | 4.0 | succeeded |
+| 2026-12-22 14:20 | batch11c_qinghe_city | TOWN-qinghe-0 | 4.0 | succeeded |
+| 2026-12-22 14:21 | batch11c_qinghe_city | TOWN-qinghe-1 | 4.0 | succeeded |

@@ -117,7 +117,7 @@
    "seed": 106563,
    "recipe": "manhua",
    "init_image": "art/raw/guides/age_m_sharp_youth.png",
-   "strength": 0.46,
+   "strength": 0.5,
    "prompt": "1man, solo, young man, 20 years old, smooth clear skin, clean-shaven, lean face, narrow eyes, high cheekbones, thin slanted eyebrows, slender neck, slender build, sharp straight black eyebrows, determined eyes, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, cool calm expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
    "mature": false,
    "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, makeup, lipstick, long eyelashes, bangs, beard, moustache, stubble, wrinkles, lines around mouth, muscular, harsh face, old, middle-aged, smile"
@@ -129,7 +129,7 @@
    "seed": 106570,
    "recipe": "manhua",
    "init_image": "art/raw/guides/age_m_gentle_youth.png",
-   "strength": 0.46,
+   "strength": 0.55,
    "prompt": "1man, solo, young man, 20 years old, smooth clear skin, clean-shaven, round friendly face, soft wide nose, slender neck, slender build, natural black eyebrows, large clear eyes, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, friendly faint smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
    "mature": false,
    "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, makeup, lipstick, long eyelashes, bangs, beard, moustache, stubble, wrinkles, lines around mouth, muscular, harsh face, old, middle-aged"

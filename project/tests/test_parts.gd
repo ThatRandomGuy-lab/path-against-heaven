@@ -112,15 +112,37 @@ func _initialize() -> void:
 			for r2 in ["end_l", "end_r"]: need.append([pl.walls, r2])
 			for r2 in ["roof_l", "roof_m1", "roof_m2", "roof_m3", "roof_r"]: need.append([pl.roof, r2])
 			for e in pl.get("extras", []): need.append(["village", e[0]])
+		var boards: Array = pl.get("signs", [])
+		for sg in boards:
+			if sg[0] != "": need.append(["village", sg[0]])
 		for n in need:
 			if Building.meta(n[0], n[1]).is_empty() or not ResourceLoader.exists("%s%s/%s.png" % [Building.DIR, n[0], n[1]]):
 				gone.append("%s: %s" % [k, str(n)])
 		var bld := Building.new()
 		bld.build(pl)
-		if bld.get_child_count() != need.size() - (0 if pl.has("single") else 5 - (pl.bays as Array).size()) + (8 if pl.get("floors", 1) == 2 else 0):
+		if bld.get_child_count() != need.size() - (0 if pl.has("single") else 5 - (pl.bays as Array).size()) + (8 if pl.get("floors", 1) == 2 else 0) + boards.size():   # each board has its writing
 			gone.append("%s: %d pieces" % [k, bld.get_child_count()])
 		bld.free()
 	check(gone.is_empty(), "%d buildings: every part exists and is placed (%s)" % [Building.PLANS.size(), str(gone)])
+	# --- fight figures: every painted hairstyle has its fighting version, in the uniform and in village clothes (L2)
+	var no_hair := []
+	for g4 in [["m_c1", "male"], ["f_adult", "female"], ["f_youth", "female"]]:
+		for cl in ["", "_village"]:
+			var rj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/rigs/%s%s/rig.json" % [g4[0], cl]))
+			for hp in PersonLook.options("hair", g4[1]).filter(func(q): return q.painted and q.id != "high_tail"):   # the ponytail is the figure itself
+				if not rj.hair.has(hp.id):
+					no_hair.append("%s%s: %s" % [g4[0], cl, hp.id])
+					continue
+				var hr := CutoutRig.new()
+				hr.load_rig(g4[0] + cl, 0.27, BodyShape.PRESETS.heavy, hp.id)
+				if hr.bones.has("hair_back") != (rj.hair[hp.id].back != null):
+					no_hair.append("%s%s: %s hanging hair" % [g4[0], cl, hp.id])
+				for mv in ["idle", "run", "atk_sword_0", "hurt_heavy"]:
+					hr.animate({"move": mv, "t": 0.3, "prog": 0.5, "no_blend": true, "stance": ""}, 0.05)
+				if hr.bones.has("hair_back") and hr.bones.hair_back.position.distance_to(hr._local_point(hr.bones.chest, hr.bones.head, hr._attach.filter(func(q): return q[0] == hr.bones.hair_back)[0][2])) > 0.5:
+					no_hair.append("%s: hair left the head" % hp.id)
+				hr.free()
+	check(no_hair.is_empty(), "every painted hairstyle also fights, in both outfits (%s)" % str(no_hair.slice(0, 3)))
 	# --- portraits (L1.4)
 	var pt_bad := []
 	var pt_seen := {}

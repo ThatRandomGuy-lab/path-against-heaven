@@ -1,0 +1,30 @@
+{
+ "batch": "batch11c_qinghe_city",
+ "buzz_cap": 12,
+ "jobs": [
+  {
+   "id": "TOWN-qinghe-0",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 103100,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/town_qinghe.png",
+   "strength": 0.5,
+   "prompt": "no humans, scenery, background art for a game, elevated front view of an empty street quarter in an ancient chinese river city, no buildings in the foreground, two wide grey flagstone streets with short grass between them, a calm canal with stone banks and a small stone bridge behind the streets, a long grey brick city wall with battlements behind the canal, many small distant tiled rooftops and one tall red drum tower far behind the wall, round leafy trees, misty mountains, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, 1girl, 1boy, torii, text, frame, night, sunset, animal, modern, car, cherry blossoms, snow, large building in foreground"
+  },
+  {
+   "id": "TOWN-qinghe-1",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 103101,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/town_qinghe.png",
+   "strength": 0.62,
+   "prompt": "no humans, scenery, background art for a game, elevated front view of an empty street quarter in an ancient chinese river city, no buildings in the foreground, two wide grey flagstone streets with short grass between them, a calm canal with stone banks and a small stone bridge behind the streets, a long grey brick city wall with battlements behind the canal, many small distant tiled rooftops and one tall red drum tower far behind the wall, round leafy trees, misty mountains, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+   "mature": false,
+   "neg_extra": ", people, 1girl, 1boy, torii, text, frame, night, sunset, animal, modern, car, cherry blossoms, snow, large building in foreground"
+  }
+ ]
+}

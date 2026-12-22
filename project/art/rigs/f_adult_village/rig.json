@@ -1,0 +1,416 @@
+{
+ "name": "f_adult_village",
+ "facing": "left",
+ "fist": [
+  -17,
+  33
+ ],
+ "rest": {
+  "head": 9
+ },
+ "two_hand": true,
+ "parts": {
+  "pelvis": {
+   "parent": null,
+   "z": 0,
+   "pivot": [
+    404,
+    700
+   ],
+   "origin": [
+    280,
+    422
+   ],
+   "size": [
+    241,
+    329
+   ]
+  },
+  "chest": {
+   "parent": "pelvis",
+   "z": 4,
+   "pivot": [
+    404,
+    478
+   ],
+   "origin": [
+    319,
+    225
+   ],
+   "size": [
+    243,
+    231
+   ]
+  },
+  "head": {
+   "parent": "chest",
+   "z": 3,
+   "pivot": [
+    425,
+    238
+   ],
+   "origin": [
+    319,
+    59
+   ],
+   "size": [
+    163,
+    242
+   ]
+  },
+  "hair_back": {
+   "parent": "head",
+   "z": 2,
+   "pivot": [
+    466,
+    112
+   ],
+   "origin": [
+    450,
+    59
+   ],
+   "size": [
+    189,
+    190
+   ]
+  },
+  "arm_up_front": {
+   "parent": "chest",
+   "z": 7,
+   "pivot": [
+    523,
+    330
+   ],
+   "origin": [
+    482,
+    293
+   ],
+   "size": [
+    100,
+    218
+   ]
+  },
+  "arm_lo_front": {
+   "parent": "arm_up_front",
+   "z": 6,
+   "pivot": [
+    533,
+    470
+   ],
+   "origin": [
+    494,
+    430
+   ],
+   "size": [
+    90,
+    203
+   ]
+  },
+  "hand_front": {
+   "parent": "arm_lo_front",
+   "z": 5,
+   "pivot": [
+    522,
+    612
+   ],
+   "origin": [
+    468,
+    591
+   ],
+   "size": [
+    76,
+    100
+   ]
+  },
+  "arm_up_back": {
+   "parent": "pelvis",
+   "z": -1,
+   "pivot": [
+    385,
+    344
+   ],
+   "origin": [
+    344,
+    307
+   ],
+   "size": [
+    100,
+    218
+   ],
+   "attach": {
+    "to": "chest",
+    "at": [
+     385,
+     344
+    ]
+   }
+  },
+  "arm_lo_back": {
+   "parent": "arm_up_back",
+   "z": -2,
+   "pivot": [
+    395,
+    484
+   ],
+   "origin": [
+    356,
+    444
+   ],
+   "size": [
+    90,
+    203
+   ]
+  },
+  "hand_back": {
+   "parent": "arm_lo_back",
+   "z": -3,
+   "pivot": [
+    384,
+    626
+   ],
+   "origin": [
+    330,
+    605
+   ],
+   "size": [
+    76,
+    100
+   ]
+  },
+  "thigh_front": {
+   "parent": "pelvis",
+   "z": 1,
+   "pivot": [
+    446,
+    676
+   ],
+   "origin": [
+    372,
+    602
+   ],
+   "size": [
+    207,
+    332
+   ]
+  },
+  "shin_front": {
+   "parent": "thigh_front",
+   "z": -2,
+   "pivot": [
+    528,
+    898
+   ],
+   "origin": [
+    486,
+    895
+   ],
+   "size": [
+    124,
+    296
+   ],
+   "sole": [
+    [
+     538,
+     1184
+    ],
+    [
+     599,
+     1184
+    ]
+   ]
+  },
+  "thigh_back": {
+   "parent": "pelvis",
+   "z": 0,
+   "pivot": [
+    358,
+    676
+   ],
+   "origin": [
+    247,
+    613
+   ],
+   "size": [
+    177,
+    312
+   ]
+  },
+  "shin_back": {
+   "parent": "thigh_back",
+   "z": -4,
+   "pivot": [
+    318,
+    898
+   ],
+   "origin": [
+    177,
+    888
+   ],
+   "size": [
+    183,
+    278
+   ],
+   "sole": [
+    [
+     187,
+     1159
+    ],
+    [
+     320,
+     1146
+    ]
+   ]
+  },
+  "apron": {
+   "parent": "pelvis",
+   "z": 2,
+   "pivot": [
+    368,
+    500
+   ],
+   "origin": [
+    284,
+    485
+   ],
+   "size": [
+    177,
+    224
+   ]
+  },
+  "sash_tail": {
+   "parent": "pelvis",
+   "z": 3,
+   "pivot": [
+    372,
+    470
+   ],
+   "origin": [
+    330,
+    485
+   ],
+   "size": [
+    81,
+    157
+   ]
+  }
+ },
+ "hair": {
+  "high_bun": {
+   "head": {
+    "origin": [
+     334,
+     65
+    ],
+    "size": [
+     156,
+     233
+    ]
+   },
+   "back": null
+  },
+  "long_loose": {
+   "head": {
+    "origin": [
+     314,
+     92
+    ],
+    "size": [
+     179,
+     208
+    ]
+   },
+   "back": {
+    "pivot": [
+     452,
+     192
+    ],
+    "origin": [
+     417,
+     187
+    ],
+    "size": [
+     87,
+     212
+    ]
+   }
+  },
+  "side_braid": {
+   "head": {
+    "origin": [
+     334,
+     93
+    ],
+    "size": [
+     160,
+     211
+    ]
+   },
+   "back": {
+    "pivot": [
+     452,
+     228
+    ],
+    "origin": [
+     436,
+     223
+    ],
+    "size": [
+     66,
+     220
+    ]
+   }
+  },
+  "bun_half": {
+   "head": {
+    "origin": [
+     314,
+     65
+    ],
+    "size": [
+     180,
+     233
+    ]
+   },
+   "back": {
+    "pivot": [
+     452,
+     192
+    ],
+    "origin": [
+     417,
+     187
+    ],
+    "size": [
+     87,
+     212
+    ]
+   }
+  },
+  "wavy": {
+   "head": {
+    "origin": [
+     335,
+     83
+    ],
+    "size": [
+     159,
+     215
+    ]
+   },
+   "back": {
+    "pivot": [
+     452,
+     192
+    ],
+    "origin": [
+     411,
+     187
+    ],
+    "size": [
+     109,
+     207
+    ]
+   }
+  }
+ }
+}
