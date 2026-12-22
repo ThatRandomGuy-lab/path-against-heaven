@@ -57,7 +57,7 @@ func _ready() -> void:
 	life_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	life_row.add_theme_constant_override("separation", 24)
 	box.add_child(life_row)
-	for spec in [["New life", func(): get_tree().change_scene_to_file("res://scenes/create.tscn")],
+	for spec in [["New life", func(): get_tree().change_scene_to_file("res://scenes/prologue.tscn")],
 			["Continue", _continue]]:
 		var lb := Button.new()
 		lb.text = spec[0]

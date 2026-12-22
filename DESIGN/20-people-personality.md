@@ -1,5 +1,7 @@
 # 20 · People and personality (M1b.3 part E)
 
+> **2026-12-23:** the people, rules and scene list stay; their **secrets are new** (`DESIGN/32` §7), and all 60 scenes are rewritten in the new style (`DESIGN/30` Part 0).
+
 Your answers (2026-12-22): **these 12 people** · a **People list plus visits** · **5 scenes each = 60** · talk, spar, gifts, help or enemies · **personality for you and for them**, 5 pairs · it changes **people and special choices**, never fight numbers · you **start neutral** and your choices move you.
 
 ## 1. Personality 性情

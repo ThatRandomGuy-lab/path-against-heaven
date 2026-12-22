@@ -12954,5 +12954,635 @@
     "seed": null
    }
   ]
+ },
+ "OP-peak": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214526304-yznu",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, nine tall steep mountains in a row at night, golden palaces and thousands of warm lamps on every mountain, sea of clouds below, huge starry sky, full moon, majestic, vast scale, deep blue and gold, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/OP-peak_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/OP-peak_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "OP-terrace": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214547253-a8iy",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, a huge round white stone terrace on top of the highest mountain above a sea of clouds at night, low stone rails, a small low tea table with a tea tray in the middle, a tall empty gate of light far behind, stars, moonlight, majestic, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/OP-terrace_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/OP-terrace_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "OP-burning": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214603110-if5f",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140040,
+  "prompt": "(no humans:1.3), scenery, background art for a game, ancient china, xianxia world, nine mountains burning at night, collapsing palaces, red fire and black smoke, a long jagged glowing white crack across the dark sky above the highest mountain, falling rocks, apocalyptic, vast scale, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/OP-burning_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/OP-burning_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "OP-tear": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214715758-6fqb",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140060,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, view upwards at a black night sky torn open by a huge jagged crack of white light, broken stone pillars and pieces of a palace floating and falling around it, golden sparks, one tiny green glowing jade in the centre, dramatic, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/OP-tear_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/OP-tear_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "OP-hut": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214740544-7i26",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140080,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, inside a very poor small wooden hut before dawn, a straw mat with a thin blanket on an earth floor, clay jar, small window with pale blue morning light, dust in the light, quiet, humble, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/OP-hut_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/OP-hut_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-gem_found": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214806740-aryi",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, a hill at night, an old dead tree split by lightning, a deep hole dug between its roots, soft green light shining up out of the hole from a small jade stone, stars, dark grass, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-gem_found_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-gem_found_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-burning_night": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214832268-w0l1",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140120,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, small town square on a winter night with snow on the roofs, a very tall straw doll on a wooden pole burning with bright fire, straw effigy with a plain white mask, sparks, paper lanterns on the houses, empty snowy ground in front, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-burning_night_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-burning_night_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-statue_qingxu": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214849269-3fdy",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140140,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no living humans:1.2), scenery, background art for a game, ancient china, xianxia world, dark great hall of a poor righteous sect, one colossal golden statue of an ancient bearded swordsman standing with both hands on his sword, incense smoke, wooden pillars, candles, empty floor in front, low angle, awe, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-statue_qingxu_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-statue_qingxu_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-statue_xuanji": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214909065-s5uz",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140160,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no living humans:1.2), scenery, background art for a game, ancient china, xianxia world, bright great hall of white jade, one colossal white jade statue of a proud woman in long robes holding a round mirror in both hands, blue silk banners, incense smoke, empty polished floor in front, low angle, awe, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-statue_xuanji_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-statue_xuanji_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-statue_xuesha": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214928275-ysub",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140180,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no living humans:1.2), scenery, background art for a game, ancient china, xianxia world, dark cavern hall with red light, one colossal black stone statue of a fierce warrior in torn robes holding a small oil lamp in his hand, red candles, blood red pool, empty floor in front, low angle, awe, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-statue_xuesha_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-statue_xuesha_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-herbs_withered": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222214954643-43m3",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, terraced herb garden on a mountain at grey dawn, all plants dead and withered to grey dust, one round circle of ash in the middle, wooden fence, mist, ominous, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-herbs_withered_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-herbs_withered_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-first_form": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215009292-7r5o",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140220,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, sunny quiet courtyard on a high mountain, bamboo, a chopping block with firewood, a small wooden training sword leaning on it, warm golden morning light, nostalgic, dreamlike haze, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-first_form_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-first_form_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-four_cups": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215028332-fp6y",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140240,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, close view of a low black tea table on a white stone terrace at night, a tray with four small white tea cups and a teapot, steam rising, moonlight, sea of clouds behind, quiet, ominous, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-four_cups_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-four_cups_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-star_room": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215045738-atop",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140260,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, round stone chamber inside a mountain, a golden star map inlaid in the floor, bronze astronomy rings, a tall broken round mirror on a stand glowing pale blue, dust, moonlight from a hole in the roof, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-star_room_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-star_room_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-lamp_altar": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215101604-060s",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140280,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, dark red cavern, old stone altar with dried red channels, on it one very small oil lamp burning with a warm golden flame, thick darkness around, solemn, sad, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-lamp_altar_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-lamp_altar_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-tablet": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215117759-zkb4",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140300,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, a tall old grey stone tablet in a snowy pine forest clearing, four vertical grooves carved in it, the last groove destroyed by deep scratches, moss, cold light, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-tablet_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-tablet_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-tianhen_road": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215136385-joc5",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140320,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, a giant broken stone stairway climbing between huge shattered floating mountains, ruined palaces, white glowing scar across the dark sky high above, cold wind, vast scale, lonely, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-tianhen_road_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-tianhen_road_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-tianhen_top": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215204505-ihqu",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140340,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, a small broken round stone platform at the end of the world, a great pillar of white light coming down from a jagged crack in the black sky, an old sword stuck in the stone, chains of light, floating rocks, majestic, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-tianhen_top_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-tianhen_top_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-mended_sky": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215221465-jhcr",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140360,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, sunrise over nine broken mountains covered with fresh green grass and flowers, clear golden sky, a thin healed line of five colours like a rainbow high in the sky, peaceful, hopeful, vast, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/SC-mended_sky_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/SC-mended_sky_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "OP-peak2": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215247392-abpm",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140500,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, (many tall narrow stone peaks like pillars:1.3) side by side rising out of a sea of clouds at midnight, chinese palaces with curved tiled roofs and thousands of tiny warm lamps on every peak, stone bridges between the peaks, huge starry sky, one full moon, majestic, vast scale, deep blue and gold, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/OP-peak2_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/OP-peak2_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "OP-terrace2": {
+  "batch": "batch14a_story",
+  "workflow": "1744820-20261222215314074-xtot",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 140520,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, (huge empty round white stone terrace:1.3) with low stone rails on top of the highest peak above a sea of clouds at midnight, wide view, a small low tea table in the middle, a tall stone gate with curved roof far behind, starry sky, full moon, cold blue moonlight, majestic, detailed anime film background, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch14a_story/OP-terrace2_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14a_story/OP-terrace2_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-sovereign": {
+  "batch": "batch14b_sovereign",
+  "workflow": "1744820-20261222215436757-lnvm",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 141000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, solo, 1other, androgynous adult, upper body, front view, looking at viewer, (smooth white jade mask covering the whole face:1.4), narrow dark eye slits, very long straight white hair, tall golden crown, layered white and gold daoist robes with high collar, calm, majestic, night sky with stars and full moon behind, pale green light glowing at the chest",
+  "images": [
+   {
+    "path": "art/raw/batch14b_sovereign/PP-sovereign_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14b_sovereign/PP-sovereign_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-gem_found": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215455987-5rdt",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (small glowing green jade stone lying in a hole in the earth:1.5), close view of the ground, dug soil, withered grey grass around it, soft green light rays, night, grassy hill, stars",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-gem_found_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-gem_found_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-burning_night": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215512880-ocu6",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, scenery, (giant burning straw doll:1.5), huge scarecrow of straw in a white robe with a painted wooden mask, standing in flames, sparks, ancient chinese village square at night, dark silhouettes of a crowd from behind with torches, snow on the roofs",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-burning_night_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-burning_night_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-saint_qingxu": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215530499-t3l5",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (giant grey stone statue of a man in daoist robes:1.5), both hands resting on the hilt of a long straight chinese sword, stone face, topknot, chinese temple hall, red pillars, incense smoke, candles, from below",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-saint_qingxu_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-saint_qingxu_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-saint_xuanji": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215557328-modm",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (giant white jade statue of a woman in flowing hanfu:1.5), holding a round bronze mirror in front of her chest, calm proud carved face, star ornaments in her hair, chinese temple hall, blue lanterns, incense smoke, from below",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-saint_xuanji_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-saint_xuanji_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-saint_xuesha": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215614979-v8o1",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142040,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (giant dark red iron statue of a man in robes:1.5), both open hands stretched out, thin red streams running from the hands into a basin, long hair, sad carved face, dark chinese temple hall, red candles, from below",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-saint_xuesha_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-saint_xuesha_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-herbs_withered": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215631196-cjxe",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142050,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (garden field with rows of dead withered grey plants:1.5), dry cracked earth, grey leaves turning to dust, wooden fence, small chinese farmhouse, pale cold dawn, mist, bleak",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-herbs_withered_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-herbs_withered_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-first_form": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215650121-7by0",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142060,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (small snowy courtyard of an old chinese house:1.4), (one wooden sword stuck upright in the snow:1.4), many footprints in the snow, broken stone wall, bare plum tree, winter evening, falling snow, blue light, one warm window",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-first_form_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-first_form_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-four_cups": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215706708-8yle",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142070,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (four small white teacups in a row on a dark wooden tray:1.5), close-up, steam, low table on a stone terrace, night, moonlight, sea of clouds far below, stars",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-four_cups_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-four_cups_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-star_room": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215724243-bjrz",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142080,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (round stone chamber, all walls covered with carved star charts and constellation lines:1.5), faint blue glowing lines, dust, a small broken piece of a bronze mirror on the floor, darkness, one beam of light",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-star_room_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-star_room_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-lamp_altar": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215752796-hagl",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142090,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (one very small clay oil lamp with a tiny golden flame:1.5) on a wide black stone altar, dark cave temple, old dried red stains, carved signs, deep shadows, lonely, warm glow",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-lamp_altar_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-lamp_altar_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-tianhen_road": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215818073-em37",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (broken floating pieces of mountains in the sky:1.5), ruined stone stairway leading upwards between them, broken chinese stone gate, purple lightning, a long white crack across the night sky",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-tianhen_road_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-tianhen_road_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-tianhen_top": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215834901-ta44",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142110,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, scenery, wide view, (huge white glowing crack across the whole night sky:1.5), torn sky, (one old man with very long white hair seen from behind, both arms raised high to the sky:1.3), ragged grey robes, ruined round stone terrace, broken pillars, dark clouds",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-tianhen_top_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-tianhen_top_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "S2-four_cups2": {
+  "batch": "batch14c_story2",
+  "workflow": "1744820-20261222215941265-t9t6",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 142200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), still life, (four plain white porcelain cups filled with green tea:1.5), cups standing in a row on a lacquered tray, chinese tea ceremony, low wooden table, night, blue moonlight, full moon, sea of clouds in the background",
+  "images": [
+   {
+    "path": "art/raw/batch14c_story2/S2-four_cups2_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch14c_story2/S2-four_cups2_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

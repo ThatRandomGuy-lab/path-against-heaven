@@ -148,7 +148,7 @@ func _parse_story() -> void:
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
 			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent",
 			"show_root", "hide_mutation", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join",
-			"task_done", "rank_up", "late_enter", "like", "trait", "remember", "look_set"]:
+			"task_done", "rank_up", "late_enter", "like", "trait", "remember", "look_set", "story_end"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
 	story.bind_external_function("persona", self, "_x_persona", true)
@@ -168,6 +168,7 @@ func _parse_story() -> void:
 	story.bind_external_function("wish", self, "_x_wish", true)
 	story.bind_external_function("wish_end", self, "_x_wish_end", false)
 	story.bind_external_function("look", self, "_x_look", true)
+	story.bind_external_function("night", self, "_x_night", true)
 	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 
@@ -450,6 +451,13 @@ func _x_look_set(part, value):
 		return false
 	_show_you()
 	return true
+
+## DESIGN/32: what you answered in the opening ("tea": thanked, cold, silent · "disciples": accused, asked, drew), "" if skipped.
+func _x_night(what):
+	return String((Story.state(life).night as Dictionary).get(String(what), ""))
+
+func _x_story_end(how):
+	Story.finish(life, String(how))
 
 func _x_look(part):
 	return PersonLook.read(life.c.person(), life.c.age_years(), String(part))

@@ -1731,6 +1731,8 @@ func _quiet_event() -> void:
 		age_page.open(life)
 		return
 	var ev := SectExam.take_quiet(life)
+	if ev == "":
+		ev = Story.take(life)   # DESIGN/32: the main story, at a quiet moment at home
 	if ev == "" and c.alive:
 		ev = People.take_visit(life)   # M1b.3 E: somebody comes to see you
 	if ev != "":

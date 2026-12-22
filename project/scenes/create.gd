@@ -894,7 +894,10 @@ func _begin() -> void:
 	var cv := _make_cultivator()
 	if Life.list_lives().any(func(x): return x.slot == slot and x.incompatible):
 		SaveSystem.set_aside(slot)
-	Life.start_new(cv, rng.randi(), slot)
+	var l := Life.start_new(cv, rng.randi(), slot)
+	Story.begin(l, get_tree().root.get_meta("prologue", {}))   # DESIGN/32: what you answered on the last night
+	if get_tree().root.has_meta("prologue"):
+		get_tree().root.remove_meta("prologue")
 	get_tree().change_scene_to_file("res://scenes/residence.tscn")
 
 # ================================================================ ceremony widgets

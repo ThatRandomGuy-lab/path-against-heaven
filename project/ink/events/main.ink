@@ -70,6 +70,8 @@ EXTERNAL opinion(who)
 EXTERNAL remember(who, text)
 EXTERNAL look_set(part, value)
 EXTERNAL look(part)
+EXTERNAL night(what)
+EXTERNAL story_end(how)
 
 VAR realm = 1
 VAR layer = 1

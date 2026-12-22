@@ -14,7 +14,7 @@ Two rules follow from that:
 |---|---|
 | Heart of the game | Life of a cultivator |
 | Story | No fixed story. People act every month; the game turns what happens into events, using text pieces we write. Works offline, no AI while you play |
-| Old plot (reborn formation master, black seed, sect villains, Heaven's harvest) | Hidden secrets to find or ignore |
+| Main story *Three Disciples* (`DESIGN/32`, 2026-12-23) | Can be followed or ignored |
 | Direction | Fully free: the game never tells you your goal |
 | The 12 written people, 60 scenes | Stay as special people, rebuilt from the kit with one or two parts only they have |
 | World | 300 or more people with their own lives; five regions first, seven later |

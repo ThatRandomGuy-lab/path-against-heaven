@@ -13,7 +13,7 @@ const DIR = process.env.INK_DIR || path.join(ROOT, "project", "ink", "events");
 const OUT = process.env.INK_OUT || path.join(ROOT, "project", "ink");
 const KEYS = new Set(["id", "title", "trigger", "region", "location", "weight", "cond", "once", "cooldown", "cg", "adult", "kind", "dark",
   "who", "scene", "visit", "gap", "layer", "like", "open"]);
-const TRIGGERS = new Set(["travel", "enter", "rest", "tavern", "seclusion", "month", "service", "realm", "mission", "person"]);
+const TRIGGERS = new Set(["travel", "enter", "rest", "tavern", "seclusion", "month", "service", "realm", "mission", "person", "story"]);
 const COND_NAMES = new Set(["realm", "layer", "ladder", "start", "location", "region", "stones", "age", "injured", "tide", "tide_rumour",
   "spring", "flag", "male", "sect", "rank", "open_air", "and", "or", "not", "true", "false",
   "infamy", "karma", "impurity", "talent", "rare_talent", "attr", "raid", "raid_rumour", "raid_village", "root_tier", "shown_root", "opinion", "persona", "look"]);

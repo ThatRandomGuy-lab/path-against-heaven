@@ -123,6 +123,16 @@ class CondBase extends RefCounted:
 		return People.persona(life, n)
 	func flag(n: String) -> bool:
 		return bool(life.world.flags.get(n, false))
+	## DESIGN/32: the main story. The month (1 to 12, 11 holds the longest night), a story scene you have seen, a secret
+	## realm whose inheritance is yours, and how many of the three keepsakes you carry.
+	func month() -> int:
+		return int(fposmod(life.c.day, Cultivation.DAYS_PER_YEAR) / Life.MONTH) + 1
+	func saw(id: String) -> bool:
+		return Story.saw(life, id)
+	func realm_done(id: String) -> bool:
+		return SecretRealm.inherited(life, id)
+	func keepsakes() -> int:
+		return Story.keepsakes(life)
 	## M1b.2c 2.5: here is a raided village whose fate is not settled yet.
 	func raid_village() -> bool:
 		return World.raid_village_open(life)

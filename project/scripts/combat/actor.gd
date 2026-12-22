@@ -389,6 +389,8 @@ func _tick(dt: float) -> void:
 			for f in world.hostile_actors(team):
 				if f.alive() and f.position.distance_to(position) < 150.0:
 					f.take_hit(4.0 * power, position, 0.0, {"burn": 3.0} if ph == "nine_yang" else {"slow": 1.0, "chill": 1}, self)
+	if hp_regen < 0.0 and alive():   # DESIGN/32: poison that weakens but does not kill
+		hp = maxf(minf(hp, max_hp * 0.05), hp + max_hp * hp_regen * dt)
 	if hp_regen > 0.0 and alive() and hp < max_hp:
 		hp = minf(max_hp, hp + max_hp * hp_regen * dt)
 	if heal_left > 0.0:

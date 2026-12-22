@@ -1,0 +1,136 @@
+{
+ "batch": "batch14c_story2",
+ "buzz_cap": 115,
+ "jobs": [
+  {
+   "id": "S2-gem_found",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142000,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (small glowing green jade stone lying in a hole in the earth:1.5), close view of the ground, dug soil, withered grey grass around it, soft green light rays, night, grassy hill, stars",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, tree, lightning, portal"
+  },
+  {
+   "id": "S2-burning_night",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142010,
+   "recipe": "manhua",
+   "prompt": "scenery, (giant burning straw doll:1.5), huge scarecrow of straw in a white robe with a painted wooden mask, standing in flames, sparks, ancient chinese village square at night, dark silhouettes of a crowd from behind with torches, snow on the roofs",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, snowman, cute, face close-up"
+  },
+  {
+   "id": "S2-saint_qingxu",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142020,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (giant grey stone statue of a man in daoist robes:1.5), both hands resting on the hilt of a long straight chinese sword, stone face, topknot, chinese temple hall, red pillars, incense smoke, candles, from below",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, gold statue, elf ears, person"
+  },
+  {
+   "id": "S2-saint_xuanji",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142030,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (giant white jade statue of a woman in flowing hanfu:1.5), holding a round bronze mirror in front of her chest, calm proud carved face, star ornaments in her hair, chinese temple hall, blue lanterns, incense smoke, from below",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, mask, person, cleavage"
+  },
+  {
+   "id": "S2-saint_xuesha",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142040,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (giant dark red iron statue of a man in robes:1.5), both open hands stretched out, thin red streams running from the hands into a basin, long hair, sad carved face, dark chinese temple hall, red candles, from below",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, dragon, demon, teapot, person"
+  },
+  {
+   "id": "S2-herbs_withered",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142050,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (garden field with rows of dead withered grey plants:1.5), dry cracked earth, grey leaves turning to dust, wooden fence, small chinese farmhouse, pale cold dawn, mist, bleak",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, sun, mountain, orange, flowers, green"
+  },
+  {
+   "id": "S2-first_form",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142060,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (small snowy courtyard of an old chinese house:1.4), (one wooden sword stuck upright in the snow:1.4), many footprints in the snow, broken stone wall, bare plum tree, winter evening, falling snow, blue light, one warm window",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, fire, autumn, shrine"
+  },
+  {
+   "id": "S2-four_cups",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142070,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (four small white teacups in a row on a dark wooden tray:1.5), close-up, steam, low table on a stone terrace, night, moonlight, sea of clouds far below, stars",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, teapot, kettle, saucer, daylight"
+  },
+  {
+   "id": "S2-star_room",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142080,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (round stone chamber, all walls covered with carved star charts and constellation lines:1.5), faint blue glowing lines, dust, a small broken piece of a bronze mirror on the floor, darkness, one beam of light",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, window, clock, compass"
+  },
+  {
+   "id": "S2-lamp_altar",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142090,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (one very small clay oil lamp with a tiny golden flame:1.5) on a wide black stone altar, dark cave temple, old dried red stains, carved signs, deep shadows, lonely, warm glow",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, teapot, genie lamp, big fire, bonfire"
+  },
+  {
+   "id": "S2-tianhen_road",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142100,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), scenery, (broken floating pieces of mountains in the sky:1.5), ruined stone stairway leading upwards between them, broken chinese stone gate, purple lightning, a long white crack across the night sky",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, tree, castle"
+  },
+  {
+   "id": "S2-tianhen_top",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142110,
+   "recipe": "manhua",
+   "prompt": "scenery, wide view, (huge white glowing crack across the whole night sky:1.5), torn sky, (one old man with very long white hair seen from behind, both arms raised high to the sky:1.3), ragged grey robes, ruined round stone terrace, broken pillars, dark clouds",
+   "mature": false,
+   "neg_extra": ", antlers, horns, animal head, monster, european church, cathedral, watermark, text, signature, modern, 1girl, woman, crystal, front view, close-up"
+  },
+  {
+   "id": "S2-four_cups2",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 142200,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), still life, (four plain white porcelain cups filled with green tea:1.5), cups standing in a row on a lacquered tray, chinese tea ceremony, low wooden table, night, blue moonlight, full moon, sea of clouds in the background",
+   "mature": false,
+   "neg_extra": ", animal, rabbit, creature, face, eyes, chibi, teapot, kettle, watermark, text, daylight, food, bun"
+  }
+ ]
+}

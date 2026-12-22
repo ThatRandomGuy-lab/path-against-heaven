@@ -16,6 +16,8 @@
 - The rival Jin Tianyu/Tianyao is the protagonist's age; a romance route with them can open only after both are 18.
 
 ## Origins: secrets, rivals, villains, mentors
+> **2026-12-23:** the black seed and the Heaven-Envoy are replaced by the Heaven-Mending Gem and the man in the grey robe (`DESIGN/32`).
+
 Every origin carries **the black seed** (found differently in each) **plus its own secret**.
 
 **The black seed:** it devours qi, grows a hidden pocket world inside its host where time flows differently, and wants to **grow into a world**. To do that it needs a host who defies Heaven. Its will is hungry, not human, but aligned with you, and eventually it devours karma and Heaven itself.

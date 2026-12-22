@@ -5,7 +5,7 @@ All agents working in this repo (the OpenCode `pah-orchestrator` and `pah-execut
 ## The game
 - **What it is:** an 18+ top-down xianxia action RPG with a cultivation life loop, built in **Godot 4.8** (GDScript) for PC.
 - **Where things stand:** the status lives in `ROADMAP.md` (plan, phases, backlog) and `PROGRESS.md` (status, decisions log, Buzz spend, forbidden list). The latest build report is the newest `DESIGN/M*-report.md`.
-- **Design docs:** `DESIGN/NN-*.md`, numbered. A feature is built only after its design doc is approved by the user.
+- **Design docs:** `DESIGN/NN-*.md`, numbered. For versions 1 to 3 the user gave full control (2026-12-23): write the design doc or decision first, then build without waiting for approval. Report every decision in `PROGRESS.md`.
 - **Naming (the user's rule):** world-building, plot, events, places, systems and UI text use xianxia / donghua / manhua terms ("secret realm", not "ruin"; "cave abode", "inheritance", "Mission Hall", "contribution points"). The glossary and every fixed name are in `DESIGN/16-xianxia-glossary.md`; add new names there.
 
 | Path | Contents |
@@ -26,7 +26,7 @@ All agents working in this repo (the OpenCode `pah-orchestrator` and `pah-execut
 | Screenshots | `cd project && SHOT_TAG=x SHOT_SIZE=1920x1080 godot --rendering-driver opengl3 -s res://tests/render_<name>.gd` (on Linux servers wrap it in `xvfb-run -a`) |
 | Compile Ink events | `node tools/inkc/ink_build.js` |
 | Art cost estimate (free) | `python3 tools/civitai_gen.py dry <batch>` |
-| Generate art (**costs Buzz**) | `python3 tools/civitai_gen.py run <batch>`. Needs the user's approval. |
+| Generate art (**costs Buzz**) | `python3 tools/civitai_gen.py run <batch>`. For version 1 up to 6,000 Buzz are approved (2026-12-23); run `dry` first, log every batch, stop and ask at the limit. |
 | Export builds | `cd project && godot --headless --export-release "Windows"` (or `"Linux"`); needs Godot export templates |
 
 On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is missing, and screenshots land in `%APPDATA%\Godot\app_userdata\Path Against Heaven\`.
@@ -55,7 +55,7 @@ On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is 
 - **Civitai API key:** it lives only in the `CIVITAI_API_KEY` environment variable on the user's PC, or is injected by the cloud proxy in Claude Code. Never write it into a file, a commit, a message or a command line, and never print it.
 - **Buzz:** the art budget is 20,000 Buzz in total.
   - Every batch has a `buzz_cap`.
-  - Run `dry` first and get the user's OK for the cost.
+  - Run `dry` first. For version 1, up to 6,000 Buzz are approved (2026-12-23); above that, get the user's OK.
   - Log the spend in `PROGRESS.md`.
 
 ## Git

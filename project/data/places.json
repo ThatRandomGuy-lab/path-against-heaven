@@ -116,6 +116,16 @@
  "ku_rong_5": "workshop_night"
 },
 "cast": {
+ "gem_burning_night": [
+  {"as": "night storyteller", "g": "m", "face": "gentle", "hair": ["topknot", "a8a8b0"], "beard": "long", "cloth": "8a6a4a", "age": 70, "span": 90}],
+ "gem_hunger": [
+  {"as": "garden keeper", "g": "m", "face": "plain", "hair": ["short", "9a9a9c"], "beard": "full", "cloth": "7d7468", "age": 68, "span": 90}],
+ "gem_grey_robe": [
+  {"as": "grey robe", "g": "m", "hue": [0.6, 0.06, 1.0], "robe": "village", "face": "plain", "hair": ["half_up", "3a3438"], "cloth": "85868c", "skin": 0.1, "age": 38, "span": 120}],
+ "gem_grey_talk": [
+  {"as": "grey scholar", "g": "m", "robe": "village", "face": "gentle", "hair": ["long_loose", "241f2a"], "cloth": "85868c", "skin": 0.0, "age": 26, "span": 120}],
+ "grey_face": [
+  {"as": "Su Ping", "g": "m", "robe": "village", "face": "gentle", "hair": ["short", "4a3022"], "cloth": "85868c", "skin": 0.3, "age": 21, "span": 90}],
  "exam_qingxu": [
   {"as": "qingxu examiner", "g": "m", "sect": "Qingxu Sect", "rank": "elder", "hue": [0.6, 0.18, 1.0], "face": "gentle", "hair": ["topknot", "8a8a92"], "beard": "long", "age": 230, "span": 500}],
  "exam_xuanji": [

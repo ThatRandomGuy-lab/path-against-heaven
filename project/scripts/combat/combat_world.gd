@@ -765,6 +765,13 @@ const ENCOUNTERS := {
 		"names": {"rogue": "Caravan Raider", "caster": "Raider Adept"}},
 	"outer_exam": {"spar": true, "name": "Outer-disciple examination", "enemies": [["rogue", 1]],
 		"names": {"rogue": "Examining Senior Brother"}},
+	# DESIGN/32: the opening
+	"prologue_army": {"name": "The ninth terrace · three hundred masters", "enemies": [["rogue", 5], ["caster", 4], ["hunter", 4], ["elder", 1]],
+		"names": {"rogue": "Sect Master", "caster": "Grand Elder", "hunter": "Ancestor", "elder": "Flame-Beard Patriarch"},
+		"realm": "Nascent Soul, Late Stage"},
+	"prologue_disciples": {"name": "The ninth terrace · your disciples", "enemies": [["rival", 1], ["caster", 1], ["digger", 1]],
+		"names": {"rival": "Gu Yunshan", "caster": "Luo Xuanyin", "digger": "Han Lie"}, "realm": "Beyond Nascent Soul"},
+	"story_ning_yu": {"name": "The ninth terrace · Ning Yu", "enemies": [["elder", 1]], "names": {"elder": "Ning Yu"}},
 	"realm_altar_keeper": {"name": "Blood Altar · the altar keeper", "enemies": [["digger", 1], ["caster", 1]],
 		"names": {"digger": "Altar Keeper", "caster": "Blood Altar Adept"}},
 }
@@ -804,6 +811,8 @@ func _build_encounter(opts: Dictionary) -> void:
 				_npc_talents(a)
 			if (enc.get("names", {}) as Dictionary).has(String(e[0])):
 				a.fname = String(enc.names[String(e[0])])
+			if enc.has("realm"):
+				a.realm_name = String(enc.realm)
 			var carry: Dictionary = opts.get("npc_carry", {})   # M1b.2c 2.4: Bone-Digger Hu carries a stolen talent
 			if not carry.is_empty() and String(carry.type) == String(e[0]) and a.has_meta("npc"):
 				var npc: Dictionary = a.get_meta("npc")

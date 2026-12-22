@@ -84,6 +84,19 @@ For the craft of writing xianxia / donghua / manhua storylines, dialogue and eve
 | Law Hall / the south farm | 律堂 | Where Qingxu's servants are sent, and what it is called |
 | Personality | 性情 | Righteous–Ruthless 正狠, Calm–Hot-blooded 静烈, Honest–Cunning 诚诡, Proud–Humble 傲谦, Loyal–Free 忠逸 |
 
+## The main story (DESIGN/32)
+| Name | Chinese | What it is |
+|---|---|---|
+| **Heaven-Mending Gem** | 补天玉 | Your treasure: the one stone left over when the sky was mended. "The gem" in short. (Was "the black seed".) Stages: Warm 温, Mending 补, Remembering 忆, Opening 开. |
+| The Jiuchong Sovereign / the Mad Sovereign | 九重尊主 / 狂尊 | Who you were / what the world calls you. Always "the Sovereign", never he or she. Wears a jade mask. |
+| The Three Saints | 三圣 | Your three disciples, as the world honours them. |
+| Gu Yunshan / Luo Xuanyin / Han Lie | 顾云山 / 洛玄音 / 韩烈 | First, second and third disciple; ancestors of the Qingxu, Xuanji and Xuesha Sects. |
+| Ning Yu, the man in the grey robe | 宁余 / 灰袍人 | The fourth disciple, whose name was scratched out. |
+| Wooden sword / mirror shard / soul lamp | 木剑 / 镜片 / 魂灯 | The three keepsakes. |
+| Night of Burning | 焚尊夜 | The longest night of the year; people burn a straw Sovereign. |
+| Ninth terrace / ninth gate | 九重台 / 九重门 | Where the Sovereign fell. |
+| Tianhen, the Scar | 天痕 | The tear in the sky above the fallen mountains. |
+
 ## Fixed UI and system names (DESIGN/17, 2026-12-22)
 | Use | Instead of | Chinese | Notes |
 |---|---|---|---|

@@ -69,6 +69,7 @@ static func from_dict(d: Dictionary, p_slot: String) -> Life:
 		Allowance.start(l)   # saves from before part D: the allowance counts from the day they are loaded
 	if l.c.caves.is_empty():
 		l.c.caves = {WorldMap.start_location(l.c.start): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
+	Story.adopt(l)   # DESIGN/32
 	return l
 
 ## Heaven-Defier keeps one ironman save written on every autosave; others autosave to their slot.
@@ -119,7 +120,7 @@ func pass_time(days: float, passive := true, rate := -1.0) -> bool:
 		c.base = minf(c.base + g, c.needed() * 1.5)
 		last_passive += g
 	c.day += days
-	c.injury_days = maxf(0.0, c.injury_days - days)
+	c.injury_days = maxf(0.0, c.injury_days - days * Story.heal_rate(self))
 	_world_time(days)
 	return _check_old_age()
 
@@ -678,7 +679,7 @@ func seclude_step(days: float) -> Dictionary:
 		c.base = minf(c.base + g, cap)
 		out.gained += g
 		c.day += step
-		c.injury_days = maxf(0.0, c.injury_days - step)
+		c.injury_days = maxf(0.0, c.injury_days - step * Story.heal_rate(self))
 		c.stats.seclusion_days += step
 		_world_time(step)
 		out.days += step

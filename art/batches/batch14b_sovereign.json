@@ -1,0 +1,16 @@
+{
+ "batch": "batch14b_sovereign",
+ "buzz_cap": 30,
+ "jobs": [
+  {
+   "id": "PP-sovereign",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 141000,
+   "recipe": "manhua",
+   "prompt": "solo, 1other, androgynous adult, upper body, front view, looking at viewer, (smooth white jade mask covering the whole face:1.4), narrow dark eye slits, very long straight white hair, tall golden crown, layered white and gold daoist robes with high collar, calm, majestic, night sky with stars and full moon behind, pale green light glowing at the chest",
+   "mature": false,
+   "neg_extra": ", exposed face, mouth, nose, cleavage, bare skin, armor, weapon, text, frame, multiple people, modern"
+  }
+ ]
+}

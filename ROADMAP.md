@@ -44,6 +44,18 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | Your notes on builds 3 and 6 | High | 3.1f | S |
 | First sounds (left over from L2) | Medium | – | M |
 
+### S · The main story and new writing (before L4a)
+Decided 2026-12-23 (you): a new main story that can be ignored, the whole game rewritten so that it sounds like a xianxia novel, full control for all of version 1, up to 6,000 Buzz.
+
+| | Task | Size | Status |
+|---|---|---|---|
+| **S.1** | Study real translated novels, write down the style (`DESIGN/30` Part 0) | S | ✅ |
+| **S.2** | Story bible: *Three Disciples* and the Heaven-Mending Gem (`DESIGN/32`) | M | ✅ |
+| **S.3** | Playable opening: the fall of the Jiuchong Sovereign, two fights, skip button | M | ✅ |
+| **S.4** | Rewrite all 122 events and the 60 people scenes in the new style, with the new secrets | XL | in progress |
+| **S.5** | Proofread menus, items, short lines and town talk; the black seed becomes the gem | L | |
+| **S.6** | Main story in four chapters (17 scenes), Gem page, gem stages, tests, balance, playtest build 7 | L | scenes written |
+
 ### L4a · Sixty lives
 *You notice: people train, travel, break through, grow old and die without you.*
 

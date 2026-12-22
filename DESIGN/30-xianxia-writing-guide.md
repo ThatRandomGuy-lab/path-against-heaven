@@ -2,7 +2,9 @@
 
 **Status:** working reference, 2026-12-22 · **Owner:** lead writer and every agent that writes story text.
 
-**Update 2026-12-23 (you):** more weight, rank and awe; clearly different voices; two text lengths; short lines that follow the relationship. New: §3.5, §4.6–4.8, §5.5. It applies to new text and to rewrites. Events already in the game stay as they are until you ask for a rewrite.
+**Update 2026-12-23, second (you: "the way you write feels weird and awkward … search some xianxia novels and learn from it"):** new **Part 0** below. It wins over every older rule and example in this guide. All events in the game are being rewritten to it.
+
+**Update 2026-12-23 (you):** more weight, rank and awe; clearly different voices; two text lengths; short lines that follow the relationship. New: §3.5, §4.6–4.8, §5.5. It applies to new text and to rewrites. On 2026-12-23 you asked for the rewrite of the whole game.
 
 **Your choices (2026-12-22):** repo doc in `DESIGN/` **(you)** · general craft + PAH specifics **(you)** · project adult rules linked to the QA prompt **(you)** · full reference with worked examples **(you)**. Fill-ins are *proposed*.
 
@@ -13,11 +15,100 @@
 | `AGENTS.md` | Hard content rules, Ink/GDScript pitfalls, commands, git rules. |
 | `DESIGN/16-xianxia-glossary.md` | Fixed names, terms, ranks, realms, UI names and their Chinese. |
 | `DESIGN/07-events.md` | Event pools, director, fortune, destiny threads, adult scene categories. |
-| `DESIGN/05-plot.md` | Acts, truth layers, rivals, villains, cast. |
+| `DESIGN/32-main-story.md` | The main story: the gem, the three disciples, chapters, everybody's secret. (`DESIGN/05` is the old plot.) |
 | `DESIGN/04-characters.md` | Companions, rivals, villains, mentors, age rules. |
 | `C:\Users\Muham\.claude\ADULT_WRITING_QA_PROMPT.md` | Adult prose, two-track voice, 5-point voice profiles, explicit-mode QA. |
 
 **How to use it:** Part I is the craft (any xianxia project). Part II is the Path Against Heaven house rules and the checklist. Where this guide and `AGENTS.md` disagree, `AGENTS.md` wins.
+
+---
+
+## Part 0 — How it must sound (2026-12-23, wins over everything below)
+
+**Why:** you said the writing felt "weird and awkward". So five chapters of official xianxia translations (by Er Gen, on wuxiaworld.com) were read and measured against our own events. Only the technique was studied; no sentence, name or plot may be taken from them.
+
+| | The novels | Our events before | Now |
+|---|---|---|---|
+| Middle sentence | 11–12 words | 6–10 | **10–13, flowing** |
+| One-sentence paragraphs | about 1 in 5 | often, as a punchline | only for a blow |
+| Feelings | named: fear, joy, shame, anger | hidden behind small gestures | **named, with one sign in the body** |
+| Narrator | serious; explains rank and stakes | ironic; a clever last line | **serious, clear, never winks** |
+| Speech | says what it means; titles; open threats and thanks | riddles and dry jokes from everybody | **says what it means** |
+| Comparisons | few: thunder, ice, mountains | many: kitchens, vegetables, laundry | **at most one in a scene, and never from a kitchen** |
+
+### 0.1 Fourteen rules
+
+1. **The narrator is sincere.** He never makes fun of the world, the people or the hero. No irony, no aside, no proverb at the end.
+2. **Let sentences flow.** Join short ones: "He looks at your robe, sees that it is a servant's, and his smile disappears." Fragments only at a blow or a shock.
+3. **Name the feeling.** "Fear appears in his eyes." "Her face turns pale." "His heart pounds." One feeling and one sign for each person in a scene. The reader must never guess what somebody feels, unless that person is hiding something important.
+4. **Tell the reader what matters.** Who is this? Which realm? What is the thing worth? What happens if you lose? One plain sentence each, at the moment the reader needs it.
+5. **People say what they mean.** They greet, they give their name and sect, they ask, thank, threaten, beg and swear openly. Only a schemer talks around a thing, and then the narrator shows that he is scheming.
+6. **Rank is in every exchange.** Titles, bows, cupped fists, who sits and who stands, who speaks first.
+7. **Strength is felt.** Before anybody fights, the pressure of the stronger one is there: the air grows heavy, knees bend, talk dies.
+8. **The crowd speaks.** At a public moment two or three short voices tell us how big it is. "Is that Senior Brother Zhao?" "He is at the eighth layer!" "That servant is finished."
+9. **The hero reacts and resolves.** One honest reaction in the narration (a chill, a beating heart), and the resolve in the choice the player takes. Never decide for the player what they believe.
+10. **Comparisons are big and few.** Mountains, thunder, ice, blades, tigers, the sea. A frightening elder is not a cook.
+11. **Humour belongs to a person.** A greedy merchant, a boaster, a coward, a drunk: funny because they are in deadly earnest. One such person in a scene. The narrator does not join in.
+12. **A treasure has five steps:** it looks worthless → one sign is wrong (warm, heavy, it drinks blood) → you test it → it shows what it is → you hide it, because people kill for less.
+13. **Open with time, place and a person; end with a change or a threat.** "On the third night the rain stops." … "From that day on, nobody in the hall calls you a servant again."
+14. **Simple words.** A reader whose first language is not English must understand every sentence at once.
+
+### 0.2 Words of the genre
+Use them where they fit, never two in one paragraph: cups his fists · flicks his sleeve · a cold snort · narrows his eyes · draws a cold breath · cold sweat · killing intent · his expression changes · the blood leaves his face · in the blink of an eye · in the time it takes an incense stick to burn · within ten breaths · kowtows · "This disciple greets Elder Fang." · "This junior" (to a much stronger stranger) · "this old man" (an elder about himself) · "Many thanks, Senior."
+
+**Set phrases, one in several scenes, and by the right person:**
+
+| Phrase | Who says it, and when |
+|---|---|
+| "You are courting death!" | the arrogant, openly insulted |
+| "You have eyes, but you cannot see Mount Tai." | a follower defending his lord; or an apology: "I had eyes, but…" |
+| "There is always a higher mountain, and a heaven beyond heaven." | an elder warning a proud youth |
+| "A frog at the bottom of a well." | the well-travelled about the narrow |
+| "The strong eat the weak. It has always been so." | the ruthless, as an excuse; the weak, in despair |
+| "A cultivator's revenge is not late after ten years." | somebody beaten, leaving |
+| "The mantis stalks the cicada, and the oriole is behind it." | the one who watched and waited |
+| "Kill the chicken to frighten the monkeys." | a cold leader |
+| "Once you ride the tiger, it is hard to climb down." | somebody trapped by his own deed |
+| "Fortune is found in danger." | gamblers, treasure hunters |
+| "A master for a day is a parent for life." | disciples and masters, in earnest |
+| "Heaven never closes every road." | comfort |
+| "The green hills do not change, the rivers flow on. We will meet again." | a farewell between people of the road |
+
+### 0.3 Out
+- Household comparisons for people and power ("the way a cook looks at vegetables", "like a lamp being carried into another room").
+- Objects with moods ("the gate sounds pleased"), except the gem and artifacts with a spirit.
+- The clever last line, and "..., which is worse", "..., which makes it worse", "You let him wonder".
+- A person who answers a plain question with a riddle, except old masters testing a disciple, once.
+- A speaker who jokes about his own grief.
+- Lists of odd little details. One detail, and it must mean something.
+
+### 0.4 Before and after
+
+**A recruiter in the street** (`recruit_xuanji`)
+
+> *Before:* The street goes quiet for a palanquin of white jade. It stops, and a steward in Xuanji silk steps down onto a carpet that somebody unrolls for him. He looks at the crowd the way a cook looks at vegetables. "You. You have opened your meridians. Without permission, I assume."
+
+> *After:* A palanquin of white jade comes down the street, carried by four cultivators whose feet do not touch the ground. The crowd falls silent, and people kneel on both sides. "The Xuanji Sect!" somebody whispers. "The strongest sect in the Yunmu Mountains!"
+> A steward in blue silk steps down. His cold eyes pass over the kneeling youths one by one, and then they stop on you. "You have already begun to condense Qi," he says, and for the first time there is interest in his voice. "Stand up. What is your name?"
+
+**An old servant who hides his grief** (`old_liu_1`)
+
+> *Before:* "Master," he says. Then he looks again, at your face, your hands and your shoes, and something goes out of him, like a lamp being carried into another room. "Ah. No. Sun was in my eyes. Go on through." The sun is behind him.
+
+> *After:* The old man opens his cloudy eyes, and his whole body trembles. "Master!" he cries, and falls to his knees in the dust. Then he sees your face clearly. The joy in his eyes slowly turns to disappointment. "Forgive this old man. I have drunk too much," he says hoarsely, and he turns away so that you will not see his tears.
+
+**A comic person who is in deadly earnest** (a merchant)
+
+> *Before:* "For that price? My ancestors would climb out of their graves."
+
+> *After:* The fat merchant clutches his chest, and his face twists with pain. "Eight spirit stones? Young Master, you are cutting the flesh from my bones! Ten! For ten I will weep, but I will sell!"
+
+### 0.5 Check before you save
+1. Read it aloud. Does it sound like one calm storyteller?
+2. Does the reader know who is stronger, what is at stake and what everybody feels?
+3. Is there a joke from the narrator? Cut it.
+4. Is there more than one comparison? Cut one.
+5. Would a reader with simple English stop at any word? Change it.
 
 ---
 
@@ -31,7 +122,7 @@ Xianxia is not Western fantasy with Chinese names. Three engines drive it. If a 
 |---|---|---|
 | **Cultivation** | Power is a ladder of named realms. Your rung decides what you can do, who respects you, how long you live and what you fear. A breakthrough must change the story. | Qi Condensation → Foundation Establishment → Core Formation → Nascent Soul; layers, stages, foundation grade, tribulations. |
 | **Face** | Status is public. Being underestimated, praised, shamed or exposed makes people act. Face-slapping is a payoff, not filler. | Young masters, sect rank, Senior/Junior Brother/Sister, entrance examinations, auctions, rumours. |
-| **Heaven and the Dao** | The order of the world is a character. Tribulations, fate, karma, heart demons and the Dao judge every choice. | The Heaven-Envoy, attention, karma, Dao heart, the black seed, Jiuchong's war on Heaven. |
+| **Heaven and the Dao** | The order of the world is a character. Tribulations, fate, karma, heart demons and the Dao judge every choice. | The torn sky, Heaven's attention, karma, Dao heart, the gem, the fall of Jiuchong. |
 
 **Donghua / manhua flavour:**
 
@@ -84,19 +175,19 @@ Rules:
 
 | Scale | Stakes | Xianxia material | PAH anchor |
 |---|---|---|---|
-| **Personal** | Survive the day, keep dignity, keep a roof | Chore ledger, a bully, a debt, a first pill | Servant rank, cave abode, black seed dreams |
+| **Personal** | Survive the day, keep dignity, keep a roof | Chore ledger, a bully, a debt, a first pill | Servant rank, cave abode, dreams from the gem |
 | **Sect / local** | Belonging, rank, examinations | Entrance exam, Mission Hall, training ground, Beast Garden | Qingxu / Xuanji / Xuesha exams; sect life events |
 | **Region** | Wealth, safety, reputation | Markets, auctions, secret realms, tolls, beast tides | Wanbao City, Ancient Shrine Secret Realm, Blood Altar Secret Realm, Willow Ferry |
 | **World** | Kingdoms, sects, clan wars | Raids, wars, beast tides, disasters | Xuesha raids, Tiexue clan war, Haisha League (`DESIGN/07` §5) |
-| **Heaven** | The rules of life and death | Tribulation, culling, the Envoy, a fallen great sect | Act 4, the Tianhen, Peak Nascent Soul |
+| **Heaven** | The rules of life and death | Tribulation, the torn sky, a fallen great sect | Chapter 4, the Tianhen, Nascent Soul |
 
 Escalate by **widening the circle of who is affected**: a personal insult becomes a sect rumour, a bounty, a clan feud, a regional war. A Foundation Establishment cultivator's problems should not be a chore ledger.
 
 #### 2.3 Arc shapes
 
 - **Serialised arc:** hook → complication → midpoint turn → price → payoff/new hook (3–6 beats). Every arc ends on a changed status: a rank, a debt, a revealed secret, a new enemy, a dead mentor.
-- **Mystery layers:** answer one question and plant a bigger one. PAH: Heaven removes cultivators → Heaven is someone → Heaven is hungry.
-- **Plant-payoff:** plant one concrete detail a scene or an act before it matters. The black seed dream → the Gatewardens. A name in a ledger → a grudge years later. A stranger's kindness → a door that opens.
+- **Mystery layers:** answer one question and plant a bigger one. PAH: three disciples killed their master → they had a reason → there was a fourth.
+- **Plant-payoff:** plant one concrete detail a scene or an act before it matters. A name scratched out of a stone tablet → the man in the grey robe. A name in a ledger → a grudge years later. A stranger's kindness → a door that opens.
 - **One step forward, one wound:** a victory opens a new problem; a shortcut leaves a mark.
 - **Downbeats are part of the rhythm:** a meal, a peddler, a drunk gatekeeper's story, a small kindness. *Grim with warmth* (`DESIGN/02`), never grim without contrast.
 
@@ -109,10 +200,10 @@ Escalate by **widening the circle of who is affected**: a personal insult become
 
 #### 2.5 The cheat with a price
 
-- PAH's black seed devours qi, dreams of a nine-stepped mountain, grows a pocket world and wants to become a world. It is not a helpful assistant or a game system.
-- Write it as alien: it turns like a sleeper in the dantian, shows dreams, asks for nothing, wants everything. ("Again you are small. Again you are slow. Good. Slow roots go deep.")
+- The hero's treasure is the **Heaven-Mending Gem** (`DESIGN/32`). It is silent: it never speaks, jokes or explains. It grows warm or cold, shows dreams, and gives memories back piece by piece.
+- It mends what is broken, so it gives the most to the worst roots. It draws Qi from everything around it, and that is noticed.
 - Every shortcut leaves a trace: attention, karma, a hunter, a debt, a heart demon.
-- **Test:** if the cheat were removed, would the scene still be interesting? If not, rewrite the scene.
+- **Test:** if the gem were removed, would the scene still be interesting? If not, rewrite the scene.
 
 #### 2.6 Pacing a life
 
@@ -254,20 +345,16 @@ The rule from `ADULT_WRITING_QA_PROMPT.md`: **narration is free and blunt; dialo
 | **Companion** | Locked voice card; warmth or efficiency under pressure | Write each one by her or his own card. | Every companion sounding alike |
 | **Spirit beast** | Simple, sensory, old or instinctive | "The forest is loud. You are loud too." | Mortal politics; modern idiom |
 
-#### 4.4 Bad → good dialogue rewrites
+#### 4.4 Dialogue rewrites
 
 | Weak | Better | Why |
 |---|---|---|
-| "Greetings, honorable cultivator. I would like to request assistance regarding a matter of great importance." | "Fellow Daoist. My son took the herd up the north path yesterday. Only the herd came back." | Plain, specific; urgency shown, not announced. |
-| "You are courting death! I will kill you!" | "Take your hand off my sword. You have until I finish this cup to decide." | Concrete, controlled threat; save the stock line for a real moment. |
-| "I am very angry that you stole my contribution points!" | "Supervision is contribution. Is that what the outer disciples are taught now?" | Uses the world's logic. Dry suits this speaker; a hot-tempered one would shout, and should. |
-| "This pill is very valuable. You should buy it." | "Seven-year blood-root. Twenty spirit stones to anyone who knows what they're holding. Two is robbery." | Dialogue does work: names it, prices it, shows knowledge. |
-| "I cannot accept this gift because I have not earned it." | "Keep it. I only did what the sect would have paid me for." | Character through action; no stiff "cannot accept". |
-| "I love you and want to be your dual cultivation partner forever." | "When I leave this mountain, I want the road to have you in it." | Keeps the xianxia register; no modern declaration. |
-| "As a Foundation Establishment cultivator, I can defeat you easily." | "Foundation Establishment. You're three layers short and a lifetime late." | Realm as insult, not a stat block. |
-| "Sure, no problem, I'll help you." | "I'll do it. You'll owe me a favour — hear the price before you thank me." | In-world economy; no modern filler. |
-| "The auction item is mine! Give it to me!" | "Four hundred spirit stones. If anyone here has five, speak now, or stop wasting the auctioneer's evening." | Public stakes; sounds like someone used to winning. |
-| "It's okay, it's not your fault that the village burned." | "You held the barricade. That's what they'll remember. Not the rest." | Plain comfort; no therapist-speak. |
+| "I would like to request assistance regarding a matter of great importance." | "Fellow Daoist, please help me! My son took the herd up the north path yesterday, and only the herd came back." | Open need, real stakes. |
+| "Take your hand off my sword. You have until I finish this cup to decide." | "Take your hand off my sword," he says coldly. "I will not say it a second time." | An open threat; no pose. |
+| "Seven-year blood-root. Two is robbery." | "Senior has good eyes! This is a blood-root of seven years. Twenty spirit stones, and not one less." | Flattery, fact, price. |
+| "Keep it. I only did what the sect would have paid me for." | "Please keep it. I helped you because it was right, not for a reward." | Says what the hero means. |
+| "Four hundred spirit stones. If anyone here has five, speak now." | "Four hundred spirit stones!" The hall falls silent. It is more than an outer disciple earns in ten years. | The crowd and one fact show how much it is. |
+| "It's okay, it's not your fault." | "You held the gate alone for an hour. Forty people are alive because of you." | Comfort through the deed. |
 
 #### 4.5 Line-level rules
 
@@ -336,31 +423,9 @@ For the living world (L4) people need short lines, 8–20 words, chosen by **wha
 | Very plain narration, no metaphors | **Softened.** Plain words, but one clear image per paragraph is welcome, and big moments may have grandeur |
 | Titles replaced by names or labels | **Does not hold.** Titles are face: "Elder Fang", "Senior Brother Zhao" |
 
-#### 4.9 Three rewrites of our own events (examples, not in the game)
+#### 4.9 Rewrites of our own events
 
-**A proud senior** (`qingxu_credit`): from quiet irony to open rank.
-
-| Now | Rewritten |
-|---|---|
-| Senior Brother Zhao is leaning in the doorway, peeling a spirit tangerine. "Servants don't earn contribution for chores they were ordered to do," he says pleasantly. "I supervised. Supervision is contribution." | Senior Brother Zhao fills the doorway. The servants bow, and keep their heads down. "A servant dares to question my name in the ledger?" he says. "Kneel, and I will forget I heard it." |
-
-Choices: "Kneel" · "Call him a thief before the hall" · "Bring the steward your tallies (Comprehension 20)". The player now feels the rank first, and the choice has a sting.
-
-**A common event** (`ferry_toll`): from a small story to a quick stop with one good line.
-
-| Now | Rewritten |
-|---|---|
-| Mist lies on the river like spilled rice water. The ferryman at Willow Ferry is older than his boat, and his boat is older than the kingdom. "Three spirit stones to cross, young Immortal," he says, not looking up from the rope he is splicing. "The river does not care how strong you are. Neither do I." | Mist covers the river. The old ferryman bows when he sees your sword, but he does not step aside. "Three spirit stones, young Immortal. I ask it of everyone. I have grandchildren to feed." |
-
-He is now a villager: polite, a little afraid, and still brave enough to ask. The wit has gone, so the player notices it when somebody else has it.
-
-**A frightened village** (`village_boars`): the plea said aloud.
-
-| Now | Rewritten |
-|---|---|
-| "Immortal, please. Two iron-hide boars came down from the hills. They have torn up the millet and gored Old Wu's ox. Our spears bend on them." | The headman goes down on his knees in the mud. "Immortal, save us! Two iron-hide boars are in the millet. If we lose the field, the children starve this winter." |
-
-Same facts, but now the player knows what is at stake and how far above these people a cultivator stands.
+See §0.4. The events in the game are the examples now.
 
 ### 5. Donghua & manhua rhythm
 
@@ -406,7 +471,7 @@ Six beats: **intent → first clash → reversal → cost → last exchange → 
 
 #### 5.5 Awe
 
-Cultivators defy Heaven. The big moments must feel bigger than the people in them: a breakthrough, a tribulation, a released pressure, an old master, the opening of a realm, the Heaven-Envoy.
+Cultivators defy Heaven. The big moments must feel bigger than the people in them: a breakthrough, a tribulation, a released pressure, an old master, the opening of a realm, the torn sky.
 
 1. **Stillness first.** The birds stop. The lamps lean away. People kneel before they know why.
 2. **Scale.** Compare it with mountains, seasons and lifetimes, not with household things.
@@ -482,7 +547,7 @@ Also flagged in the proofread: gentleman, pockets, customer, tea-house, slave ca
 - **Wolf king rule:** a pack's leader is a "wolf king" (lower case: "the wolf king of this pack"); a named beast king is title-cased ("the Silvermane Wolf King"). The combat enemy stays "Alpha Wolf".
 - **Adults are never "boy" or "girl"** ("a youth of about twenty"). Captives and dark-path characters get no age words at all.
 - **Event ids (knot names) are never renamed for wording** — saves and the director refer to them. Change the title, not the id.
-- **Lore anchors:** Acts follow the realms — Act 1 "The Seed" (Qi Condensation), Act 2 "The Frontier" (Foundation Establishment), Act 3 "The Fallen Sect" (Core Formation), Act 4 "The Tianhen" (Nascent Soul). Truth layers: surface → hidden → release → final. Every start carries the black seed.
+- **Lore anchors:** the four chapters follow the realms (`DESIGN/32`): 1 "The Statue" (Qi Condensation), 2 "The Fourth Name" (Foundation Establishment), 3 "What the Mirror Saw" (Core Formation), 4 "The Man Who Holds Up the Sky" (Nascent Soul). Every life carries the Heaven-Mending Gem.
 - **Tone:** grim with warmth (`DESIGN/02`). Cold cultivators, loss, lifespan pressure, and real kindnesses inside it.
 - **No content rule is a style suggestion.** See §9.
 

@@ -1,5 +1,7 @@
 # Phase 5: Plotline (✅ approved 2026-12-19)
 
+> **⚠ Replaced on 2026-12-23 by `DESIGN/32-main-story.md`** (a completely new story around the Heaven-Mending Gem, your wish). Kept only for history. Do not write from this file.
+
 > **Note (2026-12-21, `DESIGN/15`):** origins became **starts** (Qingxu servant, Xuanji disciple, Xuesha disciple, Wanderer) with free talents. Read "mortal origin" as the **Qingxu servant start**, "genius origin" as the **Xuanji start** and "demonic origin" as the **Xuesha start**. **Every protagonist now carries the black seed** in play, as the story here already assumed; its boost is stronger for weaker roots. Still open, decided before Act 1 is written: the Wanderer's origin branch (the secret, villain and prologue), and whether the formation master's past life stays tied to the servant start.
 
 Answers to Q1–Q24 from the Phase 5 question rounds (2026-12-19). This builds on `03-world.md` and `04-characters.md`.
