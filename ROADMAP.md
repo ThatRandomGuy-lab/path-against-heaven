@@ -2,20 +2,182 @@
 
 Plan-first process: every phase is a question round, then a written design doc, then your approval, before anything is built.
 
-**Now: the new plan, `DESIGN/21-living-world-plan.md` (approved 2026-12-22).** You live the life of a cultivator in a world that goes on without you. No fixed story; people, buildings and places are all built from parts.
+**New roadmap, built from your feature list. ✅ Approved by you, 2026-12-23.** All 125 features have a place: the full list is in `DESIGN/31-feature-map.md`. Finished work and the numbers L1–L8 stay as they were, so older docs still fit. The base plan is still `DESIGN/21-living-world-plan.md`; where the two differ on milestones, this file wins.
 
-## Milestones to version 1
-| # | Milestone | Status |
+**The game in one line:** you live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.
+
+## Where we are
+**Now: your playtest of build 6** (Qinghe City, `DESIGN/L3-playtest6.md`). L3.1 is finished. **After L3: L4a**, the first living people. Its design doc comes first.
+
+## The three versions
+| Version | Promise | Milestones |
 |---|---|---|
-| L0 | The plan (`DESIGN/21`) | ✅ approved |
-| L1 | Test region: a village you click through, 10 people and 5 buildings from parts (11 tasks in `DESIGN/21`) | 🔨 playtest build 3 is out, waiting for your yes (fight figures moved to L2) |
-| L2 | People kit, new character creation with sliders, looks that change with age (`DESIGN/25`, `26`), the named people and all event scenes from parts (`27`), first sounds | 🔨 all but the sounds is in the game |
-| L3 | Building kit and the whole Qinghe region; Qinghe City first (`DESIGN/28`) | 🔨 3.1a done: three clickable districts, 30 people, split shops. **3.2 done: every place has its own mix-and-match picture (`DESIGN/29`).** **3.1b done: prices move, with reasons, and the guild has a price board.** **3.1c done: the auction house holds sales with live bidding.** **3.1d done: a bad name costs you at the gate, and work for the city mends it.** **3.1e done: two or three people a month have a small wish.** **3.1f done: playtest build 6 is out.** Next: your notes, then first sounds (L2.6) or the next places |
-| L4 | Living world: 60 people, then 300 (L4a–L4d) | ⬜ |
-| L5 | Allies in fights, alchemy, crafting | ⬜ |
-| L6 | Romance, children, heirs and legacy | ⬜ |
-| L7 | Four more regions, the hidden secrets, 2 companions | ⬜ |
-| L8 | Finish: last old art, sound, balance, help texts → **version 1** | ⬜ |
+| **1 · A living world** | 300 people live, love, fight, remember and die around you | L1–L8 |
+| **2 · Powers of the world** | Sects, clans and kingdoms fight over land, Qi and secrets | P1–P5 |
+| **3 · The ages** | The world changes over centuries: eras, prophecies, rebirth | A1–A3 |
+
+## Rules for the living world
+1. **Time passes only through your actions.** Nothing happens while the game is closed. After seclusion or long travel you get a recap: "What changed while you were away".
+2. **People are simulated at three depths:** up to 300 in full, up to 3,000 as simple numbers, everybody else as totals per region.
+3. **Everything has a cause.** Every big event stores why it happened, and you can read it.
+4. **People act on what they know,** not on the truth.
+5. **You are never needed.** The world must work for 200 years without a player, and still be worth joining.
+6. **Hard rules stay in code:** romance, sex and marriage only from 18 on both sides, never between relatives, never with somebody you raised.
+
+## Version 1
+| # | Milestone | Status | Size |
+|---|---|---|---|
+| L0 | The plan (`DESIGN/21`) | ✅ approved | – |
+| L1 | Test region: Willow Ferry, 10 people, 5 buildings from parts | 🔨 playtest build 3 is out, waiting for your yes | M |
+| L2 | People kit, character creation, ageing, event scenes from parts (`DESIGN/22`, `25`–`27`) | 🔨 all but the first sounds is in the game | L |
+| L3 | Building kit and the whole Qinghe region (`DESIGN/28`, `29`) | 🔨 3.1 and 3.2 done; build 6 is out, waiting for your notes | L |
+| **L4** | **The living world** (steps a–e below) | ⬜ | XL |
+| **L5** | **Allies, alchemy, crafting, resources** | ⬜ | L |
+| **L6** | **Romance, children, legacy** | ⬜ | L |
+| **L7** | **Four more regions**, the hidden secrets, 2 companions | ⬜ | XL |
+| **L8** | **Finish:** last old art, sound, balance, help texts → version 1 | ⬜ | L |
+
+### L3 · Finish Qinghe
+| Task | Priority | Needs | Size |
+|---|---|---|---|
+| ✅ 3.1f Tests, balance, playtest build 6 | High | – | M |
+| Your notes on builds 3 and 6 | High | 3.1f | S |
+| First sounds (left over from L2) | Medium | – | M |
+
+### L4a · Sixty lives
+*You notice: people train, travel, break through, grow old and die without you.*
+
+| # | Task | Priority | Needs | Size |
+|---|---|---|---|---|
+| a.0 | Design doc: goals, needs, monthly rules, numbers; your approval | High | L3 | M |
+| a.1 | World month: event queue with dates, one fixed random seed per person, save and load | High | a.0 | L |
+| a.2 | One kind of person: the 12 written people, the townsfolk and new people share the same data | High | a.1 | L |
+| a.3 | About 8 goals by urgency: heal, flee, live longer, earn, train, break through, travel, befriend | High | a.2 | L |
+| a.4 | Realms for people: bottlenecks, success and failure, injury, old age | High | a.2 | M |
+| a.5 | Death, successors and newcomers, so that places never empty | High | a.4 | M |
+| a.6 | Recap after a time skip: the 5 biggest changes, then the rest on request | High | a.1 | M |
+| a.7 | Debug page: a person's goal and reason; counts of people, realms, deaths | Medium | a.3 | S |
+| a.8 | Test: 100 years without a player; time per month measured with real rules | High | a.5 | M |
+| a.9 | Limits on long seclusion and experience needed for Foundation (*proposal from Guixu*) | Medium | a.0 | S |
+
+**Done when:** 60 people live 100 years without the world emptying, and you say the recap is worth reading. **This is the big decision point:** if 60 people are not interesting, we fix that before adding more.
+
+### L4b · Memory, grudges and rumours
+*You notice: people know what you did, or only think they do.*
+
+| # | Task | Priority | Needs | Size |
+|---|---|---|---|---|
+| b.1 | Memory for favours, insults, defeats, rescues, betrayals and debts | High | L4a | M |
+| b.2 | Bonds: friend, rival, master and disciple, sworn sibling, enemy | High | b.1 | M |
+| b.3 | Three grudge levels: slight, resentment, blood feud; the first two fade | High | b.1 | M |
+| b.4 | Witnesses and rumours that travel, age, and can be wrong | High | b.1 | L |
+| b.5 | Reputation per region and sect, made only from what is known there | High | b.4 | M |
+| b.6 | Relationship graph and biography page | Medium | b.2 | M |
+
+**Done when:** you can insult somebody in one town and meet the result in another, and read how it got there.
+
+### L4c · Events grow from lives
+*You notice: an insult becomes a feud, then a duel, then a death.*
+
+| # | Task | Priority | Needs | Size |
+|---|---|---|---|---|
+| c.1 | Event stages: setup, escalation, climax, aftermath | High | L4b | L |
+| c.2 | Text pieces with conditions, and a memory against repeats | High | c.1 | L |
+| c.3 | First arcs: revenge, rivalry, betrayal, master's seclusion, inheritance | High | c.1 | L |
+| c.4 | "Why did this happen?" for every big event | High | c.1 | M |
+| c.5 | Clues and rumours before the payoff | Medium | c.3 | M |
+| c.6 | Requests, bounties and tasks from real needs | Medium | c.1 | M |
+| c.7 | Chronicle of the world: search, people, years, chapter names; event cards for big moments | Medium | c.4 | M |
+
+**Done when:** a test over 100 lives finds few repeats, and every big event has a readable cause.
+
+### L4d · Sects and the Heavenly Dao
+*You notice: sects rise and fall, and geniuses appear.*
+
+| # | Task | Priority | Needs | Size |
+|---|---|---|---|---|
+| d.1 | Sects with a budget, recruits, ranks and allowance | High | L4c | L |
+| d.2 | Power struggles: elders, factions, succession | High | d.1 | L |
+| d.3 | Yearly calendar: exams, tournaments, auctions, secret realms, beast tides; rivals take part | High | d.1 | L |
+| d.4 | Heavenly Dao director: rivals for the strong, decay for the overgrown, help for dead regions | High | d.1 | M |
+| d.5 | Rising geniuses with a little luck; they can still die | Medium | c.3 | M |
+| d.6 | Rankings: geniuses, sects, bounties | Low | d.3 | S |
+
+**Not here:** sect wars, spies and treaties are version 2.
+
+### L4e · Three hundred
+| # | Task | Priority | Needs | Size |
+|---|---|---|---|---|
+| e.1 | 300 people in full, up to 3,000 as numbers, who become full people when you meet them | High | L4d | L |
+| e.2 | Limit on events per time skip; the rest is summed up | High | e.1 | M |
+| e.3 | Test: 200 years without a player: no dead region, no single winner, stable prices | High | e.1 | M |
+| e.4 | Snapshots for finding bugs | Medium | e.1 | S |
+
+### L5 · Allies, crafting and resources
+| Task | Priority | Needs | Size |
+|---|---|---|---|
+| Friends fight beside you | High | L4b | L |
+| Alchemy, with failed and excellent pills | High | L4a | L |
+| Forging and talismans; named artifacts | High | alchemy | L |
+| Herb fields, mines and beast nests that run low and recover | Medium | L4a | M |
+| Recipes that are learned, bought, hidden or stolen | Medium | alchemy, L4b | M |
+| People earn, spend and craft, and move the prices | Medium | L4a | M |
+
+### L6 · Romance, children and legacy
+| Task | Priority | Needs | Size |
+|---|---|---|---|
+| Age and family checks, tested first | High | L4b | M |
+| Courtship, jealousy, marriage, heartbreak, for you and between others | High | checks | L |
+| Children who take after both parents and grow up in the world | High | marriage | L |
+| Death: play on as heir or disciple, or a stranger finds your legacy | High | children | L |
+| Inheritance: arts, treasures, debts, enemies; people remember the dead hero | High | death | M |
+| Act from afar: letters, gifts, sponsored disciples, bounties | Medium | L4b | M |
+
+### L7 · Four more regions
+One playable build per region. Each gets its own places, people, dangers and one yearly event. Also: Qi density on the map, ancient sites with rival visitors, the hidden secrets, companions Hua Yeying and Ye Wuhen.
+
+### L8 · Finish
+Last old art, music and sound, help texts, balance from life tests, choice of how often the game interrupts you, final playtest. **Version 1 is finished when the checklist in `DESIGN/21` is ticked.**
+
+## Version 2 · Powers of the world
+Planned in detail only after version 1.
+
+| # | Milestone | What it adds | Size |
+|---|---|---|---|
+| P1 | **Your sect** | Found it, lead it, let others run it while you are away; become elder or sect master | XL |
+| P2 | **War and diplomacy** | Territory, live borders, alliances, tribute, sieges, truces, righteous and demonic camps | XL |
+| P3 | **Shadows and clans** | Spies, stolen manuals, assassins; clans, heirs, marriage pacts | L |
+| P4 | **Living land** | Shifting Qi veins, weather, beast migration, disasters, plague, trade routes and bandits | XL |
+| P5 | **Seven more regions** | The rest of the continent, mortal kingdoms, cults, the other six companions | XL |
+
+## Version 3 · The ages
+| # | Milestone | What it adds | Size |
+|---|---|---|---|
+| A1 | **Eras** | Named ages, crafts that advance, scars that stay, great catastrophes | L |
+| A2 | **Fate** | Fate threads, prophecies that may be false, sleeping immortals, people who invent arts | L |
+| A3 | **Rebirth** | Past-life memories, reborn villains, higher realms and worlds | XL |
+
+## Left out
+- **Servers, multiplayer and time that runs while the game is closed.** The recap after a time skip gives the same feeling.
+- **Photo mode and cinematic camera.** Places are pictures, so there is little to film.
+
+## What this changes
+| | Impact |
+|---|---|
+| **L4** | From 4 steps to 5, and the largest milestone. L4a is a real stop: we go on only after your yes |
+| **L5, L6** | A little larger: resources, recipes, acting from afar |
+| **Moved out of version 1** | Sect wars, territory, diplomacy, spies, clans, weather and ecology |
+| **Saves** | L4a will probably need a new life. You will be told before it happens |
+| **Art cost** | L4 needs almost no new pictures. L7 does; each batch is priced and approved first |
+
+## Risks
+| Risk | What we do |
+|---|---|
+| Too many features | One step at a time; new ideas go to the backlog; decision after L4a |
+| Busy but boring world | Few goals first, clear causes, recap of only 5 things |
+| Real rules are slower than the test (300 + 3,000 people took about 2 ms a month, with placeholder rules) | Measure in a.8 and e.3, before adding more |
+| Generated events repeat | Repeat memory, and a test that counts repeats |
+| One sect wins everything, or regions die | Heavenly Dao director and 200-year tests |
 
 **Rule:** new ideas go to Ideas / Backlog first. We look at them only between milestones, and say what moves out if one goes in.
 
@@ -56,6 +218,8 @@ The fixed acts, the "M1c+" and "M2" rows and the rest of art redo F2 are replace
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
 
 ## Ideas / Backlog
+
+Items that now have a place in versions 2 and 3 (own sect, other regions and companions, reincarnation, deep sect management) stay here for their details.
 
 - **Trade goods** (tea, silk, salt): buy in one town, carry to the next, now that prices move (idea from L3.1b, 2026-12-22).
 - Qinghe City: a shrine for the river god, a day of dock work for a few stones (found while planning `DESIGN/28`).

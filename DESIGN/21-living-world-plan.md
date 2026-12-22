@@ -58,13 +58,13 @@ Each one ends in a build you play. The next starts after your yes.
 | **L1** | **Test region** | Willow Ferry as a picture you click: about 10 people and 5 buildings, all from parts | M |
 | **L2** | **People kit**, new character creation, first sounds | Make your cultivator with sliders; everyone in the game is built from parts | L |
 | **L3** | **Building kit** and the whole of Qinghe | One full region with town, village, sect and wild land | L |
-| **L4** | **Living world**: 60 people, then 300 | People act on their own and events grow out of it | XL, split into L4a–L4d |
+| **L4** | **Living world**: 60 people, then 300 | People act on their own and events grow out of it | XL, split into L4a–L4e |
 | **L5** | **Allies, alchemy, crafting** | Friends fight beside you; make your own pills and gear | L |
 | **L6** | **Romance, children, legacy** | Love, family, death and the next life | L |
 | **L7** | **Four more regions**, the secrets, 2 companions | The full first map | XL, one build per region |
 | **L8** | **Finish**: last old art replaced, sound, balance, help texts | Version 1 | L |
 
-L4 in steps: **a** monthly life of 60 people · **b** bonds, grudges and memory · **c** events from text pieces · **d** power struggles, then 300 people.
+L4 in steps (changed 2026-12-23, details in `ROADMAP.md`): **a** monthly life of 60 people · **b** memory, grudges and rumours · **c** events from text pieces · **d** sects and power struggles · **e** 300 people.
 
 ## L1 in detail
 | # | Task | Priority | Needs | Size |
