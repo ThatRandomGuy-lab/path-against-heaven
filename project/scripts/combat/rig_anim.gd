@@ -1,6 +1,6 @@
 class_name RigAnim
 extends RefCounted
-## M0g keyframed animation library for rig v2 (humans). Smooth & flowing: Catmull-Rom through key poses,
+## M0g keyframed animation library for rig v2 (humans). Smooth & flowing: Hermite curves through key poses,
 ## per-joint delays for overlapping action (arms trail the chest, hands trail the arms).
 ##
 ## Joint keys (degrees unless noted). The source art faces LEFT; positive = towards the facing direction:
@@ -11,9 +11,13 @@ extends RefCounted
 ##   tf/sf tb/sb  thighs (+ = leg forward) and shins (- = knee bends, foot back)
 ##   w   held weapon vs the forearm line. Weapon direction D = 90 + au + al + ha + w (180 = level forward, more = tilted up)
 ##   sr/br  shoulder reach (rig px): the near/far shoulder slides forward as the body turns into a strike
-## A move: {len (s), loop, keys: [[u 0..1, {joint: value}], ...], base (optional), aim: [joints], blend (s)}
+##   lx ly lead-foot step (rig px forward, lift) from STEPS; a planted foot never moves unless one of them does
+## A move: {len (s), loop, keys: [[u 0..1, {joint: value}], ...], base (optional), aim: [joints], blend (s), air (feet free)}
+## Key times are the hit timing and never move. Between them: smooth Hermite curves without overshoot, an
+## accelerating segment into the strike key and a short settle after it (STRIKE). Legs: CutoutRig plants the feet;
+## tf/sf/tb/sb only pose legs that are off the ground.
 
-const JOINTS := ["fx", "py", "pv", "ch", "hd", "au", "al", "ha", "bu", "bl", "bh", "tf", "sf", "tb", "sb", "w", "sr", "br"]
+const JOINTS := ["fx", "py", "pv", "ch", "hd", "au", "al", "ha", "bu", "bl", "bh", "tf", "sf", "tb", "sb", "w", "sr", "br", "lx", "ly"]
 const DELAY := {"sr": 0.008, "br": 0.012, "hd": 0.035, "au": 0.012, "al": 0.03, "ha": 0.03, "bu": 0.02, "bl": 0.04, "bh": 0.06, "w": 0.0}
 
 # ---------------------------------------------------------------- stances
@@ -27,6 +31,27 @@ static func _stance(kind: String) -> Dictionary:
 		"spear": return SPEAR
 	return BARE
 
+## The key at which each move strikes or releases (u). The pose there is exactly the keyed one.
+const STRIKE := {
+	"atk_sword_0": 0.14, "atk_sword_1": 0.14, "atk_sword_2": 0.13, "atk_saber_0": 0.15, "atk_saber_1": 0.15, "atk_saber_2": 0.16,
+	"atk_spear_0": 0.13, "atk_spear_1": 0.15, "atk_spear_2": 0.2, "atk_fist_0": 0.2, "atk_fist_1": 0.2, "atk_fist_2": 0.2,
+	"atk_palm_0": 0.16, "atk_palm_1": 0.16, "atk_palm_2": 0.17, "atk_finger_0": 0.18, "atk_finger_1": 0.18, "atk_finger_2": 0.2,
+	"atk_spell_0": 0.16, "atk_spell_1": 0.16, "atk_spell_2": 0.18,
+	"tech_swords": 0.72, "tech_rain": 0.75, "tech_seal": 0.76, "tech_summon": 0.75, "tech_divine": 0.7, "tech_slam": 0.72, "item_talisman": 0.3}
+const SETTLE_JOINTS := ["au", "al", "bu", "bl", "ch", "hd"]
+
+## Lead-foot steps: [distance (rig px), lift off, land, leave again, back home (u), height]
+const STEPS := {
+	"atk_sword_0": [45.0, 0.0, 0.14, 0.6, 0.95, 16.0], "atk_sword_1": [30.0, 0.0, 0.14, 0.6, 0.95, 12.0],
+	"atk_sword_2": [100.0, 0.0, 0.13, 0.55, 0.95, 32.0], "atk_saber_0": [50.0, 0.0, 0.15, 0.6, 0.95, 18.0],
+	"atk_saber_1": [70.0, 0.0, 0.15, 0.58, 0.95, 24.0], "atk_saber_2": [80.0, 0.0, 0.16, 0.6, 0.95, 28.0],
+	"atk_spear_0": [100.0, 0.0, 0.13, 0.55, 0.95, 28.0], "atk_spear_1": [55.0, 0.0, 0.15, 0.58, 0.95, 20.0],
+	"atk_spear_2": [100.0, 0.02, 0.2, 0.58, 0.95, 28.0], "atk_fist_0": [35.0, 0.0, 0.2, 0.6, 1.0, 12.0],
+	"atk_fist_1": [55.0, 0.0, 0.2, 0.6, 1.0, 18.0], "atk_palm_0": [45.0, 0.0, 0.16, 0.62, 0.95, 16.0],
+	"atk_palm_1": [50.0, 0.0, 0.16, 0.62, 0.95, 16.0], "atk_palm_2": [80.0, 0.0, 0.17, 0.62, 0.95, 24.0],
+	"tech_swords": [60.0, 0.5, 0.72, 0.82, 1.0, 22.0], "tech_rain": [60.0, 0.5, 0.75, 0.82, 1.0, 22.0],
+	"tech_seal": [65.0, 0.6, 0.76, 0.84, 1.0, 22.0], "tech_slam": [100.0, 0.5, 0.72, 0.8, 1.0, 36.0]}
+
 # ---------------------------------------------------------------- moves
 const MOVES := {
 	# --- locomotion / idle -------------------------------------------------
@@ -35,16 +60,16 @@ const MOVES := {
 		[0.5, {"py": 4.0, "ch": -3.0, "hd": -1.5, "au": 3.0, "al": 4.0, "bu": 2.5, "bl": 4.0}],
 		[1.0, {"py": 0.0, "ch": -1.5, "hd": 0.0, "au": 0.0, "al": 0.0, "bu": 0.0, "bl": 0.0}]]},
 	"run": {"len": 0.62, "loop": true, "blend": 0.12, "keys": [
-		[0.0,  {"tf": 36.0, "sf": -14.0, "tb": -36.0, "sb": -55.0, "au": -28.0, "al": 45.0, "bu": 34.0, "bl": 55.0, "py": 0.0, "ch": -9.0}],
-		[0.25, {"tf": 14.0, "sf": -8.0, "tb": -14.0, "sb": -85.0, "au": 2.0, "al": 50.0, "bu": 2.0, "bl": 50.0, "py": 9.0, "ch": -10.0}],
-		[0.5,  {"tf": -8.0, "sf": -55.0, "tb": 10.0, "sb": -14.0, "au": 34.0, "al": 55.0, "bu": -28.0, "bl": 45.0, "py": 0.0, "ch": -9.0}],
-		[0.75, {"tf": 14.0, "sf": -85.0, "tb": -14.0, "sb": -8.0, "au": 2.0, "al": 50.0, "bu": 2.0, "bl": 50.0, "py": 9.0, "ch": -10.0}],
-		[1.0,  {"tf": 36.0, "sf": -14.0, "tb": -36.0, "sb": -55.0, "au": -28.0, "al": 45.0, "bu": 34.0, "bl": 55.0, "py": 0.0, "ch": -9.0}]]},
+		[0.0, {"tf": 36.0, "sf": -14.0, "tb": -36.0, "sb": -55.0, "au": -34.0, "al": 48.0, "bu": 40.0, "bl": 78.0, "py": 0.0, "ch": -9.0, "hd": 8.0}],
+		[0.25, {"tf": 14.0, "sf": -8.0, "tb": -14.0, "sb": -85.0, "au": 4.0, "al": 62.0, "bu": 2.0, "bl": 70.0, "py": 9.0, "ch": -10.0, "hd": 9.0}],
+		[0.5, {"tf": -8.0, "sf": -55.0, "tb": 10.0, "sb": -14.0, "au": 42.0, "al": 76.0, "bu": -30.0, "bl": 52.0, "py": 0.0, "ch": -9.0, "hd": 8.0}],
+		[0.75, {"tf": 14.0, "sf": -85.0, "tb": -14.0, "sb": -8.0, "au": 4.0, "al": 62.0, "bu": 2.0, "bl": 70.0, "py": 9.0, "ch": -10.0, "hd": 9.0}],
+		[1.0, {"tf": 36.0, "sf": -14.0, "tb": -36.0, "sb": -55.0, "au": -34.0, "al": 48.0, "bu": 40.0, "bl": 78.0, "py": 0.0, "ch": -9.0, "hd": 8.0}]]},
 	"stun": {"len": 1.4, "loop": true, "blend": 0.15, "keys": [
 		[0.0, {"ch": 9.0, "hd": 16.0, "au": -6.0, "bu": -4.0, "py": -6.0, "pv": 2.0}],
 		[0.5, {"ch": 4.0, "hd": 10.0, "au": -2.0, "bu": -8.0, "py": -10.0, "pv": -2.0}],
 		[1.0, {"ch": 9.0, "hd": 16.0, "au": -6.0, "bu": -4.0, "py": -6.0, "pv": 2.0}]]},
-	"jump": {"len": 0.5, "loop": false, "blend": 0.1, "keys": [
+	"jump": {"air": true, "len": 0.5, "loop": false, "blend": 0.1, "keys": [
 		[0.0, {"tb": 30.0, "sb": -60.0, "tf": -10.0, "sf": -50.0, "au": 40.0, "bu": 50.0, "ch": -6.0}],
 		[1.0, {"tb": 35.0, "sb": -70.0, "tf": -15.0, "sf": -55.0, "au": 55.0, "bu": 60.0, "ch": -6.0}]]},
 
@@ -60,20 +85,21 @@ const MOVES := {
 		[0.45, {"ch": 14.0, "hd": 12.0, "fx": -40.0, "au": -15.0, "al": 30.0, "bu": -20.0, "bl": 30.0, "py": -26.0, "tf": -10.0, "sf": -45.0, "tb": 20.0, "sb": -30.0}],
 		[0.75, {"ch": -4.0, "hd": -2.0, "fx": -24.0, "py": -10.0, "tb": 8.0, "sb": -14.0}],
 		[1.0, {"ch": 0.0, "hd": 0.0, "fx": -14.0}]]},
-	"death": {"len": 0.95, "loop": false, "blend": 0.05, "keys": [
+	"death": {"air": true, "len": 0.95, "loop": false, "blend": 0.05, "keys": [
 		[0.0, {}],
 		[0.2, {"ch": 18.0, "hd": 22.0, "au": -30.0, "bu": -35.0, "al": 30.0, "bl": 30.0, "py": -20.0, "fx": -16.0, "tb": 15.0, "sb": -30.0, "tf": -10.0, "sf": -25.0}],
 		[0.5, {"tb": 80.0, "sb": -84.0, "tf": -5.0, "sf": -95.0, "py": -230.0, "ch": -10.0, "hd": 12.0, "au": 20.0, "al": 30.0, "bu": 10.0, "bl": 30.0, "fx": -10.0}],
-		[1.0, {"pv": -75.0, "py": -330.0, "ch": -10.0, "hd": 8.0, "tb": 60.0, "sb": -40.0, "tf": 20.0, "sf": -30.0, "au": 80.0, "al": 10.0, "bu": 70.0, "bl": 10.0, "fx": 60.0}]]},
+		[0.75, {"pv": -45.0, "py": -300.0, "ch": -8.0, "hd": 14.0, "tb": 62.0, "sb": -70.0, "tf": 34.0, "sf": -92.0, "au": 118.0, "al": 30.0, "bu": 104.0, "bl": 40.0, "fx": 30.0}],
+		[1.0, {"pv": -82.0, "py": -350.0, "ch": -6.0, "hd": 22.0, "tb": -22.0, "sb": -12.0, "tf": 6.0, "sf": -16.0, "au": 168.0, "al": 12.0, "bu": 150.0, "bl": 30.0, "fx": 60.0}]]},
 	"ward": {"len": 1.6, "loop": true, "blend": 0.1, "keys": [
 		[0.0, {"sr": 70.0, "au": 74.0, "al": 72.0, "ha": -45.0, "bu": 50.0, "bl": 95.0, "bh": -20.0, "ch": 4.0, "py": -10.0, "tb": 8.0, "sb": -18.0, "tf": -6.0, "sf": -14.0}],
 		[0.5, {"sr": 70.0, "au": 78.0, "al": 70.0, "ha": -48.0, "bu": 52.0, "bl": 96.0, "bh": -22.0, "ch": 3.0, "py": -12.0, "tb": 8.0, "sb": -18.0, "tf": -6.0, "sf": -14.0}],
 		[1.0, {"sr": 70.0, "au": 74.0, "al": 72.0, "ha": -45.0, "bu": 50.0, "bl": 95.0, "bh": -20.0, "ch": 4.0, "py": -10.0, "tb": 8.0, "sb": -18.0, "tf": -6.0, "sf": -14.0}]]},
-	"dash": {"len": 0.26, "loop": false, "blend": 0.04, "keys": [
+	"dash": {"air": true, "len": 0.26, "loop": false, "blend": 0.04, "keys": [
 		[0.0, {"ch": -18.0, "py": -10.0, "tb": 30.0, "sb": -20.0, "tf": -30.0, "sf": -40.0, "au": -30.0, "al": 30.0, "bu": -40.0, "bl": 30.0}],
 		[0.5, {"ch": -28.0, "py": -22.0, "tb": 48.0, "sb": -35.0, "tf": -45.0, "sf": -30.0, "au": -55.0, "al": 20.0, "bu": -60.0, "bl": 20.0, "hd": 6.0}],
 		[1.0, {"ch": -14.0, "py": -14.0, "tb": 30.0, "sb": -40.0, "tf": -25.0, "sf": -45.0, "au": -20.0, "al": 40.0, "bu": -25.0, "bl": 40.0}]]},
-	"blink": {"len": 0.2, "loop": false, "blend": 0.03, "keys": [
+	"blink": {"air": true, "len": 0.2, "loop": false, "blend": 0.03, "keys": [
 		[0.0, {"py": -40.0, "ch": -22.0, "tb": 34.0, "sb": -70.0, "tf": -30.0, "sf": -55.0, "au": 20.0, "al": 50.0, "bu": -20.0, "bl": 40.0}],
 		[1.0, {"py": -20.0, "ch": -12.0, "tb": 22.0, "sb": -45.0, "tf": -20.0, "sf": -35.0, "au": 10.0, "al": 30.0, "bu": -10.0, "bl": 30.0}]]},
 
@@ -271,6 +297,9 @@ static func sample(name: String, t: float, prog: float, stance_kind: String, out
 	var by_prog: bool = bool(mv.get("by_progress", false))
 	var stance: Dictionary = _stance(stance_kind)
 	var weapon_stance: bool = not stance.is_empty() and stance_kind in ["sword", "saber", "spear"]
+	var add: bool = weapon_stance and name in ["idle", "run", "ward", "stun"]
+	var strike: float = float(STRIKE.get(name, -1.0))
+	var main_u := 0.0
 	for j in JOINTS:
 		var d: float = float(DELAY.get(j, 0.0))
 		var u: float
@@ -279,7 +308,31 @@ static func sample(name: String, t: float, prog: float, stance_kind: String, out
 		else:
 			u = (t - d) / ln
 			u = fposmod(u, 1.0) if loop else clampf(u, 0.0, 1.0)
-		out[j] = _curve(keys, j, u, loop, stance, weapon_stance and name in ["idle", "run", "ward", "stun"])
+		if j == "lx":
+			main_u = u
+		out[j] = _curve(keys, j, u, loop, stance, add, strike)
+		if strike > 0.0 and j in SETTLE_JOINTS:
+			out[j] = float(out[j]) + _settle(keys, j, u, stance, add, strike)
+	out["al"] = clampf(float(out["al"]), 0.0, 155.0)   # elbows and knees never bend backwards
+	out["bl"] = clampf(float(out["bl"]), 0.0, 155.0)
+	out["sf"] = clampf(float(out["sf"]), -150.0, 0.0)
+	out["sb"] = clampf(float(out["sb"]), -150.0, 0.0)
+	if STEPS.has(name):
+		var st: Array = STEPS[name]
+		var go := smoothstep(float(st[1]), float(st[2]), main_u)
+		var home := smoothstep(float(st[3]), float(st[4]), main_u)
+		out["lx"] = float(st[0]) * (go - home)
+		out["ly"] = float(st[5]) * (sin(go * PI) if go < 1.0 else sin(home * PI))
+
+## Small follow-through past the strike pose, gone again before the recovery ends.
+static func _settle(keys: Array, j: String, u: float, stance: Dictionary, add: bool, strike: float) -> float:
+	var x := (u - strike) / 0.26
+	if x <= 0.0 or x >= 1.0:
+		return 0.0
+	for i in range(1, keys.size()):
+		if is_equal_approx(float(keys[i][0]), strike):
+			return 0.09 * (_val(keys[i], j, stance, add) - _val(keys[i - 1], j, stance, add)) * sin(x * PI) * (1.0 - x)
+	return 0.0
 
 static func _val(key: Array, j: String, stance: Dictionary, add_stance: bool) -> float:
 	var pose: Dictionary = key[1]
@@ -289,7 +342,33 @@ static func _val(key: Array, j: String, stance: Dictionary, add_stance: bool) ->
 		return float(pose[j]) + (base if add_stance else 0.0)
 	return base
 
-static func _curve(keys: Array, j: String, u: float, loop: bool, stance: Dictionary, add_stance: bool) -> float:
+## Slope at key i: from its neighbours in real key time, flat at a turning point so nothing overshoots.
+static func _slope(keys: Array, j: String, i: int, loop: bool, stance: Dictionary, add_stance: bool) -> float:
+	var n := keys.size()
+	var a := i - 1
+	var b := i + 1
+	var ta := 0.0
+	var tb := 0.0
+	if loop:   # keys[n-1] == keys[0]; step past the duplicate
+		if a < 0:
+			a = n - 2
+			ta = -1.0
+		if b > n - 1:
+			b = 1
+			tb = 1.0
+	elif a < 0 or b > n - 1:
+		return 0.0
+	ta += float(keys[a][0])
+	tb += float(keys[b][0])
+	var t: float = float(keys[i][0])
+	var p := _val(keys[i], j, stance, add_stance)
+	var d0 := (p - _val(keys[a], j, stance, add_stance)) / maxf(t - ta, 0.0001)
+	var d1 := (_val(keys[b], j, stance, add_stance) - p) / maxf(tb - t, 0.0001)
+	if d0 * d1 <= 0.0:
+		return 0.0
+	return 2.0 * d0 * d1 / (d0 + d1)
+
+static func _curve(keys: Array, j: String, u: float, loop: bool, stance: Dictionary, add_stance: bool, strike: float = -1.0) -> float:
 	var n := keys.size()
 	if n == 1:
 		return _val(keys[0], j, stance, add_stance)
@@ -298,20 +377,14 @@ static func _curve(keys: Array, j: String, u: float, loop: bool, stance: Diction
 		i += 1
 	var t0: float = float(keys[i][0])
 	var t1: float = float(keys[i + 1][0])
-	var s: float = clampf((u - t0) / maxf(t1 - t0, 0.0001), 0.0, 1.0)
-	var i0: int = i - 1
-	var i3: int = i + 2
-	if loop:
-		i0 = (i0 + n - 1) % n if i0 < 0 else i0   # keys[n-1] == keys[0] in loops; step past the duplicate
-		i3 = 1 if i3 >= n else i3
-	else:
-		i0 = maxi(i0, 0)
-		i3 = mini(i3, n - 1)
-	var p0 := _val(keys[i0], j, stance, add_stance)
+	var span := maxf(t1 - t0, 0.0001)
+	var s: float = clampf((u - t0) / span, 0.0, 1.0)
+	if is_equal_approx(t1, strike):
+		s = pow(s, 1.6)   # hold the wind-up, then snap into the strike
 	var p1 := _val(keys[i], j, stance, add_stance)
 	var p2 := _val(keys[i + 1], j, stance, add_stance)
-	var p3 := _val(keys[i3], j, stance, add_stance)
-	# Catmull-Rom: continuous velocity through every key = smooth, flowing motion
+	var m1 := _slope(keys, j, i, loop, stance, add_stance) * span
+	var m2 := _slope(keys, j, i + 1, loop, stance, add_stance) * span
 	var s2 := s * s
 	var s3 := s2 * s
-	return 0.5 * ((2.0 * p1) + (-p0 + p2) * s + (2.0 * p0 - 5.0 * p1 + 4.0 * p2 - p3) * s2 + (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * s3)
+	return (2.0 * s3 - 3.0 * s2 + 1.0) * p1 + (s3 - 2.0 * s2 + s) * m1 + (-2.0 * s3 + 3.0 * s2) * p2 + (s3 - s2) * m2

@@ -59,6 +59,12 @@ func load_rig(rig_name: String, scale_px: float = 0.45) -> void:
 	else:
 		kind = "biped"
 	v2 = bones.has("pelvis")
+	var rest: Dictionary = data.get("rest", {})
+	_head_rest = float(rest.get("head", 0.0))
+	var fist_at: Array = data.get("fist", [FIST.x, FIST.y])
+	fist = Vector2(float(fist_at[0]), float(fist_at[1]))
+	two_hand = bool(data.get("two_hand", false))
+	_setup_legs(parts)
 	_attach.clear()
 	for pname in parts:
 		var p2: Dictionary = parts[pname]
@@ -86,13 +92,29 @@ var _fade_t := 1.0
 var _fade_len := 0.1
 var _spring := {"hair_back": [0.0, 0.0], "sash_tail": [0.0, 0.0], "apron": [0.0, 0.0]}
 var _prev_vx := 0.0
+var _prev_drop := 0.0
+var _head_rest := 0.0              # resting head tilt from rig.json (painted heads that look down)
+var fist := FIST                   # fist centre relative to the wrist pivot, per rig
 var _weapon: Node2D = null
 var _weapon_spr: Sprite2D = null
+var _weapon_tail: Sprite2D = null   # spear butt and its tassel: drawn behind the head, never across the face
+const TAIL := 0.16   # sprite width fraction from the butt (the grip is at 0.30)
+# two-handed spear (rigs whose rig.json says "two_hand"): the far fist takes the shaft behind or ahead of the near one
+const GRIPS := [-160.0, -135.0, -185.0, 170.0, 230.0, 300.0, -240.0, 380.0]   # rig px along the shaft from the near fist
+var two_hand := false
+var _grip_w := 0.0
+var _grip_s := -160.0
+var _grip_rest := 0.0   # seconds the far hand stays off after losing the shaft, so it never flutters
+var _grip_last: Array = []
+var _grip_lo: Sprite2D = null   # copies of the far forearm and fist drawn with the weapon, over the body
+var _grip_hand: Sprite2D = null
 const WEAPON := {   # length in rig px, grip point as a fraction of the sprite width from the hilt end
 	"sword": [560.0, 0.12], "saber": [520.0, 0.13], "spear": [1250.0, 0.30]}
 const FIST := Vector2(-22.0, 40.0)   # fist centre relative to the wrist pivot (rig px)
 const GUARD := {"sword": 0.24, "saber": 0.22, "spear": 0.62}   # sprite width fraction where the hilt ends
 var _weapon_form := ""
+var _shaft_y := 0.0   # texture row that sits in the fist
+static var _shaft_rows := {}   # sprite path -> shaft row (a spear's tassel hangs below, so its middle is not the shaft)
 
 ## "full" | "hilt" (paint-over sources: the painted hand grips a handle) | "blade" (overlay on painted frames)
 func set_weapon_part(part: String) -> void:
@@ -114,7 +136,17 @@ func set_weapon_part(part: String) -> void:
 	var spec: Array = WEAPON.get(_weapon_form, [560.0, 0.12])
 	var sc: float = _weapon_spr.scale.x
 	var x0: float = -float(spec[1]) * w * sc + (g * sc if part == "blade" else 0.0)
-	_weapon_spr.position = Vector2(x0, -h * sc * 0.5)
+	_weapon_spr.position = Vector2(x0, -_shaft_y * sc)
+	_weapon_tail.visible = part == "full" and _weapon_form == "spear"
+	if _weapon_tail.visible:
+		var cut: float = roundf(TAIL * w)
+		_weapon_tail.texture = _weapon_spr.texture
+		_weapon_tail.scale = _weapon_spr.scale
+		_weapon_tail.region_rect = Rect2(0, 0, cut, h)
+		_weapon_tail.position = _weapon_spr.position
+		_weapon_spr.region_enabled = true
+		_weapon_spr.region_rect = Rect2(cut, 0, w - cut, h)
+		_weapon_spr.position.x += cut * sc
 
 ## Painted-frame mode: hide the cut-out body but keep animating it (weapon blade + swing trail stay live).
 func set_body_visible(vis: bool) -> void:
@@ -132,9 +164,22 @@ func set_weapon(sprite_name: String, form: String) -> void:
 		_weapon.name = "weapon"
 		_weapon_spr = Sprite2D.new()
 		_weapon_spr.centered = false
+		_grip_lo = Sprite2D.new()
+		_weapon.add_child(_grip_lo)
 		_weapon.add_child(_weapon_spr)
+		_grip_hand = Sprite2D.new()
+		_weapon.add_child(_grip_hand)
+		_grip_lo.centered = false
+		_grip_hand.centered = false
+		_grip_lo.visible = false
+		_grip_hand.visible = false
+		_weapon_tail = Sprite2D.new()
+		_weapon_tail.centered = false
+		_weapon_tail.region_enabled = true
+		_weapon_tail.z_index = -3   # hand z 5 -> 2: behind head and chest
+		_weapon.add_child(_weapon_tail)
 		bones["hand_front"].add_child(_weapon)
-		_weapon.position = FIST
+		_weapon.position = fist
 		_weapon.show_behind_parent = true   # the fist wraps over the grip
 	var path := "res://art/fx/gen/%s.png" % sprite_name
 	if sprite_name == "" or not WEAPON.has(form) or not ResourceLoader.exists(path):
@@ -144,10 +189,32 @@ func set_weapon(sprite_name: String, form: String) -> void:
 	_weapon_form = form
 	var spec: Array = WEAPON[form]
 	var sc: float = float(spec[0]) / float(tex.get_width())
+	_shaft_y = _shaft_row(tex, path) if form == "spear" else tex.get_height() * 0.5
 	_weapon_spr.texture = tex
 	_weapon_spr.scale = Vector2(sc, sc)
-	_weapon_spr.position = Vector2(-float(spec[1]) * tex.get_width() * sc, -tex.get_height() * sc * 0.5)
+	_weapon_spr.position = Vector2(-float(spec[1]) * tex.get_width() * sc, -_shaft_y * sc)
 	_weapon.visible = true
+	set_weapon_part("full")
+
+## Middle row of the shaft, read just beyond the grip where only the shaft is painted.
+static func _shaft_row(tex: Texture2D, path: String) -> float:
+	if _shaft_rows.has(path):
+		return _shaft_rows[path]
+	var img := tex.get_image()
+	if img.is_compressed():
+		img.decompress()
+	var rows: Array = []
+	for i in 9:
+		var x := int(img.get_width() * (0.34 + i * 0.02))
+		var found: Array = []
+		for y in img.get_height():
+			if img.get_pixel(x, y).a > 0.6:
+				found.append(y)
+		if not found.is_empty():
+			rows.append(float(found[found.size() / 2]) + 0.5)
+	rows.sort()
+	_shaft_rows[path] = rows[rows.size() / 2] if not rows.is_empty() else img.get_height() * 0.5
+	return _shaft_rows[path]
 
 ## Drive a v2 rig. ctx: move, t (s in move), prog (0..1 cast progress), stance (form), vx (world px/s),
 ## facing, pitch (deg, + = aiming up), hit_back (bool), flee (bool), overlay ("" or item move), overlay_t.
@@ -169,12 +236,11 @@ func animate(ctx: Dictionary, dt: float) -> void:
 	var md2: Dictionary = RigAnim.MOVES.get(mv, {})
 	# legs keep running under an attack or cast while the fighter moves (no gliding)
 	var legs_t: float = float(ctx.get("legs_run", -1.0))
-	if legs_t >= 0.0 and (mv.begins_with("atk_") or mv.begins_with("tech_")):
-		var lp := {}
-		RigAnim.sample("run", legs_t, 0.0, String(ctx.get("stance", "")), lp)
-		for j in ["tf", "sf", "tb", "sb"]:
-			pose[j] = lp[j]
-		pose["py"] = float(pose["py"]) + float(lp["py"]) * 0.5
+	var run_legs: bool = mv == "run" or (legs_t >= 0.0 and (mv.begins_with("atk_") or mv.begins_with("tech_")))
+	if run_legs:
+		_gait_t = t if mv == "run" else legs_t
+		if mv != "run" and bool(ctx.get("backwards", false)):
+			_gait_t = -_gait_t
 	# start-run lean and stop skid (additive, short)
 	var lean: float = float(ctx.get("lean", 0.0))
 	if lean > 0.0:
@@ -186,6 +252,7 @@ func animate(ctx: Dictionary, dt: float) -> void:
 		pose["tb"] = float(pose["tb"]) + 22.0 * skid
 		pose["sb"] = float(pose["sb"]) - 10.0 * skid
 		pose["tf"] = float(pose["tf"]) - 16.0 * skid
+		pose["lx"] = float(pose["lx"]) + 40.0 * skid   # the lead foot braces
 		pose["py"] = float(pose["py"]) - 12.0 * skid
 	var pitch: float = clampf(float(ctx.get("pitch", 0.0)), -50.0, 50.0)
 	for j in md2.get("aim", []):
@@ -215,6 +282,11 @@ func animate(ctx: Dictionary, dt: float) -> void:
 			pose[j] = lerpf(a0, b0, k)
 		_fade_t += dt
 	_pose = pose
+	var fresh: bool = _fade_t <= 0.0 and _gait_w < 0.0
+	var gait_to := 1.0 if run_legs else 0.0
+	var air_to := 1.0 if bool(md2.get("air", false)) else 0.0
+	_gait_w = gait_to if fresh or _gait_w < 0.0 else move_toward(_gait_w, gait_to, dt / 0.1)
+	_air_w = air_to if fresh or _air_w < 0.0 else move_toward(_air_w, air_to, dt / 0.08)
 	_apply(pose, ctx, dt)
 	_track_trail(mv, t, float(ctx.get("prog", 0.0)), dt)
 
@@ -228,17 +300,94 @@ func _apply(p: Dictionary, ctx: Dictionary, dt: float) -> void:
 	for b in map:
 		if bones.has(b):
 			bones[b].rotation = deg_to_rad(float(p[map[b]]))
+	if bones.has("head"):
+		bones["head"].rotation += deg_to_rad(_head_rest)
 	# shoulder reach: the near shoulder slides forward (-x) as the body turns into a strike
 	if bones.has("arm_up_front"):
 		bones["arm_up_front"].position = _rest_pos["arm_up_front"] + Vector2(-float(p["sr"]), 0.0)
-	# back arm hangs from the chest's far shoulder although it draws behind the pelvis
-	for a in _attach:
-		var bone: Node2D = a[0]
-		var follow: Node2D = a[1]
-		bone.position = _local_point(bone.get_parent(), follow, a[2] + Vector2(-float(p["br"]), 0.0))
 	if _weapon:
 		_weapon.rotation = deg_to_rad(90.0 + float(p["w"]))
+	_solve_legs(p)
+	# the back arm is placed after the legs may have moved the pelvis
+	for a in _attach:
+		var bone: Node2D = a[0]
+		bone.position = _local_point(bone.get_parent(), a[1], a[2] + Vector2(-float(p["br"]), 0.0))
+	_two_hands(dt)
 	_springs(p, ctx, dt)
+
+# ------------------------------------------------------------------ two-handed grip
+## Two-bone solve for the far arm so its fist lands on `target` (rig space): [shoulder, elbow, wrist] rotations, or []
+## when the arm cannot get there with the elbow inside 0..155 degrees.
+func _grip_solve(target: Vector2, hand_rot: float) -> Array:
+	var up: Node2D = bones["arm_up_back"]
+	var parent_rot := _in_rig(up.get_parent() as Node2D).get_rotation()
+	var shoulder := _in_rig(up).origin
+	var e: Vector2 = (bones["arm_lo_back"] as Node2D).position
+	var wrist: Vector2 = (bones["hand_back"] as Node2D).position
+	var r1 := 0.0
+	var r2 := 0.0
+	var rh := 0.0
+	for n in 6:
+		var f := wrist + fist.rotated(rh)
+		var d := shoulder.distance_to(target)
+		var c := (d * d - e.length_squared() - f.length_squared()) / (2.0 * e.length() * f.length())
+		if absf(c) > 1.0:
+			return []
+		r2 = acos(c) - angle_difference(e.angle(), f.angle())
+		if r2 < 0.0 or r2 > deg_to_rad(155.0):
+			return []
+		r1 = wrapf((target - shoulder).angle() - (e + f.rotated(r2)).angle() - parent_rot, -PI, PI)
+		rh = clampf(wrapf(hand_rot - (parent_rot + r1 + r2), -PI, PI), -1.0, 1.0)   # knuckles follow the near hand
+	# never an elbow or a fist thrown up across the face while the near hand holds the shaft low
+	var near_y := (_in_rig(bones["hand_front"]) * fist).y
+	var elbow := shoulder + e.rotated(parent_rot + r1)
+	if near_y > shoulder.y and (target.y < shoulder.y - 20.0 or elbow.y < shoulder.y - 20.0):
+		return []
+	if bones.has("head"):   # the far forearm is drawn over the body, so it must not cross the face
+		var head := _in_rig(bones["head"]) * Vector2(-20.0, -90.0)
+		if Geometry2D.get_closest_point_to_segment(head, elbow, target).distance_to(head) < 95.0:
+			return []
+	return [r1, r2, rh]
+
+func _two_hands(dt: float) -> void:
+	if _grip_hand == null:
+		return
+	var sol: Array = []
+	var holds: bool = two_hand and _weapon.visible and _weapon_form == "spear" and (_move == "idle" or _move.begins_with("atk_spear"))
+	_grip_rest = maxf(0.0, _grip_rest - dt)
+	if holds and _grip_rest <= 0.0:
+		var hf := _in_rig(bones["hand_front"])
+		var grip := hf * fist
+		var along := Vector2.RIGHT.rotated(hf.get_rotation() + _weapon.rotation)
+		var tries: Array = [_grip_s]   # stay where the hand already is while the arm can
+		tries.append_array(GRIPS)
+		for d in tries:
+			sol = _grip_solve(grip + along * float(d), hf.get_rotation())
+			if not sol.is_empty():
+				_grip_s = float(d)
+				break
+	if sol.is_empty() and _grip_w > 0.0 and _grip_rest <= 0.0:
+		_grip_rest = 0.2   # just let go: ease the arm back to its own pose
+	_grip_w = move_toward(_grip_w, 0.0 if sol.is_empty() else 1.0, dt / 0.09)
+	if not holds:
+		_grip_w = 0.0 if _move == "run" or _move == "death" else _grip_w
+	if not sol.is_empty():
+		_grip_last = sol
+	if _grip_w > 0.0 and not _grip_last.is_empty():
+		var names := ["arm_up_back", "arm_lo_back", "hand_back"]
+		for i in 3:
+			var b: Node2D = bones[names[i]]
+			b.rotation = lerp_angle(b.rotation, float(_grip_last[i]), _grip_w)
+	var over := _grip_w > 0.5
+	for pair in [[_grip_lo, "arm_lo_back"], [_grip_hand, "hand_back"]]:
+		var copy: Sprite2D = pair[0]
+		copy.visible = over and (bones[pair[1]].get_child(0) as Sprite2D).visible
+		if copy.visible:
+			var src := bones[pair[1]].get_child(0) as Sprite2D
+			copy.texture = src.texture
+			copy.offset = src.offset
+			copy.modulate = src.modulate
+			copy.transform = (_in_rig(bones["hand_front"]) * _weapon.transform).affine_inverse() * _in_rig(bones[pair[1]])
 
 # ------------------------------------------------------------------ swing trail + snapshots
 const TRAIL_LIFE := 0.13
@@ -260,11 +409,12 @@ func _track_trail(mv: String, t: float, prog: float, dt: float) -> void:
 	var tip: Vector2
 	if _weapon and _weapon.visible and _weapon_spr.texture:
 		var tw: float = _weapon_spr.texture.get_width()
-		tip = _weapon_spr.to_global(Vector2(tw, _weapon_spr.texture.get_height() * 0.5))
+		var cut: float = _weapon_spr.region_rect.position.x if _weapon_spr.region_enabled else 0.0
+		tip = _weapon_spr.to_global(Vector2(tw - cut, _shaft_y))
 	else:
 		var aim: Array = md.get("aim", ["au"])
 		var hand := "hand_back" if aim.size() > 0 and String(aim[0]) == "bu" else "hand_front"
-		tip = bones[hand].to_global(FIST)
+		tip = bones[hand].to_global(fist)
 	trail.append([tip, 0.0])
 
 ## Posed parts for an afterimage: [texture, global transform, sprite offset] per bone.
@@ -282,33 +432,199 @@ func _collect(n: Node, out: Array) -> void:
 
 func _local_point(parent: Node2D, follow: Node2D, pt: Vector2) -> Vector2:
 	# follow-bone point -> parent space (both under the same rig root)
-	var g := follow.get_global_transform() * pt
-	return parent.get_global_transform().affine_inverse() * g
+	var g := _in_rig(follow) * pt
+	return _in_rig(parent).affine_inverse() * g
 
+## Cloth and hair trail behind the motion. Rig-local forward is -x, so a positive angle swings a hanging
+## or backward-pointing part towards the front and down; drag is therefore negative.
 func _springs(p: Dictionary, ctx: Dictionary, dt: float) -> void:
 	dt = clampf(dt, 0.0, 1.0 / 30.0)
 	if dt <= 0.0:
 		return
 	var fac: int = int(ctx.get("facing", facing))
-	var vx: float = float(ctx.get("vx", 0.0)) * float(-fac)        # rig-local: forward is -x
-	var acc: float = (vx - _prev_vx) / dt
+	var vx: float = float(ctx.get("vx", 0.0)) * float(fac)        # forward speed, world px/s
+	var acc: float = clampf((vx - _prev_vx) / dt, -4000.0, 4000.0)
 	_prev_vx = vx
+	var drop: float = bones["pelvis"].position.y
+	var vy: float = clampf((drop - _prev_drop) / dt, -900.0, 900.0)   # + = body sinking
+	_prev_drop = drop
 	var pv: float = float(p["pv"])
-	var specs := {
-		"hair_back": [-(pv + float(p["ch"]) + float(p["hd"])) * 0.8, 90.0, 9.0, 40.0],
-		"sash_tail": [-pv * 0.9 - float(p["ch"]) * 0.2, 70.0, 6.0, 35.0],
-		"apron": [-pv * 0.9 + float(p["tf"]) * 0.4, 120.0, 14.0, 22.0],
+	var lead_leg := 0.0   # how far a thigh swings forward under the front panel
+	for t in ["thigh_front", "thigh_back"]:
+		if bones.has(t):
+			lead_leg = maxf(lead_leg, rad_to_deg(bones[t].rotation + bones["pelvis"].rotation))
+	var specs := {   # target, stiffness, damping, limit, drag per px/s, push
+		"hair_back": [-(pv + float(p["ch"]) + float(p["hd"])) * 0.8, 70.0, 7.0, 36.0, 0.05, -(acc * 0.012 + vy * 0.45)],
+		"sash_tail": [-pv * 0.9 - float(p["ch"]) * 0.2, 55.0, 5.0, 35.0, 0.045, -(acc * 0.015 + vy * 0.35)],
+		"apron": [-pv * 0.9, 110.0, 13.0, 18.0, 0.018, -(acc * 0.006 + vy * 0.1)],
 	}
 	for b in specs:
 		if not bones.has(b):
 			continue
 		var sp: Array = specs[b]
 		var st: Array = _spring[b]
-		var target: float = float(sp[0]) + vx * 0.035
-		var a: float = float(sp[1]) * (target - st[0]) - float(sp[2]) * st[1] + acc * 0.02
+		var target: float = float(sp[0]) - vx * float(sp[4])
+		var a: float = float(sp[1]) * (target - st[0]) - float(sp[2]) * st[1] + float(sp[5])
 		st[1] += a * dt
 		st[0] = clampf(st[0] + st[1] * dt, -float(sp[3]), float(sp[3]))
-		bones[b].rotation = deg_to_rad(st[0])
+		var follow: float = clampf(lead_leg * 0.6, 0.0, 24.0) if b == "apron" else 0.0
+		bones[b].rotation = deg_to_rad(st[0] + follow)
+
+# ------------------------------------------------------------------ legs: planted feet and the run gait
+## One run cycle covers this much ground (world px): actor.gd advances it by speed / 330 per second.
+const CYCLE_PX := 330.0 * 0.62
+var _legs: Array = []      # per leg: {thigh, shin, hip, v1 (knee from hip), v2 (sole centre from knee), pts, x, ground, gait}
+var _gait_t := 0.0
+var _gait_w := -1.0
+var _air_w := -1.0
+var ground_y := 0.0        # rig-space y of the ground under the near foot
+
+func _setup_legs(parts: Dictionary) -> void:
+	_legs.clear()
+	_gait_w = -1.0
+	_air_w = -1.0
+	if not (v2 and parts.has("shin_front") and parts["shin_front"].has("sole")):
+		return
+	var pel := _v(parts["pelvis"]["pivot"])
+	for side in ["front", "back"]:
+		var sh: Dictionary = parts["shin_" + side]
+		var hip := _v(parts["thigh_" + side]["pivot"])
+		var knee := _v(sh["pivot"])
+		var toe := _v(sh["sole"][0])
+		var heel := _v(sh["sole"][1])
+		var mid := (toe + heel) * 0.5
+		_legs.append({"thigh": bones["thigh_" + side], "shin": bones["shin_" + side], "hip": hip - pel, "v1": knee - hip,
+			"v2": mid - knee, "pts": [toe - mid, heel - mid], "x": mid.x - pel.x, "ground": maxf(toe.y, heel.y) - pel.y,
+			"gait": 0.0 if side == "front" else 0.5})
+	ground_y = float(_legs[0].ground)
+
+static func _v(a: Array) -> Vector2:
+	return Vector2(float(a[0]), float(a[1]))
+
+## How far the lowest sole point hangs below the sole centre when the boot is turned by `rot`.
+static func _sole_drop(leg: Dictionary, rot: float) -> float:
+	return maxf((leg.pts[0] as Vector2).rotated(rot).y, (leg.pts[1] as Vector2).rotated(rot).y)
+
+## Turn hip and knee so the sole centre lands on `foot` (pelvis space is rig space before the pelvis moves).
+## knee_w 0 keeps the painted knee and slides the boot up into the loose trouser leg; 1 bends the knee.
+static func _reach(leg: Dictionary, hip: Vector2, foot: Vector2, knee_w: float) -> Array:
+	var v1: Vector2 = leg.v1
+	var v2_: Vector2 = leg.v2
+	var d := hip.distance_to(foot)
+	var a := v1.length()
+	var b := v2_.length()
+	var rest_d := (v1 + v2_).length()
+	var k := maxf(knee_w, smoothstep(12.0, 75.0, rest_d - d))
+	var bent := acos(clampf((d * d - a * a - b * b) / (2.0 * a * b), -1.0, 1.0))
+	var sf := lerpf(0.0, angle_difference(v2_.angle(), v1.angle()) - bent, k)
+	var u := v2_.rotated(sf)
+	var dot := v1.dot(u)
+	var disc := dot * dot - a * a * (b * b - d * d)
+	var len_k := clampf((-dot + sqrt(maxf(disc, 0.0))) / (a * a), 0.72, 1.05)
+	var th := (foot - hip).angle() - (v1 * len_k + u).angle()
+	return [wrapf(th, -PI, PI), sf, len_k]
+
+## Sole target for one leg of the run: on the ground it moves back at exactly the run speed, then swings through.
+func _gait_foot(leg: Dictionary, t: float) -> Array:   # [x, lift]
+	var stride := CYCLE_PX / maxf(absf(scale.y), 0.01)
+	var travel := minf(stride * 0.36, 400.0)
+	var duty := travel / stride
+	var ph := fposmod(t / 0.62 - float(leg.gait), 1.0)
+	var x0: float = float(leg.hip.x) - travel * 0.5   # touchdown, ahead of the hip (forward is -x)
+	if ph < duty:
+		return [x0 + stride * ph, 0.0]
+	var s := (ph - duty) / (1.0 - duty)
+	var m := stride * (1.0 - duty)   # leaves and lands moving with the ground
+	var s2 := s * s
+	var s3 := s2 * s
+	var x := (2.0 * s3 - 3.0 * s2 + 1.0) * (x0 + travel) + (s3 - 2.0 * s2 + s) * m * 0.55 + (-2.0 * s3 + 3.0 * s2) * x0 + (s3 - s2) * m * 0.3
+	var lift := 165.0 * pow(sin(PI * pow(s, 0.75)), 1.4)
+	return [x, lift]
+
+func _solve_legs(p: Dictionary) -> void:
+	if _legs.is_empty():
+		return
+	var pel: Node2D = bones["pelvis"]
+	var py: float = float(p["py"])
+	var deep := smoothstep(90.0, 170.0, -py)                       # kneeling and falling
+	var free := maxf(maxf(_air_w, smoothstep(8.0, 45.0, py)), deep)  # feet off their marks
+	var lead: int = 0 if float(_legs[0].x) < float(_legs[1].x) else 1
+	var g := clampf(_gait_w, 0.0, 1.0)
+	# weight drops if a planted foot would be out of reach
+	var drop := 0.0
+	var targets: Array = []
+	for i in _legs.size():
+		var leg: Dictionary = _legs[i]
+		var x: float = float(leg.x)
+		var lift := 0.0
+		if i == lead:
+			x -= float(p["lx"])
+			lift = maxf(0.0, float(p["ly"]))
+		if g > 0.0:
+			var gf := _gait_foot(leg, _gait_t)
+			x = lerpf(x, float(gf[0]), g)
+			lift = lerpf(lift, float(gf[1]), g)
+		targets.append(Vector2(x, float(leg.ground) - lift))
+		var hip: Vector2 = pel.transform * (leg.hip as Vector2)
+		var max_d: float = (leg.v1 as Vector2).length() * 1.035 + (leg.v2 as Vector2).length()
+		var dx := minf(absf(x - hip.x), max_d * 0.9)
+		var low_y: float = float(targets[i].y) - _sole_drop(leg, 0.0) - sqrt(max_d * max_d - dx * dx)
+		drop = maxf(drop, (low_y - hip.y) * (1.0 - free))
+	pel.position.y += minf(drop, 120.0)
+	for i in _legs.size():
+		var leg: Dictionary = _legs[i]
+		var th: float = leg.thigh.rotation
+		var sf: float = leg.shin.rotation
+		var len_k := 1.0
+		if free < 1.0:
+			var hip: Vector2 = pel.transform * (leg.hip as Vector2)
+			var foot: Vector2 = targets[i]
+			var sol: Array = []
+			var rot := 0.0
+			for n in 8:   # the boot turns with the shin: keep its lowest point on the ground
+				if not sol.is_empty():
+					rot = lerp_angle(rot, float(sol[0]) + float(sol[1]), 0.75)
+				foot.y = targets[i].y - _sole_drop(leg, rot)
+				sol = _reach(leg, hip, foot, g)
+			th = lerp_angle(float(sol[0]) - pel.rotation, th, free)
+			sf = lerp_angle(float(sol[1]), sf, free)
+			len_k = lerpf(float(sol[2]), 1.0, free)
+		leg.thigh.rotation = th
+		leg.shin.rotation = sf
+		leg.shin.position = (leg.v1 as Vector2) * len_k
+	# nothing sinks into the ground; a kneel or a fall settles onto it
+	var low := -INF
+	for leg in _legs:
+		var x_shin := _in_rig(leg.shin)
+		for pt in leg.pts:
+			low = maxf(low, (x_shin * ((leg.v2 as Vector2) + (pt as Vector2))).y)
+		low = maxf(low, x_shin.origin.y + 40.0)
+	if _move == "death":
+		low = maxf(low, _lowest_point())
+	var sink := low - ground_y
+	if sink > 0.0:
+		pel.position.y -= sink
+	else:
+		pel.position.y -= sink * smoothstep(15.0, 60.0, -py) * (1.0 - clampf(_air_w, 0.0, 1.0))
+
+## A bone's transform in rig space (works outside the tree, for tests).
+func _in_rig(bone: Node2D) -> Transform2D:
+	var t := bone.transform
+	var n := bone.get_parent()
+	while n != self:
+		t = (n as Node2D).transform * t
+		n = n.get_parent()
+	return t
+
+func _lowest_point() -> float:
+	var low := -INF
+	for name in ["head", "chest", "arm_lo_front", "arm_lo_back", "hand_front", "hand_back"]:
+		var spr: Sprite2D = bones[name].get_child(0)
+		var r := Rect2(spr.offset, spr.texture.get_size()).grow(-14.0)
+		var x := _in_rig(bones[name])
+		for c in [r.position, r.end, Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.position.y)]:
+			low = maxf(low, (x * (c as Vector2)).y)
+	return low
 
 var turn_k := 1.0   # 0..1 width during a flip-turn (1 = normal)
 

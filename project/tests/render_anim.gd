@@ -1,16 +1,30 @@
 extends SceneTree
 ## M0g: render animation clips of rig v2 frame by frame (30 fps) for GIF previews.
-## Optional user args: --clips=sword,fist,tech_swords,...  (default: all)
+## Optional user args: --clips=sword,fist,tech_swords,...  (default: all), --rig=<art/rigs folder> (default m_v2)
 ## Frames go to user://anim/<clip>_NNN.png; tools/anim_gif.py turns them into GIFs.
 
 const FPS := 30.0
+const GAME_SCALE := 0.17
+
+## Ground line with marks that scroll at the run speed: a planted foot must stay on its mark.
+class Ground extends Node2D:
+	var scroll := 0.0
+	func _draw() -> void:
+		draw_line(Vector2(0, 0), Vector2(1280, 0), Color(0.45, 0.4, 0.32), 2.0)
+		var step := 60.0
+		var x := -fposmod(scroll, step)
+		while x < 1280.0:
+			draw_line(Vector2(x, 0), Vector2(x - 8, 12), Color(0.45, 0.4, 0.32), 2.0)
+			x += step
 const FORMS := {"sword": 0.42, "saber": 0.60, "spear": 0.55, "fist": 0.20, "palm": 0.60, "finger": 0.28, "spell": 0.50}
 const WEAPONS := {"sword": "combo_sword_none", "saber": "combo_saber_none", "spear": "combo_spear_none"}
 const TECHS := ["tech_swords", "tech_rain", "tech_seal", "tech_support", "tech_summon", "tech_divine", "tech_domain", "tech_slam"]
 const STATES := ["idle", "run", "hurt", "death", "dash", "blink", "ward", "stun", "item_talisman", "item_pill"]
 
 var rig: CutoutRig
+var ground: Ground = null
 var frame := 0
+var rig_name := "m_v2"
 
 func _initialize() -> void:
 	root.size = Vector2i(620, 640)
@@ -21,6 +35,8 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--clips="):
 			want = Array(a.substr(8).split(","))
+		elif a.begins_with("--rig="):
+			rig_name = a.substr(6)
 	var clips := []
 	for f in FORMS:
 		clips.append(f)
@@ -36,12 +52,18 @@ func _new_rig(form: String) -> void:
 		rig.queue_free()
 	rig = CutoutRig.new()
 	root.add_child(rig)
-	rig.load_rig("m_v2", 0.42)
+	rig.load_rig(rig_name, GAME_SCALE)   # the game's scale sets the run stride; the holder zooms in
 	# load_rig puts the feet at the node origin; stand the figure in the window
 	var holder := Node2D.new()
 	root.add_child(holder)
 	rig.reparent(holder)
 	holder.position = Vector2(380, 820)
+	holder.scale = Vector2.ONE * (0.42 / GAME_SCALE)
+	if ground == null:
+		ground = Ground.new()
+		root.add_child(ground)
+		ground.position = Vector2(0, 820)
+		root.move_child(ground, 0)
 	rig.set_facing(1)   # face right in previews
 	rig.set_weapon(WEAPONS.get(form, ""), form)
 
@@ -60,6 +82,8 @@ func _play(clip: String, ctx: Dictionary, dur: float) -> void:
 			c["overlay_t"] = t
 		c["facing"] = 1
 		rig.animate(c, 1.0 / FPS)
+		ground.scroll += float(c.get("vx", 0.0)) / FPS * (0.42 / GAME_SCALE)
+		ground.queue_redraw()
 		await process_frame
 		await _shot(clip)
 		t += 1.0 / FPS

@@ -656,7 +656,7 @@ func _view_v2() -> void:
 	var legs := _run_phase if moving_speed > 40.0 and (mv.begins_with("atk_") or mv.begins_with("tech_")) else -1.0
 	rig.animate({"move": mv, "t": t, "prog": prog, "stance": stance, "no_blend": painted_mv, "legs_run": legs,
 		"lean": _lean_t / 0.16, "skid": _skid_t / 0.2, "vx": vel.x + move.x * speed * (1.0 if state == "run" else 0.0),
-		"facing": facing, "pitch": pitch, "hit_back": hit_back, "flee": hero and bool(world.fleeing),
+		"facing": facing, "backwards": move.x * facing < -0.1, "pitch": pitch, "hit_back": hit_back, "flee": hero and bool(world.fleeing),
 		"overlay": item_anim, "overlay_t": item_anim_t}, _dt)
 	_show_frame(mv, t)
 	rig.flash(flash_t / 0.12 if flash_t > 0.0 else 0.0)

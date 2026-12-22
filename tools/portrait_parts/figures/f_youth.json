@@ -5,6 +5,9 @@
  "belt_y": 455,
  "waist_y": 452,
  "belt_bottom": 492,
+ "belt_edge": [[340, 515], [470, 530]],
+ "under": {"path": "art/raw/batch9b_hidden_cloth/UND-f-youth-2_0.jpg", "top": 490, "crotch": 740, "split": [[398, 488], [395, 600], [402, 740], [422, 1000]], "cuff_far": [[240, 924], [370, 930]], "cuff_near": [[470, 920], [610, 920]], "clean": [[[360, 486], [402, 486], [402, 598], [360, 598]]]},
+ "two_hand": true,
  "hip_y": 690,
  "cuff_front_y": 914,
  "cuff_back_y": 914,
@@ -38,10 +41,7 @@
  "wrist_r": 15,
  "hip_r": 68,
  "hair_r": 26,
- "back_offset": [
-  -150,
-  -6
- ],
+ "back_offset": [-138, 14],
  "pivots": {
   "pelvis": [
    404,
@@ -684,11 +684,11 @@
   [
    [
     340,
-    150
+    116
    ],
    [
     470,
-    150
+    116
    ],
    [
     470,
@@ -712,5 +712,10 @@
    ]
   ]
  ],
- "hip_edge": 524
+ "hip_edge": 524,
+ "shoulder_r": 31,
+ "fist": [-16, 32],
+ "rest": {
+  "head": 9
+ }
 }
