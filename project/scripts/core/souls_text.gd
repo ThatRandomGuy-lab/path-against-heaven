@@ -62,6 +62,19 @@ const GOAL := {
 ## For those who gave up after three failures.
 const STUCK := ["\"Three times I have stood before that wall, and three times it threw me back. I no longer hear it calling.\"", "\"I will not go further than this. It took me many years to say so without weeping.\""]
 
+## Before a fight in the ring.
+const CHALLENGE := {
+	"proud": "\"You?\" The chin goes up. \"I had hoped for a real opponent. Do not lie down too quickly, the people have paid for their seats.\"",
+	"humble": "A deep bow. \"This one is not worthy to fight you. Please teach me something today.\"",
+	"hot": "\"At last!\" Two fists crash together, and the crowd howls. \"Do not hold back, or I will be angry!\"",
+	"calm": "\"May the better one win,\" says a quiet voice. The breath is slow and deep. This one has already begun to fight.",
+	"cunning": "\"I heard that your left side is still weak from your last fight.\" A friendly smile. \"Or did I hear wrongly?\"",
+	"ruthless": "No word, no bow. Only two eyes that are already looking for the place where it will hurt most.",
+}
+
+static func challenge(p: Dictionary, _l: Life) -> String:
+	return CHALLENGE.get(Souls.leaning(p), "\"I greet you,\" says %s, and cups both fists. \"Let us give the elders something to remember!\"" % p.name)
+
 static func pick(list: Array, p: Dictionary, day: float) -> String:
 	return list[absi(hash("%s|%.1f" % [p.id, day])) % list.size()]
 

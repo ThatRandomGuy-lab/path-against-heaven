@@ -136,6 +136,8 @@ static func month(l: Life) -> void:
 		_live(l, p, day, dice(l, "%s|%d" % [p.id, int(s.m)]))
 	_meetings(l, day, dice(l, "meet|%d" % int(s.m)))
 	Deeds.month(l, day, dice(l, "deeds|%d" % int(s.m)))
+	Sects.month(l, day, dice(l, "sects|%d" % int(s.m)))
+	Contest.month(l, day, dice(l, "contest|%d" % int(s.m)))
 	_newcomers(l, day, dice(l, "new|%d" % int(s.m)))
 	_town(l, day)
 	if float(l.world.get("shut", 0.0)) <= 0.0:   # you hear of great things at once, unless you sit behind a closed door
@@ -192,7 +194,7 @@ static func _live(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) 
 	if p.has("died"):
 		return
 	if p.sect != "":   # the monthly allowance
-		p.stones = int(p.stones) + {"servant": 2, "outer": 6, "inner": 25, "elder": 90}.get(p.rank, 0)
+		p.stones = int(p.stones) + roundi(float(Sects.PAY.get(p.rank, 0)) * Sects.pay(l, p.sect))
 	if not String(p.goal.id) in ["travel", "flee", "revenge"] and p.loc != p.home:
 		_go(p, p.home)
 
@@ -267,7 +269,8 @@ static func _somewhere(p: Dictionary, r: RandomNumberGenerator) -> String:
 # ---------------------------------------------------------------- the goals at work
 static func months_for(p: Dictionary) -> float:
 	var t := clampi(int(p.root), 1, 5)
-	return float(LAYER_MONTHS[t]) if int(p.realm) <= 1 else float(STAGE_MONTHS[t]) * float(REALM_SLOW.get(int(p.realm), 8.0))
+	var k := 0.66 if p.get("star", false) else 1.0   # a genius of the generation (DESIGN/37 §4)
+	return k * float(LAYER_MONTHS[t]) if int(p.realm) <= 1 else k * float(STAGE_MONTHS[t]) * float(REALM_SLOW.get(int(p.realm), 8.0))
 
 static func _train(p: Dictionary, k: float) -> void:
 	if int(p.realm) >= 4 and int(p.layer) >= 3:
@@ -289,7 +292,7 @@ static func _break(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator,
 		return
 	if not forced:
 		p.stones = maxi(0, int(p.stones) - int(PILL[realm]))
-	var ch: float = GREAT[realm] + (3 - int(p.root)) * 0.07 + (0.03 * (int(p.layer) - 10) if realm == 1 else 0.0) - (0.15 if forced else 0.0) + float(p.get("luck", 0.0))
+	var ch: float = GREAT[realm] + (3 - int(p.root)) * 0.07 + (0.03 * (int(p.layer) - 10) if realm == 1 else 0.0) - (0.15 if forced else 0.0) + float(p.get("luck", 0.0)) + (0.2 if p.get("star", false) else 0.0)
 	if r.randf() < ch:
 		_rise(l, p, day)
 		return
@@ -316,6 +319,7 @@ static func _rise(l: Life, p: Dictionary, day: float) -> void:
 	var rank := rank_for(p.sect, int(p.realm), int(p.layer))
 	var label := Cultivation.realm_label(int(p.realm), int(p.layer))
 	if great:
+		Sects.praise(l, p.sect, 1.5 * int(p.realm))
 		p["rose"] = day
 		p.erase("luck")
 		_note(p, day, "broke through to %s at the age of %d" % [Cultivation.REALMS[int(p.realm)], floori(age(p, day))])
@@ -402,6 +406,7 @@ static func _die(l: Life, p: Dictionary, day: float, how: String) -> void:
 	p["died"] = day
 	p["how"] = how
 	l.world.souls.dead = int(l.world.souls.dead) + 1
+	Sects.praise(l, p.sect, -0.5 * int(p.realm))
 	_note(p, day, "died of %s at the age of %d, at %s" % [how, floori(age(p, day)), Cultivation.realm_label(int(p.realm), int(p.layer))])
 	var line: String = SoulsText.pick(SoulsText.OLD_AGE if how == "old age" else SoulsText.DEATH, p, day)
 	_tell(l, p, day, 18.0 + 24.0 * int(p.realm), line % ([p.name, floori(age(p, day))] if how == "old age" else [p.name, how]))
@@ -415,7 +420,8 @@ static func _newcomers(l: Life, day: float, r: RandomNumberGenerator) -> void:
 	if m % 12 == 2:   # spring: the gates of the sects open
 		for sect in SECTS:
 			var n := living(l).filter(func(p): return p.sect == sect).size()
-			var want := clampi(SECT_MIN - n, 0, 3) + (1 if n < SECT_MAX and r.randf() < 0.3 else 0)
+			var rich := Sects.mood(l, sect)
+			var want := clampi(SECT_MIN - n, 0, 3) + (1 if n < SECT_MAX + (4 if rich == "rich" else 0) and r.randf() < {"rich": 0.6, "poor": 0.0, "steady": 0.3}[rich] else 0)
 			var names := []
 			for i in want:
 				var q := _add(l, "in|%d|%s|%d" % [m, sect, i], sect, 1, r.randi_range(1, 4), 18.0, 21.9, day)

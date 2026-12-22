@@ -1315,6 +1315,7 @@ func apply_fight(r: Dictionary) -> Array:
 	if id.begins_with("event:spar_"):   # M1b.3 E: a friendly fight with somebody you know
 		lines.append(People.after_spar(self, id.trim_prefix("event:spar_"), won))
 	if id.begins_with("event:soul_"):   # DESIGN/35: they remember it
+		lines.append_array(Contest.after(self, won))
 		lines.append_array(Bonds.after_fight(self, String(world.get("soul_foe", "")), won, spar))
 	c.add_log("%s: %s." % [fight_label(id), result])
 	var alive_after := pass_time(0.25, false)   # the hunt itself: away from the cave

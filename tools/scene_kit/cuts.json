@@ -1301,27 +1301,10 @@
   ]
  },
  "obj_cage": {
-  "src": "art/raw/batch13a_event_places/SC-raid_cages_0.jpg",
-  "how": "sam",
-  "box": [
-   275,
-   375,
-   565,
-   960
-  ],
-  "points": [
-   [
-    415,
-    900,
-    1
-   ],
-   [
-    415,
-    560,
-    1
-   ]
-  ],
-  "fill": true
+  "src": "art/raw/batch15f_scenekit/SK6-obj_cage_0.jpg",
+  "how": "flood",
+  "tol": 16,
+  "holes": 600
  },
  "obj_lantern_red": {
   "src": "art/raw/batch13a_event_places/SC-red_silk_0.jpg",
@@ -1431,7 +1414,15 @@
     1
    ]
   ],
-  "keep": 0.04
+  "keep": 0.04,
+  "drop": [
+   [
+    254,
+    172,
+    60,
+    38
+   ]
+  ]
  },
  "obj_tree_gold": {
   "src": "art/raw/batch13a_event_places/SC-outer_exam_0.jpg",
@@ -3587,15 +3578,23 @@
   "how": "plain"
  },
  "wall_city": {
-  "src": "art/raw/batch15b_scenekit/SK2-wall_city_0.jpg",
+  "src": "art/raw/batch15f_scenekit/SK6-wall_city_0.jpg",
   "how": "flood",
   "bg": [
-   62,
-   222,
-   80
+   40,
+   230,
+   50
   ],
-  "tol": 60,
-  "holes": 99999999
+  "tol": 70,
+  "holes": 99999999,
+  "grade": {
+   "sat": 0.35,
+   "tint": [
+    1.04,
+    1.0,
+    0.97
+   ]
+  }
  },
  "obj_banner": {
   "src": "art/raw/batch13a_event_places/SC-exam_xuesha_0.jpg",
@@ -3695,16 +3694,15 @@
   ]
  },
  "wall_shelves": {
-  "src": "art/raw/batch15d_scenekit/SK4-wall_shelves_0.jpg",
+  "src": "art/raw/batch15f_scenekit/SK6-wall_shelves_0.jpg",
   "how": "plain",
   "grade": {
-   "sat": 0.6,
    "tint": [
+    1.05,
     1.0,
-    0.93,
-    0.82
+    0.95
    ],
-   "light": 0.9
+   "light": 1.1
   }
  },
  "wall_palace": {
@@ -3900,9 +3898,8 @@
   "keep": 0.03
  },
  "obj_gate": {
-  "src": "art/raw/batch15d_scenekit/SK4-src_gate_0.jpg",
-  "how": "flood",
-  "keep": 0.03
+  "src": "project/art/buildings/city/gate.png",
+  "how": "copy"
  },
  "obj_stall": {
   "src": "art/raw/batch15d_scenekit/SK4-src_stall_0.jpg",
@@ -4018,9 +4015,9 @@
  },
  "obj_herb": {
   "src": "art/raw/batch15e_scenekit/SK5-obj_herb_0.jpg",
-  "how": "both",
-  "tol": 22,
-  "keep": 0.05,
+  "how": "flood",
+  "tol": 20,
+  "keep": 0.02,
   "holes": 200
  }
 }

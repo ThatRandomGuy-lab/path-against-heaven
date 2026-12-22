@@ -31,7 +31,7 @@ static func waiting(l: Life) -> int:
 ## What `months` months are worth at your rank: {stones, items}.
 static func amount(l: Life, months: int) -> Dictionary:
 	var r: Dictionary = BY_RANK.get(l.c.rank, {"stones": 0, "items": {}})
-	var stones := int(r.stones)
+	var stones := roundi(int(r.stones) * Sects.pay(l, l.c.sect))   # DESIGN/37: a poor sect pays half
 	if SectExam.shown_tier(l) == 1:
 		stones = roundi(stones * SINGLE_BONUS)
 	var items := {}

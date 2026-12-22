@@ -14,6 +14,7 @@ A cut: src (from the repo root), and
          black   light on black: the brightness becomes the alpha
          key     white clouds on a blue sky: red [lo, hi] becomes the alpha
          band    ground or far things: crop, the top edge fades over `soft` pixels, or follows `line` [[x,y], ...]
+         copy    a part of another kit, as it is
   crop   [x0,y0,x1,y1] first (all other numbers are measured after it)
   mirror  the picture and its mirror image side by side (first the crop)
   more, less   for sam: polygons or {"oval": box} to add or take away
@@ -101,6 +102,10 @@ def area(q, W, H):
 
 
 def cut(name, d):
+    if d.get("how") == "copy":               # already a part, from another kit
+        im = Image.open(os.path.join(ROOT, d["src"])).convert("RGBA")
+        im.save(os.path.join(OUT, name + ".png"), optimize=True)
+        return print("%-22s %4d x %4d  copied" % (name, im.width, im.height))
     im = Image.open(os.path.join(ROOT, d["src"])).convert("RGB")
     if "crop" in d:
         im = im.crop(tuple(d["crop"]))

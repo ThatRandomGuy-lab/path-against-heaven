@@ -69,6 +69,9 @@ func _ready() -> void:
 			_death_screen()
 		else:
 			_message("Return from battle", lines)
+			var ct := Contest.data(life)   # DESIGN/37: the next round is waiting
+			if not ct.is_empty() and ct.me and not ct.done and c.location == Contest.at(ct):
+				_btn("Back to the ring", _open_contest)
 	else:
 		_refresh()
 		if not c.alive:
@@ -359,6 +362,13 @@ func _build_actions() -> void:
 	var around := Souls.here(life)   # DESIGN/34: the cultivators who are here today
 	if not around.is_empty():
 		here.append(["修", "Cultivators here  (%d)" % around.size(), _open_souls])
+	var ct := Contest.data(life)   # DESIGN/37: contests, the sect today, the rankings
+	if not ct.is_empty() and not ct.done and c.location == Contest.at(ct):
+		here.append(["武", "%s  (%d days)" % [Contest._cap(Contest.NAMES[ct.kind]), maxi(0, ceili(float(ct.until) - c.day))], _open_contest])
+	if c.location in Souls.SECTS.values():
+		here.append(["门", "The sect today", _open_sect])
+	if c.location in Souls.SECTS.values() or c.location == "wanbao_city":
+		here.append(["榜", "Heavenly Rankings", _open_rankings])
 	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
 		here.append(["任", "Mission Hall · %d contribution" % c.contribution, func(): _open_missions()])
 	elif MissionHall.gate_sect(life) != "":   # M1b.3 D: past 20 without a sect, tasks for pay at its gate
@@ -1528,6 +1538,89 @@ func _soul_news(p: Dictionary) -> String:
 	var way := Deeds.way(e, c.location)
 	return "%s lowers the voice. \"Have you heard? %s\"%s" % [p.name, BondsText.rumour(life, e, c.location), "\n\nThe story has come here by way of %s." % ", ".join(way.slice(0, -1)) if way.size() > 1 else ""]
 
+
+# --- DESIGN/37: contests, sects, rankings
+func _open_contest() -> void:
+	var d := Contest.data(life)
+	at_place = ""
+	_open_dialog(Contest._cap(Contest.title(d)))
+	if d.is_empty():
+		_btn("Close", _close_dialog)
+		return
+	var log: Array = d.log
+	if d.done:
+		_text("The last fight is over. The winner is %s." % ("you! The whole mountain calls your name" if d.winner == "me" else Bonds.name_of(life, d.winner)), 24, Color(0.4, 0.12, 0.07))
+	elif not d.me:
+		_text("%d fighters have written their names on the board. The crowd presses against the ropes, and the elders have already taken their seats." % (d.field as Array).size(), 22)
+		_text("Four rounds, and only one remains. The fights are friendly, but everybody will see who wins." if d.kind == "grand" else "The best under sixty from the whole continent stand in one ring. Whoever wins here is known in every town.", 22)
+	elif String(d.foe) != "":
+		var p := Souls.get_soul(life, d.foe)
+		_text("Round %d. The lot has given you %s, %s, %d years old." % [int(d.round) + 1, p.name, Cultivation.realm_label(int(p.realm), int(p.layer)), floori(Souls.age(p, c.day))], 24, Color(0.4, 0.12, 0.07))
+		_text(SoulsText.challenge(p, life), 22)
+		_show_soul_side(p, [SoulsText.face(life, p), "resolve" if int(p.realm) <= c.realm else "proud"])
+	for i in range(maxi(0, log.size() - 8), log.size()):
+		_text("Round %d: %s against %s. %s won." % [int(log[i][3]) + 1, _cname(log[i][0]), _cname(log[i][1]), Contest._cap(_cname(log[i][2]))], 18, Color(0.24, 0.18, 0.13))
+	var g := _grid()
+	for id in (d.field if (d.left as Array).is_empty() else d.left):
+		if id != "me":
+			var q := Souls.get_soul(life, id)
+			if not q.is_empty():
+				_soul_row(q, g, "%s\n%s" % [q.name, Cultivation.realm_label(int(q.realm), int(q.layer))])
+	var why := Contest.blocked(life)
+	if not d.done:
+		if not d.me:
+			var b := _btn("Write your name on the board%s" % ("" if why == "" else "  (%s)" % why), func():
+				Contest.enter(life)
+				life.autosave()
+				_open_contest())
+			b.disabled = why != ""
+		elif String(d.foe) != "":
+			var b := _btn("Step into the ring%s" % ("" if why == "" else "  (%s)" % why), func():
+				life.world["soul_foe"] = d.foe
+				_start_fight("event:soul_spar"))
+			b.disabled = why != ""
+	_btn("Close", _close_dialog)
+
+func _cname(id: String) -> String:
+	return "you" if id == "me" else Bonds.name_of(life, id)
+
+func _open_sect() -> void:
+	at_place = ""
+	var sect: String = Souls.SECTS.find_key(c.location)
+	var s: Dictionary = Sects.state(life)[sect]
+	_open_dialog("The %s today" % sect)
+	_text("Head of the sect: %s." % Sects.head_name(life, sect), 24, Color(0.4, 0.12, 0.07))
+	_text({"rich": "The treasury is full. The allowance is a quarter higher, and the gates stand wide open for new disciples.", "poor": "The treasury is nearly empty. Everybody receives only half of the allowance, and some have already packed their things.",
+		"steady": "The treasury holds enough for the months to come."}[Sects.mood(life, sect)], 21)
+	var nm := float(s.name)
+	_text("Its name in the world: %s." % ("shining" if nm > 45.0 else "good" if nm > 12.0 else "modest" if nm > -12.0 else "dark" if nm > -45.0 else "feared and hated"), 21)
+	var f := Sects.factions(life, sect)
+	if float(s.quarrel) > c.day:
+		_text("The elders are quarrelling, and the whole mountain feels it.", 21, Color(0.5, 0.1, 0.05))
+	for k in ["old", "new"]:
+		var lead: Dictionary = f[k].lead
+		if not lead.is_empty():
+			_text("%s: led by %s, with %d elder%s and inner disciples behind %s%s." % [Contest._cap(Sects.WAY[k]), lead.name, int(f[k].n), "s" if int(f[k].n) != 1 else "", "her" if lead.g == "female" else "him", ". It rules the sect" if s.way == k else ""], 21, Color(0.24, 0.13, 0.38))
+	_text("Its people", 26, Color(0.4, 0.12, 0.07))
+	var g := _grid()
+	var them := Sects.members(life, sect)
+	them.sort_custom(func(a, b): return Souls.power(a) > Souls.power(b))
+	for p in them:
+		_soul_row(p, g, "%s\n%s, %s" % [p.name, String(Cultivation.RANKS.get(p.rank, "elder")), Cultivation.realm_label(int(p.realm), int(p.layer))])
+	_btn("Close", _close_dialog)
+
+func _open_rankings() -> void:
+	at_place = ""
+	_open_dialog("The Heavenly Rankings 天榜")
+	_text("The strongest under sixty", 26, Color(0.4, 0.12, 0.07))
+	for x in Sects.geniuses(life):
+		_text("%d.  %s, %d · %s · %s" % [x.place, "You" if x.me else x.name, x.age, x.realm, x.sect if x.sect != "" else "no sect"], 20, Color(0.45, 0.1, 0.05) if x.me else Color(0.15, 0.1, 0.08))
+	_text("The three sects", 26, Color(0.4, 0.12, 0.07))
+	var ss := Sects.BASE.keys()
+	ss.sort_custom(func(a, b): return Sects.strength(life, a) > Sects.strength(life, b))
+	for i in ss.size():
+		_text("%d.  %s · %d people of its own · head: %s" % [i + 1, ss[i], Sects.members(life, ss[i]).size(), Sects.head_name(life, ss[i])], 20)
+	_btn("Close", _close_dialog)
 
 ## What the world did while you sat behind a closed door: the five weightiest things, the rest on request.
 func _open_recap(since: float) -> void:

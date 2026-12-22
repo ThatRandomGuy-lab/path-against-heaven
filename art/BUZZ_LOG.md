@@ -998,3 +998,7 @@
 | 2026-12-22 23:12 | batch15e_scenekit | SK5-obj_herb | 7.0 | succeeded |
 | 2026-12-22 23:12 | batch15e_scenekit | SK5-obj_bones | 7.0 | succeeded |
 | 2026-12-22 23:13 | batch15e_scenekit | SK5-obj_tree_bare | 7.0 | succeeded |
+| 2026-12-22 23:17 | batch15f_scenekit | SK6-obj_cage | 4.0 | succeeded |
+| 2026-12-22 23:17 | batch15f_scenekit | SK6-wall_shelves | 4.0 | succeeded |
+| 2026-12-22 23:17 | batch15f_scenekit | SK6-src_gate | 4.0 | succeeded |
+| 2026-12-22 23:17 | batch15f_scenekit | SK6-wall_city | 4.0 | succeeded |
