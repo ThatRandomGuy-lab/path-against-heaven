@@ -1,0 +1,78 @@
+{
+ "batch": "batch9b_hidden_cloth",
+ "buzz_cap": 40,
+ "jobs": [
+  {
+   "id": "UND-m",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99400,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/und_m_c1.png",
+   "strength": 0.5,
+   "prompt": "1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green waist-length jacket, arms behind back, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair, black shape behind hand, pocket, front panel, tabard, skirt, long robe, belt tassel, hands on hips, bare legs, tight pants, pocket"
+  },
+  {
+   "id": "UND-f-adult",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99401,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/und_f_adult.png",
+   "strength": 0.5,
+   "prompt": "1woman, solo, adult woman, mature female, 26 years old, adult full figure, curvy hips, narrow waist, full bust under a closed robe, full body, standing, side view facing left, calm mature face in profile, fitted jade-green waist-length jacket, arms behind back, high closed collar, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, cleavage, midriff, bare legs, high heels, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair, muscular, male, 1boy, facial hair, young, cute, petite, revealing clothes, front panel, tabard, skirt, long robe, belt tassel, hands on hips, bare legs, tight pants, pocket"
+  },
+  {
+   "id": "UND-f-youth",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99402,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/und_f_youth.png",
+   "strength": 0.5,
+   "prompt": "1woman, solo, adult woman, 20 years old, athletic slender build, narrow waist, full body, standing, side view facing left, calm mature face in profile, fitted jade-green waist-length jacket, arms behind back, high closed collar, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, cleavage, midriff, bare legs, high heels, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair, muscular, male, 1boy, facial hair, young, cute, petite, curvy, large breasts, revealing clothes, black shape behind hand, pocket, front panel, tabard, skirt, long robe, belt tassel, hands on hips, bare legs, tight pants, pocket"
+  },
+  {
+   "id": "GRIP-1",
+   "size": "square",
+   "quantity": 1,
+   "seed": 99410,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/grip.png",
+   "strength": 0.62,
+   "prompt": "close-up of two fists gripping a horizontal wooden staff, five fingers each, fingers wrapped around the staff, thumb underneath, black leather wrist guards, fair skin, hands only, no humans, plain white background, simple background, firm clean black outlines, flat cel shading",
+   "mature": false,
+   "neg_extra": ", face, body, extra fingers, missing fingers, fused fingers, jewelry, nail polish, weapon blade, text"
+  },
+  {
+   "id": "UND-m-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99450,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/und2_m_c1.png",
+   "strength": 0.42,
+   "prompt": "1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green waist-length jacket, arms behind back, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair, black shape behind hand, pocket, front panel, tabard, skirt, long robe, belt tassel, hands on hips, bare legs, tight pants, pocket, shorts, layered shorts, horizontal seam, hem at thigh, epaulettes"
+  },
+  {
+   "id": "UND-f-youth-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99452,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/und2_f_youth.png",
+   "strength": 0.42,
+   "prompt": "1woman, solo, adult woman, 20 years old, athletic slender build, narrow waist, full body, standing, side view facing left, calm mature face in profile, fitted jade-green waist-length jacket, arms behind back, high closed collar, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, cleavage, midriff, bare legs, high heels, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair, muscular, male, 1boy, facial hair, young, cute, petite, curvy, large breasts, revealing clothes, black shape behind hand, pocket, front panel, tabard, skirt, long robe, belt tassel, hands on hips, bare legs, tight pants, pocket, shorts, layered shorts, horizontal seam, hem at thigh, epaulettes"
+  }
+ ]
+}

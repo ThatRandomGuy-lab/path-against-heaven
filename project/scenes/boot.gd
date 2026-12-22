@@ -6,6 +6,7 @@ const BUILD_NAME := "M1b.2c"
 var opts := {"mode": "map", "element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"}
 var out: Label
 var settings: SettingsPanel
+var help_label: Label
 const ELEMS := ["fire", "water", "lightning", "metal", "wood", "earth", "ice", "wind", "blood", "none"]
 const FORMS := ["sword", "saber", "spear", "fist", "palm", "finger", "spell"]
 const MODES := [["map", "Hunt: Baishou Forest (Silvermane Wolf King)"], ["duel_rival", "Duel: Rival Disciple"],
@@ -38,7 +39,7 @@ func _ready() -> void:
 	title.text = "逆天之路  Path Against Heaven"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_override("font", UiTheme.brush_font())
-	title.add_theme_font_size_override("font_size", Ui.fs(96))
+	title.add_theme_font_size_override("font_size", Ui.fs(70))
 	title.add_theme_color_override("font_color", Color(1, 0.93, 0.78))
 	title.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02, 0.9))
 	title.add_theme_constant_override("outline_size", 14)
@@ -88,6 +89,10 @@ func _ready() -> void:
 	sand_panel.add_child(sand_box)
 	sand.pressed.connect(func():
 		sand_panel.visible = not sand_panel.visible
+		sub.visible = not sand_panel.visible   # M1b.3: the open sandbox needs the room
+		title.visible = not sand_panel.visible
+		if help_label:
+			help_label.visible = not sand_panel.visible
 		sand.text = "Combat sandbox ▴" if sand_panel.visible else "Combat sandbox ▾")
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -139,6 +144,10 @@ func _ready() -> void:
 	out.add_theme_font_size_override("font_size", Ui.fs(24))
 	box.add_child(out)
 	var help := Label.new()
+	help_label = help
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help.custom_minimum_size = Vector2(1760, 0)
+	help.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	help.text = "WASD move · mouse aim · LMB Basic Art · RMB/Q/E techniques · R Divine Art · F Mystical Ability · Space movement art · Shift Ward\nV/B/N awakened abilities · Z/C artifacts · 1–5 pouch items · Tab swap technique set · T auto-battle · X (hold) flee\nF1/F2/F3 companion commands · G take over · L technique set · Esc pause menu"
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.add_theme_font_size_override("font_size", Ui.fs(19))
@@ -164,8 +173,8 @@ func _adult_prompt() -> void:
 	add_child(dim)
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Ui.parchment())
-	p.position = Vector2(460, 260)
-	p.custom_minimum_size = Vector2(1000, 480)
+	p.position = Vector2(260, 190)
+	p.custom_minimum_size = Vector2(1400, 600)
 	add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 16)
@@ -173,7 +182,7 @@ func _adult_prompt() -> void:
 	v.add_child(Ui.label("Adult content (18+)", 38))
 	var t := Ui.label("Path Against Heaven is made for adults. Some optional events contain sexual content between adult characters (every character in them is 18 or older, every scene is consensual, and you can always decline).\n\nAre you 18 or older, and do you want these scenes enabled? You can change this any time in Settings.", 22)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	t.custom_minimum_size = Vector2(940, 0)
+	t.custom_minimum_size = Vector2(1340, 0)
 	v.add_child(t)
 	for spec in [["I am 18 or older: enable 18+ content", true], ["Keep 18+ content off", false]]:
 		var on: bool = spec[1]
@@ -192,9 +201,9 @@ func _row(grid: GridContainer, label: String, items: Array, sel: int, cb: Callab
 	l.text = label
 	l.add_theme_font_size_override("font_size", Ui.fs(24))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	l.custom_minimum_size = Vector2(380, 0)
+	l.custom_minimum_size = Vector2(620, 0)
 	grid.add_child(l)
-	grid.add_child(Ui.dropdown(items, sel, cb, 560))
+	grid.add_child(Ui.dropdown(items, sel, cb, 760))
 
 func _continue() -> void:
 	var lives := Life.list_lives().filter(func(x): return x.alive and not x.incompatible)

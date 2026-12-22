@@ -12,9 +12,9 @@ const BATHS := {
 	"beast": {"name": "beast-blood bath", "where": "a hunting ground or the Hunters' Camp", "els": [], "root": ["wood"]},
 }
 const STAGES := [
-	{"name": "Skin", "realm": 1, "mats": {"Spirit Wolf Pelt": 3}, "herbs": 1, "bath": "beast", "diff": 42.0, "attrs": {"body": 3.0}, "hp": 0.04},
-	{"name": "Flesh", "realm": 1, "mats": {"Spirit Ape Hide": 3}, "herbs": 2, "bath": "beast", "diff": 50.0, "attrs": {"body": 3.0}, "hp": 0.04},
-	{"name": "Sinew", "realm": 1, "mats": {"Iron Tusk": 4}, "herbs": 2, "bath": "flame", "diff": 58.0, "attrs": {"body": 3.0}, "hp": 0.04},
+	{"name": "Skin", "realm": 1, "mats": {"Coarse Beast Hide": 3}, "herbs": 1, "bath": "beast", "diff": 42.0, "attrs": {"body": 3.0}, "hp": 0.04},
+	{"name": "Flesh", "realm": 1, "mats": {"Beast Bone": 3}, "herbs": 2, "bath": "beast", "diff": 50.0, "attrs": {"body": 3.0}, "hp": 0.04},
+	{"name": "Sinew", "realm": 1, "mats": {"Coarse Beast Hide": 2, "Beast Bone": 2}, "herbs": 2, "bath": "flame", "diff": 58.0, "attrs": {"body": 3.0}, "hp": 0.04},
 	{"name": "Bone · Golden Skeleton", "realm": 2, "mats": {"Iron Tusk": 4, "Spirit Ape Hide": 4}, "herbs": 3, "bath": "thunder", "diff": 72.0, "attrs": {"body": 4.0}, "dr": 0.05, "special": "golden_skeleton"},
 	{"name": "Marrow", "realm": 2, "mats": {"Venom Sac": 4}, "herbs": 3, "bath": "cold", "diff": 80.0, "attrs": {"vitality": 4.0}, "regen": 0.002},
 	{"name": "Blood · Golden Blood", "realm": 2, "mats": {"Thunder Feather": 4, "Venom Sac": 2}, "herbs": 4, "bath": "flame", "diff": 88.0, "attrs": {"body": 4.0}, "regen": 0.002, "special": "golden_blood"},
@@ -58,7 +58,8 @@ static func blocker(l: Life) -> String:
 	for m in need:
 		var have := int(c.items.get("tempering_herbs", 0)) if m == "Tempering Bath Herbs" else int(c.materials.get(m, 0))
 		if have < int(need[m]):
-			return "Needs %s ×%d (you have %d)." % [m, int(need[m]), have]
+			var from := " Any beast leaves it, and every market sells it." if CombatWorld.COMMON_MATS.has(m) else ""
+			return "Needs %s ×%d (you have %d).%s" % [m, int(need[m]), have, from]
 	return ""
 
 static func affinity(c: Cultivator, bath: String) -> float:

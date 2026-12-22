@@ -48,22 +48,15 @@ func _initialize() -> void:
 	sub.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(sub)
 
-	# ---- creation screen: 4 start cards
+	# ---- creation screen: the six homes
 	var cr: Control = load("res://scenes/create.tscn").instantiate()
 	cr.theme = UiTheme.get_theme()
 	sub.add_child(cr)
 	for i in 6:
 		await process_frame
-	check(cr.start_btns.size() == 4, "creation shows 4 start cards")
-	var card_ok := true
-	for st_id in ["qingxu", "xuanji", "xuesha", "wanderer"]:
-		var b: Button = cr.start_btns.get(st_id)
-		var sd: Dictionary = Cultivation.STARTS[st_id]
-		if b == null or not cr.card_text(st_id).begins_with(String(sd.name)) or not cr.card_text(st_id).contains(String(sd.blurb)):
-			card_ok = false
-	check(card_ok, "each card shows the start's name and blurb")
-	check(cr.start_btns.qingxu.button_pressed and cr.start == "qingxu", "Qingxu servant is selected by default")
-	cr._go(1)   # 1.7: the start cards are page 2
+	check(cr.home_map.btns.size() == 6, "creation shows six homes on the map")
+	check(cr.home_map.btns.qinghe_city.button_pressed and cr.start == "qinghe_city", "Qinghe City is selected by default")
+	cr._go(1)   # 1.7: the homes are page 2
 	for i in 3:
 		await process_frame
 	var mid: Control = cr.page_scroll
@@ -76,9 +69,9 @@ func _initialize() -> void:
 				clip = "%s %s outside %s" % [d.get_class(), str(r), str(pr)]
 	check(clip == "", "nothing in the start panel is clipped%s" % ("" if clip == "" else " — " + clip))
 	await _sub_shot(sub, "create_starts")
-	cr.start_btns.wanderer.pressed.emit()
+	cr.home_map.btns.willow_ferry.pressed.emit()
 	await process_frame
-	check(cr.start == "wanderer" and cr.start_btns.wanderer.button_pressed and not cr.start_btns.qingxu.button_pressed, "pressing the Wanderer card updates the choice")
+	check(cr.start == "willow_ferry" and cr.home_map.btns.willow_ferry.button_pressed and not cr.home_map.btns.qinghe_city.button_pressed, "picking Willow Ferry updates the choice")
 	await _sub_shot(sub, "create_wanderer")
 	cr.queue_free()
 	for i in 2:

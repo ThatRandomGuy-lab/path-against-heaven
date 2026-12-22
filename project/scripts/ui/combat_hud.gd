@@ -18,7 +18,8 @@ const DIM := Color(0.62, 0.6, 0.55)
 const HP_COL := Color(0.8, 0.16, 0.14)
 const QI_COL := Color(0.22, 0.68, 0.8)
 const NAME_PX := 12        # technique names under the skill boxes (before the Text size setting)
-const NAME_W := 86.0       # their widest line: the boxes are 88 apart, so neighbours never touch
+const NAME_W := 98.0       # their widest line: the boxes are SLOT_STEP apart, so neighbours never touch
+const SLOT_STEP := 100.0
 const NAME_MIN := 0.75     # a name that does not fit in two lines gets a smaller font, down to this share
 
 func _ready() -> void:
@@ -74,9 +75,14 @@ func _panel(r: Rect2, radius := 10.0, fill := PANEL, line := LINE) -> void:
 func _text(pos: Vector2, t: String, size: int, col := TEXT, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0, font: Font = null) -> void:
 	_text_px(pos, t, scaled(size), col, align, width, font)
 
-## A HUD font size after the Text size setting (only 60% of it: the HUD's boxes are tight).
+## A HUD font size after the Text size setting (a damped share of it: the HUD's boxes are tight). M1b.3: Normal is
+## 15% larger than the old default.
 static func scaled(size: int) -> int:
-	return int(round(size * (1.0 + (GameSettings.text_scale - 1.0) * 0.6)))
+	return int(round(size * (1.0 + (GameSettings.text_scale - 1.0) * 0.424)))
+
+## For the labels that did not follow the setting before: their old size at the old default, scaled the same way.
+static func grown(size: int) -> int:
+	return int(round(size * (1.0 + (GameSettings.text_scale - 1.0) * 0.424) / 1.12))
 
 func _text_px(pos: Vector2, t: String, size: int, col := TEXT, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0, font: Font = null) -> void:
 	var f := font if font else _font()
@@ -143,12 +149,12 @@ func _status_list(a: Actor) -> Array:
 func _statuses(pos: Vector2, a: Actor, right := false) -> void:
 	var list := _status_list(a)
 	for i in list.size():
-		var c := pos + Vector2((-i if right else i) * 30.0, 0)
-		draw_circle(c, 12, Color(0.05, 0.05, 0.05, 0.85))
-		draw_arc(c, 12, 0, TAU, 24, list[i][1], 1.5, true)
-		draw_string(brush, c + Vector2(-9, 7), list[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, list[i][1])
+		var c := pos + Vector2((-i if right else i) * 34.0, 0)
+		draw_circle(c, 14, Color(0.05, 0.05, 0.05, 0.85))
+		draw_arc(c, 14, 0, TAU, 24, list[i][1], 1.5, true)
+		draw_string(brush, c + Vector2(-10, 8), list[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, grown(18), list[i][1])
 		if list[i][2] != "":
-			draw_string(_font(), c + Vector2(6, 14), list[i][2], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
+			draw_string(_font(), c + Vector2(6, 16), list[i][2], HORIZONTAL_ALIGNMENT_LEFT, -1, grown(11), Color.WHITE)
 
 # ---------------------------------------------------------------- frames
 func _player_frame(p: Actor) -> void:
@@ -251,17 +257,17 @@ func _minimap(r: Rect2) -> void:
 func _log_panel() -> void:
 	if log_lines.is_empty():
 		return
-	var h := 26.0 * log_lines.size() + 16.0
-	var top := 900.0 - h
+	var h := 30.0 * log_lines.size() + 16.0
+	var top := (900.0 if world.party.size() <= 1 else 898.0) - h
 	_panel(Rect2(14, top, 470, h), 10, Color(0.05, 0.05, 0.06, 0.55))
-	var y := top + 28.0
+	var y := top + 30.0
 	for l in log_lines:
 		var a := clampf(14.0 - float(l.t), 0, 1)
 		var col: Color = Color(l.col).lerp(Color.WHITE, 0.35)
 		col.a = a
-		draw_string_outline(_font(), Vector2(26, y), String(l.text), HORIZONTAL_ALIGNMENT_LEFT, 450, 16, 4, Color(0, 0, 0, 0.7 * a))
-		draw_string(_font(), Vector2(26, y), String(l.text), HORIZONTAL_ALIGNMENT_LEFT, 450, 16, col)
-		y += 26.0
+		draw_string_outline(_font(), Vector2(26, y), String(l.text), HORIZONTAL_ALIGNMENT_LEFT, 450, grown(16), 4, Color(0, 0, 0, 0.7 * a))
+		draw_string(_font(), Vector2(26, y), String(l.text), HORIZONTAL_ALIGNMENT_LEFT, 450, grown(16), col)
+		y += 30.0
 
 # ---------------------------------------------------------------- draw
 var _ex := 0.0
@@ -290,7 +296,7 @@ func _draw() -> void:
 		_minimap(Rect2(1704, my, 200, 134))
 	_at(ex / 2.0, 0)
 	# title + timer
-	var title_w := maxf(_font().get_string_size(world.title, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 40, 180)
+	var title_w := maxf(_font().get_string_size(world.title, HORIZONTAL_ALIGNMENT_LEFT, -1, scaled(18)).x + 40, 180)
 	_panel(Rect2(960 - title_w / 2, 12, title_w, 56), 14)
 	_text(Vector2(0, 36), world.title, 18, GOLD, HORIZONTAL_ALIGNMENT_CENTER, 1920)
 	var secs := int(world.elapsed)
@@ -303,11 +309,11 @@ func _draw() -> void:
 		["RMB", "t0", ""], ["Q", "t1", ""], ["E", "t2", ""], ["R", "divine", ""], ["F", "mystic", ""],
 	]
 	var x0 := 960.0 - 400.0
-	_panel(Rect2(x0 - 16, 938, 6 * 88 + 2 * 76 + 72, 128), 16)
+	_panel(Rect2(x0 - 16, 938, 6 * SLOT_STEP + 2 * 76 + 72, 134), 16)
 	for i in slots.size():
-		_skill_box(Vector2(x0 + i * 88, 952), slots[i], p)
-	_util_box(Vector2(x0 + 6 * 88 + 26, 960), "Space", Arts.tech(lo.get("move", "")).get("short", "Move"), p.stamina, p.max_stamina, true)
-	_util_box(Vector2(x0 + 6 * 88 + 26 + 76, 960), "Shift", "Ward", p.qi, p.max_qi, false, p.warding())
+		_skill_box(Vector2(x0 + i * SLOT_STEP, 952), slots[i], p)
+	_util_box(Vector2(x0 + 6 * SLOT_STEP + 26, 960), "Space", Arts.tech(lo.get("move", "")).get("short", "Move"), p.stamina, p.max_stamina, true)
+	_util_box(Vector2(x0 + 6 * SLOT_STEP + 26 + 76, 960), "Shift", "Ward", p.qi, p.max_qi, false, p.warding())
 	_talent_bar(p)
 	_at(0, ey)
 	_quick_items()
@@ -355,7 +361,7 @@ func _quick_items() -> void:
 		if ic:
 			draw_texture_rect(ic, r.grow(-5), false, col)
 		else:
-			draw_string(_font(), r.position + Vector2(0, 34), it.short, HORIZONTAL_ALIGNMENT_CENTER, 58, 12, col)
+			draw_string(_font(), r.position + Vector2(0, 34), it.short, HORIZONTAL_ALIGNMENT_CENTER, 58, grown(12), col)
 		_text(r.position + Vector2(4, 14), str(i + 1), 12, DIM)
 		_text(r.position + Vector2(0, 55), "×%d" % it.count, 13, col, HORIZONTAL_ALIGNMENT_RIGHT, 54)
 
@@ -364,12 +370,12 @@ func _companions(p: Actor) -> void:
 		return
 	var cmd: String = world.party[1].command if world.party[1] != p else (world.party[0].command if world.party.size() > 0 else "focus")
 	var items := [["F1 Focus", "focus"], ["F2 Guard Me", "guard"], ["F3 Fall Back", "fallback"], ["G Take Over", ""]]
-	var cx := 360.0
+	var cx := 14.0
 	for it2 in items:
-		var w := _font().get_string_size(it2[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 16
+		var w := _font().get_string_size(it2[0], HORIZONTAL_ALIGNMENT_LEFT, -1, grown(13)).x + 16
 		var on: bool = it2[1] == cmd
-		_panel(Rect2(cx, 1040, w, 26), 8, Color(0.5, 0.38, 0.15, 0.9) if on else PANEL)
-		draw_string(_font(), Vector2(cx + 8, 1058), it2[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, TEXT if on else DIM)
+		_panel(Rect2(cx, 908, w, 30), 8, Color(0.5, 0.38, 0.15, 0.9) if on else PANEL)
+		draw_string(_font(), Vector2(cx + 8, 929), it2[0], HORIZONTAL_ALIGNMENT_LEFT, -1, grown(13), TEXT if on else DIM)
 		cx += w + 6
 
 func _flee(p: Actor) -> void:
@@ -434,20 +440,20 @@ func _skill_box(pos: Vector2, s: Array, p: Actor) -> void:
 	elif locked:
 		draw_rect(inner, Color(0, 0, 0, 0.55))
 		_text(pos + Vector2(0, 38), "Locked", 13, DIM, HORIZONTAL_ALIGNMENT_CENTER, 76)
-		_text(pos + Vector2(0, 54), "(Foundation)", 11, DIM, HORIZONTAL_ALIGNMENT_CENTER, 76)
+		_text(pos + Vector2(0, 54), "Foundation", 10, DIM, HORIZONTAL_ALIGNMENT_CENTER, 76)
 	elif cd > 0.0:
 		_sweep(inner, cd / cd_max, Color(0, 0, 0, 0.62))
 		_text(pos + Vector2(0, 46), "%.1f" % cd, 19, TEXT, HORIZONTAL_ALIGNMENT_CENTER, 76)
 	# key chip
-	var kw := f.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 10
-	_panel(Rect2(pos + Vector2(-4, -8), Vector2(kw, 18)), 6, Color(0.1, 0.08, 0.05, 0.95), GOLD)
-	draw_string(f, pos + Vector2(1, 6), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, GOLD)
+	var kw := f.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, grown(12)).x + 10
+	_panel(Rect2(pos + Vector2(-4, -8), Vector2(kw, 21)), 6, Color(0.1, 0.08, 0.05, 0.95), GOLD)
+	draw_string(f, pos + Vector2(1, 8), key, HORIZONTAL_ALIGNMENT_LEFT, -1, grown(12), GOLD)
 	if auto:
-		_panel(Rect2(pos + Vector2(42, -8), Vector2(38, 18)), 6, Color(0.45, 0.3, 0.05, 0.95), GOLD)
-		draw_string(f, pos + Vector2(46, 6), "AUTO", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1, 0.9, 0.6))
+		_panel(Rect2(pos + Vector2(42, -8), Vector2(42, 21)), 6, Color(0.45, 0.3, 0.05, 0.95), GOLD)
+		draw_string(f, pos + Vector2(46, 8), "AUTO", HORIZONTAL_ALIGNMENT_LEFT, -1, grown(11), Color(1, 0.9, 0.6))
 	var fit := fit_name(f, name)
 	for i in (fit.lines as Array).size():
-		_text_px(pos + Vector2(38.0 - NAME_W / 2.0, 94 + i * 14), fit.lines[i], int(fit.px), TEXT if ready else DIM, HORIZONTAL_ALIGNMENT_CENTER, NAME_W)
+		_text_px(pos + Vector2(38.0 - NAME_W / 2.0, 94 + i * 16), fit.lines[i], int(fit.px), TEXT if ready else DIM, HORIZONTAL_ALIGNMENT_CENTER, NAME_W)
 
 ## M1b.2: awakened physique / bone / eye skills (V / B / N), above the right end of the skill bar.
 func _talent_bar(p: Actor) -> void:
@@ -479,9 +485,9 @@ func _talent_bar(p: Actor) -> void:
 				_text(pos + Vector2(0, 38), "%.0f" % cd, 16, TEXT, HORIZONTAL_ALIGNMENT_CENTER, 60)
 			if passive:
 				_text(pos + Vector2(0, 74), "passive", 10, DIM, HORIZONTAL_ALIGNMENT_CENTER, 60)
-		var kw := _font().get_string_size(keys[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 10
-		_panel(Rect2(pos + Vector2(-4, -8), Vector2(kw, 18)), 6, Color(0.1, 0.08, 0.05, 0.95), GOLD)
-		draw_string(_font(), pos + Vector2(1, 6), keys[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, GOLD)
+		var kw := _font().get_string_size(keys[i], HORIZONTAL_ALIGNMENT_LEFT, -1, grown(12)).x + 10
+		_panel(Rect2(pos + Vector2(-4, -8), Vector2(kw, 21)), 6, Color(0.1, 0.08, 0.05, 0.95), GOLD)
+		draw_string(_font(), pos + Vector2(1, 8), keys[i], HORIZONTAL_ALIGNMENT_LEFT, -1, grown(12), GOLD)
 
 ## Radial cooldown: darkens the remaining fraction clockwise from the top.
 func _sweep(r: Rect2, frac: float, col: Color) -> void:
@@ -503,9 +509,9 @@ func _sweep(r: Rect2, frac: float, col: Color) -> void:
 func _util_box(pos: Vector2, key: String, name: String, v: float, vmax: float, pips: bool, active := false) -> void:
 	var r := Rect2(pos, Vector2(62, 62))
 	_panel(r, 10, Color(0.45, 0.35, 0.15, 0.9) if active else Color(0.02, 0.02, 0.02, 0.85), GOLD)
-	var kw := _font().get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 10
-	_panel(Rect2(pos + Vector2(-4, -8), Vector2(kw, 18)), 6, Color(0.1, 0.08, 0.05, 0.95), GOLD)
-	draw_string(_font(), pos + Vector2(1, 6), key, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, GOLD)
+	var kw := _font().get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, grown(12)).x + 10
+	_panel(Rect2(pos + Vector2(-4, -8), Vector2(kw, 21)), 6, Color(0.1, 0.08, 0.05, 0.95), GOLD)
+	draw_string(_font(), pos + Vector2(1, 8), key, HORIZONTAL_ALIGNMENT_LEFT, -1, grown(12), GOLD)
 	_text(pos + Vector2(-14, 82), name, 12, TEXT, HORIZONTAL_ALIGNMENT_CENTER, 90)
 	if pips:
 		for k in int(vmax):

@@ -118,8 +118,8 @@ func _initialize() -> void:
 	flg.c.location = "qingxu_sect"
 	check(Forging.stage(flg.c) == 0 and Forging.blocker(flg).contains("beast-blood bath"), "forging starts at stage 0 and asks for the right bath")
 	flg.c.location = "hunters_camp"
-	check(Forging.blocker(flg).contains("Spirit Wolf Pelt"), "forging needs beast materials")
-	flg.c.materials["Spirit Wolf Pelt"] = 3
+	check(Forging.blocker(flg).contains("Coarse Beast Hide"), "forging needs beast materials")
+	flg.c.materials["Coarse Beast Hide"] = 3
 	flg.c.items["tempering_herbs"] = 1
 	for k in ["body", "dao_heart", "vitality"]:
 		flg.c.attrs[k] = 40.0
@@ -127,25 +127,25 @@ func _initialize() -> void:
 	var g_b0 := flg.c.attr("body")
 	check(Forging.blocker(flg) == "" and Forging.chance(flg.c, Forging.next_stage(flg.c)) >= 0.9, "with materials, herbs and a strong body the Skin stage is likely")
 	var g_msg := Forging.attempt(flg)
-	check(Forging.stage(flg.c) == 1 and flg.c.attr("body") > g_b0 and not flg.c.materials.has("Spirit Wolf Pelt") and int(flg.c.items.get("tempering_herbs", 0)) == 0, "a passed stage adds Body and spends the materials (%s)" % g_msg)
+	check(Forging.stage(flg.c) == 1 and flg.c.attr("body") > g_b0 and not flg.c.materials.has("Coarse Beast Hide") and int(flg.c.items.get("tempering_herbs", 0)) == 0, "a passed stage adds Body and spends the materials (%s)" % g_msg)
 	check(flg.hero_stats().hp > g_hp0, "forging raises combat HP")
 	# failure: weak body, spent materials, injury
 	var flw := mk("qingxu", 22)
 	flw.c.physique = {}
 	flw.c.location = "hunters_camp"
-	flw.c.materials["Spirit Wolf Pelt"] = 3
+	flw.c.materials["Coarse Beast Hide"] = 3
 	flw.c.items["tempering_herbs"] = 1
 	for k in ["body", "dao_heart", "vitality"]:
 		flw.c.attrs[k] = 5.0
 	Forging.attempt(flw)
-	check(Forging.stage(flw.c) == 0 and flw.c.injury_days >= 20.0 and not flw.c.materials.has("Spirit Wolf Pelt"), "a failed stage spends the materials and injures")
+	check(Forging.stage(flw.c) == 0 and flw.c.injury_days >= 20.0 and not flw.c.materials.has("Coarse Beast Hide"), "a failed stage spends the materials and injures")
 	# Vajra Body: half cost, never injured
 	var flv := mk("xuanji", 23)
 	flv.c.physique = {"id": "vajra", "stage": 0}
 	flv.c.location = "hunters_camp"
 	var g_cost := Forging.cost(flv.c, Forging.STAGES[0])
-	check(int(g_cost["Spirit Wolf Pelt"]) == 2 and int(g_cost["Tempering Bath Herbs"]) == 1, "the Vajra Body forges at half cost")
-	flv.c.materials["Spirit Wolf Pelt"] = 2
+	check(int(g_cost["Coarse Beast Hide"]) == 2 and int(g_cost["Tempering Bath Herbs"]) == 1, "the Vajra Body forges at half cost")
+	flv.c.materials["Coarse Beast Hide"] = 2
 	flv.c.items["tempering_herbs"] = 1
 	for k in ["body", "dao_heart", "vitality"]:
 		flv.c.attrs[k] = 5.0
@@ -153,6 +153,7 @@ func _initialize() -> void:
 	Forging.attempt(flv)
 	check(Forging.stage(flv.c) == 0 and flv.c.injury_days == 0.0, "a Vajra Body is never injured by a failed stage")
 	# realm gate and the Golden Skeleton
+	_common_materials()
 	flg.c.flags["forge_stage"] = 3
 	flg.c.location = "thundercloud_cliffs"
 	flg.c.materials["Iron Tusk"] = 4
@@ -187,3 +188,56 @@ func _initialize() -> void:
 	check(is_equal_approx(bp0, 1.0) and is_equal_approx(lbp.place_mult(), 1.12), "Blood places give a Sutra cultivator ×1.12 (without the Sutra ×1.0): %.2f → %.2f" % [bp0, lbp.place_mult()])
 	print("RESULT ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(1 if fails > 0 else 0)
+
+## M1b.3: forging stages 1–3 use common hide and bone, which a new player can get near every sect: every beast of
+## every hunting ground leaves them, and every market sells them.
+func _common_materials() -> void:
+	for i in 3:
+		for m in Forging.STAGES[i].mats:
+			check(CombatWorld.COMMON_MATS.has(m), "forging stage %d uses only common materials (%s)" % [i + 1, m])
+	var types := {}
+	for g in CombatWorld.GROUNDS:
+		for p in CombatWorld.GROUNDS[g].pop:
+			types[String(p[0])] = g
+		if String(CombatWorld.GROUNDS[g].king) != "":
+			types[String(CombatWorld.GROUNDS[g].king)] = g
+	var w := CombatWorld.new()
+	root.add_child(w)
+	w.setup("encounter", {"headless": true, "seed": 3, "encounter": "rogue_toll", "enemies": []})
+	var silent := []
+	for t in types:
+		if String(CombatWorld.ENEMIES[t].get("kind", "beast")) == "human":
+			continue
+		var before := w.loot.size()
+		for k in 24:
+			w.on_death(w.spawn_enemy(t, Vector2(1300, 870), 0))
+		var got := {}
+		for l in w.loot.slice(before):
+			got[String(l.get("name", ""))] = true
+		if not (got.has("Coarse Beast Hide") and got.has("Beast Bone")):
+			silent.append(t)
+	check(silent.is_empty(), "every beast of every hunting ground leaves hide and bone (missing: %s)" % str(silent))
+	w.queue_free()
+	var buyer := mk("qingxu", 41)
+	buyer.c.spirit_stones = 1000
+	for mk_id in WorldMap.MARKETS:
+		for m in CombatWorld.COMMON_MATS:
+			var had := int(buyer.c.materials.get(m, 0))
+			var price := buyer.material_price(m, mk_id)
+			check(price > 0 and price <= 12 and buyer.buy_material(m, mk_id) and int(buyer.c.materials[m]) == had + 1, "%s sells %s for %d" % [mk_id, m, price])
+			check(int(Cultivation.MATERIAL_PRICES[m]) * float(WorldMap.MARKETS[mk_id].get("sell", 1.0)) < price, "no profit from buying and selling %s at %s" % [m, mk_id])
+	# near each sect: a hunting ground its disciple may use, a market, and a beast-blood bath
+	for pair in [["qingxu", "qingxu_sect"], ["xuanji", "xuanji_sect"], ["xuesha", "xuesha_sect"]]:
+		var l := mk(pair[0], 42)
+		var hunt := 999
+		var market := 999
+		for id in WorldMap.LOCATIONS:
+			var rt := WorldMap.route(pair[1], id)
+			if rt.is_empty():
+				continue
+			var g := WorldMap.ground_at(id)
+			if g != "" and l.ground_open(g):
+				hunt = mini(hunt, int(rt.days))
+			if WorldMap.MARKETS.has(String(WorldMap.LOCATIONS[id].services.get("market", ""))):
+				market = mini(market, int(rt.days))
+		check(hunt <= 4 and market <= 14, "%s: a hunting ground (%d days) and a market (%d days) are near" % [pair[1], hunt, market])

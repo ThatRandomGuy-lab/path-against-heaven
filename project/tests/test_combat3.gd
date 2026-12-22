@@ -13,7 +13,7 @@ func _hud_names() -> void:
 	for form in Arts.FORMS:   # the basic art's box: "Form · Element"
 		for el in Arts.ELEMENTS:
 			names.append("%s · %s" % [Arts.FORMS[form].name, Arts.ELEMENTS[el].name])
-	for sc in [1.0, 1.2, 1.4]:
+	for sc in [1.4, 1.68, 1.9]:
 		GameSettings.text_scale = sc
 		var bad := []
 		var smaller := []

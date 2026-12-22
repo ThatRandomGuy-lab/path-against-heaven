@@ -10,6 +10,7 @@ var bar: ProgressBar
 var bar_label: Label
 var top_label: Label
 var log_box: RichTextLabel
+var work_lbl: Label
 var dialog: PanelContainer
 var dim: ColorRect
 var dialog_box: VBoxContainer
@@ -96,58 +97,74 @@ func _build() -> void:
 	back_art.modulate = Color(0.42, 0.4, 0.38)
 	add_child(back_art)
 	top_label = Ui.label("", 24, Color(0.95, 0.92, 0.85))
-	top_label.position = Vector2(40, 24)
+	top_label.position = Vector2(30, 14)
 	add_child(top_label)
 	# M1b.1b layout. Left: your portrait card
-	var left := _panel(Vector2(24, 80), Vector2(470, 980))
+	var left := _panel(Vector2(16, 80), Vector2(500, 988))
 	left.clip_contents = true
 	var lv := VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 6)
 	left.add_child(lv)
+	# M1b.3: portrait beside the name, so the statistics get the panel's full height at the bigger text
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 12)
+	lv.add_child(head)
 	portrait = TextureRect.new()
-	portrait.custom_minimum_size = Vector2(390, 250)
+	portrait.custom_minimum_size = Vector2(140, 156)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	portrait.clip_contents = true
-	lv.add_child(portrait)
+	head.add_child(portrait)
+	name_box = VBoxContainer.new()
+	name_box.add_theme_constant_override("separation", 2)
+	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(name_box)
 	stat_box = VBoxContainer.new()
-	stat_box.add_theme_constant_override("separation", 4)
-	var ssc := ScrollContainer.new()   # a safety net when the Text size setting is large
-	ssc.custom_minimum_size = Vector2(410, 620)
+	stat_box.add_theme_constant_override("separation", 0)
+	stat_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var ssc := ScrollContainer.new()   # a safety net for the longest lives (curse, injury, every talent)
+	ssc.custom_minimum_size = Vector2(420, 0)
 	ssc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	ssc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	ssc.add_child(stat_box)
 	lv.add_child(ssc)
 	# centre: the place, large, and the life log
-	var mid := _panel(Vector2(506, 80), Vector2(900, 980))
+	var mid := _panel(Vector2(524, 80), Vector2(760, 988))
 	var mv := VBoxContainer.new()
 	mv.add_theme_constant_override("separation", 6)
 	mid.add_child(mv)
 	place_img = TextureRect.new()
-	place_img.custom_minimum_size = Vector2(820, 400)
+	place_img.custom_minimum_size = Vector2(680, 320)
 	place_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	place_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	place_img.clip_contents = true
 	mv.add_child(place_img)
-	place_title = Ui.label("", 44)
+	place_title = Ui.label("", 34)
 	place_title.add_theme_color_override("font_outline_color", Color(0.98, 0.95, 0.88))
 	place_title.add_theme_constant_override("outline_size", 8)
-	place_title.position = Vector2(18, 340)
+	place_title.position = Vector2(14, 250)
 	place_img.add_child(place_title)
-	place_desc = Ui.label("", 20, Color(0.3, 0.24, 0.18))
+	place_desc = Ui.label("", 17, Color(0.3, 0.24, 0.18))
 	place_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	place_desc.custom_minimum_size = Vector2(820, 0)
+	place_desc.custom_minimum_size = Vector2(680, 0)
 	mv.add_child(place_desc)
+	work_lbl = Ui.label("", 18, Color(0.1, 0.28, 0.2))   # M1b.3 D: your tasks and a waiting allowance
+	work_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	work_lbl.custom_minimum_size = Vector2(680, 0)
+	mv.add_child(work_lbl)
 	var lrow := HBoxContainer.new()
 	mv.add_child(lrow)
-	lrow.add_child(Ui.label("Life log", 30))
+	lrow.add_theme_constant_override("separation", 16)
+	lrow.add_child(Ui.label("Life log", 28))
 	var tog := Ui.button("Hide", func(): pass)
 	tog.toggle_mode = false
 	tog.custom_minimum_size = Vector2(120, 40)
+	tog.add_theme_font_size_override("font_size", Ui.fs(16))
 	lrow.add_child(tog)
 	log_box = RichTextLabel.new()
-	log_box.custom_minimum_size = Vector2(820, 330)
-	log_box.add_theme_font_size_override("normal_font_size", Ui.fs(20))
+	log_box.custom_minimum_size = Vector2(680, 120)
+	log_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	log_box.add_theme_font_size_override("normal_font_size", Ui.fs(17))
 	log_box.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	log_box.scroll_following = true
 	mv.add_child(log_box)
@@ -155,14 +172,15 @@ func _build() -> void:
 		log_box.visible = not log_box.visible
 		tog.text = "Hide" if log_box.visible else "Show")
 	# right: actions as grouped tiles
-	var right := _panel(Vector2(1418, 80), Vector2(478, 980))
+	var right := _panel(Vector2(1292, 80), Vector2(612, 988))
 	right.clip_contents = true
 	var asc := ScrollContainer.new()
-	asc.custom_minimum_size = Vector2(400, 900)
+	asc.custom_minimum_size = Vector2(532, 914)
 	asc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	right.add_child(asc)
 	act_box = VBoxContainer.new()
-	act_box.add_theme_constant_override("separation", 6)
+	act_box.add_theme_constant_override("separation", 3)
+	act_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	asc.add_child(act_box)
 	# (your note 8: no Maximize/Minimize/Quit row here; display mode lives in Settings, Quit in the menus)
 	# modal dialog over a dimmed screen
@@ -173,18 +191,20 @@ func _build() -> void:
 	add_child(dim)
 	dialog = PanelContainer.new()
 	dialog.add_theme_stylebox_override("panel", Ui.parchment())
-	dialog.position = Vector2(460, 170)
-	dialog.custom_minimum_size = Vector2(1000, 700)
+	dialog.position = Vector2(260, 70)
+	dialog.custom_minimum_size = Vector2(DIALOG_W + 100, 0)
 	dialog.visible = false
 	add_child(dialog)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(950, 650)
+	sc.custom_minimum_size = Vector2(DIALOG_W + 20, 500)
+	dialog_scroll = sc
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED   # wide content widens the dialog, never cut
 	dialog.add_child(sc)
 	dialog_box = VBoxContainer.new()
 	dialog_box.add_theme_constant_override("separation", 12)
-	dialog_box.custom_minimum_size = Vector2(930, 0)
+	dialog_box.custom_minimum_size = Vector2(DIALOG_W, 0)
 	sc.add_child(dialog_box)
+	dialog_box.minimum_size_changed.connect(func(): _fit_dialog.call_deferred())
 	events = EventPanel.new()
 	add_child(events)
 	char_panel = CharacterPanel.new()
@@ -194,6 +214,18 @@ func _build() -> void:
 	settings = SettingsPanel.new()
 	add_child(settings)
 	settings.closed.connect(_refresh)
+
+## M1b.3: the dialog is as tall as its content (up to most of the screen) and stays centred; only a page that
+## truly cannot fit scrolls.
+const DIALOG_W := 1300.0
+const DIALOG_MAX_H := 900.0
+
+func _fit_dialog() -> void:
+	if dialog_scroll == null or dialog_box == null:
+		return
+	dialog_scroll.custom_minimum_size.y = clampf(dialog_box.get_combined_minimum_size().y, 180.0, DIALOG_MAX_H)
+	dialog.reset_size()
+	dialog.position = Vector2((1920.0 - dialog.size.x) / 2.0, maxf(8.0, (1080.0 - dialog.size.y) / 2.0))
 
 func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -259,27 +291,39 @@ func _build_actions() -> void:
 	GameSettings.load_once()
 	if S.has("pleasure") and GameSettings.adult and c.age_years() >= 18.0:
 		here.append(["灯", "House of Drifting Lanterns (18+)", func(): _play_event("pleasure_house")])
-	var you := [["图", "World map · travel", _to_map], ["我", "Character (C)", _open_character], ["录", "Journal", _open_journal]]
-	var sys := [["设", "Settings", _open_settings], ["存", "Save & return to menu", _to_menu]]
+	var you := [["World map", _to_map], ["Character (C)", _open_character], ["Journal", _open_journal],
+		["Settings", _open_settings], ["Save & menu", _to_menu]]
 	bt_btn = null
-	for grp in [["Cultivate", cult], ["Here", here], ["Travel & you", you], ["System", sys]]:
+	for grp in [["Cultivate", cult], ["Here", here]]:
 		if (grp[1] as Array).is_empty():
 			continue
-		act_box.add_child(Ui.label(grp[0], 30, Color(0.4, 0.12, 0.07)))
+		act_box.add_child(Ui.label(grp[0], 24, Color(0.4, 0.12, 0.07)))
 		for spec in grp[1]:
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 8)
 			act_box.add_child(row)
-			row.add_child(UiTheme.seal(spec[0], Vector2(52, 52), 32))
-			var b := Ui.button(spec[1], spec[2] if (spec[2] as Callable).is_valid() else func(): pass)
-			b.toggle_mode = false
-			b.disabled = not (spec[2] as Callable).is_valid()
-			b.custom_minimum_size = Vector2(336, 52)
-			b.add_theme_font_size_override("font_size", Ui.fs(20))
-			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			row.add_child(UiTheme.seal(spec[0], Vector2(48, 48), 24))
+			var b := _action_button(spec[1], spec[2], 474)
 			row.add_child(b)
 			if String(spec[1]).begins_with("Breakthrough"):
 				bt_btn = b
+	act_box.add_child(Ui.label("Travel & you", 24, Color(0.4, 0.12, 0.07)))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 3)
+	act_box.add_child(grid)
+	for spec in you:
+		grid.add_child(_action_button(spec[0], spec[1], 261))
+
+func _action_button(text: String, cb: Callable, w: float) -> Button:
+	var b := Ui.button(text, cb if cb.is_valid() else func(): pass)
+	b.toggle_mode = false
+	b.disabled = not cb.is_valid()
+	b.custom_minimum_size = Vector2(w, 56)
+	b.add_theme_font_size_override("font_size", Ui.fs(17))
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return b
 
 func _refresh() -> void:
 	var L := life.here()
@@ -302,57 +346,66 @@ func _refresh() -> void:
 	place_img.visible = place_img.texture != null
 	_build_actions()
 	_quiet_event.call_deferred()
-	for ch in stat_box.get_children():
+	for ch in stat_box.get_children() + name_box.get_children():
 		ch.queue_free()
-	var who := Ui.label(c.name, 34)
-	who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # "Surname Given" can be long
-	who.custom_minimum_size = Vector2(380, 0)
-	stat_box.add_child(who)
-	stat_box.add_child(Ui.label("%s · %s" % [c.standing(), "Male" if c.gender == "male" else "Female"], 22))
-	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % Cultivation.FOUNDATION[c.foundation] if c.foundation >= 0 else ""), Vector2(390, 50), 28))
+	var who := Ui.label(c.name, 26)
+	# a long name gets a smaller font, so it breaks between the words and never inside one
+	var npx := who.get_theme_font_size("font_size")
+	var longest := 0.0
+	for word in c.name.split(" "):
+		longest = maxf(longest, UiTheme.body_font().get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, npx).x)
+	if longest > 246.0:
+		who.add_theme_font_size_override("font_size", floori(npx * 246.0 / longest))
+	who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	who.custom_minimum_size = Vector2(250, 0)
+	name_box.add_child(who)
+	var what := Ui.label("%s · %s" % [c.standing(), "Male" if c.gender == "male" else "Female"], 17)
+	what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	what.custom_minimum_size = Vector2(250, 0)
+	name_box.add_child(what)
+	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % Cultivation.FOUNDATION[c.foundation] if c.foundation >= 0 else ""), Vector2(420, 48), 20))
 	bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(390, 26)
+	bar.custom_minimum_size = Vector2(420, 22)
 	bar.max_value = 1.0
 	bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
 	bar.show_percentage = false
 	stat_box.add_child(bar)
 	var ready := c.bar_full()
 	var peak := Cultivation.is_peak(c.realm, c.layer)
-	stat_box.add_child(Ui.label("Cultivation base %d / %d%s" % [roundi(c.base), roundi(c.needed()), ("  · READY" if ready else ""), ], 22))
-	stat_box.add_child(Ui.label("Age %.1f · %d years left%s" % [c.age_years(), floori(c.years_left()), "  · DECLINING" if c.declining() else ""], 22,
+	stat_box.add_child(Ui.label("Base %d / %d%s" % [roundi(c.base), roundi(c.needed()), ("  · READY" if ready else ""), ], 17))
+	stat_box.add_child(Ui.label("Age %.1f · %d years left%s" % [c.age_years(), floori(c.years_left()), "  · DECLINING" if c.declining() else ""], 17,
 		Color(0.6, 0.1, 0.05) if c.years_left() < 10.0 else Color(0.15, 0.1, 0.08)))
-	var root_l := Ui.label("Spiritual root: " + Talents.root_name(c.root), 20)
+	var root_l := Ui.label("Spiritual root: " + Talents.root_name(c.root), 17)
 	root_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	root_l.custom_minimum_size = Vector2(500, 0)
+	root_l.custom_minimum_size = Vector2(420, 0)
 	stat_box.add_child(root_l)
 	# M1b.2 talents (details on the Character screen, C)
 	var tl := []
 	for pair in c.talent_slots():
 		if not (pair[1] as Dictionary).is_empty():
 			tl.append(Talents.label(pair[0], pair[1]).split(" · ")[0])
-	stat_box.add_child(Ui.label("Talents: " + (", ".join(tl) if tl.size() > 0 else "none (an ordinary body)"), 20, Color(0.3, 0.18, 0.35)))
+	stat_box.add_child(Ui.label("Talents: " + (", ".join(tl) if tl.size() > 0 else "none (an ordinary body)"), 17, Color(0.3, 0.18, 0.35)))
 	var doom := _doom_text()
 	if doom != "":
-		stat_box.add_child(Ui.label(doom, 20, Color(0.6, 0.1, 0.3)))
-	stat_box.add_child(Ui.label("The black seed: ×%.2f (base ×%.2f)" % [c.seed_mult, c.seed_base], 20, Color(0.25, 0.2, 0.3)))
-	stat_box.add_child(Ui.label("Dao Heart %d (%s) · Comprehension %d" % [roundi(c.attr("dao_heart")), Attributes.grade(c.attr("dao_heart")), roundi(c.attr("comprehension"))], 20))
+		stat_box.add_child(Ui.label(doom, 17, Color(0.6, 0.1, 0.3)))
+	stat_box.add_child(Ui.label("The black seed: ×%.2f (base ×%.2f)" % [c.seed_mult, c.seed_base], 17, Color(0.25, 0.2, 0.3)))
+	stat_box.add_child(Ui.label("Dao Heart %d · Compr. %d" % [roundi(c.attr("dao_heart")), roundi(c.attr("comprehension"))], 17))
 	if c.injury_days > 0.0:
-		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 20, Color(0.6, 0.1, 0.05)))
-	stat_box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 22))
+		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 17, Color(0.6, 0.1, 0.05)))
+	stat_box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 17))
 	var cn := _combat_numbers()
-	stat_box.add_child(Ui.label("Vitality %d · Attack ×%.2f" % [roundi(cn.hp), cn.power], 20, Color(0.22, 0.14, 0.32)))
-	var work := _work_line()
-	if work != "":
-		stat_box.add_child(Ui.label(work, 19, Color(0.1, 0.28, 0.2)))
+	stat_box.add_child(Ui.label("Vitality %d · Attack ×%.2f" % [roundi(cn.hp), cn.power], 17, Color(0.22, 0.14, 0.32)))
+	work_lbl.text = _work_line()
+	work_lbl.visible = work_lbl.text != ""
 	var pg := life.take_passive()
 	if pg >= 1.0:
 		c.add_log("Passive cultivation: +%d cultivation base." % roundi(pg))
 	if peak and c.realm == 1:
-		stat_box.add_child(Ui.label("Peak of Qi Condensation: Foundation Establishment needs a\nFoundation Pill and the Heavenly Tribulation.", 19, Color(0.35, 0.12, 0.08)))
+		stat_box.add_child(Ui.label("Peak of Qi Condensation: Foundation Establishment needs a Foundation Pill and the Heavenly Tribulation.", 17, Color(0.35, 0.12, 0.08)))
 	for ch in stat_box.get_children():
 		if ch is Label:
 			(ch as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			(ch as Label).custom_minimum_size.x = 392
+			(ch as Label).custom_minimum_size.x = 420
 	log_box.clear()
 	for e in c.log:
 		log_box.append_text("[color=#4a3a28]%s[/color]\n  %s\n" % [Life.date_text(float(e[0])), e[1]])
@@ -363,7 +416,7 @@ func _open_dialog(title: String) -> void:
 		ch.queue_free()
 	var head := Ui.label(title, 34)
 	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long title wraps; it must not widen the dialog
-	head.custom_minimum_size = Vector2(900, 0)
+	head.custom_minimum_size = Vector2(DIALOG_W, 0)
 	dialog_box.add_child(head)
 	dialog.visible = true
 	dim.visible = true
@@ -387,9 +440,19 @@ func _btn(t: String, cb: Callable, parent: Node = null) -> Button:
 func _text(t: String, size := 22, col := Color(0.15, 0.1, 0.08)) -> Label:
 	var l := Ui.label(t, size, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(900, 0)
+	l.custom_minimum_size = Vector2(DIALOG_W, 0)
 	dialog_box.add_child(l)
 	return l
+
+## M1b.3: two columns for long lists (stores, the Contribution Exchange), so they scroll as little as possible.
+func _grid() -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 12)
+	g.add_theme_constant_override("v_separation", 10)
+	g.custom_minimum_size = Vector2(DIALOG_W, 0)
+	dialog_box.add_child(g)
+	return g
 
 ## A painted banner across the dialog (a horizontal slice of an event painting).
 func _art(path: String, h := 230) -> void:
@@ -399,7 +462,7 @@ func _art(path: String, h := 230) -> void:
 	tr.texture = load(path)
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	tr.custom_minimum_size = Vector2(900, h)
+	tr.custom_minimum_size = Vector2(DIALOG_W, h)
 	tr.clip_contents = true
 	dialog_box.add_child(tr)
 
@@ -419,6 +482,8 @@ func _message(title: String, lines: Array) -> void:
 # --- seclusion
 var sec_days := 360.0
 var back_art: TextureRect
+var name_box: VBoxContainer   # beside the portrait: name and start
+var dialog_scroll: ScrollContainer
 var sec_slider: HSlider
 var sec_num: SpinBox
 var sec_unit: OptionButton
@@ -439,16 +504,16 @@ func _open_seclusion() -> void:
 	sec_slider.min_value = 0.0
 	sec_slider.max_value = 1.0
 	sec_slider.step = 0.001
-	sec_slider.custom_minimum_size = Vector2(900, 40)
+	sec_slider.custom_minimum_size = Vector2(DIALOG_W, 40)
 	sec_slider.value = log(sec_days) / log(36000.0)
 	dialog_box.add_child(sec_slider)
 	# tick labels under the log-scale slider (your bug 6: easier to read)
 	var ticks := Control.new()
-	ticks.custom_minimum_size = Vector2(900, 26)
+	ticks.custom_minimum_size = Vector2(DIALOG_W, 44)
 	dialog_box.add_child(ticks)
 	for tk in [[1.0, "1 day"], [30.0, "1 month"], [360.0, "1 year"], [3600.0, "10 years"], [36000.0, "100 years"]]:
 		var tl := Ui.label(tk[1], 18, Color(0.28, 0.16, 0.08))
-		tl.position = Vector2(clampf(900.0 * log(float(tk[0])) / log(36000.0) - 30.0, 0.0, 820.0), 0)
+		tl.position = Vector2(clampf(DIALOG_W * log(float(tk[0])) / log(36000.0) - 50.0, 0.0, DIALOG_W - 160.0), 0)
 		ticks.add_child(tl)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
@@ -458,7 +523,8 @@ func _open_seclusion() -> void:
 	sec_num.min_value = 1
 	sec_num.max_value = 36000
 	sec_num.step = 1
-	sec_num.custom_minimum_size = Vector2(180, 44)
+	sec_num.custom_minimum_size = Vector2(240, 44)
+	sec_num.get_line_edit().add_theme_font_size_override("font_size", Ui.fs(20))
 	row.add_child(sec_num)
 	sec_unit = Ui.dropdown(["days", "months", "years"], 2, func(_i): _sec_from_typed(), 200)
 	row.add_child(sec_unit)
@@ -496,7 +562,7 @@ func _start_lapse(days: float) -> void:
 	_open_dialog("Secluded…")
 	lapse_label = _text("", 26)
 	lapse_events = RichTextLabel.new()
-	lapse_events.custom_minimum_size = Vector2(900, 380)
+	lapse_events.custom_minimum_size = Vector2(DIALOG_W, 380)
 	lapse_events.add_theme_font_size_override("normal_font_size", Ui.fs(20))
 	lapse_events.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	lapse_events.scroll_following = true
@@ -735,9 +801,9 @@ func _open_spoils() -> void:
 	var d: Dictionary = list[0]
 	_open_dialog("Spoils of battle")
 	if Demonic.knows(c, "canon_graft"):
-		_art("res://art/events/ev_graft.jpg", 200)
+		_art("res://art/events/ev_graft.jpg", 140)
 	elif Demonic.knows(c, "sutra_blood"):
-		_art("res://art/events/ev_devour.jpg", 200)
+		_art("res://art/events/ev_devour.jpg", 140)
 	var lvl := 2 if c.attr("divine_sense") + c.tmod("inspect") >= float(d.npc.get("ds", 15.0)) + 10.0 else 1
 	_text("%s (%s) lies defeated before you%s." % [d.name, d.realm_name, (" · %d more after this" % (list.size() - 1)) if list.size() > 1 else ""], 22)
 	if lvl == 2:
@@ -799,22 +865,31 @@ func _open_forging() -> void:
 
 func _open_training() -> void:
 	_open_dialog("Training")
-	_text("Spend months training instead of secluding. Passive cultivation continues at the road rate (20%%). Training and pills stop at your realm's cap (%d); events and talents can go beyond it." % roundi(Attributes.soft_cap(c.realm)), 20)
+	_text("Spend months training instead of secluding. Passive cultivation continues at the road rate (20%%). Training and pills stop at your realm's cap (%d); events and talents can go beyond it." % roundi(Attributes.soft_cap(c.realm)), 18)
 	for kind in Life.TRAINING:
 		var t: Dictionary = Life.TRAINING[kind]
 		var cur := []
 		for k in t.attrs:
 			cur.append("%s %d" % [Attributes.NAME[k], roundi(c.attr(k))])
-		_text("%s — %s  (now: %s%s)" % [t.name, t.desc, ", ".join(cur), (", Tempering Bath Herbs ×%d" % int(c.items.get("tempering_herbs", 0))) if kind == "body" else ""], 20)
+		# M1b.3: what it does on the left, the three lengths on its right, so all four fit on one page
+		var cols := HBoxContainer.new()
+		cols.add_theme_constant_override("separation", 16)
+		dialog_box.add_child(cols)
+		var about := Ui.label("%s — %s  (now: %s%s)" % [t.name, t.desc, ", ".join(cur), (", Tempering Bath Herbs ×%d" % int(c.items.get("tempering_herbs", 0))) if kind == "body" else ""], 17)
+		about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		about.custom_minimum_size = Vector2(760, 0)
+		about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cols.add_child(about)
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		dialog_box.add_child(row)
+		row.add_theme_constant_override("separation", 8)
+		cols.add_child(row)
 		for m in [1, 3, 6]:
 			var b := Ui.button("%d month%s" % [m, "" if m == 1 else "s"], func():
 				var r := life.train(kind, m)
 				_refresh()
 				_message("Training", [r.text]))
-			b.custom_minimum_size = Vector2(180, 44)
+			b.custom_minimum_size = Vector2(166, 52)
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			row.add_child(b)
 	_btn("Close", _close_dialog)
 
@@ -824,11 +899,13 @@ func _quick_name(id: String) -> String:
 			return it.name
 	return id
 
-## M1b.3 D: the hub's one line about tasks and the allowance ("" with neither).
+## M1b.3 D: the hub's lines about tasks and the allowance ("" with neither).
 func _work_line() -> String:
 	var parts := []
 	for m in life.world.get("missions", {}).get("active", []):
-		parts.append("%s: %s (%d days)" % [String(m.title), MissionHall.where_text(life, m), MissionHall.days_left(life, m)])
+		# a trip's title names its place already; say more only for the way back, or a count
+		var more := "" if not MissionHall.ready_to_hand_in(life, m) and String(m.kind) in ["trip", "escort", "raid", "deliver"] else " · " + MissionHall.where_text(life, m)
+		parts.append("%s%s · %d days left" % [String(m.title), more, MissionHall.days_left(life, m)])
 	var n := Allowance.waiting(life)
 	if n > 0:
 		parts.append("Allowance: %d month%s wait at the hall" % [n, "" if n == 1 else "s"])
@@ -839,7 +916,7 @@ func _work_line() -> String:
 func _open_missions(msg := "") -> void:
 	var member := c.sect != ""
 	_open_dialog("%s Mission Hall · %d contribution" % [c.sect, c.contribution] if member else "%s gate · tasks for outsiders" % MissionHall.gate_sect(life))
-	_art("res://art/backdrops/board_mission.jpg", 200)   # M1b.2c 2.9
+	_art("res://art/backdrops/board_mission.jpg", 90)   # M1b.2c 2.9
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
 	if c.shown_root > 0:   # M1b.3: the truth can be told at any time
@@ -900,10 +977,11 @@ func _open_missions(msg := "") -> void:
 	var saving := MissionHall.saving_text(life)
 	if saving != "":
 		_text(saving, 19, Color(0.45, 0.2, 0.05))
+	var shelf := _grid()
 	for e in MissionHall.exchange(life):
 		var why := MissionHall.exchange_block(life, e)
 		var xb := _btn("%s — %d contribution%s" % [MissionHall.exchange_name(life, e), int(e.cp), "" if why == "" else "   (%s)" % why], func():
-			_open_missions(MissionHall.buy(life, String(e.id))))
+			_open_missions(MissionHall.buy(life, String(e.id))), shelf)
 		xb.disabled = why != ""
 	_btn("Close", _close_dialog)
 
@@ -925,7 +1003,7 @@ func _challenge_king(g: String) -> void:
 ## M1b.2c 2.4: Wanbao's Bounty Hall 悬赏堂: the named targets, and your own notice once you are wanted.
 func _open_bounties(msg := "") -> void:
 	_open_dialog("Wanbao Bounty Hall 悬赏堂 · %d spirit stones" % c.spirit_stones)
-	_art("res://art/backdrops/board_bounty.jpg", 200)
+	_art("res://art/backdrops/board_bounty.jpg", 90)
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
 	_text("The hall pays whoever brings the head, and asks no questions.", 19, Color(0.24, 0.18, 0.13))
@@ -968,6 +1046,17 @@ func _open_store(store := "market") -> void:
 				life.sell_material(m, -1, store)
 				_refresh()
 				_open_store(store)), m)
+	var shelf := _grid()
+	for m in CombatWorld.COMMON_MATS:   # M1b.3: hide and bone for body forging, in every market
+		var mp := life.material_price(m, store)
+		if mp <= 0:
+			continue
+		var mb := _btn("Buy %s — %d spirit stones: for body forging (you have %d)" % [m, mp, int(c.materials.get(m, 0))], func():
+			if life.buy_material(m, store):
+				_refresh()
+				_open_store(store), shelf)
+		Ui.with_icon(mb, m)
+		mb.disabled = c.spirit_stones < mp
 	for id in Cultivation.HUB_ITEMS:
 		var it: Dictionary = Cultivation.HUB_ITEMS[id]
 		var p := life.price(id, store)
@@ -976,7 +1065,7 @@ func _open_store(store := "market") -> void:
 		var b := _btn("Buy %s — %d spirit stones: %s" % [it.name, p, it.desc], func():
 			if life.buy(id, store):
 				_refresh()
-				_open_store(store))
+				_open_store(store), shelf)
 		Ui.with_icon(b, id)
 		b.disabled = c.spirit_stones < p
 	for q in Cultivation.QUICK_PRICES:
@@ -986,7 +1075,7 @@ func _open_store(store := "market") -> void:
 		var b2 := _btn("Buy %s — %d spirit stones (pouch item)" % [_quick_name(q), p2], func():
 			if life.buy(q, store):
 				_refresh()
-				_open_store(store))
+				_open_store(store), shelf)
 		Ui.with_icon(b2, q)
 		b2.disabled = c.spirit_stones < p2
 	# M1b.2b: the dark market sells mortal captives to those who know the Blood Devouring Sutra
@@ -1004,6 +1093,7 @@ func _open_store(store := "market") -> void:
 	var gear_list: Array = WorldMap.MARKETS.get(store, {}).get("gear", []) if store != "sect" else []
 	if not gear_list.is_empty():
 		_text("Equipment:", 22)
+		var rack := _grid()
 		for gid in gear_list:
 			var gp := life.gear_price(gid, store)
 			var own := int(c.gear.get(gid, 0))
@@ -1011,7 +1101,7 @@ func _open_store(store := "market") -> void:
 				if life.buy_gear(gid, store):
 					life.autosave()
 					_refresh()
-					_open_store(store))
+					_open_store(store), rack)
 			Ui.with_icon(gb, gid)
 			gb.disabled = c.spirit_stones < gp
 	if store != "sect" and store != "peddler":

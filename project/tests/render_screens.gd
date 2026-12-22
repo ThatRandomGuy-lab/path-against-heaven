@@ -1,15 +1,14 @@
 extends SceneTree
-## M1b.2c 2.10e: every stage 2 screen at one size and text scale, with a layout scan. Exits non-zero on any
-## finding. A finding is:
-##  - a Label or Button that reaches outside the screen (outside a scroll area);
-##  - inside a ScrollContainer, one whose left or right edge is outside that container (content cut at the side;
-##    content below the fold is fine, that is what scrolling is for);
-##  - a one-line Label whose text is wider than its box;
+## M1b.2c 2.10e, extended in M1b.3: every screen at Small, Normal and Large text, at 1920×1080 and 2520×1080,
+## with a layout scan. Exits non-zero on any finding. A finding is:
+##  - a Label or Button that reaches outside the screen or outside its parchment panel (outside a scroll area);
+##  - inside a ScrollContainer, one whose left or right edge is outside that container (content cut at the side);
+##  - a one-line Label or Button whose text is wider than its box;
+##  - two top-level parchment panels that overlap;
 ##  - a map marker, place name, region name or "unexplored" name under the map legend.
-## Screens: the place hub and its dialogs (missions, store, market, journal, bounties), every character tab, an
-## event, the world map, the five creation pages and combat. Shots land in user:// as
-## screen_<size>_t<text>_<name>.png. Run one combination (about a minute):
-## SHOT_SIZE=1920x1080 TEXT=140 xvfb-run -a godot --rendering-driver opengl3 -s res://tests/render_screens.gd
+## "SCROLL" lines (not findings) name the screens whose content needs a vertical scroll.
+## Shots land in user:// as screen_<size>_t<text>_<name>.png. All six combinations run by default; one of them:
+## SHOT_SIZE=1920x1080 TEXT=168 xvfb-run -a godot --rendering-driver opengl3 --fixed-fps 20 -s res://tests/render_screens.gd
 var sub: SubViewport
 var tag := ""
 var bad := 0
@@ -27,37 +26,64 @@ func _finding(screen: String, why: String, what: String) -> void:
 	print("FAIL %s %s: %s | %s" % [tag, screen, why, what.left(70).replace("\n", "/")])
 
 ## Save a shot of the current screen and scan every visible text under `r`.
-func _shot(n: String, r: Node) -> void:
-	for i in 5:
+func _shot(n: String, r: Node, frames := 5) -> void:
+	for i in frames:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	sub.get_texture().get_image().save_png("user://screen_%s_%s.png" % [tag, n])
 	shots += 1
 	var view := Rect2(Vector2.ZERO, Vector2(sub.size))
+	var scrolls := {}
 	for d in _all(r):
+		if d is ScrollContainer and (d as Control).is_visible_in_tree():
+			var bar: VScrollBar = d.get_v_scroll_bar()
+			if bar.max_value > bar.page + 1.0:
+				scrolls[d] = bar.max_value - bar.page
 		if not (d is Label or d is Button) or not (d as Control).is_visible_in_tree() or String(d.text).strip_edges() == "":
 			continue
 		var g: Rect2 = d.get_global_rect()
 		var scroll: ScrollContainer = null
+		var panel: PanelContainer = null
 		var q: Node = d.get_parent()
 		while q != null and q != sub:
-			if q is ScrollContainer:
+			if q is ScrollContainer and scroll == null:
 				scroll = q
-				break
+			if q is PanelContainer and panel == null and scroll == null:
+				panel = q
 			q = q.get_parent()
 		if scroll == null and not view.grow(2).encloses(g):
 			_finding(n, "off screen %s" % str(g), String(d.text))
+		if scroll == null and panel != null and not panel.get_global_rect().grow(2).encloses(g):
+			_finding(n, "outside its panel %s vs %s" % [str(g), str(panel.get_global_rect())], String(d.text))
 		if scroll != null:
-			var s := scroll.get_global_rect().intersection(view)
-			if g.position.x < s.position.x - 2.0 or g.end.x > s.end.x + 2.0:
-				_finding(n, "cut at the side: %d..%d outside %d..%d" % [g.position.x, g.end.x, s.position.x, s.end.x], String(d.text))
-		if d is Label and d.autowrap_mode == TextServer.AUTOWRAP_OFF:
+			var sr := scroll.get_global_rect().intersection(view)
+			if g.position.x < sr.position.x - 2.0 or g.end.x > sr.end.x + 2.0:
+				_finding(n, "cut at the side: %d..%d outside %d..%d" % [g.position.x, g.end.x, sr.position.x, sr.end.x], String(d.text))
+		var one_line: bool = (d is Label and d.autowrap_mode == TextServer.AUTOWRAP_OFF) or (d is Button and not d is OptionButton and not d is CheckBox and d.autowrap_mode == TextServer.AUTOWRAP_OFF)
+		if one_line:
 			var f: Font = d.get_theme_font("font")
 			var w := 0.0
 			for ln in String(d.text).split("\n"):
 				w = maxf(w, f.get_string_size(ln, 0, -1, d.get_theme_font_size("font_size")).x)
 			if w > g.size.x + 3.0:
 				_finding(n, "text %d wider than its box %d" % [w, g.size.x], String(d.text))
+	for sc in scrolls:
+		print("SCROLL %s %s: %d px below the fold" % [tag, n, int(scrolls[sc])])
+	# top-level panels: inside the screen and apart from each other
+	var panels: Array = r.get_children().filter(func(x): return x is PanelContainer and x.is_visible_in_tree())
+	for i in panels.size():
+		var a: Rect2 = panels[i].get_global_rect()
+		if not view.grow(2).encloses(a):
+			_finding(n, "panel off screen %s" % str(a), "panel")
+		for j in range(i + 1, panels.size()):
+			var b: Rect2 = panels[j].get_global_rect()
+			if a.grow(-2).intersects(b.grow(-2)) and not _is_dialog(panels[i]) and not _is_dialog(panels[j]):
+				_finding(n, "panels overlap %s %s" % [str(a), str(b)], "panels")
+
+## A dialog lies over the screen's panels on purpose (it is added after the dimmed layer).
+func _is_dialog(p: Node) -> bool:
+	var i := p.get_index()
+	return i > 0 and p.get_parent().get_child(i - 1) is ColorRect
 
 func _scene(path: String) -> Control:
 	var h: Control = load(path).instantiate()
@@ -93,22 +119,77 @@ func _life(start: String, loc: String) -> Life:
 	return l
 
 func _initialize() -> void:
-	var sz := OS.get_environment("SHOT_SIZE") if OS.get_environment("SHOT_SIZE") != "" else "1920x1080"
-	var ts := OS.get_environment("TEXT") if OS.get_environment("TEXT") != "" else "120"
-	tag = sz + "_t" + ts
+	var sizes := [OS.get_environment("SHOT_SIZE")] if OS.get_environment("SHOT_SIZE") != "" else ["1920x1080", "2520x1080"]
+	var texts := [OS.get_environment("TEXT")] if OS.get_environment("TEXT") != "" else ["140", "168", "190"]
 	var rt = load("res://addons/inkgd/ink_runtime.gd").new()
 	root.add_child(rt)
 	Controls.ensure()
 	GameSettings.load_once()
 	GameSettings.adult_asked = true   # no first-launch prompt; memory only
-	GameSettings.text_scale = float(ts) / 100.0
-	UiTheme.rebuild(self)
 	sub = SubViewport.new()
-	sub.size = Vector2i(int(sz.split("x")[0]), int(sz.split("x")[1]))
 	sub.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(sub)
+	for sz in sizes:
+		for ts in texts:
+			tag = "%s_t%s" % [sz, ts]
+			GameSettings.text_scale = float(ts) / 100.0
+			UiTheme.rebuild(self)
+			sub.size = Vector2i(int(String(sz).split("x")[0]), int(String(sz).split("x")[1]))
+			await _all_screens()
+			print("INFO %s: %d screens so far, %d findings so far" % [tag, shots, bad])
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/shot_screens.json"))
+	print("RESULT: ", "OK" if bad == 0 else "%d FAILED" % bad)
+	quit(1 if bad > 0 else 0)
 
-	# ---- a Xuanji disciple at the sect
+## OS env ONLY=hub,create limits the run to screens whose group starts with one of these (for quick looks).
+func _want(group: String) -> bool:
+	var only := OS.get_environment("ONLY")
+	return only == "" or group in only.split(",")
+
+func _all_screens() -> void:
+	if _want("title"):
+		await _title_screens()
+	if _want("hub"):
+		await _hub_screens()
+	if _want("char"):
+		await _char_screens()
+	if _want("event"):
+		await _event_screens()
+	if _want("map"):
+		await _map_screens()
+	if _want("create"):
+		await _create_screens()
+	if _want("combat"):
+		await _combat_screens()
+
+func _title_screens() -> void:
+	var h: Control = await _scene("res://scenes/boot.tscn")
+	await _shot("title", h)
+	for d in _all(h):
+		if d is Button and String(d.text).begins_with("Combat sandbox"):
+			d.pressed.emit()
+	await _shot("title_sandbox", h)
+	h._open_settings()
+	await _shot("settings", h)
+	h.settings.close()
+	h._adult_prompt()
+	await _shot("adult_prompt", h)
+	await _drop(h)
+
+func _rich(start: String, loc: String) -> Life:
+	var l := _life(start, loc)
+	l.c.physique = {"id": "heaven_envied", "stage": 1}
+	l.c.bone = {"id": "golden_skeleton", "stage": 1}
+	l.c.eye = {"id": "heaven_eye", "stage": 1}
+	l.c.injury_days = 40.0
+	l.c.base = l.c.needed() * 1.2
+	l.c.combat_items["tal_bind"] = 2
+	for k in ["sutra_blood", "canon_graft"]:
+		l.c.flags[k] = true
+	l.c.flags["captives"] = [{"kind": "mortal", "name": "a mortal captive", "realm": 0, "layer": 0}]
+	return l
+
+func _hub_screens() -> void:
 	_life("xuanji", "")
 	var h: Control = await _scene("res://scenes/residence.tscn")
 	await _shot("hub", h)
@@ -118,16 +199,44 @@ func _initialize() -> void:
 	await _shot("store", h)
 	h._open_journal()
 	await _shot("journal", h)
+	h._open_seclusion()
+	await _shot("seclusion", h)
+	h._start_lapse(360.0)
+	await _shot("lapse", h)
+	h.lapse_on = false
+	h._open_training()
+	await _shot("training", h)
+	h._open_forging()
+	await _shot("forging", h)
+	h._open_rest()
+	await _shot("rest", h)
+	h._open_breakthrough()
+	await _shot("breakthrough", h)
+	h._message("Return from battle", ["Victory!  Battle insight: +120 cultivation base  (fatigued: rest between fights)", "Spirit stones +85 (beast cores sold)", "Materials: Spirit Wolf Pelt ×2, Iron Tusk ×1 (sell at the market, or keep for crafting)"])
+	await _shot("message", h)
 	h._close_dialog()
-	for t in CharacterPanel.TABS:
-		h._open_character(t)
-		await _shot("char_" + String(t).to_lower(), h)
-	h.char_panel.visible = false
-	h._play_event("xuanji_garden")
-	await _shot("event", h)
 	await _drop(h)
 
-	# ---- a Wanderer in Wanbao City: the market, the Bounty Hall and the map
+	# the most crowded hub: cursed, injured, a full bar, every talent
+	_rich("qingxu", "")
+	h = await _scene("res://scenes/residence.tscn")
+	await _shot("hub_full", h)
+	h._open_breakthrough()
+	await _shot("breakthrough_full", h)
+	h._confirm_shatter()
+	await _shot("shatter", h)
+	h._open_altar()
+	await _shot("altar", h)
+	Life.current.world["spoils"] = [{"name": "Examining Senior Brother", "realm": 1, "layer": 9, "realm_name": "Qi Condensation, Layer 9",
+		"npc": {"root": {"elements": {"fire": 60, "wood": 40}, "fused": []}, "physique": {"id": "war_body"}, "bone": {"id": "jade_marrow"}, "eye": {}, "ds": 15.0}}]
+	h._open_spoils()
+	await _shot("spoils", h)
+	Life.current.world.erase("spoils")
+	h._death_screen()
+	await _shot("death", h)
+	await _drop(h)
+
+	# a Wanderer in Wanbao City: the market, the Bounty Hall, rooms and the tavern
 	_life("wanderer", "wanbao_city")
 	h = await _scene("res://scenes/residence.tscn")
 	await _shot("hub_wanbao", h)
@@ -135,33 +244,113 @@ func _initialize() -> void:
 	await _shot("market", h)
 	h._open_bounties()
 	await _shot("bounties", h)
+	h._open_rooms()
+	await _shot("rooms", h)
+	h._open_tavern()
+	await _shot("tavern", h)
+	h._open_store("peddler")
+	await _shot("peddler", h)
 	await _drop(h)
-	h = await _scene("res://scenes/world_map.tscn")
+
+	for loc in [["iron_tusk_hills", "hills"], ["hunters_camp", "camp"]]:
+		_life("wanderer", loc[0])
+		h = await _scene("res://scenes/residence.tscn")
+		await _shot("hub_" + loc[1], h)
+		if loc[1] == "hills":
+			h._open_ground("hills")
+			await _shot("ground", h)
+		else:
+			h._open_store("camp")
+			await _shot("market_camp", h)
+		await _drop(h)
+
+func _char_screens() -> void:
+	_rich("xuanji", "")
+	var h: Control = await _scene("res://scenes/residence.tscn")
+	for t in CharacterPanel.TABS:
+		h._open_character(t)
+		await _shot("char_" + String(t).to_lower(), h)
+	await _drop(h)
+
+func _event_screens() -> void:
+	for ev in [["xuanji", "xuanji_garden"], ["xuanji", "elder_test"], ["qingxu", "qingxu_credit"], ["qingxu", "outer_exam"], ["wanderer", "exam_xuanji"]]:
+		_life(ev[0], "")
+		var h: Control = await _scene("res://scenes/residence.tscn")
+		h._play_event(ev[1])
+		await _shot("event_" + ev[1], h, 8)
+		await _drop(h)
+
+func _map_screens() -> void:
+	_life("wanderer", "wanbao_city")
+	var h: Control = await _scene("res://scenes/world_map.tscn")
 	await _shot("map", h)
 	var legend: Rect2 = h.layer.legend_rect()
 	for pair in h.layer.name_rects():
 		if legend.intersects(pair[1]):
 			_finding("map", "under the legend", String(pair[0]))
+	for id in ["iron_tusk_hills", "qingxu_sect", "xuesha_sect"]:
+		h._show_place(id)
+		await _shot("map_" + id, h)
+	h._hawk_choice("none")
+	await _shot("map_ambush", h)
 	await _drop(h)
 
-	# ---- creation pages and combat
-	h = await _scene("res://scenes/create.tscn")
-	for i in h.STEPS.size():
-		h._go(i)
-		if h.page != i:
-			_finding("create", "page did not open", str(i + 1))
-		await _shot("create_%d" % (i + 1), h)
+func _create_screens() -> void:
+	var h: Control = await _scene("res://scenes/create.tscn")
+	for mode in ["fate", "choice"]:
+		h.root_mode = mode
+		if mode == "choice":
+			h.chosen = {"metal": true, "water": true}
+			h.choice_talent = {"physique": "war_body", "bone": "jade_marrow", "eye": ""}
+			h.placement = {"body": 2, "fortune": 2}
+		for i in h.STEPS.size():
+			if mode == "choice" and i < 2:
+				continue
+			h._go(i)
+			h._refresh()
+			if h.page != i:
+				_finding("create", "page did not open", str(i + 1))
+			# let the testing stone and the tablets finish; nothing is drawn meanwhile (run with --fixed-fps 20)
+			sub.render_target_update_mode = SubViewport.UPDATE_DISABLED
+			for f in (400 if i in [2, 3] else 1):
+				await process_frame
+			sub.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+			await _shot("create_%s%d" % ["" if mode == "fate" else "choice_", i + 1], h)
 	await _drop(h)
-	root.set_meta("combat_opts", _life("xuanji", "").fight_opts("spar"))   # the longest name on the combat HUD
+
+func _combat_screens() -> void:
+	var l := _rich("xuanji", "")   # the longest name on the combat HUD
+	l.c.injury_days = 0.0
+	root.set_meta("combat_opts", l.fight_opts("hunt:baishou"))
 	var fight: Node = load("res://scenes/combat.tscn").instantiate()   # its root is a plain Node
 	sub.add_child(fight)
 	for i in 8:
 		await process_frame
 	fight.world.set_physics_process(false)
+	for ln in ["Silvermane Wolf defeated.", "Obtained: Spirit Wolf Pelt (material, 2)", "+12 spirit stones (total 40)"]:
+		fight.hud.push_log(ln, Color(1, 0.85, 0.6))
 	await _shot("combat", fight)
+	fight.pause_menu.open()
+	await _shot("pause", fight)
+	fight.pause_menu.close()
+	paused = false
+	fight.loadout_panel.open(fight.world)
+	await _shot("loadout", fight)
+	fight.loadout_panel.close()
+	paused = false
+	fight.ai_panel.open(fight.world)
+	await _shot("ai", fight)
+	fight.ai_panel.close()
+	paused = false
+	fight.world._finish("victory")
+	await _shot("result", fight)
 	await _drop(fight)
-
-	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/shot_screens.json"))
-	print("INFO %s: %d screens, %d findings" % [tag, shots, bad])
-	print("RESULT: ", "OK" if bad == 0 else "%d FAILED" % bad)
-	quit(1 if bad > 0 else 0)
+	# a human foe: the target frame and divine-sense lines, with companions
+	root.set_meta("combat_opts", {"mode": "duel_rival", "element": "fire", "form": "sword", "companions": 2, "situational": "none", "realm": "fe"})
+	fight = load("res://scenes/combat.tscn").instantiate()
+	sub.add_child(fight)
+	for i in 30:
+		await process_frame
+	fight.world.set_physics_process(false)
+	await _shot("combat_duel", fight)
+	await _drop(fight)

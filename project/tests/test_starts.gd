@@ -214,10 +214,10 @@ func _initialize() -> void:
 	var cr: Control = load("res://scenes/create.tscn").instantiate()
 	root.add_child(cr)
 	await process_frame
-	check(cr.start_btns.size() == 4 and cr.start_btns.has("wanderer") and cr.start == "qingxu", "creation offers the 4 start cards (Qingxu servant by default)")
+	check(cr.home_map.btns.size() == 6 and cr.start == "qinghe_city", "creation offers six homes on the map (Qinghe City by default)")
 	var root_before := str(cr.root)
-	cr.start_btns.xuesha.pressed.emit()
-	check(cr.start == "xuesha" and cr.start_btns.xuesha.button_pressed and not cr.start_btns.qingxu.button_pressed and str(cr.root) == root_before, "pressing a start card selects that start without rerolling the character")
+	cr.home_map.btns.puppet_village.pressed.emit()
+	check(cr.start == "puppet_village" and cr.home_map.btns.puppet_village.button_pressed and not cr.home_map.btns.qinghe_city.button_pressed and str(cr.root) == root_before, "picking a home selects it without rerolling the character")
 	var purity_want := {1: 90, 2: 75, 3: 60, 4: 45, 5: 35}
 	var choice_ok := true
 	cr.root_mode = "choice"

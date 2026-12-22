@@ -96,6 +96,7 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 	mode = p_mode
 	headless = opts.get("headless", false)
 	rng.seed = int(opts.get("seed", 1))
+	_common_rng.seed = rng.seed + 7919
 	life_opts = opts
 	enemy_scale = float(opts.get("enemy_scale", 1.0))
 	props_layer = Node2D.new()
@@ -690,6 +691,8 @@ var look_id := ""   # M1b encounters: the region's look without a hunting ground
 
 ## M1b event fights. Each lists its enemies (or "home": two beasts from your home ground) and, for beasts,
 ## the hunting ground whose level they keep. Human foes scale to you (Life.fight_opts), never below the region.
+## M1b.3: "spar" marks a friendly fight (an examination, a test, a challenge between disciples). Nobody dies, nothing
+## is taken from the loser, and there are no spoils (Life.is_spar).
 const BEAST_ELEMENT := {"wolf": "wood", "boar": "earth", "ape": "earth", "serpent": "poison", "hawk": "lightning"}
 const ENCOUNTERS := {
 	"rogue_toll": {"name": "Ambush · a rogue cultivator", "enemies": [["rogue", 1]]},
@@ -700,7 +703,7 @@ const ENCOUNTERS := {
 	"tide": {"name": "Beast Tide · the defence of Willow Ferry", "ground": "baishou", "enemies": [["wolf", 4], ["boar", 2], ["hawk", 1], ["wolf_alpha", 1]]},
 	"curious_beast": {"name": "A beast at your seclusion", "enemies": "home"},
 	"puppets": {"name": "Puppet Village · the master's puppets", "enemies": [["rogue", 2]]},
-	"elder_test": {"name": "Xuanji Sect · the elder's test", "enemies": [["caster", 1]]},
+	"elder_test": {"spar": true, "name": "Xuanji Sect · the elder's test", "enemies": [["caster", 1]]},
 	# M1b.3 D: outer → inner, the same gate at every sect
 	"inner_gate": {"spar": true, "name": "The inner gate · an inner disciple", "enemies": [["rogue", 1]], "names": {"rogue": "Inner Disciple"}},
 	"hunters": {"name": "Bounty hunters on the road", "enemies": [["hunter", 3]]},
@@ -715,12 +718,12 @@ const ENCOUNTERS := {
 	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultivators", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
 	# M1b.2c 2.8: sect-life and city events
-	"senior_bully": {"name": "A senior brother's pride", "enemies": [["rogue", 1]], "names": {"rogue": "Senior Brother Zhao"}},
+	"senior_bully": {"spar": true, "name": "A senior brother's pride", "enemies": [["rogue", 1]], "names": {"rogue": "Senior Brother Zhao"}},
 	"garden_beast": {"name": "The Beast Garden's runaway", "enemies": [["ape", 1]], "names": {"ape": "Escaped Garden Ape"}},
 	"grave_shade": {"name": "The shade at the grave", "enemies": [["caster", 1]], "names": {"caster": "Restless Shade of Old Gu"}},
 	# M1b.2c 2.6: sect entrance examinations
-	"exam_spar": {"name": "Entrance examination · sparring", "enemies": [["rogue", 1]], "names": {"rogue": "Qingxu Outer Disciple"}},
-	"exam_blood_pit": {"name": "Entrance examination · the Blood Pit", "ground": "baishou", "enemies": [["wolf", 3], ["boar", 1]]},
+	"exam_spar": {"spar": true, "name": "Entrance examination · sparring", "enemies": [["rogue", 1]], "names": {"rogue": "Qingxu Outer Disciple"}},
+	"exam_blood_pit": {"spar": true, "name": "Entrance examination · the Blood Pit", "ground": "baishou", "enemies": [["wolf", 3], ["boar", 1]]},
 	# M1b.2c 2.5: the Xuesha raids
 	"raid_raiders": {"name": "Xuesha raiders", "enemies": [["rogue", 2], ["caster", 1]], "names": {"rogue": "Xuesha Raider", "caster": "Blood-Robed Adept"}},
 	"raid_road": {"name": "Ambush · Xuesha slavers on the road", "enemies": [["rogue", 2], ["hunter", 1]], "names": {"rogue": "Xuesha Raider", "hunter": "Slaver with a Net"}},
@@ -733,7 +736,7 @@ const ENCOUNTERS := {
 	# M1b.2c 2.3: Mission Hall fights
 	"escort_raiders": {"name": "Escort · raiders on the last stretch", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Caravan Raider", "caster": "Raider Adept"}},
-	"outer_exam": {"name": "Outer-disciple examination", "enemies": [["rogue", 1]],
+	"outer_exam": {"spar": true, "name": "Outer-disciple examination", "enemies": [["rogue", 1]],
 		"names": {"rogue": "Examining Senior Brother"}},
 	"realm_altar_keeper": {"name": "Blood Altar · the altar keeper", "enemies": [["digger", 1], ["caster", 1]],
 		"names": {"digger": "Altar Keeper", "caster": "Blood Altar Adept"}},
@@ -2045,13 +2048,16 @@ func on_death(a: Actor) -> void:
 		return
 	var type: String = a.get_meta("type", "")
 	kills_by_type[type] = int(kills_by_type.get(type, 0)) + 1
-	if a.has_meta("npc"):   # M1b.2b: a defeated cultivator for the Spoils panel
+	var spar := bool((ENCOUNTERS.get(String(life_opts.get("encounter", "")), {}) as Dictionary).get("spar", false))
+	if a.has_meta("npc") and not spar:   # M1b.2b: a defeated cultivator for the Spoils panel
 		var rl: Array = a.get_meta("rl", [1, 10])
 		defeated.append({"type": type, "name": a.fname, "realm": int(rl[0]), "layer": int(rl[1]), "realm_name": a.realm_name, "npc": a.get_meta("npc")})
 	if type != "cub":
-		message.emit("%s defeated." % a.fname, Color(1, 0.85, 0.6))
+		message.emit(("%s yields." if spar and a.kind == "human" else "%s defeated.") % a.fname, Color(1, 0.85, 0.6))
 	var at := a.position
-	if a.has_meta("inventory"):
+	if spar:
+		pass   # nothing is taken in a friendly fight
+	elif a.has_meta("inventory"):
 		# a cultivator drops exactly what they carried: their own manual, pouch, pills, talismans, herbs
 		var inv: Dictionary = a.get_meta("inventory")
 		if inv.has("manual"):
@@ -2081,6 +2087,13 @@ func on_death(a: Actor) -> void:
 			var mname: String = bd.mat[0]
 			for k in int(bd.mat[2]):
 				_drop(at, {"kind": "material", "icon": MAT_ICON.get(mname, "beast_core"), "grade": "earth" if a.kind == "boss" else "spirit", "name": mname, "count": 1})
+		# M1b.3: every beast also leaves common hide and bone (body forging, stages 1–3); its own dice, so the
+		# fight's rolls stay as they were
+		if type != "cub":
+			for mname in COMMON_MATS:
+				for k in (4 if a.kind == "boss" else 1):
+					if a.kind == "boss" or _common_rng.randf() < COMMON_CHANCE:
+						_drop(at, {"kind": "material", "icon": MAT_ICON[mname], "grade": "mortal", "name": mname, "count": 1}, _common_rng)
 	if a == boss:
 		bullets.clear_team(1)
 		emitters.clear()
@@ -2104,7 +2117,11 @@ const BEAST_DROPS := {
 	"serpent_queen": {"stones": 360, "core": 1.0, "mat": ["Venom Sac", 1.0, 4]},
 	"hawk_lord": {"stones": 450, "core": 1.0, "mat": ["Thunder Feather", 1.0, 4]},
 }
-const MAT_ICON := {"Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide", "Venom Sac": "mat_venom", "Thunder Feather": "mat_feather"}
+## Common materials from any beast (also sold in every market: WorldMap / Life.material_price).
+const COMMON_MATS := ["Coarse Beast Hide", "Beast Bone"]
+const COMMON_CHANCE := 0.5
+var _common_rng := RandomNumberGenerator.new()
+const MAT_ICON := {"Coarse Beast Hide": "mat_pelt", "Beast Bone": "mat_tusk", "Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide", "Venom Sac": "mat_venom", "Thunder Feather": "mat_feather"}
 
 ## Hunting grounds (M1a.1): realm band, population mix, beast king. Beasts keep the ground's level (open world).
 const GROUNDS := {
@@ -2127,8 +2144,10 @@ const GROUNDS := {
 var ground_band := [1, 5]
 var hazards: Array = []   # poison puddles: {pos, r, t, life, dps, team, owner, delay, delay0, tick, kind}
 
-func _drop(at: Vector2, l: Dictionary) -> void:
-	var pos := at + Vector2(rng.randf_range(-45, 45), rng.randf_range(-25, 25))
+func _drop(at: Vector2, l: Dictionary, dice: RandomNumberGenerator = null) -> void:
+	if dice == null:
+		dice = rng
+	var pos := at + Vector2(dice.randf_range(-45, 45), dice.randf_range(-25, 25))
 	# never leave loot on top of a rock or under a tree: slide it out past the prop's base
 	for k in 3:
 		var idx := prop_at(pos, 60.0)

@@ -778,6 +778,21 @@ func sell_material(name: String, n := -1, store := "market") -> int:
 	c.spirit_stones += got
 	return got
 
+## M1b.3: common hide and bone are cheap and sold in every market (-1 elsewhere).
+func material_price(name: String, store: String) -> int:
+	if not WorldMap.MARKETS.has(store) or not CombatWorld.COMMON_MATS.has(name):
+		return -1
+	return maxi(1, int(round(Cultivation.COMMON_MAT_PRICE * float(WorldMap.MARKETS[store].get("buy", 1.0)) * charm_mult(false))))
+
+func buy_material(name: String, store: String) -> bool:
+	var cost := material_price(name, store)
+	if cost <= 0 or c.spirit_stones < cost:
+		return false
+	c.spirit_stones -= cost
+	c.materials[name] = int(c.materials.get(name, 0)) + 1
+	autosave()
+	return true
+
 func buy(id: String, store := "market") -> bool:
 	if store == "sect" and not has_sect_store():
 		return false
@@ -1150,6 +1165,14 @@ func heart_demon_mult() -> float:
 	m *= 1.0 + 0.003 * maxf(0.0, -c.karma)   # M1b.2b: your victims' faces in the heart demon
 	return m
 
+## M1b.3: a friendly fight ("spar"): an examination, a test, a challenge. No spoils, no body, no one is killed.
+static func is_spar(fight_id: String) -> bool:
+	if fight_id == "spar":
+		return true
+	if not fight_id.begins_with("event:"):
+		return false
+	return bool((CombatWorld.ENCOUNTERS.get(fight_id.trim_prefix("event:"), {}) as Dictionary).get("spar", false))
+
 ## Apply a fight's outcome. Returns lines for the result panel.
 func apply_fight(r: Dictionary) -> Array:
 	var lines := []
@@ -1158,7 +1181,8 @@ func apply_fight(r: Dictionary) -> Array:
 		return apply_tribulation(r)
 	var result: String = r.get("result", "retreat")
 	var won := result == "victory"
-	if won and not (r.get("defeated", []) as Array).is_empty():
+	var spar := is_spar(id)
+	if won and not spar and not (r.get("defeated", []) as Array).is_empty():
 		world["spoils"] = r.defeated   # M1b.2b: the Spoils panel opens next
 	if r.get("nirvana_used", false):
 		c.flags["nirvana_used"] = true
@@ -1186,6 +1210,10 @@ func apply_fight(r: Dictionary) -> Array:
 	if war and sp[0] == "king":
 		base *= 1.5
 	c.base = minf(c.base + base, c.needed() * 1.5)
+	if spar:   # nothing is taken in a friendly fight
+		r = r.duplicate()
+		for k2 in ["spirit_stones", "cores", "gear", "materials"]:
+			r.erase(k2)
 	var cores := int(r.get("cores", 0))
 	if World.tide_active(self) and sp[1] in ["baishou", "hills"] and sp[0] in ["hunt", "king"]:
 		cores *= 2   # the beast tide: double cores on the Qinghe border
