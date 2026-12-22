@@ -110,7 +110,7 @@ Style C portraits, the clean fighters (`art/rigs_c`) and the polished motions go
 
 **Risks:** B removes a field that 38 events and the balance bot use; the bot must learn homes and examinations before D's numbers mean anything. C and D together need about 15 new events.
 
-## 9. The main story without origins (proposal, needs your OK)
+## 9. The main story without origins ✅ approved 2026-12-22
 `DESIGN/04` and `05` give each origin its own secret. Without origins:
 - **One secret for every hero:** you are the reincarnated formation master of the Jiuchong Sect, whose seed you carry. Old Liu can recognise you whichever home you choose.
 - **The sect you join decides who hunts you:**
@@ -119,3 +119,40 @@ Style C portraits, the clean fighters (`art/rigs_c`) and the polished motions go
   - **Xuesha:** Sect Master Ku Rong turns promising disciples into puppets with a false core. He wants to make you the next one, instead of having already done it.
   - **No sect:** the hunters of the Heaven-Chosen rival and the Envoy's eyes find you first.
 - The three origin prologues become one short prologue per home.
+
+## 10. Build rules for B and C
+Scenes: `ink/events/exams.ink`, `ink/events/recruit.ink`. Ink names below are fixed.
+
+**B. Homes**
+- `Cultivation.HOMES`: `qinghe_city` 40 stones, `willow_ferry` 30, `hunters_camp` 30, `cloudmist_town` 60, `puppet_village` 40, `wanbao_city` 80. Each: name, location, blurb, danger (Low / Medium / High), nearest sect. New lives: `c.start` = the home id, sect "", rank "none", QC 1st Layer, a room (`START_CAVE_QI`) at the home.
+- `STARTS` stays only so old saves load and read correctly. New lives never use it. Qinghe Outskirts shows on the map only to a cultivator who owns the hut there.
+- Creation page 2 is **"2 Home"**: the painted map with six markers, and a panel for the chosen home (Qi, beasts within 3 days, nearest sect and days, danger, stones). Keyboard and mouse both work. Qinghe City is the default.
+- `World`: sect members only get sect events; check every condition that assumed a sect from day one.
+
+**C. Recruiter and letter**
+- Between day 20 and 50 (rolled at creation), the first quiet moment at home opens `recruit_<sect>` for the nearest sect, `recruit_wanbao` in Wanbao. If the player is away, it waits for the return, up to day 90. Never once in a sect.
+- `recommend(loc)` → stores a **Recommendation Letter 荐帖** valid 60 days: that sect's gate examines you on any day. It uses the year's attempt as usual. The hub shows the days left and the travel days.
+- The yearly dates stay. Age limit 20.
+
+**C. Showing the root**
+- True root tier = number of elements; a mutated single root counts as 1.
+- `hide_chance(tier)` → whole percent: `45 + 2 × (Qi Control + Divine Sense − 30) − 10 × (steps hidden − 1) + 35 with a Root-Veiling Talisman`, Xuanji −10, Qingxu +5; limits 5 to 95.
+- `show_root(tier)` → "true", "hidden" or "caught". Uses up the talisman when hiding. "caught" leaves the true root on record until `exam_silence()`.
+- `exam_silence()` → the chosen lower root goes on record and flag `elder_knows_root` is set.
+- **Root-Veiling Talisman 敛根符**: Puppet Village and Wanbao, 90 stones.
+- Saved on the cultivator: `shown_root` (0 = nothing hidden). Everything in the sect that looks at the root uses the shown one; cultivation uses the true one.
+
+**C. The result**
+- `exam_result(score)`: 0 lost, 1 passed, 2 strong. Base rank by shown root: 1 inner, 2–3 outer, 4–5 servant. Strong +1, never above inner. Lost: 1 → outer, 2 → servant, others "" (sent home).
+- Gifts by shown root as in §4, given once. The text names rank, gift and room, and mentions a raised rank.
+- This replaces the old "QC 5 = outer disciple" rule at entry. The servant's own promotion at the Mission Hall stays.
+- Variable `hp` = health left after the last fight.
+
+**C. Later**
+- Mission Hall, while a root is hidden: button "Show your true root" → `root_reveal`.
+- Every major breakthrough while hidden: 25% → `root_discovered`.
+- `root_unveil("self")`: rank rises to what the true root gives (never falls), plus the difference in gifts. `"found"`: the rank, no gift. Both clear `shown_root`.
+- `guest_elder`: Foundation Establishment or higher, no sect, at a sect's gate. `guest_join()` → rank "guest" (客卿): Treasure Pavilion, Mission Hall, a room, no examination.
+- Joining after 20 in Qi Condensation comes with part D (outsider tasks).
+
+**Bot and tests:** the balance bot starts in homes, uses the letter, shows its true root in half the lives and hides in the other half. Core pace must stay 20–30 minutes.

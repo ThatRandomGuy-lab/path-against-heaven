@@ -112,21 +112,21 @@ Elder Hong of the Xuesha Sect keeps a basin of black iron outside his hall, and 
 
 === wanderer_grave ===
 # id: wanderer_grave
-# title: The Grave Behind the Hut
+# title: The Grave Above the Ferry
 # trigger: enter
-# location: qinghe_outskirts
-# cond: start == "wanderer"
+# location: willow_ferry
+# cond: sect == ""
 # once
 # weight: 30
 # cg: ev_old_grave
 # kind: fortune
-Three days of rain have washed half the hill behind your hut into the ditch, and with it the top of a grave nobody remembered. A tilted stone, a few characters still legible: Gu, rogue cultivator, who asked nothing of heaven.
+Three days of rain have washed half the hill above Willow Ferry into the ditch, and with it the top of a grave nobody remembered. A tilted stone, a few characters still legible: Gu, rogue cultivator, who asked nothing of heaven.
 Under the stone the earth has fallen in, and something wrapped in oiled silk shows through the mud.
 + [§fate:an old man's thanks, in a dream§Rebury him properly, silk and all]
     You dig a new grave higher up the hill, out of the rain's way, and lay the bundle on his chest. That night you dream of an old man in a straw hat who shows you, very patiently, how he used to hold his hands.
     ~ manual("spirit")
     ~ dao(0.04)
-    ~ log("Reburied Old Gu, a rogue cultivator, behind your hut. He taught you an art in a dream.")
+    ~ log("Reburied Old Gu, a rogue cultivator, above Willow Ferry. He taught you an art in a dream.")
     -> END
 + {talent("ethereal")} [Ask him what he wants (Ethereal Soul Body)]
     His shade is sitting on his own stone, watching the rain. "To be left alone," he says, "and for somebody to use what I learned." He tells you where to dig, and what to read first.

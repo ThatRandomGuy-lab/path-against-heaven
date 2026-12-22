@@ -38,7 +38,13 @@ EXTERNAL bounty_result(won)
 EXTERNAL raid_defend(won)
 EXTERNAL raid_lead(won)
 EXTERNAL buy_captive()
-EXTERNAL exam_join()
+EXTERNAL hide_chance(tier)
+EXTERNAL show_root(tier)
+EXTERNAL exam_silence()
+EXTERNAL exam_result(score)
+EXTERNAL recommend(loc)
+EXTERNAL root_unveil(how)
+EXTERNAL guest_join()
 EXTERNAL intimidate(kind)
 EXTERNAL cp(n)
 EXTERNAL captives()
@@ -67,6 +73,10 @@ VAR spring = false
 VAR raid = false
 VAR dark = false
 VAR xuesha = false
-VAR root_tier = 1
+VAR root_tier = 1      // the true root: 1 single or mutated .. 5 elements
+VAR shown = 1          // M1b.3: the root the sect believes you have
+VAR hid = ""           // what show_root answered: "true", "hidden" or "caught"
+VAR hp = 1.0           // health left after the last fight, 0..1
+VAR veil = false       // you carry a Root-Veiling Talisman
 
 -> END
