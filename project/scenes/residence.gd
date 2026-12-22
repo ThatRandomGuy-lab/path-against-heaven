@@ -356,6 +356,9 @@ func _build_actions() -> void:
 	if not People.here(life).is_empty():   # M1b.3 E: the people of the sect
 		var calls := People.callers(life)
 		here.append(["人", "People%s" % ("  (%d wish to speak)" % calls if calls > 1 else ("  (1 wishes to speak)" if calls == 1 else "")), func(): people_panel.open(life)])
+	var around := Souls.here(life)   # DESIGN/34: the cultivators who are here today
+	if not around.is_empty():
+		here.append(["修", "Cultivators here  (%d)" % around.size(), _open_souls])
 	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
 		here.append(["任", "Mission Hall · %d contribution" % c.contribution, func(): _open_missions()])
 	elif MissionHall.gate_sect(life) != "":   # M1b.3 D: past 20 without a sect, tasks for pay at its gate
@@ -748,6 +751,14 @@ func _lapse_end(why: String, beast := false) -> void:
 		if ch is Button:
 			ch.queue_free()
 	lapse_events.append_text("\n%s\n%s secluded · +%d cultivation base · aged %.1f → %.1f\n" % [why, _dur_text(lapse_total), roundi(lapse_gain), lapse_start_age, c.age_years()])
+	var since := c.day - lapse_total
+	var told := Souls.recap(life, since)
+	if lapse_total >= 60.0 and not told.is_empty():
+		lapse_events.append_text("\n[color=#6b2a18]While you were away[/color]\n")
+		for n in told.slice(0, 5):
+			lapse_events.append_text("· %s\n" % n[2])
+		if told.size() > 5 and not beast:
+			_btn("Everything that happened (%d)" % told.size(), func(): _open_recap(since))
 	if beast:
 		var ev := Director.pick(life, "seclusion")
 		if ev != "":
@@ -1402,6 +1413,83 @@ func _open_folk() -> void:
 		if id != "":
 			_text(Town.view(c.location, id).name, 26, Color(0.4, 0.12, 0.07))
 		_folk_grid(Town.folk(life, c.location).filter(func(p): return not marks.has(p.role) and Town.district_of(c.location, Town.place_of(life, p)) == id), true)
+	if not Souls.here(life).is_empty():
+		_btn("Cultivators in town today (%d)" % Souls.here(life).size(), _open_souls)
+	_btn("Close", _close_dialog)
+
+# --- DESIGN/34: the cultivators of the world
+func _open_souls() -> void:
+	at_place = ""
+	_open_dialog("Cultivators at %s today" % life.here().get("name", ""))
+	var g := _grid()
+	for p in Souls.here(life):
+		_soul_row(p, g, "%s, %d\n%s" % [p.name if float(p.met) >= 0.0 else "A stranger", floori(Souls.age(p, c.day)), Cultivation.realm_label(int(p.realm), int(p.layer))])
+	_btn("Close", _close_dialog)
+
+func _soul_row(p: Dictionary, parent: Control, text: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	parent.add_child(row)
+	var pic := PersonPortrait.new()
+	pic.cover = true
+	pic.show_layers(Souls.layers(life, p), true)
+	pic.feel(SoulsText.face(life, p), true)
+	row.add_child(PersonPortrait.framed(pic, Vector2(82, 100)))
+	var b := _btn(text, func(): _open_soul(p), row)
+	b.name = "soul_" + String(p.id)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
+func _open_soul(p: Dictionary) -> void:
+	var said := Souls.meet(life, p)
+	_open_dialog(p.name)
+	for ch in side_box.get_children():
+		side_box.remove_child(ch)
+		ch.queue_free()
+	side.visible = true
+	var pic := PersonPortrait.new()
+	pic.custom_minimum_size = Vector2(SIDE_W - 14, 400)
+	pic.show_layers(Souls.layers(life, p))
+	pic.feel_all([SoulsText.face(life, p)] + said.map(func(t): return Mood.of_words(String(t), SoulsText.face(life, p))) + [SoulsText.face(life, p)])
+	side_box.add_child(pic)
+	for row in [[p.name, 28, Color(0.15, 0.1, 0.08)], [Souls.title(p), 18, Color(0.3, 0.24, 0.18)], ["%s · age %d" % [Cultivation.realm_label(int(p.realm), int(p.layer)), floori(Souls.age(p, c.day))], 18, Color(0.3, 0.24, 0.18)],
+			["Nature: %s" % String(People.WORD[Souls.leaning(p)]).to_lower(), 18, Color(0.24, 0.13, 0.38)]]:
+		var lb := Ui.label(row[0], row[1], row[2])
+		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lb.custom_minimum_size = Vector2(SIDE_W - 14, 0)
+		side_box.add_child(lb)
+	for t in said:
+		_text(String(t), 24)
+	var story := SoulsText.life(p, c.day)
+	if not story.is_empty():
+		_text("What people tell about %s" % p.name, 24, Color(0.4, 0.12, 0.07))
+		for t in story.slice(-7):
+			_text(String(t), 20)
+	life.autosave()
+	_btn("Back", _open_souls)
+
+## What the world did while you sat behind a closed door: the five weightiest things, the rest on request.
+func _open_recap(since: float) -> void:
+	at_place = ""
+	_open_dialog("What happened in the world")
+	for n in Souls.recap(life, since, 5.0).slice(0, 40):
+		_text("%s: %s" % [Life.date_text(float(n[0])).get_slice(", day", 0), n[2]], 20)
+	_btn("Close", _close_dialog)
+
+## F9: everybody, with goal and reason (for testing, and nice to read).
+func _open_world_page() -> void:
+	at_place = ""
+	_open_dialog("Everybody in the world")
+	var all := Souls.living(life)
+	all.sort_custom(func(a, b): return Souls.power(a) > Souls.power(b))
+	var count := {}
+	for p in all:
+		count[int(p.realm)] = int(count.get(int(p.realm), 0)) + 1
+	_text("%d cultivators live (%s). Deaths since your story began: %d." % [all.size(), ", ".join(count.keys().map(func(k): return "%s %d" % [Cultivation.REALMS[k], count[k]])), int(Souls.state(life).dead)], 22, Color(0.4, 0.12, 0.07))
+	for p in all:
+		_text("%s, %d · %s · %s · at %s · %s %s" % [p.name, floori(Souls.age(p, c.day)), Cultivation.realm_label(int(p.realm), int(p.layer)), Souls.title(p), WorldMap.loc(p.loc).get("name", ""),
+			SoulsText.GOAL_TEXT[p.goal.id], ("(%s)" % p.goal.why) if p.goal.why != "" else ""], 17)
 	_btn("Close", _close_dialog)
 
 func _open_talk(p: Dictionary) -> void:
@@ -1726,6 +1814,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode <= KEY_9 and town.visible and not town.wild and not dialog.visible \
 			and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not events.visible and not settings.visible and not age_page.visible:
 		town.step(e.keycode - KEY_1)   # the districts of a city
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_F9 and not dialog.visible and not events.visible and not char_panel.visible:
+		_open_world_page()
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
 		_open_character()
 		get_viewport().set_input_as_handled()

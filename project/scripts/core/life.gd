@@ -120,6 +120,7 @@ func pass_time(days: float, passive := true, rate := -1.0) -> bool:
 		c.base = minf(c.base + g, c.needed() * 1.5)
 		last_passive += g
 	c.day += days
+	world.erase("shut")   # you have been outside: the heart wakes up
 	c.injury_days = maxf(0.0, c.injury_days - days * Story.heal_rate(self))
 	_world_time(days)
 	return _check_old_age()
@@ -138,6 +139,10 @@ func cave_here() -> Dictionary:
 	if c.day < float(cv.get("ruined_until", -1.0)):   # M1b.2c 2.5: burned in a Xuesha raid, being rebuilt
 		return {}
 	return cv
+
+## DESIGN/34 §5: after three years in a row behind a closed door the heart grows dull, down to 60%.
+func dull() -> float:
+	return clampf(1.0 - 0.1 * (float(world.get("shut", 0.0)) / Cultivation.DAYS_PER_YEAR - 3.0), 0.6, 1.0)
 
 func density_here() -> float:
 	return _density_here() * (Story.world_qi(self) if c != null else 1.0)
@@ -299,6 +304,7 @@ func _world_month() -> void:
 	Demonic.month(self)
 	People.month(self)   # M1b.3 E
 	Story.month(self)   # DESIGN/32
+	Souls.month(self)   # DESIGN/34: everybody else lives on
 
 # ---------------------------------------------------------------- M1b.2b: root and talent functions (DESIGN/14 §4)
 ## Seclusion speed from the place's element: in your root ×(1 + 0.3 × purity), overcoming your main element ×0.85.
@@ -678,13 +684,14 @@ func seclude_step(days: float) -> Dictionary:
 		if knock > c.day:
 			step = minf(step, knock - c.day)
 		# gain for this slice (injury may end inside it; close enough at month resolution)
-		var g := Cultivation.gain_per_day(c, density, place_mult()) * step * (1.25 if c.tmod("qi_vortex") > 0.0 else 1.0)   # Immortal Physique: qi vortex
+		var g := Cultivation.gain_per_day(c, density, place_mult()) * dull() * step * (1.25 if c.tmod("qi_vortex") > 0.0 else 1.0)   # Immortal Physique: qi vortex
 		var cap := c.needed() * 1.5
 		c.base = minf(c.base + g, cap)
 		out.gained += g
 		c.day += step
 		c.injury_days = maxf(0.0, c.injury_days - step * Story.heal_rate(self))
 		c.stats.seclusion_days += step
+		world["shut"] = float(world.get("shut", 0.0)) + step
 		_world_time(step)
 		out.days += step
 		left -= step

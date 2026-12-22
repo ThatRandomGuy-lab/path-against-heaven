@@ -342,6 +342,80 @@ def puppet():
     save(im, "obj_puppet")
 
 
+def table():
+    im, d = new((255, 255, 255))
+    w = (110, 62, 42)
+    d.polygon([(170, 380), (1046, 380), (1130, 470), (86, 470)], fill=shade(w, 1.25), outline=LINE, width=7)
+    d.rectangle([86, 470, 1130, 510], fill=w, outline=LINE, width=7)
+    d.rectangle([140, 510, 1076, 560], fill=shade(w, 0.8), outline=LINE, width=6)
+    for x in (120, 1040):
+        d.polygon([(x, 510), (x + 56, 510), (x + 50, 740), (x + 6, 740)], fill=w, outline=LINE, width=7)
+    save(im, "obj_table_low")
+
+
+def cell():
+    """A small window with iron bars in a stone frame, and a chain beside it."""
+    im, d = new((255, 255, 255), (832, 1216))
+    d.rectangle([150, 160, 680, 830], fill=(108, 112, 126), outline=LINE, width=9)
+    d.rectangle([220, 230, 610, 760], fill=(180, 204, 224), outline=LINE, width=8)
+    for i in range(5):
+        x = 250 + i * 74
+        d.rectangle([x, 224, x + 26, 766], fill=(60, 62, 72), outline=LINE, width=4)
+    d.rectangle([214, 470, 616, 500], fill=(60, 62, 72), outline=LINE, width=4)
+    d.rectangle([110, 830, 720, 900], fill=(126, 130, 142), outline=LINE, width=8)
+    save(im, "obj_cell_window")
+
+
+def bridge():
+    im, d = new((255, 255, 255))
+    w = (128, 92, 62)
+    d.polygon([(470, 250), (746, 250), (1130, 790), (86, 790)], fill=w, outline=LINE, width=7)
+    for i in range(12):
+        t = (i / 12) ** 1.5
+        y = 250 + 540 * t
+        x0, x1 = 470 - 384 * t, 746 + 384 * t
+        d.line([(x0, y), (x1, y)], fill=LINE, width=int(3 + 6 * t))
+    for s in (-1, 1):
+        for i in range(5):
+            t = (i / 4) ** 1.4
+            x = 608 + s * (150 + 400 * t)
+            y = 250 + 520 * t
+            h = 70 + 190 * t
+            d.rectangle([x - 8 - 14 * t, y - h, x + 8 + 14 * t, y + 20], fill=shade(w, 0.75), outline=LINE, width=5)
+        d.line([(608 + s * 150, 200), (608 + s * 550, 560)], fill=shade(w, 0.7), width=16)
+    save(im, "obj_bridge")
+
+
+def goboard():
+    im, d = new((255, 255, 255))
+    d.polygon([(260, 330), (960, 330), (1060, 520), (160, 520)], fill=(214, 172, 104), outline=LINE, width=7)
+    for i in range(10):
+        t = i / 9
+        d.line([(290 + t * 640, 340), (200 + t * 820, 510)], fill=(90, 60, 40), width=3)
+        d.line([(290 - 90 * t, 340 + 170 * t), (930 + 90 * t, 340 + 170 * t)], fill=(90, 60, 40), width=3)
+    r = random.Random(4)
+    for i in range(22):
+        t, u = r.random(), r.random()
+        x, y = 290 - 90 * t + u * (640 + 180 * t), 345 + 165 * t
+        d.ellipse([x - 17, y - 9, x + 17, y + 9], fill=(30, 30, 34) if i % 2 else (246, 246, 240), outline=LINE, width=3)
+    d.polygon([(160, 520), (1060, 520), (1010, 740), (210, 740)], fill=(138, 142, 150), outline=LINE, width=8)
+    d.line([(400, 530), (430, 620), (390, 730)], fill=LINE, width=5)
+    save(im, "obj_goboard")
+
+
+def fence():
+    im, d = new((255, 255, 255))
+    r = random.Random(8)
+    w = (136, 100, 66)
+    for i in range(15):
+        x = 40 + i * 78
+        a = r.uniform(-26, 26)
+        d.polygon([(x + a, 260 + r.randint(-30, 30)), (x + 26 + a / 2, 200 + r.randint(-20, 20)), (x + 54, 270), (x + 50, 720), (x, 720)], fill=shade(w, r.uniform(.8, 1.15)), outline=LINE, width=6)
+    for y in (400, 580):
+        d.rectangle([10, y, W - 10, y + 34], fill=shade(w, 0.75), outline=LINE, width=6)
+    save(im, "obj_stakes")
+
+
 def roofs():
     """Rows of town roofs, one behind the other."""
     r = random.Random(11)
@@ -372,3 +446,4 @@ if __name__ == "__main__":
     blobs("ground_marsh", (96, 84, 62), (90, 124, 118), 26, 4)
     blobs("ground_snow", (226, 236, 248), (206, 222, 242), 30, 8, 1.2, (190, 208, 232))
     pillar("obj_pillar_red", (176, 46, 38), (150, 150, 156)); broken(); doll(); boat(); teststone(); board(); cart(); rail(); bed(); screen(); puppet(); roofs()
+    table(); cell(); bridge(); goboard(); fence()

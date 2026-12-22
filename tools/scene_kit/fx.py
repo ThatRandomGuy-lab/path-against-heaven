@@ -69,6 +69,28 @@ def mist():
     save("fx_mist", [255, 255, 255], a ** 1.1 * 0.95)
 
 
+def room():
+    """The dark corners of a room, with the light in the upper middle."""
+    x, y = grid(340, 497)
+    d = np.hypot((x - 170) / 200, (y - 190) / 320)
+    save("fx_room", [12, 9, 20], np.clip((d - 0.42) * 1.15, 0, 0.88))
+
+
+def fall():
+    """Falling water; joins above and below."""
+    w, h = 300, 700
+    r = np.random.default_rng(17)
+    n = ndi.gaussian_filter(r.random((h, w)).astype(np.float32), (46, 2.2), mode="wrap")
+    m = ndi.gaussian_filter(r.random((h, w)).astype(np.float32), (90, 7), mode="wrap")
+    n, m = [(q - q.min()) / (q.max() - q.min()) for q in (n, m)]
+    v = np.clip((n * 0.65 + m * 0.6 - 0.42) * 2.6, 0, 1)
+    v = np.floor(v * 4) / 4 * 0.6 + v * 0.4
+    x, y = grid(w, h)
+    edge = np.clip(np.minimum(x, w - 1 - x) / 26, 0, 1)
+    c = np.array([120, 176, 205]) * (1 - v[..., None]) + np.array([246, 252, 255]) * v[..., None]
+    save("fx_fall", c, edge * (0.72 + 0.28 * v))
+
+
 def smoke():
     w, h = 420, 900
     x, y = grid(w, h)
@@ -209,8 +231,8 @@ def crack():
     up, dn = [], []
     for i, (x, y) in enumerate(mid):
         t = np.sin(np.pi * i / (n - 1)) ** 0.8
-        up.append((x * 2, (y - t * r.uniform(8, 34)) * 2))
-        dn.append((x * 2, (y + t * r.uniform(8, 38)) * 2))
+        up.append((x * 2, (y - t * r.uniform(26, 62)) * 2))
+        dn.append((x * 2, (y + t * r.uniform(24, 66)) * 2))
     dr.polygon(up + dn[::-1], fill=255)
     for _ in range(18):
         i = int(r.integers(6, n - 6))
@@ -255,7 +277,7 @@ def rune():
     save("fx_rune", [255, 255, 255], np.clip(core + ndi.gaussian_filter(core, 7) * 1.1, 0, 1))
 
 
-ALL = {"glow": glow, "shadow": shadow, "haze": haze, "dark": dark, "mist": mist, "smoke": smoke, "rays": rays, "beam": beam, "sunburst": sunburst,
+ALL = {"glow": glow, "shadow": shadow, "haze": haze, "dark": dark, "mist": mist, "smoke": smoke, "room": room, "fall": fall, "rays": rays, "beam": beam, "sunburst": sunburst,
        "stars": lambda: dots("fx_stars", 1216, 760, 330, 4, 0.7, 2.6, [255, 255, 255], star=True),
        "snow": lambda: dots("fx_snow", 900, 1000, 300, 6, 1.3, 5.5, [255, 255, 255]),
        "embers": lambda: dots("fx_embers", 800, 1000, 90, 7, 1.2, 3.6, [255, 176, 70], streak=1.5),

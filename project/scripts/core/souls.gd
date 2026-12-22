@@ -1,0 +1,422 @@
+class_name Souls
+extends RefCounted
+## DESIGN/34 (L4a): everybody who lives in the world. Cultivators live month by month: a goal with a reason, training,
+## breakthroughs, journeys, wounds, old age, death; newcomers follow. The 12 written people (People) and the townsfolk
+## (Town) are seen through the same functions. State in life.world.souls:
+##   {start, m: months lived, next: number, list: {id: soul}, news: [[day, weight, text, id]], dead: n}
+## A soul: {id, name, g, born, span, look, nat: [5], root, realm, layer, prog, loc, home, sect, rank, inj, stones, goal: {id, why, to, left},
+##   fails, met, bonds: {id: n}, bio: [[day, text]], died}
+## Every soul has its own dice (life, id, month), so that a life tells the same story again after loading.
+
+const SECTS := {"Qingxu Sect": "qingxu_sect", "Xuanji Sect": "xuanji_sect", "Xuesha Sect": "xuesha_sect"}
+const START := [["servant", 1, 3, 18, 22], ["outer", 1, 8, 20, 32], ["outer", 1, 11, 25, 48], ["inner", 2, 0, 42, 90], ["inner", 2, 2, 80, 150], ["elder", 3, 0, 140, 290]]
+const WANDER := [[1, 5, 19, 30], [1, 9, 24, 45], [1, 13, 35, 70], [2, 0, 45, 90], [2, 1, 60, 130], [2, 3, 100, 190], [3, 1, 180, 380]]
+const SECT_MIN := 6
+const SECT_MAX := 10
+const WANDER_MIN := 6
+const LAYER_MONTHS := [0, 5, 8, 12, 17, 24]
+const STAGE_MONTHS := [0, 50, 80, 125, 200, 320]
+const REALM_SLOW := {2: 1.0, 3: 3.2, 4: 8.0}
+const PILL := {1: 300, 2: 1500, 3: 6000}
+const GREAT := {1: 0.24, 2: 0.13, 3: 0.08}
+const GREAT_DEATH := {1: 0.16, 2: 0.22, 3: 0.28}
+const ROOTS := [1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5]
+const NEWS_KEPT := 240
+const MONTH := 30.0
+## The six town traits in the five pairs of the persona.
+const OF_TRAIT := {"kind": [60, 20, 30, -20, 30], "gruff": [10, -45, 45, 20, 10], "nosy": [0, -20, -25, 0, -10], "shy": [20, 40, 20, -60, 20], "merry": [25, -30, 10, 0, 15], "proud": [0, 20, 10, 70, 25]}
+const SAFE := ["qinghe_city", "wanbao_city", "cloudmist_town"]
+
+# ---------------------------------------------------------------- state
+static func state(l: Life) -> Dictionary:
+	if not l.world.has("souls"):
+		l.world["souls"] = {"start": l.c.day, "m": 0, "next": 1, "list": {}, "news": [], "dead": 0}
+		_first(l)
+	return l.world.souls
+
+static func dice(l: Life, salt: String) -> RandomNumberGenerator:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash("soul|%s|%.1f|%s" % [l.c.name, l.c.birth_day, salt])
+	return r
+
+static func get_soul(l: Life, id: String) -> Dictionary:
+	return (state(l).list as Dictionary).get(id, {})
+
+static func living(l: Life) -> Array:
+	var out := (state(l).list as Dictionary).values().filter(func(p): return not p.has("died"))
+	out.sort_custom(func(a, b): return int(String(a.id).substr(1)) < int(String(b.id).substr(1)))   # the same order after loading
+	return out
+
+static func _first(l: Life) -> void:
+	for sect in SECTS:
+		for i in START.size():
+			var row: Array = START[i]
+			_add(l, "first|%s|%d" % [sect, i], sect, row[1], row[2], row[3], row[4], l.c.day)
+	for i in WANDER.size():
+		_add(l, "first|w|%d" % i, "", WANDER[i][0], WANDER[i][1], WANDER[i][2], WANDER[i][3], l.c.day)
+
+static func _add(l: Life, salt: String, sect: String, realm: int, layer: int, from: float, to: float, day: float) -> Dictionary:
+	var s: Dictionary = l.world.souls
+	var r := dice(l, salt)
+	var id := "c%d" % int(s.next)
+	s.next = int(s.next) + 1
+	var g := "female" if r.randf() < 0.5 else "male"
+	var taken: Array = (s.list as Dictionary).values().map(func(p): return p.name)
+	var nm := CharNames.random(g, r, l.c.name)
+	while taken.has("%s %s" % [nm.surname, nm.given]):
+		nm = CharNames.random(g, r, l.c.name)
+	var nat := []
+	for i in 5:
+		nat.append(clampi(roundi(r.randfn(0.0, 42.0)), -95, 95))
+	if sect == "Xuesha Sect":
+		nat[0] = clampi(int(nat[0]) - 30, -95, 95)
+	elif sect == "Qingxu Sect":
+		nat[0] = clampi(int(nat[0]) + 20, -95, 95)
+	var root: int = ROOTS[r.randi() % ROOTS.size()]
+	if realm >= 2:   # who has come far had a better root
+		root = maxi(1, root - (2 if realm >= 3 else 1))
+	var home: String = SECTS.get(sect, "") if sect != "" else ["wanbao_city", "qinghe_city", "cloudmist_town", "hunters_camp", "willow_ferry"][r.randi() % 5]
+	var p := {"id": id, "name": "%s %s" % [nm.surname, nm.given], "g": g, "born": snappedf(day - r.randf_range(from, to) * Cultivation.DAYS_PER_YEAR, 0.1),
+		"span": snappedf(r.randf_range(0.9, 1.1), 0.01), "look": PersonLook.make(r, g, "village"), "nat": nat, "root": root, "realm": realm, "layer": layer,
+		"prog": snappedf(r.randf_range(0.0, 0.9), 0.01), "loc": home, "home": home, "sect": sect, "rank": rank_for(sect, realm, layer), "inj": 0.0,
+		"stones": int(r.randf_range(10, 60) * pow(realm, 2.2)), "goal": {"id": "train", "why": "", "to": "", "left": 0}, "fails": 0, "met": -1.0, "bonds": {}, "bio": []}
+	s.list[id] = p
+	return p
+
+static func rank_for(sect: String, realm: int, layer: int) -> String:
+	return "none" if sect == "" else "elder" if realm >= 3 else "inner" if realm == 2 else "outer" if layer >= 5 else "servant"
+
+# ---------------------------------------------------------------- reading a soul
+static func age(p: Dictionary, day: float) -> float:
+	return (float(p.get("died", day)) - float(p.born)) / Cultivation.DAYS_PER_YEAR
+
+static func lifespan(p: Dictionary) -> float:
+	return Cultivation.lifespan(int(p.realm)) * float(p.span)
+
+static func power(p: Dictionary) -> float:
+	return int(p.realm) * 10.0 + (int(p.layer) * 0.6 if int(p.realm) <= 1 else int(p.layer) * 2.2)
+
+## The strongest side of somebody's nature: "calm", "ruthless" ...
+static func leaning(p: Dictionary) -> String:
+	var best := 0
+	for i in 5:
+		if absi(int(p.nat[i])) > absi(int(p.nat[best])):
+			best = i
+	var a: String = People.AXES[best]
+	return a if int(p.nat[best]) >= 0 else People.OPPOSITE[a]
+
+## The nature of anybody: a soul, one of the 12 (id "p:old_liu") or somebody of a town (their dictionary).
+static func nature(p: Dictionary) -> Array:
+	return p.nat if p.has("nat") else OF_TRAIT.get(String(p.get("trait", "")), [0, 0, 0, 0, 0])
+
+static func layers(l: Life, p: Dictionary) -> Array:
+	return Looks.layers(p.look, age(p, l.c.day), lifespan(p), p.sect, p.rank)
+
+static func title(p: Dictionary) -> String:
+	return ("Wandering cultivator" if p.sect == "" else "%s of the %s" % [String(Cultivation.RANKS.get(p.rank, "Elder")).capitalize() if p.rank != "elder" else "Elder", p.sect])
+
+static func where(l: Life, loc: String) -> Array:
+	return living(l).filter(func(p): return p.loc == loc)
+
+## Who can be met here today: not those behind a closed door.
+static func here(l: Life) -> Array:
+	return where(l, l.c.location).filter(func(p): return not hidden(l, p))
+
+static func hidden(l: Life, p: Dictionary) -> bool:
+	if String(p.goal.id) in ["break", "live"]:
+		return true
+	return String(p.goal.id) == "train" and absi(hash("%s|%d" % [p.id, floori(l.c.day / 5.0)])) % 10 < 5
+
+# ---------------------------------------------------------------- a month
+static func month(l: Life) -> void:
+	var s := state(l)
+	s.m = int(s.m) + 1
+	var day := minf(float(s.start) + float(s.m) * MONTH, l.c.day)
+	for p in living(l):
+		_live(l, p, day, dice(l, "%s|%d" % [p.id, int(s.m)]))
+	_newcomers(l, day, dice(l, "new|%d" % int(s.m)))
+	_town(l, day)
+	if float(l.world.get("shut", 0.0)) <= 0.0:   # you hear of great things at once, unless you sit behind a closed door
+		for n in s.news:
+			if float(n[0]) == snappedf(day, 0.1) and float(n[1]) >= 45.0:
+				l.news.append(String(n[2]))
+	while (s.news as Array).size() > NEWS_KEPT:
+		s.news.pop_front()
+	var ids: Array = (s.list as Dictionary).keys()
+	for id in ids:   # the long dead are forgotten, unless you knew them
+		var q: Dictionary = s.list[id]
+		if q.has("died") and float(q.met) < 0.0 and day - float(q.died) > 20.0 * Cultivation.DAYS_PER_YEAR:
+			s.list.erase(id)
+
+static func _live(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
+	if age(p, day) >= lifespan(p):
+		_die(l, p, day, "old age")
+		return
+	var was := String(p.goal.id)
+	if int(p.goal.left) > 0:
+		p.goal.left = int(p.goal.left) - 1
+	else:
+		_choose(l, p, day, r)
+	if float(p.inj) > 0.0:
+		p.inj = maxf(0.0, float(p.inj) - (MONTH * 2.0 if p.goal.id == "heal" else MONTH))
+		if p.inj == 0.0 and was == "heal":
+			_note(p, day, "recovered from %s wounds" % ("her" if p.g == "female" else "his"))
+	match String(p.goal.id):
+		"train": _train(p, 1.0)
+		"earn": p.stones = int(p.stones) + int(r.randf_range(8, 22) * pow(int(p.realm), 2.0))
+		"break": _break(l, p, day, r, false)
+		"live": _live_longer(l, p, day, r)
+		"travel": _travel(l, p, day, r)
+		"flee": _go(p, p.goal.to if p.goal.to != "" else SAFE[0])
+		"befriend": _befriend(l, p, day, r)
+	if p.has("died"):
+		return
+	if p.sect != "":   # the monthly allowance
+		p.stones = int(p.stones) + {"servant": 2, "outer": 6, "inner": 25, "elder": 90}.get(p.rank, 0)
+	if not String(p.goal.id) in ["travel", "flee"] and p.loc != p.home:
+		_go(p, p.home)
+
+## The goals with their urgency and their reason; the strongest wins.
+static func wishes(l: Life, p: Dictionary, day: float) -> Array:
+	var n: Array = p.nat
+	var left := lifespan(p) - age(p, day)
+	var out := []
+	if float(p.inj) > 0.0:
+		out.append(["heal", 60.0 + minf(float(p.inj) / 4.0, 35.0), "wounded"])
+	if _danger(l, p.home) and int(p.realm) <= 1:
+		out.append(["flee", 82.0 - int(n[3]) * 0.15, "home is in danger"])
+	if left < lifespan(p) / 6.0 and int(p.realm) < 4:
+		out.append(["live", 72.0 + (10.0 if left < lifespan(p) / 12.0 else 0.0), "the lifespan is running out"])
+	var great := is_great(p)
+	if float(p.prog) >= 1.0 and int(p.fails) < 3 or float(p.prog) >= 1.0 and not great:
+		if not great:
+			out.append(["break", 74.0, "the bar is full"])
+		elif int(p.stones) >= int(PILL.get(int(p.realm), 0)):
+			var patient := int(p.realm) == 1 and int(p.layer) < 10 + clampi(int(n[1]) / 20, 0, 4) and left > 30.0
+			if not patient:
+				out.append(["break", 78.0, "the pill is ready"])
+		else:
+			out.append(["earn", 66.0, "a pill for the next realm costs %d spirit stones" % PILL.get(int(p.realm), 0)])
+	if int(p.stones) < 15 * int(p.realm):
+		out.append(["earn", 52.0, "the purse is empty"])
+	if float(p.prog) < 1.0:
+		out.append(["train", 46.0 + int(n[3]) * 0.12 + int(n[1]) * 0.08, "wants to grow stronger"])
+	out.append(["travel", 27.0 - int(n[4]) * 0.2 + (22.0 if int(p.fails) >= 3 else 0.0) + (10.0 if p.sect == "" else 0.0), "looks for a fated encounter" if int(p.fails) < 3 else "is stuck, and looks for a new way"])
+	out.append(["befriend", 30.0 + int(n[4]) * 0.12 + int(n[0]) * 0.06, "does not want to be alone"])
+	return out
+
+static func is_great(p: Dictionary) -> bool:
+	return int(p.layer) >= 10 if int(p.realm) == 1 else int(p.layer) >= 3
+
+static func _choose(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
+	var best := []
+	var top := -1000.0
+	for w in wishes(l, p, day):
+		var v := float(w[1]) + r.randf_range(-15.0, 15.0) + (5.0 if w[0] == p.goal.id else 0.0)
+		if v > top:
+			top = v
+			best = w
+	var g := {"id": best[0], "why": best[2], "to": "", "left": 0}
+	match String(best[0]):
+		"travel":
+			g.to = _somewhere(p, r)
+			g.left = r.randi_range(0, 3)
+		"flee":
+			g.to = SAFE[r.randi() % SAFE.size()]
+			g.left = 2
+		"train": g.left = r.randi_range(1, 5)
+		"heal": g.left = 0
+	p.goal = g
+
+static func _danger(l: Life, loc: String) -> bool:
+	return World.burned(l, loc) or (World.raid_active(l) and loc in World.RAID_VILLAGES) or (World.tide_active(l) and String(WorldMap.loc(loc).get("region", "")) == "qinghe")
+
+static func _go(p: Dictionary, loc: String) -> void:
+	p.loc = loc
+
+static func _somewhere(p: Dictionary, r: RandomNumberGenerator) -> String:
+	var all := WorldMap.LOCATIONS.keys().filter(func(id): return id != p.home and not String(id) in SECTS.values() and id != "qinghe_outskirts")
+	var near := all.filter(func(id): return WorldMap.LOCATIONS[id].get("region", "") == WorldMap.LOCATIONS[p.home].get("region", ""))
+	var pool: Array = near if not near.is_empty() and r.randf() < 0.55 else all
+	return pool[r.randi() % pool.size()]
+
+# ---------------------------------------------------------------- the goals at work
+static func months_for(p: Dictionary) -> float:
+	var t := clampi(int(p.root), 1, 5)
+	return float(LAYER_MONTHS[t]) if int(p.realm) <= 1 else float(STAGE_MONTHS[t]) * float(REALM_SLOW.get(int(p.realm), 8.0))
+
+static func _train(p: Dictionary, k: float) -> void:
+	if int(p.realm) >= 4 and int(p.layer) >= 3:
+		return
+	p.prog = minf(1.0, snappedf(float(p.prog), 0.0001) + k * (0.6 if float(p.inj) > 0.0 else 1.0) / months_for(p))
+	p.prog = snappedf(float(p.prog), 0.0001)
+
+static func _break(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator, forced: bool) -> void:
+	var great := is_great(p)
+	if not great:
+		if r.randf() < 0.82 - 0.05 * int(p.fails):
+			_rise(l, p, day)
+		else:
+			p.prog = 0.6
+			p.inj = snappedf(r.randf_range(20.0, 80.0), 0.1)
+		return
+	var realm := int(p.realm)
+	if realm >= 4:
+		return
+	if not forced:
+		p.stones = maxi(0, int(p.stones) - int(PILL[realm]))
+	var ch: float = GREAT[realm] + (3 - int(p.root)) * 0.07 + (0.03 * (int(p.layer) - 10) if realm == 1 else 0.0) - (0.15 if forced else 0.0)
+	if r.randf() < ch:
+		_rise(l, p, day)
+		return
+	p.fails = int(p.fails) + 1
+	if r.randf() < float(GREAT_DEATH[realm]) * (2.0 if forced else 1.0):
+		_die(l, p, day, "a failed breakthrough to %s" % Cultivation.REALMS[realm + 1])
+		return
+	p.inj = snappedf(r.randf_range(120.0, 260.0), 0.1)
+	p.prog = 0.5
+	if r.randf() < 0.3 and int(p.layer) > 0:
+		p.layer = int(p.layer) - 1
+	_note(p, day, "failed to break through to %s, and was badly wounded" % Cultivation.REALMS[realm + 1])
+	_tell(l, p, day, 14.0 + 8.0 * realm, SoulsText.pick(SoulsText.FAIL, p, day) % [p.name, Cultivation.REALMS[realm + 1]])
+
+static func _rise(l: Life, p: Dictionary, day: float) -> void:
+	p.prog = 0.0
+	p.fails = 0
+	var great := is_great(p)
+	if great:
+		p.realm = int(p.realm) + 1
+		p.layer = 0
+	else:
+		p.layer = int(p.layer) + 1
+	var rank := rank_for(p.sect, int(p.realm), int(p.layer))
+	var label := Cultivation.realm_label(int(p.realm), int(p.layer))
+	if great:
+		_note(p, day, "broke through to %s at the age of %d" % [Cultivation.REALMS[int(p.realm)], floori(age(p, day))])
+		_tell(l, p, day, 26.0 + 22.0 * int(p.realm), SoulsText.pick(SoulsText.RISE, p, day) % [p.name, Cultivation.REALMS[int(p.realm)]])
+	else:
+		_tell(l, p, day, 3.0 + int(p.realm) * 4.0, "%s has reached %s." % [p.name, label])
+	if rank != p.rank and p.sect != "":
+		p.rank = rank
+		_note(p, day, "became %s of the %s" % ["an elder" if rank == "elder" else Cultivation.rank_with_article(rank), p.sect])
+		if rank == "elder":
+			_tell(l, p, day, 60.0, "The %s has a new elder: %s." % [p.sect, p.name])
+
+static func _live_longer(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
+	if r.randf() < 0.012:
+		p.span = float(p.span) + 0.12
+		_note(p, day, "found a longevity fruit, and gained years")
+		_tell(l, p, day, 26.0, "%s has found a longevity fruit, and has won back many years of life." % p.name)
+	elif float(p.prog) >= 1.0 and r.randf() < 0.12:
+		_break(l, p, day, r, true)
+	else:
+		_train(p, 1.2)
+
+static func _travel(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
+	_go(p, p.goal.to if p.goal.to != "" else p.home)
+	var pl: Dictionary = WorldMap.loc(p.loc)
+	var risk := 0.35 if String(pl.get("kind", "")) in ["town", "village", "city", "sect"] else 1.0
+	var x := r.randf()
+	if x < 0.006 * risk / maxf(1.0, int(p.realm) - 0.5):
+		_die(l, p, day, "a fight at %s" % pl.get("name", "a far place"))
+	elif x < 0.03 * risk + 0.004:
+		p.goal.left = 0
+		p.inj = snappedf(r.randf_range(30.0, 140.0), 0.1)
+		_note(p, day, "was wounded at %s" % pl.get("name", "a far place"))
+	elif x > 0.965:
+		p.goal.left = 0   # one find is enough for a journey
+		var k := r.randi() % 3
+		if k == 0:
+			var st := int(r.randf_range(60, 260) * pow(int(p.realm), 2.0))
+			p.stones = int(p.stones) + st
+			_note(p, day, "found a treasure at %s" % pl.get("name", "a far place"))
+			_tell(l, p, day, 11.0, "%s has found a treasure at %s. People speak of %d spirit stones." % [p.name, pl.get("name", "a far place"), st])
+		elif k == 1:
+			p.prog = minf(1.0, float(p.prog) + 0.5)
+			p.fails = maxi(0, int(p.fails) - 1)
+			_note(p, day, "had an insight at %s" % pl.get("name", "a far place"))
+		else:
+			_befriend(l, p, day, r)
+
+static func _befriend(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
+	var near := where(l, p.loc).filter(func(q): return q.id != p.id and absi(int(q.realm) - int(p.realm)) <= 1)
+	if near.is_empty():
+		return
+	var q: Dictionary = near[r.randi() % near.size()]
+	var fit := 0.0
+	for i in 5:
+		fit += 1.0 - absf(int(p.nat[i]) - int(q.nat[i])) / 90.0
+	var n := roundi(4.0 + fit * 2.0 + r.randf_range(-3.0, 3.0))
+	for pair in [[p, q], [q, p]]:
+		var old := int(pair[0].bonds.get(pair[1].id, 0))
+		pair[0].bonds[pair[1].id] = clampi(old + n, -100, 100)
+		if old < 50 and old + n >= 50:
+			_note(pair[0], day, "became a close friend of %s" % pair[1].name)
+
+static func _die(l: Life, p: Dictionary, day: float, how: String) -> void:
+	p["died"] = day
+	p["how"] = how
+	l.world.souls.dead = int(l.world.souls.dead) + 1
+	_note(p, day, "died of %s at the age of %d, at %s" % [how, floori(age(p, day)), Cultivation.realm_label(int(p.realm), int(p.layer))])
+	var line: String = SoulsText.pick(SoulsText.OLD_AGE if how == "old age" else SoulsText.DEATH, p, day)
+	_tell(l, p, day, 18.0 + 24.0 * int(p.realm), line % ([p.name, floori(age(p, day))] if how == "old age" else [p.name, how]))
+	for q in living(l):
+		if int(q.bonds.get(p.id, 0)) >= 50:
+			_note(q, day, "lost a close friend, %s" % p.name)
+
+# ---------------------------------------------------------------- newcomers and the towns
+static func _newcomers(l: Life, day: float, r: RandomNumberGenerator) -> void:
+	var m := int(l.world.souls.m)
+	if m % 12 == 2:   # spring: the gates of the sects open
+		for sect in SECTS:
+			var n := living(l).filter(func(p): return p.sect == sect).size()
+			var want := clampi(SECT_MIN - n, 0, 3) + (1 if n < SECT_MAX and r.randf() < 0.3 else 0)
+			var names := []
+			for i in want:
+				var q := _add(l, "in|%d|%s|%d" % [m, sect, i], sect, 1, r.randi_range(1, 4), 18.0, 21.9, day)
+				_note(q, day, "entered the %s" % sect)
+				names.append(q.name)
+			if not names.is_empty():
+				_push(l, day, 9.0 * (1.6 if sect == l.c.sect else 0.6), "The %s has taken in new disciples: %s." % [sect, ", ".join(names)], "")
+	if living(l).filter(func(p): return p.sect == "").size() < WANDER_MIN and r.randf() < 0.25:
+		var q := _add(l, "w|%d" % m, "", 1, r.randi_range(3, 11), 19.0, 45.0, day)
+		_note(q, day, "came to %s from far away" % WorldMap.loc(q.home).get("name", "this land"))
+
+static func _town(l: Life, day: float) -> void:
+	var s: Dictionary = l.world.souls
+	if not s.has("gen"):
+		s["gen"] = {}
+	for loc in Town.TOWNS:
+		for p in Town.folk(l, loc):
+			var k := "%s|%s" % [loc, p.role]
+			if s.gen.has(k) and int(s.gen[k][0]) != int(p.gen):
+				_push(l, day, 12.0 * (2.2 if bool(s.gen[k][2]) else 0.6) * (1.3 if l.c.location == loc else 1.0), "%s of %s has died of old age. %s now does the work: %s." % [
+					s.gen[k][1], WorldMap.loc(loc).get("name", ""), p.name, Town.job(p).to_lower()], "")
+			s.gen[k] = [int(p.gen), p.name, float(p.met) >= 0.0]
+
+# ---------------------------------------------------------------- what is told
+static func _note(p: Dictionary, day: float, text: String) -> void:
+	p.bio.append([snappedf(day, 0.1), text])
+	while p.bio.size() > 24:
+		p.bio.remove_at(1)
+
+static func _tell(l: Life, p: Dictionary, day: float, weight: float, text: String) -> void:
+	var w := weight * (1.9 if float(p.met) >= 0.0 else 1.0) * (1.5 if p.sect != "" and p.sect == l.c.sect else 1.0)
+	if String(WorldMap.loc(p.home).get("region", "")) != String(l.here().get("region", "")):
+		w *= 0.75
+	_push(l, day, w, text, p.id)
+
+static func _push(l: Life, day: float, w: float, text: String, id: String) -> void:
+	l.world.souls.news.append([snappedf(day, 0.1), snappedf(w, 0.1), text, id])
+
+## What has happened since a day: the weightiest first. Small things about strangers are left out.
+static func recap(l: Life, since: float, least := 9.0) -> Array:
+	var out: Array = (state(l).news as Array).filter(func(n): return float(n[0]) > since and float(n[1]) >= least)
+	out.sort_custom(func(a, b): return float(a[1]) > float(b[1]) if a[1] != b[1] else float(a[0]) < float(b[0]))
+	return out
+
+## You greet somebody.
+static func meet(l: Life, p: Dictionary) -> Array:
+	var first := float(p.met) < 0.0
+	p.met = l.c.day
+	return SoulsText.talk(l, p, first)

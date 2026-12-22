@@ -3210,15 +3210,56 @@
  },
  "obj_gate_stone": {
   "src": "art/raw/batch15a_scenekit/SK-gate_stone_0.jpg",
-  "how": "both",
-  "erase": [
+  "how": "sam",
+  "box": [
+   40,
+   20,
+   990,
+   935
+  ],
+  "points": [
    [
-    370,
-    640,
-    660,
-    930
+    180,
+    600,
+    1
+   ],
+   [
+    840,
+    600,
+    1
+   ],
+   [
+    510,
+    120,
+    1
+   ],
+   [
+    510,
+    260,
+    1
+   ],
+   [
+    160,
+    900,
+    1
+   ],
+   [
+    860,
+    900,
+    1
+   ],
+   [
+    510,
+    500,
+    0
+   ],
+   [
+    510,
+    800,
+    0
    ]
-  ]
+  ],
+  "keep": 0.05
  },
  "obj_altar": {
   "src": "art/raw/batch15a_scenekit/SK-altar_1.jpg",
@@ -3230,16 +3271,49 @@
  },
  "far_peaks": {
   "src": "art/raw/batch15a_scenekit/SK-far_karst_0.jpg",
-  "how": "both",
-  "erase": [
+  "how": "sam",
+  "box": [
+   0,
+   170,
+   1216,
+   832
+  ],
+  "points": [
    [
-    470,
-    60,
     560,
-    200
+    300,
+    1
+   ],
+   [
+    300,
+    500,
+    1
+   ],
+   [
+    900,
+    600,
+    1
+   ],
+   [
+    500,
+    700,
+    1
+   ],
+   [
+    60,
+    770,
+    1
    ]
   ],
-  "eat": 2
+  "erase": [
+   [
+    440,
+    60,
+    580,
+    205
+   ]
+  ],
+  "keep": 0.02
  },
  "ground_grass": {
   "src": "art/raw/batch15a_scenekit/SK-ground_grass_1.jpg",
@@ -3267,5 +3341,224 @@
   "how": "flood",
   "tol": 70,
   "holes": 9999999
+ },
+ "sky_dawn": {
+  "src": "art/raw/batch15b_scenekit/SK2-sky_dawn_0.jpg",
+  "how": "plain"
+ },
+ "sky_dusk": {
+  "src": "art/raw/batch15b_scenekit/SK2-sky_dusk_0.jpg",
+  "how": "plain"
+ },
+ "sky_storm": {
+  "src": "art/raw/batch15b_scenekit/SK2-sky_storm_0.jpg",
+  "how": "plain"
+ },
+ "sky_blood": {
+  "src": "art/raw/batch15b_scenekit/SK2-sky_blood_0.jpg",
+  "how": "plain"
+ },
+ "sky_snow": {
+  "src": "art/raw/batch15b_scenekit/SK2-sky_snow_0.jpg",
+  "how": "plain"
+ },
+ "sky_gold": {
+  "src": "art/raw/batch15b_scenekit/SK2-sky_gold_0.jpg",
+  "how": "plain"
+ },
+ "sky_night": {
+  "src": "art/raw/batch15b_scenekit/SK2-sky_night_0.jpg",
+  "how": "plain",
+  "crop": [
+   0,
+   0,
+   560,
+   832
+  ],
+  "mirror": true
+ },
+ "ground_stone": {
+  "src": "art/raw/batch15c_scenekit/SK3-ground_stone_0.jpg",
+  "how": "poly",
+  "soft": 1.0,
+  "poly": [
+   [
+    330,
+    92
+   ],
+   [
+    905,
+    88
+   ],
+   [
+    1000,
+    150
+   ],
+   [
+    1216,
+    318
+   ],
+   [
+    1216,
+    832
+   ],
+   [
+    0,
+    832
+   ],
+   [
+    0,
+    330
+   ],
+   [
+    210,
+    170
+   ]
+  ]
+ },
+ "ground_tiles": {
+  "src": "art/raw/batch13a_event_places/SC-exam_xuanji_0.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   756,
+   330,
+   1216
+  ],
+  "mirror": true,
+  "soft": 3
+ },
+ "ground_wood": {
+  "src": "art/raw/batch15b_scenekit/SK2-ground_wood_0.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   94,
+   1216,
+   832
+  ],
+  "soft": 2
+ },
+ "ground_cave": {
+  "src": "art/raw/batch15b_scenekit/SK2-ground_cave_0.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   100,
+   1216,
+   832
+  ],
+  "soft": 4
+ },
+ "ground_marsh": {
+  "src": "art/raw/batch15b_scenekit/SK2-ground_marsh_0.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   96,
+   1216,
+   832
+  ],
+  "soft": 5
+ },
+ "ground_snow": {
+  "src": "art/raw/batch13a_event_places/SC-bounty_hunters_0.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   868,
+   832,
+   1178
+  ],
+  "soft": 14
+ },
+ "ground_mud": {
+  "src": "art/raw/batch7c_rerolls/EV3b-exam_xuesha_0.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   944,
+   832,
+   1216
+  ],
+  "soft": 5
+ },
+ "ground_street": {
+  "src": "art/raw/batch13a_event_places/SC-pickpocket_0.jpg",
+  "how": "poly",
+  "soft": 1.5,
+  "poly": [
+   [
+    330,
+    786
+   ],
+   [
+    490,
+    786
+   ],
+   [
+    600,
+    850
+   ],
+   [
+    832,
+    962
+   ],
+   [
+    832,
+    1216
+   ],
+   [
+    0,
+    1216
+   ],
+   [
+    0,
+    975
+   ],
+   [
+    240,
+    850
+   ]
+  ]
+ },
+ "obj_boat": {
+  "src": "art/raw/batch15c_scenekit/SK3-obj_boat_0.jpg",
+  "how": "both"
+ },
+ "obj_teststone": {
+  "src": "art/raw/batch15c_scenekit/SK3-obj_teststone_0.jpg",
+  "how": "flood",
+  "tol": 16,
+  "holes": 99999999
+ },
+ "obj_rock": {
+  "src": "art/raw/batch15c_scenekit/SK3-src_rock_0.jpg",
+  "how": "both",
+  "tol": 20,
+  "keep": 0.05
+ },
+ "obj_pillar_broken": {
+  "src": "art/raw/batch15b_scenekit/SK2-obj_pillar_broken_0.jpg",
+  "how": "both"
+ },
+ "wall_wood": {
+  "src": "art/raw/batch15c_scenekit/SK3-wall_wood_0.jpg",
+  "how": "plain"
+ },
+ "wall_cave": {
+  "src": "art/raw/batch15b_scenekit/SK2-wall_cave_0.jpg",
+  "how": "plain"
+ },
+ "wall_city": {
+  "src": "art/raw/batch15b_scenekit/SK2-wall_city_0.jpg",
+  "how": "flood",
+  "bg": [
+   62,
+   222,
+   80
+  ],
+  "tol": 60,
+  "holes": 99999999
  }
 }
