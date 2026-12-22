@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** ~77% (M1b.3 Living Sects, parts A–F1 built. **Playtest build 2** is out: the new fighters and portraits, 12 deep characters with 60 scenes, and personality. Next: your notes, then the rest of the art redo.)
+**Last updated:** 2026-12-22 · **Overall:** new plan waiting for your approval: milestone L0 of L8 (`DESIGN/21`). The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people. **Playtest build 2** is out; your notes go into L1.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -28,6 +28,8 @@
 - 2026-12-22: Story without origins approved: every hero is the reborn formation master of the Jiuchong Sect; the sect you join decides who hunts you (Fang Ji / Qin Wuya / Ku Rong).
 
 - 2026-12-22: "Do step 2&3 first": F1 and E before the playtest-1 fixes. People (`DESIGN/20`): the 12 suggested characters; a People list plus visits; 5 scenes each = 60; personality for you and them (5 pairs, starts neutral, changes people and special choices, never fight numbers). Portrait batch 9c: 64 of 70 Buzz.
+
+- 2026-12-22: **New direction** after nine question rounds (`DESIGN/21`, waiting for your approval): a living world without a fixed story, 300+ people, walkable regions, people and buildings from parts kits, heir or disciple after death, explicit text in version 1, new ideas wait in the backlog. The first build is a small test region. Forbidden list unchanged; new checks for family ties and for people you raised.
 
 ## M1b.3 status (Living Sects, `DESIGN/19`)
 | Part | Status |

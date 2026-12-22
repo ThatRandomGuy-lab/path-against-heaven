@@ -2,6 +2,26 @@
 
 Plan-first process: every phase is a question round, then a written design doc, then your approval, before anything is built.
 
+**Now: the new plan, `DESIGN/21-living-world-plan.md` (draft, waiting for your approval).** You live the life of a cultivator in a world that goes on without you. No fixed story; people, buildings and places are all built from parts.
+
+## Milestones to version 1
+| # | Milestone | Status |
+|---|---|---|
+| L0 | The plan (`DESIGN/21`) | 🟡 written, waiting for your yes |
+| L1 | Test region: a small walkable village, 10 people and 5 buildings from parts (11 tasks in `DESIGN/21`) | ⬜ |
+| L2 | People kit, new character creation with sliders, first sounds | ⬜ |
+| L3 | Building kit and the whole Qinghe region | ⬜ |
+| L4 | Living world: 60 people, then 300 (L4a–L4d) | ⬜ |
+| L5 | Allies in fights, alchemy, crafting | ⬜ |
+| L6 | Romance, children, heirs and legacy | ⬜ |
+| L7 | Four more regions, the hidden secrets, 2 companions | ⬜ |
+| L8 | Finish: last old art, sound, balance, help texts → **version 1** | ⬜ |
+
+**Rule:** new ideas go to Ideas / Backlog first. We look at them only between milestones, and say what moves out if one goes in.
+
+## Older plan and history
+The fixed acts, the "M1c+" and "M2" rows and the rest of art redo F2 are replaced by L1–L8.
+
 | Phase | Topic | Status |
 |---|---|---|
 | 1 | Foundation | ✅ approved (`DESIGN/01-foundation.md`) |
@@ -31,11 +51,12 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | M1b | Painted world map (starter five regions), click-to-travel, locations with qi density, caves + seclude anywhere, town markets, Ink event player + director + journal, travel ambushes, Beast Tide world event, 18+ toggle + guard + 2 test scenes, 16 illustrated events (`DESIGN/11-m1b-world-map-events.md`, `DESIGN/M1b-report.md`) | ✅ playtested |
 | M1b.1 | Foundation quality, heart demon by Dao heart + items, flying treasures, basic equipment, character screen, tavern/Chronicle, full UI/HUD polish (`DESIGN/12-m1b1-polish.md`, `DESIGN/M1b1-report.md`) | ✅ playtested (8 notes → M1b.2) |
 | M1b.2 | **Cultivator identity + world content** (`DESIGN/13-m1b2-identity-world.md`), three builds: **2a** five-element roots with per-element purity, 12 mutated roots, 14 physiques + 10 bones (3 awakenings, skills, auras), 8 special eyes, 4 cursed physiques (curable doom), 9 attributes, training, root-testing ceremony, inspection, bug fixes · **2b** 11-slot paper doll + artifacts, body forging path (9 stages), demonic methods (devour, sacrifice, plunder, body seizing), karma/impurity/infamy, bounty hunters · **2c** ruins, mission boards, bounty board, Xuesha raids, ~16 events, stat-gated options | 2a ✅ playtested · 2b ✅ playtested (+ playtest fixes, talent functions, `DESIGN/14`, `DESIGN/M1b2b-report.md`) · 2c ⏳ approved as one combined build: free creation with 4 starts + 12-point Choice, black seed for all, QC in ~25 min, auto dodges telegraphs, keys 1–5 in auto, Settings on title, plus the world content (`DESIGN/15-m1b2c-starts-pace-world.md`) |
-| M1b.3 | **Living sects** (`DESIGN/19-m1b3-living-sects.md`, your r2 notes): bigger text, homes instead of origins, examination sets rank by root, hidden root, allowance, real sect tasks, deep NPCs, new art and motion in the game | 🟡 parts A–F1 and E built, playtest build 2 out; next your notes, then F2 (rest of the art redo) |
+| M1b.3 | **Living sects** (`DESIGN/19-m1b3-living-sects.md`, your r2 notes): bigger text, homes instead of origins, examination sets rank by root, hidden root, allowance, real sect tasks, deep NPCs, new art and motion in the game | 🟡 parts A–F1 and E built, playtest build 2 out; your notes go into L1; F2 is replaced by the parts kits (L2, L3, L8) |
 | M1c+ | Remaining M1 core systems (arts collection/loadouts, treasures, crafts, market, NPC tiers, karma/fortune, legacy, settings) in playable sub-builds | ⬜ |
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
 
 ## Ideas / Backlog
+- After version 1 (you, 2026-12-22): found your own sect · rise to elder or sect master and give orders · the other seven regions · the other six companions · front and back views of figures · adult pictures built from parts · live AI text as an option
 - Heavenly flames: capture and refine natural flames (with M1c alchemy)
 - Soul clone / avatar (Nascent Soul)
 - Restrictions craft (with formations)
