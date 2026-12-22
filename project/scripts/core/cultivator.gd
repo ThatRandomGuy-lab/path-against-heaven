@@ -2,7 +2,9 @@ class_name Cultivator
 extends RefCounted
 ## M1a: the player's cultivator (one life). Saved inside the "life" section of a save slot.
 
-var name := "Lin Mo"
+var name := "Lin Mo"            # the full name, "Surname Given"
+var surname := "Lin"
+var given := "Mo"
 var gender := "male"
 var start := "qingxu"            # M1b.2c: qingxu | xuanji | xuesha | wanderer (Cultivation.STARTS)
 var sect := "Qingxu Sect"        # "" for the Wanderer
@@ -61,6 +63,23 @@ var flags := {}
 var log: Array = []              # [day, text]
 var chronicle: Array = []        # M1b.1: milestones only [day, text]
 var stats := {"fights": 0, "wins": 0, "seclusion_days": 0.0, "breakthroughs": 0, "failed_breakthroughs": 0, "tribulations": 0}
+
+## The full name, split: the first word is the surname, the rest the given name; a single word is a given name.
+func set_name_from(full: String) -> void:
+	var parts := full.split(" ", false)
+	set_names(String(parts[0]) if parts.size() > 1 else "", " ".join(parts.slice(1) if parts.size() > 1 else parts))
+
+func set_names(p_surname: String, p_given: String) -> void:
+	surname = p_surname
+	given = p_given
+	name = ("%s %s" % [surname, given]).strip_edges()
+
+## How people address you (DESIGN/16): never empty, even with only one of the two names.
+func address_surname() -> String:
+	return surname if surname != "" else given
+
+func address_given() -> String:
+	return given if given != "" else surname
 
 func age_years() -> float:
 	return (day - birth_day) / Cultivation.DAYS_PER_YEAR
@@ -154,7 +173,7 @@ func rebuild_chronicle() -> void:
 
 func to_dict() -> Dictionary:
 	var d := {}
-	for k in ["name", "gender", "start", "sect", "rank", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
+	for k in ["name", "surname", "given", "gender", "start", "sect", "rank", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
 			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
 			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "chronicle", "stats"]:
@@ -166,6 +185,8 @@ static func from_dict(d: Dictionary) -> Cultivator:
 	for k in d:
 		if k in c and not k in ["dao_heart", "fortune"]:   # now derived from attributes
 			c.set(k, d[k])
+	if not d.has("surname"):   # saves from before surname and given name were kept apart
+		c.set_name_from(c.name)
 	c.realm = int(c.realm)
 	c.layer = int(c.layer)
 	for k in Attributes.LIST:
@@ -190,7 +211,7 @@ static func create(p_name: String, p_gender: String, p_start: String, p_root: Di
 		p_difficulty: String, p_death_mode: String, rng: RandomNumberGenerator, talents := {}) -> Cultivator:
 	var c := Cultivator.new()
 	var sd: Dictionary = Cultivation.STARTS[p_start]
-	c.name = p_name
+	c.set_name_from(p_name)
 	c.gender = p_gender
 	c.start = p_start
 	c.sect = String(sd.sect)

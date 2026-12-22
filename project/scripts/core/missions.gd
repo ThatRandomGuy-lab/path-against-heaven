@@ -53,7 +53,20 @@ const QUARTERS_QI := 1.2
 static func data(l: Life) -> Dictionary:
 	if not l.world.has("missions"):
 		l.world["missions"] = {"board": [], "board_day": -999.0, "active": [], "next_id": 1, "bought": {}}
+	_drop_dark(l.world.missions)
 	return l.world.missions
+
+## Raid missions belong to the dark path: with it off they leave the board and your missions, without penalty or
+## notice. Every read goes through data(), so switching it off hides them at once. The board refills monthly.
+static func _drop_dark(d: Dictionary) -> void:
+	GameSettings.load_once()
+	if GameSettings.dark:
+		return
+	for key in ["board", "active"]:
+		var list: Array = d.get(key, [])
+		for m in list.duplicate():
+			if String(m.kind) == "raid":
+				list.erase(m)
 
 static func sect_info(l: Life) -> Dictionary:
 	return SECTS.get(l.c.sect, {})

@@ -134,7 +134,7 @@ func _set_story_vars() -> void:
 	for kv in [["realm", c.realm], ["layer", c.layer], ["ladder", int(life.ladder())], ["start", c.start],
 			["location", c.location], ["region", String(life.here().get("region", ""))], ["stones", c.spirit_stones],
 			["age", int(c.age_years())], ["injured", c.injury_days > 0.0], ["tide", World.tide_active(life)],
-			["toggle18", GameSettings.adult], ["name", c.name], ["male", c.gender == "male"],
+			["toggle18", GameSettings.adult], ["name", c.name], ["surname", c.address_surname()], ["given", c.address_given()], ["male", c.gender == "male"],
 			["sect", c.sect], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
 			["spring", life.spring_flowing()], ["raid", World.raid_active(life)], ["dark", GameSettings.dark],
 			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)]]:

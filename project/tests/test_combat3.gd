@@ -5,6 +5,29 @@ func check(c: bool, m: String) -> void:
 	if c: print("PASS ", m)
 	else: fails += 1; print("FAIL ", m)
 
+## M1b.2c: every technique name under the skill bar fits in two lines at every text size.
+func _hud_names() -> void:
+	GameSettings.load_once()
+	var scale0 := GameSettings.text_scale
+	var names: Array = Arts.TECH.values().map(func(t): return String(t.name))
+	for form in Arts.FORMS:   # the basic art's box: "Form · Element"
+		for el in Arts.ELEMENTS:
+			names.append("%s · %s" % [Arts.FORMS[form].name, Arts.ELEMENTS[el].name])
+	for sc in [1.0, 1.2, 1.4]:
+		GameSettings.text_scale = sc
+		var bad := []
+		var smaller := []
+		for n in names:
+			var fit := CombatHud.fit_name(ThemeDB.fallback_font, n)
+			var full := CombatHud.scaled(CombatHud.NAME_PX)
+			if not fit.fits or (fit.lines as Array).size() > 2 or " ".join(fit.lines) != n or int(fit.px) < ceili(full * CombatHud.NAME_MIN):
+				bad.append(n)
+			elif int(fit.px) < full:
+				smaller.append("%s %d/%d" % [n, int(fit.px), full])
+		print("INFO text %d%%: smaller font for %s" % [roundi(sc * 100.0), str(smaller)])
+		check(bad.is_empty(), "text %d%%: all %d HUD technique names fit in two lines (%s)" % [roundi(sc * 100.0), names.size(), str(bad)])
+	GameSettings.text_scale = scale0
+
 func world(mode: String, sd: int, extra := {}) -> CombatWorld:
 	var w := CombatWorld.new()
 	root.add_child(w)
@@ -235,5 +258,6 @@ func _initialize() -> void:
 	var a1 := world("duel_rival", 42); a1.player_auto = true; var r1 := a1.simulate(150.0); var t1 := a1.elapsed; a1.queue_free()
 	var a2 := world("duel_rival", 42); a2.player_auto = true; var r2 := a2.simulate(150.0); var t2 := a2.elapsed; a2.queue_free()
 	check(r1 == r2 and is_equal_approx(t1, t2), "deterministic with the same seed")
+	_hud_names()
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

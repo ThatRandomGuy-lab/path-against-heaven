@@ -17,6 +17,9 @@ const TEXT := Color(0.94, 0.92, 0.86)
 const DIM := Color(0.62, 0.6, 0.55)
 const HP_COL := Color(0.8, 0.16, 0.14)
 const QI_COL := Color(0.22, 0.68, 0.8)
+const NAME_PX := 12        # technique names under the skill boxes (before the Text size setting)
+const NAME_W := 86.0       # their widest line: the boxes are 88 apart, so neighbours never touch
+const NAME_MIN := 0.75     # a name that does not fit in two lines gets a smaller font, down to this share
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -69,8 +72,14 @@ func _panel(r: Rect2, radius := 10.0, fill := PANEL, line := LINE) -> void:
 	draw_style_box(sb, r)
 
 func _text(pos: Vector2, t: String, size: int, col := TEXT, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0, font: Font = null) -> void:
+	_text_px(pos, t, scaled(size), col, align, width, font)
+
+## A HUD font size after the Text size setting (only 60% of it: the HUD's boxes are tight).
+static func scaled(size: int) -> int:
+	return int(round(size * (1.0 + (GameSettings.text_scale - 1.0) * 0.6)))
+
+func _text_px(pos: Vector2, t: String, size: int, col := TEXT, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0, font: Font = null) -> void:
 	var f := font if font else _font()
-	size = int(round(size * (1.0 + (GameSettings.text_scale - 1.0) * 0.6)))   # Text size setting (the HUD's boxes are tight)
 	draw_string_outline(f, pos, t, align, width, size, 4, Color(0, 0, 0, 0.75))
 	draw_string(f, pos, t, align, width, size, col)
 
@@ -145,11 +154,16 @@ func _statuses(pos: Vector2, a: Actor, right := false) -> void:
 func _player_frame(p: Actor) -> void:
 	_panel(Rect2(14, 14, 520, 128), 14)
 	_portrait(Vector2(76, 78), 50, _tex(Ui.hero_portrait(String((world.life_opts.get("hero_stats", {}) as Dictionary).get("gender", "male")))), "我")
-	_text(Vector2(142, 52), p.fname, 32, TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, brush)
 	var rn := _short_realm(p.realm_name)
-	var bw := _font().get_string_size(rn, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 16
-	_panel(Rect2(142 + brush.get_string_size(p.fname, HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x + 12, 30, bw, 24), 12, Color(0.5, 0.12, 0.08, 0.9), GOLD)
-	_text(Vector2(142 + brush.get_string_size(p.fname, HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x + 20, 48), rn, 14)
+	var bw := _font().get_string_size(rn, HORIZONTAL_ALIGNMENT_LEFT, -1, scaled(14)).x + 16
+	# a long name gets a smaller font, so the realm badge stays inside the frame
+	var px := scaled(32)
+	while px > scaled(16) and brush.get_string_size(p.fname, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > 370.0 - bw:
+		px -= 1
+	var nw := brush.get_string_size(p.fname, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	_text_px(Vector2(142, 52), p.fname, px, TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, brush)
+	_panel(Rect2(142 + nw + 12, 30, bw, 24), 12, Color(0.5, 0.12, 0.08, 0.9), GOLD)
+	_text(Vector2(142 + nw + 20, 48), rn, 14)
 	var hpmax := p.max_hp if p.max_hp < 1e8 else 1.0
 	_bar(Rect2(142, 64, 370, 20), p.hp / p.max_hp, HP_COL, false, p.shield / hpmax,
 		("%d / %d" % [p.hp, p.max_hp]) + (("  +%d" % p.shield) if p.shield > 0 else "") if p.max_hp < 1e8 else "∞")
@@ -431,9 +445,9 @@ func _skill_box(pos: Vector2, s: Array, p: Actor) -> void:
 	if auto:
 		_panel(Rect2(pos + Vector2(42, -8), Vector2(38, 18)), 6, Color(0.45, 0.3, 0.05, 0.95), GOLD)
 		draw_string(f, pos + Vector2(46, 6), "AUTO", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1, 0.9, 0.6))
-	var lines := _wrap(name, 12)
-	for i in lines.size():
-		_text(pos + Vector2(-8, 94 + i * 14), lines[i], 12, TEXT if ready else DIM, HORIZONTAL_ALIGNMENT_CENTER, 92)
+	var fit := fit_name(f, name)
+	for i in (fit.lines as Array).size():
+		_text_px(pos + Vector2(38.0 - NAME_W / 2.0, 94 + i * 14), fit.lines[i], int(fit.px), TEXT if ready else DIM, HORIZONTAL_ALIGNMENT_CENTER, NAME_W)
 
 ## M1b.2: awakened physique / bone / eye skills (V / B / N), above the right end of the skill bar.
 func _talent_bar(p: Actor) -> void:
@@ -504,16 +518,28 @@ func _glyph_for(id: String) -> String:
 		"swords": "剑", "sword_wall": "幕", "summon_beast": "狼", "ink_domain": "墨", "thunder": "雷",
 		"sword_storm": "剑", "spear_halo": "日"}.get(id, "术")
 
-func _wrap(s: String, max_chars: int) -> Array:
-	var words := s.split(" ")
+## A technique name under its box: {lines (at most two), px, fits}. The normal size when it fits; else the
+## largest smaller size that does, down to NAME_MIN of normal.
+static func fit_name(f: Font, name: String) -> Dictionary:
+	var full := scaled(NAME_PX)
+	var lines: Array = []
+	for px in range(full, ceili(full * NAME_MIN) - 1, -1):
+		lines = _wrap(f, name, px)
+		if lines.size() <= 2 and lines.all(func(x): return f.get_string_size(x, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= NAME_W):
+			return {"lines": lines, "px": px, "fits": true}
+	return {"lines": lines.slice(0, 2), "px": ceili(full * NAME_MIN), "fits": false}
+
+## Break a name between words so each line is at most NAME_W wide at this size.
+static func _wrap(f: Font, s: String, px: int) -> Array:
 	var out: Array = []
 	var cur := ""
-	for w in words:
-		if (cur + " " + w).strip_edges().length() > max_chars and cur != "":
+	for w in s.split(" "):
+		var longer := (cur + " " + w).strip_edges()
+		if cur != "" and f.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > NAME_W:
 			out.append(cur)
 			cur = w
 		else:
-			cur = (cur + " " + w).strip_edges()
+			cur = longer
 	if cur != "":
 		out.append(cur)
-	return out.slice(0, 2)
+	return out

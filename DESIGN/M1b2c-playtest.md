@@ -1,6 +1,8 @@
-# M1b.2c playtest checklist
+# M1b.2c playtest checklist (build r2)
 
-Unzip `path-against-heaven-m1b2c-windows.zip` and run `path-against-heaven.exe`. If Windows shows a blue SmartScreen warning (the game isn't signed), choose More info, then Run anyway.
+**New in r2, from your notes:** surname and given name boxes with a Random name button; going back in creation and returning rolls that page again with full rerolls. Also fixed: the promotion text names your own sect, raid missions vanish when Dark path is off, long technique names fit.
+
+Unzip `path-against-heaven-m1b2c-r2-windows.zip` and run `path-against-heaven.exe`. If Windows shows a blue SmartScreen warning (the game isn't signed), choose More info, then Run anyway.
 
 Start a **new life**: saves from 2b don't carry over. Cultivating and hunting alone, a Qi Condensation life should take 20–30 minutes; missions, events and secret realms can make it one to two hours. You don't need to do everything; the ★ rows matter most.
 

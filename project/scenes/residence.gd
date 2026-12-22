@@ -292,7 +292,10 @@ func _refresh() -> void:
 	for ch in stat_box.get_children():
 		ch.queue_free()
 	var st: Dictionary = Cultivation.STARTS[c.start]
-	stat_box.add_child(Ui.label(c.name, 34))
+	var who := Ui.label(c.name, 34)
+	who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # "Surname Given" can be long
+	who.custom_minimum_size = Vector2(380, 0)
+	stat_box.add_child(who)
 	stat_box.add_child(Ui.label("%s · %s" % [st.name, "Male" if c.gender == "male" else "Female"], 22))
 	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % Cultivation.FOUNDATION[c.foundation] if c.foundation >= 0 else ""), Vector2(390, 50), 28))
 	bar = ProgressBar.new()

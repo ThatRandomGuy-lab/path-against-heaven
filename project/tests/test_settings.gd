@@ -92,6 +92,41 @@ func _raid_offers(events: EventPanel, seed_val: int) -> Array:
 	events.visible = false
 	return [mission, lead]
 
+## Switching the dark path off drops an accepted raid mission and hides a posted one, with no penalty.
+func _accepted_raid(button: Button) -> void:
+	button.pressed.emit()   # on
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 70
+	var cv := Cultivator.create("Raider", "male", "xuesha", Talents.roll_root(rng), "fate", "cultivator", "choose", rng,
+		{"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	var l := Life.start_new(cv, 70, "test_settings")
+	World.raid(l).merge({"stage": "active", "end": l.c.day + 90.0, "count": 1}, true)
+	var raid_of := func(list: Array): return list.filter(func(m): return String(m.kind) == "raid")
+	var board := MissionHall.board(l)
+	var other: Dictionary = board.filter(func(m): return String(m.kind) != "raid")[0]
+	MissionHall.accept(l, int(raid_of.call(board)[0].id))
+	MissionHall.accept(l, int(other.id))
+	l.c.contribution = 50
+	var infamy := l.c.infamy
+	button.pressed.emit()   # off
+	var active: Array = MissionHall.data(l).active
+	check(raid_of.call(active).is_empty() and active.size() == 1 and int(active[0].id) == int(other.id), "off: the accepted raid mission is dropped, the other mission stays")
+	check(l.c.contribution == 50 and l.c.infamy == infamy and not MissionHall.journal(l).any(func(s): return String(s).begins_with("Lead the raid")), "without a penalty, and gone from the journal")
+	button.pressed.emit()   # on: put a raid on the board, then switch off
+	MissionHall.data(l).merge({"board": [], "board_day": -999.0}, true)
+	var drawn := MissionHall.board(l)
+	var had: bool = raid_of.call(drawn).size() == 1
+	button.pressed.emit()
+	var shown := MissionHall.board(l)
+	check(had and raid_of.call(shown).is_empty() and shown.size() == MissionHall.BOARD_SIZE - 1, "off: a posted raid leaves the board, the other missions stay")
+	l.news.clear()
+	MissionHall.data(l).active.clear()
+	l.c.day += MissionHall.REFRESH + 1.0
+	var refilled := MissionHall.board(l)
+	check(refilled.size() == MissionHall.BOARD_SIZE and raid_of.call(refilled).is_empty(), "the board is full again at its next refresh, without a raid")
+	l.pass_time(60.0)
+	check(not l.news.any(func(s): return String(s).contains("Lead the raid")), "and no raid ever runs out of time")
+
 ## M1b.2c 2.10d: the "Dark path" button: off by default, saved and loaded back, and it shows or hides the raid.
 func _dark_path() -> void:
 	var rt = load("res://addons/inkgd/ink_runtime.gd").new()
@@ -124,6 +159,7 @@ func _dark_path() -> void:
 		_reload()
 		check(not GameSettings.dark and b.text == "Dark path: Off", "pressing it again turns it off, also in the file")
 		check(_raid_offers(events, 63) == [false, false], "off again: both are hidden")
+		_accepted_raid(b)
 	sp.queue_free()
 	events.queue_free()
 	await process_frame

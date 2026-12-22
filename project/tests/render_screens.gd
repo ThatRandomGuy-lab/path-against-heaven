@@ -76,7 +76,8 @@ func _drop(h: Node) -> void:
 func _life(start: String, loc: String) -> Life:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 12
-	var cv := Cultivator.create("Lin Mo", "male", start, Talents.roll_root(rng), "fate", "cultivator", "choose", rng)
+	# the disciple has the longest name the two boxes allow, so name lines are checked at their widest
+	var cv := Cultivator.create("Shangguan Wanqingxiang" if start == "xuanji" else "Lin Mo", "male", start, Talents.roll_root(rng), "fate", "cultivator", "choose", rng)
 	var l := Life.start_new(cv, 12, "shot_screens")
 	l.c.layer = 9
 	l.c.spirit_stones = 1640
@@ -151,7 +152,7 @@ func _initialize() -> void:
 			_finding("create", "page did not open", str(i + 1))
 		await _shot("create_%d" % (i + 1), h)
 	await _drop(h)
-	root.set_meta("combat_opts", {"mode": "duel_rival", "element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"})
+	root.set_meta("combat_opts", _life("xuanji", "").fight_opts("spar"))   # the longest name on the combat HUD
 	var fight: Node = load("res://scenes/combat.tscn").instantiate()   # its root is a plain Node
 	sub.add_child(fight)
 	for i in 8:

@@ -39,7 +39,13 @@ const DEATHS := [["choose", "Choose at death"], ["legacy", "Continue as an heir"
 const INK := Color(0.15, 0.1, 0.08)
 const LIGHT := Color(0.97, 0.93, 0.84)
 
-var name_edit: LineEdit
+var surname_edit: LineEdit
+var given_edit: LineEdit
+var random_name_btn: Button
+var name_auto := true        # the boxes hold the default or a rolled name (it follows the gender)
+var _fallback_name := {}     # the name used while both boxes are empty (kept, so sidebar and new life agree)
+var choice_used := false     # Choice mode was visited: a Fate re-roll must not change its base attributes
+var choice_base := {}        # Choice's base attributes once a Fate re-roll has replaced the rolled ones
 var gender_btns := {}
 var portrait: TextureRect
 var start_btns := {}
@@ -227,15 +233,15 @@ func _build_identity(pv: VBoxContainer) -> void:
 	col.add_theme_constant_override("separation", 14)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
-	col.add_child(Ui.label("Name", 24))
-	name_edit = LineEdit.new()
-	name_edit.text = "Lin Mo"
-	name_edit.max_length = 24
-	name_edit.custom_minimum_size = Vector2(520, 60)
-	name_edit.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	name_edit.add_theme_font_size_override("font_size", Ui.fs(26))
-	name_edit.text_changed.connect(func(_t): _refresh())
-	col.add_child(name_edit)
+	var names := _row(20)
+	col.add_child(names)
+	surname_edit = _name_box(names, "Surname", "Lin")
+	given_edit = _name_box(names, "Given name", "Mo")
+	surname_edit.focus_next = surname_edit.get_path_to(given_edit)
+	given_edit.focus_previous = given_edit.get_path_to(surname_edit)
+	random_name_btn = _small_btn("Random name", _random_name)
+	random_name_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	col.add_child(random_name_btn)
 	col.add_child(Ui.label("Gender", 24))
 	var grow := _row()
 	col.add_child(grow)
@@ -246,11 +252,60 @@ func _build_identity(pv: VBoxContainer) -> void:
 		gender_btns[g] = b
 	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. (Portrait art comes in a later art pass.)", 19, 760))
 
-func _set_gender(g: String) -> void:
-	gender = g
-	if g == "female" and name_edit.text == "Lin Mo": name_edit.text = "Lin Xue"
-	elif g == "male" and name_edit.text == "Lin Xue": name_edit.text = "Lin Mo"
+## One labelled name box; typing in it makes the name yours (the gender no longer changes it).
+func _name_box(row: HBoxContainer, title: String, text: String) -> LineEdit:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	row.add_child(v)
+	v.add_child(Ui.label(title, 24))
+	var e := LineEdit.new()
+	e.text = text
+	e.max_length = 12
+	e.custom_minimum_size = Vector2(300, 60)
+	e.add_theme_font_size_override("font_size", Ui.fs(26))
+	e.text_changed.connect(func(_t):
+		name_auto = false
+		_refresh())
+	v.add_child(e)
+	return e
+
+func _random_name() -> void:
+	var n := CharNames.random(gender, rng, String(_full_name()))
+	surname_edit.text = n.surname
+	given_edit.text = n.given
+	name_auto = true
 	_refresh()
+
+func _set_gender(g: String) -> void:
+	if g != gender:
+		gender = g
+		_fallback_name = {}
+		if name_auto:   # an untouched default or rolled name follows the gender; the surname stays
+			var was := given_edit.text
+			if was in ["Mo", "Xue"]:
+				given_edit.text = "Xue" if g == "female" else "Mo"
+			else:
+				given_edit.text = CharNames.given_name(g, rng, was)
+	_refresh()
+
+## Trimmed, single spaces, first letter capital.
+static func _tidy(s: String) -> String:
+	var out := " ".join(s.split(" ", false)).strip_edges()
+	return out if out == "" else out[0].to_upper() + out.substr(1)
+
+## {surname, given} as the new life will have them: one box may be empty; both empty gives a random name.
+func _name_parts() -> Dictionary:
+	var s := _tidy(surname_edit.text) if surname_edit else "Lin"
+	var g := _tidy(given_edit.text) if given_edit else "Mo"
+	if s == "" and g == "":
+		if _fallback_name.is_empty():
+			_fallback_name = CharNames.random(gender, rng)
+		return _fallback_name
+	return {"surname": s, "given": g}
+
+func _full_name() -> String:
+	var n := _name_parts()
+	return ("%s %s" % [n.surname, n.given]).strip_edges()
 
 # ---------------------------------------------------------------- page 2: the four start cards
 func _build_starts(pv: VBoxContainer) -> void:
@@ -360,6 +415,7 @@ func _build_root(pv: VBoxContainer) -> void:
 
 func _set_mode(m: String) -> void:
 	root_mode = m
+	choice_used = choice_used or m == "choice"
 	_refresh(true)
 
 # ---------------------------------------------------------------- page 4: talents and attributes
@@ -427,7 +483,7 @@ func _place(a: String, d: int) -> void:
 	var cur := int(placement.get(a, 0))
 	if d > 0:
 		var cval: Dictionary = Creation.validate(_choice_spec())
-		if int(cval.attr_left) <= 0 or float(attrs.get(a, 15.0)) + cur + 1 > Creation.ATTR_CAP:
+		if int(cval.attr_left) <= 0 or float(_choice_base().get(a, 15.0)) + cur + 1 > Creation.ATTR_CAP:
 			return
 	var nv := maxi(0, cur + d)
 	if nv == 0:
@@ -523,19 +579,44 @@ func _go(p: int) -> void:
 	for i in p:
 		if _page_problem(i) != "":
 			return
+	var forward := p > page
 	page = p
+	choice_used = choice_used or root_mode == "choice"
 	for i in pages.size():
 		(pages[i] as Control).visible = i == p
 	sidebar.visible = p >= 2
 	page_scroll.scroll_vertical = 0
 	var first := not _seen.has(p)
 	_seen[p] = true
+	# M1b.2c playtest (DESIGN/15 §12): coming forward onto a Fate roll again rolls it anew, rerolls restored.
+	# Going back onto a page, or jumping over it, changes nothing.
+	var again := forward and not first and root_mode == "fate" and p in [2, 3]
+	if again:
+		_roll_page(p)
 	if p == 2:
-		_refresh(first, "")
+		_refresh(first or again, "")
 	elif p == 3:
-		_refresh(false, "all" if first else "")
+		_refresh(false, "all" if first or again else "")
 	else:
 		_refresh()
+
+## Page 3 (index 2) rolls the root; page 4 the talents and attributes.
+func _roll_page(p: int) -> void:
+	if p == 2:
+		rerolls["root"] = REROLLS.root
+		root = Talents.roll_root(rng)
+		return
+	if choice_used and choice_base.is_empty():
+		choice_base = attrs.duplicate()
+	for k in ["physique", "bone", "eye"]:
+		rerolls[k] = REROLLS[k]
+	_roll_talents()
+
+func _roll_talents() -> void:
+	talents = Talents.roll_set(rng)
+	if talents.bone.get("id", "") == "supreme_bone":
+		talents.bone["variant"] = ["palm", "light", "seal"][rng.randi_range(0, 2)]
+	attrs = Attributes.roll(rng)
 
 func _back() -> void:
 	if page == 0:
@@ -562,10 +643,8 @@ func _page_problem(p: int) -> String:
 func _roll_all() -> void:
 	rerolls = REROLLS.duplicate()
 	root = Talents.roll_root(rng)
-	talents = Talents.roll_set(rng)
-	if talents.bone.get("id", "") == "supreme_bone":
-		talents.bone["variant"] = ["palm", "light", "seal"][rng.randi_range(0, 2)]
-	attrs = Attributes.roll(rng)
+	_roll_talents()
+	choice_base = {}
 	chosen.clear()
 	for e in root.elements:
 		if not Talents.is_mutation(String(e)):
@@ -614,7 +693,7 @@ func _choice_root() -> Dictionary:
 ## The current Choice build as a Creation spec (root, talents, rolled base attributes, placed points).
 func _choice_spec() -> Dictionary:
 	return {"root": _choice_root(), "physique": choice_talent.physique, "bone": choice_talent.bone,
-		"eye": choice_talent.eye, "attrs": attrs, "placement": placement}
+		"eye": choice_talent.eye, "attrs": _choice_base(), "placement": placement}
 
 ## Choice is valid when the root holds 1–5 picks and the whole build passes Creation.validate (budget, cap).
 func _choice_valid() -> bool:
@@ -646,12 +725,18 @@ func _current_talents() -> Dictionary:
 		out[k] = {} if choice_talent[k] == "" else {"id": choice_talent[k], "stage": 0}
 	return out
 
+## Choice builds on the rolled attributes as they were when it was first used.
+func _choice_base() -> Dictionary:
+	return attrs if choice_base.is_empty() else choice_base
+
 ## Attributes for the new life: Fate passes its rolled values (Cultivator.create adds +5 Fortune);
 ## Choice adds the placed attribute points through Creation.apply_attrs.
 func _current_attrs() -> Dictionary:
-	if root_mode == "fate" or placement.is_empty():
+	if root_mode == "fate":
 		return attrs.duplicate()
-	var res: Dictionary = Creation.apply_attrs(attrs, placement)
+	if placement.is_empty():
+		return _choice_base().duplicate()
+	var res: Dictionary = Creation.apply_attrs(_choice_base(), placement)
 	return (res.attrs as Dictionary).duplicate()
 
 func _attr_text(k: String, v: float) -> String:
@@ -704,7 +789,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	var build_ok: bool = fate or (picks_ok and bool(cval.ok))
 	stone.set_root(r if root_ok else {}, restart_stone)
 	if fate:
-		root_hint.text = "The stone reads your root; each reroll tests again (%d left). Rerolls: root 3, physique 2, bone 2, eyes 1 (those three on the next page).\n\n%s\nSeclusion speed ×%.2f" % [int(rerolls.root), Talents.root_name(r), Talents.root_factor(r)]
+		root_hint.text = "The stone reads your root; each reroll tests again (%d left). Rerolls: root 3, physique 2, bone 2, eyes 1 (those three on the next page). Going back and returning rolls this page again.\n\n%s\nSeclusion speed ×%.2f" % [int(rerolls.root), Talents.root_name(r), Talents.root_factor(r)]
 	else:
 		root_hint.text = "Cost by element count: five 0 · four 1 · three 3 · two 5 · one 7. A fusion costs as many elements as its parents, +2. Heaven-born and Chaos roots come only from Fate.\n%s" % (
 			("This root costs %d of your 12 points." % Creation.root_cost(r)) if root_ok else ("Pick 1–5 elements." if not picks_ok else String(Creation.root_check(r).errors[0])))
@@ -728,7 +813,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 		(row.minus as Button).disabled = fate or placed <= 0
 		(row.plus as Button).disabled = fate or left_pts <= 0 or v + 1.0 > Creation.ATTR_CAP + 0.001
 	if fate:
-		attr_note.text = "Rolled at birth. Fate adds +5 hidden Fortune (shown here)."
+		attr_note.text = "Rolled at birth. Fate adds +5 hidden Fortune (shown here). Going back and returning rolls this page again."
 	else:
 		attr_note.text = "Attribute points: %d placed, %d left (each unspent creation point = 3). No attribute may pass %d at birth." % [int(cval.get("placed", 0)), left_pts, int(Creation.ATTR_CAP)]
 	# page 5
@@ -783,8 +868,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 			reachable = false
 
 func _display_name() -> String:
-	var nm := name_edit.text.strip_edges() if name_edit else ""
-	return nm if nm != "" else ("Lin Xue" if gender == "female" else "Lin Mo")
+	return _full_name()
 
 func _diff_name() -> String:
 	for d in DIFFS:
@@ -799,13 +883,13 @@ func _death_name() -> String:
 	return death_mode
 
 func _make_cultivator() -> Cultivator:
-	var nm := name_edit.text.strip_edges()
-	if nm == "":
-		nm = "Lin Mo"
+	var names := _name_parts()
 	var t := _current_talents()
 	t["attrs"] = _current_attrs()
-	return Cultivator.create(nm, gender, start, _current_root(), root_mode, difficulty,
+	var cv := Cultivator.create(_full_name(), gender, start, _current_root(), root_mode, difficulty,
 		death_mode if difficulty == "cultivator" else ("legacy" if difficulty == "heaven" else "restart"), rng, t)
+	cv.set_names(names.surname, names.given)   # keeps a two-word surname or given name as typed
+	return cv
 
 func _begin() -> void:
 	if root_mode == "choice" and not _choice_valid():

@@ -83,6 +83,19 @@ Sheet and clip: `11_female_fighter`. The male figure is slimmed around its spine
 
 The switch at 18 follows the portraits' youth/adult rule and must be a check in code. **To finish in the final rig:** cut the hands by skin colour (they take a bit of trouser now), shoulder cuts for sleeves, remove the modern-looking trouser pocket.
 
+## Clean rigs (8 Buzz more) ✅ and the motion pass **(you: "nothing out of place")**
+`12_clean_rigs`: male, female 18+, female 15–17. A new cutter (`tools/portrait_parts/fighter_rig.py`, one settings file per figure in `figures/`) replaces the old polygon cuts:
+- parts follow the drawn seams; every joint has a rounded overlap, so bends open no gap;
+- limbs tuck under the shoulder, cuff, trouser cuff and collar; the body behind the arm and fist is rebuilt;
+- no backdrop specks in the hair, no crumbs.
+
+Finished parts are in `art/rigs_c/` and are **not in the game yet**: the playtest build keeps the old figure.
+
+**Still to polish (task A1):** the far shoulder shows a hard point when the arm swings back; a small step on the hip; a sword grip that sits in the fist; feet that slide or sink; stiff in-betweens in every move. Then the rigs go into the game with the switch at 18.
+
+## Main cast (batch 9a, 84 of 100 Buzz) ✅
+14 portraits in `DESIGN/shots/cast/main_cast.jpg`; looks and names in `art/CHARACTER_SHEETS.md`. Not in the game yet.
+
 ## Creation parts list (your choices of 2026-12-22)
 | Part, per gender | Count | Notes |
 |---|---|---|

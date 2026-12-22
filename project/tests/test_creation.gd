@@ -11,6 +11,236 @@ func check(c: bool, m: String) -> void:
 	if c: print("PASS ", m)
 	else: fails += 1; print("FAIL ", m)
 
+func _new_screen() -> Control:
+	var cr: Control = load("res://scenes/create.tscn").instantiate()
+	root.add_child(cr)
+	await process_frame
+	return cr
+
+## The Fate roll as one string: root, talents and base attributes.
+func _roll(cr: Control) -> Array:
+	return [str(cr.root), str(cr.talents), str(cr.attrs)]
+
+## What must survive every kind of navigation.
+func _picks(cr: Control) -> String:
+	return str([cr.surname_edit.text, cr.given_edit.text, cr.gender, cr.start, cr.root_mode, cr.difficulty, cr.death_mode, cr.slot,
+		cr.chosen, cr.choice_talent, cr.placement])
+
+## The sidebar's root, talents, attributes and name are the ones the new life gets.
+func _sidebar_is_life(cr: Control) -> String:
+	cr._refresh()
+	var made: Cultivator = cr._make_cultivator()
+	var bad := []
+	if not cr.summary.text.contains("[b]%s[/b]" % made.name):
+		bad.append("name " + made.name)
+	if not cr.info.text.contains(Talents.root_name(made.root)):
+		bad.append("root " + Talents.root_name(made.root))
+	for pair in made.talent_slots():
+		var t: Dictionary = pair[1]
+		var id := String(t.get("id", ""))
+		var want := "%s: %s" % [Talents.KIND_NAME[pair[0]], "none" if id == "" else String(Talents.data(pair[0], id).name)]
+		if not cr.summary.text.contains(want):
+			bad.append(want)
+	for k in Attributes.LIST:
+		var v := float(made.attrs[k])
+		var shown := Attributes.fortune_word(v) if k == "fortune" else "%d [color=#5e4426]%s" % [roundi(v), Attributes.grade(v)]
+		var label: String = Attributes.NAME[k].replace("Divine Sense", "Div. Sense").replace("Comprehension", "Compr.")
+		if not cr.attr_label.text.contains("%s [b]%s" % [label, shown]):
+			bad.append(k)
+	return "" if bad.is_empty() else str(bad)
+
+## M1b.2c playtest (DESIGN/15 §12): what a page keeps and what it rolls again, forward, back and by the step bar.
+func _paging() -> void:
+	var cr := await _new_screen()
+	cr.rng.seed = 99
+	cr._roll_all()
+	cr._set_start("xuesha")
+	cr._set_gender("female")
+	cr.difficulty = "mortal"
+	cr.slot = "life2"
+	var picks := _picks(cr)
+	var first := _roll(cr)
+	for p in 5:
+		cr._go(p)
+	check(_roll(cr) == first and _picks(cr) == picks, "Fate, first visit of every page forward: the opening roll stands")
+	for p in [3, 2, 1, 0]:
+		cr._go(p)
+	check(_roll(cr) == first and _picks(cr) == picks, "Fate, every page back: nothing changes")
+	cr._go(4)
+	cr._go(0)
+	cr._go(4)
+	cr._go(2)
+	check(_roll(cr) == first and _picks(cr) == picks, "Fate, jumping over pages by the step bar, then back onto page 3: nothing changes")
+	# page 3: use a reroll, go back, return
+	cr._reroll("root")
+	var used := str(cr.root)
+	check(int(cr.rerolls.root) == 2, "a root reroll is used")
+	cr._go(1)
+	check(str(cr.root) == used and int(cr.rerolls.root) == 2, "going back changes nothing")
+	var old_talents := [str(cr.talents), str(cr.attrs)]
+	cr._go(2)
+	check(str(cr.root) != used and int(cr.rerolls.root) == 3 and [str(cr.talents), str(cr.attrs)] == old_talents, "page 3 forward again: a new root, 3 rerolls, talents and attributes untouched")
+	check(cr.stone.t == 0.0 and cr.root_hint.text.contains("rolls this page again"), "the stone ceremony plays again and the page says why")
+	cr._reroll("root")
+	check(int(cr.rerolls.root) == 2 and _sidebar_is_life(cr) == "", "reroll again; the sidebar is what the life gets %s" % _sidebar_is_life(cr))
+	# page 4
+	cr._go(3)
+	check(int(cr.rerolls.physique) == 2 and cr.attr_note.text.contains("rolls this page again"), "page 4 forward again")
+	cr._reroll("physique")
+	cr._reroll("bone")
+	cr._reroll("eye")
+	var t4 := [str(cr.talents), str(cr.attrs)]
+	var r4 := str(cr.root)
+	cr._go(2)
+	check([str(cr.talents), str(cr.attrs)] == t4 and str(cr.root) == r4 and int(cr.rerolls.physique) == 1, "page 4 back to 3: nothing changes")
+	cr._go(3)
+	check(cr.rerolls.physique == 2 and cr.rerolls.bone == 2 and cr.rerolls.eye == 1 and [str(cr.talents), str(cr.attrs)] != t4 and int(cr.rerolls.root) == 2,
+		"page 4 forward again: new talents and attributes, rerolls 2/2/1 (the root's used reroll stays used)")
+	check(str(cr.root) == r4, "the root stays when only page 4 is rolled again")
+	cr._reroll("eye")
+	check(int(cr.rerolls.eye) == 0 and _sidebar_is_life(cr) == "", "and can be rerolled again; sidebar matches %s" % _sidebar_is_life(cr))
+	cr._go(4)
+	var r5 := _roll(cr)
+	cr._go(2)
+	check(_roll(cr) == r5, "page 5 back to 3 keeps the whole roll")
+	cr._go(4)
+	check(_roll(cr) == r5 and _picks(cr).contains("mortal"), "3 to 5 by the step bar keeps it too, and difficulty and slot stay")
+	# ---- Choice: nothing is ever rolled; switching modes loses nothing
+	cr._go(2)
+	var fate := _roll(cr)
+	cr._set_mode("choice")
+	cr.chosen.clear()
+	cr._toggle("metal", true)
+	cr._toggle("water", true)
+	cr._go(3)
+	cr._set_start("wanderer")
+	(cr.talent_pick.physique as OptionButton).item_selected.emit((cr.talent_ids.physique as Array).find("war_body"))
+	cr._place("body", 1)
+	var cp := _picks(cr)
+	var base := str(cr._choice_base())
+	for p in [4, 3, 2, 1, 0, 1, 2, 3, 4, 0, 4, 2, 0, 3]:
+		cr._go(p)
+	check(_picks(cr) == cp and str(cr._choice_base()) == base and _roll(cr) == fate, "Choice: picks, talents, points and base attributes survive every navigation")
+	check(_sidebar_is_life(cr) == "", "Choice: the sidebar is what the life gets %s" % _sidebar_is_life(cr))
+	cr._go(2)
+	cr._set_mode("fate")
+	check(_roll(cr) == fate, "back to Fate on page 3: the same roll")
+	cr._set_mode("choice")
+	check(_picks(cr) == cp and str(cr._choice_base()) == base, "and the Choice build is still there")
+	cr._set_mode("fate")
+	cr._go(1)
+	cr._go(2)
+	cr._go(3)
+	check(_roll(cr) != fate and str(cr._choice_base()) == base and str(cr.chosen) == str({"metal": true, "water": true}) and cr.placement == {"body": 1},
+		"a Fate re-roll leaves the Choice picks, points and base attributes alone")
+	check(_sidebar_is_life(cr) == "", "sidebar matches after the re-roll %s" % _sidebar_is_life(cr))
+	cr.free()
+	await process_frame
+	# through the menu: Back on page 1 leaves the scene, so the next visit is a new screen
+	cr = await _new_screen()
+	check(cr.page == 0 and cr.surname_edit.text == "Lin" and cr.given_edit.text == "Mo" and cr.gender == "male" and cr.start == "qingxu" and cr.root_mode == "fate"
+		and cr.difficulty == "cultivator" and cr.rerolls == cr.REROLLS and cr.chosen.size() > 0 and cr.placement.is_empty() and cr.choice_base.is_empty(), "after the menu a new life starts afresh")
+	cr.free()
+	await process_frame
+
+func _type(e: LineEdit, t: String) -> void:
+	e.text = t
+	e.text_changed.emit(t)
+
+## M1b.2c playtest: surname and given name.
+func _names() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	var doubles := CharNames.SURNAMES.filter(func(n): return n in ["Ouyang", "Sima", "Shangguan", "Zhuge", "Murong", "Dongfang", "Nangong", "Ximen", "Situ", "Linghu"])
+	check(CharNames.SURNAMES.size() >= 55 and doubles.size() >= 6 and CharNames.MALE.size() >= 40 and CharNames.FEMALE.size() >= 40, "%d surnames (%d double), %d male and %d female given names" % [CharNames.SURNAMES.size(), doubles.size(), CharNames.MALE.size(), CharNames.FEMALE.size()])
+	var all: Array = CharNames.SURNAMES + CharNames.MALE + CharNames.FEMALE
+	check(all.all(func(n): return String(n).length() <= 12 and not String(n).contains(" ")), "every name is one word of at most 12 letters")
+	var bad := 0
+	var last := ""
+	for k in 3000:
+		var n := CharNames.random("female" if k % 2 == 0 else "male", rng, last)
+		var full := "%s %s" % [n.surname, n.given]
+		if full == last or CharNames.TAKEN.has(full):
+			bad += 1
+		last = full
+	check(bad == 0, "3000 rolled names: never the one you have, never a famous one")
+	var cr := await _new_screen()
+	check(cr.surname_edit.text == "Lin" and cr.given_edit.text == "Mo" and cr.surname_edit.max_length == 12 and cr.given_edit.max_length == 12, "page 1: Lin / Mo, 12 letters each")
+	check(cr.surname_edit.get_node(cr.surname_edit.focus_next) == cr.given_edit, "Tab goes from surname to given name")
+	cr._set_gender("female")
+	check(cr._full_name() == "Lin Xue", "untouched default follows the gender")
+	cr._set_gender("male")
+	cr.random_name_btn.pressed.emit()
+	var rolled: String = cr._full_name()
+	var fam: String = cr.surname_edit.text
+	check(rolled != "Lin Mo" and CharNames.MALE.has(cr.given_edit.text), "Random name rolls a male name (%s)" % rolled)
+	cr._set_gender("female")
+	check(cr.surname_edit.text == fam and CharNames.FEMALE.has(cr.given_edit.text), "a rolled name follows the gender, keeping the surname (%s)" % cr._full_name())
+	_type(cr.surname_edit, "  ou   yang ")
+	_type(cr.given_edit, "tian")
+	cr._set_gender("male")
+	check(cr._full_name() == "Ou yang Tian" and _sidebar_is_life(cr) == "", "a typed name is never replaced; it is trimmed and capitalised (%s)" % cr._full_name())
+	var made: Cultivator = cr._make_cultivator()
+	check(made.surname == "Ou yang" and made.given == "Tian" and made.name == "Ou yang Tian", "a two-word surname stays a surname")
+	_type(cr.surname_edit, "")
+	made = cr._make_cultivator()
+	check(made.name == "Tian" and made.surname == "" and made.given == "Tian" and made.address_surname() == "Tian", "given name only: you are addressed by it")
+	_type(cr.surname_edit, "Bai")
+	_type(cr.given_edit, "")
+	made = cr._make_cultivator()
+	check(made.name == "Bai" and made.surname == "Bai" and made.address_given() == "Bai", "surname only is allowed")
+	_type(cr.surname_edit, " ")
+	cr._refresh()
+	var shown: String = cr._full_name()
+	made = cr._make_cultivator()
+	check(made.name == shown and made.surname != "" and made.given != "" and cr.summary.text.contains(shown) and _sidebar_is_life(cr) == "", "both empty: a random name, the same in the sidebar and the life (%s)" % shown)
+	cr.free()
+	await process_frame
+	var cv := Cultivator.create("Shangguan Wanqing", "female", "qingxu", Talents.roll_root(rng), "fate", "cultivator", "choose", rng)
+	var back := Cultivator.from_dict(cv.to_dict())
+	check(back.surname == "Shangguan" and back.given == "Wanqing" and back.name == "Shangguan Wanqing", "surname and given name are saved and loaded")
+	cv.set_names("", "Mo")
+	back = Cultivator.from_dict(cv.to_dict())
+	check(back.surname == "" and back.given == "Mo", "an empty surname stays empty after loading")
+	var d := cv.to_dict()
+	d.erase("surname")
+	d.erase("given")
+	d["name"] = "Lin Mo Yan"
+	var old := Cultivator.from_dict(d)
+	d["name"] = "Mo"
+	var one := Cultivator.from_dict(d)
+	check(old.surname == "Lin" and old.given == "Mo Yan" and one.surname == "" and one.given == "Mo", "old saves: first word is the surname; a single word is the given name")
+
+var _address_cases := []
+
+func _addresses_setup() -> void:
+	_address_cases = [["xuesha", "xuesha_sect", "xuesha_tithe", "Disciple %s"], ["xuanji", "xuanji_sect", "elder_test", "\"Disciple %s"],
+		["xuesha", "willow_ferry", "raid_village", "Senior Brother %s"]]
+
+## M1b.2c playtest: the story addresses you by surname, or by the given name when you have none.
+func _addresses() -> void:
+	var rt = load("res://addons/inkgd/ink_runtime.gd").new()
+	root.add_child(rt)
+	await process_frame
+	var p := EventPanel.new()
+	p.auto = true
+	root.add_child(p)
+	await process_frame
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8
+	for case in _address_cases:
+		for names in [["Zhuge", "Yun", "Zhuge"], ["", "Yun", "Yun"]]:
+			var cv := Cultivator.create("x y", "male", case[0], Talents.roll_root(rng), "fate", "cultivator", "choose", rng)
+			cv.set_names(names[0], names[1])
+			var l := Life.start_new(cv, 8, "test_creation")
+			l.c.location = case[1]
+			World.raid(l).merge({"stage": "active", "end": l.c.day + 90.0, "count": 1}, true)
+			p.play(l, case[2], Callable())
+			var text := p.prose.get_parsed_text()
+			check(text.contains(String(case[3]) % names[2]), "%s says \"%s\"" % [case[2], String(case[3]) % names[2]])
+	p.queue_free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_creation.json"))
+
 func _initialize() -> void:
 	var tc_rng := RandomNumberGenerator.new()
 	tc_rng.seed = 5
@@ -290,10 +520,14 @@ func _initialize() -> void:
 	tc_cr.diff_btns.heaven.pressed.emit()
 	check(tc_cr.slot == "life3" and tc_cr.slot_btns.life3.button_pressed and tc_cr.difficulty == "heaven" and tc_cr.death_btns.choose.disabled and tc_cr.summary.text.contains("Heaven-Defier") and tc_cr.summary.text.contains("slot 3"), "1.7: picking slot 3 and Heaven-Defier updates the summary; death mode is locked")
 	tc_cr.gender_btns.female.pressed.emit()
-	check(tc_cr.gender == "female" and tc_cr.name_edit.text == "Lin Xue" and tc_cr.summary.text.contains("Lin Xue"), "1.7: picking Female renames the default Lin Mo to Lin Xue")
+	check(tc_cr.gender == "female" and tc_cr.surname_edit.text == "Lin" and tc_cr.given_edit.text == "Xue" and tc_cr.summary.text.contains("Lin Xue"), "1.7: picking Female renames the default Lin Mo to Lin Xue")
 	var tc_made17: Cultivator = tc_cr._make_cultivator()
 	check(tc_made17.difficulty == "heaven" and tc_made17.gender == "female" and String(tc_made17.physique.id) == "emperor" and tc_made17.root_mode == "choice", "1.7: the paged choices reach the new life")
 	tc_cr.free()
 	await process_frame
+	await _paging()
+	await _names()
+	_addresses_setup()
+	await _addresses()
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)
