@@ -6,6 +6,14 @@ uniform bool robe_on = false;
 uniform vec3 hair = vec3(0.16, 0.15, 0.19);
 uniform bool hair_on = false;
 varying vec4 vc;
+// body shapes (BodyShape): every row of the painting is stretched around an axis; same rule as BodyShape.at()
+uniform bool shape_on = false;
+uniform float k_row[7];
+uniform float k_width[7];
+uniform float k_axis[7];
+uniform vec4 src_rect = vec4(0.0, 0.0, 1.0, 1.0);   // the part's place in the painting: x, y, width, height
+uniform float pad = 0.0;                            // extra room left and right, in painting px
+varying vec2 src;
 
 vec3 rgb2hsv(vec3 c) {
 	vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
@@ -19,10 +27,34 @@ vec3 hsv2rgb(vec3 c) {
 	return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
 }
 
-void vertex() { vc = COLOR; }
+void vertex() {
+	vc = COLOR;
+	src = src_rect.xy + UV * src_rect.zw;
+	if (shape_on) {
+		float d = UV.x < 0.5 ? -pad : pad;
+		VERTEX.x += d;
+		src.x += d;
+	}
+}
 
 void fragment() {
-	vec4 t = texture(TEXTURE, UV);
+	vec2 uv = UV;
+	float inside = 1.0;
+	if (shape_on) {
+		float w = k_width[0];
+		float a = k_axis[0];
+		for (int i = 1; i < 7; i++) {
+			if (src.y > k_row[i - 1]) {
+				float k = smoothstep(k_row[i - 1], k_row[i], src.y);
+				w = mix(k_width[i - 1], k_width[i], k);
+				a = mix(k_axis[i - 1], k_axis[i], k);
+			}
+		}
+		uv.x = (a + (src.x - a) / w - src_rect.x) / src_rect.z;
+		inside = step(0.0, uv.x) * step(uv.x, 1.0);
+	}
+	vec4 t = texture(TEXTURE, uv);
+	t.a *= inside;
 	vec3 h = rgb2hsv(t.rgb);
 	if (robe_on) {
 		float k = smoothstep(0.385, 0.415, h.x) * (1.0 - smoothstep(0.535, 0.555, h.x)) * smoothstep(0.12, 0.24, h.y);

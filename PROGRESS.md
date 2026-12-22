@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** new plan waiting for your approval: milestone L0 of L8 (`DESIGN/21`). The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people. **Playtest build 2** is out; your notes go into L1.
+**Last updated:** 2026-12-22 · **Overall:** new plan approved; **L1 test region in progress**, 2 of 11 tasks done (`DESIGN/21`). The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people. **Playtest build 2** is out; your notes go into L1.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -29,7 +29,19 @@
 
 - 2026-12-22: "Do step 2&3 first": F1 and E before the playtest-1 fixes. People (`DESIGN/20`): the 12 suggested characters; a People list plus visits; 5 scenes each = 60; personality for you and them (5 pairs, starts neutral, changes people and special choices, never fight numbers). Portrait batch 9c: 64 of 70 Buzz.
 
-- 2026-12-22: **New direction** after nine question rounds (`DESIGN/21`, waiting for your approval): a living world without a fixed story, 300+ people, walkable regions, people and buildings from parts kits, heir or disciple after death, explicit text in version 1, new ideas wait in the backlog. The first build is a small test region. Forbidden list unchanged; new checks for family ties and for people you raised.
+- 2026-12-22: **New direction** after nine question rounds (`DESIGN/21`, approved by you the same day): a living world without a fixed story, 300+ people, walkable regions, people and buildings from parts kits, heir or disciple after death, explicit text in version 1, new ideas wait in the backlog. The first build is a small test region. Forbidden list unchanged; new checks for family ties and for people you raised.
+
+## L1 status (test region)
+| Task | Status |
+|---|---|
+| 1.1 Parts list and person description (`DESIGN/22`) | ✅ 94 parts listed, none painted for the kit yet |
+| 1.3 Body shapes and sliders | ✅ no Buzz spent |
+| 1.4 Make-a-person tool | 🟡 makes people and figure sheets; portrait sheet needs 1.2 |
+| 1.2 Painting test 1, people | ⏸ waiting for your OK on the cost |
+| 1.5 Painting test 2, buildings | ⏸ waiting for your OK on the cost |
+| 1.6–1.11 | ⬜ |
+
+**Checks:** 32 suites pass. The bullet speed test read 4.4, 7.6 and 8.7 ms in three runs (limit 8.0); this shared machine is noisy, and nothing in this step touches bullets.
 
 ## M1b.3 status (Living Sects, `DESIGN/19`)
 | Part | Status |

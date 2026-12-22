@@ -1,0 +1,104 @@
+extends SceneTree
+## L1.1 and L1.3: the people kit. Bodies keep their limits by age, stretched pieces still meet, descriptions survive a save.
+var fails := 0
+func check(ok: bool, m: String) -> void:
+	if ok: print("PASS ", m)
+	else: fails += 1; print("FAIL ", m)
+
+func _initialize() -> void:
+	# --- limits
+	for g in ["male", "female"]:
+		check(BodyShape.sliders(g, 17.99) == ["height", "shoulders", "weight"], "%s: before 18 only height, shoulders and weight" % g)
+		var wild := {"height": 9.0, "shoulders": -9.0, "weight": 9.0, "muscle": 1.0, "waist": 1.0, "hips": 1.0, "bust": 1.0, "stoop": 1.0}
+		var y := BodyShape.clean(wild, g, 17.99)
+		check(y.keys().all(func(k): return k in BodyShape.YOUTH_SLIDERS and absf(y[k]) <= BodyShape.YOUTH_LIMIT), "%s: a youth's body drops everything else" % g)
+		var a := BodyShape.clean(wild, g, 18.0)
+		check(a.values().all(func(v): return absf(v) <= 1.0) and a.has("hips") and a.has("bust") == (g == "female"), "%s: the adult sliders open at exactly 18" % g)
+	# --- pieces still meet, at the ends of every slider and for many random bodies
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for rig in ["m_c1", "f_adult", "f_youth"]:
+		var parts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/rigs/%s/rig.json" % rig)).parts
+		var worst := 0.0
+		var narrow := 9.0
+		var wide := 0.0
+		var order := true
+		for n in 400:
+			var b := {}
+			for s in BodyShape.ADULT_SLIDERS + BodyShape.WOMAN_SLIDERS:
+				b[s] = [-1.0, 0.0, 1.0][rng.randi_range(0, 2)] if n < 200 else rng.randf_range(-1, 1)
+			var sh := BodyShape.solve(b, parts)
+			var moved := BodyShape.shift_parts(parts, sh)
+			for k in [sh.torso] + sh.limbs.values():
+				for i in k.size():
+					narrow = minf(narrow, k[i][1]); wide = maxf(wide, k[i][1])
+					order = order and (i == 0 or k[i][0] > k[i - 1][0])
+			for side in ["front", "back"]:
+				var arm: String = "arm_up_" + side
+				# the shoulder sits where the stretched chest ends
+				worst = maxf(worst, absf(float(moved[arm].pivot[0]) - BodyShape.warp_x(sh.torso, parts[arm].pivot[0], parts[arm].pivot[1])))
+				# a whole limb moves together: elbow, wrist and knee stay in their sockets
+				for pair in [["arm_lo_", "arm_up_"], ["hand_", "arm_lo_"], ["shin_", "thigh_"]]:
+					var d0: float = float(parts[pair[0] + side].pivot[0]) - float(parts[pair[1] + side].pivot[0])
+					var d1: float = float(moved[pair[0] + side].pivot[0]) - float(moved[pair[1] + side].pivot[0])
+					worst = maxf(worst, absf(d0 - d1))
+		check(worst < 0.01, "%s: 400 bodies, every joint in its socket (worst %.3f px)" % [rig, worst])
+		check(narrow > 0.6 and wide < 1.9 and order, "%s: widths stay between %.2f and %.2f" % [rig, narrow, wide])
+	# --- the figure in the game: the painted body is untouched, a shaped one stands on the ground
+	var plain := CutoutRig.new()
+	plain.load_rig("m_c1", 0.17)
+	check(plain._shape.is_empty() and plain.bones["chest"].get_child(0).material == null, "no sliders: exactly the painted figure")
+	for k in BodyShape.PRESETS:
+		var r := CutoutRig.new()
+		r.load_rig("f_adult", 0.17, BodyShape.PRESETS[k])
+		r.apply_look({"robe": Looks.ROBES.none, "hair": Looks.HAIR})
+		for i in 30:
+			r.animate({"move": "idle", "t": i / 30.0}, 1.0 / 30.0)
+		var low := -INF
+		for leg in r._legs:
+			for pt in leg.pts:
+				low = maxf(low, (r._in_rig(leg.shin) * ((leg.v2 as Vector2) + (pt as Vector2))).y)
+		check(absf(low - r.ground_y) < 6.0, "%s: feet on the ground (%.1f)" % [k, low - r.ground_y])
+		r.free()
+	plain.free()
+	# --- the list
+	var ids := {}
+	var bad := []
+	for p in PersonLook.parts():
+		var key := "%s/%s/%s" % [p.slot, p.gender, p.id]
+		if ids.has(key) or not p.has("name") or float(p.weight) <= 0.0:
+			bad.append(key)
+		ids[key] = true
+	check(bad.is_empty() and ids.size() >= 90, "%d parts, no doubles (%s)" % [ids.size(), str(bad)])
+	for g in ["male", "female"]:
+		check(PersonLook.options("hair", g).size() == 12 and PersonLook.options("face", g).size() == 8 and PersonLook.options("eyes", g).size() == 8 and PersonLook.options("robe", g).size() == 8, "%s: 12 hairstyles, 8 faces, 8 eye sets, 8 robes" % g)
+	var layers := PersonLook.PORTRAIT.map(func(l): return l.slot)
+	check(["hair", "face", "eyes", "robe", "beard", "mark", "jewel", "own"].all(func(s): return s in layers), "every slot has a place in the portrait")
+	var pieces := {}
+	for s in PersonLook.FIGURE:
+		for b in PersonLook.FIGURE[s]:
+			pieces[b] = pieces.get(b, 0) + 1
+	var rig_parts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/rigs/m_c1/rig.json")).parts
+	check(pieces.size() == 16 and pieces.values().max() == 1 and rig_parts.keys().all(func(k): return pieces.has(k)), "hair and robe together cover all 16 pieces, none twice")
+	# --- 2,000 people
+	var seen := {}
+	var wrong := 0
+	var saved := true
+	for n in 2000:
+		var g: String = ["male", "female"][n % 2]
+		var p := PersonLook.make(rng, g)
+		for s in ["hair", "eyes", "robe"]:
+			wrong += int(PersonLook.find(s, g, p[s].id).is_empty())
+		wrong += int(PersonLook.find("face", g, p.face).is_empty())
+		seen["%s%s%s%s%s" % [g, p.hair, p.face, p.eyes, p.robe]] = true
+		saved = saved and str(PersonLook.figure(JSON.parse_string(JSON.stringify(p)), 40.0, 80.0, Looks.ROBES.none)) == str(PersonLook.figure(p, 40.0, 80.0, Looks.ROBES.none))
+		var f := PersonLook.figure(p, 17.9, 80.0, Looks.ROBES.none)
+		wrong += int(f.rig == "f_adult" or PersonLook.beard(p, 17.9) != "" or f.body.keys().any(func(k): return not k in BodyShape.YOUTH_SLIDERS) or PersonLook.face_version(17.9, 80.0) != "youth")
+	check(wrong == 0, "2,000 people: every part exists, nobody under 18 has an adult body, face or beard")
+	check(seen.size() > 1950, "%d of 2,000 differ in hair, face, eyes or robe" % seen.size())
+	check(saved, "a description comes back unchanged from a save")
+	var q := PersonLook.make(rng, "male")
+	check(PersonLook.worn(40.0, 80.0) == 0.0 and PersonLook.worn(80.0, 80.0) == 1.0 and PersonLook.worn(200.0, 500.0) == 0.0, "age shows near the end of the lifespan, not by years")
+	check(PersonLook.hair_colour(q, 79.0, 80.0).is_equal_approx(PersonLook.GREY) and float(PersonLook.figure(q, 79.0, 80.0, Looks.ROBES.none).body.stoop) > 0.9, "an old mortal is grey and bent")
+	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
+	quit(1 if fails > 0 else 0)

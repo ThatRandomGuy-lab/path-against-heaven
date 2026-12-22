@@ -1,6 +1,6 @@
 # 21 · The new plan: a living world made from parts (2026-12-22)
 
-State: **draft, waiting for your approval.** Nothing in it is built yet. Where it disagrees with an older design doc, this one wins.
+State: **approved (you, 2026-12-22).** L1 is in progress. Where it disagrees with an older design doc, this one wins.
 
 ## The game in one line
 **You live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.**
@@ -68,10 +68,10 @@ L4 in steps: **a** monthly life of 60 people · **b** bonds, grudges and memory 
 ## L1 in detail
 | # | Task | Priority | Needs | Size |
 |---|---|---|---|---|
-| 1.1 | Slot list for people: which parts sit on which bone, in which order, for figure and portrait. One file describes a person | High | – | S |
+| 1.1 ✅ | Slot list for people: which parts sit on which bone, in which order, for figure and portrait. One file describes a person | High | – | S |
 | 1.2 | **Painting test 1, people:** 3 hairstyles, 3 faces, 2 robes per gender, for portrait and figure | High | 1.1, your OK for the cost | M |
-| 1.3 | Body shapes by stretching today's bodies: old, strong, heavy, and the sliders with safe limits | High | 1.1 | M |
-| 1.4 | "Make a person" tool, and a sheet showing every hair with every face and robe | High | 1.2, 1.3 | M |
+| 1.3 ✅ | Body shapes by stretching today's bodies: old, strong, heavy, and the sliders with safe limits | High | 1.1 | M |
+| 1.4 🟡 | "Make a person" tool, and a sheet showing every hair with every face and robe | High | 1.2, 1.3 | M |
 | 1.5 | **Painting test 2, buildings:** roofs, walls, doors, gate, fence, lanterns, signs, all from one angle | High | your OK for the cost | M |
 | 1.6 | Five buildings from those parts: home, shop, tavern, clinic, village gate | High | 1.5 | M |
 | 1.7 | Walking area at Willow Ferry: camera, solid walls, walking behind houses, click a known place to go there | High | – | L |

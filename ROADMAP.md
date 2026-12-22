@@ -2,13 +2,13 @@
 
 Plan-first process: every phase is a question round, then a written design doc, then your approval, before anything is built.
 
-**Now: the new plan, `DESIGN/21-living-world-plan.md` (draft, waiting for your approval).** You live the life of a cultivator in a world that goes on without you. No fixed story; people, buildings and places are all built from parts.
+**Now: the new plan, `DESIGN/21-living-world-plan.md` (approved 2026-12-22).** You live the life of a cultivator in a world that goes on without you. No fixed story; people, buildings and places are all built from parts.
 
 ## Milestones to version 1
 | # | Milestone | Status |
 |---|---|---|
-| L0 | The plan (`DESIGN/21`) | 🟡 written, waiting for your yes |
-| L1 | Test region: a small walkable village, 10 people and 5 buildings from parts (11 tasks in `DESIGN/21`) | ⬜ |
+| L0 | The plan (`DESIGN/21`) | ✅ approved |
+| L1 | Test region: a small walkable village, 10 people and 5 buildings from parts (11 tasks in `DESIGN/21`) | 🟡 2 of 11 done, 1 half done |
 | L2 | People kit, new character creation with sliders, first sounds | ⬜ |
 | L3 | Building kit and the whole Qinghe region | ⬜ |
 | L4 | Living world: 60 people, then 300 (L4a–L4d) | ⬜ |

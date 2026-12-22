@@ -1,0 +1,54 @@
+{
+ "batch": "batch10a_people_kit",
+ "buzz_cap": 140,
+ "jobs": [
+  {
+   "id": "KIT-m-base-0",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101000,
+   "recipe": "manhua",
+   "init_image": "art/raw/batch8d_parts_pilot2/M-bald-p1_0.jpg",
+   "strength": 0.5,
+   "prompt": "1man, solo, adult man, 26 years old, handsome calm face, strong jaw, straight black eyebrows, brown eyes, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, hair, stubble on scalp, scalp shadow, earrings, hat, gradient background, green clothes, young, cute, round face, cleavage, wrinkles, scar, tattoo, flat colors, pale lips, empty eyes, beard, moustache"
+  },
+  {
+   "id": "KIT-m-base-1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101001,
+   "recipe": "manhua",
+   "init_image": "art/raw/batch8d_parts_pilot2/M-bald-p1_0.jpg",
+   "strength": 0.6,
+   "prompt": "1man, solo, adult man, 26 years old, handsome calm face, strong jaw, straight black eyebrows, brown eyes, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, hair, stubble on scalp, scalp shadow, earrings, hat, gradient background, green clothes, young, cute, round face, cleavage, wrinkles, scar, tattoo, flat colors, pale lips, empty eyes, beard, moustache"
+  },
+  {
+   "id": "KIT-f-base-0",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101010,
+   "recipe": "manhua",
+   "init_image": "art/raw/batch8d_parts_pilot2/F-bald-p1_0.jpg",
+   "strength": 0.5,
+   "prompt": "1woman, solo, adult woman, mature female, 26 years old, beautiful calm mature face, defined cheekbones, soft black eyebrows, brown eyes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, hair, stubble on scalp, scalp shadow, earrings, hat, gradient background, green clothes, young, cute, round face, cleavage, wrinkles, scar, tattoo, flat colors, pale lips, empty eyes, male, 1boy"
+  },
+  {
+   "id": "KIT-f-base-1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101011,
+   "recipe": "manhua",
+   "init_image": "art/raw/batch8d_parts_pilot2/F-bald-p1_0.jpg",
+   "strength": 0.6,
+   "prompt": "1woman, solo, adult woman, mature female, 26 years old, beautiful calm mature face, defined cheekbones, soft black eyebrows, brown eyes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, hair, stubble on scalp, scalp shadow, earrings, hat, gradient background, green clothes, young, cute, round face, cleavage, wrinkles, scar, tattoo, flat colors, pale lips, empty eyes, male, 1boy"
+  }
+ ]
+}

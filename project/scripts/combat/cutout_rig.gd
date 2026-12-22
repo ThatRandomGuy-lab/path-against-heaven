@@ -12,13 +12,24 @@ var facing := -1           # -1 = facing left (source art), 1 = right
 var frozen := false        # legacy flag for tests; the rig never animates on its own
 var tint := Color(1, 1, 1) # per-fighter recolour (prototype rival)
 
-func load_rig(rig_name: String, scale_px: float = 0.45) -> void:
+var _shape := {}           # BodyShape.solve() of this person ({} = the painted body)
+var _shape_src := {}       # the rig's parts before the limbs moved
+var _stoop := 0.0          # 0..1: an old back
+
+## `body` = BodyShape sliders of this person ({} = the painted body; beasts have none).
+func load_rig(rig_name: String, scale_px: float = 0.45, body := {}) -> void:
 	var dir := "res://art/rigs/%s/" % rig_name
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "rig.json"))
 	if String(data.get("type", "")) == "serpent":
 		_load_serpent(dir, data, scale_px)
 		return
 	var parts: Dictionary = data.parts
+	if not body.is_empty() and parts.has("pelvis"):
+		_shape = BodyShape.solve(body, parts)
+		_shape_src = parts
+		parts = BodyShape.shift_parts(parts, _shape)
+		_stoop = float(body.get("stoop", 0.0))
+		scale_px *= BodyShape.height(body)
 	var root_pivot_y := 0.0
 	var bottom := 0.0
 	for pname in parts:
@@ -65,6 +76,9 @@ func load_rig(rig_name: String, scale_px: float = 0.45) -> void:
 	fist = Vector2(float(fist_at[0]), float(fist_at[1]))
 	two_hand = bool(data.get("two_hand", false))
 	_setup_legs(parts)
+	if not _shape.is_empty():
+		bones["head"].scale = Vector2.ONE * BodyShape.head_scale(body)
+		apply_look({"robe": [], "hair": Color(0, 0, 0, 0)})
 	_attach.clear()
 	for pname in parts:
 		var p2: Dictionary = parts[pname]
@@ -302,6 +316,10 @@ func _apply(p: Dictionary, ctx: Dictionary, dt: float) -> void:
 			bones[b].rotation = deg_to_rad(float(p[map[b]]))
 	if bones.has("head"):
 		bones["head"].rotation += deg_to_rad(_head_rest)
+	if _stoop > 0.0 and _move != "death":   # the back bends, the eyes stay up, and the arms keep their aim
+		bones["chest"].rotation -= deg_to_rad(24.0 * _stoop)
+		bones["head"].rotation += deg_to_rad(11.0 * _stoop)
+		bones["arm_up_front"].rotation += deg_to_rad(20.0 * _stoop)
 	# shoulder reach: the near shoulder slides forward (-x) as the body turns into a strike
 	if bones.has("arm_up_front"):
 		bones["arm_up_front"].position = _rest_pos["arm_up_front"] + Vector2(-float(p["sr"]), 0.0)
@@ -649,6 +667,9 @@ func apply_look(look: Dictionary) -> void:
 		for ch in bones[b].get_children():
 			if ch is Sprite2D and ch != _weapon_spr and ch != _weapon_tail:
 				ch.material = hair if b in ["head", "hair_back"] else cloth
+				if not _shape.is_empty() and BodyShape.group(b) != "":   # every stretched part needs its own numbers
+					ch.material = cloth.duplicate()
+					BodyShape.set_uniforms(ch.material, b, _shape_src[b], _shape)
 
 func flash(amount: float) -> void:
 	# hit flash: push colours towards white
