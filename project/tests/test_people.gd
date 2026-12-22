@@ -37,7 +37,7 @@ func _basics() -> void:
 	for id in People.LIST:
 		var d: Dictionary = People.LIST[id]
 		check(int(d.age) >= 18, id + " is an adult")
-		check(ResourceLoader.exists(Looks.DIR + id + ".jpg"), id + " has a portrait")
+		check(People.layers(l, id).size() >= 4, id + " has a portrait")
 		var t: Dictionary = PeopleText.TEXT[id]
 		for k in ["cold", "plain", "warm"]:
 			check((t[k] as Array).size() >= 2, "%s has %s lines" % [id, k])
@@ -155,7 +155,7 @@ func _scenes() -> void:
 				l.c.realm = 1
 				l.c.layer = 10
 				panel.play(l, sid, Callable())
-				check(panel.img.texture != null and panel.img.texture.resource_path.contains(id), sid + " shows the portrait")
+				check(panel.img.texture != null and panel.place.folk.get_child_count() == 2 and str(panel.place.folk.get_child(0).get_children().map(func(r): return r.get_meta("tex"))).contains("hair_" + People.LOOK[id].hair[0]), sid + " shows the person")
 				var btns := panel.choices_box.get_children().filter(func(x): return not x.is_queued_for_deletion())
 				total = btns.size()
 				if pick == 0:

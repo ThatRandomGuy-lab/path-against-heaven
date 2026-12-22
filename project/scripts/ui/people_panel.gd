@@ -13,7 +13,7 @@ const PURPLE := Color(0.24, 0.13, 0.38)
 var life: Life
 var who := ""
 var list: VBoxContainer
-var portrait: TextureRect
+var portrait: PersonPortrait
 var box: VBoxContainer
 var said := ""          # what they just answered
 var asking := ""        # "talk" | "gift" | "enemy": the open choice row
@@ -45,12 +45,10 @@ func _ready() -> void:
 	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.add_child(list)
 	left.add_child(_btn("Close", close_panel, null, 430))
-	portrait = TextureRect.new()
-	portrait.custom_minimum_size = Vector2(430, 629)
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	hb.add_child(portrait)
+	portrait = PersonPortrait.new()
+	var pf := PersonPortrait.framed(portrait, Vector2(424, 620))
+	pf.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	hb.add_child(pf)
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(930, 940)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -114,7 +112,7 @@ func _refresh() -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size = Vector2(430, 0)
 		list.add_child(l)
-	portrait.texture = load(Looks.DIR + who + ".jpg")
+	portrait.show_layers(People.layers(life, who))
 	_person()
 
 func _card(id: String) -> void:
@@ -131,13 +129,10 @@ func _card(id: String) -> void:
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(row)
-	var face := TextureRect.new()
-	face.custom_minimum_size = Vector2(112, 130)
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	Looks.set_portrait(face, Looks.DIR + id + ".jpg", [], true)
-	row.add_child(face)
+	var face := PersonPortrait.new()
+	face.cover = true
+	face.show_layers(People.layers(life, id), true)
+	row.add_child(PersonPortrait.framed(face, Vector2(108, 126), 2))
 	var v := VBoxContainer.new()
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_theme_constant_override("separation", 0)

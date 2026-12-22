@@ -53,6 +53,22 @@ const LIST := {
 		"at": [4, 1], "cap": [4, 1], "years": 99.0, "spar": false, "love": ["trophy"], "tone": {"listen": 1, "plain": 1, "challenge": -1},
 		"help": "fine_pill", "about": "He never raises his voice. Nobody has ever asked him to.", "elder": true},
 }
+## DESIGN/27: what they look like, from the same parts as everybody; hair, robe and beard of their own. `show` moves the age
+## you see by a share of the lifespan (a cultivator may look older or younger than the years say); it never goes under 18.
+const LOOK := {
+	"old_liu": {"face": "gentle", "skin": 0.45, "hair": ["liu_knot", "dbdbe0"], "eyes": "4d3320", "robe": ["liu", "a87f6b"], "beard": "full", "mark": "red_nose", "show": 0.25},
+	"su_wan": {"face": "plain", "skin": 0.3, "hair": ["suwan_braid", "5c3824"], "eyes": "805a24", "robe": ["village", "dbe0eb"]},
+	"zhou_hao": {"face": "rough", "skin": 0.3, "hair": ["zhou_crown", "333040"], "eyes": "4d3321", "robe": ["zhou", "bdd6ff"]},
+	"fang_ji": {"face": "calm", "skin": 0.3, "hair": ["fang_cap", "8c8c99"], "eyes": "3a3440", "robe": ["fang", "ffffff"], "beard": "fang", "show": 0.16},
+	"shen_lan": {"face": "calm", "skin": 0.2, "hair": ["shen_bun", "2b3338"], "eyes": "6b7a86", "robe": ["shen", "ccf2e0"], "show": 0.26},
+	"bai_ruxue": {"face": "proud", "skin": 0.05, "hair": ["bai_pins", "dbe6ff"], "eyes": "4d6b99", "robe": ["bai", "e0f0ff"]},
+	"xiao_chengfeng": {"face": "sharp", "skin": 0.15, "hair": ["xiao_crown", "26242e"], "eyes": "80592a", "robe": ["xiao", "fff0d0"]},
+	"qin_wuya": {"face": "gentle", "skin": 0.15, "hair": ["qin_long", "f2f2f7"], "eyes": "4d4238", "robe": ["qin", "ffffff"], "beard": "long"},
+	"granny_mei": {"face": "gentle", "skin": 0.3, "hair": ["mei_bun", "ccccd1"], "eyes": "805a30", "robe": ["mei", "ffffff"]},
+	"chi_yao": {"face": "proud", "skin": 0.0, "hair": ["chi_lilies", "1f1a21"], "eyes": "8c2424", "robe": ["chi", "ffffff"], "show": -0.08},
+	"xue_lang": {"face": "rough", "skin": 0.4, "hair": ["xue_mane", "731f1a"], "eyes": "8c5a24", "robe": ["xue", "ffffff"], "mark": "claws", "show": 0.05},
+	"ku_rong": {"face": "sharp", "skin": 0.0, "hair": ["ku_thorns", "2e2933"], "eyes": "8c1a1a", "robe": ["ku", "ffffff"], "show": -0.38},
+}
 const MOODS := ["cheerful", "calm", "tired", "troubled", "angry"]
 const MOOD_GAIN := {"cheerful": 1.4, "calm": 1.1, "tired": 0.8, "troubled": 1.0, "angry": 0.5}
 const TONES := {"plain": ["Speak plainly", "honest"], "flatter": ["Flatter", "cunning"], "listen": ["Listen", "calm"], "challenge": ["Challenge", "proud"]}
@@ -165,6 +181,17 @@ static func realm_of(l: Life, id: String) -> Array:
 static func age_of(l: Life, id: String) -> int:
 	state(l, id)
 	return int(LIST[id].age) + int((l.c.day - float(l.world.get("people_from", l.c.day))) / Cultivation.DAYS_PER_YEAR)
+
+## Their description for the people kit.
+static func look(id: String) -> Dictionary:
+	var d: Dictionary = LOOK[id]
+	return {"gender": "male" if LIST[id].g == "m" else "female", "body": {}, "skin": d.skin, "hair": {"id": d.hair[0], "col": d.hair[1]}, "face": d.face,
+		"eyes": {"id": "almond", "col": d.eyes}, "robe": {"id": d.robe[0], "col": d.robe[1]}, "beard": d.get("beard", ""), "mark": d.get("mark", ""), "jewel": "", "own": []}
+
+## Their portrait today: they grow old with the years, as you do.
+static func layers(l: Life, id: String) -> Array:
+	var span := Cultivation.lifespan(realm_of(l, id)[0])
+	return PersonLook.portrait(look(id), maxf(Looks.ADULT_AGE, age_of(l, id) + float(LOOK[id].get("show", 0.0)) * span), span)
 
 static func sect_at(loc: String) -> String:
 	return String(SectExam.EXAMS[loc].sect) if SectExam.EXAMS.has(loc) else ""

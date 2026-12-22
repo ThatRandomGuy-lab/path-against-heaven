@@ -50,12 +50,33 @@ func show_layers(layers: Array, close := false) -> void:
 			a.region = Rect2(PersonLook.HEAD) if cover else CLOSE
 			tex = a
 		r.texture = tex
+		r.set_meta("tex", l.tex)
 		var m := ShaderMaterial.new()
 		m.shader = SHADER
 		m.set_shader_parameter("mode", {"mul": 0, "hair": 1, "robe": 2}[l.mode])
 		m.set_shader_parameter("col", Vector3(l.col[0], l.col[1], l.col[2]) if l.col is Array else Vector3(l.col.r, l.col.g, l.col.b))
 		r.material = m
 		r.modulate.a = l.get("a", 1.0)
+
+const SHOULDER := 0.2   # how far a shoulder runs on beside the frame, in frame widths
+
+## For somebody who stands free in a scene: the robe goes on past both sides of the frame, as a round shoulder.
+func widen() -> void:
+	clip_contents = false
+	for r in get_children():
+		if not String(r.get_meta("tex", "")).contains("/robe_"):
+			continue
+		for s in [-1.0, 1.0]:
+			var w := _layer()
+			w.texture = r.texture
+			w.stretch_mode = TextureRect.STRETCH_SCALE
+			w.material = r.material.duplicate()
+			w.material.set_shader_parameter("side", s)
+			w.anchor_left = 1.0 if s > 0.0 else -SHOULDER
+			w.anchor_right = 1.0 + SHOULDER if s > 0.0 else 0.0
+			w.offset_left = 0.0
+			w.offset_right = 0.0
+			move_child(w, r.get_index() + 1)
 
 ## A dark frame with a pale ground around a portrait, as wide and high as asked. The kit has no painted background.
 static func framed(pic: PersonPortrait, sz: Vector2, border := 3) -> PanelContainer:

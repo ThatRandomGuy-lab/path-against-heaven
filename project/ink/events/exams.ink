@@ -47,8 +47,8 @@ He is five places away. You know what the stone will say. Nobody else here does.
 {hid == "hidden" and shown <= root_tier: There is one thread in your Qi that is like nobody else's. You wind it up tightly and hold it behind your heart, and let the stone find the rest. The elder's thumb rests on your palm one heartbeat longer than on the others. Then he moves on.}
 {hid == "hidden" and shown > root_tier: You breathe out slowly and fold your Qi inwards, layer under layer, until only a little is left for the stone to find. The elder's thumb rests on your palm one heartbeat longer than on the others. Then he moves on.}
 {seen_mut == "fusion": The stone flickers, as if it had lost its place. Then it shows a light that belongs to none of the five elements. "{mut_name}," the elder says slowly. "Two elements that grew into one. A mutated root." The disciple with the list asks what he should write. "Write it one rank higher," says the elder.}
-{seen_mut == "heaven" or seen_mut == "chaos": The stone goes black. Then a crack runs across it, and out of the crack comes {mut_name}. Three hundred people stop talking. The elder in grey bows, not very deeply, but he bows. On the steps of the Law Hall, a kind-looking elder has put down his tea. "Inner hall," he calls across the square, smiling. "And do send the child to me some time." It is Elder Fang Ji.}
 {seen_mut == "heaven" or seen_mut == "chaos":
+    The stone goes black. Then a crack runs across it, and out of the crack comes {mut_name}. Three hundred people stop talking. The elder in grey bows, not very deeply, but he bows. On the steps of the Law Hall, a kind-looking elder has put down his tea. "Inner hall," he calls across the square, smiling. "And do send the child to me some time." It is Elder Fang Ji. # cast: fang_ji
     ~ like("fang_ji", 8)
 }
 {seen_mut == "" and shown <= 1: The stone blazes. Light runs up the elder's sleeve, and he takes a step back. The disciple with the list forgets to shout. "A single root," the elder says at last, very quietly. "Heaven sends us one of these in ten years."}
@@ -144,8 +144,8 @@ She does not say it as if it were.
 {hid == "hidden" and shown <= root_tier: One colour in you has no name on any chart. You let it sink to the bottom like a stone, and only then do you touch the mirror. It clouds, clears, and shows an ordinary root. The examiner writes it down. You cannot tell whether she is disappointed or relieved.}
 {hid == "hidden" and shown > root_tier: You let your Qi sink like silt in still water. The mirror clouds, clears, and shows a lesser root than the one you were born with. The examiner writes it down. You cannot tell whether she is disappointed or relieved.}
 {seen_mut == "fusion": The mirror cannot decide. Two colours run together, and what is left is neither of them. "{mut_name}," the examiner says, and for the first time she writes a whole line. "A mutated root. That puts you one hall higher."}
-{seen_mut == "heaven" or seen_mut == "chaos": The mirror empties. For a moment you do not see yourself in it at all, only {mut_name}, going down and down. Behind the silk, a teacup breaks. "Open the screen," says an old man's voice, very gently. "I would like to see this one with my own eyes." He is white-haired and smiling, and every examiner in the courtyard is on their knees. It is Patriarch Qin Wuya.}
 {seen_mut == "heaven" or seen_mut == "chaos":
+    The mirror empties. For a moment you do not see yourself in it at all, only {mut_name}, going down and down. Behind the silk, a teacup breaks. "Open the screen," says an old man's voice, very gently. "I would like to see this one with my own eyes." He is white-haired and smiling, and every examiner in the courtyard is on their knees. It is Patriarch Qin Wuya. # cast: qin_wuya
     ~ like("qin_wuya", 8)
 }
 {seen_mut == "" and shown <= 1: The whole mirror fills with one colour, so deep that the courtyard changes with it. Behind the silk, a teacup is set down. An old man's voice says, warmly, "Ah. What a fine child." The examiner does not look up from her page.}
@@ -248,8 +248,8 @@ Beside the basin stands a row of puppets in disciples' robes. One of them still 
 {hid == "hidden" and shown <= root_tier: The drop falls. What is strange in your blood you keep behind your teeth, and the water tastes only the rest. The disciple stirs it once with the knife and shrugs.}
 {hid == "hidden" and shown > root_tier: The drop falls. You hold your Qi back behind your teeth and let the water taste only the dregs. The disciple stirs it once with the knife and shrugs.}
 {seen_mut == "fusion": The water shivers and turns a colour that the clerk has to look up. "{mut_name}," he reads out. "Mutated." The disciple ties a red cord round your wrist, and then, after some thought, a second one.}
-{seen_mut == "heaven" or seen_mut == "chaos": The drop does not spread. It hangs in the water like an eye, and the basin splits from rim to foot. "{mut_name}," the clerk whispers. The disciple with the knife takes one step back from you. High on the wall above the gate stands a thin figure in black that was not there before. Sect Master Ku Rong looks down at you for as long as it takes to breathe in. Then the wall is empty.}
 {seen_mut == "heaven" or seen_mut == "chaos":
+    The drop does not spread. It hangs in the water like an eye, and the basin splits from rim to foot. "{mut_name}," the clerk whispers. The disciple with the knife takes one step back from you. High on the wall above the gate stands a thin figure in black that was not there before. Sect Master Ku Rong looks down at you for as long as it takes to breathe in. Then the wall is empty. # cast: ku_rong
     ~ like("ku_rong", 8)
 }
 {seen_mut == "" and shown <= 1: The water turns one pure colour, right to the bottom. The disciple stops smiling and ties the red cord round your wrist himself. "Sect Master Ku Rong will want to hear about you," he says.}

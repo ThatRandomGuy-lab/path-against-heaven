@@ -1061,6 +1061,7 @@ func fight_opts(id: String) -> Dictionary:
 		o["fight"] = "event:" + enc_id
 		o["encounter"] = enc_id
 		o["region"] = region
+		o["faces"] = Cast.foes(self, enc)
 		# human foes scale to you, but never below the region's danger
 		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0)))
 		if enc_id == "hunters":   # M1b.2b: the bigger the bounty, the better the hunters

@@ -68,6 +68,12 @@ def do(t):
     elif k=='r': (own_robe if a[1] in NECK or len(a)>3 else lambda g,i,f: robe(g,i,Pic(R%f)))(*a[:3],**(a[3] if len(a)>3 else {}))
     else: beard(*a)
     return 1
+def plain_edge():
+    """The left edge of the men's disciple robe shows a white fold: it becomes cloth, so that the shoulder can run on."""
+    f='project/art/people/male/robe_disciple.png'; im=np.asarray(Image.open(f)).copy(); a=im.astype(np.float32); z=np.zeros(a.shape[:2],bool); z[:,:70]=True
+    s=a[...,:3].max(2)-a[...,:3].min(2); w=z&(a[...,3]>0)&(s<30)&(a[...,:3].min(2)>120); w=dil(nd.binary_opening(w,iterations=1),4)&z&(a[...,3]>0)&(np.arange(a.shape[0])[:,None]>712)
+    if w.sum()>50: im[...,:3]=fill(a[...,:3],w,(a[...,3]>200)&~w&(s>40),2).clip(0,255).astype('uint8'); Image.fromarray(im).save(f,optimize=True); print('white fold',w.sum())
 if __name__=='__main__':
+    plain_edge()
     only=set(sys.argv[1:]); T=[t for t in [('h',a) for a in HAIR]+[('r',a) for a in ROBES]+[('b',a) for a in B] if not only or t[1][1 if t[0]!='b' else 0] in only]
     with ProcessPoolExecutor(4) as ex: print(sum(ex.map(do,T)),'parts cut')

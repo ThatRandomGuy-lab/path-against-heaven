@@ -66,7 +66,7 @@ func _initialize() -> void:
 	var bad := []
 	for p in PersonLook.parts():
 		var key := "%s/%s/%s" % [p.slot, p.gender, p.id]
-		if ids.has(key) or not p.has("name") or float(p.weight) <= 0.0:
+		if ids.has(key) or not p.has("name") or (float(p.weight) <= 0.0) != bool(p.get("own", false)):
 			bad.append(key)
 		ids[key] = true
 	check(bad.is_empty() and ids.size() >= 90, "%d parts, no doubles (%s)" % [ids.size(), str(bad)])
@@ -160,7 +160,7 @@ func _initialize() -> void:
 				pt_bad.append(str(pl2))
 			if pl2.any(func(l): return "_old" in l.tex) != (pa == 79.0):
 				pt_bad.append("wrong face at %d" % pa)
-			pt_seen["|".join(pl2.map(func(l): return l.tex))] = true
+			pt_seen["|".join(pl2.map(func(l): return l.tex).filter(func(t): return not "/beard_" in t))] = true
 	check(pt_bad.is_empty(), "4,500 portraits: every layer is painted, old faces only near the end of life, no adult face before 18 (%s)" % str(pt_bad.slice(0, 2)))
 	check(pt_seen.size() >= pt_all * 0.95 and pt_seen.size() <= pt_all * 3, "nearly all %d combinations of painted face, hair and robe turn up (%d)" % [pt_all, pt_seen.size()])
 	var pn := PersonPortrait.new()

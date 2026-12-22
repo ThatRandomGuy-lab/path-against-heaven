@@ -54,7 +54,7 @@ func _initialize() -> void:
 					last = now
 					hair = col
 					age += life / 2000.0
-				if last.keys() != [id + "_old"] or not hair.is_equal_approx(PersonLook.GREY):
+				if last.keys() != [id + "_old"] or not hair.is_equal_approx(PersonLook.GREY if Color.html(p.hair.col).v < PersonLook.GREY.v else Color.html(p.hair.col)):
 					bad.append("%s ends as %s" % [id, str(last)])
 		check(bad.is_empty(), "%s: a youth face before 18 and never after, an own old face at the end (%s)" % [g, str(bad.slice(0, 2))])
 		check(jump < 0.06 and step < 0.06, "%s: no jump in any life: face %.3f, hair %.3f at most" % [g, jump, step])

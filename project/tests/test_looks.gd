@@ -37,8 +37,6 @@ func _initialize() -> void:
 	var teal := Color.from_hsv(0.48, 0.7, 0.5)
 	var skin := Color.from_hsv(0.05, 0.4, 0.9)
 	check(absf(Looks.recolour(teal, Looks.robe("Xuesha Sect", "inner")).h - 0.99) < 0.02 and Looks.recolour(skin, Looks.robe("Xuesha Sect", "inner")) == skin, "the robe takes the colour, skin does not")
-	for p in ["old_liu", "su_wan", "fang_ji", "zhou_hao", "qin_wuya", "shen_lan", "xiao_chengfeng", "bai_ruxue", "ku_rong", "granny_mei", "xue_lang", "chi_yao"]:
-		check(ResourceLoader.exists(Looks.DIR + p + ".jpg"), "portrait: " + p)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_looks.json"))
 	print("%d passed" % passes)
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)

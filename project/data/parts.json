@@ -366,7 +366,7 @@
    "gender": "male",
    "name": "Work clothes",
    "weight": 3,
-   "painted": false
+   "painted": true
   },
   {
    "id": "disciple",
@@ -382,7 +382,7 @@
    "gender": "male",
    "name": "Inner robe",
    "weight": 3,
-   "painted": false
+   "painted": true
   },
   {
    "id": "elder",
@@ -390,7 +390,7 @@
    "gender": "male",
    "name": "Elder's robe",
    "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "wanderer",
@@ -598,7 +598,7 @@
    "gender": "female",
    "name": "Work clothes",
    "weight": 3,
-   "painted": false
+   "painted": true
   },
   {
    "id": "disciple",
@@ -614,7 +614,7 @@
    "gender": "female",
    "name": "Inner robe",
    "weight": 3,
-   "painted": false
+   "painted": true
   },
   {
    "id": "elder",
@@ -622,7 +622,7 @@
    "gender": "female",
    "name": "Elder's robe",
    "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "wanderer",
@@ -662,8 +662,8 @@
    "gender": "male",
    "name": "Moustache",
    "weight": 2,
-   "painted": false,
-   "min_age": 18
+   "painted": true,
+   "min_age": 24
   },
   {
    "id": "goatee",
@@ -671,8 +671,8 @@
    "gender": "male",
    "name": "Goatee",
    "weight": 3,
-   "painted": false,
-   "min_age": 18
+   "painted": true,
+   "min_age": 30
   },
   {
    "id": "long",
@@ -680,8 +680,8 @@
    "gender": "male",
    "name": "Long beard",
    "weight": 2,
-   "painted": false,
-   "min_age": 18
+   "painted": true,
+   "min_age": 45
   },
   {
    "id": "full",
@@ -689,8 +689,8 @@
    "gender": "male",
    "name": "Full beard",
    "weight": 2,
-   "painted": false,
-   "min_age": 18
+   "painted": true,
+   "min_age": 30
   },
   {
    "id": "scar_eye",
@@ -835,6 +835,294 @@
    "name": "Ribbon",
    "weight": 2,
    "painted": false
+  },
+  {
+   "id": "liu_knot",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Old Liu's knot",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "zhou_crown",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Zhou Hao's crown",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "fang_cap",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Elder Fang's cap",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "xiao_crown",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Xiao Chengfeng's crown",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "qin_long",
+   "slot": "hair",
+   "gender": "male",
+   "name": "The Patriarch's hair",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "xue_mane",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Xue Lang's mane",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "ku_thorns",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Crown of thorns",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "suwan_braid",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Su Wan's braid",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "shen_bun",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Elder Shen's bun",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "bai_pins",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Bai Ruxue's pins",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "mei_bun",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Granny Mei's bun",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "chi_lilies",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Spider lilies",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "liu",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Hemp robe with rope",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "zhou",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Robe with a golden collar",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "fang",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Law Hall robe",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "xiao",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Golden cloud robe",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "qin",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Patriarch's robe",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "xue",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Wolf fur cloak",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "ku",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Sect Master's robe",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "shen",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Jade scholar robe",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "bai",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Snow robe",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "mei",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Old violet shawl",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "chi",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Black and red robe",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "fang",
+   "slot": "beard",
+   "gender": "male",
+   "name": "Elder Fang's beard",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "veil",
+   "slot": "mark",
+   "gender": "male",
+   "name": "Cloth over the face",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "mask",
+   "slot": "mark",
+   "gender": "male",
+   "name": "Lacquered mask",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "patch",
+   "slot": "mark",
+   "gender": "male",
+   "name": "Eye patch",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "veil",
+   "slot": "mark",
+   "gender": "female",
+   "name": "Cloth over the face",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "mask",
+   "slot": "mark",
+   "gender": "female",
+   "name": "Lacquered mask",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "patch",
+   "slot": "mark",
+   "gender": "female",
+   "name": "Eye patch",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "red_nose",
+   "slot": "mark",
+   "gender": "male",
+   "name": "Red nose",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "claws",
+   "slot": "mark",
+   "gender": "male",
+   "name": "Claw scars",
+   "weight": 0,
+   "painted": true,
+   "own": true
   }
  ]
 }

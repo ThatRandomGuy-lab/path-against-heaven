@@ -268,8 +268,9 @@ func _same_person(w: String, faces: bool) -> void:
 		cr._set_gender(g)
 		cr._set_home("willow_ferry")
 		var made: Cultivator = cr._make_cultivator()
-		var seen_in_creation := _tex(cr.portrait)
-		check(seen_in_creation == _tex(cr.look_page.portrait) and seen_in_creation.contains("youth"), "%s %s: both creation pages show the same youth" % [w, g])
+		var on_look_page := _tex(cr.look_page.portrait)
+		check(on_look_page.contains("youth"), "%s %s: the look page shows a youth" % [w, g])
+		check(cr.pages[0].find_children("*", "PersonPortrait", true, false).is_empty(), "%s %s: no face on the name page yet (DESIGN/27)" % [w, g])
 		cr.free()
 		await process_frame
 		var l := Life.start_new(made, 4, "test_look")
@@ -290,7 +291,7 @@ func _same_person(w: String, faces: bool) -> void:
 				var all := [_tex(h.portrait), _tex(h.town_face), _tex(h.char_panel.portrait), _tex(h.events.you)]
 				var hs: Dictionary = saved.hero_stats().look
 				if years < 18.0 and sect[0] == "":
-					check(all[0] == seen_in_creation, "%s %s: the page shows the person made in creation" % [w, g])
+					check(all[0] == on_look_page, "%s %s: the page shows the person made in creation" % [w, g])
 				check(all.all(func(x): return x == all[0] and x != ""), "%s %s, %.1f, %s: page, town, character screen and event show one person" % [w, g, years, sect[1]])
 				check(all[0].contains("youth") == (years < 18.0), "%s %s, %.1f: %s face" % [w, g, years, "a youth's" if years < 18.0 else "an adult"])
 				if faces or years >= 18.0:

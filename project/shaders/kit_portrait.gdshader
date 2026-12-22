@@ -2,6 +2,7 @@ shader_type canvas_item;
 // One layer of a kit portrait (PersonLook.portrait). mode 0: multiply by col, 1: hair (painted blue), 2: robe (painted teal).
 uniform int mode = 0;
 uniform vec3 col = vec3(1.0);   // colour, or for mode 2: hue, saturation factor, value factor
+uniform float side = 0.0;   // -1 or 1: the strip beside the frame where the shoulder runs on (PersonPortrait.widen)
 varying vec4 vc;
 
 vec3 rgb2hsv(vec3 c) {
@@ -17,7 +18,15 @@ vec3 hsv2rgb(vec3 c) {
 }
 void vertex() { vc = COLOR; }
 void fragment() {
-	vec4 t = texture(TEXTURE, UV);
+	vec2 uv = UV;
+	if (side != 0.0) {
+		float d = side < 0.0 ? 1.0 - UV.x : UV.x;   // 0 at the frame, 1 at the end of the shoulder
+		uv = vec2(side < 0.0 ? 0.003 : 0.997, UV.y - 0.045 * d - 0.6 * (1.0 - sqrt(max(1.0 - 0.85 * d * d, 0.0))));
+	}
+	vec4 t = texture(TEXTURE, uv);
+	if (uv.y < 0.0) {
+		t.a = 0.0;
+	}
 	vec3 h = rgb2hsv(t.rgb);
 	if (mode == 0) {
 		t.rgb *= col;

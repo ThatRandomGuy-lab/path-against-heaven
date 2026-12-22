@@ -11,8 +11,11 @@ var event_id := ""
 var done_cb: Callable
 var return_scene := "res://scenes/residence.tscn"
 var dim: ColorRect
-var img: TextureRect
-var you: PersonPortrait     # DESIGN/25: your own portrait in the corner of the illustration
+var place: PlaceView       # DESIGN/27: the place, the people of the event and you
+var img: TextureRect       # its picture
+var _cg := ""
+var you: PersonPortrait     # DESIGN/25: your own portrait in the corner while nobody else is in the picture
+var you_frame: Control
 var title_l: Label
 var prose: RichTextLabel
 var more: Button
@@ -50,17 +53,16 @@ func _ready() -> void:
 	fsb.set_content_margin_all(5)
 	frame.add_theme_stylebox_override("panel", fsb)
 	hb.add_child(frame)
-	img = TextureRect.new()
-	img.custom_minimum_size = Vector2(540, 930)
-	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	img.clip_contents = true
-	frame.add_child(img)
+	place = PlaceView.new()
+	place.custom_minimum_size = Vector2(540, 930)
+	frame.add_child(place)
+	img = place.base
 	you = PersonPortrait.new()
 	var yf := PersonPortrait.framed(you, Vector2(150, 168))
 	yf.position = Vector2(12, 744)
 	yf.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	img.add_child(yf)
+	place.add_child(yf)
+	you_frame = yf
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	vb.custom_minimum_size = Vector2(1240, 940)
@@ -191,18 +193,15 @@ func _open() -> void:
 
 func _show_you() -> void:
 	you.show_hero(life.c, true)
+	_set_cast(Cast.people(life, event_id, _cg))
 
 func _set_cg(cg: String) -> void:
-	if cg.begins_with("p_"):   # M1b.3 E: a person's portrait
-		img.texture = load(Looks.DIR + cg.substr(2) + ".jpg")
-		return
-	var p := "res://art/events/%s.jpg" % cg
-	if cg != "" and ResourceLoader.exists(p):
-		img.texture = load(p)
-		return
-	var kind := String(life.here().get("kind", "town"))
-	var bp := "res://art/backdrops/%s.jpg" % kind
-	img.texture = load(bp) if ResourceLoader.exists(bp) else null
+	_cg = cg
+	place.show_place(Cast.place(life, event_id, cg))
+
+func _set_cast(people: Array) -> void:
+	place.show_people(people, Looks.layers(life.c.person(), life.c.age_years(), life.c.lifespan(), life.c.sect, life.c.rank))
+	you_frame.visible = place.folk.get_child_count() == 0
 
 func _continue() -> void:
 	while story.can_continue:
@@ -213,7 +212,10 @@ func _continue() -> void:
 			var k := kv[0].strip_edges()
 			var v := kv[1].strip_edges() if kv.size() > 1 else ""
 			match k:
-				"cg": _set_cg(v)
+				"cg":
+					_set_cg(v)
+					_show_you()
+				"cast": _set_cast([People.layers(life, v)])   # one of the twelve steps in
 				"fight": fight = v
 		if line.strip_edges() != "":
 			prose.append_text(_emph(line.strip_edges()) + "\n\n")

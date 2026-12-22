@@ -1,0 +1,187 @@
+{
+"places": {
+ "ev_exam_xuesha": {"pic": "ev_ambush_bandits", "grade": {"sat": 0.55, "tint": [1.0, 0.42, 0.38], "light": 0.85}, "light": [1.0, 0.78, 0.76], "pieces": [{"p": "arch", "at": [352, 792], "s": 1.75, "grade": {"sat": 0.25, "tint": [1.0, 0.5, 0.5], "light": 1.0}}, {"p": "lantern", "at": [226, 600], "s": 0.4}, {"p": "lantern", "at": [478, 600], "s": 0.4}, {"p": "banner", "at": [92, 330], "s": 1.0}, {"p": "banner", "at": [604, 330], "s": 1.0}]},
+ "ev_hu": {"pic": "ev_pickpocket", "flip": true, "grade": {"turn": 0.23, "sat": 0.8, "light": 0.8}, "light": [0.8, 0.98, 0.84], "pieces": [{"p": "lantern", "at": [556, 300], "s": 0.62, "grade": {"turn": 0.27, "sat": 0.85, "light": 0.95}}, {"p": "lantern", "at": [128, 356], "s": 0.42, "grade": {"turn": 0.27, "sat": 0.85, "light": 0.85}}]},
+ "ev_qingxu_ledger": {"pic": "ev_qingxu_ledger", "light": [1.0, 0.93, 0.84], "pieces": [{"p": "candle", "at": [527, 372], "s": 0.8}]},
+ "ev_raid_cages": {"pic": "ev_raid_village", "grade": {"sat": 0.75, "tint": [1.0, 0.62, 0.55], "light": 0.88}, "light": [1.0, 0.78, 0.76], "pieces": [{"p": "cage", "at": [352, 540], "s": 0.36, "grade": {"light": 0.72}}, {"p": "cage", "at": [205, 590], "s": 0.66, "grade": {"light": 0.82}}, {"p": "cage", "at": [512, 600], "s": 0.72, "grade": {"light": 0.82}}, {"p": "banner", "at": [34, 420], "s": 1.1}, {"p": "banner", "at": [640, 420], "s": 1.1}]},
+ "gate_night": {"pic": "ev_exam_qingxu", "grade": {"sat": 0.7, "tint": [0.56, 0.66, 1.0], "light": 0.8}, "light": [0.72, 0.78, 1.0], "pieces": [{"p": "lantern", "at": [266, 560], "s": 0.3}]},
+ "room_night": {"pic": "ev_qingxu_ledger", "flip": true, "grade": {"sat": 0.55, "tint": [0.62, 0.7, 1.0], "light": 0.72}, "light": [0.72, 0.78, 1.0], "pieces": []},
+ "room_day": {"pic": "ev_qingxu_ledger", "flip": true, "light": [1.0, 0.93, 0.84], "pieces": []},
+ "law_hall": {"pic": "ev_puppet_offer", "grade": {"turn": 0.55, "sat": 0.45, "tint": [0.95, 0.97, 1.0], "light": 0.95}, "light": [0.94, 0.98, 1.0], "pieces": [{"p": "banner", "at": [345, 590], "s": 1.9, "grade": {"turn": 0.6, "sat": 0.6, "light": 0.95}}, {"p": "banner", "at": [215, 430], "s": 1.1, "grade": {"turn": 0.6, "sat": 0.6, "light": 0.8}}, {"p": "banner", "at": [476, 430], "s": 1.1, "grade": {"turn": 0.6, "sat": 0.6, "light": 0.8}}]},
+ "law_cellar": {"pic": "ev_blood_tithe", "grade": {"turn": 0.55, "sat": 0.35, "tint": [0.8, 0.88, 1.0], "light": 0.8}, "light": [0.72, 0.78, 1.0], "pieces": [{"p": "candle", "at": [150, 470], "s": 1.0}, {"p": "candle", "at": [540, 470], "s": 1.0}]},
+ "frost_ground": {"pic": "ev_outer_exam", "grade": {"sat": 0.5, "tint": [0.86, 0.95, 1.1], "light": 1.08}, "light": [0.94, 0.98, 1.0], "pieces": []},
+ "roof_night": {"pic": "ev_raid_village", "grade": {"sat": 0.7, "tint": [0.56, 0.66, 1.0], "light": 0.8}, "light": [0.72, 0.78, 1.0], "pieces": [{"p": "lantern", "at": [200, 420], "s": 0.4}, {"p": "lantern", "at": [500, 430], "s": 0.4}]},
+ "jade_hall": {"pic": "ev_red_silk", "grade": {"turn": 0.42, "sat": 0.4, "tint": [1.0, 1.0, 0.92], "light": 1.3}, "light": [1.0, 0.93, 0.84], "pieces": []},
+ "jade_hall_night": {"pic": "ev_red_silk", "grade": {"turn": 0.42, "sat": 0.5, "tint": [0.6, 0.72, 1.0], "light": 0.72}, "light": [0.72, 0.78, 1.0], "pieces": []},
+ "patriarch_garden": {"pic": "ev_ferry_toll", "grade": {"turn": 0.12, "sat": 0.75}, "light": [1.0, 0.93, 0.84], "pieces": []},
+ "patriarch_supper": {"pic": "ev_ferry_toll", "grade": {"turn": 0.12, "sat": 0.6, "tint": [0.58, 0.66, 1.0], "light": 0.7}, "light": [0.72, 0.78, 1.0], "pieces": [{"p": "lantern", "at": [120, 470], "s": 0.42}, {"p": "lantern", "at": [560, 480], "s": 0.42}, {"p": "lantern", "at": [230, 520], "s": 0.24}, {"p": "lantern", "at": [455, 525], "s": 0.24}]},
+ "waterfall": {"pic": "ev_realm_abode", "grade": {"sat": 0.8, "light": 1.15}, "light": [0.94, 0.98, 1.0], "pieces": []},
+ "yard_xuesha": {"pic": "ev_raid_village", "flip": true, "grade": {"sat": 0.5, "tint": [1.0, 0.66, 0.62], "light": 0.8}, "light": [1.0, 0.78, 0.76], "pieces": [{"p": "lantern", "at": [215, 470], "s": 0.42}, {"p": "lantern", "at": [470, 470], "s": 0.42}]},
+ "hall_xuesha": {"pic": "ev_red_silk", "grade": {"sat": 0.9, "tint": [1.0, 0.62, 0.6], "light": 0.62}, "light": [1.0, 0.78, 0.76], "pieces": [{"p": "banner", "at": [52, 430], "s": 1.2}, {"p": "banner", "at": [628, 430], "s": 1.2}]},
+ "workshop": {"pic": "ev_puppet_offer", "light": [1.0, 0.93, 0.84], "pieces": []},
+ "workshop_night": {"pic": "ev_puppet_offer", "flip": true, "grade": {"sat": 0.8, "tint": [1.0, 0.86, 0.8], "light": 0.62}, "light": [0.84, 0.76, 0.72], "pieces": [{"p": "candle", "at": [150, 520], "s": 1.0}, {"p": "candle", "at": [540, 520], "s": 1.0}]},
+ "marsh_bridge": {"pic": "ev_ferry_toll", "flip": true, "grade": {"turn": 0.22, "sat": 0.4, "tint": [0.8, 0.72, 0.78], "light": 0.66}, "light": [0.84, 0.76, 0.72], "pieces": []},
+ "plum_wall": {"pic": "ev_black_seed", "grade": {"sat": 0.8, "tint": [1.0, 0.88, 0.9], "light": 0.95}, "light": [0.96, 0.86, 0.86], "pieces": []},
+ "ev_ambush_bandits": {"pic": "ev_ambush_bandits", "light": [0.96, 0.86, 0.86], "pieces": []},
+ "ev_ambush_toll": {"pic": "ev_ambush_toll", "light": [0.96, 0.86, 0.86], "pieces": []},
+ "ev_blood_tithe": {"pic": "ev_blood_tithe", "light": [1.0, 0.86, 0.76], "pieces": []},
+ "ev_bone_digger": {"pic": "ev_bone_digger", "light": [0.8, 0.98, 0.84], "pieces": []},
+ "ev_bounty_hunters": {"pic": "ev_bounty_hunters", "light": [0.94, 0.98, 1.0], "pieces": []},
+ "ev_elder_test": {"pic": "ev_elder_test", "light": [1.0, 0.93, 0.84], "pieces": []},
+ "ev_exam_qingxu": {"pic": "ev_exam_qingxu", "light": [0.94, 0.98, 1.0], "pieces": []},
+ "ev_exam_xuanji": {"pic": "ev_exam_xuanji", "light": [1.0, 0.93, 0.84], "pieces": []},
+ "ev_ferry_toll": {"pic": "ev_ferry_toll", "light": [1.0, 0.93, 0.84], "pieces": []},
+ "ev_hermit_chess": {"pic": "ev_hermit_chess", "light": [0.96, 0.86, 0.86], "pieces": []},
+ "ev_hunters_tale": {"pic": "ev_hunters_tale", "light": [0.72, 0.78, 1.0], "pieces": []},
+ "ev_mission_escort": {"pic": "ev_mission_escort", "light": [1.0, 0.86, 0.76], "pieces": []},
+ "ev_open_thief": {"pic": "ev_open_thief", "light": [0.84, 0.76, 0.72], "pieces": []},
+ "ev_outer_exam": {"pic": "ev_outer_exam", "light": [1.0, 0.93, 0.84], "pieces": []},
+ "ev_pickpocket": {"pic": "ev_pickpocket", "light": [0.84, 0.76, 0.72], "pieces": []},
+ "ev_pleasure_house": {"pic": "ev_pleasure_house", "light": [1.0, 0.93, 0.84], "pieces": []},
+ "ev_puppet_offer": {"pic": "ev_puppet_offer", "light": [1.0, 0.93, 0.84], "pieces": []},
+ "ev_raid_road": {"pic": "ev_raid_road", "light": [1.0, 0.86, 0.76], "pieces": []},
+ "ev_raid_village": {"pic": "ev_raid_village", "light": [0.96, 0.86, 0.86], "pieces": []},
+ "ev_red_silk": {"pic": "ev_red_silk", "light": [1.0, 0.86, 0.76], "pieces": []},
+ "ev_village_boars": {"pic": "ev_village_boars", "light": [1.0, 0.93, 0.84], "pieces": []},
+ "ev_realm_abode": {"pic": "ev_realm_abode", "light": [0.94, 0.98, 1.0], "pieces": []},
+ "gate_snow": {"pic": "ev_exam_qingxu", "grade": {"sat": 0.5, "tint": [0.86, 0.95, 1.1], "light": 1.08}, "light": [0.94, 0.98, 1.0], "pieces": []}
+},
+"scenes": {
+ "old_liu_1": "ev_exam_qingxu",
+ "old_liu_2": "gate_night",
+ "old_liu_3": "ev_exam_qingxu",
+ "old_liu_4": "room_night",
+ "old_liu_5": "gate_snow",
+ "su_wan_1": "roof_night",
+ "su_wan_2": "room_day",
+ "su_wan_3": "room_night",
+ "su_wan_4": "law_hall",
+ "su_wan_5": "room_night",
+ "zhou_hao_1": "ev_outer_exam",
+ "zhou_hao_2": "ev_outer_exam",
+ "zhou_hao_3": "room_night",
+ "zhou_hao_4": "ev_bounty_hunters",
+ "zhou_hao_5": "ev_raid_village",
+ "fang_ji_1": "law_hall",
+ "fang_ji_2": "ev_ambush_toll",
+ "fang_ji_3": "law_hall",
+ "fang_ji_4": "room_day",
+ "fang_ji_5": "law_cellar",
+ "shen_lan_1": "ev_qingxu_ledger",
+ "shen_lan_2": "room_day",
+ "shen_lan_3": "ev_qingxu_ledger",
+ "shen_lan_4": "jade_hall",
+ "shen_lan_5": "room_night",
+ "bai_ruxue_1": "frost_ground",
+ "bai_ruxue_2": "jade_hall",
+ "bai_ruxue_3": "roof_night",
+ "bai_ruxue_4": "room_night",
+ "bai_ruxue_5": "jade_hall_night",
+ "xiao_chengfeng_1": "jade_hall",
+ "xiao_chengfeng_2": "ev_exam_xuanji",
+ "xiao_chengfeng_3": "roof_night",
+ "xiao_chengfeng_4": "room_night",
+ "xiao_chengfeng_5": "waterfall",
+ "qin_wuya_1": "patriarch_garden",
+ "qin_wuya_2": "room_night",
+ "qin_wuya_3": "jade_hall_night",
+ "qin_wuya_4": "room_day",
+ "qin_wuya_5": "patriarch_supper",
+ "granny_mei_1": "yard_xuesha",
+ "granny_mei_2": "workshop_night",
+ "granny_mei_3": "hall_xuesha",
+ "granny_mei_4": "yard_xuesha",
+ "granny_mei_5": "workshop_night",
+ "chi_yao_1": "marsh_bridge",
+ "chi_yao_2": "workshop",
+ "chi_yao_3": "hall_xuesha",
+ "chi_yao_4": "workshop_night",
+ "chi_yao_5": "workshop",
+ "xue_lang_1": "hall_xuesha",
+ "xue_lang_2": "room_night",
+ "xue_lang_3": "room_night",
+ "xue_lang_4": "law_cellar",
+ "xue_lang_5": "plum_wall",
+ "ku_rong_1": "ev_exam_xuesha",
+ "ku_rong_2": "room_night",
+ "ku_rong_3": "hall_xuesha",
+ "ku_rong_4": "hall_xuesha",
+ "ku_rong_5": "workshop_night"
+},
+"cast": {
+ "exam_qingxu": [
+  {"as": "qingxu examiner", "g": "m", "sect": "Qingxu Sect", "rank": "elder", "hue": [0.6, 0.18, 1.0], "face": "gentle", "hair": ["topknot", "8a8a92"], "beard": "long", "age": 230, "span": 500}],
+ "exam_xuanji": [
+  {"as": "xuanji examiner", "g": "f", "sect": "Xuanji Sect", "rank": "inner", "face": "proud", "hair": ["high_bun", "241f2a"], "age": 27, "span": 250}],
+ "exam_xuesha": [
+  {"as": "xuesha knife", "g": "m", "sect": "Xuesha Sect", "rank": "inner", "face": "sharp", "hair": ["long_loose", "2a2024"], "age": 34, "span": 250}],
+ "recruit_xuanji": [
+  {"as": "xuanji steward", "g": "m", "sect": "Xuanji Sect", "rank": "inner", "face": "sharp", "hair": ["half_up", "241f2a"], "beard": "goatee", "age": 48, "span": 120}],
+ "recruit_xuesha": [
+  {"as": "red cords", "g": "f", "sect": "Xuesha Sect", "rank": "inner", "face": "gentle", "hair": ["wavy", "4a1f1c"], "age": 29, "span": 250}],
+ "root_reveal": [
+  {"as": "hall steward", "g": "m", "sect": "own", "rank": "elder", "face": "calm", "hair": ["topknot", "3a3438"], "beard": "moustache", "age": 52, "span": 120}],
+ "root_discovered": [
+  {"as": "law hall one", "g": "m", "sect": "own", "rank": "inner", "face": "sharp", "hair": ["topknot", "241f2a"], "age": 30, "span": 250},
+  {"as": "law hall two", "g": "f", "sect": "own", "rank": "inner", "face": "calm", "hair": ["high_tail", "2f2620"], "age": 28, "span": 250}],
+ "bounty_red_silk": [
+  {"as": "Red-Silk", "foe": "Red-Silk", "g": "f", "face": "proud", "hair": ["high_tail", "1f1a21"], "eyes": "805a24", "cloth": "d8483e", "age": 26, "span": 120}],
+ "bounty_hu": [
+  {"as": "Bone-Digger Hu", "foe": "Hu", "g": "m", "face": "gentle", "hair": ["short", "4a4038"], "cloth": "8a7a5c", "beard": "moustache", "age": 49, "span": 120},
+  {"as": "hu apprentice", "g": "m", "face": "rough", "hair": ["wild", "2b2622"], "cloth": "6a6458", "age": 21, "span": 120}],
+ "bounty_hunters": [
+  {"as": "hunter eldest", "g": "m", "hue": [0.58, 0.35, 1.5], "robe": "inner", "face": "sharp", "hair": ["topknot", "55525a"], "beard": "goatee", "age": 150, "span": 250},
+  {"as": "hunter second", "g": "f", "hue": [0.58, 0.35, 1.5], "robe": "inner", "face": "calm", "hair": ["high_tail", "241f2a"], "age": 60, "span": 250}],
+ "bone_digger": [
+  {"as": "grey hood", "g": "m", "face": "sharp", "hair": ["long_loose", "77736c"], "eyes": "7a9a5a", "cloth": "85868c", "skin": 0.05, "age": 96, "span": 250}],
+ "mission_escort": [
+  {"g": "m", "hair": ["wild", "2b2622"], "face": "rough", "cloth": "7d7468", "mark": "veil", "mark_col": "6a5c58", "age": 31, "span": 120},
+  {"g": "m", "hair": ["topknot", "3a2a20"], "face": "sharp", "cloth": "5f6a70", "mark": "veil", "mark_col": "4a4650", "age": 31, "span": 120}],
+ "outer_exam": [
+  {"as": "senior brother", "foe": "Senior", "g": "m", "sect": "own", "rank": "outer", "face": "calm", "hair": ["high_tail", "241f2a"], "age": 24, "span": 120}],
+ "inner_exam": [
+  {"as": "gate elder", "g": "m", "sect": "own", "rank": "elder", "face": "rough", "hair": ["half_up", "8a8a92"], "beard": "full", "age": 280, "span": 500}],
+ "ferry_toll": [
+  {"town": "ferryman", "as": "ferryman", "g": "m", "face": "rough", "hair": ["short", "c8c8cc"], "cloth": "9a8a70", "beard": "full", "age": 74, "span": 80}],
+ "village_boars": [
+  {"town": "headman", "as": "headman", "g": "m", "face": "gentle", "hair": ["topknot", "6a625c"], "cloth": "b09a78", "beard": "goatee", "age": 58, "span": 80}],
+ "raid_village": [
+  {"g": "m", "sect": "Xuesha Sect", "rank": "outer", "face": "rough", "hair": ["wild", "2a2024"], "mark": "veil", "mark_col": "8a2a28", "age": 26, "span": 120}],
+ "raid_road": [
+  {"g": "m", "sect": "Xuesha Sect", "rank": "outer", "face": "rough", "hair": ["short", "2a2024"], "mark": "veil", "mark_col": "8a2a28", "age": 26, "span": 120},
+  {"g": "f", "sect": "Xuesha Sect", "rank": "outer", "face": "proud", "hair": ["high_tail", "3a1c1a"], "age": 25, "span": 120}],
+ "raid_captives": [
+  {"as": "flesh broker", "g": "m", "face": "rough", "hair": ["topknot", "2a2422"], "cloth": "7a5648", "beard": "moustache", "age": 45, "span": 120}],
+ "guest_elder": [
+  {"g": "", "sect": "here", "rank": "elder", "age": 200, "span": 500}],
+ "hermit_chess": [
+  {"as": "chess hermit", "g": "m", "face": "gentle", "hair": ["long_loose", "d8d8dc"], "cloth": "9c9ca4", "beard": "long", "age": 470, "span": 500}],
+ "qingxu_credit": [
+  {"as": "Zhao Feng", "foe": "Zhao Feng", "g": "m", "sect": "Qingxu Sect", "rank": "outer", "face": "sharp", "hair": ["half_up", "2f2620"], "age": 23, "span": 120}],
+ "allowance_bully": [
+  {"as": "allowance bully", "g": "m", "sect": "own", "rank": "outer", "face": "rough", "hair": ["short", "2b2622"], "age": 22, "span": 120}],
+ "xuesha_tithe": [
+  {"as": "Elder Hong", "foe": "Hong", "g": "m", "sect": "Xuesha Sect", "rank": "elder", "face": "gentle", "hair": ["topknot", "4a3a3a"], "beard": "full", "age": 270, "span": 500}],
+ "task_letter": [
+  {"as": "green gate", "g": "f", "face": "gentle", "hair": ["side_braid", "3a2a20"], "cloth": "b8c8a8", "age": 33, "span": 80}],
+ "pickpocket": [
+  {"as": "lantern thief", "foe": "Thief", "g": "m", "face": "gentle", "hair": ["wild", "2f2620"], "cloth": "8c8478", "age": 20, "span": 120}],
+ "pleasure_house": [
+  {"as": "Yue Lan", "g": "f", "robe": "inner", "hue": [0.77, 0.8, 1.15], "face": "proud", "hair": ["bun_half", "2a2030"], "eyes": "6b4a8c", "age": 27, "span": 250}],
+ "ambush_toll": [
+  {"as": "peach daoist", "g": "m", "robe": "disciple", "hue": [0.6, 0.1, 1.05], "face": "gentle", "hair": ["wild", "2f2620"], "beard": "goatee", "age": 38, "span": 120}],
+ "ambush_bandits": [
+  {"g": "m", "hair": ["wild", "2b2622"], "face": "rough", "cloth": "7d7468", "mark": "veil", "mark_col": "6a5c58", "age": 31, "span": 120},
+  {"g": "f", "hair": ["high_tail", "39415a"], "face": "proud", "cloth": "5f6f8c", "mark": "veil", "mark_col": "4a5878", "age": 28, "span": 120}],
+ "open_thief": [
+  {"g": "m", "hair": ["wild", "2b2622"], "face": "rough", "cloth": "54525c", "mark": "veil", "mark_col": "3a3840", "age": 31, "span": 120}],
+ "elder_test": [
+  {"as": "Elder Mo", "foe": "Mo", "g": "m", "sect": "Xuanji Sect", "rank": "elder", "face": "gentle", "hair": ["half_up", "a8a8b0"], "beard": "long", "age": 290, "span": 500}],
+ "puppet_offer": [
+  {"as": "red mask", "g": "m", "face": "calm", "hair": ["long_loose", "1f1a21"], "cloth": "8a3a38", "mark": "mask", "age": 40, "span": 250}],
+ "hunters_tale": [
+  {"as": "Ma Ju", "g": "f", "face": "plain", "hair": ["high_tail", "4a3022"], "cloth": "9a7a58", "mark": "patch", "skin": 0.6, "age": 39, "span": 120}],
+ "recruit_qingxu": [
+  {"as": "qingxu examiner", "g": "m", "sect": "Qingxu Sect", "rank": "elder", "hue": [0.6, 0.18, 1.0], "face": "gentle", "hair": ["topknot", "8a8a92"], "beard": "long", "age": 230, "span": 500}]
+}
+}

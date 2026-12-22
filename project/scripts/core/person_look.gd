@@ -58,9 +58,10 @@ static func parts() -> Array:
 		_parts = JSON.parse_string(FileAccess.get_file_as_string("res://data/parts.json")).parts
 	return _parts
 
-## Everything of one slot this person may wear. Beards need an adult (min_age in the list).
+## Everything of one slot this person may wear. Beards need an adult (min_age in the list). Parts marked "own" belong to
+## one named person or an event (DESIGN/27): never offered or rolled, only found by name.
 static func options(slot: String, gender: String, age := 100.0) -> Array:
-	return parts().filter(func(p): return p.slot == slot and p.gender == gender and age >= float(p.get("min_age", 0)))
+	return parts().filter(func(p): return p.slot == slot and p.gender == gender and not p.get("own", false) and age >= float(p.get("min_age", 0)))
 
 ## A painted face of a youth (DESIGN/25): the face and its iris layer are both there. They need no entry in parts.json.
 static func youth_face(gender: String, id: String) -> bool:
@@ -248,10 +249,12 @@ static func _look(g: String, id: String, i: int) -> String:
 	return id + LOOKS[i][0]
 
 static func hair_colour(p: Dictionary, age: float, lifespan: float) -> Color:
-	return Color.html(p.hair.col).lerp(GREY, snappedf(smoothstep(GREY_FROM, GREY_FULL, age / maxf(lifespan, 1.0)), FADE_STEP))
+	var col := Color.html(p.hair.col)   # silver and white hair stays as it is
+	return col if col.v >= GREY.v else col.lerp(GREY, snappedf(smoothstep(GREY_FROM, GREY_FULL, age / maxf(lifespan, 1.0)), FADE_STEP))
 
 static func beard(p: Dictionary, age: float) -> String:
-	return p.beard if p.beard != "" and options("beard", p.gender, age).any(func(b): return b.id == p.beard) else ""
+	var b := find("beard", p.gender, String(p.beard)) if p.beard != "" else {}
+	return p.beard if not b.is_empty() and Looks.adult(age) and age >= float(b.get("min_age", 0)) else ""
 
 ## Growing up, 0 at 15 and 1 at 18.
 static func grown(age: float) -> float:
@@ -287,10 +290,20 @@ static func portrait(p: Dictionary, age: float, lifespan: float, robe_col: Array
 	for f in fs:
 		out.append({"tex": ART % [g, "face_" + f[0]], "mode": "mul", "col": SKIN_PALE.lerp(SKIN_DARK, float(p.skin)), "a": f[1]})
 		out.append({"tex": ART % [g, "face_%s_iris" % f[0]], "mode": "mul", "col": Color.html(p.eyes.col).lightened(0.15), "a": f[1]})
-	if robe == "village" or robe_col.is_empty():
-		out.append({"tex": ART % [g, "robe_" + robe], "mode": "mul", "col": Color.html(p.robe.get("col", "ffffff")) if robe == "village" else Color.WHITE})
+	var mark: String = p.get("mark", "")
+	var worn_mark := mark != "" and bool(find("mark", g, mark).get("painted", false))
+	var over := mark in ["veil", "mask"]   # hangs over the collar
+	if worn_mark and not over:
+		out.append({"tex": ART % [g, "mark_" + mark], "mode": "mul", "col": Color.WHITE})
+	if robe == "village" or robe_col.is_empty() or find("robe", g, robe).get("own", false):
+		out.append({"tex": ART % [g, "robe_" + robe], "mode": "mul", "col": Color.html(p.robe.get("col", "ffffff"))})
 	else:
 		out.append({"tex": ART % [g, "robe_" + robe], "mode": "robe", "col": robe_col})
+	var hairs := beard(p, age)
+	if hairs != "" and not over:
+		out.append({"tex": ART % [g, "beard_" + hairs], "mode": "hair", "col": hc})
+	if worn_mark and over:
+		out.append({"tex": ART % [g, "mark_" + mark], "mode": "mul", "col": Color.html(p.get("mark_col", "ffffff"))})
 	out.append({"tex": ART % [g, "hair_" + hair], "mode": "hair", "col": hc})
 	return out
 

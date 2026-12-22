@@ -107,13 +107,14 @@ func _bar(r: Rect2, frac: float, col: Color, right := false, shield_frac := 0.0,
 	if label != "":
 		_text(r.position + Vector2(0, r.size.y - 3), label, int(clampf(r.size.y - 4, 10, 15)), TEXT, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 
-## M1b.3 E: a foe with a painted portrait (the named people) shows it; everybody else has a seal.
+## M1b.3 E: a foe you know by face (Cast.foes: the named people and those of the event) shows it; the others have a seal.
 func _foe_face(fname: String) -> Texture2D:
 	if fname.contains("Puppet"):
 		return null
-	for id in People.LIST:
-		if fname.contains(String(People.LIST[id].name)):
-			return Looks.face(Looks.DIR + id + ".jpg", [])
+	var faces: Dictionary = world.life_opts.get("faces", {})
+	for nm in faces:
+		if fname.contains(nm):
+			return Looks.baked(faces[nm])
 	return null
 
 func _hero_face() -> Texture2D:

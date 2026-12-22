@@ -11,11 +11,12 @@ const HAIR := Color(0.2, 0.19, 0.25)
 ## Robe colour as [hue, saturation factor, value factor] over the painted teal.
 const ROBES := {
 	"none": [0.58, 0.32, 0.95],                        # a wanderer's faded grey-blue
-	"Qingxu Sect": {"servant": [0.57, 0.25, 1.25], "outer": [0.575, 0.7, 1.35], "inner": [0.61, 1.0, 1.15]},
-	"Xuanji Sect": {"servant": [0.36, 0.25, 1.2], "outer": [0.42, 0.75, 1.3], "inner": [0.44, 1.15, 1.0]},
-	"Xuesha Sect": {"servant": [0.02, 0.35, 0.95], "outer": [0.985, 0.85, 0.95], "inner": [0.99, 1.2, 1.15]},
+	"Qingxu Sect": {"servant": [0.57, 0.25, 1.25], "outer": [0.575, 0.7, 1.35], "inner": [0.61, 1.0, 1.15], "elder": [0.62, 1.05, 0.85]},
+	"Xuanji Sect": {"servant": [0.36, 0.25, 1.2], "outer": [0.42, 0.75, 1.3], "inner": [0.44, 1.15, 1.0], "elder": [0.455, 1.1, 0.8]},
+	"Xuesha Sect": {"servant": [0.02, 0.35, 0.95], "outer": [0.985, 0.85, 0.95], "inner": [0.99, 1.2, 1.15], "elder": [0.985, 1.2, 0.68]},
 }
 ## Human foes: robe, hair, figures ("" = the enemy table's own). Two figures means either may appear.
+const ROBE_OF := {"servant": "servant", "outer": "disciple", "inner": "inner", "elder": "elder"}   # DESIGN/27: the cut of each rank
 const FOES := {
 	"rogue": {"robe": [0.06, 0.65, 0.85], "hair": Color(0.3, 0.2, 0.15), "rigs": ["m_c1", "m_c1", "f_adult"]},
 	"caster": {"robe": [0.62, 0.85, 1.0], "hair": Color(0.34, 0.38, 0.5), "rigs": ["f_adult", "m_c1"]},
@@ -63,7 +64,7 @@ static func hero_robe(p: Dictionary, sect: String, rank: String) -> Array:
 ## A look dressed for a sect and rank: the sect's robe, or their own clothes.
 static func dressed(p: Dictionary, sect: String, rank: String) -> Dictionary:
 	var q := p.duplicate()
-	q.robe = {"id": "disciple" if sect_robe(sect, rank) else "village", "col": p.robe.col}
+	q.robe = {"id": ROBE_OF.get(rank, "disciple") if sect_robe(sect, rank) else "village", "col": p.robe.col}
 	return q
 
 ## The portrait layers of somebody with this look, in the robe of sect and rank ([] while no youth face is painted).
@@ -148,6 +149,10 @@ static func hero_face(look: Dictionary) -> Texture2D:
 	var ls: Array = look.get("layers", [])
 	if ls.is_empty():
 		return face(look.get("portrait", DIR + "hero_m_adult.jpg"), look.get("portrait_robe", look.get("robe", ROBES.none)))
+	return baked(ls)
+
+## A small square of the head of anybody made from parts (null without a renderer).
+static func baked(ls: Array) -> Texture2D:
 	var key := str(ls)
 	if not _faces.has(key):
 		var im := PersonLook.bake(ls, 112)
