@@ -5,7 +5,7 @@ Buildings are put together from painted parts, like people. Picture: `DESIGN/sho
 - Every building is painted **straight from the front**, with no slant. That way any wall piece fits next to any other.
 - A house is cut at its posts into pieces of one width (176 px). A building is a list of wall pieces, a roof set and small extras.
 - The painter follows a drawn guide (`tools/building_parts/guide_house.py`, `guide_pass2.py`). The plan said grey 3D shapes; for a flat front view a drawing does the same job.
-- `tools/building_parts/cut.py` cuts the paintings. `project/scripts/core/building.gd` puts them together and knows the ground nobody can walk on.
+- `tools/building_parts/cut.py` cuts the paintings. `project/scripts/core/building.gd` puts them together.
 
 | Set | Parts |
 |---|---|

@@ -121,5 +121,28 @@ func _initialize() -> void:
 			gone.append("%s: %d pieces" % [k, bld.get_child_count()])
 		bld.free()
 	check(gone.is_empty(), "%d buildings: every part exists and is placed (%s)" % [Building.PLANS.size(), str(gone)])
+	# --- portraits (L1.4)
+	var pt_bad := []
+	var pt_seen := {}
+	for n in 600:
+		var pg: String = ["male", "female"][n % 2]
+		var pp := PersonLook.make(rng, pg)
+		if not PersonLook.portrait(pp, 17.99, 80.0).is_empty():
+			pt_bad.append("a youth got an adult portrait")
+		for pa in [18.0, 40.0, 79.0]:
+			var pl2 := PersonLook.portrait(pp, pa, 80.0, Looks.ROBES.none)
+			if pl2.size() < 4 or pl2.any(func(l): return not ResourceLoader.exists(l.tex)):
+				pt_bad.append(str(pl2))
+			if pl2.any(func(l): return "aged" in l.tex) != (pa == 79.0):
+				pt_bad.append("wrong face at %d" % pa)
+			pt_seen["|".join(pl2.map(func(l): return l.tex))] = true
+	check(pt_bad.is_empty(), "1,800 portraits: every layer is painted, old faces only near the end of life, none before 18 (%s)" % str(pt_bad.slice(0, 2)))
+	check(pt_seen.size() == 36, "all 36 combinations of face, hair and robe turn up (%d)" % pt_seen.size())
+	var pn := PersonPortrait.new()
+	pn.show_person(PersonLook.make(rng, "female", "village"), 30.0, 80.0)
+	check(pn.get_child_count() >= 4 and pn.get_children().all(func(c): return c.texture != null and c.material != null), "a portrait stacks its layers")
+	pn.show_person(PersonLook.make(rng, "male", "village"), 16.0, 80.0)
+	check(pn.get_children().filter(func(c): return not c.is_queued_for_deletion()).is_empty(), "before 18 the kit portrait stays empty")
+	pn.free()
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(1 if fails > 0 else 0)

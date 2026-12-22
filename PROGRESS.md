@@ -31,18 +31,20 @@
 
 - 2026-12-22: **New direction** after nine question rounds (`DESIGN/21`, approved by you the same day): a living world without a fixed story, 300+ people, walkable regions, people and buildings from parts kits, heir or disciple after death, explicit text in version 1, new ideas wait in the backlog. The first build is a small test region. Forbidden list unchanged; new checks for family ties and for people you raised.
 
+- 2026-12-22: **Places are clicked, not walked** (you): a town is one picture, clicking a building opens its menu, wild places work the same way, fights stay in the arena. Every place lists the people in it with name and portrait. The walking area, the walking clock and fights on the spot are dropped from the plan.
+
 ## L1 status (test region)
 | Task | Status |
 |---|---|
 | 1.1 Parts list and person description (`DESIGN/22`) | ✅ 94 parts listed, none painted for the kit yet |
 | 1.3 Body shapes and sliders | ✅ no Buzz spent |
-| 1.4 Make-a-person tool | 🟡 makes people and figure sheets; portrait sheet needs 1.2 |
-| 1.2 Painting test 1, people | 🟡 two base heads ready, waiting for your look (`DESIGN/shots/kit/base_heads.jpg`). 44 of 140 Buzz spent: the first four bald heads failed (egg-shaped skulls) |
+| 1.4 Make-a-person tool | ✅ portraits: 36 combinations, any hair, skin, eye and cloth colour (`DESIGN/shots/kit/portraits_game.jpg`). Figures keep one hairstyle and one robe until they are painted |
+| 1.2 Painting test 1, people | 🟡 portraits ✅: per gender 3 hairstyles, 3 faces (one old), 2 robes. Fight figures (new hair and village clothes) not painted yet. 92 of 140 Buzz spent; 8 of that were repaints |
 | 1.5 Painting test 2, buildings | ✅ 32 parts from 9 paintings, 36 of 70 Buzz (`DESIGN/23`) |
-| 1.6 Five buildings from parts | 🟡 home, shop, tavern, clinic and gate stand (`DESIGN/shots/kit/buildings.jpg`), waiting for your look; not in the game yet |
+| 1.6 Five buildings from parts | ✅ approved (`DESIGN/shots/kit/buildings.jpg`); in the game with 1.7 |
 | 1.7–1.11 | ⬜ |
 
-**Checks (2026-12-22):** all 33 suites pass; the bullet speed test read 6.5 ms (limit 8.0). An earlier run the same day read 8.7 ms on this noisy shared machine.
+**Checks (2026-12-22):** all 33 suites pass, the bullet speed test included (limit 8.0 ms).
 
 ## M1b.3 status (Living Sects, `DESIGN/19`)
 | Part | Status |
@@ -59,7 +61,7 @@
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
-**Art budget:** about 4,020 of 20,000 Buzz spent (batches 10a and 10b: 80).
+**Art budget:** about 4,070 of 20,000 Buzz spent (batches 10a and 10b: 128).
 
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
 **Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.

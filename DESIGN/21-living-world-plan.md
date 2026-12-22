@@ -1,6 +1,6 @@
 # 21 · The new plan: a living world made from parts (2026-12-22)
 
-State: **approved (you, 2026-12-22).** L1 is in progress. Where it disagrees with an older design doc, this one wins.
+State: **approved (you, 2026-12-22).** Changed the same day: **places are clicked, not walked** (see "Places you click"). L1 is in progress. Where it disagrees with an older design doc, this one wins.
 
 ## The game in one line
 **You live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.**
@@ -19,10 +19,11 @@ Two rules follow from that:
 | The 12 written people, 60 scenes | Stay as special people, rebuilt from the kit with one or two parts only they have |
 | World | 300 or more people with their own lives; five regions first, seven later |
 | What people do | Rise and die · bonds · crime and revenge · power struggles |
-| Regions | Continent map, then travel (time and danger, loading picture), then you **walk** through the region, 2–3 minutes across |
-| Fights | On the spot, with today's combat |
-| Buildings | Built from a parts kit. Entering one opens a painted room and menu |
-| Time | Walking takes time: 1 minute = 1 day. Other actions cost days as today |
+| Regions | Continent map, then travel (time and danger, loading picture), then the region page with its places. **You click a place to go in; there is no walking** |
+| Fights | In the fight arena, with today's combat |
+| Buildings | Built from a parts kit and standing in the picture of the town. Clicking one opens its menu: the shop buys and sells, and so on |
+| Meeting people | Every place shows a list of who is there, with name and portrait. Click one to talk |
+| Time | Travel and actions cost days as today. Looking around a town and opening menus cost nothing |
 | Figures | Seen from the side, turning left or right |
 | Bodies | Youth, adult, old, big and strong, heavy. Free sliders in creation |
 | Death | Play on as heir or disciple. With neither, a stranger finds your legacy years later |
@@ -35,7 +36,7 @@ Two rules follow from that:
 | Audience | Decided later. We keep the door open to share it |
 
 ## Version 1 is finished when
-- [ ] all five regions can be walked, each with its own look, built from the kits;
+- [ ] all five regions can be visited, each with its own look, built from the kits;
 - [ ] 300 people live, love, fight, rise and die there for 200 years without the world breaking or emptying;
 - [ ] a life can go from 15 to death and on to an heir, a disciple or a stranger;
 - [ ] alchemy, crafting and allies work;
@@ -54,7 +55,7 @@ Each one ends in a build you play. The next starts after your yes.
 
 | # | Milestone | You can play | Size |
 |---|---|---|---|
-| **L1** | **Test region** | A small walkable piece of Qinghe: about 10 people and 5 buildings, all from parts | M |
+| **L1** | **Test region** | Willow Ferry as a picture you click: about 10 people and 5 buildings, all from parts | M |
 | **L2** | **People kit**, new character creation, first sounds | Make your cultivator with sliders; everyone in the game is built from parts | L |
 | **L3** | **Building kit** and the whole of Qinghe | One full region with town, village, sect and wild land | L |
 | **L4** | **Living world**: 60 people, then 300 | People act on their own and events grow out of it | XL, split into L4a–L4d |
@@ -71,16 +72,29 @@ L4 in steps: **a** monthly life of 60 people · **b** bonds, grudges and memory 
 | 1.1 ✅ | Slot list for people: which parts sit on which bone, in which order, for figure and portrait. One file describes a person | High | – | S |
 | 1.2 🟡 | **Painting test 1, people:** 3 hairstyles, 3 faces, 2 robes per gender, for portrait and figure | High | 1.1, your OK for the cost | M |
 | 1.3 ✅ | Body shapes by stretching today's bodies: old, strong, heavy, and the sliders with safe limits | High | 1.1 | M |
-| 1.4 🟡 | "Make a person" tool, and a sheet showing every hair with every face and robe | High | 1.2, 1.3 | M |
+| 1.4 ✅ | "Make a person" tool, and a sheet showing every hair with every face and robe | High | 1.2, 1.3 | M |
 | 1.5 ✅ | **Painting test 2, buildings:** roofs, walls, doors, gate, fence, lanterns, signs, all from one angle | High | your OK for the cost | M |
-| 1.6 🟡 | Five buildings from those parts: home, shop, tavern, clinic, village gate | High | 1.5 | M |
-| 1.7 | Walking area at Willow Ferry: camera, solid walls, walking behind houses, click a known place to go there | High | – | L |
-| 1.8 | Fights on the spot: beasts and bandits in the wild part; villagers flee or help | High | 1.7 | M |
-| 1.9 | Clock: 1 minute = 1 day, morning to night light; stops in menus | Medium | 1.7 | S |
-| 1.10 | 10 people with a daily routine; walk up to one and talk | Medium | 1.4, 1.7 | M |
+| 1.6 ✅ | Five buildings from those parts: home, shop, tavern, clinic, village gate | High | 1.5 | M |
+| 1.7 | Willow Ferry as one picture: ground, river, buildings from the kit; a building lights up with its name under the mouse, and a click opens it | High | 1.6 | M |
+| 1.8 | The menus behind the buildings: shop (buy and sell), tavern, clinic, home; the gate leads out. A wild spot outside the village opens the fight arena | High | 1.7 | M |
+| 1.9 | ~~Walking clock~~ dropped: without walking, time passes only through travel and actions | – | – | – |
+| 1.10 | 10 people who are in different places from day to day; each place lists them with name and portrait; click to talk | Medium | 1.4, 1.7 | M |
 | 1.11 | Tests, screens at all text sizes, Windows build, checklist | High | all | M |
 
-**You decide after L1:** does the look hold together, is walking fun, is left and right enough, is the clock speed right.
+**You decide after L1:** does the look hold together, is clicking through the town quick and clear, do the people feel like they live there.
+
+## Places you click
+Your change of 2026-12-22. It works the same way everywhere:
+
+| Step | You see | You do |
+|---|---|---|
+| Continent map | the regions | click one: travel takes days and can be dangerous |
+| Region page | its towns, sects and wild places | click one |
+| Town or sect | one picture with its buildings, and a list of people outside | click a building or a person |
+| Building | its menu, and a list of people inside | buy, sell, heal, rest, listen to rumours, talk |
+| Wild place | one picture with spots: cave, herb field, beast den | click one: gather, explore, or fight in the arena |
+
+What this saves: camera, solid walls, fights in the open and daily walking routes for 300 people. The full-body figures are now for fights only.
 
 ## The two kits
 **People.** One skeleton, already working: 16 pieces and all movements. Each piece becomes a slot that can be swapped, and the portrait uses the same list, so figure and portrait always match. Target per gender: 12 hairstyles, 8 faces, 8 eye sets, 8 robes, plus beards, scars, marks and jewellery. Hair, eyes, skin and cloth change colour in code. That is 6,144 different people per gender before colours and extras. A person also ages: grey hair and older faces.
@@ -107,14 +121,13 @@ L4 in steps: **a** monthly life of 60 people · **b** bonds, grudges and memory 
 | The 2 companions | **Hua Yeying** ♀ (31, appraiser and information broker) and **Ye Wuhen** ♂ (35, the assassin who doesn't kill you). Both already belong to Wanbao City, inside the first five regions |
 | Bai Ruxue and Chi Yao | Also on the old list of 8, but you chose no romance with the 12. They stay as friends or enemies for now |
 | First test place | Willow Ferry, the quiet village in Qinghe |
-| Walking and lifespan | An hour of walking costs about two months of life. The clock stops in menus, talks and fights |
-| Secret realms and hunting grounds | Stay separate places with their own entrance in the region |
+| Secret realms and hunting grounds | Stay separate places, opened from the region page |
 | Current saves | Will stop working at L2 or L3. I'll tell you before it happens |
 
 ## Risks
 | Risk | What we do |
 |---|---|
-| Walkable regions are the largest new work | L1 is small on purpose. If it isn't fun, the old plan with region maps you click still works |
+| Clicking through menus can feel dry | Buildings light up, people change from day to day, and events can start when you enter a place. You judge it in L1 |
 | Building parts may not fit together; AI painting is weak at exact angles | Painting test 1.5 first. Backup: paint parts over simple 3D or drawn guides, which worked for hair and robes |
 | Free sliders can break robes | Safe limits, and the sheet from 1.4 checks the ends |
 | Generated events feel the same after a while | Many short pieces with conditions, a no-repeat memory, and a test that counts repeats over 100 lives |

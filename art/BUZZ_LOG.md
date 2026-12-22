@@ -751,3 +751,15 @@
 | 2026-12-22 12:43 | batch10b_buildings | HOUSE2-thatch-0 | 4.0 | succeeded |
 | 2026-12-22 12:43 | batch10b_buildings | HOUSE2-thatch-1 | 4.0 | succeeded |
 | 2026-12-22 12:43 | batch10b_buildings | PROPS-village-0 | 4.0 | succeeded |
+| 2026-12-22 12:54 | batch10a_people_kit | KITP-m-half | 4.0 | succeeded |
+| 2026-12-22 12:54 | batch10a_people_kit | KITP-m-short | 4.0 | succeeded |
+| 2026-12-22 12:54 | batch10a_people_kit | KITP-f-long | 4.0 | succeeded |
+| 2026-12-22 12:55 | batch10a_people_kit | KITP-f-braid | 4.0 | succeeded |
+| 2026-12-22 12:55 | batch10a_people_kit | KITP-m-rugged | 4.0 | succeeded |
+| 2026-12-22 12:55 | batch10a_people_kit | KITP-m-old | 4.0 | succeeded |
+| 2026-12-22 12:55 | batch10a_people_kit | KITP-f-sharp | 4.0 | succeeded |
+| 2026-12-22 12:55 | batch10a_people_kit | KITP-f-old | 4.0 | succeeded |
+| 2026-12-22 12:56 | batch10a_people_kit | KITP-m-robe | 4.0 | succeeded |
+| 2026-12-22 12:56 | batch10a_people_kit | KITP-f-robe | 4.0 | succeeded |
+| 2026-12-22 12:57 | batch10a_people_kit | KITP-m-short-2 | 4.0 | succeeded |
+| 2026-12-22 12:57 | batch10a_people_kit | KITP-m-rugged-2 | 4.0 | succeeded |
