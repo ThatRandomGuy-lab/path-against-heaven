@@ -7,40 +7,41 @@
 # weight: 1
 # cg: ev_ambush_toll
 # kind: ambush
-A carriage stands across the road with its curtains drawn. When you come near, {grudge("name")} steps down, still in the robe from the auction hall. Two hired fighters get up from the grass beside the wheels.
-"The {grudge("item")}," says {grudge("name")}. "I wanted it, and you knew it. You threw spirit stones at me in front of half the city until I had to sit down."
+On a lonely stretch of road, a carriage with closed curtains blocks your way. {grudge("name")} steps down from it, still in the silk robe from the auction hall, and two hired fighters rise from the grass beside the wheels.
+"The {grudge("item")}," says {grudge("name")} with cold anger. "I wanted it, and you knew it. You threw your spirit stones at me before half the city, until I had to sit down like a beggar."
+Among the great families, face is worth more than spirit stones. Blood has been spilled for smaller insults, and nobody on this road would see it.
 + {attr("charm") < 18} [§lock:Charm 18§Give them their face back] -> END
 + {attr("charm") >= 18} [Give them their face back (Charm 18)]
-    You bow, deeper than you have to. In the city, you say, they already tell it differently: you paid far too much, and {grudge("name")} was the only one in the hall wise enough to stop.
-    There is a long silence. "They say that?" The curtain moves. "Well. It is only the truth." The carriage makes room for you.
+    You cup your fists and bow deeply. "I paid far too much, and now the whole city is laughing at me," you say. "They say that only {grudge("name")} was wise enough to stop."
+    There is a long silence. "They say that?" The anger fades, and a satisfied smile takes its place. "Well, it is only the truth. Let our friend pass!"
     ~ grudge_end("talked")
     -> END
 + {attr("charm") < 18} [§fate:it depends on your tongue, and yours is not golden§Try to talk your way past]
     ~ temp heard = chance(0.3 + 0.01 * attr("charm"))
     {heard:
-        You say that you paid far too much, and that the whole hall knows it. It is not elegant, but it is what {grudge("name")} wants to hear. The carriage makes room for you.
+        "I paid far too much, and the whole hall knows it," you say with your eyes on the ground. It is exactly what {grudge("name")} wanted to hear. After a cold snort the carriage makes room for you.
         ~ grudge_end("talked")
         -> END
     - else:
-        You say that it was only business. It is the wrong word. {grudge("name")} climbs back into the carriage and pulls the curtain shut. "Then this is business too." # fight: auction_blades
+        "It was only business," you say, and the face before you turns white with rage. "Then this is business too! Break this fool's legs!" # fight: auction_blades
         -> auction_grudge_after
     }
 + {stones >= grudge("fee")} [Pay for the insult: {grudge("fee")} spirit stones]
-    {grudge("name")} lets one of the fighters count them, twice. "Now we have both paid too much," the bidder says, almost friendly, and the carriage makes room for you.
+    One of the fighters counts the spirit stones twice, and {grudge("name")} watches your face to see how much it hurts. "Now we have both paid too much," says {grudge("name")} with satisfaction, and the carriage makes room for you.
     ~ grudge_end("paid")
     -> END
 + {stones < grudge("fee")} [§lock:You need {grudge("fee")} spirit stones§Pay for the insult] -> END
 + [Fight]
-    "In front of the whole city," you say, "and I would do it again." {grudge("name")} climbs back into the carriage and pulls the curtain shut. # fight: auction_blades
+    "I would do it again," you say loudly, "and before the whole city!" {grudge("name")} trembles with rage. "You are courting death! Teach this insolent wretch a lesson!" # fight: auction_blades
     -> auction_grudge_after
 
 === auction_grudge_after ===
 {won:
-    The carriage is already turning, one wheel in the ditch. For a moment a white face looks out between the curtains. That one will count twice before bidding against you again.
+    Both fighters lie in the grass. The driver whips the horses, and for a moment you see a face between the curtains, as white as paper. {grudge("name")} will never dare to bid against you lightly again.
     ~ grudge_end("won")
     ~ log("Beat the hired blades of a bidder you had shamed at the auction.")
 - else:
-    They do not take the {grudge("item")}. {grudge("name")} has one of them open your pouch and count out exactly {grudge("fee")} spirit stones, or what there is. "For the insult," says the voice behind the curtain.
+    You lie in the dust with a boot on your neck. One of the fighters takes {grudge("fee")} spirit stones out of your pouch, or as many as there are. "I am no robber, so keep the {grudge("item")}," says the cold voice behind the curtain. "This is for the insult."
     ~ grudge_end("lost")
 }
 -> END
@@ -55,25 +56,25 @@ A carriage stands across the road with its curtains drawn. When you come near, {
 # weight: 1
 # cg: ev_city_gate
 # kind: law
-The gate captain does not look at your face first. The captain looks at a sheet of paper, and then at your face.
-"{name}. It says so here." Two guards behind them find something interesting on the wall. "There is a fee for people on this list. {law("fine")} spirit stones, one for each thing we have heard about you. Then you are a guest like any other, for two months."
+At the gate of Qinghe City the captain of the guard compares every traveller with a long list. When your turn comes, a finger stops on the paper, and two guards step quietly behind you.
+"{name}," the captain reads aloud. "You stand in the black book of the city. By the law of the city lord, you pay one spirit stone for every evil thing that is said about you. That makes {law("fine")} spirit stones. Then you are a guest for two months, and nobody will trouble you."
 + {stones < law("fine")} [§lock:You need {law("fine")} spirit stones§Pay the fine] -> END
 + {stones >= law("fine")} [Pay the fine: {law("fine")} spirit stones]
-    The captain counts, nods, and turns the sheet over. "Welcome to Qinghe City."
+    You put the bag on the table with burning ears, for the whole queue is watching. The captain counts slowly and nods. "The law is satisfied. Welcome to Qinghe City."
     {gate_end("paid")}
     -> END
 + {stones < law("fine")} [Turn out your purse]
-    The captain looks at what lies on the table, and then, for longer, at your boots. "Is that all of it? A bad name should pay better." They take it anyway.
+    A few poor spirit stones roll over the table, and somebody in the queue laughs. For a moment there is pity in the captain's strict eyes. "Then the law will take this, and close its eyes to the rest."
     {gate_end("paid")}
     -> END
 + [§fate:the harbour has more eyes than it seems§Turn round, wait for dusk, and come in by the harbour]
     ~ temp unseen = chance(0.35 + 0.01 * attr("divine_sense"))
     {unseen:
-        The fish carts roll in when the lamps are lit. You walk on the dark side of the last one, with a basket on your shoulder and your eyes on the ground. Nobody has ever looked twice at a basket.
+        At dusk the fish carts roll into the harbour. You walk in the shadow of the last one, with a basket on your shoulder and a pounding heart. A guard lifts his lantern, yawns, and lets you pass.
         {gate_end("slipped")}
         -> END
     - else:
-        You are past the first crane when a hand falls on your shoulder. "The fish," says the captain, "were a nice idea."
+        You have already passed the first crane when a heavy hand falls on your shoulder. "People with a bad name always come this way," says the captain coldly. "The price has just gone up."
         {gate_end("caught")}
         -> END
     }
@@ -85,61 +86,63 @@ The gate captain does not look at your face first. The captain looks at a sheet 
 # weight: 1
 # cg: ev_city_gate
 # kind: law
-The gate is very quiet. The fruit sellers have pulled their carts back against the walls. In the middle of the road stands the gate captain with three guards, and beside them, on the gatepost, hangs a drawing of you. It is not a bad likeness.
-"{name}," the captain says. "In the name of the city lord. You can come along, or we can carry you."
+The gate of Qinghe City is strangely quiet, and the fruit sellers have pulled back their carts. "That is the one from the picture!" whispers a voice. "Quick, bring the children inside!"
+In the middle of the road stand the captain of the guard and three guards, all of them cultivators sworn to the city lord. A drawing of you hangs on the gatepost. It is a good likeness, except for the ears.
+"{name}!" calls the captain, and the voice echoes from the walls. "In the name of the city lord, you are under arrest. Come with us, or we will carry you!"
 + {stones >= law("double")} [Press {law("double")} spirit stones into the captain's hand]
-    The captain looks at the purse for the length of a long breath. Then the drawing comes off the gatepost. "The wind took it," the captain tells the guards. "For two months."
+    The captain feels the weight of the bag and draws a cold breath, for it is years of a guard's pay. Then the captain tears the drawing from the gatepost. "The wind has taken it," the captain tells the guards. "It will take two months to draw a new one."
     {gate_end("double")}
     -> END
 + {stones < law("double")} [§lock:You need {law("double")} spirit stones§Buy your way in] -> END
 + {attr("charm") < 25} [§lock:Charm 25§Laugh, and ask who drew you with such ears] -> END
 + {attr("charm") >= 25} [Laugh, and ask who drew you with such ears (Charm 25)]
-    One of the guards laughs before he can stop himself. By the time you have told them about the real villain, who has your nose but none of your manners, the captain is rubbing both eyes. "Go. Go in. If I hear one thing about you this month, one, I will draw the next one myself."
+    "Honoured captain, do I look like a donkey?" you ask, and the youngest guard bursts out laughing. You talk on, polite and cheerful, about the real villain with the large ears, until even the fruit sellers are nodding.
+    "Go in," says the captain between clenched teeth. "But if I hear one evil word about you this month, I will come for you myself."
     {gate_end("talked")}
     -> END
 + {attr("charm") < 25} [§fate:they have heard every story there is§Say that it is all a mistake]
     ~ temp heard = chance(0.15 + 0.01 * attr("charm"))
     {heard:
-        You talk until your mouth is dry. The captain compares you with the drawing, holds it further away, holds it closer. "The ears are wrong," the captain says at last, and does not sound sure. "Go. But I will ask about you."
+        You talk until your mouth is dry. The captain holds the drawing beside your face and begins to doubt. "The ears are different," says the captain at last. "I cannot arrest an innocent person. Go, but I will ask about you."
         {gate_end("talked")}
         -> END
     - else:
-        "They all say that," says the captain, and draws. # fight: city_guards
+        "Every murderer has told me that at this gate," says the captain coldly, and four swords leave their sheaths. # fight: city_guards
         -> city_arrest_after
     }
 + [§fate:half the time your legs are better than theirs§Run]
     ~ temp fled = chance(0.5)
     {fled:
-        You go over a fruit cart, along the top of a wall, and down the river road with whistles behind you. By night you see the lamps of Willow Ferry, and nobody follows you any more. The city can wait.
+        You jump over a fruit cart and run along the top of a wall, and whistles scream behind you. You do not stop until the lamps of Willow Ferry shine through the dark. Nobody has followed you, but they will not forget you either.
         ~ temp gone = gate_end("fled")
         ~ goto("willow_ferry")
         -> END
     - else:
-        You go over a fruit cart, and there is a fourth guard behind it. # fight: city_guards
+        You jump over a fruit cart, and you land in front of a guard who has been waiting there with a drawn sword. # fight: city_guards
         -> city_arrest_after
     }
 + [Hold out your hands]
-    "Well," says the captain, almost disappointed. They are not rough about it.
+    The captain looks at you in surprise, for few people do this. "That is wise," the captain says, and orders the guards not to tie the rope too tightly.
     -> city_cells
 + [Fight]
-    The captain sighs and draws. "Carry, then." # fight: city_guards
+    You draw your weapon, and screams rise from the market. "So be it!" cries the captain. "Seize this criminal!" # fight: city_guards
     -> city_arrest_after
 
 === city_arrest_after ===
 {won:
-    The captain sits against the gatepost and breathes. None of them gets up. The whole market has seen it, and the whole market looks somewhere else as you walk in.
+    The captain leans against the gatepost, breathing heavily, and none of the guards can stand. When you walk through the gate, nobody in the market dares to meet your eyes. From today on, this city is afraid of you.
     {gate_end("won")}
     -> END
 - else:
-    You remember the paving stones, and then you remember a door.
+    The last thing that you see is the grey stone of the road. When you open your eyes again, you are lying behind an iron door.
     -> city_cells
 }
 
 === city_cells ===
 # cg: ev_city_cells
-The cells under the City Lord's Hall are dry, and that is the best that can be said about them. There is one window, with four bars and a piece of the hills in it. You learn the hours by the bells of the harbour, and you circulate what little Qi the stone lets through.
+The cells lie under the City Lord's Hall. The walls are carved with signs that hold back Qi, so that even a cultivator is only a prisoner here. Through one small window you can see a piece of the hills. You count the days by the bells of the harbour, and loneliness grows in your heart.
 {gate_end("cells")}
-On the last morning a clerk gives you back your things, one by one, against a list. Everything is there but the money. "The city thanks you for your visit," says the clerk, without looking up.
+On the last morning a clerk gives you back your things, but only half of your spirit stones. "The rest belongs to the city," he says. "Live better, and we will not meet again." You step out into the sunlight, and you have to cover your eyes.
 -> END
 
 === city_watch ===
@@ -149,32 +152,32 @@ On the last morning a clerk gives you back your things, one by one, against a li
 # weight: 1
 # cg: ev_city_wall_night
 # kind: job
-They give you a lantern, a bell, and the stretch of wall between the Harbour and the river gate. "If you see something, ring," says the captain. "If you see something with a sword, ring louder."
+The captain of the guard gives you a lantern and a bell, and sends you up to the dark wall between the harbour and the river gate. "Ten nights," says the captain. "If somebody climbs over, ring, and twenty guards will come. The last man on this wall fell asleep, and we found him in the river."
 ~ wait(10)
 ~ temp calm = chance(0.6)
 {calm:
-    Nine nights you see the moon, the river, and a cat who thinks the wall is hers. On the tenth she lets you sit in her place.
+    For ten nights you walk up and down under the moon, and nobody comes. On the last night a baker brings hot bread up to you. "Our children sleep better when somebody is up here," she says shyly, and warmth fills your heart.
     {job_done("watch")}
     -> END
 - else:
-    On the sixth night a rope comes over the wall, and after the rope a bale of salt, and after the salt a figure in black who has clearly done this before. You look at each other. The bell is in your hand.
+    On the sixth night a sack of salt comes over the wall on a rope, and after it a smuggler with a covered face. When he sees you, he turns to stone. "Friend," he whispers, hoarse with fear, "for smuggling salt they cut off a hand. Let us both be blind tonight." The bell is in your hand.
 }
 + [Ring the bell and hold him]
-    You ring. He sighs, puts down the salt, and draws. # fight: city_smuggler
+    You ring with all your strength and step between him and the rope. "Then I have nothing to lose!" he cries, and he draws his blade. # fight: city_smuggler
     {won:
-        When the others come running, he is sitting on his own salt. The captain puts something extra into your hand.
+        When the guards come running with torches, he is lying beside his salt, and your foot is on his blade. "Good work," says the captain, and presses a few more spirit stones into your hand.
         ~ money(8)
     - else:
-        When the others come running, he is gone, and so is the salt. "You rang," says the captain. "That is the job."
+        When the guards come running with torches, he is gone, and his salt with him. "You rang, and you stood your ground," says the captain. "I cannot ask for more."
     }
     {job_done("watch")}
     -> END
 + [Ring the bell and let him run]
-    You ring, slowly. He looks at the bell, at you, and at the rope. The salt stays on the wall. The captain is content with salt.
+    You ring slowly, and you look at the rope. He understands, bows to you, and slides down into the dark. The guards find only the salt, and the captain is content with that.
     {job_done("watch")}
     -> END
 + [§fate:somebody else will hear of it§Look at the moon for a while]
-    You look at the moon. When you look back, there are fifteen spirit stones on the wall and no rope. In the morning the captain asks whether it was a quiet night. You say that it was. That is the last night they want you on the wall.
+    You turn your back and look at the moon. When you turn round again, fifteen spirit stones lie on the wall. "Was it a quiet night?" asks the captain in the morning. "Very quiet," you say. The captain picks a grain of salt from the stones and gives you a long, cold look. Your work on this wall is over.
     ~ money(15)
     ~ infamy(3)
     -> END
@@ -186,23 +189,23 @@ They give you a lantern, a bell, and the stretch of wall between the Harbour and
 # weight: 1
 # cg: ev_river_road
 # kind: job
-"Two of them, half a day upriver," says the captain. "They take the salt carts, and last week they took a carter's ear. I would go myself, but then who would stand here and look at people?"
-You find them where the reeds come close to the road. They have a rope across it, and they are quarrelling about who gets to say the line.
+"Two robbers, half a day up the river," says the captain of the guard with a dark face. "Last week they cut off a carter's ear because he was too slow. I cannot leave the gate, so I am sending you."
+You find them where the reeds stand close to the road. They have stretched a rope across it, and they do not even notice you, because they are quarrelling. "It is my turn to say it!" shouts the younger one with tears of anger in his eyes. "You said it yesterday, and the day before!"
 + [Step over the rope]
-    "Your money or..." begins the first. "I wanted to say it!" says the second, and then they see your face, and draw. # fight: city_robbers
+    "Your money or your life!" roars the older one. "That was mine!" screams the younger one. Then they see that you are a cultivator. The law hangs robbers, so they turn pale and draw their swords. # fight: city_robbers
     -> city_road_after
 + {not talent("tyrant") and attr("body") < 30} [§lock:Body 30§Pick up the cart that lies across the ditch, and put it down again] -> END
 + {talent("tyrant") or attr("body") >= 30} [Pick up the cart that lies across the ditch, and put it down again (Body 30)]
-    You put the cart back on its wheels with one hand, quietly, and look at them. There is a long silence. They put their knives on the ground, beside each other, very neatly, and walk ahead of you to the city.
+    A salt cart lies in the ditch, and four men could not move it. You lift it with one hand and put it down on the road, and the ground trembles. The knees of both robbers give way at the same moment. "Spare us, Hero! We surrender!" They walk ahead of you to the city, and neither of them says another word.
     {job_done("road")}
     -> END
 
 === city_road_after ===
 {won:
-    You take the rope with you as proof. The captain hangs it over the guardroom door.
+    You bring the captain two swords and the rope. "Tonight the salt carts will come home safely," says the captain, and bows to you before all the guards.
     {job_done("road")}
 - else:
-    They argue about your boots while you lie in the reeds. In the end nobody gets them. The captain hears you out and does not write anything down.
+    You lie in the reeds and cannot move, and above you they quarrel about who may have your boots. In the end they run away without them. The captain hears your report in silence. That evening another carter is robbed.
 }
 -> END
 
@@ -213,16 +216,18 @@ You find them where the reeds come close to the road. They have a rope across it
 # weight: 1
 # cg: ev_river_wall
 # kind: job
-The river has eaten a hole into the harbour wall, as wide as two carts. The foreman looks at your hands, then at the pile of stones, then at your hands again. "Up on your shoulder, down on the wall. Mind the third step, it is not there."
+The river has torn a hole into the harbour wall, as wide as two carts. If the water rises before it is closed, three streets will drown, and forty tired people are dragging stones from morning to night. The foreman looks you up and down. "A cultivator? Good! I don't care how high you can fly. Here, stones go on the shoulder!"
 + [Work like everybody else]
     ~ wait(20)
-    By the third day nobody asks who you are. By the tenth somebody keeps a place for you at the soup. On the twentieth the hole is gone, and the foreman scratches a small sign into the last stone. It is yours, more or less. It looks like a duck.
+    You carry stones from the first bell to the last until the skin of your shoulders breaks. On the third day they stop calling you "Immortal", and on the tenth somebody keeps a place for you beside the soup.
+    On the twentieth day the hole is closed. The foreman cuts your name into the last stone. "This wall will stand for a hundred years," says the foreman proudly, "and so will that."
     {job_done("wall")}
     -> END
 + {attr("qi_control") < 20} [§lock:Qi Control 20§Lift the big stones with your Qi] -> END
 + {attr("qi_control") >= 20} [Lift the big stones with your Qi (Qi Control 20)]
     ~ wait(12)
-    The first stone rises by itself, and forty people stop breathing. After that they only show you where. In twelve days it is done. "Come back," says the foreman. "Come back every year."
+    You lift one hand, and the largest stone rises out of the mud and floats through the air. "Heavens, it is flying!" Forty people stand there with open mouths. After twelve days the hole is closed.
+    "My mother lives in the lowest street," says the foreman hoarsely, with tears in both eyes. "In this harbour you'll never pay for a meal again."
     {job_done("wall")}
     -> END
 
@@ -238,19 +243,19 @@ The river has eaten a hole into the harbour wall, as wide as two carts. The fore
 # kind: wish
 ~ temp who = wish("twist")
 ~ wait(1)
-When the lamps are out, you and {wish("giver")} sit down behind a pile of baskets. {wish("giver")} has brought a ladle, "for the fight". Now and then the ladle nods, and wakes up again.
-You look at the place where the {wish("goods")} are kept.
+For three nights somebody has stolen {wish("goods")} here, and never touched the money. Tonight you are sitting behind a pile of baskets with {wish("giver")}, who holds a soup ladle in both hands and trembles from head to foot. "If there are more than five of them," whispers {wish("giver")}, "you take the ones on the left."
+By the light of the moon you look for traces of the thief.
 {
 - who == 1:
-    The cloth over them has a hole near the ground, no wider than a hand. Three grey hairs hang on its edge.
+    The cloth over the goods has a hole close to the ground, no wider than a hand. Three grey hairs hang on its edge.
 - who == 2:
-    On the paving stones there is a drop of lamp oil, and then another. They come from the street, stop here, and go back to the street, always at the same distance.
+    There is a drop of lamp oil on the stones, and then another. They come from the street, stop here, and go back to the street, always at the same distance.
 - else:
-    Nothing is broken. The cloth was lifted and laid back carefully, even the fold is right. And on the board lie two copper coins that were not there in the evening.
+    Nothing is broken. Somebody has lifted the cloth and laid it back carefully, fold on fold. On the board lie two copper coins that were not there in the evening.
 }
 + {attr("divine_sense") < 18} [§lock:Divine Sense 18§Close your eyes and listen to the whole street] -> END
 + {attr("divine_sense") >= 18} [Close your eyes and listen to the whole street (Divine Sense 18)]
-    You let your sense run over the stones like water. It does not take long.
+    You let your divine sense flow over the stones like water. Every heartbeat in the street lies open before you, and soon you know who is coming.
     -> wish_thief_found
 + [Watch the ground: this one has four legs]
     {who == 1:
@@ -274,18 +279,18 @@ You look at the place where the {wish("goods")} are kept.
 === wish_thief_found ===
 {
 - wish("twist") == 1:
-    She comes a little after midnight: a grey cat, thin, with a white foot. She takes one thing, very politely, and carries it under the steps, where four small voices are waiting. {wish("giver")} lowers the ladle. "Well," says {wish("giver")} after a while. "Then I will have to put out five."
+    A little after midnight the thief comes on silent paws: a grey cat, so thin that you can count her ribs. She drags what she can carry under the steps, and four tiny voices greet her. {wish("giver")} slowly lowers the ladle. "She has children," says {wish("giver")} softly. "From tomorrow on, there will be a bowl of food at this door."
 - wish("twist") == 2:
-    The night watchman comes round the corner, looks left, looks right, and lifts the cloth. "Good evening," you say. He drops the lantern. "It is a long street," he says at last, "and nobody ever offers." From tomorrow on, somebody will. He will also look at this door twice as often.
+    The night watchman comes round the corner, looks to both sides, and lifts the cloth. "Good evening," you say. The lantern falls from his hand, and his face turns red with shame. "They pay me so little," he says, "and the nights are so long." {wish("giver")} looks at him for a while. "Then knock next time," says {wish("giver")}. From that night on, no door in the city is guarded better.
 - else:
-    An old boatman comes, without a lantern. He lifts the cloth, takes the smallest one, lays down a coin, and puts the fold back. Then he sees you both. Nobody says anything. {wish("giver")} gets up, takes the coin, and puts it back into his hand. "You are paying too much," says {wish("giver")}. "Come by day. We will talk about the price."
+    An old boatman comes without a lantern. He takes a little, lays down a copper coin, and folds the cloth back with trembling fingers. Then he sees you, and he covers his face with his hands. {wish("giver")} puts the coin back into his palm. "Come in the daytime, uncle," says {wish("giver")}. "You do not have to hide from us."
 }
 {wish_end("yes")}
 -> END
 
 === wish_thief_lost ===
-You stare at the wrong shadow until your eyes water. Behind you there is a small sound, no louder than a breath, and when you turn round, the {wish("goods")} are fewer.
-"It is always like that," says {wish("giver")}, and looks at the ladle.
+You stare into the wrong shadow until your eyes water. Then you hear a soft sound behind you, no louder than a breath. You jump up, but the street is already empty, and somebody has taken {wish("goods")} again.
+"I trusted you," says {wish("giver")}, close to tears, and the ladle sinks to the ground.
 {wish_end("no")}
 -> END
 
@@ -297,43 +302,43 @@ You stare at the wrong shadow until your eyes water. Behind you there is a small
 # cg: ev_city_market
 # kind: wish
 ~ temp what = wish("twist")
-{wish("giver")} takes you along, three steps ahead, and stops in front of {wish("other")}. They look past each other, at two different clouds.
+{wish("giver")} marches through the market with you and stops in front of {wish("other")}. They used to drink tea together every evening. Now they have not spoken for a month, and both are red with anger.
 {
 - what == 1:
-    It is about a ladder. {wish("other")} borrowed it in spring, and gave back two halves of a ladder. "It was half broken when I got it," says {wish("other")}. "Then you had half of it to break," says {wish("giver")}.
+    It is about a ladder. "I lent it to you in spring, and you gave me back two halves!" says {wish("giver")}. "It was already cracked!" cries {wish("other")}. "I could have broken my neck, and you never asked if I was hurt!"
 - what == 2:
-    It is about two words. In front of witnesses, {wish("other")} called the work of {wish("giver")} "good enough". "But that was praise!" says {wish("other")}. "It was not," says {wish("giver")}. "I saw your eyebrows."
+    It is about two words. "Before eleven witnesses, you called my work good enough!" says {wish("giver")}. "That was praise!" cries {wish("other")}. "My own father never heard so much from me!"
 - else:
-    It is about the boat race. They had a bet, five spirit stones, and both boats sank. "Mine sank later," says {wish("giver")}. "Mine sank further ahead," says {wish("other")}.
+    It is about the boat race. They had bet five spirit stones, and both boats sank. "Mine sank later!" says {wish("giver")}. "Mine sank closer to the finish!" shouts {wish("other")}. "I swear it on my ancestors!"
 }
-Then they both look at you.
+Then both of them turn to you, and their eyes demand justice.
 + {attr("charm") < 15} [§lock:Charm 15§Sit them down at one table, and order for three] -> END
 + {attr("charm") >= 15} [Sit them down at one table, and order for three (Charm 15)]
-    You ask about something else: the first winter here, the year of the big flood, who pulled whom out of the water. By the second cup they are correcting each other's stories, and by the third they are correcting yours.
+    You ask them about the year of the great flood, and who pulled whom out of the water. "I would have drowned without you," says {wish("other")} quietly into the teacup. The anger leaves {wish("giver")}'s face, and soon both of them are wiping their eyes. By the third cup they have forgotten that you are there.
     {wish_end("yes")}
     -> END
 + {attr("charm") < 15} [§fate:some donkeys are funnier than others§Tell them the one about the two donkeys]
     ~ temp laughed = chance(0.5)
     {laughed:
-        You tell it badly. You forget which donkey is which, and have to start again. {wish("other")} is the first to make a sound, and then {wish("giver")} has to sit down on a crate.
+        It is the story of two donkeys who starved in front of a full trough, because neither wanted to eat second. {wish("other")} begins to laugh, and then {wish("giver")} laughs too, and they hold on to each other so that they do not fall over.
         {wish_end("yes")}
         -> END
     - else:
-        There is a long silence. "And which of us," asks {wish("other")}, "is the donkey?" Now they are of one mind, at least.
+        It is the story of two donkeys who starved in front of a full trough, because neither wanted to eat second. There is a terrible silence. "So we are donkeys?" asks {wish("other")}. Now both of them are angry with you.
         {wish_end("no")}
         -> END
     }
 + {stones < 5} [§lock:You need 5 spirit stones§Put five spirit stones on the crate between them] -> END
 + {stones >= 5} [Put five spirit stones on the crate between them]
     ~ money(-5)
-    "The city has settled it," you say, "and the city pays." It is not true, and all three of you know it. {wish("other")} pushes two of the stones across. {wish("giver")} pushes one back. It takes a while until the sum is right, and by then they are talking.
+    "I would rather lose five spirit stones than see two friends become strangers," you say. Both of them turn red with shame. {wish("other")} pushes two of the spirit stones across the crate, and {wish("giver")} pushes one back. When the sum is finally right, they are talking to each other again.
     {wish_end("yes")}
     -> END
 + [Say that {wish("giver")} is right]
-    "You see," says {wish("giver")}. {wish("other")} looks at you, not angry, only tired, and goes back to work. You were asked to say it, and you have said it.
+    "You see!" cries {wish("giver")} in triumph. {wish("other")} says nothing and goes back to work with bent shoulders. You have done what you were asked to do, but these two will not drink tea together this evening.
     {wish_end("half")}
     -> END
 + [Say that {wish("other")} is right]
-    "You see," says {wish("other")}. {wish("giver")} looks at you for a long time. "I brought you along," says {wish("giver")}, "for that?"
+    "You see!" cries {wish("other")}. {wish("giver")} stares at you with hurt eyes. "I brought you here because I trusted you," says {wish("giver")}, and walks away alone through the crowd.
     {wish_end("no")}
     -> END

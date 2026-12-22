@@ -26,7 +26,7 @@ All agents working in this repo (the OpenCode `pah-orchestrator` and `pah-execut
 | Screenshots | `cd project && SHOT_TAG=x SHOT_SIZE=1920x1080 godot --rendering-driver opengl3 -s res://tests/render_<name>.gd` (on Linux servers wrap it in `xvfb-run -a`) |
 | Compile Ink events | `node tools/inkc/ink_build.js` |
 | Art cost estimate (free) | `python3 tools/civitai_gen.py dry <batch>` |
-| Generate art (**costs Buzz**) | `python3 tools/civitai_gen.py run <batch>`. For version 1 up to 6,000 Buzz are approved (2026-12-23); run `dry` first, log every batch, stop and ask at the limit. |
+| Make a picture (no Buzz) | `python3 tools/places/pictures.py <place>`, `events.py`, `story.py`; people come from the parts kit (`person_look.gd`). **No new image generation (the user, 2026-12-23):** all art, CGs and images are made by mix and match from the parts we have and from drawn shapes. |
 | Export builds | `cd project && godot --headless --export-release "Windows"` (or `"Linux"`); needs Godot export templates |
 
 On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is missing, and screenshots land in `%APPDATA%\Godot\app_userdata\Path Against Heaven\`.
@@ -55,7 +55,7 @@ On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is 
 - **Civitai API key:** it lives only in the `CIVITAI_API_KEY` environment variable on the user's PC, or is injected by the cloud proxy in Claude Code. Never write it into a file, a commit, a message or a command line, and never print it.
 - **Buzz:** the art budget is 20,000 Buzz in total.
   - Every batch has a `buzz_cap`.
-  - Run `dry` first. For version 1, up to 6,000 Buzz are approved (2026-12-23); above that, get the user's OK.
+  - **Closed since 2026-12-23:** the user wants no new image generation. Do not run paid jobs unless the user opens it again.
   - Log the spend in `PROGRESS.md`.
 
 ## Git

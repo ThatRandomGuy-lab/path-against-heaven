@@ -122,6 +122,25 @@ static func pull(l: Life) -> String:
 ## How it ended: "mend" (the gem closed the sky), "keep", "ning" (Ning Yu holds it with the gem).
 static func finish(l: Life, how: String) -> void:
 	state(l)["over"] = how
+	var k: float = {"mend": 0.6, "ning": 0.6, "keep": 1.25}.get(how, 1.0)   # the gem is gone, or it grows on
+	l.c.seed_base *= k
+	l.c.seed_mult *= k
+
+## The Qi of the whole world: richer once the sky is mended, slowly running out while it is not.
+static func world_qi(l: Life) -> float:
+	return {"mend": 1.5, "ning": 1.3, "keep": 0.95}.get(String((l.world.get("story", {}) as Dictionary).get("over", "")), 1.0)
+
+## Remembering: from Core Formation the gem gives back one insight of the Sovereign a year.
+static func month(l: Life) -> void:
+	if not l.world.has("story") or l.c.realm < 3 or not saw(l, "gem_awakening") or not has_gem(l):
+		return
+	var s := state(l)
+	if l.c.day - float(s.get("insight", -1000.0)) < Cultivation.DAYS_PER_YEAR:
+		return
+	s["insight"] = l.c.day
+	var b: float = l.c.needed() * 0.1
+	l.c.base += b
+	l.news.append("The gem gives back an insight of the Jiuchong Sovereign (+%d cultivation base)." % roundi(b))
 
 ## Do you still carry the gem?
 static func has_gem(l: Life) -> bool:

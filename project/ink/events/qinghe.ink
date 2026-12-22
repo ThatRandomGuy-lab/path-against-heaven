@@ -2,40 +2,39 @@
 
 === ferry_toll ===
 # id: ferry_toll
-# title: The Ferryman's Toll
+# title: The Ferryman of Willow Ferry
 # trigger: travel
 # location: willow_ferry
 # weight: 10
 # cooldown: 720
 # cg: ev_ferry_toll
 # kind: place
-Mist lies on the river like spilled rice water. The ferryman at Willow Ferry is older than his boat, and his boat is older than the kingdom.
-"Three spirit stones to cross, young Immortal," he says, not looking up from the rope he is splicing. "The river does not care how strong you are. Neither do I."
+In the early morning, thick fog lies on the river. The ferryman is seventy-four years old, a mortal without a thread of Qi. When he sees that you are a cultivator, he bows deeply, but he does not step aside.
+"Three spirit stones to cross, young Immortal," he says hoarsely. His hands tremble, but he looks you in the eye. "A prince pays the same. If this old man works for nothing, my grandson goes hungry."
 + {stones >= 3} [§fate:he speaks to the water when he is paid§Pay the three spirit stones]
     ~ money(-3)
-    He tucks the spirit stones into his sleeve without counting them. Halfway across, he speaks to the water rather than to you.
-    "The beasts in Baishou have been restless. My grandson saw a wolf the size of an ox drinking at the north bank." He spits. "When the forest moves, the ferry gets busy. Busy with the dead."
-    ~ rumour("The ferryman at Willow Ferry says the beasts of Baishou Forest grow restless; one wolf drank at the river like an ox.")
+    In the middle of the river he stops rowing. Fear appears in his old eyes, and he looks at the dark water, not at you.
+    "The beasts of Baishou are restless," he says in a low voice. "My grandson saw a wolf on the north bank, as big as an ox, and it did not fear our fire. The last time that happened, we pulled the dead out of this river for nine days."
+    ~ rumour("The ferryman at Willow Ferry says that the beasts of Baishou Forest are restless. A wolf as big as an ox drank at the north bank and did not fear the fire.")
     -> END
 + {stones < 3} [§lock:You need 3 spirit stones§Pay the three spirit stones] -> END
-+ {ladder >= 5} [Let your Qi rise, and let him see what you are]
-    The air around you tightens. The splicing rope goes still in his hands.
-    For a long moment the old man looks at you, then he laughs, a dry sound like reeds.
-    "Fine. Fine. Sit at the front where the spray is worst, Immortal. Free passage for the brave." He poles you across himself, humming an old Qinghe tune about a fox who married a magistrate.
++ {ladder >= 5} [Release your Qi, and let him see who is standing before him]
+    You release your Qi. The fog is thrown back on all sides, and the old man's knees bend as if a mountain lay on his shoulders. The blood leaves his face.
+    "This old man had eyes, but he did not see Mount Tai!" he cries. "Please sit down, Immortal! For you it costs nothing!" On the other bank his hands are still shaking.
     ~ dao(-0.01)
     -> END
-+ {ladder < 5} [§lock:Your Qi is too thin to impress anyone (Qi Condensation 5)§Let your Qi rise, and let him see what you are] -> END
++ {ladder < 5} [§lock:Your Qi is too thin to impress anyone (Qi Condensation 5)§Release your Qi, and let him see who is standing before him] -> END
 + {attr("charm") >= 20} [Trade him a story for the crossing (Charm 20)]
-    You tell him the one about the fox who married the magistrate, but from the magistrate's side. He laughs so hard he nearly loses the pole.
-    "Free, free. And this, for the story." He presses a pill wrapped in lotus leaf into your palm. "A Qingxu disciple paid me with it once. I never had the stomach."
+    You tell him about the fox who married a magistrate and lost every lawsuit against her own husband. The old man laughs until tears run down into his beard.
+    "I have not laughed like that since my wife died," he says, and he presses something wrapped in a lotus leaf into your palm. "A Qingxu disciple once paid me with this pill. It would kill a mortal like me, but it can help you."
     ~ give("qi_gathering", 1)
     -> END
 + {attr("charm") < 20} [§lock:Charm 20§Trade him a story for the crossing] -> END
-+ [§fate:cold water, and a little respect§Mend his nets instead of paying]
-    You spend the morning with your hands in cold river water, untangling knots a mortal would curse at. The ferryman watches you work with something close to respect.
++ [§fate:a day of cold hands, and an old man's respect§Mend his nets instead of paying]
+    You sit on the bank and mend his torn nets until evening. The water is so cold that your fingers turn blue, but Qi would burn the old threads, and so you bear it.
     ~ wait(1)
     ~ dao(0.02)
-    "Hands that do not mind work," he says when you finish. "Rare in your kind. Cross for free, and come back when {sect == "": your purse is empty again|your sect forgets to feed you}."
+    "For sixty years I have rowed Immortals across this river," he says slowly, and there is respect in his eyes. "You are the first one who ever touched a net. Cross for free, and come back when {sect == "": your purse is empty again|your sect forgets to feed you}."
     -> END
 
 === village_boars ===
@@ -48,38 +47,38 @@ Mist lies on the river like spilled rice water. The ferryman at Willow Ferry is 
 # cooldown: 540
 # cg: ev_village_boars
 # kind: fight
-The headman of Willow Ferry meets you at the gate with his hat in his hands and mud to his knees.
-"Immortal, please. Two iron-hide boars came down from the hills. They have torn up the millet and gored Old Wu's ox. Our spears bend on them."
-He glances at the sword at your hip, then at his own empty hands. "We can pay twenty-five spirit stones. It is all the village has."
-+ [§fate:iron bristles, and a village that remembers§Hunt the boars]
-    You follow the trail of uprooted millet to the riverbank. The boars are waiting for you, bristles raised like iron needles. # fight: village_boars
+The village head of Willow Ferry is waiting for you at the gate, a thin man of fifty-eight with mud up to his knees. "Immortal, please save us!" he cries. "Two iron-hide boars came down from the hills last night. They tore up half of our millet and killed Old Wu's ox, and our spears bend on them!"
+For a cultivator this is a hunt. For the forty families behind the gate, it means a winter with bread or a winter without.
+He holds out a small cloth bundle, and his ears turn red with shame. "Twenty-five spirit stones. It is all that we have."
++ [§fate:a hard fight, and a village that will not forget you§Hunt the boars]
+    You follow the broken millet down to the riverbank. The two boars lift their heads, and the bristles on their backs rise like iron needles. Then the ground begins to shake. # fight: village_boars
     {won:
-        The second boar falls into the irrigation ditch with a sound like a dropped cart. Children who were told to stay indoors cheer from the rooftops.
-        The headman presses a cloth bundle of spirit stones into your hands and bows until his forehead nearly touches the mud.
+        The second boar falls into the ditch, and the whole village begins to shout. "The Immortal has killed both of them!" "We will eat this winter!"
+        The village head puts the bundle into your hands and kneels down in the mud. "Willow Ferry has forty roofs," he says with wet eyes. "From today on, you have a home under every one of them."
         ~ money(25)
         ~ setflag("ferry_friend")
-        ~ log("Killed two iron-hide boars that were ravaging Willow Ferry's fields.")
+        ~ log("Killed two iron-hide boars that were destroying the fields of Willow Ferry.")
     - else:
-        The boars drive you back to the river. By the time you can stand straight again, they have gone back to the hills, and the millet is gone with them.
-        The headman says nothing. That is worse than anything he could have said.
+        The boars throw you into the river. When you climb out, bleeding, they have gone, and there is no millet left in the field.
+        "We thank the Immortal for trying," says the village head with a grey face. Behind him a woman begins to cry, and your ears burn with shame.
     }
     -> END
 + {talent("dragon_bone")} [Let the boars smell the dragon in your bones (True Dragon Bone)]
-    You walk into the millet and simply stand there. The boars lift their heads, scent something older than the forest, and bolt for the hills squealing like piglets. They do not come back.
-    The headman pays you anyway, and his wife sends a jar of pickled radish after you.
+    You walk into the millet with empty hands. The boars lower their tusks, and then they catch your scent. A dragon! They run for the hills, squealing with terror.
+    "They were afraid of the Immortal!" whispers a child on a rooftop. The village head pays you with a deep bow.
     ~ money(25)
     ~ setflag("ferry_friend")
-    ~ log("Drove two iron-hide boars out of Willow Ferry with the True Dragon Bone's presence.")
+    ~ log("Drove two iron-hide boars away from Willow Ferry. They smelled the True Dragon Bone and fled.")
     -> END
-+ {attr("divine_sense") >= 20} [§fate:no blood, and the boars never come back§Find them with your senses and drive them off without a fight (Divine Sense 20)]
-    You find them by their heat: two great slow furnaces under the hazel. A pulse of Qi, aimed like a thrown stone, and they crash away up the hill and keep going.
-    The headman pays you anyway, and bows twice.
++ {attr("divine_sense") >= 20} [§fate:no blood, and the boars never come back§Find them with your divine sense and drive them off without a fight (Divine Sense 20)]
+    Your divine sense finds them asleep under the hazel bushes. You drive a needle of Qi into the ground between them, and the earth cracks like thunder. The boars flee up the hill, and they will never come back.
+    "The Immortal did not even draw a sword!" says the village head in awe, and he pays you the full price.
     ~ money(25)
     ~ setflag("ferry_friend")
     -> END
-+ {attr("divine_sense") < 20} [§lock:Divine Sense 20§Drive them off without a fight] -> END
++ {attr("divine_sense") < 20} [§lock:Divine Sense 20§Find them with your divine sense and drive them off without a fight] -> END
 + [Refuse: mortals must learn to guard their own fields]
-    The headman bows again, more stiffly this time, and walks back toward the fields. Behind you, someone spits.
+    The hope leaves his face. He bows once more, because he does not dare to be angry with a cultivator. "They only come when they want our grain," says a bitter voice behind the gate.
     ~ dao(-0.02)
     -> END
 
@@ -93,61 +92,62 @@ He glances at the sword at your hip, then at his own empty hands. "We can pay tw
 # cooldown: 120
 # cg: ev_tide_ferry
 # kind: world
-Willow Ferry has become a fortress made of carts and fishing boats. Smoke rises from the north bank, where the Baishou Beast Tide has already eaten two hamlets.
-The headman is on the barricade with a fishing spear. When he sees you, his face breaks open with relief.
-{flag("ferry_friend"): "The boar-hunter! Heaven still remembers us." | "Immortal, the beasts come at dusk. {sect == "": We cannot pay much, but we will pay.|Whatever your sect pays you, we will pay more.} Please."}
+The evening sky is red, and black smoke rises on the north bank. Every few years the spirit beasts of Baishou Forest come out in their hundreds, mad with hunger. This is the Beast Tide. Yesterday it swallowed two hamlets.
+Willow Ferry has only a wall of carts and fishing boats. The village head stands on top of it with a fishing spear. His teeth are chattering with fear, but he has not run away.
+{flag("ferry_friend"): "It is the one who fought the boars for us!" he shouts. "Heaven has not forgotten Willow Ferry! Immortal, please stand with us once more!" | "Immortal, the beasts will come at dusk, and there are children here! {sect == "": We cannot pay much, but everything we have is yours.|Whatever your sect gives you for a mission, we will find more.} Please stand with us!"}
 + [§fate:fire on the river, and the ferry stands if you do§Hold the barricade at dusk]
-    Dusk comes red. The first wolves reach the carts before the last light leaves the river, and behind them come boars, and above them a thunder hawk screaming like tearing silk. # fight: tide
+    The last light leaves the river, and the howling begins. The wolves come first, a grey flood with burning eyes. Behind them come the boars, and high above a thunder hawk screams. # fight: tide
     {won:
-        By midnight the riverbank is quiet except for the frogs. The villagers drag carcasses into the shallows and count their living, and the count is good.
-        The headman pours you the village's only jar of plum wine. "We will tell our grandchildren about this night," he says, "and we will get your name wrong, but we will tell it."
+        By midnight the riverbank is quiet. The villagers count their people by torchlight. "All of them," says the village head, and his voice breaks. "They are all alive!"
+        The whole village kneels before you in the bloody mud. "I will tell my grandchildren about this night," he says, "and they will tell theirs."
         ~ defend_ferry()
         ~ money(60)
         ~ insight(0.15)
         ~ log("Held the barricade at Willow Ferry against the Baishou Beast Tide.")
     - else:
-        The barricade breaks. You fight your way out along the river with a child under one arm and blood in your eyes. Willow Ferry will burn tonight, but some of it will live.
+        The barricade breaks with a terrible crash. You take a crying child under one arm and cut a way to the boats. From the middle of the river you watch Willow Ferry burn, and half of the boats beside you are empty.
         ~ injure(30)
         ~ log("Fought for Willow Ferry during the Beast Tide, and could not hold it.")
     }
     -> END
 + [§fate:a bell that stops ringing§Leave. The tide is not your concern]
-    You take the south road. Behind you, the ferry bell rings and rings, and then it stops.
+    The village head turns pale, but he bows. "Then take the south road, Immortal. It is still open." When it grows dark, the ferry bell begins to ring behind you, fast and wild. It rings for a long time, and then it stops.
     ~ dao(-0.04)
     -> END
 
 === black_seed ===
 # id: black_seed
-# title: The Black Seed Stirs
+# title: The Nine-Stepped Mountain
 # trigger: rest
 # weight: 12
 # cooldown: 720
 # cg: ev_black_seed
 # kind: fortune
-You dream of a mountain made of nine steps, each step a sect, each sect a ruin. At the top, a man in black robes stands with his back to you, and his voice comes from inside your own chest.
-"Again you are small," he says. "Again you are slow. Good. Slow roots go deep."
-The black seed in your dantian turns once, like a sleeper rolling over.
-+ [§fate:power, paid for in pain§Reach for the man in black]
-    You climb. Every step tears something in your meridians, and every tear fills with cold, dark Qi. When you wake, your sheets are soaked through, and your cultivation has moved.
+In the night, the Heaven-Mending Gem grows warm beside your heart and sends you a dream. You are standing before a mountain with nine steps. Once ten thousand disciples lived on it. Now every step is a ruin under a giant moon.
+At the top stands the Jiuchong Sovereign, in a white robe and a mask of jade. Your heart pounds. You know the weight of that mask, for in another life it was your own.
+"So weak," says the Sovereign, and the voice comes out of your own chest, cold and lonely. "Everything that I was is still lying up here. Come and take it, if you can bear it."
++ [§fate:power, paid for in pain§Climb the steps and reach for the power]
+    You climb. On every step something tears in your meridians, and each time the gem pours cold, pure Qi into the wound. You are screaming when your fingers touch the white robe.
+    Then you wake with blood on your lips. But your Qi is deeper than it was in the evening.
     ~ insight(0.2)
     ~ injure(15)
-    ~ log("Dreamed of the nine-stepped mountain. The black seed answered.")
+    ~ log("Dreamed of the nine-stepped mountain, and climbed it. The gem paid for the pain with power.")
     -> END
-+ {attr("dao_heart") >= 22} [§fate:the seed listens to a still heart§Neither reach nor turn: sit with him (Dao Heart 22)]
-    You sit down on the first step and wait. After a long time, the man in black sits too. Neither of you speaks. When you wake, your cultivation has moved, and nothing in you is torn.
++ {attr("dao_heart") >= 22} [§fate:the Sovereign listens to a still heart§Do not climb and do not flee: sit down in stillness (Dao Heart 22)]
+    You sit down on the lowest step and breathe until your heart is calm. After a long time you hear the rustle of a robe. The Sovereign has come down all nine steps and sits beside you, and neither of you speaks.
+    When you wake, your cultivation has moved forward, and nothing in you is torn.
     ~ insight(0.12)
     ~ dao(0.02)
     -> END
-+ {attr("dao_heart") < 22} [§lock:Dao Heart 22§Neither reach nor turn: sit with him] -> END
-+ {talent("ethereal")} [Let your soul drift up the mountain to see his face (Ethereal Soul Body)]
-    Your soul slips free and rises past the ruined sects like smoke. At the top he turns, and the face under the black hood is your own, older, and very tired.
-    "Not yet," he says, and you fall awake.
++ {attr("dao_heart") < 22} [§lock:Dao Heart 22§Do not climb and do not flee: sit down in stillness] -> END
++ {talent("ethereal")} [Let your soul fly up, and see the face behind the mask (Ethereal Soul Body)]
+    Your soul rises past the broken palaces like a thread of light, and you lift the mask of jade. It is your own face, as it was at the end of that other life. You have never seen anybody so lonely.
+    "Not yet," says the Sovereign softly, and takes the mask back. You wake with tears on your cheeks.
     ~ insight(0.08)
     ~ setflag("seed_face")
-    ~ log("Saw the face of the man in black in the nine-stepped dream. It was your own.")
+    ~ log("In the dream of the nine-stepped mountain, looked behind the jade mask of the Sovereign. The face was your own.")
     -> END
-+ [Turn away from him]
-    You turn your back on the mountain. The dream lets you go gently, almost fondly, as if it has all the time in the world.
-    You wake rested and clear-headed.
++ [Turn away from the mountain]
+    You turn around and walk away. You expect anger, but the Sovereign only watches you go, and there is something like envy in that silence. When you wake, it is morning, and your heart is at peace.
     ~ dao(0.03)
     -> END

@@ -29,8 +29,8 @@ var birth_day := 0.0
 var realm := 1                   # 0 mortal, 1 QC, 2 FE, 3 CF, 4 NS
 var layer := 1                   # QC 1..15, later realms 0..3 (Early..Peak)
 var base := 0.0                  # progress in the current layer
-var seed_base := 1.0              # M1b.2c: the black seed's base multiplier for your root tier (Cultivation.SEED_BASE)
-var seed_mult := 1.0              # the black seed's growing multiplier: starts at seed_base, grows proportionally
+var seed_base := 1.0              # the gem's base multiplier for your root tier (Cultivation.SEED_BASE)
+var seed_mult := 1.0              # the gem's growing multiplier: starts at seed_base, grows proportionally
 var art_rate := 1.0              # cultivation manual rate
 var array_bonus := 0.0
 ## Dao heart factor 0.8..1.4 from the Dao Heart attribute (M1b.2; was a stored 0.8..1.2 value).

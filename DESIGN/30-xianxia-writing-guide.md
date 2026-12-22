@@ -103,7 +103,27 @@ Use them where they fit, never two in one paragraph: cups his fists · flicks hi
 
 > *After:* The fat merchant clutches his chest, and his face twists with pain. "Eight spirit stones? Young Master, you are cutting the flesh from my bones! Ten! For ten I will weep, but I will sell!"
 
-### 0.5 Check before you save
+### 0.5 What eight more novels do (second reading, 2026-12-23)
+First chapters by eight different authors were read. They sound different, and they all do these things. Our game speaks to "you" in the present tense; that stays.
+
+| | What they do | How it looks in our game |
+|---|---|---|
+| **1** | **The hero thinks in plain words.** Short thoughts in quotation marks or as a plain sentence: he counts, plans, is afraid, is greedy. | You look at the jade slip again. *Two hundred spirit stones. That is three years of a servant's wages.* (In Ink: `_like this_` is not possible; write "you think" or a plain sentence.) |
+| **2** | **The narrator explains why a thing matters**, in one or two calm sentences, right where it appears. "The reason was simple." | A Foundation Pill is worth more than a village. Without one, nine of ten cultivators stay in Qi Condensation until they die. |
+| **3** | **Exact numbers.** Age, layer, years, price, days. Everybody who enters gets one. | He is nineteen, and he already stands at the ninth layer of Qi Condensation. |
+| **4** | **A robe changes a face.** Somebody is rude, sees the colour of a robe or a token, and turns pale. | The guard's hand is already on your collar when he sees the jade token at your belt. |
+| **5** | **Three to five crowd voices in a row**, each with its own opinion; first contempt, later shock. | "A servant wants to take the test?" "Let him, I need a laugh." |
+| **6** | **Cause and effect of feelings are said.** Why somebody is moved, angry, ashamed. | She has saved this pill for a whole year. That is why you cannot take it. |
+| **7** | **A bet, a date or a promise** carries the reader on. | "In three months, on the examination ground. If you lose, you leave the sect." |
+| **8** | **Beautiful places first, then the poor corner of them** where the hero lives. | Cranes circle over halls of jade. Then the path turns, and there are the servants' huts. |
+| **9** | **Small gifts with a known worth** show who loves whom. | She presses half of her monthly spirit stones into your hand. |
+| **10** | **The last line opens a door**: a kick at the door, a stranger's cold voice, a light in the sky. | — |
+
+**Measured (eight authors):** middle sentence 10 to 14 words, middle paragraph 25 to 40 words, a quarter of the paragraphs have one sentence, a third to a half contain speech, up to one "!" in a hundred words.
+
+**Contractions:** the narrator and people of rank do not use them ("do not", "it is"). Rough people, servants among themselves and drunks may.
+
+### 0.6 Check before you save
 1. Read it aloud. Does it sound like one calm storyteller?
 2. Does the reader know who is stronger, what is at stake and what everybody feels?
 3. Is there a joke from the narrator? Cut it.

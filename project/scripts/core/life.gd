@@ -140,6 +140,9 @@ func cave_here() -> Dictionary:
 	return cv
 
 func density_here() -> float:
+	return _density_here() * (Story.world_qi(self) if c != null else 1.0)
+
+func _density_here() -> float:
 	if c == null:
 		return 1.0
 	var cv := cave_here()
@@ -295,6 +298,7 @@ func _world_month() -> void:
 	_talent_month()
 	Demonic.month(self)
 	People.month(self)   # M1b.3 E
+	Story.month(self)   # DESIGN/32
 
 # ---------------------------------------------------------------- M1b.2b: root and talent functions (DESIGN/14 §4)
 ## Seclusion speed from the place's element: in your root ×(1 + 0.3 × purity), overcoming your main element ×0.85.
@@ -721,7 +725,7 @@ func _seclusion_event(months: float) -> Dictionary:
 						c.add_attr("comprehension", 1.0)
 					Cultivation.grow_seed(c, Cultivation.SEED_GROW_INSIGHT)   # M1b.2c: everyone carries the seed
 					c.add_log("Insight during seclusion (+%d cultivation base)." % roundi(b))
-					return {"id": "insight", "text": "A flash of insight! +%d cultivation base (the black seed stirs)" % roundi(b), "stop": false}
+					return {"id": "insight", "text": "A flash of insight! +%d cultivation base (the gem beats faster)" % roundi(b), "stop": false}
 				"deviation":
 					c.base = maxf(0.0, c.base - c.needed() * 0.1)
 					c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 60.0))

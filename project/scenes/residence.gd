@@ -480,7 +480,7 @@ func _refresh() -> void:
 	var doom := _doom_text()
 	if doom != "":
 		stat_box.add_child(Ui.label(doom, 17, Color(0.6, 0.1, 0.3)))
-	stat_box.add_child(Ui.label("The black seed: ×%.2f (base ×%.2f)" % [c.seed_mult, c.seed_base], 17, Color(0.25, 0.2, 0.3)))
+	stat_box.add_child(Ui.label("Heaven-Mending Gem: ×%.2f (began at ×%.2f)" % [c.seed_mult, c.seed_base], 17, Color(0.25, 0.2, 0.3)))
 	stat_box.add_child(Ui.label("Dao Heart %d · Compr. %d" % [roundi(c.attr("dao_heart")), roundi(c.attr("comprehension"))], 17))
 	if c.injury_days > 0.0:
 		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 17, Color(0.6, 0.1, 0.05)))

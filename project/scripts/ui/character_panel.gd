@@ -5,7 +5,7 @@ extends Control
 
 signal changed
 
-const TABS := ["Overview", "Talents", "Combat", "Equipment", "Arts", "Items", "Companions", "Chronicle"]
+const TABS := ["Overview", "Talents", "Combat", "Equipment", "Arts", "Items", "Gem", "Companions", "Chronicle"]
 var life: Life
 var c: Cultivator
 var tab := "Overview"
@@ -133,10 +133,57 @@ func _show(t: String) -> void:
 		"Equipment": _equipment()
 		"Arts": _arts()
 		"Items": _items()
+		"Gem": _gem()
 		"Companions": _companions()
 		"Chronicle": _chronicle()
 
 # ---------------------------------------------------------------- tabs
+## DESIGN/32: the Heaven-Mending Gem and the memories it has given back (the journal of the main story).
+func _gem() -> void:
+	var row := _row()
+	row.add_theme_constant_override("separation", 26)
+	var pic := TextureRect.new()
+	var at := AtlasTexture.new()
+	at.atlas = load("res://art/events/sc_gem_found.jpg")
+	at.region = Rect2(150, 400, 400, 330)
+	pic.texture = at
+	pic.custom_minimum_size = Vector2(364, 300)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.clip_contents = true
+	row.add_child(pic)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	row.add_child(col)
+	var add := func(t: String, size: float, ink: Color) -> void:
+		var l := Ui.label(t, size, ink)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(990, 0)
+		col.add_child(l)
+	add.call("The Heaven-Mending Gem 补天玉", 28, Color(0.1, 0.3, 0.2))
+	if not Story.saw(life, "gem_awakening"):
+		add.call("The gem has not called you yet.", 21, Color(0.24, 0.18, 0.13))
+		return
+	if Story.has_gem(life):
+		add.call("It beats beside your heart, and nobody may know of it. Seclusion ×%.2f from the gem (it began at ×%.2f and can reach ×%.2f)." % [c.seed_mult, c.seed_base, c.seed_base * Cultivation.SEED_CAP_MULT], 21, Color(0.15, 0.1, 0.08))
+	else:
+		add.call("It is no longer with you. What it changed in you has stayed: seclusion ×%.2f." % c.seed_mult, 21, Color(0.15, 0.1, 0.08))
+	add.call(Story.pull(life), 21, Color(0.24, 0.13, 0.38))
+	var st := Story.stage(life)
+	for i in Story.STAGES.size():
+		var open := i < st and i < 3
+		var realm_n: String = ["Qi Condensation", "Foundation Establishment", "Core Formation", "Nascent Soul"][i]
+		_t(("%s: %s" % [Story.STAGES[i][0], Story.STAGES[i][1]]) if open else "%s: from %s." % [String(Story.STAGES[i][0]), realm_n], 20,
+			Color(0.1, 0.3, 0.2) if open else Color(0.36, 0.3, 0.24))
+	var keeps := Story.KEEPSAKES.keys().filter(func(k): return Story.saw(life, k))
+	if not keeps.is_empty():
+		_h("Keepsakes of your disciples")
+		_t(" · ".join(keeps.map(func(k): return Story.KEEPSAKES[k])), 21)
+	for ch in Story.memories(life):
+		_h(ch[0])
+		for m in ch[1]:
+			_t(m, 21)
+
 func _overview() -> void:
 	_h("%s · %s" % [c.standing(), "Male" if c.gender == "male" else "Female"])
 	if c.shown_root > 0:
@@ -274,7 +321,7 @@ func _talents() -> void:
 		var t: Dictionary = pair[1]
 		_h(Talents.KIND_NAME[kind])
 		if t.is_empty() or String(t.get("id", "")) == "":
-			_t("None. Bloodline treasures, events, the black seed or plunder may change that.", 20, Color(0.24, 0.18, 0.13))
+			_t("None. Bloodline treasures, fated encounters or plunder may change that.", 20, Color(0.24, 0.18, 0.13))
 			continue
 		var d := Talents.data(kind, String(t.id))
 		var st := int(t.get("stage", 0))

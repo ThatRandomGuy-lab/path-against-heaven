@@ -20,6 +20,9 @@ var title_l: Label
 var prose: RichTextLabel
 var more: Button
 var choices_box: VBoxContainer
+var paged := true       # long text is read page by page, and the choices come after its end
+var _unread := false
+var _wait := 0           # frames until the new text has its size
 var auto := false        # tests and bots: fights resolve at once (won by chance), no scene change
 var auto_win := 0.7
 var auto_hp := 0.5     # health left after an automatic victory (above 0.6 is a strong showing)
@@ -81,7 +84,10 @@ func _ready() -> void:
 	prose.add_theme_font_override("italics_font", slant)
 	prose.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	vb.add_child(prose)
-	more = Ui.button("More below  ▼", func(): prose.get_v_scroll_bar().value += prose.size.y * 0.8)   # M1b.3 E: long scenes
+	prose.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and _unread:
+			read_on())
+	more = Ui.button("Read on  ▼", read_on)   # M1b.3 E: long scenes
 	more.toggle_mode = false
 	more.flat = true
 	more.custom_minimum_size = Vector2(1240, 40)
@@ -94,10 +100,55 @@ func _ready() -> void:
 	vb.add_child(choices_box)
 
 func _process(_dt: float) -> void:
-	if visible:
-		var sb := prose.get_v_scroll_bar()
-		more.modulate.a = 1.0 if sb.max_value - sb.page - sb.value > 12.0 else 0.0
-		more.disabled = more.modulate.a == 0.0
+	if not visible:
+		return
+	if _wait > 0:
+		_wait -= 1
+		if _wait == 0 and _left() < 1.0 and _blank() >= choices_box.get_combined_minimum_size().y + 12.0:
+			_all_read()   # the text fits together with the choices
+		return
+	var below := _left() > 12.0
+	more.modulate.a = 1.0 if _unread or below else 0.0
+	more.disabled = not (_unread or below)
+
+## How much text is still below the window, and how much of the window is empty below the text.
+func _left() -> float:
+	var sb := prose.get_v_scroll_bar()
+	return maxf(0.0, sb.max_value - sb.page - sb.value)
+
+func _blank() -> float:
+	return maxf(0.0, prose.size.y - (float(prose.get_content_height()) - prose.get_v_scroll_bar().value))
+
+## New text: the choices wait until it has been read to its end.
+func _new_text() -> void:
+	_unread = paged and not auto
+	choices_box.visible = not _unread
+	_wait = 3 if _unread else 0
+
+func _all_read() -> void:
+	var end := _left() <= 12.0
+	_unread = false
+	choices_box.visible = true
+	if end:   # the choices take room: keep the last lines in view
+		for i in 2:
+			await get_tree().process_frame
+		prose.get_v_scroll_bar().value = prose.get_v_scroll_bar().max_value
+
+func read_on() -> void:
+	if _unread and _left() <= 12.0:
+		_all_read()
+		return
+	var sb := prose.get_v_scroll_bar()
+	var to := minf(sb.value + prose.size.y - Ui.fs(26) * 2.6, sb.max_value - sb.page)
+	if _unread:
+		create_tween().tween_property(sb, "value", to, 0.18)
+	else:
+		sb.value = to
+
+func _unhandled_key_input(e: InputEvent) -> void:
+	if visible and _unread and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_PAGEDOWN]:
+		read_on()
+		get_viewport().set_input_as_handled()
 
 # ---------------------------------------------------------------- playing
 func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.tscn") -> void:
@@ -113,6 +164,7 @@ func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.ts
 	story.choose_path_string(id)
 	_open()
 	_continue()
+	_new_text()
 
 ## Back from a fight an event started: apply the fight, then carry on from the saved story state.
 func resume(l: Life, result: Dictionary, done: Callable) -> void:
@@ -133,6 +185,7 @@ func resume(l: Life, result: Dictionary, done: Callable) -> void:
 		_end_button()
 		return
 	_continue()
+	_new_text()
 
 ## The parsed story is kept on the panel (parsing the JSON takes about half a second): the first event parses and
 ## binds it, later ones reset its state (variables, visit counts, flow) and set the variables again.
@@ -286,6 +339,7 @@ func _choose(idx: int, t: String) -> void:
 		ch.queue_free()
 	story.choose_choice_index(idx)
 	_continue()
+	_new_text()
 	prose.scroll_to_paragraph.call_deferred(at)
 
 func _end_button() -> void:

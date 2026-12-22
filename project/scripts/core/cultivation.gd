@@ -154,7 +154,7 @@ static func root_name(root: Dictionary) -> String:
 static func roll_root(rng: RandomNumberGenerator) -> Dictionary:
 	return Talents.roll_root(rng)
 
-## M1b.2c (DESIGN/15 §2.2, lead decision after 1.5): the black seed for every life, stronger the weaker
+## M1b.2c (DESIGN/15 §2.2, lead decision after 1.5): the Heaven-Mending Gem (once the "black seed"; the fields keep that name) for every life, stronger the weaker
 ## the root: 5 elements ×1.12, 4 ×0.95, triple ×0.7, dual ×0.5, single (incl. mutated/fused) ×0.35
 ## (1.8 final tune: four and five raised from 0.9 / 1.0 so pseudo-five lands at ~34.7 min, 1.54× Heavenly).
 const SEED_BASE := [0.0, 0.35, 0.5, 0.7, 0.95, 1.12]

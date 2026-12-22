@@ -92,7 +92,7 @@ func _initialize() -> void:
 	for d in _all(hub):
 		if d is Label and (d as Label).is_visible_in_tree():
 			hub_txt += String((d as Label).text) + "\n"
-	check(hub_txt.contains("Wanderer · Male") and hub_txt.contains("The black seed") and hub_txt.contains("your hut"), "the hub shows the start name, the black seed for everyone, and the hut as your cave")
+	check(hub_txt.contains("Wanderer · Male") and hub_txt.contains("Heaven-Mending Gem") and hub_txt.contains("your hut"), "the hub shows the start name, the black seed for everyone, and the hut as your cave")
 	await _sub_shot(sub, "wanderer_hub")
 	hub.queue_free()
 	for i in 2:

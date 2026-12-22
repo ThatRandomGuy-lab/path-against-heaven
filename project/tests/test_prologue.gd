@@ -105,3 +105,13 @@ func _story() -> void:
 	for b in Story.BEATS:
 		check(Director.index().has(b[0]) and Director.index()[b[0]].trigger == "story", "%s is written" % b[0])
 	check(Story.heal_rate(l) > 1.0, "the gem mends")
+	c.base = 0.0
+	Story.month(l)
+	var once := c.base
+	Story.month(l)
+	check(once > 0.0 and c.base == once, "one insight a year from Core Formation")
+	var q := l.density_here()
+	var m := c.seed_mult
+	Story.finish(l, "mend")
+	check(l.density_here() > q * 1.4 and c.seed_mult < m and not Story.has_gem(l), "the mended sky: more Qi for the world, no gem for you")
+	check(Story.memories(l).size() == 5, "five chapters on the Gem page")

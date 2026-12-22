@@ -9,50 +9,50 @@
 # cooldown: 360
 # cg: ev_herb_guardian
 # kind: fortune
-Where an old oak has split in two, a hollow full of moss glows faintly blue. A spirit herb grows there with seven leaves, each leaf veined with silver. Even from here you can smell it, cold and green like snowmelt.
-Curled around the hollow, nose on its paws, sleeps the wolf king of this pack. Its ribs rise and fall. Two younger wolves doze a little further off.
+At the edge of Baishou Forest you see a blue light between the trees. In a hollow full of moss grows a spirit herb with seven silver-veined leaves. It must be a hundred years old! It would save you months of bitter cultivation.
+But a white wolf king lies asleep around the hollow, with two younger wolves beside it. Such a beast is as strong as a cultivator at the tenth layer of Qi Condensation. You hold your breath. Fortune is found in danger, and so is death.
 + [§fate:a twig is waiting under the moss§Creep in and take the herb]
     ~ temp quiet = chance(0.45 + ladder * 0.03)
     {quiet:
-        You move the way servant disciples move past sleeping elders: weight on the outside of the foot, breath held in the belly. Your fingers close around the stem. The wolf king's ear twitches, and then it sighs and sleeps on.
+        The warm breath of the wolf king touches your hand while your fingers close around the stem. Its ear moves, and your heart almost stops. Then it sighs deeply and sleeps on.
         -> herb_guardian_prize
     - else:
-        A twig cracks like a firecracker. Three pairs of yellow eyes open at once. # fight: herb_guardian
+        A twig breaks under your foot, as loud as thunder in the silence. Three pairs of yellow eyes open at the same moment. # fight: herb_guardian
         {won:
-            When the last wolf is still, the herb is still glowing in its hollow, untouched, as though nothing happened.
+            The last wolf falls, and the forest is silent again. You wipe the blood from your face and kneel down in front of the blue light.
             -> herb_guardian_prize
         - else:
-            You run. The wolves let you go once you leave their hollow; the herb was never theirs to give anyway.
+            You run for your life, with hot breath at your back. At the edge of the hollow the wolves stop. They have protected what is theirs.
             -> END
         }
     }
-+ {talent("dragon_bone")} [Walk in and let them smell the dragon (True Dragon Bone)]
-    The wolf king wakes as you step into the clearing. It looks at you for a long moment, then gets up, stretches, and leads its pack away into the ferns without a sound.
++ {talent("dragon_bone")} [Walk in, and let them smell the dragon (True Dragon Bone)]
+    The wolf king wakes and shows its teeth. Then it smells the dragon, lowers its proud head before you, and leads its pack away without a sound.
     -> herb_guardian_prize
 + {talent("ethereal")} [Send your soul in first, to learn how deeply they sleep (Ethereal Soul Body)]
-    Your soul drifts over the hollow like mist. The wolf king dreams of running; the young ones dream of nothing at all. You know exactly where to put each foot.
+    Your soul floats over the hollow like mist. You see where every dry twig lies and how deeply each wolf is dreaming, and now you know exactly where to put your feet.
     -> herb_guardian_prize
 + [§fate:three wolves, one herb§Challenge the wolves openly]
-    You step into the clearing and let your Qi flare. The wolf king is on its feet before you finish the breath. # fight: herb_guardian
+    You are a cultivator, not a thief. You step into the clearing and release your Qi, and the wolf king jumps up with a howl that shakes the trees. # fight: herb_guardian
     {won:
         -> herb_guardian_prize
     - else:
-        You retreat into the trees, bleeding. The herb glows behind you like a lantern in a window you cannot reach.
+        You drag yourself away, bleeding from three wounds. Behind you the blue light is still shining, and you swear to yourself that you will come back stronger.
         -> END
     }
 + [Leave the herb to the forest]
-    Some fortunes are bait. You leave the hollow behind, and the wolves never wake.
+    No herb is worth your life today. You go back step by step until the blue light has disappeared behind the trees.
     -> END
 
 === herb_guardian_prize ===
-The herb comes out of the moss with a sound like a sigh.
+You pull the herb out of the moss with all its roots, and its cold scent fills your lungs. People have been murdered for less, so you must decide quickly.
 + [Swallow it raw]
-    Cold Qi floods your meridians, so sharp it is almost pain, then warm, then simply yours.
+    Icy Qi floods your meridians, and you cry out in pain. Then the cold turns into warmth and sinks into your dantian, and you can feel how much stronger you have become.
     ~ insight(0.25)
     ~ log("Ate a seven-leaf spirit herb raw in Baishou Forest.")
     -> END
 + [Keep it to sell]
-    You wrap it in a wet cloth. The Hunters' Camp will pay well, and the Wanbao alchemists better.
+    You hide it under your robe. That same evening a dealer at the Hunters' Camp counts forty-five spirit stones into your hand, and his fingers tremble with greed.
     ~ money(45)
     ~ log("Took a seven-leaf spirit herb from under a sleeping wolf.")
     -> END
@@ -66,32 +66,34 @@ The herb comes out of the moss with a sound like a sigh.
 # cooldown: 180
 # cg: ev_hunters_tale
 # kind: rumour
-The Hunters' Camp has no tavern, only a long fire, a cauldron of something with antlers in it, and a dozen men and women who smell of blood and pine resin.
-A one-eyed huntress named Ma Ju is telling the newcomers about the Wolf King. "Silver mane, eyes like moons. Bit my brother in half at the Three Stones and then sat down to watch the sunset."
+At night the hunters of the camp sit around one great fire, and all of them have scars. The best of them is Ma Ju, a huntress of thirty-nine with a patch over one eye. When she speaks, the others put down their cups.
+"The Silvermane Wolf King," she says roughly to the newcomers. "It's stronger than any elder you've ever bowed to. At the Three Stones it bit my brother in half, and then it sat down beside him and watched the sun set." Hatred burns in her one eye. "I'll have its head, or I'll lie down next to my brother."
 + [Buy a round for the fire and listen]
     ~ money(-5)
-    The wine loosens every tongue. You learn that the Silvermane sleeps where three standing stones lean together, that boars avoid the eastern hills before rain, and that serpents have been seen far from the marsh this year.
-    ~ rumour("Baishou hunters say the Silvermane Wolf King dens where three standing stones lean together.")
+    The wine goes round, and the hunters begin to talk. The Silvermane sleeps where three standing stones lean together, and this year serpents have been seen far away from the marsh. "Something's driving them out," mutters an old trapper, and he moves closer to the fire.
+    ~ rumour("Baishou hunters say that the Silvermane Wolf King sleeps where three standing stones lean together.")
     -> END
 + {not spring} [Ask Ma Ju about the hidden Spirit Spring]
-    Her single eye narrows. "Who told you that?" Then she laughs. "Fine. The spring wakes if you feed it a beast core at the new moon. Thirty spirit stones and I'll draw you the way, and tell you which night."
+    Her hand goes to her knife. "Who told you about that?" Then she takes the hand away again. "Fine. The spring only wakes if you feed it a beast core at new moon. Thirty spirit stones, and I'll draw you the way."
     + + {stones >= 30} [Pay her thirty spirit stones]
         ~ money(-30)
         ~ spring_flow(60)
-        Her map is drawn in charcoal on a scrap of hide. Three nights later, you stand at a cold pool among the roots, drop the beast core into the water, and watch it begin to glow. The Spirit Spring runs with Qi. It will not last long.
+        She draws the map with charcoal on a piece of hide. Three nights later you stand before a black pool among the roots, and you let the beast core fall into it. The water begins to glow, and spirit qi streams into your face! It will flow for two months.
         ~ log("Woke the Spirit Spring in Baishou Forest with a beast core, using Ma Ju's map.")
         -> END
-    + + {stones < 30} [§lock:You need 30 spirit stones§Pay her thirty stones] -> END
+    + + {stones < 30} [§lock:You need 30 spirit stones§Pay her thirty spirit stones] -> END
     + + [Thank her and keep your spirit stones]
-        "Suit yourself." She turns back to the fire. "The spring doesn't care who's poor."
+        "Your choice," she says. "But don't go looking for it alone, young one. We buried two last year who tried."
         -> END
 + {spring} [§lock:The Spirit Spring is already running§Ask Ma Ju about the hidden Spirit Spring] -> END
 + {attr("charm") >= 20 and not spring} [Win Ma Ju over (Charm 20)]
-    You trade her a story about a hawk that stole a Qingxu elder's hat, and she laughs until her eye waters. "For that, the map's free. Feed the spring a core at the new moon."
+    You tell them how a hawk stole the hat of a Qingxu elder, and how the elder chased it through three villages with his sword drawn. The whole camp roars with laughter, and for a moment the hatred leaves Ma Ju's face.
+    "Here," she says, and she pushes a map into your hand. "No charge. Feed the spring a beast core at new moon." You do as she says, and the black pool among the roots begins to shine.
     ~ spring_flow(60)
     ~ log("Woke the Spirit Spring with Ma Ju's map, paid for with a story.")
     -> END
 + {attr("charm") < 20 and not spring} [§lock:Charm 20§Win Ma Ju over] -> END
 + [Sit apart and sharpen your sword]
-    You listen without joining in. Somewhere in the stories is the shape of the forest: where the dangerous things sleep, where the fools die.
+    A young hunter beats his chest and swears that he will strangle the Wolf King with his bare hands. Then a long howl comes out of the forest, and in one jump he is behind Ma Ju's back, white with fear.
+    She does not laugh at him. "Twelve like him came here in spring," she says. "Three went home."
     -> END

@@ -840,7 +840,7 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	summary.text = "\n".join(lines)
 	var speed := Talents.root_factor(r) if root_ok else 0.0
 	var seed_b := Cultivation.seed_base_for(r) if root_ok else 0.0
-	info.text = "%s\nSeclusion ×%.2f · black seed ×%.2f (up to ×%.2f)" % [
+	info.text = "%s\nSeclusion ×%.2f · gem ×%.2f (up to ×%.2f)" % [
 		(Talents.root_name(r) + (" · " + Talents.tier_name(r) if Talents.mutation(r) != "" else "")) if root_ok else "Pick 1–5 elements.",
 		speed, seed_b, Cultivation.SEED_CAP_MULT * seed_b]
 	if not fate and page != ROOT and page != FINAL:   # those two show it in the bar below the page

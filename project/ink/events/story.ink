@@ -465,7 +465,7 @@ On the table beside your bed stands a cup of tea. You did not make it. It has al
 # id: grey_face
 # title: A Borrowed Face
 # trigger: story
-# cg: sc_burning_night
+# cg: ev_river_road
 # kind: story
 It is dusk. A young man is waiting for you on the road, and he is sitting on a milestone with his hands in his sleeves.
 He is perhaps twenty years old, with a round, honest face, freckles, and one ear that stands out. You have never seen him, and yet you know him. {flag("wan_brother"): Su Wan has described him to you so often. The ear. The freckles.|In every town between the mountains and the marsh hangs the same yellowed notice, with the same clumsy drawing. The ear. The freckles.} "Missing: Su Ping. If you have seen my brother, please write to his sister."
