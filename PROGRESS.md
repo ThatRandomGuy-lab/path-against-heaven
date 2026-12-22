@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation and ageing are in the game** (`DESIGN/25`, `DESIGN/26`), first sounds still to do. The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
+**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation, ageing and all event scenes from parts are in the game** (`DESIGN/25`–`27`), first sounds still to do. **Next: L3, Qinghe City.** The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -48,6 +48,8 @@
 - 2026-12-22: **Character creation is in the game** (executor, reviewed and merged): a Look page with hair, face, clothes, body and Random; portrait and fighter change at once; the coming-of-age page at 18; events can change the look (`look_set`). Old saves are listed but start fresh.
 - 2026-12-22: **Looks change with age** (you: "instead changing face at 18, I want appearance to change as character ageing"): driven by the share of the lifespan, four adult looks per face with slow fades, grey hair, a breakthrough makes you younger, 15 to 18 you grow bit by bit (`DESIGN/26`). 128 of the 140 Buzz. *Kept as a hard rule:* the face before 18 is always a youth's and is never blended with an adult one, so that one step stays. All eight faces now have a youth version and can be chosen at creation.
 - 2026-12-22: The cutting tool was at fault for small damage on some men's faces (a notch in a brow, pale spots on the ears, dark patches under the brows of one face). Fixed, all faces cut again.
+- 2026-12-22: **Your five notes on build 4** (`DESIGN/27`): no portrait on the Name page; mutated roots count at the examination by rarity; kit parts cleaned; the 12 named people and every event scene are made from parts; Qinghe City comes next. Event pictures are an empty place with the people and you in front.
+- 2026-12-22: "recreate place using mix and match" (you): places are one base picture plus pieces plus light, written in `project/data/places.json`. New places cost no Buzz.
 
 ## L2 status (people kit)
 | Task | Status |
@@ -57,8 +59,10 @@
 | 2.3 Fighters: 6 hairstyles, village clothes, sect robe, grow, go grey and bend | ✅ |
 | 2.4 Ageing for you and the villagers (`DESIGN/26`) | ✅ |
 | 2.5 Willow Ferry polish, Qinghe City's ground | ✅ (the city is not clickable yet; its shops and people need your answers first) |
+| 2.7 Your notes on build 4 (`DESIGN/27`): Name page, mutated roots, clean parts, named people and event scenes from parts | ✅ |
 | 2.6 First sounds | ⬜ needs a question round |
-| **Playtest build 4** (`DESIGN/L2-playtest.md`) | 🔨 out; waiting for your notes |
+| **Playtest build 4** (`DESIGN/L2-playtest.md`) | ✅ your five notes are done |
+| **Playtest build 5** (`DESIGN/L2-playtest5.md`) | 🔨 out; waiting for your notes |
 
 **Checks (2026-12-22, build 4):** 36 test suites pass (the bullet test alone, on an idle machine); `test_age` walks all eight faces through whole lives. 24 screen scans pass (three text sizes, two window widths, the new pages included). The three balance suites pass with the same numbers as before (240 lives with content, none stalled; plain play 26–30 minutes to Foundation). The Windows file was started on Linux only, with an 88-year-old life. Known: at the largest text the equipment tab needs a little scrolling for its last label.
 
@@ -98,7 +102,7 @@
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
 **Art budget:** about 4,556 of 20,000 Buzz spent (ageing, batches 12a to 12d: 128; event places 13a: 120 of 120; sect people 13b: 132 of 200).
 
-**Art for playtest 4 notes (2026-12-22):** painted on Civitai; the rented GPU was dropped (too much handwork; its lists `gpu13*`/`gpu14*` and `tools/gpu_*.py` stay as a prompt collection). Ready but not cut or wired yet: 23 event places (`SC-*`; use `-2` for raid_road and village_boars) and the parts of the 12 sect people. Pick: hair, robe or beard from `PP-<name>`, except `PP-fang-2`, `PP-qin-2`, `PP-mei-2`, `PP-chiyao-2`, `PP-xuelang-5` (hair), `PP-xuelang-2` (robe), `PP-kurong` (hair, crown), `PP-kurong-2` (robe), `BD-full-2`, `BD-long-2`. Su Wan keeps the kit's village robe. To paint again: exam_xuesha, hu, qingxu_ledger, raid_cages, realm_altar (about 20 Buzz, needs your OK: over the 120 cap). Crop the bottom edge of bounty_hunters (painted signature).
+**Art for the build 4 notes (2026-12-22):** painted on Civitai (batches 13a and 13b), cut and in the game. The rented GPU was dropped (too much handwork; its lists `gpu13*`/`gpu14*` and `tools/gpu_*.py` stay as a prompt collection).
 
 **Watch at the playtest (ageing):** a quick life reaches Foundation at about 21, and then lives to 250, so its first wrinkles come after 55. Only slow or long lives see much ageing on the hero.
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.

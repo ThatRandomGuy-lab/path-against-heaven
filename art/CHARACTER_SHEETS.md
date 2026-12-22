@@ -24,3 +24,5 @@ Tag blocks are substituted into prompts as `{KEY}`. Do not edit a block after it
 | MEI | Granny Mei ♀ ~400 (looks 75), CF Late, crippled, Xuesha | very old hunched grandmother, thin white hair in a small low bun with a bone needle through it, (deeply wrinkled sagging face:1.4), sunken cheeks, one milky blind eye and one warm brown eye, tired gentle toothless smile, heavy dark maroon shawl over a black hanfu, red thread wound around her knotted fingers, small wooden puppet in her hands | batch 9c |
 
 **Hero portraits (batch 9c, 64 of 70 Buzz with the four people above):** male and female, each young (15–17) and 18+; the older one is painted over the younger, so it is the same person. Robes are painted teal on purpose: `Looks` colours them by sect and rank, in portraits and in fights.
+
+**The 12 people in the game (since `DESIGN/27`):** drawn from kit parts, not from the single portraits above. Each has parts of their own (`"own": true` in `project/data/parts.json`); who wears what is in `LOOK` in `project/scripts/core/people.gd`. The canon portraits stay as the model for new paintings (`art/raw`, project history).
