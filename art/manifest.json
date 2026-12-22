@@ -11596,5 +11596,33 @@
     "seed": null
    }
   ]
+ },
+ "TOWN-qinghe-0": {
+  "batch": "batch11c_qinghe_city",
+  "workflow": "1744820-20261222142048638-vsbo",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 103100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, background art for a game, elevated front view of an empty street quarter in an ancient chinese river city, no buildings in the foreground, two wide grey flagstone streets with short grass between them, a calm canal with stone banks and a small stone bridge behind the streets, a long grey brick city wall with battlements behind the canal, many small distant tiled rooftops and one tall red drum tower far behind the wall, round leafy trees, misty mountains, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch11c_qinghe_city/TOWN-qinghe-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "TOWN-qinghe-1": {
+  "batch": "batch11c_qinghe_city",
+  "workflow": "1744820-20261222142058637-vd3r",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 103101,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, background art for a game, elevated front view of an empty street quarter in an ancient chinese river city, no buildings in the foreground, two wide grey flagstone streets with short grass between them, a calm canal with stone banks and a small stone bridge behind the streets, a long grey brick city wall with battlements behind the canal, many small distant tiled rooftops and one tall red drum tower far behind the wall, round leafy trees, misty mountains, soft morning light, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch11c_qinghe_city/TOWN-qinghe-1_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

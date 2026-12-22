@@ -42,6 +42,9 @@
 - 2026-12-22: **Fight figures, round 2** (24 of the 48 Buzz): 5 more hairstyles for each of the three bodies and a village outfit in the same pose, so all moves and body shapes keep working. Hanging hair falls over the back and swings. Sheet: `DESIGN/shots/kit/fighters_l2.jpg`. In fights as soon as character creation is merged. Tools: `fighter_hair_guide.py`, `fighter_hair_cut.py`, `fighter_village_guide.py`, `fighter_village_fix.py`, then `fighter_rig.py` with `figures/<rig>_village.json`.
 - 2026-12-22: **Pacing checked against build 2** (executor): nothing got slower in L1. A life with all its content takes the test player about 141 minutes to Foundation in both versions, the core loop alone 25 to 30. The 20 to 30 minute target is for the core loop only (your decision), but this test still compares it with full lives. Biggest part: sect tasks, about 60 minutes. The 3,900 stones left over are partly because the test player never buys gear. Open for you: is one to two hours with content right?
 
+- 2026-12-22: **Willow Ferry polished** (no Buzz): boards with brush writing over the doors (杂货 shop, 酒馆 tavern, 医馆 clinic), a wine banner, a new village gate with its name 柳渡, a roof colour per building, and the shop window is clear. Tool: `tools/building_parts/signs_gate.py`. Picture: `DESIGN/shots/kit/willow_ferry_l2.jpg`.
+- 2026-12-22: **Qinghe City's ground is painted** (8 of the 12 Buzz): canal, city wall, drum tower, two paved streets; the skyline is made from our own roofs. It is only the picture (`project/art/towns/qinghe_city.jpg`). Its shops, people and menus come with the next town step and need your answers first. Preview with a few buildings: `DESIGN/shots/kit/qinghe_city_preview.jpg`.
+
 ## L1 status (test region)
 | Task | Status |
 |---|---|
@@ -76,7 +79,7 @@
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
-**Art budget:** about 4,168 of 20,000 Buzz spent (batches 10a to 10c: 140).
+**Art budget:** about 4,176 of 20,000 Buzz spent (batches 10a to 10c: 140).
 
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
 **Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.
