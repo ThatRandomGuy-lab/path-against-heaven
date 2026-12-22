@@ -1,0 +1,146 @@
+{
+ "batch": "batch9a_main_cast",
+ "buzz_cap": 100,
+ "jobs": [
+  {
+   "id": "CH-BAI",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99000,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 28 years old, cold proud expression, {BAI}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, male, 1boy"
+  },
+  {
+   "id": "CH-TUOBA",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99001,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 33 years old, broad warm grin, (dark red hair:1.3), {TUOBA}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-HUA",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99002,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 31 years old, {HUA}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, male, 1boy"
+  },
+  {
+   "id": "CH-CHI",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99003,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 28 years old, {CHI}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, male, 1boy"
+  },
+  {
+   "id": "CH-LANQ",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99004,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 26 years old, {LANQ}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, male, 1boy"
+  },
+  {
+   "id": "CH-MOC",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99005,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 30 years old, {MOC}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-YAN",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99006,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 30 years old, {YAN}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-YEW",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99007,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 35 years old, {YEW}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-ZHOU",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99008,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 22 years old, {ZHOU}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-XIAO",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99009,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 29 years old, {XIAO}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-XUEL",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99010,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 27 years old, {XUEL}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-FANG",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99011,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, elderly, 65 years old, {FANG}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-QIN",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99012,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, very old, 80 years old, {QIN}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-KURONG",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99013,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 55 years old, {KURONG}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  }
+ ]
+}
