@@ -25,6 +25,19 @@
 
 - 2026-12-22: r2 playtest: 7 notes → **M1b.3 Living Sects** (`DESIGN/19`). Origins removed; home picked on the map; sect rank from the root, a strong test raises it one; the root can be hidden (skill check, consequences); joining stays possible later; tasks are real trips; allowance collected monthly; ~4 deep NPCs per sect; text 40% bigger; polish before new content.
 
+- 2026-12-22: Story without origins approved: every hero is the reborn formation master of the Jiuchong Sect; the sect you join decides who hunts you (Fang Ji / Qin Wuya / Ku Rong).
+
+## M1b.3 status (Living Sects, `DESIGN/19`)
+| Part | Status |
+|---|---|
+| A Quick fixes: text +40%, no spoils after spars, common forging materials, icon background | 🔨 building |
+| Motion polish for the new fighters (branch `art-redo`) | 🔨 building |
+| B Homes, C Examination (branch `m1b3-homes-exam`) | 🔨 scenes and rules written, logic building; the map page follows A |
+| D Allowance and tasks → playtest build 1 | ⬜ |
+| F1 New fighters, motions and portraits in the game | ⬜ |
+| E People of the three sects → playtest build 2 | ⬜ |
+| F2 Rest of the art redo | ⬜ |
+
 ## M0b status
 | Task | Status |
 |---|---|
