@@ -52,6 +52,11 @@ EXTERNAL intimidate(kind)
 EXTERNAL cp(n)
 EXTERNAL captives()
 EXTERNAL give_captive()
+EXTERNAL like(who, n)
+EXTERNAL trait(name, n)
+EXTERNAL persona(name)
+EXTERNAL opinion(who)
+EXTERNAL remember(who, text)
 
 VAR realm = 1
 VAR layer = 1

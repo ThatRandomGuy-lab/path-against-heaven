@@ -203,6 +203,30 @@ func _overview() -> void:
 		ds.custom_minimum_size = Vector2(690, 0)
 		grid.add_child(ds)
 	_t("Training and pills stop at %d in this realm (events and talents can go beyond). Heart demon at your next major breakthrough ×%.2f." % [roundi(Attributes.soft_cap(c.realm)), life.heart_demon_mult()], 19, Color(0.24, 0.18, 0.13))
+	_h("Personality 性情")
+	var known := People.known_traits(life)
+	_t("You are known as %s." % ", ".join(known.map(func(k): return People.WORD[k])) if not known.is_empty() else "Nobody can say yet what kind of person you are. Your choices and the way you talk will settle it; a strong trait (25 or more) opens choices of its own.", 20)
+	var pg := GridContainer.new()
+	pg.columns = 3
+	pg.add_theme_constant_override("h_separation", 16)
+	pg.add_theme_constant_override("v_separation", 4)
+	box.add_child(pg)
+	for ax in People.AXES:
+		var v := People.persona(life, ax)
+		var opp: String = People.OPPOSITE[ax]
+		var a := Ui.label("%s %s" % [People.WORD[opp], People.CN[opp]], 20, Color(0.55, 0.1, 0.05) if v <= -People.KNOWN else Color(0.25, 0.18, 0.12))
+		a.custom_minimum_size = Vector2(330, 0)
+		a.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		pg.add_child(a)
+		var bar2 := ProgressBar.new()
+		bar2.custom_minimum_size = Vector2(620, 24)
+		bar2.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		bar2.min_value = -100.0
+		bar2.max_value = 100.0
+		bar2.value = v
+		bar2.show_percentage = false
+		pg.add_child(bar2)
+		pg.add_child(Ui.label("%s %s" % [People.WORD[ax], People.CN[ax]], 20, Color(0.55, 0.1, 0.05) if v >= People.KNOWN else Color(0.25, 0.18, 0.12)))
 	_h("Standing")
 	_t("Karma %s · Heaven's attention %d · Impurity %d%s · Infamy %d" % [Cultivation.signed(roundi(c.karma)), roundi(c.heaven_attention), roundi(c.impurity),
 		" (breakthroughs −%d%%)" % roundi(0.3 * c.impurity) if c.impurity >= 1.0 else "", roundi(c.infamy)])

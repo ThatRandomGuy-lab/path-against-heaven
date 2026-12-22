@@ -114,6 +114,10 @@ class CondBase extends RefCounted:
 	var life: Life
 	func _init(l: Life) -> void:
 		life = l
+	func opinion(id: String) -> float:   # M1b.3 E
+		return People.opinion(life, id)
+	func persona(n: String) -> float:
+		return People.persona(life, n)
 	func flag(n: String) -> bool:
 		return bool(life.world.flags.get(n, false))
 	## M1b.2c 2.5: here is a raided village whose fate is not settled yet.

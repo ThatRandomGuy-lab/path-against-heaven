@@ -17,6 +17,7 @@ var dialog_box: VBoxContainer
 var bt_btn: Button
 var act_box: VBoxContainer
 var nav_box: VBoxContainer
+var people_panel: PeoplePanel
 var place_title: Label
 var place_desc: Label
 var place_img: TextureRect
@@ -219,6 +220,11 @@ func _build() -> void:
 	char_panel = CharacterPanel.new()
 	add_child(char_panel)
 	char_panel.changed.connect(_refresh)
+	people_panel = PeoplePanel.new()   # M1b.3 E
+	add_child(people_panel)
+	people_panel.closed.connect(_refresh)
+	people_panel.play_scene.connect(_play_event)
+	people_panel.spar.connect(func(enc: String): _start_fight("event:" + enc))
 	# M1b.2c 1.4b: the shared Settings panel (same as the title and pause menu)
 	settings = SettingsPanel.new()
 	add_child(settings)
@@ -279,6 +285,9 @@ func _build_actions() -> void:
 		here.append(["帖", letter, _to_map])
 	if SectExam.guest_open(life, c.location):
 		here.append(["客", "Ask for a guest seat 客卿", func(): _play_event("guest_elder")])
+	if not People.here(life).is_empty():   # M1b.3 E: the people of the sect
+		var calls := People.callers(life)
+		here.append(["人", "People%s" % ("  (%d wish to speak)" % calls if calls > 1 else ("  (1 wishes to speak)" if calls == 1 else "")), func(): people_panel.open(life)])
 	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
 		here.append(["任", "Mission Hall · %d contribution" % c.contribution, func(): _open_missions()])
 	elif MissionHall.gate_sect(life) != "":   # M1b.3 D: past 20 without a sect, tasks for pay at its gate
@@ -1255,7 +1264,7 @@ func _open_character(start := "Overview") -> void:
 	char_panel.open(life, start)
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not events.visible and not dialog.visible and not settings.visible:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not events.visible and not dialog.visible and not settings.visible:
 		_open_character()
 		get_viewport().set_input_as_handled()
 
@@ -1276,9 +1285,11 @@ func _after_event() -> void:
 ## M1b.3: the recruiting elder, or the sect asking about your root, at the first quiet moment (nothing else open).
 func _quiet_event() -> void:
 	await get_tree().process_frame   # anything the arrival or a button opens goes first
-	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or life.world.has("spoils"):
+	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or life.world.has("spoils"):
 		return
 	var ev := SectExam.take_quiet(life)
+	if ev == "" and c.alive:
+		ev = People.take_visit(life)   # M1b.3 E: somebody comes to see you
 	if ev != "":
 		_play_event(ev)
 

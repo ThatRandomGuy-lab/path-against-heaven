@@ -11,11 +11,12 @@ const ink = require("inkjs/full");
 const ROOT = path.resolve(__dirname, "..", "..");
 const DIR = process.env.INK_DIR || path.join(ROOT, "project", "ink", "events");
 const OUT = process.env.INK_OUT || path.join(ROOT, "project", "ink");
-const KEYS = new Set(["id", "title", "trigger", "region", "location", "weight", "cond", "once", "cooldown", "cg", "adult", "kind", "dark"]);
-const TRIGGERS = new Set(["travel", "enter", "rest", "tavern", "seclusion", "month", "service", "realm", "mission"]);
+const KEYS = new Set(["id", "title", "trigger", "region", "location", "weight", "cond", "once", "cooldown", "cg", "adult", "kind", "dark",
+  "who", "scene", "visit", "gap", "layer", "like", "open"]);
+const TRIGGERS = new Set(["travel", "enter", "rest", "tavern", "seclusion", "month", "service", "realm", "mission", "person"]);
 const COND_NAMES = new Set(["realm", "layer", "ladder", "start", "location", "region", "stones", "age", "injured", "tide", "tide_rumour",
   "spring", "flag", "male", "sect", "rank", "open_air", "and", "or", "not", "true", "false",
-  "infamy", "karma", "impurity", "talent", "rare_talent", "attr", "raid", "raid_rumour", "raid_village", "root_tier", "shown_root"]);
+  "infamy", "karma", "impurity", "talent", "rare_talent", "attr", "raid", "raid_rumour", "raid_village", "root_tier", "shown_root", "opinion", "persona"]);
 
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".ink")).sort((a, b) => (a === "main.ink" ? -1 : b === "main.ink" ? 1 : a.localeCompare(b)));
 let src = "";
@@ -79,6 +80,10 @@ for (const k of knots) {
     dark: !!meta.dark,
     kind: meta.kind || "place",
   };
+  if (meta.trigger === "person") {   // M1b.3 E: a scene with one of the twelve people (DESIGN/20)
+    if (k !== `${meta.who}_${meta.scene}`) errors.push(`${k}: a person's scene must be named <who>_<scene>`);
+    Object.assign(index[k], { visit: !!meta.visit, open: !!meta.open, gap: Number(meta.gap || 30), layer: Number(meta.layer || 0), like: Number(meta.like || -100) });
+  }
 }
 
 // adult events must call the age/consent guard (all their text, sub-knots included)
@@ -97,6 +102,11 @@ for (const [f, t] of Object.entries(sources)) {
   const re = /^===\s*(\w+)\s*===\s*\n\s*#\s*fight:/gm;
   let m;
   while ((m = re.exec(t))) errors.push(`${f}: knot '${m[1]}' starts with a bare '# fight:' tag; put a line of text before it on the same line`);
+}
+
+// a line that starts with *stressed words* is read as a choice (M1b.3 E)
+for (const [f, t] of Object.entries(sources)) {
+  for (const m of t.matchAll(/^\s*\*[^\s*\[{][^*\n]*\*/gm)) errors.push(`${f}: "${m[0].trim()}" starts a line, so Ink reads it as a choice; put a word before it`);
 }
 
 if (errors.length) {

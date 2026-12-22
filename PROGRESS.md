@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** ~74% (M1b.3 Living Sects, parts A–D built: bigger text, homes on the map, examination by root, hidden root, allowance, real sect tasks. **Playtest build 1** is out. Next: your notes, then new fighters and portraits in the game.)
+**Last updated:** 2026-12-22 · **Overall:** ~77% (M1b.3 Living Sects, parts A–F1 built. **Playtest build 2** is out: the new fighters and portraits, 12 deep characters with 60 scenes, and personality. Next: your notes, then the rest of the art redo.)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -27,17 +27,20 @@
 
 - 2026-12-22: Story without origins approved: every hero is the reborn formation master of the Jiuchong Sect; the sect you join decides who hunts you (Fang Ji / Qin Wuya / Ku Rong).
 
+- 2026-12-22: "Do step 2&3 first": F1 and E before the playtest-1 fixes. People (`DESIGN/20`): the 12 suggested characters; a People list plus visits; 5 scenes each = 60; personality for you and them (5 pairs, starts neutral, changes people and special choices, never fight numbers). Portrait batch 9c: 64 of 70 Buzz.
+
 ## M1b.3 status (Living Sects, `DESIGN/19`)
 | Part | Status |
 |---|---|
 | A Bigger text (Small / Normal / Large), friendly spars without spoils, common forging materials, clean icons | ✅ |
-| Motion polish for the new fighters (branch `art-redo`) | ✅ 3 rounds; joins the game in F1 |
+| Motion polish for the new fighters (branch `art-redo`) | ✅ 3 rounds, in the game |
 | B Homes: six homes on the painted map (creation page 2) | ✅ |
 | C Examination: the root sets the rank, a strong fight raises it one, the root can be hidden | ✅ |
 | D Monthly allowance, task trips, promotions, joining after 20 | ✅ |
-| **Playtest build 1** (`DESIGN/M1b3-playtest1.md`) | 🔨 waiting for your notes |
-| F1 New fighters, motions and portraits in the game | ⬜ |
-| E People of the three sects (about 4 deep characters each) → playtest build 2 | ⬜ |
+| **Playtest build 1** (`DESIGN/M1b3-playtest1.md`) | ✅ out; your notes come with build 2 |
+| F1 New fighters, motions and portraits in the game: youth and adult looks (switch at 18, checked in code), nine sect robes, foes in their own colours | ✅ |
+| E People (`DESIGN/20`): 12 characters, 60 scenes, talk / spar / gift / help / enemy, visits, personality | ✅ |
+| **Playtest build 2** (`DESIGN/M1b3-playtest2.md`) | 🔨 waiting for your notes |
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.

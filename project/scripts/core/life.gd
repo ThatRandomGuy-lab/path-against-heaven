@@ -284,6 +284,7 @@ func _world_month() -> void:
 	_doom_month()
 	_talent_month()
 	Demonic.month(self)
+	People.month(self)   # M1b.3 E
 
 # ---------------------------------------------------------------- M1b.2b: root and talent functions (DESIGN/14 §4)
 ## Seclusion speed from the place's element: in your root ×(1 + 0.3 × purity), overcoming your main element ×0.85.
@@ -1262,12 +1263,16 @@ func apply_fight(r: Dictionary) -> Array:
 	var days := 0.25
 	if not won and result != "retreat":
 		var inj := rng.randf_range(30.0, 90.0) * (1.0 - clampf(c.tmod("injury"), 0.0, 0.8))
+		if id.begins_with("event:spar_"):
+			inj = 5.0   # bruises
 		c.injury_days = maxf(c.injury_days, inj)
 		days += 3.0
 		lines.append("You are injured (%d days to recover; gains halved meanwhile)." % roundi(inj))
 	elif float(r.get("hp_frac", 1.0)) < 0.3:
 		c.injury_days = maxf(c.injury_days, 15.0)
 		lines.append("Badly hurt: 15 days of light injury.")
+	if id.begins_with("event:spar_"):   # M1b.3 E: a friendly fight with somebody you know
+		lines.append(People.after_spar(self, id.trim_prefix("event:spar_"), won))
 	c.add_log("%s: %s." % [fight_label(id), result])
 	var alive_after := pass_time(0.25, false)   # the hunt itself: away from the cave
 	if alive_after and days > 0.25:

@@ -14,6 +14,7 @@ var dim: ColorRect
 var img: TextureRect
 var title_l: Label
 var prose: RichTextLabel
+var more: Button
 var choices_box: VBoxContainer
 var auto := false        # tests and bots: fights resolve at once (won by chance), no scene change
 var auto_win := 0.7
@@ -66,12 +67,29 @@ func _ready() -> void:
 	prose.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	prose.add_theme_font_size_override("normal_font_size", Ui.fs(26))
 	prose.add_theme_font_size_override("italics_font_size", Ui.fs(26))
-	prose.add_theme_font_override("italics_font", UiTheme.body_font())
+	var slant := FontVariation.new()
+	slant.base_font = UiTheme.body_font()
+	slant.variation_transform = Transform2D(Vector2(1, 0.18), Vector2(0, 1), Vector2.ZERO)
+	prose.add_theme_font_override("italics_font", slant)
 	prose.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	vb.add_child(prose)
+	more = Ui.button("More below  ▼", func(): prose.get_v_scroll_bar().value += prose.size.y * 0.8)   # M1b.3 E: long scenes
+	more.toggle_mode = false
+	more.flat = true
+	more.custom_minimum_size = Vector2(1240, 40)
+	more.add_theme_font_size_override("font_size", Ui.fs(16))
+	for st in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		more.add_theme_color_override(st, Color(0.42, 0.17, 0.1))
+	vb.add_child(more)
 	choices_box = VBoxContainer.new()
 	choices_box.add_theme_constant_override("separation", 10)
 	vb.add_child(choices_box)
+
+func _process(_dt: float) -> void:
+	if visible:
+		var sb := prose.get_v_scroll_bar()
+		more.modulate.a = 1.0 if sb.max_value - sb.page - sb.value > 12.0 else 0.0
+		more.disabled = more.modulate.a == 0.0
 
 # ---------------------------------------------------------------- playing
 func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.tscn") -> void:
@@ -81,6 +99,8 @@ func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.ts
 	return_scene = ret
 	if id.begins_with("task_"):
 		MissionHall.begin_trip(life, id)
+	if String(Director.index().get(id, {}).get("trigger", "")) == "person":
+		People.begin_scene(life, id)   # M1b.3 E
 	_load_story()
 	story.choose_path_string(id)
 	_open()
@@ -120,9 +140,11 @@ func _parse_story() -> void:
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
 			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent",
 			"show_root", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join",
-			"task_done", "rank_up", "late_enter"]:
+			"task_done", "rank_up", "late_enter", "like", "trait", "remember"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
+	story.bind_external_function("persona", self, "_x_persona", true)
+	story.bind_external_function("opinion", self, "_x_opinion", true)
 	story.bind_external_function("hide_chance", self, "_x_hide_chance", true)
 	story.bind_external_function("adult_ok", self, "_x_adult_ok", true)
 	story.bind_external_function("attr", self, "_x_attr", true)
@@ -159,6 +181,9 @@ func _open() -> void:
 	visible = true
 
 func _set_cg(cg: String) -> void:
+	if cg.begins_with("p_"):   # M1b.3 E: a person's portrait
+		img.texture = load(Looks.DIR + cg.substr(2) + ".jpg")
+		return
 	var p := "res://art/events/%s.jpg" % cg
 	if cg != "" and ResourceLoader.exists(p):
 		img.texture = load(p)
@@ -179,7 +204,7 @@ func _continue() -> void:
 				"cg": _set_cg(v)
 				"fight": fight = v
 		if line.strip_edges() != "":
-			prose.append_text(line.strip_edges() + "\n\n")
+			prose.append_text(_emph(line.strip_edges()) + "\n\n")
 		if fight != "":
 			_start_fight(fight)
 			return
@@ -188,6 +213,9 @@ func _continue() -> void:
 func _show_choices() -> void:
 	for ch in choices_box.get_children():
 		ch.queue_free()
+	if not _notes.is_empty():   # what your choice did to people and to you
+		prose.append_text("[color=#6b4a78]%s[/color]\n\n" % "  ·  ".join(_notes))
+		_notes.clear()
 	var chs: Array = story.current_choices
 	if chs.is_empty():
 		_end_button()
@@ -211,8 +239,15 @@ func _show_choices() -> void:
 				lbl += "\n      天眼 · " + fate
 			_choice_button(lbl, func(): _choose(idx, t))
 
+## *Words* between asterisks are stressed or written words: shown slanted.
+static var _emph_re: RegEx
+static func _emph(t: String) -> String:
+	if _emph_re == null:
+		_emph_re = RegEx.create_from_string("\\*([^*\\n]+)\\*")
+	return _emph_re.sub(t, "[i]$1[/i]", true)
+
 func _choice_button(t: String, cb: Callable) -> Button:
-	var b := Ui.button(t, cb)
+	var b := Ui.button(t.replace("*", ""), cb)
 	b.toggle_mode = false
 	b.custom_minimum_size = Vector2(1240, 58)
 	b.add_theme_font_size_override("font_size", Ui.fs(20))
@@ -224,7 +259,7 @@ func _choice_button(t: String, cb: Callable) -> Button:
 func _choose(idx: int, t: String) -> void:
 	# M1b.3: with bigger text a long reply may not fit: show it from its start, not its end
 	var at := maxi(0, prose.get_paragraph_count() - 1)
-	prose.append_text("[i][color=#6b2a18]» %s[/color][/i]\n\n" % t)
+	prose.append_text("[i][color=#6b2a18]» %s[/color][/i]\n\n" % t.replace("*", ""))
 	for ch in choices_box.get_children():
 		ch.queue_free()
 	story.choose_choice_index(idx)
@@ -346,8 +381,33 @@ func _x_lose_talent():
 	return ""
 
 func _x_dao(delta):
+	People.shift(life, "righteous", signf(float(delta)) * minf(4.0, absf(float(delta)) * 100.0))   # M1b.3 E
 	life.c.add_attr("dao_heart", float(delta) * 160.0)   # M1b.2: the old ±0.05 steps are ±8 Dao Heart
 	return true
+
+# M1b.3 E (DESIGN/20): people and personality
+var _notes := []   # "Old Liu +4", "Calm +5": shown after the text of a choice
+
+func _x_like(who, n):
+	var ch := People.like(life, String(who), float(n))
+	if absf(ch) >= 0.5:
+		_notes.append("%s %s" % [People.LIST[String(who)].name, Cultivation.signed(roundi(ch))])
+	return true
+
+func _x_trait(name, n):
+	People.shift(life, String(name), float(n))
+	_notes.append("%s +%d" % [People.WORD[String(name)], int(n)])
+	return true
+
+func _x_remember(who, text):
+	People.remember(life, String(who), String(text))
+	return true
+
+func _x_persona(name):
+	return People.persona(life, String(name))
+
+func _x_opinion(who):
+	return People.opinion(life, String(who))
 
 func _x_spring_flow(days):
 	life.world.flags["spring_until"] = life.c.day + float(days)

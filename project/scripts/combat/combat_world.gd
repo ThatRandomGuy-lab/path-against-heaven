@@ -723,6 +723,23 @@ const ENCOUNTERS := {
 		"names": {"digger": "Bronze Guardian Puppet"}},
 	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultivators", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
+	# M1b.3 E: friendly fights with the people of the sects (People.LIST; the look comes from Looks.FOE_NAMES)
+	"spar_old_liu": {"spar": true, "name": "Sparring · Old Liu's Broom", "enemies": [["caster", 1]], "names": {"caster": "Old Liu's Broom"}},
+	"spar_su_wan": {"spar": true, "name": "Sparring · Su Wan", "enemies": [["rogue", 1]], "names": {"rogue": "Su Wan"}},
+	"spar_zhou_hao": {"spar": true, "name": "Sparring · Zhou Hao", "enemies": [["rogue", 1]], "names": {"rogue": "Zhou Hao"}},
+	"spar_fang_ji": {"spar": true, "name": "Sparring · Elder Fang Ji", "enemies": [["caster", 1]], "names": {"caster": "Elder Fang Ji (holding back)"}},
+	"spar_shen_lan": {"spar": true, "name": "Sparring · Elder Shen Lan", "enemies": [["caster", 1]], "names": {"caster": "Elder Shen Lan (holding back)"}},
+	"spar_bai_ruxue": {"spar": true, "name": "Sparring · Bai Ruxue", "enemies": [["rival", 1]], "names": {"rival": "Bai Ruxue"}},
+	"spar_xiao_chengfeng": {"spar": true, "name": "Sparring · Xiao Chengfeng", "enemies": [["rival", 1]], "names": {"rival": "Xiao Chengfeng"}},
+	"spar_chi_yao": {"spar": true, "name": "Sparring · Chi Yao's Puppet", "enemies": [["digger", 1]], "names": {"digger": "Chi Yao's Puppet"}},
+	"spar_xue_lang": {"spar": true, "name": "Sparring · Xue Lang", "enemies": [["hunter", 1]], "names": {"hunter": "Xue Lang"}},
+	# M1b.3 E: fights inside their scenes
+	"scene_steps": {"spar": true, "name": "The wager on the steps", "enemies": [["rogue", 1]], "names": {"rogue": "Zhou Hao"}},
+	"scene_pass": {"name": "Ambush at the pass", "enemies": [["hunter", 2]], "names": {"hunter": "Masked Buyer"}},
+	"scene_lecture": {"spar": true, "name": "The lecture duel", "enemies": [["rival", 1]], "names": {"rival": "Xiao Chengfeng"}},
+	"scene_ice": {"spar": true, "name": "Ice on the training ground", "enemies": [["rival", 1]], "names": {"rival": "Bai Ruxue"}},
+	"scene_bridge": {"name": "Two knives, one bridge", "enemies": [["hunter", 2]], "names": {"hunter": "Hired Knife"}},
+	"scene_cellar": {"name": "The bleeding cellar", "enemies": [["digger", 1]], "names": {"digger": "Unfinished Puppet"}},
 	# M1b.2c 2.8: sect-life and city events
 	"senior_bully": {"spar": true, "name": "A senior brother's pride", "enemies": [["rogue", 1]], "names": {"rogue": "Senior Brother Zhao"}},
 	"garden_beast": {"name": "The Beast Garden's runaway", "enemies": [["ape", 1]], "names": {"ape": "Escaped Garden Ape"}},

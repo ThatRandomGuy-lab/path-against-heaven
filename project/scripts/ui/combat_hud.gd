@@ -107,6 +107,15 @@ func _bar(r: Rect2, frac: float, col: Color, right := false, shield_frac := 0.0,
 	if label != "":
 		_text(r.position + Vector2(0, r.size.y - 3), label, int(clampf(r.size.y - 4, 10, 15)), TEXT, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 
+## M1b.3 E: a foe with a painted portrait (the named people) shows it; everybody else has a seal.
+func _foe_face(fname: String) -> Texture2D:
+	if fname.contains("Puppet"):
+		return null
+	for id in People.LIST:
+		if fname.contains(String(People.LIST[id].name)):
+			return Looks.face(Looks.DIR + id + ".jpg", [])
+	return null
+
 func _hero_face() -> Texture2D:
 	var look: Dictionary = (world.life_opts.get("hero_stats", {}) as Dictionary).get("look", {})
 	return Looks.face(look.get("portrait", Looks.DIR + "hero_m_adult.jpg"), look.get("robe", Looks.ROBES.none))
@@ -185,7 +194,7 @@ func _player_frame(p: Actor) -> void:
 func _target_frame(t: Actor) -> void:
 	_panel(Rect2(1386, 14, 520, 112), 14)
 	var glyph := "王" if t.kind == "boss" else ("人" if t.kind == "human" else "兽")
-	_portrait(Vector2(1844, 70), 42, null, glyph, Color(0.9, 0.3, 0.25) if t.kind == "boss" else GOLD)
+	_portrait(Vector2(1844, 70), 42, _foe_face(t.fname), glyph, Color(0.9, 0.3, 0.25) if t.kind == "boss" else GOLD)
 	var nm: String = t.fname
 	_text(Vector2(1400, 48), nm, 28, TEXT, HORIZONTAL_ALIGNMENT_RIGHT, 380, brush)
 	var rl: String = ("Beast King · " if t.kind == "boss" else "") + _short_realm(t.realm_name.replace(" · Beast King", ""))

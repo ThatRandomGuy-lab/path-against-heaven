@@ -155,6 +155,8 @@ func _all_screens() -> void:
 		await _char_screens()
 	if _want("hub"):
 		await _homeless_screens()
+	if _want("people"):
+		await _people_screens()
 	if _want("event"):
 		await _event_screens()
 	if _want("map"):
@@ -296,6 +298,36 @@ func _event_screens() -> void:
 		h._play_event(ev[1])
 		await _shot("event_" + ev[1], h, 8)
 		await _drop(h)
+
+## M1b.3 E: the People screen and the longest scenes.
+func _people_screens() -> void:
+	var l := _life("qingxu", "")
+	for n in 4:
+		People.begin_scene(l, "old_liu_%d" % (n + 1))
+	People.like(l, "old_liu", 60.0)
+	People.turn_on(l, "zhou_hao")
+	l.c.day += 100.0
+	l.c.materials["Thunder Feather"] = 1
+	for it in ["qi_gathering", "healing_pill", "layer_pill", "tempering_herbs"]:
+		l.c.items[it] = 1
+	var h: Control = await _scene("res://scenes/residence.tscn")
+	h.events.visible = false
+	h.people_panel.open(l, "old_liu")
+	await _shot("people", h)
+	h.people_panel._set_ask("gift")
+	await _shot("people_gift", h)
+	h.people_panel._done(People.talk(l, "old_liu", "plain"))
+	await _shot("people_talk", h)
+	h.people_panel.open(l, "zhou_hao")
+	await _shot("people_enemy", h)
+	h.people_panel.open(l, "fang_ji")
+	await _shot("people_new", h)
+	h.people_panel.visible = false
+	for sid in ["fang_ji_5", "su_wan_3"]:
+		l.c.layer = 10
+		h._play_event(sid)
+		await _shot("event_" + sid, h, 8)
+	await _drop(h)
 
 func _map_screens() -> void:
 	_life("wanderer", "wanbao_city")

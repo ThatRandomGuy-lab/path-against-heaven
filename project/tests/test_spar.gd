@@ -4,7 +4,8 @@ extends SceneTree
 ## A hostile ambush is fought the same way as a control.
 
 ## The list this test expects: a new friendly encounter must be marked in CombatWorld.ENCOUNTERS and added here.
-const FRIENDLY := ["elder_test", "exam_blood_pit", "exam_spar", "inner_gate", "outer_exam", "senior_bully"]
+const FRIENDLY := ["elder_test", "exam_blood_pit", "exam_spar", "inner_gate", "outer_exam", "scene_ice", "scene_lecture", "scene_steps", "senior_bully",
+	"spar_bai_ruxue", "spar_chi_yao", "spar_fang_ji", "spar_old_liu", "spar_shen_lan", "spar_su_wan", "spar_xiao_chengfeng", "spar_xue_lang", "spar_zhou_hao"]
 
 var fails := 0
 

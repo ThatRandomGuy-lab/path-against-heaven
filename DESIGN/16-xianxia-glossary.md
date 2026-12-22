@@ -56,6 +56,16 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Liufang Continent / Liufang Gate | 流放大陆 / 流放门 | The continent; its sealed gate (DESIGN/03). |
 | Tiexue Plains / Piaodao Sea / Haigu Desert / Xuanfeng Peaks | 铁血原 / 飘岛海 / 骸骨漠 / 悬峰 | Unexplored regions (DESIGN/03). |
 
+## People of the sects (DESIGN/20)
+| Name | Chinese | Who |
+|---|---|---|
+| Old Liu / Su Wan / Zhou Hao / Elder Fang Ji | 老刘 / 苏婉 / 周豪 / 方忌 | Qingxu Sect: gatekeeper, servant disciple, outer disciple, Elder of the Law Hall |
+| Elder Shen Lan / Bai Ruxue / Xiao Chengfeng / Patriarch Qin Wuya | 沈岚 / 白如雪 / 萧乘风 / 秦无涯 | Xuanji Sect: your master, senior sister, golden disciple, Patriarch |
+| Granny Mei / Chi Yao / Xue Lang / Sect Master Ku Rong | 梅婆婆 / 赤瑶 / 血狼 / 枯荣 | Xuesha Sect: seamstress, puppet mistress, inner disciple, Sect Master |
+| Su Ping, Wen Zhao, Bo, Lian | 苏平 / 温昭 / 波 / 莲 | The lost: Su Wan's brother, Shen Lan's last disciple, Xue Lang's year-mate, Granny Mei's daughter |
+| Law Hall / the south farm | 律堂 | Where Qingxu's servants are sent, and what it is called |
+| Personality | 性情 | Righteous–Ruthless 正狠, Calm–Hot-blooded 静烈, Honest–Cunning 诚诡, Proud–Humble 傲谦, Loyal–Free 忠逸 |
+
 ## Fixed UI and system names (DESIGN/17, 2026-12-22)
 | Use | Instead of | Chinese | Notes |
 |---|---|---|---|

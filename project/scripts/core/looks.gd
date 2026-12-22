@@ -25,7 +25,12 @@ const FOES := {
 	"rival": {"robe": [0.72, 0.7, 1.05], "hair": Color(0.2, 0.19, 0.25), "rigs": ["m_c1"]},
 }
 ## Named foes whose name says what they wear ([words in the name, robe, figure or ""]); the first match wins.
+## A fourth entry is the hair colour.
 const FOE_NAMES := [
+	# M1b.3 E: the named people
+	["Old Liu", [0.09, 0.35, 0.75], "m_c1", Color(0.62, 0.6, 0.58)], ["Su Wan", [0.57, 0.25, 1.25], "f_adult"], ["Zhou Hao", [0.575, 0.7, 1.35], "m_c1"],
+	["Fang Ji", [0.6, 0.45, 0.55], "m_c1", Color(0.5, 0.5, 0.54)], ["Shen Lan", [0.42, 0.5, 1.1], "f_adult"], ["Bai Ruxue", [0.55, 0.18, 1.7], "f_adult", Color(0.8, 0.84, 0.9)],
+	["Xiao Chengfeng", [0.13, 0.85, 1.5], "m_c1"], ["Chi Yao", [0.985, 0.9, 0.8], "m_c1", Color(0.55, 0.5, 0.45)], ["Xue Lang", [0.99, 0.9, 0.7], "m_c1", Color(0.42, 0.1, 0.1)],
 	["Red-Silk", [0.98, 1.15, 1.2], "f_adult"], ["Xuesha", [0.985, 0.9, 0.95], ""], ["Blood", [0.985, 1.1, 0.85], ""],
 	["Qingxu", [0.575, 0.7, 1.35], ""], ["Senior Brother", [0.575, 0.7, 1.35], "m_c1"], ["Bronze", [0.1, 0.9, 1.0], "m_c1"],
 	["Shade", [0.55, 0.15, 1.4], "m_c1"], ["Militia", [0.09, 0.4, 0.9], "m_c1"], ["Brother", [], "m_c1"], ["Keeper", [], "m_c1"],
@@ -62,6 +67,8 @@ static func foe(type: String, fname: String, n: int) -> Dictionary:
 				out.robe = row[1]
 			if row[2] != "":
 				out.rig = row[2]
+			if row.size() > 3:
+				out.hair = row[3]
 			break
 	return out
 
