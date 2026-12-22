@@ -96,7 +96,9 @@
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
-**Art budget:** about 4,304 of 20,000 Buzz spent (ageing, batches 12a to 12d: 128).
+**Art budget:** about 4,556 of 20,000 Buzz spent (ageing, batches 12a to 12d: 128; event places 13a: 120 of 120; sect people 13b: 132 of 200).
+
+**Art for playtest 4 notes (2026-12-22):** painted on Civitai; the rented GPU was dropped (too much handwork; its lists `gpu13*`/`gpu14*` and `tools/gpu_*.py` stay as a prompt collection). Ready but not cut or wired yet: 23 event places (`SC-*`; use `-2` for raid_road and village_boars) and the parts of the 12 sect people. Pick: hair, robe or beard from `PP-<name>`, except `PP-fang-2`, `PP-qin-2`, `PP-mei-2`, `PP-chiyao-2`, `PP-xuelang-5` (hair), `PP-xuelang-2` (robe), `PP-kurong` (hair, crown), `PP-kurong-2` (robe), `BD-full-2`, `BD-long-2`. Su Wan keeps the kit's village robe. To paint again: exam_xuesha, hu, qingxu_ledger, raid_cages, realm_altar (about 20 Buzz, needs your OK: over the 120 cap). Crop the bottom edge of bounty_hunters (painted signature).
 
 **Watch at the playtest (ageing):** a quick life reaches Foundation at about 21, and then lives to 250, so its first wrinkles come after 55. Only slow or long lives see much ageing on the hero.
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.

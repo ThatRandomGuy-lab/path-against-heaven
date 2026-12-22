@@ -12072,5 +12072,887 @@
     "seed": null
    }
   ]
+ },
+ "SC-ferry_toll": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161703432-7abv",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130240,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, wooden river pier with a small covered ferry boat, willow trees, soft rain, calm water, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-ferry_toll_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-bai": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161704189-pofe",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150050,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 28 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (very long straight hair, half-up with a white jade hairpin with a hanging tassel:1.2), white and pale-blue layered hanfu with silver cloud embroidery, high closed collar, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-bai_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-realm_altar": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161703726-qpis",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130660,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, stair of red stone down to a black altar with glowing red runes, red mist over a dark marsh, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-realm_altar_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-liu": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161704192-ygg5",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 60 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (messy loose topknot tied with straw rope, wild loose strands:1.2), (long shaggy solid blue beard and moustache:1.2), loose shabby brown robe with patched collar, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-liu_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-old_grave": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161703766-o06n",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130400,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, small wooden pavilion beside an old mossy tomb in the rain, puddles, grey sky, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-old_grave_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-ambush_bandits": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161703416-grk9",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, narrow mountain pass between steep dark cliffs at dusk, cold blue mist, broken cart wheel on the path, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-ambush_bandits_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-xuelang": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161704463-zub0",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 27 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (wild spiky mane of long hair, one side of the head shaved:1.25), dark crimson robe with a big grey wolf fur collar and black leather straps, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-xuelang_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-hermit_chess": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161716664-v45w",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130320,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, stone chess table with two stone stools on a mountain ledge beside a crooked pine tree, sea of clouds at sunset, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-hermit_chess_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-inner-f": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161704162-py5c",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150150,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 32 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (fine layered teal silk robe, wide white inner collar, silver cloud embroidery:1.25), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/RB-inner-f_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-bounty_hunters": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161703775-72cm",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130120,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, snowy mountain path between tall pine trees, footprints in the snow, pale blue morning light, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-bounty_hunters_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-puppet_offer": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161703705-kw1h",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130520,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, puppet maker's workshop, wooden limbs and carved masks hanging from beams, workbench, red threads, dim lamp, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-puppet_offer_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-red_silk": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161718476-0gm6",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130680,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, tea house balcony at evening, red silk ribbon tied to the railing, lanterns, rooftops of a town below, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-red_silk_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-open_thief": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161723659-0vvf",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130440,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, plundered roadside camp at dusk, open chests, small burning fire, torn cloth, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-open_thief_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-xiao": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161717039-kjrm",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150060,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 29 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (half-up hair with an ornate silver hair crown, long smooth hair behind the shoulders:1.2), white robe with golden dragon embroidery, high collar, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-xiao_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-ambush_toll": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161724895-r8d9",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, mountain road blocked by a rough log barrier, grey gorge behind, pine trees, overcast sky, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-ambush_toll_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-kurong": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161725004-7isk",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150110,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 45 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (very long straight hair, black crown of thorns on the head:1.3), heavy black robe with blood-red lining and high collar, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-kurong_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-elder-f": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161727277-8s0y",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150160,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 32 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (heavy ceremonial teal elder robe with a dark wide over-coat, golden embroidery on the lapels, jade clasp:1.3), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/RB-elder-f_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-qingxu_ledger": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161728102-t41j",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130540,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, sect archive office with high wooden shelves full of scrolls, writing desk with account books, one candle, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-qingxu_ledger_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-suwan": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161719222-q5pn",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 24 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (one simple side braid over the shoulder tied with a white string:1.2), soft side bangs, plain grey and white cross-collar servant dress, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-suwan_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-village_boars": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161729779-o3r8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130820,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, muddy vegetable field behind a village, broken wooden fence, trampled plants, grey morning, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-village_boars_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-qin": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161732377-roj5",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150070,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 60 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (high topknot with a golden crane crown, very long flowing hair:1.2), (very long straight solid blue beard and long moustache:1.25), white patriarch robe with golden crane embroidery, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-qin_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-outer_exam": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161731887-wzlz",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130460,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, round stone duel arena on a snowy mountain with stone steps and blue banners without writing, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-outer_exam_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-hu": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161726961-ya7n",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130340,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, narrow night market lane with covered stalls, green lamps, boxes of strange ore, dark cloth awnings, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-hu_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-inner-m": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161735507-dszw",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150120,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 32 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (fine layered teal silk robe, wide white inner collar, silver cloud embroidery:1.25), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/RB-inner-m_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-elder_test": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161727982-t8yx",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130160,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, round stone platform on a mountain peak above a sea of clouds, golden light breaking through the sky, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-elder_test_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-black_seed": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161733686-53ic",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130060,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, long stone stair to a ruined temple under a huge full moon, dark clouds, dead trees, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-black_seed_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-servant-f": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161737095-6a8f",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150170,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 32 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (simple rough teal work jacket with crossed collar and plain rope belt, no ornaments:1.25), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/RB-servant-f_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-raid_cages": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161740130-udlu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130560,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, torch-lit prison yard with empty iron cages, wooden palisade, red lanterns, night, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-raid_cages_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BD-long": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161744038-5d3a",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 45 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (very long straight solid blue beard down to the chest, long moustache:1.4), plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/BD-long_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-zhou": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161742010-u7kc",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 22 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (neat high topknot held by a tall golden hair crown with a red gem:1.3), blue and white sect robe with golden trim and jade ornaments, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-zhou_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-exam_qingxu": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161746448-b4kw",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130180,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, wide flagstone testing ground at a snowy mountain gate, blue ice crystals, tall white stone gate, bright cold sky, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-exam_qingxu_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-elder-m": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161746330-4gv5",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150130,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 32 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (heavy ceremonial teal elder robe with a dark wide over-coat, golden embroidery on the lapels, jade clasp:1.3), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/RB-elder-m_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BD-goatee": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161747431-2m9j",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150180,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 45 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (short pointed solid blue goatee, thin solid blue moustache:1.4), plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/BD-goatee_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-blood_tithe": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161746498-0yep",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130080,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, blood-red cult hall with a wide bronze cauldron, black pillars, red candles, red banners without writing, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-blood_tithe_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-pickpocket": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161744893-r2oe",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130480,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, busy looking night street of an ancient chinese town without any people, many red lanterns, closed food stalls, wet cobblestones, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-pickpocket_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-mei": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161744788-jhji",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150080,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 60 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (thin hair in a small low bun with a long bone needle:1.2), old dark plum robe with a knitted shawl, needles pinned to the collar, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-mei_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-raid_road": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161749367-71eh",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130580,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, night forest road lit by red torches stuck in the ground, wheel tracks, thick smoke, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-raid_road_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-hunters_tale": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161745777-g1m2",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130360,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, campfire in a pine forest clearing at night, log seats, leather tents, stars between the trees, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-hunters_tale_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-fang": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161755510-u8dl",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 55 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (neat topknot under a small black official cap:1.2), (thin pointed solid blue goatee and thin moustache:1.2), dark navy elder robe with wide black lapels and golden medallion, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-fang_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BD-moustache": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161752805-kstv",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150210,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 45 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (thin long drooping solid blue moustache, clean shaven chin:1.4), plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/BD-moustache_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-servant-m": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161757418-dbd0",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150140,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 32 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (simple rough teal work jacket with crossed collar and plain rope belt, no ornaments:1.25), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/RB-servant-m_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BD-full": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161759478-gvhu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150190,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 45 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (thick full solid blue beard and moustache:1.4), plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/BD-full_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-exam_xuanji": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161756975-trfh",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, marble temple court with a great bronze tripod burning with golden flame, jade-green roofs, carved star chart on the floor, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-exam_xuanji_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-pleasure_house": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161800128-fiin",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130500,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, elegant tea parlour with red silk curtains, round moon window, low lacquered table with a tea set, paper lanterns, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-pleasure_house_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-raid_village": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161803434-7q62",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130600,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, village street at dusk, smoke rising behind tiled roofs, small fires, scattered baskets, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-raid_village_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-chiyao": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161802182-9dwd",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150090,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 30 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (long wavy hair with two big red spider lily flowers on the side:1.3), black and crimson layered robe with red threads, high closed collar, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-chiyao_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-shen": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161804022-bhav",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150040,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 40 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (severe smooth high bun with a white jade hairpin:1.2), white and jade elder robe with golden star chart embroidery, high closed collar, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-shen_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-mission_escort": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161803479-4i4k",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130380,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, forest road with a loaded merchant wagon standing at the side, tall straight trees, morning fog, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-mission_escort_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-bone_digger": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161759263-dfx9",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, old graveyard in a dark forest at night, freshly dug earth, crooked stone steles, green ghost lights, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-bone_digger_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-exam_xuesha": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161808982-uqve",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 130220,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, black fortress gate on a red rocky plain, red banners without writing, glowing cracks in the ground, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-exam_xuesha_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-raid_road-2": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161932718-93p6",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 131200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, narrow dirt forest road at night, wooden torches stuck in the ground on both sides, tall dark pine trees, thick smoke, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-raid_road-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-kurong-2": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161935282-qfm6",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150260,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 45 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), very long straight hair, (heavy black robe with a wide high blood-red collar, thorn pattern embroidery:1.3), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-kurong-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-fang-2": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161935224-gosy",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150240,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 50 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), neat topknot under a small black official cap, (short pointed solid blue goatee and thin moustache:1.3), dark navy elder robe with wide black lapels, golden embroidery, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-fang-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SC-village_boars-2": {
+  "batch": "batch13a_event_places",
+  "workflow": "1744820-20261222161932690-dket",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 131220,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, ancient china, xianxia world, wide muddy vegetable field with rows of cabbage, broken wooden fence, thatched farm houses far behind, grey foggy morning, empty foreground with open floor, detailed anime film background, clean black outlines, muted natural colors",
+  "images": [
+   {
+    "path": "art/raw/batch13a_event_places/SC-village_boars-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BD-full-2": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161934911-hp3m",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150220,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 45 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (thick full solid blue beard and moustache:1.35), plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/BD-full-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-chiyao-2": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161934642-6w0c",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150280,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 30 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), long wavy hair, (two red spider lily flowers in the hair:1.3), (black and crimson layered robe, high closed black collar:1.2), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-chiyao-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-xuelang-2": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161947079-hs4p",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150270,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 30 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (wild untamed spiky long hair:1.25), (big thick grey wolf fur collar:1.3), dark crimson robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-xuelang-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-mei-2": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222162001203-uwif",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150290,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 60 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), small low bun, (old plum-purple robe with a grey-brown woollen shawl over the shoulders, high closed collar:1.25), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-mei-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "BD-long-2": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222161954925-jbsv",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150230,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 50 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair in a small topknot bun, (very long flowing solid blue beard down to the chest and long moustache:1.35), plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/BD-long-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-qin-2": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222162019057-7mia",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150250,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 55 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), topknot with a golden crown, long flowing hair, (white patriarch robe with a high golden collar and golden crane embroidery:1.25), fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-qin-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-xuelang-3": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222162133204-7yqy",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150290,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 30 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, (solid blue hair:1.3), (wild untamed spiky mane of thick hair standing out in all directions, messy bangs:1.35), plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-xuelang-3_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-xuelang-5": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222162204088-s95r",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150320,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 28 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair, long messy spiky hair, wild hair, bangs, black eyebrows, plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-xuelang-5_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PP-xuelang-4": {
+  "batch": "batch13b_sect_people",
+  "workflow": "1744820-20261222162204066-gt60",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 150310,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 28 years old, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, closed mouth, brown eyes, detailed eyes, calm face, solid blue hair, long messy spiky hair, wild hair, bangs, black eyebrows, plain white hanfu robe, fully clothed, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch13b_sect_people/PP-xuelang-4_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }
