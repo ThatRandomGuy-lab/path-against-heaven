@@ -65,6 +65,7 @@ func _shot(n: String, r: Node, frames := 5) -> void:
 			var w := 0.0
 			for ln in String(d.text).split("\n"):
 				w = maxf(w, f.get_string_size(ln, 0, -1, d.get_theme_font_size("font_size")).x)
+			w *= d.get_global_transform().get_scale().x   # the writing on a building's sign is scaled with it
 			if w > g.size.x + 3.0:
 				_finding(n, "text %d wider than its box %d" % [w, g.size.x], String(d.text))
 	for sc in scrolls:

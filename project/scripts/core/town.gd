@@ -33,7 +33,7 @@ const ROLES := {
 ## Whose portrait stands beside a place's menu (if they are there today; else whoever is).
 const HOSTS := {"shop": "shopkeeper", "tavern": "keeper", "clinic": "doctor", "home": "headman", "gate": "guard", "ferry": "ferryman"}
 const TRAITS := ["kind", "gruff", "nosy", "shy", "merry", "proud"]
-const LIFESPAN := 70.0       # for looks: grey from 50, an old face from 60
+const LIFESPAN := 80.0       # a mortal's, for looks (DESIGN/26): grey hair from about 40, middle-aged at 43, old at 62
 const MIN_AGE := 20.0         # everybody in a town list is an adult
 const FEE := 8                # the doctor's fee; + 1 stone per 3 days of injury
 const FEE_MAX := 45           # always below the price of a Meridian Healing Pill
