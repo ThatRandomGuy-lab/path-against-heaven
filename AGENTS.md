@@ -1,6 +1,6 @@
 # Path Against Heaven: rules for every agent
 
-All agents working in this repo (the OpenCode `pah-orchestrator` and `pah-executor`, and Claude Code) follow this file. Role-specific rules are in `.opencode/agents/`.
+All agents working in this repo (the OpenCode `pah-orchestrator` and `pah-executor`, and Claude Code) follow this file. Role-specific rules are in `.opencode/agents/` (OpenCode) and `.claude/agents/` (Claude Code: `claude --agent pah-orchestrator`); change both copies together.
 
 ## The game
 - **What it is:** an 18+ top-down xianxia action RPG with a cultivation life loop, built in **Godot 4.8** (GDScript) for PC.

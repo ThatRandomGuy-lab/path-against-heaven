@@ -4,6 +4,8 @@
 
 Write the English term in the game. Add the Chinese when it is a proper name, on first mention in a doc, or on a seal or tablet.
 
+For the craft of writing xianxia / donghua / manhua storylines, dialogue and events, see `DESIGN/30-xianxia-writing-guide.md`.
+
 ## Places and dungeons
 | Use | Instead of | Chinese | Notes |
 |---|---|---|---|
