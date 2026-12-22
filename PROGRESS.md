@@ -32,8 +32,8 @@
 |---|---|
 | A Quick fixes: text +40%, no spoils after spars, common forging materials, icon background | 🔨 building |
 | Motion polish for the new fighters (branch `art-redo`) | 🔨 building |
-| B Homes, C Examination (branch `m1b3-homes-exam`) | 🔨 scenes and rules written, logic building; the map page follows A |
-| D Allowance and tasks → playtest build 1 | ⬜ |
+| B Homes, C Examination (branch `m1b3-homes-exam`) | ✅ logic built and reviewed (30 suites; core pace 25–28 min from all six homes, examination not counted); the map page follows A |
+| D Allowance and tasks → playtest build 1 | 🔨 9 scenes and rules written (`DESIGN/19` §11), code next |
 | F1 New fighters, motions and portraits in the game | ⬜ |
 | E People of the three sects → playtest build 2 | ⬜ |
 | F2 Rest of the art redo | ⬜ |
