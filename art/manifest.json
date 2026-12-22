@@ -10574,5 +10574,229 @@
     "seed": null
    }
   ]
+ },
+ "HERO-f-youth": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111242567-i4uo",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99201,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, young woman, 20 years old, slender build, natural face without makeup, black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-f-youth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-SUWAN": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111242555-5acq",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99211,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, 21 years old, warm brown hair in a simple low side braid tied with a white cloth ribbon, bright brown eyes, light freckles, open friendly smile, plain grey and white servant disciple hanfu with rolled sleeves and a rope belt, small bamboo herb basket on her back, slim figure, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/CH-SUWAN_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-LIU": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111242539-fmsd",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99210,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, very old, 75 years old, thin wrinkled old man, messy white hair in a loose topknot tied with straw rope, scruffy short white beard, red drunkard's nose, half-closed sleepy eyes with one sharp knowing glint, patched faded brown hemp robe, big orange wine gourd held against his chest, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/CH-LIU_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-f-adult": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111242567-br64",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99201,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 27 years old, mature beautiful face, adult full figure under a closed robe, black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-f-adult_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-m-youth": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111242563-xjfw",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, young man, 20 years old, slender build, smooth youthful face, no beard, black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-m-youth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-MEI": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111242675-lvtu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99213,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, very old, elderly, 80 years old, old hunched woman, thin grey hair in a low bun with a bone needle through it, deep wrinkles, one milky blind eye and one warm brown eye, tired gentle smile, heavy dark maroon shawl over a black hanfu, red thread wound around her knotted fingers, small wooden puppet in her hands, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/CH-MEI_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-SHEN": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111242726-f82n",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99212,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 45 years old, long black hair with silver streaks in a severe high bun with a plain white jade hairpin, sharp intelligent grey eyes, fine lines at the eyes, stern but caring expression, layered jade-green and white elder's hanfu with golden cloud trim, bamboo scroll held in one hand, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/CH-SHEN_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-m-adult": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111242561-8mp3",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 28 years old, strong jaw, broad shoulders, mature handsome face, black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-m-adult_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-MEI-2": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111318814-2yrt",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99223,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, very old, elderly, 80 years old, very old hunched grandmother, thin white hair in a small low bun with a bone needle through it, (deeply wrinkled sagging face:1.4), sunken cheeks, one milky blind eye and one warm brown eye, tired gentle toothless smile, heavy dark maroon shawl over a black hanfu, red thread wound around her knotted fingers, small wooden puppet in her hands, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/CH-MEI-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-f-youth-2": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111319022-8b4b",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99201,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, young woman, 20 years old, slender build, natural face without makeup, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-f-youth-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-SUWAN-2": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111318680-af3c",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99221,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, 21 years old, warm brown hair in a simple low side braid tied with a white cloth ribbon, bright brown eyes, light freckles, open friendly smile, plain grey and white cross-collar servant disciple hanfu closed at the neck, rope belt, small bamboo herb basket on her back, slim figure, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/CH-SUWAN-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-m-youth-3": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111318705-uq0l",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99231,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, young man, 20 years old, handsome young man, clean-shaven smooth chin, soft jawline, slender build, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-m-youth-3_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-m-youth-2": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111319072-itot",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99220,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, young man, 20 years old, handsome young man, clean-shaven smooth chin, soft jawline, slender build, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-m-youth-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-m-adult-2": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111343383-ys7o",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99240,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 28 years old, mature handsome man, clean-shaven, strong defined jaw, broad shoulders, thicker neck, narrow eyes, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-m-adult-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-f-adult-2": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111343386-x6x1",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99241,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 27 years old, mature beautiful face, longer face, red lips, adult full figure under a closed robe, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-f-adult-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HERO-m-adult-3": {
+  "batch": "batch9c_hero_people",
+  "workflow": "1744820-20261222111407059-wooe",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99250,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, (adult man:1.3), 30 years old, broad muscular build, (square jaw:1.2), mature handsome man, clean-shaven, strong defined jaw, broad shoulders, thicker neck, narrow eyes, solid black hair in a high ponytail with a small silver hair ring, few strands of hair on the forehead, exposed forehead, thick eyebrows, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9c_hero_people/HERO-m-adult-3_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

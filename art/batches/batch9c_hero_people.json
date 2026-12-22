@@ -1,0 +1,172 @@
+{
+ "batch": "batch9c_hero_people",
+ "buzz_cap": 70,
+ "jobs": [
+  {
+   "id": "HERO-m-youth",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99200,
+   "recipe": "manhua",
+   "prompt": "1man, solo, young man, 20 years old, slender build, smooth youthful face, no beard, black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, 1girl, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, muscular, facial hair, stubble, wrinkles"
+  },
+  {
+   "id": "HERO-m-adult",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99200,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 28 years old, strong jaw, broad shoulders, mature handsome face, black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, 1girl, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, young, cute, round face"
+  },
+  {
+   "id": "HERO-f-youth",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99201,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, young woman, 20 years old, slender build, natural face without makeup, black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, curvy, large breasts, lipstick, makeup, wrinkles"
+  },
+  {
+   "id": "HERO-f-adult",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99201,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 27 years old, mature beautiful face, adult full figure under a closed robe, black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, young, cute, petite, round face"
+  },
+  {
+   "id": "CH-LIU",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99210,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, very old, 75 years old, {LIU}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, 1girl, young, cute, rich clothes"
+  },
+  {
+   "id": "CH-SUWAN",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99211,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, 21 years old, {SUWAN}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, large breasts, wrinkles"
+  },
+  {
+   "id": "CH-SHEN",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99212,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 45 years old, {SHEN}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, young, cute, round face"
+  },
+  {
+   "id": "CH-MEI",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99213,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, very old, elderly, 80 years old, {MEI}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, young, cute, smooth skin"
+  },
+  {
+   "id": "HERO-m-youth-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99220,
+   "recipe": "manhua",
+   "prompt": "1man, solo, young man, 20 years old, handsome young man, clean-shaven smooth chin, soft jawline, slender build, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, 1girl, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, muscular, facial hair, stubble, wrinkles, gradient hair, white hair, two-tone hair, multicolored hair, text, seal, chinese characters, cast shadow, (beard:1.5), (mustache:1.4), goatee, old, middle-aged, harsh face"
+  },
+  {
+   "id": "HERO-m-youth-3",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99231,
+   "recipe": "manhua",
+   "prompt": "1man, solo, young man, 20 years old, handsome young man, clean-shaven smooth chin, soft jawline, slender build, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, 1girl, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, muscular, facial hair, stubble, wrinkles, gradient hair, white hair, two-tone hair, multicolored hair, text, seal, chinese characters, cast shadow, (beard:1.5), (mustache:1.4), goatee, old, middle-aged, harsh face"
+  },
+  {
+   "id": "HERO-f-youth-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99201,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, young woman, 20 years old, slender build, natural face without makeup, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, curvy, large breasts, lipstick, makeup, wrinkles, gradient hair, white hair, two-tone hair, multicolored hair, text, seal, chinese characters, cast shadow, old"
+  },
+  {
+   "id": "CH-SUWAN-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99221,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, 21 years old, {SUWAN}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, large breasts, wrinkles, european clothes, square neckline, off shoulder, bare collarbone"
+  },
+  {
+   "id": "CH-MEI-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99223,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, very old, elderly, 80 years old, {MEI}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, young, cute, smooth skin, young woman, middle-aged, beautiful, lipstick, golden hairpin"
+  },
+  {
+   "id": "HERO-m-adult-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99240,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 28 years old, mature handsome man, clean-shaven, strong defined jaw, broad shoulders, thicker neck, narrow eyes, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, 1girl, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, muscular, facial hair, stubble, wrinkles, gradient hair, white hair, two-tone hair, multicolored hair, text, seal, chinese characters, cast shadow, (beard:1.5), (mustache:1.4), goatee, old, middle-aged, harsh face, boy, young, cute, girl",
+   "init_image": "art/raw/batch9c_hero_people/HERO-m-youth-2_0.jpg",
+   "strength": 0.52
+  },
+  {
+   "id": "HERO-f-adult-2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99241,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 27 years old, mature beautiful face, longer face, red lips, adult full figure under a closed robe, solid black hair in a high ponytail with a small silver hair ring, side bangs, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, male, 1boy, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, young, cute, petite, round face, gradient hair, white hair, two-tone hair, multicolored hair, text, seal, chinese characters, cast shadow, old",
+   "init_image": "art/raw/batch9c_hero_people/HERO-f-youth-2_0.jpg",
+   "strength": 0.52
+  },
+  {
+   "id": "HERO-m-adult-3",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99250,
+   "recipe": "manhua",
+   "prompt": "1man, solo, (adult man:1.3), 30 years old, broad muscular build, (square jaw:1.2), mature handsome man, clean-shaven, strong defined jaw, broad shoulders, thicker neck, narrow eyes, solid black hair in a high ponytail with a small silver hair ring, few strands of hair on the forehead, exposed forehead, thick eyebrows, dark grey eyes, calm determined expression, plain fitted solid teal-green xianxia robe with long sleeves, high closed collar, white embroidered lapel trim, black wide waist sash, black wrist guards, upper body, facing viewer, plain warm beige paper background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, multiple people, 1girl, green background, green eyes, weapon, sword, sleeveless, bare arms, cape, muscular, facial hair, stubble, wrinkles, gradient hair, white hair, two-tone hair, multicolored hair, text, seal, chinese characters, cast shadow, (beard:1.5), (mustache:1.4), goatee, old, middle-aged, harsh face, boy, young, cute, girl, eyeliner, eyelashes, blunt bangs, slender, androgynous",
+   "init_image": "art/raw/batch9c_hero_people/HERO-m-youth-2_0.jpg",
+   "strength": 0.7
+  }
+ ]
+}
