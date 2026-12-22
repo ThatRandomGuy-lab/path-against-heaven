@@ -46,7 +46,7 @@ func _ready() -> void:
 	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(v)
 	v.add_child(Ui.label("You come of age", 38))
-	var t := Ui.label("You are an adult now, and your build has settled. Set the last of it here if you like. Your face, your hair and the rest stay as they are. This page opens only once.", 21)
+	var t := Ui.label("You are an adult now, and you have finished growing. Set the last of your build here if you like. From now on the years change your face slowly. This page opens only once.", 21)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.custom_minimum_size = Vector2(760, 0)
 	v.add_child(t)

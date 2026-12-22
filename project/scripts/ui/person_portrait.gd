@@ -55,6 +55,7 @@ func show_layers(layers: Array, close := false) -> void:
 		m.set_shader_parameter("mode", {"mul": 0, "hair": 1, "robe": 2}[l.mode])
 		m.set_shader_parameter("col", Vector3(l.col[0], l.col[1], l.col[2]) if l.col is Array else Vector3(l.col.r, l.col.g, l.col.b))
 		r.material = m
+		r.modulate.a = l.get("a", 1.0)
 
 ## A dark frame with a pale ground around a portrait, as wide and high as asked. The kit has no painted background.
 static func framed(pic: PersonPortrait, sz: Vector2, border := 3) -> PanelContainer:

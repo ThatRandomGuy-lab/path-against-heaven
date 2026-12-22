@@ -93,12 +93,12 @@ func _initialize() -> void:
 		seen["%s%s%s%s%s" % [g, p.hair, p.face, p.eyes, p.robe]] = true
 		saved = saved and str(PersonLook.figure(JSON.parse_string(JSON.stringify(p)), 40.0, 80.0, Looks.ROBES.none)) == str(PersonLook.figure(p, 40.0, 80.0, Looks.ROBES.none))
 		var f := PersonLook.figure(p, 17.9, 80.0, Looks.ROBES.none)
-		wrong += int(f.rig == "f_adult" or PersonLook.beard(p, 17.9) != "" or f.body.keys().any(func(k): return not k in BodyShape.YOUTH_SLIDERS) or PersonLook.face_version(17.9, 80.0) != "youth")
+		wrong += int(f.rig.begins_with("f_adult") or PersonLook.beard(p, 17.9) != "" or f.body.keys().any(func(k): return not k in BodyShape.YOUTH_SLIDERS) or PersonLook.face_version(17.9, 80.0) != "youth")
 	check(wrong == 0, "2,000 people: every part exists, nobody under 18 has an adult body, face or beard")
 	check(seen.size() > 1950, "%d of 2,000 differ in hair, face, eyes or robe" % seen.size())
 	check(saved, "a description comes back unchanged from a save")
 	var q := PersonLook.make(rng, "male")
-	check(PersonLook.worn(40.0, 80.0) == 0.0 and PersonLook.worn(80.0, 80.0) == 1.0 and PersonLook.worn(200.0, 500.0) == 0.0, "age shows near the end of the lifespan, not by years")
+	check(PersonLook.worn(40.0, 80.0) == 0.0 and PersonLook.worn(80.0, 80.0) == 1.0 and PersonLook.worn(200.0, 500.0) == 0.0, "the body ages near the end of the lifespan, not by years")
 	check(PersonLook.hair_colour(q, 79.0, 80.0).is_equal_approx(PersonLook.GREY) and float(PersonLook.figure(q, 79.0, 80.0, Looks.ROBES.none).body.stoop) > 0.9, "an old mortal is grey and bent")
 	# --- buildings (L1.6)
 	var gone := []
@@ -158,11 +158,11 @@ func _initialize() -> void:
 			var pl2 := PersonLook.portrait(pp, pa, 80.0, Looks.ROBES.none)
 			if pl2.size() < 4 or pl2.any(func(l): return not ResourceLoader.exists(l.tex)):
 				pt_bad.append(str(pl2))
-			if pl2.any(func(l): return "aged" in l.tex) != (pa == 79.0):
+			if pl2.any(func(l): return "_old" in l.tex) != (pa == 79.0):
 				pt_bad.append("wrong face at %d" % pa)
 			pt_seen["|".join(pl2.map(func(l): return l.tex))] = true
 	check(pt_bad.is_empty(), "4,500 portraits: every layer is painted, old faces only near the end of life, no adult face before 18 (%s)" % str(pt_bad.slice(0, 2)))
-	check(pt_seen.size() >= pt_all * 0.95 and pt_seen.size() <= pt_all * 2, "nearly all %d combinations of painted face, hair and robe turn up (%d)" % [pt_all, pt_seen.size()])
+	check(pt_seen.size() >= pt_all * 0.95 and pt_seen.size() <= pt_all * 3, "nearly all %d combinations of painted face, hair and robe turn up (%d)" % [pt_all, pt_seen.size()])
 	var pn := PersonPortrait.new()
 	pn.show_person(PersonLook.make(rng, "female", "village"), 30.0, 80.0)
 	check(pn.get_child_count() >= 4 and pn.get_children().all(func(c): return c.texture != null and c.material != null), "a portrait stacks its layers")

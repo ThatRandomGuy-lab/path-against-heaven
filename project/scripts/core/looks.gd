@@ -60,17 +60,25 @@ static func sect_robe(sect: String, rank: String) -> bool:
 static func hero_robe(p: Dictionary, sect: String, rank: String) -> Array:
 	return robe(sect, rank) if sect_robe(sect, rank) else PersonLook.cloth(p.robe.col)
 
-## The portrait layers of somebody with this look, in the robe of sect and rank ([] while no youth face is painted).
-static func layers(p: Dictionary, age: float, lifespan: float, sect: String, rank: String) -> Array:
+## A look dressed for a sect and rank: the sect's robe, or their own clothes.
+static func dressed(p: Dictionary, sect: String, rank: String) -> Dictionary:
 	var q := p.duplicate()
 	q.robe = {"id": "disciple" if sect_robe(sect, rank) else "village", "col": p.robe.col}
-	return PersonLook.portrait(q, age, lifespan, hero_robe(p, sect, rank))
+	return q
 
-## The hero as the fights need them: {rig, body, hair, robe}, the portrait layers, and the old painted portrait for a
+## The portrait layers of somebody with this look, in the robe of sect and rank ([] while no youth face is painted).
+static func layers(p: Dictionary, age: float, lifespan: float, sect: String, rank: String) -> Array:
+	return PersonLook.portrait(dressed(p, sect, rank), age, lifespan, hero_robe(p, sect, rank))
+
+## The fighter of somebody with this look, in the same clothes.
+static func fighter(p: Dictionary, age: float, lifespan: float, sect: String, rank: String) -> Dictionary:
+	return PersonLook.figure(dressed(p, sect, rank), age, lifespan, hero_robe(p, sect, rank))
+
+## The hero as the fights need them: {rig, body, hair, style, robe}, the portrait layers, and the old painted portrait for a
 ## youth whose face is not painted in the kit yet.
 static func hero(c: Cultivator) -> Dictionary:
 	var p := c.person()
-	var out := PersonLook.figure(p, c.age_years(), c.lifespan(), hero_robe(p, c.sect, c.rank))
+	var out := fighter(p, c.age_years(), c.lifespan(), c.sect, c.rank)
 	out["layers"] = layers(p, c.age_years(), c.lifespan(), c.sect, c.rank)
 	out["portrait"] = portrait(c.gender, c.age_years())
 	out["portrait_robe"] = robe(c.sect, c.rank)

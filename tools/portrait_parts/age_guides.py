@@ -31,3 +31,8 @@ if __name__=='__main__':
         im=Image.open(p).convert('RGB'); im=fix(im) if fix else im
         if n in ('sharp','gentle','plain') : warp(im.copy(),AX[g][0],AX[g][1],806 if g=='male' else 790,24,.05,.14).save(G+f'age_{g[0]}_{n}_youth.png')   # their youth version is still missing
         for st,k in STAGES.items(): lines(im.copy(),g,k).save(G+f'age_{g[0]}_{n}_{st}.png')
+    # repaints: a middle-aged face from the painted mature one, so it can only get older
+    from glob import glob
+    for n in ('proud','gentle','plain'):
+        f=glob(f'art/raw/batch12*/AGE-f-{n}-mature_0.jpg')
+        if f: lines(Image.open(f[0]).convert('RGB'),'female',2).save(G+f'age_f_{n}_middle2.png')

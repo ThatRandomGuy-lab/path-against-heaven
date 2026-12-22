@@ -26,10 +26,11 @@ func show_hero(c: Cultivator) -> void:
 	show_figure(Looks.hero(c))
 
 func show_look(p: Dictionary, age: float, lifespan: float, sect := "", rank := "none") -> void:
-	show_figure(PersonLook.figure(p, age, lifespan, Looks.hero_robe(p, sect, rank)))
+	show_figure(Looks.fighter(p, age, lifespan, sect, rank))
 
 func show_figure(f: Dictionary) -> void:
-	_dirty = _dirty or str([fig.get("rig"), fig.get("body"), fig.get("hair"), fig.get("robe")]) != str([f.rig, f.body, f.hair, f.robe])
+	for k in ["rig", "body", "hair", "style", "robe"]:
+		_dirty = _dirty or str(fig.get(k)) != str(f.get(k))
 	fig = f
 
 func turn() -> void:
@@ -48,7 +49,7 @@ func _build() -> void:   # at most once a frame, however fast a slider moves
 		_holder.remove_child(_rig)
 	_rig = CutoutRig.new()
 	_holder.add_child(_rig)
-	_rig.load_rig(fig.rig, GAME, fig.get("body", {}))
+	_rig.load_rig(fig.rig, GAME, fig.get("body", {}), fig.get("style", ""))
 	_rig.apply_look(fig)
 
 func _process(dt: float) -> void:

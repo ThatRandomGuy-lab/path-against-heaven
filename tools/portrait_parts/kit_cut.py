@@ -28,26 +28,29 @@ def write(g,name,a,al):
     ch=[np.asarray(Image.fromarray(p[...,i]).resize(SIZE,Image.LANCZOS)) for i in range(4)]; A=np.clip(ch[3],0,255); k=np.maximum(A,1)/255
     Image.fromarray(np.dstack([np.clip(c/k,0,255) for c in ch[:3]]+[A]).round().astype('uint8')).save(OUT%(g,name),optimize=True)
 soft=lambda m: nd.gaussian_filter(m.astype(np.float32),.7)
-def fill(a,hole,ok):
+def fill(a,hole,ok,s=7):
     """Paint the hole with the nearest good colour, smoothed."""
-    iy,ix=nd.distance_transform_edt(~ok,return_distances=False,return_indices=True); f=a[iy,ix]; f=np.dstack([nd.gaussian_filter(f[...,i],7) for i in range(3)]); k=soft(hole)[...,None]; return a*(1-k)+f*k
+    iy,ix=nd.distance_transform_edt(~ok,return_distances=False,return_indices=True); f=a[iy,ix]; f=np.dstack([nd.gaussian_filter(f[...,i],s) for i in range(3)]); k=soft(hole)[...,None]; return a*(1-k)+f*k
 def to_hair(a,m):
     v=a.max(2)/255*.75; c=np.dstack([v*90,v*150,v*255]); return np.where(m[...,None],c,a)
 G=dict(
  male=dict(ax=434,head=[(434,170),(330,185),(262,250),(236,330),(226,470),(196,540),(206,620),(236,676),(270,716),(327,766),(434,812)],neck=[(434,770),(326,756),(318,860),(434,1090)],chin=806),
  female=dict(ax=424,head=[(424,190),(330,205),(262,260),(236,340),(222,470),(196,500),(206,600),(246,622),(284,694),(350,757),(424,794)],neck=[(424,760),(326,745),(318,840),(424,900)],chin=790))
-def face(g,id,p,smooth=False):
+def face(g,id,p,smooth=False,half=None):
     """smooth = also wipe thin lines off the forehead (young faces; old ones keep their wrinkles)."""
     q=G[g]; ax=q['ax']; head=poly(q['head'],ax); neck=poly(q['neck'],ax); eyes=poly(EYES[g],ax)
-    row=p.skin[q['chin']+16:q['chin']+44,ax-150:ax+150].sum(1); half=np.median(row)/2 if g=='male' else 97; low=yy>(890 if g=='male' else 850); core=neck&((np.abs(xx-ax)<half)|low); neck&=(np.abs(xx-ax)<half+8)|low   # above the collar the neck is only as wide as painted
+    row=p.skin[q['chin']+16:q['chin']+44,ax-150:ax+150].sum(1); half=half or (np.median(row)/2 if g=='male' else 97); low=yy>(890 if g=='male' else 850); core=neck&((np.abs(xx-ax)<half)|low); neck&=(np.abs(xx-ax)<half+8)|low   # above the collar the neck is only as wide as painted
     r,b=p.a[...,0],p.a[...,2]; inner=nd.binary_erosion(head&p.solid,iterations=9)
     strand=inner&~eyes&(yy>230)&(yy<680)&(b>r-6)&(p.v>.42)&((p.s>.14)&(g=='female')|(yy<405)|(yy>480))|inner&(np.abs(xx-ax)>70)&(yy>230)&(yy<(396 if g=='male' else 412))&(p.v<.62)&~p.hair   # loose strands over the skin
+    ink=poly([(ax-122,424),(ax-26,424),(ax-26,500),(ax-122,500)],ax) if g=='male' else np.zeros_like(head); strand&=~ink; hh=p.hair&~ink   # a man's brows are blue-black ink, not hair
     if smooth: strand|=inner&(yy>225)&(yy<(398 if g=='male' else 420))&(nd.median_filter(p.v,size=21)-p.v>.018)
-    hole=dil(p.hair,4)&head&(yy<640)&~eyes|dil(strand,4)&head&~eyes; ok=p.skin&head&~dil(p.hair|strand,7)&(p.v>.86)
+    hole=dil(hh,4)&head&(yy<640)&~eyes|dil(strand,4)&head&~eyes; ok=p.skin&head&~dil(p.hair|strand,7)&(p.v>.86)
     ref=np.median(p.a[330:390,ax-40:ax+40].reshape(-1,3),0); plain=head&p.solid&~dil(p.hair|strand,7)&(np.abs(p.a-ref).max(2)<12); ok=plain if smooth else ok|plain   # the middle of the forehead is the skin colour
-    a=fill(p.a,hole,ok); m=(head&(p.solid|hole)&~(p.hair&~hole))|(neck&(p.skin|(p.v<.45)&p.solid&~p.hair&~low)); thick=dil(nd.binary_opening(m,iterations=4),2); m&=thick|(yy<560); under=core&~m; a=fill(a,under,core&p.skin&(p.v>.55)); write(g,'face_'+id,a,soft(m|core)*np.maximum(p.al,hole|core))
-    eye=poly(EYES[g],q['ax'])&(yy>480); iris=eye&(p.h>.02)&(p.h<.14)&(p.s>.45)&(p.v>.2); lab,c=nd.label(nd.binary_closing(iris,iterations=2)); sz=nd.sum(iris,lab,range(1,c+1)); big=np.isin(lab,1+np.argsort(sz)[-2:]) if c else iris
+    side=(np.abs(xx-ax)>146)&(yy>490); ear=hole&side; near=head&p.solid&side&~dil(p.hair|strand,2)   # over the ears: the colour right beside the strand
+    a=fill(p.a,hole&~ear,ok); a=fill(a,ear,near,1.6) if near.any() else a; m=(head&(p.solid|hole)&~(hh&~hole))|(neck&(p.skin|(p.v<.45)&p.solid&~p.hair&~low)); thick=dil(nd.binary_opening(m,iterations=4),2); m&=thick|(yy<560); under=core&~m; a=fill(a,under,core&p.skin&(p.v>.55)); write(g,'face_'+id,a,soft(m|core)*np.maximum(p.al,hole|core))
+    eye=poly(EYES[g],q['ax'])&(yy>480); iris=eye&(p.h>.02)&(p.h<.14)&(p.s>.45)&(p.v>.2); lab,c=nd.label(nd.binary_closing(iris,iterations=2)); sz=nd.sum(iris,lab,range(1,c+1)); mid=nd.center_of_mass(iris,lab,range(1,c+1)); sz=[z if abs(cy-IRIS[g][0])<22 and min(abs(cx-e) for e in IRIS[g][1])<22 else 0 for z,(cy,cx) in zip(sz,mid)]; big=np.isin(lab,1+np.argsort(sz)[-2:]) if c else iris   # not the shade under the brow
     grey=np.repeat((p.a.max(2,keepdims=True)),3,2); write(g,'face_'+id+'_iris',np.clip(grey*1.05,0,255),soft(big&(p.s>.3)))
+IRIS=dict(male=(540,(332,535)),female=(542,(329,517)))   # where the pupils are
 EYES=dict(male=[(262,478),(400,478),(400,590),(262,590)],female=[(245,468),(400,468),(400,580),(245,580)])
 def hair(g,id,p,extra=None,ends=None,low=800,back=False,wide=999,tidy=False):
     a=to_hair(p.a,p.spill&(p.v>.3)&(yy<low)); m=p.hair&(yy<low)
@@ -81,6 +84,10 @@ def clean_stern(im):
     d=ImageDraw.Draw(im); a=np.asarray(im).astype(int); sk=tuple(a[640,434]); d.polygon([(384,728),(480,728),(476,790),(434,798),(392,790)],fill=(250,229,211))
     for x in (376,497): d.ellipse((x-24,686,x+24,734),fill=(250,229,211))
     d.line([(368,700),(384,695),(434,697),(488,695),(506,701)],fill=(40,24,24),width=4); return im
+def ears(other,im,ax=434):
+    """Takes the ears from another painting of the same face, where no loose strand crosses them."""
+    b=np.asarray(Image.open(other).convert('RGB')).astype(np.float32); m=nd.gaussian_filter(((np.abs(xx-ax)>150)&(yy>500)&(yy<715)).astype(np.float32),3)[...,None]
+    return Image.fromarray((np.asarray(im)*(1-m)+b*m).clip(0,255).astype('uint8'))
 def grey_brows(im):
     a=np.asarray(im).astype(np.float32); v=a.max(2); m=soft((v<120)&poly([(262,415),(420,415),(420,474),(262,474)],434))[...,None]; return Image.fromarray((a*(1-m)+(a*.45+105)*m).clip(0,255).astype('uint8'))
 if __name__=='__main__':

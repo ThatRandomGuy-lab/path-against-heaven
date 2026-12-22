@@ -38,7 +38,17 @@ const SKIN_DARK := Color(0.82, 0.68, 0.55)
 const ART := "res://art/people/%s/%s.png"
 const GREY := Color(0.74, 0.74, 0.77)
 const HEAD := Rect2i(42, 5, 540, 604)   # head and neck in a 624x912 portrait
-const WORN_FROM := 0.7   # the share of the lifespan after which age shows
+const WORN_FROM := 0.7   # the share of the lifespan after which the body grows thin and bends
+## DESIGN/26: the four adult looks of every face, and the share of the lifespan at which each is fully there. In between
+## one fades slowly into the next. Before 18 there is only the youth face; it is never blended with an adult one.
+const LOOKS := [["", 0.22], ["_mature", 0.38], ["_middle", 0.54], ["_old", 0.78]]
+const LOOK_NAMES := ["adult", "mature", "middle", "old"]
+const GREY_FROM := 0.48
+const GREY_FULL := 0.85
+const FADE_STEP := 0.04   # fades move in steps this small: nobody sees them, and baked faces can be reused
+const GROW_FROM := 15.0
+## How far below their own sliders somebody starts at 15.
+const GROWTH := {"height": 0.35, "shoulders": 0.3, "weight": 0.2, "muscle": 0.15}
 
 static var _parts: Array = []
 static var no_youth := false   # tests only: as if no youth face were painted
@@ -200,49 +210,83 @@ static func read(p: Dictionary, age: float, part: String) -> Variant:
 static func worn(age: float, lifespan: float) -> float:
 	return clampf((age / maxf(lifespan, 1.0) - WORN_FROM) / (1.0 - WORN_FROM), 0.0, 1.0)
 
+## The adult look at this age: [which of LOOKS, how far the next one shows through (0..1)].
+static func stage(age: float, lifespan: float) -> Array:
+	var share := age / maxf(lifespan, 1.0)
+	for i in LOOKS.size() - 1:
+		if share < LOOKS[i + 1][1]:
+			return [i, snappedf(clampf(inverse_lerp(LOOKS[i][1], LOOKS[i + 1][1], share), 0.0, 1.0), FADE_STEP)]
+	return [LOOKS.size() - 1, 0.0]
+
+## "youth" before 18, then the adult look that shows most.
 static func face_version(age: float, lifespan: float) -> String:
 	if not Looks.adult(age):
 		return "youth"
-	return "old" if worn(age, lifespan) > 0.5 else "adult"
+	var st := stage(age, lifespan)
+	return LOOK_NAMES[st[0] + int(st[1] > 0.5)]
+
+## The pictures of a face at this age, from the back: [[file name without "face_", how opaque], ...]. Empty for a youth
+## while no youth face is painted.
+static func faces(g: String, id: String, age: float, lifespan: float) -> Array:
+	if not Looks.adult(age):
+		if youth_face(g, id):
+			return [[id + "_youth", 1.0]]
+		var got := choices("face", g, age)
+		return [] if got.is_empty() else [[got[absi(id.hash()) % got.size()].id + "_youth", 1.0]]
+	var st := stage(age, lifespan)
+	var out := [[_look(g, drawn("face", g, id), st[0]), 1.0]]
+	if st[1] > 0.0:
+		var next := _look(g, drawn("face", g, id), st[0] + 1)
+		if next != out[0][0]:
+			out.append([next, st[1]])
+	return out
+
+## A look that is not painted yet is shown by the one before it.
+static func _look(g: String, id: String, i: int) -> String:
+	while i > 0 and not ResourceLoader.exists(ART % [g, "face_" + id + LOOKS[i][0]]):
+		i -= 1
+	return id + LOOKS[i][0]
 
 static func hair_colour(p: Dictionary, age: float, lifespan: float) -> Color:
-	return Color.html(p.hair.col).lerp(GREY, smoothstep(0.1, 0.8, worn(age, lifespan)))
+	return Color.html(p.hair.col).lerp(GREY, snappedf(smoothstep(GREY_FROM, GREY_FULL, age / maxf(lifespan, 1.0)), FADE_STEP))
 
 static func beard(p: Dictionary, age: float) -> String:
 	return p.beard if p.beard != "" and options("beard", p.gender, age).any(func(b): return b.id == p.beard) else ""
 
-## What the walking and fighting figure needs: {rig, body, hair, robe}. `robe_col` = Looks.robe(sect, rank).
+## Growing up, 0 at 15 and 1 at 18.
+static func grown(age: float) -> float:
+	return clampf((age - GROW_FROM) / (Looks.ADULT_AGE - GROW_FROM), 0.0, 1.0)
+
+## What the walking and fighting figure needs: {rig, body, hair, style, robe}. `robe_col` = Looks.robe(sect, rank).
+## Before 18 height, shoulders, weight and muscle grow bit by bit towards the person's own sliders.
 static func figure(p: Dictionary, age: float, lifespan: float, robe_col: Array) -> Dictionary:
 	var body := BodyShape.clean(p.body, p.gender, age)
-	if p.gender == "male" and not Looks.adult(age):   # the one male body is a man's: narrower and shorter until 18
-		body = {"height": float(body.get("height", 0.0)) * 0.6 - 0.45, "shoulders": float(body.get("shoulders", 0.0)) * 0.6 - 0.45,
-			"weight": float(body.get("weight", 0.0)) * 0.6 - 0.35, "muscle": float(body.get("muscle", 0.0)) * 0.6}
-	return {"rig": Looks.rig(p.gender, age), "body": BodyShape.aged(body, worn(age, lifespan)), "hair": hair_colour(p, age, lifespan), "robe": robe_col}
+	if not Looks.adult(age):
+		var t := grown(age)
+		var man: bool = p.gender == "male"   # the one male body is a man's: narrower and shorter at 15
+		for s in GROWTH:
+			var own: float = body.get(s, 0.0)
+			body[s] = clampf(lerpf(own * (0.6 if man else 1.0) - float(GROWTH[s]) * (1.3 if man else 1.0), own, t), -1.0, 1.0)
+	return {"rig": Looks.rig(p.gender, age) + ("_village" if drawn("robe", p.gender, p.robe.id) == "village" else ""), "body": BodyShape.aged(body, worn(age, lifespan)),
+		"hair": hair_colour(p, age, lifespan), "style": drawn("hair", p.gender, p.hair.id), "robe": robe_col}
 
-## The portrait: layers back to front, each {tex, mode, col}. mode "hair" replaces the painted blue, "robe" the painted
+## The portrait: layers back to front, each {tex, mode, col} and `a` where it shows through. mode "hair" replaces the painted blue, "robe" the painted
 ## teal (col = [hue, saturation, value]), "mul" multiplies. Before 18 only a youth face is drawn: the person's own, else
 ## always the same painted one; empty while none is painted. An adult face is never shown for a youth.
 static func portrait(p: Dictionary, age: float, lifespan: float, robe_col: Array = []) -> Array:
-	var version := face_version(age, lifespan)
 	var g: String = p.gender
-	var face := "aged" if version == "old" else drawn("face", g, p.face)
-	if version == "youth":
-		if not youth_face(g, p.face):
-			var got := choices("face", g, age)
-			if got.is_empty():
-				return []
-			face = got[absi(str(p.face).hash()) % got.size()].id
-		else:
-			face = p.face
-		face += "_youth"
+	var fs := faces(g, p.face, age, lifespan)
+	if fs.is_empty():
+		return []
 	var hair := drawn("hair", g, p.hair.id)
 	var robe := drawn("robe", g, p.robe.id)
 	var hc := hair_colour(p, age, lifespan)
 	var out := []
 	if ResourceLoader.exists(ART % [g, "hair_%s_back" % hair]):
 		out.append({"tex": ART % [g, "hair_%s_back" % hair], "mode": "hair", "col": hc})
-	out.append({"tex": ART % [g, "face_" + face], "mode": "mul", "col": SKIN_PALE.lerp(SKIN_DARK, float(p.skin))})
-	out.append({"tex": ART % [g, "face_%s_iris" % face], "mode": "mul", "col": Color.html(p.eyes.col).lightened(0.15)})
+	for f in fs:
+		out.append({"tex": ART % [g, "face_" + f[0]], "mode": "mul", "col": SKIN_PALE.lerp(SKIN_DARK, float(p.skin)), "a": f[1]})
+		out.append({"tex": ART % [g, "face_%s_iris" % f[0]], "mode": "mul", "col": Color.html(p.eyes.col).lightened(0.15), "a": f[1]})
 	if robe == "village" or robe_col.is_empty():
 		out.append({"tex": ART % [g, "robe_" + robe], "mode": "mul", "col": Color.html(p.robe.get("col", "ffffff")) if robe == "village" else Color.WHITE})
 	else:
@@ -291,6 +335,7 @@ static func bake(layers: Array, px: int) -> Image:
 			for x in px:
 				var c := im.get_pixel(x, y)
 				if c.a > 0.0:
+					c.a *= float(l.get("a", 1.0))
 					im.set_pixel(x, y, _tint(c, l.mode, l.col))
 		out.blend_rect(im, Rect2i(0, 0, px, px), Vector2i.ZERO)
 	return out

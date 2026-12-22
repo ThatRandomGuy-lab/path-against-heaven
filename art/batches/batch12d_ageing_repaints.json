@@ -1,0 +1,54 @@
+{
+ "batch": "batch12d_ageing_repaints",
+ "buzz_cap": 16,
+ "jobs": [
+  {
+   "id": "AGE-f-proud-middle-3",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106303,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_f_proud_middle2.png",
+   "strength": 0.36,
+   "prompt": "1woman, solo, adult woman, mature female, (58 years old, middle-aged, older face:1.25), lines beside the mouth, crow's feet, lines on the forehead, slightly hollow cheeks, (proud sharp mature face, narrow fox-like eyes:1.2), high cheekbones, arched black eyebrows, brown eyes, dark red lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1boy, male, smooth skin, green jewelry, very old, elderly, grey hair, eyelash extensions, forehead mark, moles, dots on forehead"
+  },
+  {
+   "id": "AGE-f-gentle-middle-3",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106310,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_f_gentle_middle2.png",
+   "strength": 0.42,
+   "prompt": "1woman, solo, adult woman, mature female, (58 years old, middle-aged, older face:1.25), lines beside the mouth, crow's feet, lines on the forehead, slightly hollow cheeks, (kind round face, full soft cheeks, round friendly eyes:1.2), soft curved black eyebrows, brown eyes, natural lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, warm friendly smile, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1boy, male, bun, ponytail, braid, red lips, heavy eyeliner, smooth skin, green jewelry, very old, elderly, grey hair, eyelash extensions, forehead mark, moles, dots on forehead"
+  },
+  {
+   "id": "AGE-f-plain-middle-3",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106317,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_f_plain_middle2.png",
+   "strength": 0.42,
+   "prompt": "1woman, solo, adult woman, mature female, (58 years old, middle-aged, older face:1.25), lines beside the mouth, crow's feet, lines on the forehead, slightly hollow cheeks, (plain tanned hardworking face, broad cheekbones, strong jaw, freckles:1.2), thick straight black eyebrows, brown eyes, natural pale lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, steady tired expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1boy, male, bun, ponytail, braid, red lips, heavy eyeliner, smooth skin, green jewelry, very old, elderly, grey hair, eyelash extensions, forehead mark, moles, dots on forehead"
+  },
+  {
+   "id": "AGE-f-plain-old-3",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106324,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_f_plain_old.png",
+   "strength": 0.46,
+   "prompt": "1woman, solo, adult woman, mature female, (75 years old, elderly, old face:1.3), wrinkled face, crow's feet, sunken cheeks, deep lines beside the mouth, forehead lines, thin grey eyebrows, (plain tanned hardworking face, broad cheekbones, strong jaw, freckles:1.2), thin grey eyebrows, brown eyes, natural pale lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, steady tired expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1boy, male, bun, ponytail, braid, red lips, heavy eyeliner, smooth skin, green jewelry, eyelash extensions"
+  }
+ ]
+}

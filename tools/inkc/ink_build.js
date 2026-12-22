@@ -16,7 +16,7 @@ const KEYS = new Set(["id", "title", "trigger", "region", "location", "weight", 
 const TRIGGERS = new Set(["travel", "enter", "rest", "tavern", "seclusion", "month", "service", "realm", "mission", "person"]);
 const COND_NAMES = new Set(["realm", "layer", "ladder", "start", "location", "region", "stones", "age", "injured", "tide", "tide_rumour",
   "spring", "flag", "male", "sect", "rank", "open_air", "and", "or", "not", "true", "false",
-  "infamy", "karma", "impurity", "talent", "rare_talent", "attr", "raid", "raid_rumour", "raid_village", "root_tier", "shown_root", "opinion", "persona"]);
+  "infamy", "karma", "impurity", "talent", "rare_talent", "attr", "raid", "raid_rumour", "raid_village", "root_tier", "shown_root", "opinion", "persona", "look"]);
 
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".ink")).sort((a, b) => (a === "main.ink" ? -1 : b === "main.ink" ? 1 : a.localeCompare(b)));
 let src = "";

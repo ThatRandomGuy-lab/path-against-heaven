@@ -17,7 +17,7 @@ func young(p: Dictionary, age: float) -> String:
 	if p.beard != "":
 		return "beard"
 	var f := PersonLook.figure(p, age, 100.0, Looks.ROBES.none)
-	if f.rig == "f_adult" or f.body.keys().any(func(k): return not k in BodyShape.YOUTH_SLIDERS):
+	if f.rig.begins_with("f_adult") or f.body.keys().any(func(k): return not k in BodyShape.YOUTH_SLIDERS):
 		return "figure %s" % str(f)
 	for sect in [["", "none"], ["Qingxu Sect", "outer"]]:
 		var ls := Looks.layers(p, age, 100.0, sect[0], sect[1])
@@ -85,7 +85,7 @@ func _rules(w: String, faces: bool) -> void:
 		# an adult's data under a youth's age: what is drawn is still a youth
 		var adult := PersonLook.make(rng, g)
 		var f := PersonLook.figure(adult, age, 100.0, Looks.ROBES.none)
-		if f.rig == "f_adult" or f.body.keys().any(func(k): return k in ADULT_ONLY) or PersonLook.beard(adult, age) != "" or PersonLook.portrait(adult, age, 100.0).any(func(l): return "/face_" in l.tex and not "_youth" in l.tex):
+		if f.rig.begins_with("f_adult") or f.body.keys().any(func(k): return k in ADULT_ONLY) or PersonLook.beard(adult, age) != "" or PersonLook.portrait(adult, age, 100.0).any(func(l): return "/face_" in l.tex and not "_youth" in l.tex):
 			bad.append("drawn adult")
 		# and tidying it for a hero of that age takes the adult parts out of the data
 		var t := young(PersonLook.tidy(adult, g, age), age)
@@ -303,7 +303,7 @@ func _same_person(w: String, faces: bool) -> void:
 				var plain := Actor.new()
 				root.add_child(plain)
 				plain.setup(fight, hs.rig, 0.17, 0)
-				check(hs.rig == Looks.rig(g, years) and hs.hair == Color.html(made.look.hair.col) and str(hs.body) == str(PersonLook.figure(made.look, years, made.lifespan(), []).body) and not a.rig._shape.is_empty(), "%s %s, %.1f: the fighter has the figure, body and hair" % [w, g, years])
+				check(hs.rig == Looks.rig(g, years) + ("" if sect[0] != "" else "_village") and hs.hair == Color.html(made.look.hair.col) and str(hs.body) == str(PersonLook.figure(made.look, years, made.lifespan(), []).body) and hs.style == made.look.hair.id and not a.rig._shape.is_empty(), "%s %s, %.1f: the fighter has the figure, body and hair" % [w, g, years])
 				check(is_equal_approx(a.body_h, plain.body_h) and a.radius == plain.radius, "%s %s, %.1f: the body never changes where a fighter is hit" % [w, g, years])
 				a.free()
 				plain.free()
