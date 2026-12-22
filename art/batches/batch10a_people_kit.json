@@ -49,6 +49,82 @@
    "prompt": "1woman, solo, adult woman, mature female, 26 years old, beautiful calm mature face, defined cheekbones, soft black eyebrows, brown eyes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
    "mature": false,
    "neg_extra": ", tilted head, from side, hair, stubble on scalp, scalp shadow, earrings, hat, gradient background, green clothes, young, cute, round face, cleavage, wrinkles, scar, tattoo, flat colors, pale lips, empty eyes, male, 1boy"
+  },
+  {
+   "id": "KIT-m-tied-0",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101100,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 26 years old, handsome, sharp jaw, straight black eyebrows, brown eyes, slight smile, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, bangs, hair over face, sidelocks, loose hair, long hair down, earrings, hat, gradient background, green clothes, cute, round face, cleavage, wrinkles, scar, tattoo, bald, long neck, big forehead, beard, moustache"
+  },
+  {
+   "id": "KIT-m-tied-1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101101,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 26 years old, handsome, sharp jaw, straight black eyebrows, brown eyes, slight smile, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, bangs, hair over face, sidelocks, loose hair, long hair down, earrings, hat, gradient background, green clothes, cute, round face, cleavage, wrinkles, scar, tattoo, bald, long neck, big forehead, beard, moustache"
+  },
+  {
+   "id": "KIT-f-tied-0",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101110,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 26 years old, beautiful mature face, defined cheekbones, soft black eyebrows, brown eyes, long eyelashes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, bangs, hair over face, sidelocks, loose hair, long hair down, earrings, hat, gradient background, green clothes, cute, round face, cleavage, wrinkles, scar, tattoo, bald, long neck, big forehead, male, 1boy"
+  },
+  {
+   "id": "KIT-f-tied-1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101111,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 26 years old, beautiful mature face, defined cheekbones, soft black eyebrows, brown eyes, long eyelashes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, bangs, hair over face, sidelocks, loose hair, long hair down, earrings, hat, gradient background, green clothes, cute, round face, cleavage, wrinkles, scar, tattoo, bald, long neck, big forehead, male, 1boy"
+  },
+  {
+   "id": "KIT-m-tied-b0",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101120,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/kit_m_tied.png",
+   "strength": 0.5,
+   "prompt": "1man, solo, adult man, mature male, 28 years old, handsome masculine face, strong square jaw, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral calm expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, bangs, hair over face, loose hair, earrings, makeup, eyeshadow, lipstick, long eyelashes, 1girl, female, feminine, gradient background, green clothes, beard, moustache, stubble, wrinkles, scar, tattoo, forehead mark, bald, scarf"
+  },
+  {
+   "id": "KIT-m-tied-b1",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101121,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/kit_m_tied.png",
+   "strength": 0.6,
+   "prompt": "1man, solo, adult man, mature male, 28 years old, handsome masculine face, strong square jaw, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral calm expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, bangs, hair over face, loose hair, earrings, makeup, eyeshadow, lipstick, long eyelashes, 1girl, female, feminine, gradient background, green clothes, beard, moustache, stubble, wrinkles, scar, tattoo, forehead mark, bald, scarf"
+  },
+  {
+   "id": "KIT-m-tied-c",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 101130,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/kit_m_tied2.png",
+   "strength": 0.42,
+   "prompt": "1man, solo, adult man, mature male, 25 years old, smooth clear skin, handsome masculine face, strong square jaw, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, calm confident expression, faint smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, bangs, hair over face, loose hair, earrings, makeup, eyeshadow, lipstick, long eyelashes, 1girl, female, feminine, gradient background, green clothes, beard, moustache, stubble, wrinkles, scar, tattoo, forehead mark, bald, scarf, lines around mouth, eye bags, tired, frown, old, crossed scars"
   }
  ]
 }

@@ -100,5 +100,26 @@ func _initialize() -> void:
 	var q := PersonLook.make(rng, "male")
 	check(PersonLook.worn(40.0, 80.0) == 0.0 and PersonLook.worn(80.0, 80.0) == 1.0 and PersonLook.worn(200.0, 500.0) == 0.0, "age shows near the end of the lifespan, not by years")
 	check(PersonLook.hair_colour(q, 79.0, 80.0).is_equal_approx(PersonLook.GREY) and float(PersonLook.figure(q, 79.0, 80.0, Looks.ROBES.none).body.stoop) > 0.9, "an old mortal is grey and bent")
+	# --- buildings (L1.6)
+	var gone := []
+	for k in Building.PLANS:
+		var pl: Dictionary = Building.PLANS[k]
+		var need := []
+		if pl.has("single"):
+			need.append(["village", pl.single])
+		else:
+			for b in pl.bays: need.append([pl.walls, "bay_" + b])
+			for r2 in ["end_l", "end_r"]: need.append([pl.walls, r2])
+			for r2 in ["roof_l", "roof_m1", "roof_m2", "roof_m3", "roof_r"]: need.append([pl.roof, r2])
+			for e in pl.get("extras", []): need.append(["village", e[0]])
+		for n in need:
+			if Building.meta(n[0], n[1]).is_empty() or not ResourceLoader.exists("%s%s/%s.png" % [Building.DIR, n[0], n[1]]):
+				gone.append("%s: %s" % [k, str(n)])
+		var bld := Building.new()
+		bld.build(pl)
+		if bld.get_child_count() != need.size() - (0 if pl.has("single") else 5 - (pl.bays as Array).size()) + (8 if pl.get("floors", 1) == 2 else 0):
+			gone.append("%s: %d pieces" % [k, bld.get_child_count()])
+		bld.free()
+	check(gone.is_empty(), "%d buildings: every part exists and is placed (%s)" % [Building.PLANS.size(), str(gone)])
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(1 if fails > 0 else 0)

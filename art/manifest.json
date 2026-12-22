@@ -10798,5 +10798,285 @@
     "seed": null
    }
   ]
+ },
+ "KIT-m-base-0": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123554563-0s1t",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 26 years old, handsome calm face, strong jaw, straight black eyebrows, brown eyes, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-m-base-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-m-base-1": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123616400-cypt",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101001,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 26 years old, handsome calm face, strong jaw, straight black eyebrows, brown eyes, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-m-base-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-f-base-0": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123631766-rj2r",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 26 years old, beautiful calm mature face, defined cheekbones, soft black eyebrows, brown eyes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-f-base-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-f-base-1": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123646399-fw69",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101011,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 26 years old, beautiful calm mature face, defined cheekbones, soft black eyebrows, brown eyes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, head and shoulders portrait, centered, neutral expression, closed mouth, detailed eyes with bright iris and highlights, soft gradient shadows on the skin, warm natural skin with light blush, defined nose and lips, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines, (bald, shaved head, no hair:1.3), smooth scalp, ears visible, plain white hanfu robe with high closed grey collar",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-f-base-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-m-tied-0": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123725662-aexc",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 26 years old, handsome, sharp jaw, straight black eyebrows, brown eyes, slight smile, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-m-tied-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-m-tied-1": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123735473-oxyr",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101101,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 26 years old, handsome, sharp jaw, straight black eyebrows, brown eyes, slight smile, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-m-tied-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-f-tied-0": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123745530-cdy4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101110,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 26 years old, beautiful mature face, defined cheekbones, soft black eyebrows, brown eyes, long eyelashes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-f-tied-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-f-tied-1": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123806075-d1ue",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101111,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 26 years old, beautiful mature face, defined cheekbones, soft black eyebrows, brown eyes, long eyelashes, rose lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-f-tied-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-m-tied-b0": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123848369-3673",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101120,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 28 years old, handsome masculine face, strong square jaw, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral calm expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-m-tied-b0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-m-tied-b1": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222123933698-wobx",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101121,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 28 years old, handsome masculine face, strong square jaw, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, neutral calm expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-m-tied-b1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "KIT-m-tied-c": {
+  "batch": "batch10a_people_kit",
+  "workflow": "1744820-20261222124009175-5qe4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 101130,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, 25 years old, smooth clear skin, handsome masculine face, strong square jaw, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, calm confident expression, faint smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10a_people_kit/KIT-m-tied-c_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HOUSE-village-0": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124059733-gogw",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset, no humans, scenery, single building, exterior, straight front view, orthographic, symmetrical, flat elevation, ancient chinese village house, sweeping grey-blue ceramic tile roof with upturned eaves and stone ridge, white plaster walls, thick dark wooden posts, lattice paper windows glowing warm, double wooden door in the middle, stone foundation, crisp details, weathered wood grain, warm daylight from above, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/HOUSE-village-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HOUSE-village-1": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124109938-sgyp",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102001,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset, no humans, scenery, single building, exterior, straight front view, orthographic, symmetrical, flat elevation, ancient chinese village house, sweeping grey-blue ceramic tile roof with upturned eaves and stone ridge, white plaster walls, thick dark wooden posts, lattice paper windows glowing warm, double wooden door in the middle, stone foundation, crisp details, weathered wood grain, warm daylight from above, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/HOUSE-village-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HOUSE-thatch-0": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124120525-2uln",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset, no humans, scenery, single building, exterior, straight front view, orthographic, symmetrical, flat elevation, ancient chinese village house, thick golden straw thatched roof, clay walls, thick dark wooden posts, lattice paper windows glowing warm, double wooden door in the middle, stone foundation, crisp details, weathered wood grain, warm daylight from above, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/HOUSE-thatch-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HOUSE-thatch-1": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124134683-jt7k",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102011,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset, no humans, scenery, single building, exterior, straight front view, orthographic, symmetrical, flat elevation, ancient chinese village house, thick golden straw thatched roof, clay walls, thick dark wooden posts, lattice paper windows glowing warm, double wooden door in the middle, stone foundation, crisp details, weathered wood grain, warm daylight from above, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/HOUSE-thatch-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HOUSE2-village-0": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124237309-wdwa",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset, no humans, scenery, single building, exterior, straight front view, orthographic, symmetrical, flat elevation, ancient chinese village house, sweeping grey-blue ceramic tile roof with upturned eaves and stone ridge, white plaster walls, thick dark wooden posts, lattice paper windows glowing warm, tall double lattice door in the middle, stone foundation, crisp details, weathered wood grain, warm daylight from above, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines, rich painted shading, deep shadow under the eaves, weathered textures, stained plaster, visible wood grain, moss-free old stone, detailed background art, anime film background",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/HOUSE2-village-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HOUSE2-village-1": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124251954-oq02",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102101,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset, no humans, scenery, single building, exterior, straight front view, orthographic, symmetrical, flat elevation, ancient chinese village house, sweeping grey-blue ceramic tile roof with upturned eaves and stone ridge, white plaster walls, thick dark wooden posts, lattice paper windows glowing warm, tall double lattice door in the middle, stone foundation, crisp details, weathered wood grain, warm daylight from above, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines, rich painted shading, deep shadow under the eaves, weathered textures, stained plaster, visible wood grain, moss-free old stone, detailed background art, anime film background",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/HOUSE2-village-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HOUSE2-thatch-0": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124308005-3gkk",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102110,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset, no humans, scenery, single building, exterior, straight front view, orthographic, symmetrical, flat elevation, ancient chinese village house, (thick shaggy golden straw thatched roof, layered dry straw bundles:1.3), clay walls, thick dark wooden posts, lattice paper windows glowing warm, tall double lattice door in the middle, stone foundation, crisp details, weathered wood grain, warm daylight from above, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines, rich painted shading, deep shadow under the eaves, weathered textures, stained plaster, visible wood grain, moss-free old stone, detailed background art, anime film background",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/HOUSE2-thatch-0_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "HOUSE2-thatch-1": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124320209-xz6x",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102111,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset, no humans, scenery, single building, exterior, straight front view, orthographic, symmetrical, flat elevation, ancient chinese village house, (thick shaggy golden straw thatched roof, layered dry straw bundles:1.3), clay walls, thick dark wooden posts, lattice paper windows glowing warm, tall double lattice door in the middle, stone foundation, crisp details, weathered wood grain, warm daylight from above, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines, rich painted shading, deep shadow under the eaves, weathered textures, stained plaster, visible wood grain, moss-free old stone, detailed background art, anime film background",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/HOUSE2-thatch-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "PROPS-village-0": {
+  "batch": "batch10b_buildings",
+  "workflow": "1744820-20261222124329162-vbwx",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 102200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, game asset sheet, no humans, separate objects, straight front view, ancient chinese village props, wooden village gate with blue-grey tile roof and blank name board, wooden fence, red paper lantern with gold tassel, blank hanging wooden shop sign, stone well with thatched roof, wooden barrels, wooden bench, woven basket, wooden crate, visible wood grain, rich painted shading, (flat plain bright green background:1.3), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch10b_buildings/PROPS-village-0_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

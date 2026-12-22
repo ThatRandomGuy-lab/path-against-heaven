@@ -37,11 +37,12 @@
 | 1.1 Parts list and person description (`DESIGN/22`) | ✅ 94 parts listed, none painted for the kit yet |
 | 1.3 Body shapes and sliders | ✅ no Buzz spent |
 | 1.4 Make-a-person tool | 🟡 makes people and figure sheets; portrait sheet needs 1.2 |
-| 1.2 Painting test 1, people | ⏸ waiting for your OK on the cost |
-| 1.5 Painting test 2, buildings | ⏸ waiting for your OK on the cost |
-| 1.6–1.11 | ⬜ |
+| 1.2 Painting test 1, people | 🟡 two base heads ready, waiting for your look (`DESIGN/shots/kit/base_heads.jpg`). 44 of 140 Buzz spent: the first four bald heads failed (egg-shaped skulls) |
+| 1.5 Painting test 2, buildings | ✅ 32 parts from 9 paintings, 36 of 70 Buzz (`DESIGN/23`) |
+| 1.6 Five buildings from parts | 🟡 home, shop, tavern, clinic and gate stand (`DESIGN/shots/kit/buildings.jpg`), waiting for your look; not in the game yet |
+| 1.7–1.11 | ⬜ |
 
-**Checks:** 32 suites pass. The bullet speed test read 4.4, 7.6 and 8.7 ms in three runs (limit 8.0); this shared machine is noisy, and nothing in this step touches bullets.
+**Checks (2026-12-22):** all 33 suites pass; the bullet speed test read 6.5 ms (limit 8.0). An earlier run the same day read 8.7 ms on this noisy shared machine.
 
 ## M1b.3 status (Living Sects, `DESIGN/19`)
 | Part | Status |
@@ -58,7 +59,7 @@
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
-**Art budget:** about 3,940 of 20,000 Buzz spent.
+**Art budget:** about 4,020 of 20,000 Buzz spent (batches 10a and 10b: 80).
 
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
 **Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.
