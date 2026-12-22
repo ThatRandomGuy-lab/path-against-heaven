@@ -18,12 +18,15 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 ## Sects and ranks
 | Use | Chinese | Notes |
 |---|---|---|
-| Servant disciple | 杂役弟子 | The Qingxu start. Chores, no sect store. |
+| Servant disciple | 杂役弟子 | The Qingxu start ("Qingxu servant disciple"). Chores, no Treasure Pavilion. |
 | Outer disciple | 外门弟子 | |
 | Inner disciple | 内门弟子 | |
 | Core disciple, elder, sect master | 真传弟子, 长老, 宗主 | Later content. |
 | **Mission Hall** | 任务堂 | The sect's mission board (hunt, gather, deliver, escort). |
-| **Contribution points** | 贡献点 | Mission pay, spent at the sect store. |
+| **Contribution points** | 贡献点 | Mission pay, spent at the Contribution Exchange 贡献兑换. |
+| **Treasure Pavilion** | 藏宝阁 | The sect's shop paid in spirit stones (was "sect store"). |
+| Patriarch / Sect Master | 老祖 / 宗主 | Patriarch = a sect's ancestor-level head (Xuanji's Qin Wuya); Sect Master = the ruling head (Xuesha's Ku Rong). |
+| Outer Affairs Steward | 外事管事 | Runs the outer-disciple examination 外门考核. |
 | **Bounty Hall** | 悬赏堂 | Wanbao City's bounty board. |
 | Sect entrance examination | 收徒大典 | The Wanderer's way into a sect. |
 
@@ -41,6 +44,46 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
 | The Xuesha raids | 血煞宗劫掠 | The Blood Fiend Sect's captive-taking season in the Qinghe Kingdom (2.5). |
 | Flesh broker | 人贩 | The cage-keeper who sells captives at Puppet Village (2.5). |
+| Puppet Village Black Market | 黑市 | Puppet Village's illegal market (was "dark market"). |
+| Wanbao Pavilion | 万宝阁 | Wanbao City's great trading house. |
+| Wanbao Grand Market / Qinghe City Market / Cloudmist Market / Hunters' Camp Market | 坊市 | Market names, title case. |
+| Travelling Peddler | 货郎 | Visits your cave abode now and then. |
+| Liufang Continent / Liufang Gate | 流放大陆 / 流放门 | The continent; its sealed gate (DESIGN/03). |
+| Tiexue Plains / Piaodao Sea / Haigu Desert / Xuanfeng Peaks | 铁血原 / 飘岛海 / 骸骨漠 / 悬峰 | Unexplored regions (DESIGN/03). |
+
+## Fixed UI and system names (DESIGN/17, 2026-12-22)
+| Use | Instead of | Chinese | Notes |
+|---|---|---|---|
+| **Vitality** | HP | 气血 | The health bar and every "HP" in player text. "Vitality Pill", "Restore Vitality". Code id stays `hp`. |
+| **Life Force** | Vitality (the attribute) | 生机 | One of the 9 attributes. Code id stays. |
+| **Storage Ring** | bag, inventory | 储物戒 | Spare equipment. |
+| **Pouch** | quick items | 储物袋 | Combat items on keys 1–5. |
+| **Technique Set** | loadout | 功法组合 | "Set 1/2/3"; Tab swaps. |
+| **Auto-battle** | — | 自动战斗 | Kept: clearest name for a control. |
+| **Spoils** | loot | 战利品 | |
+| **Qi** (capital Q in player text) | qi | 气 / 灵气 | "spirit qi" for the energy of the world. |
+| **Cultivation base** | base, XP | 修为 | "base" only in tight UI. |
+| **Insight / battle insight** | experience | 感悟 / 战斗感悟 | |
+| **Spiritual root** | root (in labels) | 灵根 | Tiers: Heavenly single · Earth-grade dual · Human-grade triple · Pseudo root of four/five elements. |
+| **Formation** | array | 阵法 | Spirit-gathering formation 聚灵阵. |
+| **Artifact / flying treasure** | — | 法宝 / 飞行法宝 | |
+| **Equipment** | gear | 装备 | |
+| **Awakened ability** | skill | 觉醒神通 | Talent abilities on V/B/N. Technique (RMB/Q/E) · Divine Art 神通 (R) · Mystical Ability 秘术 (F) · Movement art 身法 (Space) · Ward (Shift). |
+| **Qilin** | Kirin | 麒麟 | |
+| **Truth-Seeing Eye** | Truth Eye | 破妄之眼 | |
+| **Ancient Emperor Physique** | — | 古帝体 | |
+| Talent stages | — | 沉睡 / 觉醒 / 大圆满 / 极致 | Dormant / Awakened / Great Perfection / Ultimate. |
+| Item grades | — | 凡品 / 灵品 / 地品 / 天品 / 九重 | Mortal / Spirit / Earth / Heaven / Jiuchong; "Mortal-grade weapon". |
+
+## Realms (format fixed in DESIGN/17)
+| Realm | Chinese | How it is written |
+|---|---|---|
+| Mortal | 凡人 | |
+| Qi Condensation | 炼气 | "Qi Condensation, 6th Layer" (layers 1–15) |
+| Foundation Establishment | 筑基 | "Foundation Establishment, Early Stage" (Early / Middle / Late / Peak Stage 初期 / 中期 / 后期 / 巅峰) |
+| Core Formation | 结丹 | same stage format |
+| Nascent Soul | 元婴 | same stage format |
+QC / FE / CF / NS only in tight HUD chips and tables, never in sentences. "Foundation" alone only for the foundation *grade* ("a Standard Foundation").
 
 ## Other common terms (use when they come up)
 | Term | Chinese | Meaning |
@@ -51,4 +94,16 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Heart demon | 心魔 | Already in use. |
 | Remnant soul | 残魂 | What lingers of a dead master. |
 | Young master / senior brother / senior sister | 少主 / 师兄 / 师姐 | NPC address. |
+| Junior brother / junior sister | 师弟 / 师妹 | NPC address. |
+| Fellow Daoist | 道友 | Polite address between cultivators of similar standing. |
+| Little friend | 小友 | An older cultivator to a younger one. |
+| Rogue cultivator | 散修 | A cultivator without a sect. |
+| Core disciple | 真传弟子 | (Replaces the old "Golden Disciple".) |
+| Spar | 切磋 | A friendly fight between cultivators. |
+| Righteous sect / demonic path | 正道宗门 / 魔道 | |
+| Dantian / meridians / qi deviation | 丹田 / 经脉 / 走火入魔 | Dantian in lower case. |
+| Jade slip / jade token / paper crane | 玉简 / 令牌 / 纸鹤 | Record, sect token, message talisman. |
+| Beast core / spirit herb / spirit beast / beast king | 妖丹 / 灵草 / 灵兽 / 兽王 | |
+| Heavenly tribulation / lightning tribulation | 天劫 / 雷劫 | |
+| Go | 围棋 | The board game (never "chess" for black and white stones). |
 | Face-slapping, courting death | 打脸 / 找死 | Tone of arrogant NPCs. Use sparingly. |
