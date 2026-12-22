@@ -231,7 +231,7 @@ func _build_identity(pv: VBoxContainer) -> void:
 	frame.add_theme_stylebox_override("panel", UiTheme._flat(Color(0.72, 0.76, 0.7), Color(0.75, 0.6, 0.3), 2, 3, 4.0))
 	row.add_child(frame)
 	var view := TextureRect.new()   # DESIGN/27: no face before you make one; the mountains you will climb
-	view.texture = load("res://art/places/mountain_ledge.jpg")
+	view.texture = load("res://art/events/ev_hermit_chess.jpg")
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	view.clip_contents = true

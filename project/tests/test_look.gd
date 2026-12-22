@@ -271,6 +271,7 @@ func _same_person(w: String, faces: bool) -> void:
 		var on_look_page := _tex(cr.look_page.portrait)
 		check(on_look_page.contains("youth"), "%s %s: the look page shows a youth" % [w, g])
 		check(cr.pages[0].find_children("*", "PersonPortrait", true, false).is_empty(), "%s %s: no face on the name page yet (DESIGN/27)" % [w, g])
+		check(cr.pages[0].find_children("*", "TextureRect", true, false).any(func(t): return t.texture != null and t.is_visible_in_tree()), "%s %s: a landscape stands there instead" % [w, g])
 		cr.free()
 		await process_frame
 		var l := Life.start_new(made, 4, "test_look")
