@@ -97,7 +97,9 @@ Finished parts are in `art/rigs_c/` and are **not in the game yet**: the playtes
 A single painting has no cloth under the front panel. Second painting per figure without panel and arms: guide from the source (`tools/portrait_parts/under_guide.py`), strength 0.42–0.5. **Lesson:** a hard edge in the guide becomes a garment edge (we got shorts), so blend it; the good adult result, warped, was the best guide for the others. Painted grip hands looked cartoonish and are not needed.
 
 ## Main cast (batch 9a, 84 of 100 Buzz) ✅
-14 portraits in `DESIGN/shots/cast/main_cast.jpg`; looks and names in `art/CHARACTER_SHEETS.md`. Not in the game yet.
+14 portraits in `DESIGN/shots/cast/main_cast.jpg`; looks and names in `art/CHARACTER_SHEETS.md`. In the game since M1b.3 F1, with 8 more (batch 9c, 64 of 70 Buzz): the hero ×4, Old Liu, Su Wan, Elder Shen Lan, Granny Mei.
+
+**Colours in code (F1):** `project/shaders/look.gdshader` turns the painted teal robe and blue hair into any colour. Nine sect robes (3 sects × 3 ranks), a wanderer's robe, and every human foe come from the same three figures. Paint all later robes in this teal and hair in this blue.
 
 ## Creation parts list (your choices of 2026-12-22)
 | Part, per gender | Count | Notes |
