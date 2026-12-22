@@ -13,6 +13,24 @@ Three figures in white and blue stand across the road where it narrows between t
 "The sects of Qinghe and Yunmu would like a word with you," he says. "They were not specific about the condition you arrive in."
 + [Fight them] # fight: hunters
     -> bounty_hunters_after
++ {talent("tyrant")} [§fate:they are more afraid of you than they look§Let the Tyrant Body's pressure roll off you (Tyrant Body)]
+    ~ temp cowed = intimidate("tyrant")
+    {cowed:
+        You let them feel what they were paid to bring back. The juniors lower their swords first. The eldest folds the notice carefully into his sleeve. "Not for this price," he says.
+        -> END
+    - else:
+        "A trick of the blood," the eldest snaps. "Take them!" # fight: hunters
+        -> bounty_hunters_after
+    }
++ {talent("fiend_eye")} [§fate:fear spreads, and so does your name§Turn the Fiend Eye on them (Fiend Eye)]
+    ~ temp feared = intimidate("fiend")
+    {feared:
+        The Fiend Eye opens on the eldest. He sees something in it, and the notice slips out of his fingers. They leave without a word, and the story they tell will add to your price.
+        -> END
+    - else:
+        "A trick of the blood," the eldest snaps. "Take them!" # fight: hunters
+        -> bounty_hunters_after
+    }
 + {stones >= 300} [Buy your way out (300 spirit stones)]
     ~ money(-300)
     ~ infamy(-15)
@@ -55,7 +73,10 @@ A man in a grey hood falls into step beside you as if he has always been there. 
 His jade knife is already in his hand.
 + [Fight him] # fight: bone_digger
     -> bone_digger_after
-+ [Run]
++ {talent("truth_eye") or attr("divine_sense") >= 24} [§fate:he is slower when he is seen§You saw him a valley away: slip off the road (Truth-Seeing Eye or Divine Sense 24)]
+    You were watching him long before he fell into step with you. When he reaches for you, you are already gone into the ditch-reeds, and he walks on smiling at nothing.
+    -> END
++ [§fate:half the time he is faster§Run]
     ~ temp fled = chance(0.5)
     {fled:
         You run until your lungs burn. When you look back, the road is empty, but you will be listening for his footsteps for a long time.

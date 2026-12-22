@@ -44,6 +44,11 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
 | The Xuesha raids | 血煞宗劫掠 | The Blood Fiend Sect's captive-taking season in the Qinghe Kingdom (2.5). |
 | Flesh broker | 人贩 | The cage-keeper who sells captives at Puppet Village (2.5). |
+| Root-reading crystal | 测灵石 | The Qingxu examination's first test (2.6). |
+| The Blood Pit | 血池 | The Xuesha entrance examination (2.6). |
+| Myriad Treasures Auction | 万宝拍卖会 | Wanbao Pavilion's yearly auction (2.8). |
+| Beast Garden | 灵兽园 | Xuanji Sect's spirit-beast pens (2.8). |
+| Blood tithe | 血祭 | Xuesha Sect's yearly offering to the ancestors (2.8). |
 | Puppet Village Black Market | 黑市 | Puppet Village's illegal market (was "dark market"). |
 | Wanbao Pavilion | 万宝阁 | Wanbao City's great trading house. |
 | Wanbao Grand Market / Qinghe City Market / Cloudmist Market / Hunters' Camp Market | 坊市 | Market names, title case. |

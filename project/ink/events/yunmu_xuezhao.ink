@@ -19,10 +19,23 @@ Elder Mo of the Xuanji Sect is waiting for you on the Cloud-Washing Terrace, han
         ~ give("layer_pill", 1)
         ~ insight(0.1)
         -> END
+    + + {attr("comprehension") >= 22} ["Neither. The difference is in the hand that holds it." (Comprehension 22)]
+        Elder Mo's smile goes still for a heartbeat. "Who taught you that?" No one did, and he can see it. He gives you a jade bottle and, after a moment, a second.
+        ~ give("layer_pill", 1)
+        ~ give("qi_gathering", 2)
+        ~ insight(0.15)
+        -> END
+    + + {attr("comprehension") < 22} [§lock:Comprehension 22§"Neither. The difference is in the hand."] -> END
     + + ["The sheathed sword is still being sharpened."]
         "A disciple's answer." His smile does not change. "Correct, and useless. Here." A single Qi Gathering Pill.
         ~ give("qi_gathering", 1)
         -> END
++ {talent("truth_eye")} [Look at what his smile is hiding (Truth-Seeing Eye)]
+    Behind the smile there is a ledger: your root, your age, a price, and a name you do not know written beside your own. Elder Mo sees you seeing it, and his smile does not move at all. "Another day, then," he says, and gives you a Qi Gathering Pill as if nothing had happened.
+    ~ give("qi_gathering", 1)
+    ~ setflag("mo_ledger")
+    ~ log("Saw through Elder Mo's smile: the Xuanji Sect is pricing you.")
+    -> END
 + [Cross hands with the attendant]
     His attendant steps forward, a young woman in water-blue robes. Her palms already shine with tide qi. # fight: elder_test
     {won:
@@ -45,9 +58,14 @@ Elder Mo of the Xuanji Sect is waiting for you on the Cloud-Washing Terrace, han
 # kind: fortune
 At the summit an old pine leans over a stone chessboard. A hermit in a patched grey robe sits on one side, playing against no one. The black and white stones are worn smooth as river pebbles.
 "A guest," he says without looking up. "Sit. If you win, the cave under this peak is yours. It has good qi and bad neighbours. If you lose, you sweep my terrace for a month."
-+ [Sit and play]
++ [§fate:a month of sweeping, or a cave§Sit and play]
     The game is long. The hermit plays like water, filling every space you leave open.
-    ~ temp win = chance(0.35 + ladder * 0.02)
+    ~ temp odds = 0.35
+    {attr("comprehension") >= 22:
+        ~ odds = 0.6
+        You read his shape early: he is patient, but he is old, and old players love their corners.
+    }
+    ~ temp win = chance(odds + ladder * 0.02)
     {win:
         In the final hour you find a living group where he thought there was none. He stares at the board, then laughs until he coughs.
         "Take it, take it. The key is under the third root." The cave below the peak breathes cool, dense qi.
@@ -59,6 +77,11 @@ At the summit an old pine leans over a stone chessboard. A hermit in a patched g
         ~ insight(0.12)
         ~ dao(0.03)
     }
+    -> END
++ {talent("truth_eye")} [Look at the hermit properly (Truth-Seeing Eye)]
+    The patched robe is a cloud; the old man is an old immortal, and he has been waiting a long time for someone to notice. He laughs and sweeps the stones off the board. "Sit, then, and I will teach instead of play." He talks until dark.
+    ~ insight(0.2)
+    ~ dao(0.03)
     -> END
 + [Decline politely]
     "Wise," he says. "Most who sit lose more than a month." He goes back to playing against no one.
@@ -75,7 +98,7 @@ At the summit an old pine leans over a stone chessboard. A hermit in a patched g
 # kind: dark
 In the square of Puppet Village a man in a red-lacquered mask sits behind a table of glass jars. Each jar holds something that moves a little.
 "A living cultivator!" He spreads his hands. "Rare as honesty in Xuezhao. I buy blood, friend. Fresh, from the wrist, sixty stones a bowl. Or perhaps you would like to buy? A puppet's eye sees through walls."
-+ [Sell him a bowl of your blood]
++ [§fate:your blood will walk again somewhere§Sell him a bowl of your blood]
     The knife is very clean. That is the only comforting thing about it. You leave with sixty stones and a wrist that aches like old shame.
     ~ money(60)
     ~ injure(20)
@@ -87,7 +110,17 @@ In the square of Puppet Village a man in a red-lacquered mask sits behind a tabl
     He wraps a glass eye in a paper talisman covered in red script. "Throw it at an enemy," he says. "It will hold them. It will hold them very tightly."
     -> END
 + {stones < 40} [§lock:You need 40 spirit stones§Buy a puppet's eye (a Binding Talisman, 40 stones)] -> END
-+ [Smash his jars]
++ {talent("ethereal")} [Listen to what is in the jars (Ethereal Soul Body)]
+    The things in the jars are souls, and they are whispering, all of them, the same word: the name of the man behind the mask. You say it aloud. The jars crack by themselves, one after another, and the man in the mask runs.
+    ~ dao(0.05)
+    ~ log("Spoke the puppet master's true name in Puppet Village. His jars broke and the souls went free.")
+    -> END
++ {talent("truth_eye") and not talent("ethereal")} [Read what is carved inside his mask (Truth-Seeing Eye)]
+    Under the lacquer the mask is carved bone, and the name of its maker is cut inside it. You say the name aloud. The jars crack by themselves, one after another, and the man in the mask runs.
+    ~ dao(0.05)
+    ~ log("Spoke the puppet master's true name in Puppet Village. His jars broke and the souls went free.")
+    -> END
++ [§fate:a child's voice, and then thanks§Smash his jars]
     The first jar breaks, and something inside it screams in a child's voice. The mask turns toward you. Two villagers with empty eyes rise from the crowd and draw knives. # fight: puppets
     {won:
         The puppets fall like dropped coats. The man in the mask is gone, and so is his table. The villagers blink, as if waking.

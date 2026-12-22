@@ -114,7 +114,8 @@ func _load_story() -> void:
 	story.bind_external_function("talent", self, "_x_talent", true)
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
-	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive"]:
+	story.bind_external_function("captives", self, "_x_captives", true)
+	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "exam_join", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 	var c := life.c
 	var vs = story.variables_state
@@ -125,7 +126,7 @@ func _load_story() -> void:
 			["toggle18", GameSettings.adult], ["name", c.name], ["male", c.gender == "male"],
 			["sect", c.sect], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
 			["spring", life.spring_flowing()], ["raid", World.raid_active(life)], ["dark", GameSettings.dark],
-			["xuesha", c.sect == "Xuesha Sect"]]:
+			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)]]:
 		vs.set_variable(kv[0], kv[1])
 
 func _open() -> void:
@@ -171,15 +172,24 @@ func _show_choices() -> void:
 	if chs.is_empty():
 		_end_button()
 		return
+	var seer := String(life.c.eye.get("id", "")) == "heaven_eye"
 	for ch in chs:
 		var t: String = ch.text
 		var idx: int = ch.index
+		var fate := ""
+		if t.begins_with("§fate:"):   # M1b.2c 2.7: a Heavenly Eye hint, "§fate:<hint>§<label>"
+			var fp := t.substr(6).split("§", true, 1)
+			fate = fp[0]
+			t = fp[1] if fp.size() > 1 else ""
 		if t.begins_with("§lock:"):
 			var parts := t.substr(6).split("§", true, 1)
 			var b := _choice_button("%s   (%s)" % [parts[1] if parts.size() > 1 else "", parts[0]], func(): pass)
 			b.disabled = true
 		else:
-			_choice_button(t, func(): _choose(idx, t))
+			var lbl := t
+			if seer and fate != "":
+				lbl += "\n      天眼 · " + fate
+			_choice_button(lbl, func(): _choose(idx, t))
 
 func _choice_button(t: String, cb: Callable) -> Button:
 	var b := Ui.button(t, cb)
@@ -395,6 +405,32 @@ func _x_raid_lead(won):
 	life.c.flags["captives"] = (life.c.flags.get("captives", []) as Array) + [cap]
 	life.c.add_log("Led a Xuesha raid on %s." % life.here().get("name", ""), true)
 	return MissionHall.raid_done(life)
+
+## M1b.2c 2.7: Tyrant Body / Fiend Eye intimidation in a human ambush. Body (Tyrant) or Divine Sense (Fiend)
+## 22+ makes them back off; otherwise a coin flip, and a failure makes them angrier (the fight is harder).
+func _x_intimidate(kind):
+	return life.intimidate(String(kind))
+
+## M1b.2c 2.8: contribution points from an event; your captives (count); hand one over to the sect.
+func _x_cp(n):
+	MissionHall.add_cp(life, int(n))
+	return life.c.contribution
+
+func _x_captives():
+	return (life.c.flags.get("captives", []) as Array).size()
+
+func _x_give_captive():
+	var cap: Array = life.c.flags.get("captives", [])
+	if cap.is_empty():
+		return false
+	cap.pop_back()
+	life.c.flags["captives"] = cap
+	Demonic.karma(life, -6.0)
+	return true
+
+## M1b.2c 2.6: you passed a sect's entrance examination here.
+func _x_exam_join():
+	return SectExam.join(life)
 
 ## Buy a caged captive at Puppet Village (dark path only).
 func _x_buy_captive():

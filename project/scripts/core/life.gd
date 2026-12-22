@@ -267,6 +267,7 @@ func _world_month() -> void:
 	world.peddler = pd
 	world["quiet"] = int(world.get("quiet", 0)) + 1   # months without an event (the director's drought fix)
 	World.month(self)
+	SectExam.month(self)   # M1b.2c 2.6
 	_doom_month()
 	_talent_month()
 	Demonic.month(self)
@@ -314,6 +315,54 @@ func emperor_surrender(enc: String) -> Array:
 	c.spirit_stones += stones
 	c.add_log("Under the pressure of your Emperor Physique, the ambushers knelt and gave up their pouch (%d stones)." % stones)
 	return ["Your bloodline's pressure falls on them like a mountain. They kneel before a single blow is struck and empty their pouches: +%d spirit stones." % stones]
+
+## M1b.2c 2.7: Tyrant Body ("tyrant", Body 22) or Fiend Eye ("fiend", Divine Sense 22) intimidation.
+## Below the attribute it is a coin flip; a failure makes the next event fight 25% harder.
+const INTIMIDATE_AT := 22.0
+const ANGRY_SCALE := 1.25
+
+func intimidate(kind: String) -> bool:
+	var tyrant := kind == "tyrant"
+	if tyrant and String(c.physique.get("id", "")) != "tyrant":
+		return false
+	if not tyrant and String(c.eye.get("id", "")) != "fiend_eye":
+		return false
+	var v := c.attr("body" if tyrant else "divine_sense")
+	var ok := v >= INTIMIDATE_AT or rng.randf() < 0.5
+	if ok:
+		if not tyrant:
+			Demonic.add_infamy(self, 1.0)
+		c.add_log("Faced down an ambush with your %s." % ("Tyrant Body" if tyrant else "Fiend Eye"))
+	else:
+		world["angry_foes"] = ANGRY_SCALE
+	return ok
+
+## M1b.2c 2.7: True Dragon Bone: a beast king may yield before you (35%, 50% awakened; once a year per king).
+const DRAGON_YIELD := [0.35, 0.5]
+const YIELD_COOLDOWN := 360.0
+
+func dragon_yields(ground: String) -> bool:
+	if String(c.bone.get("id", "")) != "dragon_bone" or not king_alive(ground):
+		return false
+	if c.day - float(c.flags.get("king_yield_" + ground, -1e9)) < YIELD_COOLDOWN:
+		return false
+	return rng.randf() < float(DRAGON_YIELD[1 if int(c.bone.get("stage", 0)) >= 1 else 0])
+
+## Take the yielding king's core and leave: half its stones, a core, half its materials; it lives on.
+func dragon_accept(ground: String) -> String:
+	var kid := String(CombatWorld.GROUNDS[ground].king)
+	var dr: Dictionary = CombatWorld.BEAST_DROPS.get(kid, {})
+	c.flags["king_yield_" + ground] = c.day
+	var stones := int(dr.get("stones", 0)) / 2 + 20
+	c.spirit_stones += stones
+	var mat: Array = dr.get("mat", [])
+	var n := 0
+	if not mat.is_empty():
+		n = maxi(1, int(mat[2]) / 2)
+		c.materials[String(mat[0])] = int(c.materials.get(String(mat[0]), 0)) + n
+	var kn := String(CombatWorld.ENEMIES[kid].name)
+	c.add_log("The %s yielded before your True Dragon Bone and gave up its core." % kn, true)
+	return "The %s lowers its great head until its jaw touches the earth, and coughs up its core at your feet. +%d spirit stones%s. It slinks back into its lair; it will remember you." % [kn, stones, (", %s ×%d" % [mat[0], n]) if n > 0 else ""]
 
 ## Spirit-Seeing Eye: collect the month's hidden spot if you stand on it.
 func collect_hidden_spot() -> String:
@@ -963,6 +1012,11 @@ func fight_opts(id: String) -> Dictionary:
 		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0)))
 		if enc_id == "hunters":   # M1b.2b: the bigger the bounty, the better the hunters
 			o["enemy_scale"] = float(o.enemy_scale) * (1.0 + c.infamy / 150.0)
+		if world.has("angry_foes"):   # M1b.2c 2.7: a failed intimidation
+			o["enemy_scale"] = float(o.enemy_scale) * float(world.angry_foes)
+			world.erase("angry_foes")
+		if enc_id == "exam_blood_pit":   # M1b.2c 2.6: no healing pills in the Blood Pit (you get them back after)
+			o.combat_items["pill_vitality"] = 0
 		if enc_id == "bounty_hu" and not (BountyHall.data(self).hu_talent as Dictionary).is_empty():
 			var ht: Dictionary = BountyHall.data(self).hu_talent
 			o["npc_carry"] = {"type": "digger", "kind": ht.kind, "talent": ht.talent}
@@ -1107,7 +1161,10 @@ func apply_fight(r: Dictionary) -> Array:
 	var stones := int(round((int(r.get("spirit_stones", 0)) + 20 * cores) * (1.0 + c.tmod("loot") + clampf(0.01 * Attributes.d(c.fortune), -0.15, 0.4))))
 	c.spirit_stones += stones
 	c.manuals = r.get("manuals", c.manuals)
+	var held := int(c.combat_items.get("pill_vitality", 0))
 	c.combat_items = r.get("combat_items", c.combat_items)
+	if String(r.get("fight", "")) == "event:exam_blood_pit":
+		c.combat_items["pill_vitality"] = held
 	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
 	if stones > 0:
 		lines.append("Spirit stones +%d (beast cores sold)" % stones)

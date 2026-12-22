@@ -80,11 +80,41 @@ A net drops out of a pine tree, and you cut through it a breath before it closes
     Their formation has a gap where the youngest raider stands, and he is watching the cage, not you. You are past them before the net falls.
     -> END
 + {attr("divine_sense") < 22} [§lock:Divine Sense 22§Slip past them] -> END
++ {talent("tyrant")} [Let the Tyrant Body's pressure roll off you (Tyrant Body)]
+    ~ temp cowed = intimidate("tyrant")
+    {cowed:
+        The slaver drops his net. "Not this one," he says to the others, very quietly. While they back away you break the cage lock and the captives run.
+        ~ dao(0.02)
+        -> END
+    - else:
+        "A big one!" the slaver laughs, and swings the net. # fight: raid_road
+        -> raid_road_after
+    }
++ {talent("fiend_eye")} [Turn the Fiend Eye on them (Fiend Eye)]
+    ~ temp feared = intimidate("fiend")
+    {feared:
+        Three red robes look into your eye and see something even the Xuesha elders fear. They run, and leave the cart.
+        -> END
+    - else:
+        "Demonic trickery," the slaver spits. "The elders will pay double." # fight: raid_road
+        -> raid_road_after
+    }
 + {stones >= 30} [Throw them 30 spirit stones and keep walking]
     ~ money(-30)
     The leader catches the pouch and laughs. "Cultivators are always so reasonable." The cage creaks on toward the marsh.
     ~ dao(-0.02)
     -> END
+
+=== raid_road_after ===
+{won:
+    You break the cage lock with your heel and the captives scatter into the fields.
+    ~ money(15)
+- else:
+    You come to on the road with a net-burn across your face, and the cart is gone.
+    ~ injure(12)
+    ~ money(-20)
+}
+-> END
 
 === raid_captives ===
 # id: raid_captives

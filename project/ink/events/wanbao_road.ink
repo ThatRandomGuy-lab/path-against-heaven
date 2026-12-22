@@ -10,7 +10,7 @@
 # cg: ev_pickpocket
 # kind: place
 Wanbao's Ten-Thousand-Lantern Street is so crowded that the lanterns seem to be holding the people up. Somewhere between a stall of singing crickets and a stall of flying swords, a feather-light touch brushes your sleeve.
-~ temp caught = chance(0.4 + ladder * 0.04)
+~ temp caught = talent("truth_eye") or attr("divine_sense") >= 24 or chance(0.4 + ladder * 0.04)
 {caught:
     Your hand closes on a thin wrist. The thief is a boy of about twenty with a scholar's face and a beggar's clothes, and he is already smiling.
     "Ah. You're one of the awake ones." He doesn't struggle. "I could take you to someone who sells talismans for half what the Pavilion charges. Or you could hand me to the watch, who will give you ten stones and me a beating."
@@ -54,6 +54,17 @@ A drunk caravan guard is insisting that a ruined shrine north of Qinghe City glo
     -> END
 + [Ask about the beasts]
     {tide: "The tide's on us," a hunter says. "Willow Ferry's begging for swords." | "Quiet for now," a hunter says. "That's what worries me."}
+    -> END
++ {attr("charm") >= 20} [Buy the woman in Xuesha red a drink (Charm 20)]
+    Two cups in, she leans close. "The elders are counting heads in the Qinghe villages," she says. "When the counting's done, the ropes come out. Don't be in a village when it's done."
+    ~ rumour("A Xuesha disciple in her cups says the sect is counting heads in the Qinghe villages before the next raids.")
+    -> END
++ {attr("charm") < 20} [§lock:Charm 20§Buy the woman in Xuesha red a drink] -> END
++ {talent("truth_eye")} [Look at the map-seller's map (Truth-Seeing Eye)]
+    Everyone else sees a forgery. You see the faint second ink beneath the first: a real map, of a real shrine, with a note about its riddle door. The seller sees your face and halves his price.
+    ~ money(-10)
+    ~ rumour("The old shrine north of Qinghe City is a secret realm; its riddle door answers to learning, or to strength.")
+    ~ insight(0.05)
     -> END
 + [Drink alone]
     The wine is sour, and the company better than you expected. Nothing happens, and that, too, is a kind of luck.
@@ -121,7 +132,7 @@ Where the road narrows between two boulders, a man is sitting on a rock eating a
     He bows like a gentleman and steps aside. "May your road be smooth, and your pockets fuller next time."
     -> END
 + {stones < 20} [§lock:You do not have 20 spirit stones§Pay the twenty stones] -> END
-+ [Talk him out of it]
++ [§fate:words can fill a belly, sometimes§Talk him out of it]
     ~ temp talked = chance(0.3 + ladder * 0.03)
     {talked:
         You talk about his old sect, and his old master, and the meals they used to serve on the first of the month. By the end he is staring at the peach stone in his hand.
@@ -139,6 +150,29 @@ Where the road narrows between two boulders, a man is sitting on a rock eating a
         -> END
     - else:
         He is faster than he looks. # fight: rogue_toll
+        -> ambush_toll_after
+    }
++ {talent("truth_eye")} [See what he is really guarding (Truth-Seeing Eye)]
+    His sword is cracked through under the wrapping, and his belly is empty under the brave robe. You sit down on the next rock and share your rations with him. He eats like a wolf and then cannot look at you.
+    "Go on," he says. "And thank you."
+    ~ dao(0.04)
+    -> END
++ {talent("tyrant")} [§fate:they are more afraid of you than they look§Let the Tyrant Body's pressure roll off you (Tyrant Body)]
+    ~ temp cowed = intimidate("tyrant")
+    {cowed:
+        You let him feel the blood in you. The peach falls out of his hand. He is on the far side of the boulders before it stops rolling.
+        -> END
+    - else:
+        He goes pale, then red, and draws his sword with both hands. # fight: rogue_toll
+        -> ambush_toll_after
+    }
++ {talent("fiend_eye")} [§fate:fear spreads, and so does your name§Turn the Fiend Eye on them (Fiend Eye)]
+    ~ temp feared = intimidate("fiend")
+    {feared:
+        Your eye opens on him, red and bottomless. He goes white, bows to the ground, and leaves his peach as tribute.
+        -> END
+    - else:
+        He goes pale, then red, and draws his sword with both hands. # fight: rogue_toll
         -> ambush_toll_after
     }
 + [Draw your sword]
@@ -181,7 +215,28 @@ The pass is too quiet. Then a rope-net of qi snaps up out of the dust, and three
         The net holds just long enough. # fight: bandits
         -> ambush_bandits_after
     }
-+ [Fight all three]
++ {talent("truth_eye")} [See the flaw in the water-woman's net (Truth-Seeing Eye)]
+    The net's threads all run back to her left hand, and her left hand is shaking. You step through the one gap in it and are down the slope before she understands what you saw.
+    -> END
++ {talent("tyrant")} [§fate:they are more afraid of you than they look§Let the Tyrant Body's pressure roll off you (Tyrant Body)]
+    ~ temp cowed = intimidate("tyrant")
+    {cowed:
+        The pressure rolls off you like heat off a forge. The biggest one lowers his sword first. "Wrong traveller," he says, and they melt back behind the rocks.
+        -> END
+    - else:
+        "A trick!" the biggest one roars, and all three come at you at once. # fight: bandits
+        -> ambush_bandits_after
+    }
++ {talent("fiend_eye")} [§fate:fear spreads, and so does your name§Turn the Fiend Eye on them (Fiend Eye)]
+    ~ temp feared = intimidate("fiend")
+    {feared:
+        You look at the water-woman with the Fiend Eye, and the water in her hands falls at last. All three of them run.
+        -> END
+    - else:
+        "A trick!" the biggest one roars, and all three come at you at once. # fight: bandits
+        -> ambush_bandits_after
+    }
++ [§fate:three of them, and their packs are full§Fight all three]
     You draw. The water-woman smiles. # fight: bandits
     -> ambush_bandits_after
 
@@ -251,7 +306,11 @@ A spirit beast has smelled the qi you are gathering, and it is hungry for it.
         ~ injure(20)
     }
     -> END
-+ [Stay perfectly still]
++ {talent("dragon_bone")} [Let it smell the dragon in your bones (True Dragon Bone)]
+    The beast's breath stops. When you open your eyes it is crouched low with its ears flat, and then it is gone, and in the grass where it lay is a beast core, left like an apology.
+    ~ money(20)
+    -> END
++ [§fate:a coin's chance in the dark§Stay perfectly still]
     ~ temp left = chance(0.5)
     {left:
         It circles you twice, sniffing, then pads away into the dark. Your heart is racing too hard to cultivate for the rest of the night.
@@ -283,6 +342,12 @@ Deep in seclusion, your senses are wide and thin as mist. Something moves throug
         ~ injure(7)
     }
     -> END
++ {attr("divine_sense") >= 22} [Bind his hand with your senses without opening your eyes (Divine Sense 22)]
+    Your senses close on his wrist like a fist. He gasps, drops your pouch and his own, and flees into the dark. You never open your eyes.
+    ~ money(15)
+    ~ insight(0.03)
+    -> END
++ {attr("divine_sense") < 22} [§lock:Divine Sense 22§Bind his hand with your senses] -> END
 + [Let him take it; do not break your cultivation]
     You let the pouch go. The qi in your meridians never wavers, and when you finally open your eyes at dawn, you are lighter in purse and in spirit.
     ~ money(-15)

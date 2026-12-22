@@ -712,6 +712,13 @@ const ENCOUNTERS := {
 		"names": {"digger": "Bronze Guardian Puppet"}},
 	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultists", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
+	# M1b.2c 2.8: sect-life and city events
+	"senior_bully": {"name": "A senior brother's pride", "enemies": [["rogue", 1]], "names": {"rogue": "Senior Brother Zhao"}},
+	"garden_beast": {"name": "The Beast Garden's runaway", "enemies": [["ape", 1]], "names": {"ape": "Escaped Garden Ape"}},
+	"grave_shade": {"name": "The shade at the grave", "enemies": [["caster", 1]], "names": {"caster": "Restless Shade of Old Gu"}},
+	# M1b.2c 2.6: sect entrance examinations
+	"exam_spar": {"name": "Entrance examination · sparring", "enemies": [["rogue", 1]], "names": {"rogue": "Qingxu Outer Disciple"}},
+	"exam_blood_pit": {"name": "Entrance examination · the Blood Pit", "ground": "baishou", "enemies": [["wolf", 3], ["boar", 1]]},
 	# M1b.2c 2.5: the Xuesha raids
 	"raid_raiders": {"name": "Xuesha raiders", "enemies": [["rogue", 2], ["caster", 1]], "names": {"rogue": "Xuesha Raider", "caster": "Blood-Robed Adept"}},
 	"raid_road": {"name": "Ambush · Xuesha slavers on the road", "enemies": [["rogue", 2], ["hunter", 1]], "names": {"rogue": "Xuesha Raider", "hunter": "Slaver with a Net"}},
