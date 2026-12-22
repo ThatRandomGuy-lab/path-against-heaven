@@ -40,6 +40,9 @@ EXTERNAL raid_lead(won)
 EXTERNAL buy_captive()
 EXTERNAL exam_join()
 EXTERNAL intimidate(kind)
+EXTERNAL cp(n)
+EXTERNAL captives()
+EXTERNAL give_captive()
 
 VAR realm = 1
 VAR layer = 1

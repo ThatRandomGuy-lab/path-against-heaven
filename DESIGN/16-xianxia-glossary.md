@@ -43,6 +43,9 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Flesh broker | 人贩 | The cage-keeper who sells captives at Puppet Village (2.5). |
 | Root-reading crystal | 测灵石 | The Qingxu examination's first test (2.6). |
 | The Blood Pit | 血池 | The Xuesha entrance examination (2.6). |
+| Myriad Treasures Auction | 万宝拍卖会 | Wanbao Pavilion's yearly auction (2.8). |
+| Beast Garden | 灵兽园 | Xuanji Sect's spirit-beast pens (2.8). |
+| Blood tithe | 血祭 | Xuesha Sect's yearly offering to the ancestors (2.8). |
 
 ## Other common terms (use when they come up)
 | Term | Chinese | Meaning |

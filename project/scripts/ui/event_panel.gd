@@ -114,7 +114,8 @@ func _load_story() -> void:
 	story.bind_external_function("talent", self, "_x_talent", true)
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
-	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "exam_join", "intimidate"]:
+	story.bind_external_function("captives", self, "_x_captives", true)
+	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "exam_join", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 	var c := life.c
 	var vs = story.variables_state
@@ -409,6 +410,23 @@ func _x_raid_lead(won):
 ## 22+ makes them back off; otherwise a coin flip, and a failure makes them angrier (the fight is harder).
 func _x_intimidate(kind):
 	return life.intimidate(String(kind))
+
+## M1b.2c 2.8: contribution points from an event; your captives (count); hand one over to the sect.
+func _x_cp(n):
+	MissionHall.add_cp(life, int(n))
+	return life.c.contribution
+
+func _x_captives():
+	return (life.c.flags.get("captives", []) as Array).size()
+
+func _x_give_captive():
+	var cap: Array = life.c.flags.get("captives", [])
+	if cap.is_empty():
+		return false
+	cap.pop_back()
+	life.c.flags["captives"] = cap
+	Demonic.karma(life, -6.0)
+	return true
 
 ## M1b.2c 2.6: you passed a sect's entrance examination here.
 func _x_exam_join():
