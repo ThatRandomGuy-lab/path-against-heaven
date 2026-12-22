@@ -10,6 +10,7 @@ var c: Cultivator
 var portrait: PersonPortrait
 var figure: PersonFigure
 var rows: VBoxContainer
+var text: Label
 var done: Button
 var keep: Button
 var _before := {}
@@ -46,10 +47,10 @@ func _ready() -> void:
 	v.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(v)
 	v.add_child(Ui.label("You come of age", 38))
-	var t := Ui.label("You are an adult now, and you have finished growing. Set the last of your build here if you like. From now on the years change your face slowly. This page opens only once.", 21)
-	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	t.custom_minimum_size = Vector2(760, 0)
-	v.add_child(t)
+	text = Ui.label("", 21)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.custom_minimum_size = Vector2(760, 0)
+	v.add_child(text)
 	rows = VBoxContainer.new()
 	rows.add_theme_constant_override("separation", 10)
 	v.add_child(rows)
@@ -85,6 +86,8 @@ func open(l: Life) -> void:
 		row.name = s
 		rows.add_child(row)
 	done.disabled = true
+	var late := c.age_years() >= 20.0   # away or in seclusion on the birthday
+	text.text = ("You grew up while you were away." if late else "You are an adult now, and you have finished growing.") + " Set the last of your build here if you like. " + ("The years" if late else "From now on the years") + " change your face slowly. This page opens only once."
 	portrait.show_hero(c)
 	figure.show_hero(c)
 	visible = true
