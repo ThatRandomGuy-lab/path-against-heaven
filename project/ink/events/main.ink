@@ -5,6 +5,9 @@
 // A line tagged `# fight: <encounter>` starts a real fight; afterwards `won` says how it went.
 // M1b.2c: stat-gated options read attr("body") (current value, 25 = strong at birth) and talent("truth_eye").
 //   {attr("body") >= 30: * [Force the door] | * [§lock:Body 30§Force the door]}
+// Your look (DESIGN/25): ~ look_set("hair_colour", "ffffff") and {look("hair_colour") == "ffffff": ...}. Parts: hair, face,
+//   beard, mark, jewel (ids) · hair_colour, eye_colour, cloth_colour (hex) · skin (0..1) · body sliders (-1..1).
+//   look_set returns false when refused: unknown, unpainted, or a slider closed at your age.
 
 EXTERNAL money(n)
 EXTERNAL give(item, n)
@@ -57,6 +60,8 @@ EXTERNAL trait(name, n)
 EXTERNAL persona(name)
 EXTERNAL opinion(who)
 EXTERNAL remember(who, text)
+EXTERNAL look_set(part, value)
+EXTERNAL look(part)
 
 VAR realm = 1
 VAR layer = 1

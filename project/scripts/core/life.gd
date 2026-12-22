@@ -95,6 +95,11 @@ static func list_lives() -> Array:
 				"age": (float(cv.get("day", 0.0)) - float(cv.get("birth_day", 0.0))) / Cultivation.DAYS_PER_YEAR})
 	return out
 
+## DESIGN/25: the page that opens the last body sliders waits for a quiet moment in a cave or room of your own after
+## your 18th birthday, and comes once.
+func coming_of_age() -> bool:
+	return c.alive and Looks.adult(c.age_years()) and not c.flags.get("came_of_age", false) and String(cave_here().get("kind", "")) == "own"
+
 # ---------------------------------------------------------------- calendar
 static func date_text(day: float) -> String:
 	var y := int(floor(day / Cultivation.DAYS_PER_YEAR)) + 1

@@ -5,8 +5,8 @@ extends RefCounted
 ## All shapes of one person share the same row-by-row widths, so neighbouring pieces always meet.
 
 const ADULT_AGE := Looks.ADULT_AGE
-## Sliders everyone has, and those that open at 18. The youth list is plain on purpose: height, shoulders, weight.
-const YOUTH_SLIDERS := ["height", "shoulders", "weight"]
+## Sliders everyone has, and those that open at 18 (DESIGN/25). The youth list is plain on purpose.
+const YOUTH_SLIDERS := ["height", "shoulders", "weight", "muscle"]
 const ADULT_SLIDERS := ["height", "shoulders", "weight", "muscle", "waist", "hips"]
 const WOMAN_SLIDERS := ["bust"]   # adult women only
 const NAMES := {"height": "Height", "shoulders": "Shoulders", "weight": "Weight", "muscle": "Muscle", "waist": "Waist",

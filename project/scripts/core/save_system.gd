@@ -3,7 +3,7 @@ extends RefCounted
 ## M0.9: versioned JSON saves in user://saves/, with migrations.
 ## Layout: { version, meta, world, characters[] }; world + character list supports legacy continuation.
 
-const VERSION := 6
+const VERSION := 7
 const DIR := "user://saves/"
 
 ## Each migration takes a save dict at version N and returns it at N+1.
@@ -47,6 +47,14 @@ static var MIGRATIONS := {
 		d["life"] = life
 		d["version"] = 6
 		return d,
+	6: func(d: Dictionary) -> Dictionary:
+		# v7 (L2): your own look. You chose "start fresh": the life is kept on disk, marked as from an older version.
+		var life: Dictionary = d.get("life", {})
+		if not life.is_empty() and not life.has("incompatible"):
+			life["incompatible"] = "L2"
+		d["life"] = life
+		d["version"] = 7
+		return d,
 }
 
 static func _encode(v):
@@ -87,6 +95,13 @@ static func save(slot: String, data: Dictionary) -> Error:
 	f.close()
 	# Atomic-ish replace so a crash mid-write never corrupts the slot.
 	return DirAccess.rename_absolute(tmp, DIR + slot + ".json")
+
+## A life from an older version makes room for a new one: its file is renamed, never deleted.
+static func set_aside(slot: String) -> void:
+	var n := 1
+	while FileAccess.file_exists(DIR + "%s_old%d.json" % [slot, n]):
+		n += 1
+	DirAccess.rename_absolute(DIR + slot + ".json", DIR + "%s_old%d.json" % [slot, n])
 
 static func load_slot(slot: String) -> Dictionary:
 	var path := DIR + slot + ".json"

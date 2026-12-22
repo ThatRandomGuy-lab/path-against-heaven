@@ -60,6 +60,7 @@ var manuals: Array = []          # collected arts (combat manuals)
 var heaven_attention := 0.0
 var alive := true
 var cause_of_death := ""
+var look := {}                   # L2: your own look (PersonLook, DESIGN/25); read it with person(), change it with set_look()
 var flags := {}
 var log: Array = []              # [day, text]
 var chronicle: Array = []        # M1b.1: milestones only [day, text]
@@ -84,6 +85,18 @@ func address_given() -> String:
 
 func age_years() -> float:
 	return (day - birth_day) / Cultivation.DAYS_PER_YEAR
+
+## Your look. Lives without one (tests, damaged data) get a random one, always the same.
+func person() -> Dictionary:
+	if look.is_empty() or look.get("gender") != gender:
+		var r := RandomNumberGenerator.new()   # its own dice: a look never changes what a life rolls
+		r.seed = hash("look|%s|%s" % [name, gender])
+		look = PersonLook.make_hero(r, gender, age_years())
+	return look
+
+## Changes one part of your look (events, the coming-of-age page). False = refused, see PersonLook.put().
+func set_look(part: String, value: Variant) -> bool:
+	return PersonLook.put(person(), age_years(), part, value)
 
 func lifespan() -> float:
 	var ls := Cultivation.lifespan(realm)
@@ -177,14 +190,14 @@ func to_dict() -> Dictionary:
 	for k in ["name", "surname", "given", "gender", "start", "sect", "rank", "shown_root", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
 			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
-			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "flags", "log", "chronicle", "stats"]:
+			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "look", "flags", "log", "chronicle", "stats"]:
 		d[k] = get(k)
 	return d
 
 static func from_dict(d: Dictionary) -> Cultivator:
 	var c := Cultivator.new()
 	for k in d:
-		if k in c and not k in ["dao_heart", "fortune"]:   # now derived from attributes
+		if k in c and not k in ["dao_heart", "fortune", "look"]:   # derived from attributes; the look is checked below
 			c.set(k, d[k])
 	if not d.has("surname"):   # saves from before surname and given name were kept apart
 		c.set_name_from(c.name)
@@ -205,6 +218,8 @@ static func from_dict(d: Dictionary) -> Cultivator:
 	c.spirit_stones = int(c.spirit_stones)
 	c.seed_base = float(c.seed_base)
 	c.seed_mult = float(c.seed_mult)
+	c.look = PersonLook.tidy(d.get("look"), c.gender, c.age_years())
+	c.person()
 	return c
 
 ## "Wanderer", or the sect and your rank in it.
@@ -213,7 +228,7 @@ func standing() -> String:
 
 ## A new life. p_start is one of Cultivation.HOMES (the creation screen); an old start id (STARTS) builds the
 ## life an old save holds, for tests.
-## talents: optional {"physique", "bone", "eye", "attrs"} from the creation screen; anything missing is rolled.
+## talents: optional {"physique", "bone", "eye", "attrs", "look"} from the creation screen; anything missing is rolled.
 static func create(p_name: String, p_gender: String, p_start: String, p_root: Dictionary, p_mode: String,
 		p_difficulty: String, p_death_mode: String, rng: RandomNumberGenerator, talents := {}) -> Cultivator:
 	var c := Cultivator.new()
@@ -243,6 +258,8 @@ static func create(p_name: String, p_gender: String, p_start: String, p_root: Di
 	var start_age := rng.randf_range(15.0, 16.9)
 	c.day = 0.0
 	c.birth_day = -start_age * Cultivation.DAYS_PER_YEAR
+	c.look = PersonLook.tidy(talents.get("look"), p_gender, start_age)
+	c.person()
 	c.spirit_stones = int(sd.stones)
 	c.items = {"qi_gathering": 2}
 	c.combat_items = {"pill_vitality": 3, "pill_qi": 2, "tal_edge": 1}

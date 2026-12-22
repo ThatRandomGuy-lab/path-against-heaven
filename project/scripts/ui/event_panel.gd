@@ -12,6 +12,7 @@ var done_cb: Callable
 var return_scene := "res://scenes/residence.tscn"
 var dim: ColorRect
 var img: TextureRect
+var you: PersonPortrait     # DESIGN/25: your own portrait in the corner of the illustration
 var title_l: Label
 var prose: RichTextLabel
 var more: Button
@@ -55,6 +56,11 @@ func _ready() -> void:
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	img.clip_contents = true
 	frame.add_child(img)
+	you = PersonPortrait.new()
+	var yf := PersonPortrait.framed(you, Vector2(150, 168))
+	yf.position = Vector2(12, 744)
+	yf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	img.add_child(yf)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
 	vb.custom_minimum_size = Vector2(1240, 940)
@@ -140,7 +146,7 @@ func _parse_story() -> void:
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
 			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent",
 			"show_root", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join",
-			"task_done", "rank_up", "late_enter", "like", "trait", "remember"]:
+			"task_done", "rank_up", "late_enter", "like", "trait", "remember", "look_set"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
 	story.bind_external_function("persona", self, "_x_persona", true)
@@ -152,6 +158,7 @@ func _parse_story() -> void:
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
 	story.bind_external_function("captives", self, "_x_captives", true)
+	story.bind_external_function("look", self, "_x_look", true)
 	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 
@@ -175,10 +182,14 @@ func _open() -> void:
 	var meta: Dictionary = Director.index().get(event_id, {})
 	title_l.text = String(meta.get("title", "An Encounter"))
 	_set_cg(String(meta.get("cg", "")))
+	_show_you()
 	prose.clear()
 	for ch in choices_box.get_children():
 		ch.queue_free()
 	visible = true
+
+func _show_you() -> void:
+	you.show_hero(life.c, true)
 
 func _set_cg(cg: String) -> void:
 	if cg.begins_with("p_"):   # M1b.3 E: a person's portrait
@@ -422,6 +433,16 @@ func _x_defend_ferry():
 func _x_attr(name):
 	var n := String(name)
 	return int(floor(life.c.attr(n))) if Attributes.LIST.has(n) else 0
+
+## DESIGN/25: your look. look_set(part, value) is false when refused; look(part) reads it (PersonLook.put for the parts).
+func _x_look_set(part, value):
+	if not life.c.set_look(String(part), value):
+		return false
+	_show_you()
+	return true
+
+func _x_look(part):
+	return PersonLook.read(life.c.person(), life.c.age_years(), String(part))
 
 func _x_talent(id):
 	for k in ["physique", "bone", "eye"]:

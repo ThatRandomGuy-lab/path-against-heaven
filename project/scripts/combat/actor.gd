@@ -196,13 +196,14 @@ var swords: Array = []
 
 var stats := {"dealt": 0.0, "taken": 0.0, "dodges": 0, "casts": 0, "kills": 0, "neutralized": 0, "items": 0}
 
-func setup(p_world, rig_name: String, rig_scale: float, p_team: int) -> void:
+## `body` = BodyShape sliders (looks only: the hit point stays where the painted body has it).
+func setup(p_world, rig_name: String, rig_scale: float, p_team: int, body := {}) -> void:
 	world = p_world
 	team = p_team
 	rig = CutoutRig.new()
 	add_child(rig)
-	rig.load_rig(rig_name, rig_scale)
-	body_h = rig.foot_offset * 1.9
+	rig.load_rig(rig_name, rig_scale, body)
+	body_h = rig.foot_offset * 1.9 / BodyShape.height(body)
 	if rig.v2:
 		arc = SwingArc.new()
 		arc.actor = self

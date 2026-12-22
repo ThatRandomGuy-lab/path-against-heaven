@@ -52,8 +52,29 @@ static func robe(sect: String, rank: String) -> Array:
 		return ROBES.none
 	return (ROBES[sect] as Dictionary).get(rank, ROBES.none)   # a guest keeps their own robe
 
+## Does this rank wear the sect's robe? A wanderer and a guest elder wear their own clothes.
+static func sect_robe(sect: String, rank: String) -> bool:
+	return sect != "none" and ROBES.has(sect) and (ROBES[sect] as Dictionary).has(rank)
+
+## The hero's robe colour: the sect's, or the cloth of their own clothes.
+static func hero_robe(p: Dictionary, sect: String, rank: String) -> Array:
+	return robe(sect, rank) if sect_robe(sect, rank) else PersonLook.cloth(p.robe.col)
+
+## The portrait layers of somebody with this look, in the robe of sect and rank ([] while no youth face is painted).
+static func layers(p: Dictionary, age: float, lifespan: float, sect: String, rank: String) -> Array:
+	var q := p.duplicate()
+	q.robe = {"id": "disciple" if sect_robe(sect, rank) else "village", "col": p.robe.col}
+	return PersonLook.portrait(q, age, lifespan, hero_robe(p, sect, rank))
+
+## The hero as the fights need them: {rig, body, hair, robe}, the portrait layers, and the old painted portrait for a
+## youth whose face is not painted in the kit yet.
 static func hero(c: Cultivator) -> Dictionary:
-	return {"rig": rig(c.gender, c.age_years()), "portrait": portrait(c.gender, c.age_years()), "robe": robe(c.sect, c.rank), "hair": HAIR}
+	var p := c.person()
+	var out := PersonLook.figure(p, c.age_years(), c.lifespan(), hero_robe(p, c.sect, c.rank))
+	out["layers"] = layers(p, c.age_years(), c.lifespan(), c.sect, c.rank)
+	out["portrait"] = portrait(c.gender, c.age_years())
+	out["portrait_robe"] = robe(c.sect, c.rank)
+	return out
 
 ## The look of a human foe: {rig, robe, hair}. `n` picks between figures without touching the fight's dice.
 static func foe(type: String, fname: String, n: int) -> Dictionary:
@@ -114,9 +135,18 @@ static func face(path: String, p_robe: Array) -> Texture2D:
 	_faces[key] = ImageTexture.create_from_image(im)
 	return _faces[key]
 
-## Puts the hero's portrait into a TextureRect, in the robe of your sect and rank.
-static func show_portrait(rect: TextureRect, c: Cultivator, close := false) -> void:
-	set_portrait(rect, portrait(c.gender, c.age_years()), robe(c.sect, c.rank), close)
+## The hero's face for the combat HUD.
+static func hero_face(look: Dictionary) -> Texture2D:
+	var ls: Array = look.get("layers", [])
+	if ls.is_empty():
+		return face(look.get("portrait", DIR + "hero_m_adult.jpg"), look.get("portrait_robe", look.get("robe", ROBES.none)))
+	var key := str(ls)
+	if not _faces.has(key):
+		var im := PersonLook.bake(ls, 112)
+		if im == null:
+			return null
+		_faces[key] = ImageTexture.create_from_image(im)
+	return _faces[key]
 
 ## close = head and shoulders only, for small frames.
 static func set_portrait(rect: TextureRect, path: String, p_robe: Array, close := false) -> void:

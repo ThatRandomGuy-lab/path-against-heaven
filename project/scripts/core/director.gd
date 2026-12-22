@@ -132,6 +132,9 @@ class CondBase extends RefCounted:
 	## M1b.2c 2.1: an attribute's current value ("body", "fortune", "divine_sense"...), for stat-gated events.
 	func attr(n: String) -> float:
 		return life.c.attr(n) if Attributes.LIST.has(n) else 0.0
+	## DESIGN/25: your look, the same parts as look_set in Ink: look("hair_colour") == "ffffff".
+	func look(part: String) -> Variant:
+		return PersonLook.read(life.c.person(), life.c.age_years(), part)
 	func rare_talent() -> bool:
 		for k in ["physique", "bone"]:
 			var t: Dictionary = life.c.get(k)

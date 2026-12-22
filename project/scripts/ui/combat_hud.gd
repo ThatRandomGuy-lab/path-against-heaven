@@ -118,7 +118,7 @@ func _foe_face(fname: String) -> Texture2D:
 
 func _hero_face() -> Texture2D:
 	var look: Dictionary = (world.life_opts.get("hero_stats", {}) as Dictionary).get("look", {})
-	return Looks.face(look.get("portrait", Looks.DIR + "hero_m_adult.jpg"), look.get("robe", Looks.ROBES.none))
+	return Looks.hero_face(look)
 
 ## Round portrait: a texture clipped to a circle, or a seal with a glyph.
 func _portrait(c: Vector2, rad: float, t: Texture2D, glyph: String, ring := GOLD) -> void:

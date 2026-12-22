@@ -149,7 +149,7 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 	hero.position = pos
 	entities.add_child(hero)
 	var look: Dictionary = (opts.get("hero_stats", {}) as Dictionary).get("look", {"rig": "m_c1", "robe": Looks.ROBES.none, "hair": Looks.HAIR})
-	hero.setup(self, look.rig, 0.17, 0)
+	hero.setup(self, look.rig, 0.17, 0, look.get("body", {}))
 	hero.set_look(look)
 	hero.radius = 26.0
 	hero.max_hp = 420.0; hero.hp = 420.0
@@ -542,7 +542,7 @@ func _spawn_shadow() -> void:
 	a.realm_tier = hero.realm_tier
 	a.position = arena_center + Vector2(380, 0)
 	entities.add_child(a)
-	a.setup(self, hero.look.rig, 0.17, 1)
+	a.setup(self, hero.look.rig, 0.17, 1, hero.look.get("body", {}))
 	a.set_look(hero.look)
 	a.kind = "human"
 	a.radius = hero.radius
