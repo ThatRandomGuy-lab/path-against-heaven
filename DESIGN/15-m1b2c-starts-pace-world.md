@@ -297,3 +297,5 @@ Medians over 20 lives per start; everyone reaches Foundation, no deaths, no stal
 - Event time is an estimate (40 s to read, 90 s per fight), and event fights give no loot here.
 
 **2.10b decision (you, 2026-12-22): no tuning.** The 20–30 minutes mean the **core loop only**; content is extra time the player chooses. Stones stay as they are and are judged at the playtest (a full spirit-grade set costs about 2,500, which the bot never buys).
+
+**2.10e review (lead, 2026-12-22):** 64 shots, 1920×1080 and 2520×1080, text 120% and 140%. Layouts hold. Defects sent to the executor: Treasure Pavilion dialog cut off at 140%; map "Character (C)" button off screen at 140%; the map legend covers Mistvenom Marsh; "−-1% damage taken"; "Wanbao City, Wanbao City". Left for the art redo (`DESIGN/18`): the white patch by the boots of the male equipment figure.
