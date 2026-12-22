@@ -369,6 +369,11 @@ func _coming_of_age() -> void:
 		h = await _hub(l2)
 		check(h.age_page.visible, g + ": it waits as long as it must")
 		h.free()
+		l2.c.caves["willow_ferry"] = {"qi": 2.0, "kind": "rent", "until": l2.c.day + 90.0, "own_qi": 1.0}
+		l2.c.caves["qinghe_city"] = {"qi": 2.0, "kind": "rent", "until": l2.c.day + 90.0}
+		var here := l2.coming_of_age()
+		l2.c.location = "qinghe_city"
+		check(here and not l2.coming_of_age(), g + ": a Quiet Room rented at home is home, one elsewhere is not")
 		l2.c.alive = false
 		check(not l2.coming_of_age(), g + ": the dead do not come of age")
 

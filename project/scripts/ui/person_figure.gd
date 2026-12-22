@@ -18,7 +18,6 @@ var _turn_t := 0.0
 var _wait := TURN_EVERY
 
 func _init() -> void:
-	clip_contents = true
 	_holder = Node2D.new()
 	add_child(_holder)
 
@@ -67,7 +66,7 @@ func _process(dt: float) -> void:
 	_rig.animate({"move": "idle", "t": _t, "prog": 0.0, "no_blend": true, "stance": ""}, dt)
 	# the tallest body still fits
 	var tall := _rig.foot_offset / BodyShape.height(fig.get("body", {})) * 2.05 * 1.09
-	_holder.scale = Vector2.ONE * (size.y * 0.93 / tall)
+	_holder.scale = Vector2.ONE * (size.y * 0.9 / tall)
 	_holder.position = Vector2(size.x * 0.5, size.y * 0.96)
 	queue_redraw()
 

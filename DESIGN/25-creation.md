@@ -1,6 +1,6 @@
 # 25 · Your own look (L2, part 1)
 
-State: **decided with you 2026-12-22, being built.** The executor builds the code, the orchestrator paints and reviews.
+State: **decided with you 2026-12-22, built on branch `l2-creation`** (see "As built").
 
 ## Your decisions
 | Topic | Decision |
@@ -49,3 +49,27 @@ The gender choice stays on "Name". A new gender rolls a new look. Only painted p
 3. The same person appears in creation, page, town, events and fights, before and after 18, and after save and load.
 4. Old saves are refused politely.
 5. All suites pass; `DESIGN/22` is updated.
+
+## As built
+| What | Where |
+|---|---|
+| The rules: what may be set at which age, and what counts as painted | `PersonLook.put()`, `read()`, `choices()`, `tidy()` |
+| The hero's look | `Cultivator.look`, `person()`, `set_look()`; shown through `Looks.hero()` and `Looks.layers()` |
+| Look page | `scripts/ui/look_page.gd`; fighter in a frame: `person_figure.gd` |
+| Coming-of-age page | `scripts/ui/coming_of_age.gd`, `Life.coming_of_age()` |
+| Test, pictures | `tests/test_look.gd`; `render_screens.gd` with `ONLY=create` or `ONLY=age` |
+
+**Choices made while building**
+- The four groups are tabs, so the page needs no scrolling at the largest text. Each tab has its padlock beside it.
+- The look has its own dice. Rolling a new look never changes root or talents, and the other way round.
+- "At home" means a place with a cave or room of your own. The coming-of-age page has "Done" (once you moved a slider) and "Keep as it is" (takes every change back).
+- In a town your portrait is in the top left corner; a click opens your page. In events it is in the corner of the picture. The equipment tab shows your own fighter.
+- You wear your own clothes until you have a rank with a robe. A guest elder and a wanderer keep their own.
+- The hero has no beard, marks or jewels; none are painted.
+- Damaged or edited looks in a save are cleaned when loaded. If nothing usable is left, the life gets a random look, always the same one.
+- Old lives stay listed on the title screen and in the save slots. If you start a new life in such a slot, the old file is renamed `life1_old1.json`, not deleted.
+
+**For event writers.** `look_set("hair_colour", "ffffff")` returns false when refused; `look("hair_colour")` reads. Parts: hair, face, beard, mark, jewel (an id), hair_colour, eye_colour, cloth_colour, skin (0 to 1), and the body sliders (-1 to 1). In `# cond:` tags `look(...)` works in the game, but the word is still missing in `COND_NAMES` of `tools/inkc/ink_build.js`.
+
+**Open**
+- On this branch the fighter always has a ponytail and the same clothes, whatever hairstyle you chose. The figure art for that is on `main`; after the merge it needs the hairstyle and robe from `PersonLook.figure()`.

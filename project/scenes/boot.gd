@@ -69,10 +69,11 @@ func _ready() -> void:
 			lb.disabled = Life.list_lives().filter(func(x): return x.alive and not x.incompatible).is_empty()
 	# L2: a life saved by an older version cannot continue (new game required; the old save is kept)
 	var old := Life.list_lives().filter(func(x): return x.alive and x.incompatible)
+	var note: Label = null
 	if not old.is_empty():
-		var note := Ui.label("%s: from an older version of the game, cannot be continued. Start a new life to play; the old save is kept, not deleted." % ", ".join(old.map(func(x): return x.name)), 20, Color(0.95, 0.85, 0.6))
+		note = Ui.label("%s: from an older version of the game, cannot be continued. Start a new life to play; the old save is kept, not deleted." % ", ".join(old.map(func(x): return x.name)), 20, Color(0.95, 0.85, 0.6))
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		note.custom_minimum_size = Vector2(900, 0)
+		note.custom_minimum_size = Vector2(1300, 0)
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		note.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		box.add_child(note)
@@ -91,6 +92,8 @@ func _ready() -> void:
 	sand.pressed.connect(func():
 		sand_panel.visible = not sand_panel.visible
 		sub.visible = not sand_panel.visible   # M1b.3: the open sandbox needs the room
+		if note:
+			note.visible = not sand_panel.visible
 		title.visible = not sand_panel.visible
 		if help_label:
 			help_label.visible = not sand_panel.visible

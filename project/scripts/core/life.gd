@@ -98,7 +98,8 @@ static func list_lives() -> Array:
 ## DESIGN/25: the page that opens the last body sliders waits for a quiet moment in a cave or room of your own after
 ## your 18th birthday, and comes once.
 func coming_of_age() -> bool:
-	return c.alive and Looks.adult(c.age_years()) and not c.flags.get("came_of_age", false) and String(cave_here().get("kind", "")) == "own"
+	var home := cave_here()   # a Quiet Room rented where you have your own place is still home
+	return c.alive and Looks.adult(c.age_years()) and not c.flags.get("came_of_age", false) and (home.get("kind", "") == "own" or home.has("own_qi"))
 
 # ---------------------------------------------------------------- calendar
 static func date_text(day: float) -> String:
