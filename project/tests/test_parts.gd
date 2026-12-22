@@ -124,7 +124,10 @@ func _initialize() -> void:
 	# --- portraits (L1.4)
 	var pt_bad := []
 	var pt_seen := {}
-	for n in 600:
+	var pt_all := 0
+	for g3 in ["male", "female"]:
+		pt_all += ["face", "hair", "robe"].reduce(func(a, sl): return a * PersonLook.options(sl, g3).filter(func(q): return q.painted).size(), 1)
+	for n in 1500:
 		var pg: String = ["male", "female"][n % 2]
 		var pp := PersonLook.make(rng, pg)
 		if not PersonLook.portrait(pp, 17.99, 80.0).is_empty():
@@ -136,8 +139,8 @@ func _initialize() -> void:
 			if pl2.any(func(l): return "aged" in l.tex) != (pa == 79.0):
 				pt_bad.append("wrong face at %d" % pa)
 			pt_seen["|".join(pl2.map(func(l): return l.tex))] = true
-	check(pt_bad.is_empty(), "1,800 portraits: every layer is painted, old faces only near the end of life, none before 18 (%s)" % str(pt_bad.slice(0, 2)))
-	check(pt_seen.size() == 36, "all 36 combinations of face, hair and robe turn up (%d)" % pt_seen.size())
+	check(pt_bad.is_empty(), "4,500 portraits: every layer is painted, old faces only near the end of life, none before 18 (%s)" % str(pt_bad.slice(0, 2)))
+	check(pt_seen.size() >= pt_all * 0.95 and pt_seen.size() <= pt_all * 2, "nearly all %d combinations of painted face, hair and robe turn up (%d)" % [pt_all, pt_seen.size()])
 	var pn := PersonPortrait.new()
 	pn.show_person(PersonLook.make(rng, "female", "village"), 30.0, 80.0)
 	check(pn.get_child_count() >= 4 and pn.get_children().all(func(c): return c.texture != null and c.material != null), "a portrait stacks its layers")

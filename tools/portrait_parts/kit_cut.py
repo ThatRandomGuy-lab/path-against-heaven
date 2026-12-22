@@ -36,27 +36,42 @@ def to_hair(a,m):
 G=dict(
  male=dict(ax=434,head=[(434,170),(330,185),(262,250),(236,330),(226,470),(196,540),(206,620),(236,676),(270,716),(327,766),(434,812)],neck=[(434,770),(326,756),(318,860),(434,1090)],chin=806),
  female=dict(ax=424,head=[(424,190),(330,205),(262,260),(236,340),(222,470),(196,500),(206,600),(246,622),(284,694),(350,757),(424,794)],neck=[(424,760),(326,745),(318,840),(424,900)],chin=790))
-def face(g,id,p):
-    q=G[g]; head=poly(q['head'],q['ax']); neck=poly(q['neck'],q['ax']); hole=dil(p.hair,4)&head&(yy<640)&~poly(EYES[g],q['ax']); ok=p.skin&head&~dil(p.hair,7)&(p.v>.86)
-    a=fill(p.a,hole,ok); m=(head&(p.solid|hole)&~(p.hair&~hole))|(neck&p.skin); under=neck&~m; a=fill(a,under,neck&p.skin); write(g,'face_'+id,a,soft(m|neck)*np.maximum(p.al,hole|neck))
+def face(g,id,p,smooth=False):
+    """smooth = also wipe thin lines off the forehead (young faces; old ones keep their wrinkles)."""
+    q=G[g]; ax=q['ax']; head=poly(q['head'],ax); neck=poly(q['neck'],ax); eyes=poly(EYES[g],ax)
+    row=p.skin[q['chin']+16:q['chin']+44,ax-150:ax+150].sum(1); half=np.median(row)/2 if g=='male' else 97; low=yy>(890 if g=='male' else 850); core=neck&((np.abs(xx-ax)<half)|low); neck&=(np.abs(xx-ax)<half+8)|low   # above the collar the neck is only as wide as painted
+    r,b=p.a[...,0],p.a[...,2]; inner=nd.binary_erosion(head&p.solid,iterations=9)
+    strand=inner&~eyes&(yy>230)&(yy<680)&(b>r-6)&(p.v>.42)&((p.s>.14)&(g=='female')|(yy<405)|(yy>480))|inner&(np.abs(xx-ax)>70)&(yy>230)&(yy<(396 if g=='male' else 412))&(p.v<.62)&~p.hair   # loose strands over the skin
+    if smooth: strand|=inner&(yy>225)&(yy<(398 if g=='male' else 420))&(nd.median_filter(p.v,size=21)-p.v>.018)
+    hole=dil(p.hair,4)&head&(yy<640)&~eyes|dil(strand,4)&head&~eyes; ok=p.skin&head&~dil(p.hair|strand,7)&(p.v>.86)
+    ref=np.median(p.a[330:390,ax-40:ax+40].reshape(-1,3),0); plain=head&p.solid&~dil(p.hair|strand,7)&(np.abs(p.a-ref).max(2)<12); ok=plain if smooth else ok|plain   # the middle of the forehead is the skin colour
+    a=fill(p.a,hole,ok); m=(head&(p.solid|hole)&~(p.hair&~hole))|(neck&(p.skin|(p.v<.45)&p.solid&~p.hair&~low)); thick=dil(nd.binary_opening(m,iterations=4),2); m&=thick|(yy<560); under=core&~m; a=fill(a,under,core&p.skin&(p.v>.55)); write(g,'face_'+id,a,soft(m|core)*np.maximum(p.al,hole|core))
     eye=poly(EYES[g],q['ax'])&(yy>480); iris=eye&(p.h>.02)&(p.h<.14)&(p.s>.45)&(p.v>.2); lab,c=nd.label(nd.binary_closing(iris,iterations=2)); sz=nd.sum(iris,lab,range(1,c+1)); big=np.isin(lab,1+np.argsort(sz)[-2:]) if c else iris
     grey=np.repeat((p.a.max(2,keepdims=True)),3,2); write(g,'face_'+id+'_iris',np.clip(grey*1.05,0,255),soft(big&(p.s>.3)))
 EYES=dict(male=[(262,478),(400,478),(400,590),(262,590)],female=[(245,468),(400,468),(400,580),(245,580)])
-def hair(g,id,p,extra=None,ends=None,low=800,back=False):
+def hair(g,id,p,extra=None,ends=None,low=800,back=False,wide=999,tidy=False):
     a=to_hair(p.a,p.spill&(p.v>.3)&(yy<low)); m=p.hair&(yy<low)
     if extra: m|=poly(extra)&p.solid
     if ends is not None:   # painted metal caps become pointed tips
         cap,tip=ends; m&=~cap; m|=tip; a=to_hair(a,tip&~p.blue)
+    if tidy: m&=dil(nd.binary_opening(m,iterations=3),3)   # no single flying hairs
     lab,c=nd.label(m); sz=nd.sum(m,lab,range(1,c+1)); m=np.isin(lab,1+np.where(sz>120)[0]); write(g,'hair_'+id,a,soft(m)*np.maximum(p.al,ends[1] if ends is not None else 0))
     if not back: return
     # behind the shoulders the same hair runs on, so any robe can cover its end
-    b=np.zeros_like(a); al=np.zeros((H,W),np.float32); ax=G[g]['ax']
+    # back: 'long' = a full curtain, also behind jaw and neck; 'tail' = only the far columns that really hang down
+    b=np.zeros_like(a); b[:]=(34,66,112); al=np.zeros((H,W),np.float32); ax=G[g]['ax']; col=[]
     for x in range(W):
-        if abs(x-ax)<95: continue
+        if abs(x-ax)<(95 if back!='tail' else 215) or abs(x-ax)>wide: continue
         ys=np.where(p.blue[640:1000,x])[0]
-        if len(ys)<40: continue
-        y=640+ys.max()-8; b[y-30:min(H,y+150),x]=np.array([34,66,112]); al[y-30:min(H,y+150),x]=1
-    if al.any(): al[:760]=0; write(g,'hair_'+id+'_back',b,nd.gaussian_filter(al,1))
+        if len(ys)<(40 if back!='tail' else 150): continue
+        y=640+ys.max()-8; col.append(x); al[y-30:min(H,y+150),x]=1
+    al[:760]=0
+    if back!='tail':
+        solid=m&(yy>430)&(yy<900)
+        for y in range(470,900):
+            xs=np.where(solid[y])[0]; l=xs[xs<ax-60]; r=xs[xs>ax+60]
+            if len(l) and len(r): al[y,l.max()-6:r.min()+7]=1
+    if al.any(): write(g,'hair_'+id+'_back',b,nd.gaussian_filter(al,1))
 def robe(g,id,p,sat=.2):
     q=G[g]; top=np.where(np.abs(xx-q['ax'])<110,q['chin']-(20 if g=='female' else 0),q['chin']-50); sk=nd.binary_opening((((p.h<.11)|(p.h>.95))&(p.s>sat)&(p.v>.35)&p.solid),iterations=2)
     m=p.solid&(yy>top)&~sk&~poly(q['head'],q['ax']); lab,c=nd.label(nd.binary_erosion(m,iterations=2)); sz=nd.sum(m,lab,range(1,c+1)); m&=dil(np.isin(lab,1+np.where(sz>2500)[0]),4)

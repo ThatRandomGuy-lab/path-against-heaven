@@ -37,6 +37,8 @@
 
 - 2026-12-22: **L2 started** (you): the executor builds the main tasks, the orchestrator paints, polishes and reviews. First task: character creation with parts and sliders (`DESIGN/25`). Your look changes only through events. Old saves start fresh. Not taken over: waist, hips and bust sliders before 18 (hard rule); muscle opens instead. Art approved: 16 Buzz youth faces, 48 fight figures, up to 60 faces and hair, up to 12 ground for Qinghe City.
 
+- 2026-12-22: **Portrait art, round 2** (64 Buzz): youth faces (2 per gender, plain, clothed), 3 more hairstyles and 2 more faces per gender. Now 6 hairstyles and 5 faces per gender. The cutting tool also cleans the older faces: no loose blue strands, no dark edges at the neck, no gap between jaw and long hair. Sheet: `DESIGN/shots/kit/portraits_l2.jpg`.
+
 ## L1 status (test region)
 | Task | Status |
 |---|---|
@@ -71,7 +73,7 @@
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
-**Art budget:** about 4,080 of 20,000 Buzz spent (batches 10a to 10c: 140).
+**Art budget:** about 4,144 of 20,000 Buzz spent (batches 10a to 10c: 140).
 
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
 **Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.
