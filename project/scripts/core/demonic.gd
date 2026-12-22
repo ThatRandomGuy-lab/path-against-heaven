@@ -7,7 +7,7 @@ extends RefCounted
 
 const ARTS := {
 	"sutra_blood": {"name": "Blood Devouring Sutra", "item": "blood_sutra", "unlocks": "Devour and Blood Sacrifice; +40% battle insight"},
-	"canon_graft": {"name": "Heaven-Stealing Graft Canon", "item": "graft_canon", "unlocks": "Plunder a root, physique, bone or eyes"},
+	"canon_graft": {"name": "Heaven-Stealing Graft Canon", "item": "graft_canon", "unlocks": "Plunder a spiritual root, physique, bone or eyes"},
 	"lamp_art": {"name": "Soul-Transfer Lamp Art", "item": "lamp_scroll", "unlocks": "Escape death into a captive's body"},
 }
 
@@ -83,8 +83,8 @@ static func devour(l: Life, d: Dictionary) -> String:
 	karma(l, -5.0)
 	c.heaven_attention += 2.0
 	add_infamy(l, 6.0)
-	c.add_log("Devoured %s's cultivation (+%d base)." % [d.name, roundi(gain)], true)
-	return "You lay your palm on %s's chest and the Blood Devouring Sutra turns. Their cultivation pours into you: +%d base. Foreign qi stirs in your meridians (impurity +%d)." % [d.name, roundi(gain), roundi(imp)]
+	c.add_log("Devoured %s's cultivation (+%d cultivation base)." % [d.name, roundi(gain)], true)
+	return "You lay your palm on %s's chest and the Blood Devouring Sutra turns. Their cultivation pours into you: +%d cultivation base. Foreign Qi stirs in your meridians (impurity +%d)." % [d.name, roundi(gain), roundi(imp)]
 
 static func graft_chance(l: Life, d: Dictionary) -> float:
 	var c := l.c
@@ -159,8 +159,8 @@ static func sacrifice(l: Life, idx: int) -> String:
 	c.heaven_attention += 4.0
 	add_infamy(l, 10.0)
 	l.pass_time(3.0, false)
-	c.add_log("Offered %s on the blood altar (+%d base)." % ["a mortal captive" if mortal else String(v.name), roundi(gain)], true)
-	return "The altar's runes drink the offering and the red mist rises into you: +%d base. Impurity +12; somewhere a bounty notice is copied out again." % roundi(gain)
+	c.add_log("Offered %s on the blood altar (+%d cultivation base)." % ["a mortal captive" if mortal else String(v.name), roundi(gain)], true)
+	return "The altar's runes drink the offering and the red mist rises into you: +%d cultivation base. Impurity +12; somewhere a bounty notice is copied out again." % roundi(gain)
 
 ## Dying with the Soul-Transfer Lamp Art, a prepared Soul Lamp, a captive and Soul 50: you wake in the captive's body.
 static func try_soul_escape(l: Life, cause: String) -> bool:
@@ -197,7 +197,7 @@ static func try_soul_escape(l: Life, cause: String) -> bool:
 	c.heaven_attention += 10.0
 	add_impurity(l, 30.0)
 	c.add_log("Died of %s, and woke in %s's body through the Soul-Transfer Lamp." % [cause, String(host.get("name", "a captive"))], true)
-	var woke := "Death came for you (%s), and the Soul Lamp burned. You open eyes that are not yours, in %s's body: %s. The body is weak (Body and Vitality start over), your realm cannot exceed the host's, and Heaven noticed." % [cause, String(host.get("name", "a captive")), c.label()]
+	var woke := "Death came for you (%s), and the Soul Lamp burned. You open eyes that are not yours, in %s's body: %s. The body is weak (Body and Life Force start over), your realm cannot exceed the host's, and Heaven noticed." % [cause, String(host.get("name", "a captive")), c.label()]
 	l.news.append(woke)
 	l.world["soul_escape"] = woke
 	return true

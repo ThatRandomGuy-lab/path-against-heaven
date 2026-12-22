@@ -211,11 +211,11 @@ func _build_actions() -> void:
 		ch.queue_free()
 	var S: Dictionary = life.here().get("services", {})
 	var cave := life.cave_here()
-	var sec := "Seclude in the open (qi %.1f, risky)" % life.density
+	var sec := "Seclude in the open (Qi %.1f, risky)" % life.density
 	if not cave.is_empty():
-		sec = ("Seclude in your %s (qi %.1f)" % ["hut" if c.location == "qinghe_outskirts" else "cave", life.density]) if String(cave.kind) == "own" else "Seclude in your Quiet Room (qi %.1f)" % life.density
+		sec = ("Seclude in your %s (Qi %.1f)" % ["hut" if c.location == "qinghe_outskirts" else "cave", life.density]) if String(cave.kind) == "own" else "Seclude in your Quiet Room (Qi %.1f)" % life.density
 	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
-	cult.append(["练", "Train (body, sense, Dao, qi)", _open_training])
+	cult.append(["练", "Train (body, sense, Dao, Qi)", _open_training])
 	cult.append(["锻", "Forge body (stage %d / 9)" % Forging.stage(c), _open_forging])
 	if (S.has("inn") and not World.burned(life, c.location)) or not cave.is_empty():
 		cult.append(["歇", "Rest", _open_rest])
@@ -226,7 +226,7 @@ func _build_actions() -> void:
 	if S.has("market"):
 		here.append(["市", String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
 	if life.sect_store_here():
-		here.append(["宗", "Sect store · %s" % c.sect, func(): _open_store("sect")])
+		here.append(["宗", "Treasure Pavilion · %s" % c.sect, func(): _open_store("sect")])
 	if BountyHall.hall_here(life):   # M1b.2c 2.4: Wanbao's Bounty Hall 悬赏堂
 		here.append(["赏", "Bounty Hall%s" % ("  (you are on the board)" if BountyHall.wanted(life) else ""), func(): _open_bounties()])
 	var gt := SectExam.gate_text(life, c.location)   # M1b.2c 2.6: the entrance examination 收徒大典 for Wanderers
@@ -238,7 +238,7 @@ func _build_actions() -> void:
 	if life.peddler_here():
 		here.append(["货", "The peddler's cart (a few days only)", func(): _open_store("peddler")])
 	if S.has("rooms"):
-		here.append(["房", "Quiet Rooms (rent, qi %.1f)" % WorldMap.ROOM_QI, _open_rooms])
+		here.append(["房", "Quiet Rooms (rent, Qi %.1f)" % WorldMap.ROOM_QI, _open_rooms])
 	if Demonic.altar_here(life) and Demonic.knows(c, "sutra_blood"):
 		here.append(["血", "Blood altar (%d captive%s)" % [Demonic.captives(c).size(), "" if Demonic.captives(c).size() == 1 else "s"], _open_altar])
 	if S.has("realm"):   # M1b.2c 2.2: a secret realm 秘境 (sealed for a year after you clear it)
@@ -295,7 +295,7 @@ func _refresh() -> void:
 		ch.queue_free()
 	var st: Dictionary = Cultivation.STARTS[c.start]
 	stat_box.add_child(Ui.label(c.name, 34))
-	stat_box.add_child(Ui.label("%s · %s" % [st.name, "male" if c.gender == "male" else "female"], 22))
+	stat_box.add_child(Ui.label("%s · %s" % [st.name, "Male" if c.gender == "male" else "Female"], 22))
 	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % Cultivation.FOUNDATION[c.foundation] if c.foundation >= 0 else ""), Vector2(390, 50), 28))
 	bar = ProgressBar.new()
 	bar.custom_minimum_size = Vector2(390, 26)
@@ -305,10 +305,10 @@ func _refresh() -> void:
 	stat_box.add_child(bar)
 	var ready := c.bar_full()
 	var peak := Cultivation.is_peak(c.realm, c.layer)
-	stat_box.add_child(Ui.label("Cultivation %d / %d%s" % [roundi(c.base), roundi(c.needed()), ("  · READY" if ready else ""), ], 22))
+	stat_box.add_child(Ui.label("Cultivation base %d / %d%s" % [roundi(c.base), roundi(c.needed()), ("  · READY" if ready else ""), ], 22))
 	stat_box.add_child(Ui.label("Age %.1f · %d years left%s" % [c.age_years(), floori(c.years_left()), "  · DECLINING" if c.declining() else ""], 22,
 		Color(0.6, 0.1, 0.05) if c.years_left() < 10.0 else Color(0.15, 0.1, 0.08)))
-	var root_l := Ui.label("Root: " + Talents.root_name(c.root), 20)
+	var root_l := Ui.label("Spiritual root: " + Talents.root_name(c.root), 20)
 	root_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root_l.custom_minimum_size = Vector2(500, 0)
 	stat_box.add_child(root_l)
@@ -327,12 +327,12 @@ func _refresh() -> void:
 		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 20, Color(0.6, 0.1, 0.05)))
 	stat_box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 22))
 	var cn := _combat_numbers()
-	stat_box.add_child(Ui.label("HP %d · Attack ×%.2f" % [roundi(cn.hp), cn.power], 20, Color(0.22, 0.14, 0.32)))
+	stat_box.add_child(Ui.label("Vitality %d · Attack ×%.2f" % [roundi(cn.hp), cn.power], 20, Color(0.22, 0.14, 0.32)))
 	var pg := life.take_passive()
 	if pg >= 1.0:
-		c.add_log("Passive cultivation: +%d base." % roundi(pg))
+		c.add_log("Passive cultivation: +%d cultivation base." % roundi(pg))
 	if peak and c.realm == 1:
-		stat_box.add_child(Ui.label("Peak of Qi Condensation: Foundation needs a\nFoundation Pill and the Heavenly Tribulation.", 19, Color(0.35, 0.12, 0.08)))
+		stat_box.add_child(Ui.label("Peak of Qi Condensation: Foundation Establishment needs a\nFoundation Pill and the Heavenly Tribulation.", 19, Color(0.35, 0.12, 0.08)))
 	for ch in stat_box.get_children():
 		if ch is Label:
 			(ch as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -411,7 +411,7 @@ func _open_seclusion() -> void:
 		return
 	_open_dialog("Seclusion")
 	var where := "Seal your cave and cultivate." if not life.open_air() else "Sit down in the open and cultivate. There is no cave to seal here: beasts, thieves and curious cultivators will interrupt you far more often."
-	_text("%s Seclusion is efficient but spends your lifespan (%d years left). Here: qi %.1f, %.2f base/day%s." % [
+	_text("%s Seclusion is efficient but spends your lifespan (%d years left). Here: Qi %.1f, %.2f cultivation base/day%s." % [
 		where, floori(c.years_left()), life.density, life.speed_here(), " (injured: halved)" if c.injury_days > 0 else ""])
 	if c.bar_full():
 		_text("Your cultivation bar is already full: break through first (Breakthrough).", 22, Color(0.5, 0.1, 0.05))
@@ -469,7 +469,7 @@ func _sec_sync_typed() -> void:
 func _sec_info() -> void:
 	var est := life.speed_here() * sec_days
 	var age_after := c.age_years() + sec_days / Cultivation.DAYS_PER_YEAR
-	sec_info.text = "%s  →  ≈ +%d base   ·   age %.1f → %.1f%s" % [_dur_text(sec_days), roundi(est), c.age_years(), age_after,
+	sec_info.text = "%s  →  ≈ +%d cultivation base   ·   age %.1f → %.1f%s" % [_dur_text(sec_days), roundi(est), c.age_years(), age_after,
 		"   ·   beyond your lifespan!" if age_after >= c.death_age() else ""]
 	sec_info.add_theme_color_override("font_color", Color(0.55, 0.08, 0.05) if age_after >= c.death_age() else Color(0.15, 0.1, 0.08))
 
@@ -508,7 +508,7 @@ func _lapse_advance(days: float) -> void:
 	for n in life.take_news():
 		lapse_events.append_text("· %s — %s\n" % [Life.date_text(c.day), n])
 		c.add_log(String(n))
-	lapse_label.text = "%s\nAge %.1f   ·   %s   ·   %d / %d base   ·   %s secluded" % [Life.date_text(c.day), c.age_years(), c.label(),
+	lapse_label.text = "%s\nAge %.1f   ·   %s   ·   %d / %d cultivation base   ·   %s secluded" % [Life.date_text(c.day), c.age_years(), c.label(),
 		roundi(c.base), roundi(c.needed()), _dur_text(lapse_total)]
 	match String(r.stop):
 		"death":
@@ -520,7 +520,7 @@ func _lapse_advance(days: float) -> void:
 			_lapse_prompt_breakthrough()
 			return
 		"peak":
-			_lapse_end("Your cultivation reaches the peak of %s. Foundation needs a Foundation Pill and the Heavenly Tribulation." % Cultivation.REALMS[c.realm])
+			_lapse_end("Your cultivation reaches the peak of %s. Foundation Establishment needs a Foundation Pill and the Heavenly Tribulation." % Cultivation.REALMS[c.realm])
 			return
 		"event":
 			_lapse_end("Your seclusion is interrupted.", String(r.event_id) in ["beast", "visitor"])
@@ -541,7 +541,7 @@ func _lapse_prompt_breakthrough() -> void:
 		var res := life.minor_breakthrough()
 		lapse_events.append_text("· %s\n" % res.text)
 		_lapse_resume_buttons(), dialog_box)
-	_btn("Keep sealing (extra base is stored, up to 150%)", func(): _lapse_resume_buttons(true))
+	_btn("Keep sealing (extra cultivation base is stored, up to 150%)", func(): _lapse_resume_buttons(true))
 	_btn("Leave seclusion", func(): _lapse_end("You leave seclusion."))
 
 func _lapse_resume_buttons(skip_check := false) -> void:
@@ -557,12 +557,12 @@ func _lapse_resume_buttons(skip_check := false) -> void:
 
 func _lapse_end(why: String, beast := false) -> void:
 	lapse_on = false
-	c.add_log("Left seclusion after %s: +%d base." % [_dur_text(lapse_total), roundi(lapse_gain)])
+	c.add_log("Left seclusion after %s: +%d cultivation base." % [_dur_text(lapse_total), roundi(lapse_gain)])
 	life.autosave()
 	for ch in dialog_box.get_children():
 		if ch is Button:
 			ch.queue_free()
-	lapse_events.append_text("\n%s\n%s secluded · +%d base · aged %.1f → %.1f\n" % [why, _dur_text(lapse_total), roundi(lapse_gain), lapse_start_age, c.age_years()])
+	lapse_events.append_text("\n%s\n%s secluded · +%d cultivation base · aged %.1f → %.1f\n" % [why, _dur_text(lapse_total), roundi(lapse_gain), lapse_start_age, c.age_years()])
 	if beast:
 		var ev := Director.pick(life, "seclusion")
 		if ev != "":
@@ -581,11 +581,10 @@ func _dur_text(days: float) -> String:
 	return "%d days" % roundi(days)
 
 # --- hunt (M1a.1: beasts only; cultivators appear in events, ruins and world events)
-const POP_NAMES := {"wolf": "spirit wolves", "boar": "iron-hide boars", "ape": "stone-arm apes", "serpent": "venom serpents", "hawk": "thunder hawks"}
+const POP_NAMES := {"wolf": "spirit wolves", "boar": "iron-hide boars", "ape": "stone-arm spirit apes", "serpent": "venom serpents", "hawk": "thunder hawks"}
 
 func _band_text(band: Array) -> String:
-	var hi := int(band[1])
-	return "Qi Condensation %d–%s" % [int(band[0]), ("%d" % hi) if hi <= 15 else "Foundation"]
+	return Cultivation.band_text(band)
 
 func _open_ground(g: String) -> void:
 	var gd: Dictionary = CombatWorld.GROUNDS[g]
@@ -624,7 +623,7 @@ func _open_breakthrough() -> void:
 	_open_dialog("Breakthrough")
 	var both := life.can_minor() and life.can_major()
 	if both:
-		_text("From Qi Condensation 10 you may build your Foundation now, or keep climbing: each layer above 10 builds a better foundation (+6 quality, and the best grade rises from Standard at QC 10–11 to Superior at 12–13 and Perfect at 14–15).", 20, Color(0.24, 0.13, 0.38))
+		_text("From Qi Condensation, 10th Layer you may build your Foundation now, or keep climbing: each layer above 10 builds a better foundation (+6 quality, and the best grade rises from Standard at Layers 10–11 to Superior at 12–13 and Perfect at 14–15).", 20, Color(0.24, 0.13, 0.38))
 	if life.can_minor():
 		var ch := Cultivation.minor_chance(c, life.density)
 		_text("Attempt to break through to the next layer. Chance %d%%%s." % [roundi(ch * 100), " (Layer-Crossing Pill active)" if c.flags.get("layer_pill", false) else ""])
@@ -639,22 +638,22 @@ func _open_breakthrough() -> void:
 			_message("Breakthrough", [res.text]))
 	if life.can_major():
 		var has_pill := int(c.items.get("foundation_pill", 0)) > 0
-		_text("%s To build your Foundation you must swallow a Foundation Pill and face the Heavenly Tribulation: three waves of lightning, then your own heart demon." % ("You stand at the peak of Qi Condensation." if c.layer >= Cultivation.QC_LAYERS else "Your qi is ready for Foundation (QC %d)." % c.layer))
-		_text("On %s difficulty a failure %s." % [c.difficulty.capitalize(), {"mortal": "injures you and costs 1–3 years", "cultivator": "severely injures you, costs 3–10 years and may crack your cultivation", "heaven": "can kill you"}[c.difficulty]], 20)
+		_text("%s To build your Foundation you must swallow a Foundation Pill and face the Heavenly Tribulation: three waves of lightning, then your own heart demon." % ("You stand at the peak of Qi Condensation." if c.layer >= Cultivation.QC_LAYERS else "Your Qi is ready for Foundation (QC %d)." % c.layer))
+		_text("On %s difficulty a failure %s." % [{"mortal": "Mortal", "cultivator": "Cultivator", "heaven": "Heaven-Defier"}.get(c.difficulty, c.difficulty.capitalize()), {"mortal": "injures you and costs 1–3 years", "cultivator": "severely injures you, costs 3–10 years and may crack your cultivation", "heaven": "can kill you"}[c.difficulty]], 20)
 		# M1b.1: the foundation you would build now, and the heart demon you would face
 		var fc := life.foundation_forecast()
 		var g := int(fc.grade)
-		_text("Your foundation, if built now: %s (quality %d before fate ±10; at QC %d the best possible is %s). %s." % [Cultivation.FOUNDATION[g], roundi(float(fc.score)), c.layer, Cultivation.FOUNDATION[int(fc.cap)], String(fc.text).capitalize()], 21, Color(0.24, 0.13, 0.38))
-		_text("Better: wait until your bar overfills (up to 150%), steady your Dao heart, take a Foundation-Tempering Pill, break through somewhere with dense qi, and never while injured.", 19, Color(0.24, 0.18, 0.13))
+		_text("Your foundation, if built now: %s (quality %d before fate ±10; at %s the best possible is %s). %s." % [Cultivation.FOUNDATION[g], roundi(float(fc.score)), c.label(), Cultivation.FOUNDATION[int(fc.cap)], String(fc.text).capitalize()], 21, Color(0.24, 0.13, 0.38))
+		_text("Better: wait until your bar overfills (up to 150%), steady your Dao heart, take a Foundation-Tempering Pill, break through somewhere with dense Qi, and never while injured.", 19, Color(0.24, 0.18, 0.13))
 		var hd := life.heart_demon_mult()
-		_text("Your heart demon will be ×%.2f as strong (Dao heart %.2f%s)." % [hd, c.dao_heart, ", incense lit" if c.flags.get("incense", false) else ""], 21, Color(0.45, 0.1, 0.1) if hd > 1.0 else Color(0.2, 0.35, 0.2))
+		_text("Your heart demon will be ×%.2f as strong (Dao Heart %.2f%s)." % [hd, c.dao_heart, ", incense lit" if c.flags.get("incense", false) else ""], 21, Color(0.45, 0.1, 0.1) if hd > 1.0 else Color(0.2, 0.35, 0.2))
 		if has_pill:
 			_btn("Swallow the Foundation Pill and face the tribulation", func():
 				get_tree().root.set_meta("combat_opts", life.tribulation_opts())
 				life.autosave("tribulation")
 				get_tree().change_scene_to_file("res://scenes/combat.tscn"))
 		else:
-			_text("You have no Foundation Pill. %s" % ("Your sect store sells it for %d stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao %d stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
+			_text("You have no Foundation Pill. %s" % ("Your Treasure Pavilion sells it for %d stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao Grand Market %d stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
 	if not life.can_minor() and not life.can_major():
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
 	if c.realm >= 2 and c.foundation >= 0:
@@ -667,7 +666,7 @@ func _open_breakthrough() -> void:
 
 func _confirm_shatter() -> void:
 	_open_dialog("Shatter your foundation?")
-	_text("You will fall back to the peak of Qi Condensation with an empty bar, lose a year recovering, and your Dao heart will weaken (−0.05). To rise again you need a new Foundation Pill and the Heavenly Tribulation, and the new foundation's quality is rolled again.", 22)
+	_text("You will fall back to the peak of Qi Condensation with an empty bar, lose a year recovering, and your Dao Heart will weaken (−8). To rise again you need a new Foundation Pill and the Heavenly Tribulation, and the new foundation's quality is rolled again.", 22)
 	_btn("Shatter it", func():
 		if life.shatter_foundation():
 			_message("Foundation shattered", ["Your foundation breaks like ice in spring. A year later you rise from your cave at the peak of Qi Condensation, emptied, ready to build again."])
@@ -676,43 +675,13 @@ func _confirm_shatter() -> void:
 	_btn("No", _open_breakthrough)
 
 # --- items and store
-func _open_items() -> void:
-	_open_dialog("Pills & items")
-	var any := false
-	for id in Cultivation.HUB_ITEMS:
-		var n := int(c.items.get(id, 0))
-		if n <= 0:
-			continue
-		any = true
-		var it: Dictionary = Cultivation.HUB_ITEMS[id]
-		if id == "foundation_pill":
-			_text("%s ×%d — used at the tribulation." % [it.name, n])
-			continue
-		_btn("Use %s (×%d): %s" % [it.name, n, it.desc], func():
-			var msg := life.use_item(id)
-			_refresh()
-			_message("Pills & items", [msg]))
-	if not any:
-		_text("You have no pills. Markets in towns sell them.")
-	var quick := []
-	for id in c.combat_items:
-		if int(c.combat_items[id]) > 0:
-			quick.append("%s ×%d" % [_quick_name(id), c.combat_items[id]])
-	_text("Carried into battle (quick slots 1–5): " + (", ".join(quick) if quick.size() > 0 else "nothing"), 20)
-	var mats := []
-	for m in c.materials:
-		mats.append("%s ×%d" % [m, int(c.materials[m])])
-	_text("Beast materials: " + (", ".join(mats) + " (sell at the town market)" if mats.size() > 0 else "none"), 20)
-	_btn("Close", _close_dialog)
-
-# ---------------------------------------------------------------- M1b.2: training, curses
 func _doom_text() -> String:
 	var id := String(c.physique.get("id", ""))
 	if Talents.data("physique", id).get("tier", "") != "cursed":
 		return ""
 	match id:
 		"severed_yin": return "Curse: the yin cold kills you at %d (%.1f years left)." % [roundi(Talents.yin_deadline(c.realm)), maxf(0.0, Talents.yin_deadline(c.realm) - c.age_years())]
-		"calamity_poison": return "Curse: poison erosion %d%% of max HP%s." % [roundi(100.0 * float(c.doom.get("erosion", 0.0))), " (sealed)" if c.day < float(c.doom.get("paused_until", -1.0)) else ""]
+		"calamity_poison": return "Curse: poison erosion %d%% of max Vitality%s." % [roundi(100.0 * float(c.doom.get("erosion", 0.0))), " (sealed)" if c.day < float(c.doom.get("paused_until", -1.0)) else ""]
 		"heaven_envied": return "Curse: Heaven's jealousy waits at your Foundation tribulation."
 		"burning_blood": return "Curse: your blood burns your lifespan (−%d%%)." % roundi(100.0 * float(Talents.BURN_LOSS[clampi(c.realm, 0, 4)]) * (0.5 if c.doom.get("halved", false) else 1.0))
 	return ""
@@ -724,7 +693,7 @@ func _open_altar() -> void:
 	_text("Black stone, red runes, candles that never go out. The Blood Devouring Sutra turns an offering into cultivation: a mortal is a small burst (30% of a layer), a cultivator about a whole layer. Each offering costs karma (−15 for a mortal, −10 for a cultivator), impurity +12, Heaven's attention and infamy.", 20)
 	var cap := Demonic.captives(c)
 	if cap.is_empty():
-		_text("You hold no captives. Capture defeated cultivators with a Binding Talisman, or buy a mortal at the Puppet Village dark market.", 20, Color(0.45, 0.12, 0.08))
+		_text("You hold no captives. Capture defeated cultivators with a Binding Talisman, or buy a mortal at the Puppet Village Black Market.", 20, Color(0.45, 0.12, 0.08))
 	for i in cap.size():
 		var v: Dictionary = cap[i]
 		var label := "Offer %s%s" % [String(v.get("name", "a captive")), (" (%s)" % Cultivation.realm_label(int(v.realm), int(v.layer))) if String(v.kind) == "cultivator" else ""]
@@ -752,7 +721,7 @@ func _open_spoils() -> void:
 	if lvl == 2:
 		var have := []
 		for part in Demonic.parts(d):
-			have.append("%s: %s" % ["Root" if part == "root" else Talents.KIND_NAME[part], Demonic.part_name(d, part)])
+			have.append("%s: %s" % ["Spiritual root" if part == "root" else Talents.KIND_NAME[part], Demonic.part_name(d, part)])
 		_text("Your divine sense reads them: " + " · ".join(have), 19, Color(0.24, 0.13, 0.38))
 	else:
 		_text("Their talents are hidden from your divine sense.", 19, Color(0.24, 0.18, 0.13))
@@ -768,7 +737,7 @@ func _open_spoils() -> void:
 	var bc := _btn("Capture them (a Binding Talisman; you have %d)" % int(c.combat_items.get("tal_bind", 0)), func(): done.call(Demonic.capture(life, d)))
 	bc.disabled = not Demonic.can_capture(life)
 	if Demonic.knows(c, "sutra_blood"):
-		_btn("Devour their cultivation (+%d base; impurity, karma −5, infamy)" % roundi(0.35 * Cultivation.base_needed(int(d.realm), int(d.layer))), func(): done.call(Demonic.devour(life, d)))
+		_btn("Devour their cultivation (+%d cultivation base; impurity, karma −5, infamy)" % roundi(0.35 * Cultivation.base_needed(int(d.realm), int(d.layer))), func(): done.call(Demonic.devour(life, d)))
 	if Demonic.knows(c, "canon_graft"):
 		var ch := Demonic.graft_chance(life, d)
 		for part in Demonic.parts(d):
@@ -778,7 +747,7 @@ func _open_spoils() -> void:
 func _open_forging() -> void:
 	_open_dialog("Body forging")
 	var s := Forging.stage(c)
-	_text("Forge your body like an artifact: nine stages of baths and pain. Each stage needs beast materials, Tempering Bath Herbs and the right bath; then Body + Dao Heart + Vitality must outlast the pain (your root's elements help in matching baths). A month per attempt; failure costs the materials and weeks of injury. Forged so far: %d / 9%s." % [s,
+	_text("Forge your body like an artifact: nine stages of baths and pain. Each stage needs beast materials, Tempering Bath Herbs and the right bath; then Body + Dao Heart + Life Force must outlast the pain (your root's elements help in matching baths). A month per attempt; failure costs the materials and weeks of injury. Forged so far: %d / 9%s." % [s,
 		(" (" + ", ".join(Forging.STAGES.slice(0, s).map(func(x): return String(x.name))) + ")") if s > 0 else ""], 20)
 	var st := Forging.next_stage(c)
 	if st.is_empty():
@@ -794,7 +763,7 @@ func _open_forging() -> void:
 		var gains := []
 		for k in st.attrs:
 			gains.append("%s +%d" % [Attributes.NAME[k], int(st.attrs[k])])
-		_text("It gives: %s%s%s%s." % [", ".join(gains), (", HP +%d%%" % roundi(float(st.hp) * 100)) if st.has("hp") else "", (", damage taken −%d%%" % roundi(float(st.dr) * 100)) if st.has("dr") else "",
+		_text("It gives: %s%s%s%s." % [", ".join(gains), (", Vitality +%d%%" % roundi(float(st.hp) * 100)) if st.has("hp") else "", (", damage taken −%d%%" % roundi(float(st.dr) * 100)) if st.has("dr") else "",
 			{"golden_skeleton": ", a Golden Skeleton", "golden_blood": ", Golden Blood (masters the Burning Blood curse)", "meridians": ", forged meridians (master Severed Yin)", "divine_body": ", a Forged Divine Body"}.get(String(st.get("special", "")), "")], 20, Color(0.15, 0.25, 0.12))
 		var why := Forging.blocker(life)
 		if why != "":
@@ -841,7 +810,7 @@ func _open_missions(msg := "") -> void:
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
 	if MissionHall.is_servant(life):
-		_text("Servant chores (杂役): no fighting, a little contribution. A servant with %d contribution at Qi Condensation %d may sit the outer-disciple examination." % [MissionHall.PROMOTE_CP, MissionHall.PROMOTE_LAYER], 19, Color(0.24, 0.18, 0.13))
+		_text("Servant chores (杂役): no fighting, a little contribution. A servant with %d contribution at %s may sit the outer-disciple examination." % [MissionHall.PROMOTE_CP, Cultivation.realm_label(1, MissionHall.PROMOTE_LAYER)], 19, Color(0.24, 0.18, 0.13))
 		for ch in MissionHall.CHORES:
 			_btn("%s · %d days · +%d contribution, +%d stones" % [ch.title, int(ch.days), int(ch.cp), int(ch.stones)], func():
 				var r := MissionHall.do_chore(life, String(ch.id))
@@ -932,7 +901,7 @@ func _open_bounties(msg := "") -> void:
 	_btn("Close", _close_dialog)
 
 func _open_store(store := "market") -> void:
-	var title := "Sect store · %s (disciple prices)" % c.sect if store == "sect" else String(WorldMap.MARKETS.get(store, {}).get("name", "Market"))
+	var title := "Treasure Pavilion · %s (disciple prices)" % c.sect if store == "sect" else String(WorldMap.MARKETS.get(store, {}).get("name", "Market"))
 	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
 	if store != "sect" and not c.materials.is_empty():
 		var mult := float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0))
@@ -959,7 +928,7 @@ func _open_store(store := "market") -> void:
 		var p2 := life.price(q, store)
 		if p2 <= 0:
 			continue
-		var b2 := _btn("Buy %s — %d stones (battle quick item)" % [_quick_name(q), p2], func():
+		var b2 := _btn("Buy %s — %d stones (pouch item)" % [_quick_name(q), p2], func():
 			if life.buy(q, store):
 				_refresh()
 				_open_store(store))
@@ -973,7 +942,7 @@ func _open_store(store := "market") -> void:
 				c.spirit_stones -= cp
 				c.flags["captives"] = Demonic.captives(c) + [{"kind": "mortal", "name": "a mortal captive", "realm": 0, "layer": 0}]
 				Demonic.karma(life, -3.0)
-				c.add_log("Bought a mortal captive at the Puppet Village dark market.")
+				c.add_log("Bought a mortal captive at the Puppet Village Black Market.")
 				_refresh()
 				_open_store(store))
 		cb.disabled = c.spirit_stones < cp
@@ -1004,13 +973,13 @@ func _open_store(store := "market") -> void:
 	if store == "peddler":
 		_text("The peddler charges extra for carrying it all the way out here, and pays less for your materials.", 19, Color(0.24, 0.18, 0.13))
 	elif store != "sect" and life.has_sect_store():
-		_text("Your sect store sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.24, 0.18, 0.13))
+		_text("The Treasure Pavilion sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 
 # --- M1b: rooms, tavern, rest, journal, settings, travel, events
 func _open_rooms() -> void:
 	_open_dialog("Quiet Rooms · Wanbao City")
-	_text("A sealed room above the Grand Market with a small spirit-gathering array: qi %.1f, and nobody disturbs you. %d spirit stones a month." % [WorldMap.ROOM_QI, WorldMap.ROOM_RENT], 21)
+	_text("A sealed room above the Grand Market with a small spirit-gathering formation: Qi %.1f, and nobody disturbs you. %d spirit stones a month." % [WorldMap.ROOM_QI, WorldMap.ROOM_RENT], 21)
 	var cv: Dictionary = c.caves.get("wanbao_city", {})
 	if String(cv.get("kind", "")) == "rent" and c.day < float(cv.until):
 		_text("Your room is paid until %s." % Life.date_text(float(cv.until)), 20, Color(0.2, 0.35, 0.2))
@@ -1168,54 +1137,6 @@ func _combat_numbers() -> Dictionary:
 	var spec := Arts.basic_spec(c.form, c.element(), {"affixes": [], "mastery": 5}, float(hs.power))
 	return {"hp": float(hs.hp), "power": float(hs.power), "tier": float(hs.tier), "spec": spec}
 
-func _open_stats() -> void:
-	_open_dialog("Combat stats · %s" % c.label())
-	var n := _combat_numbers()
-	var spec: Dictionary = n.spec
-	var el: Dictionary = Arts.ELEMENTS[c.element()]
-	var notes := []
-	if c.injury_days > 0.0: notes.append("injured: −15% power")
-	if c.declining(): notes.append("old age: −10% power and HP")
-	var cond := ("  (" + ", ".join(notes) + ")") if notes.size() > 0 else ""
-	_text("HP %d — how much damage you can take before you fall.%s" % [roundi(n.hp), cond])
-	_text("Power ×%.2f — multiplies all your damage (basic art, techniques, flying swords)." % n.power)
-	_text("Qi 100 (+7/s) — pays for techniques; Ward (Shift) drains it while held.")
-	_text("Basic art: %s · %s — %d damage per hit, %.1f hits/s, range ≈ %d, %d projectile(s)." % [Arts.FORMS[c.form].name, el.name,
-		roundi(float(spec.dmg)), 1.0 / float(spec.interval), roundi(float(spec.speed) * float(spec.life)), int(spec.count)])
-	var fx := []
-	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal"]:
-		if el.has(k): fx.append(k.replace("_", " "))
-	_text("Element %s on hit: %s." % [el.name, ", ".join(fx) if fx.size() > 0 else "none (pure qi)"])
-	_text("Movement 330 · Dash stamina 3 (+0.9/s) · Realm tier %.2f — your shots grow and hit harder against lower realms, and weaker against higher ones." % n.tier)
-	_text("These numbers rise with every breakthrough (Qi Condensation 1 → 15 → Foundation).", 19, Color(0.24, 0.18, 0.13))
-	_btn("Close", _close_dialog)
-
-func _open_art() -> void:
-	_open_dialog("Basic art")
-	_text("Choose the form of your basic attack from the manuals you own. (The full arts collection and loadouts come in later blocks.)", 20)
-	var forms := []
-	for m in c.manuals:
-		if not String(m.form) in forms:
-			forms.append(String(m.form))
-	for f in forms:
-		var b := _btn("%s%s" % [Arts.FORMS[f].name, "  (current)" if f == c.form else ""], func():
-			c.form = f
-			life.autosave()
-			_close_dialog())
-		b.disabled = f == c.form
-	# M1b.2b: switch your basic attack's element among your root's elements (the Chaos Body: any of the five)
-	var els := Talents.switchable(c.root, String(c.physique.get("id", "")) == "chaos_body")
-	if els.size() > 1:
-		_text("Element of your basic attack (from your root):", 21)
-		for e in els:
-			var eb := _btn("%s%s" % [Talents.el_name(e), "  (current)" if e == c.element() else ""], func():
-				c.basic_element = e
-				life.autosave()
-				_close_dialog())
-			eb.disabled = e == c.element()
-	_btn("Close", _close_dialog)
-
-# --- death
 func _death_screen() -> void:
 	_open_dialog("Your life has ended")
 	_text("%s died at %d of %s." % [c.name, floori(c.age_years()), c.cause_of_death], 26, Color(0.45, 0.08, 0.05))

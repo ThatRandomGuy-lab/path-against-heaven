@@ -9,7 +9,7 @@ var settings: SettingsPanel
 const ELEMS := ["fire", "water", "lightning", "metal", "wood", "earth", "ice", "wind", "blood", "none"]
 const FORMS := ["sword", "saber", "spear", "fist", "palm", "finger", "spell"]
 const MODES := [["map", "Hunt: Baishou Forest (Silvermane Wolf King)"], ["duel_rival", "Duel: Rival Disciple"],
-	["duel_elder", "Life-and-Death Duel: Rogue Core Formation Elder"], ["stress", "Developer: bullet stress test"]]
+	["duel_elder", "Life-and-Death Duel: Rogue Elder (Core Formation)"], ["stress", "Developer: bullet stress test"]]
 
 func _ready() -> void:
 	Controls.ensure()
@@ -68,7 +68,7 @@ func _ready() -> void:
 			lb.disabled = Life.list_lives().filter(func(x): return x.alive and not x.incompatible).is_empty()
 	# M1b.2c: saves from before free creation cannot continue (new game required; the old save is kept)
 	if not Life.list_lives().filter(func(x): return x.alive and x.incompatible).is_empty():
-		var note := Ui.label("Your saved life was made before free creation (M1b.2c). Start a new life to play it; the old save is kept, not deleted.", 20, Color(0.95, 0.85, 0.6))
+		var note := Ui.label("Your saved life was made before free creation. Start a new life to play it; the old save is kept, not deleted.", 20, Color(0.95, 0.85, 0.6))
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		note.custom_minimum_size = Vector2(900, 0)
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -96,11 +96,11 @@ func _ready() -> void:
 	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	sand_box.add_child(grid)
 	_row(grid, "Battle", MODES.map(func(m): return m[1]), 0, func(i): opts.mode = MODES[i][0])
-	_row(grid, "Element (spiritual root)", ELEMS.map(func(e): return "None (pure qi, form only)" if e == "none" else Arts.ELEMENTS[e].name), 0, func(i): opts.element = ELEMS[i])
+	_row(grid, "Element (spiritual root)", ELEMS.map(func(e): return "None (pure Qi, form only)" if e == "none" else Arts.ELEMENTS[e].name), 0, func(i): opts.element = ELEMS[i])
 	_row(grid, "Form (martial art)", FORMS.map(func(f): return Arts.FORMS[f].name), 0, func(i): opts.form = FORMS[i])
 	_row(grid, "Companions travelling with you", ["None (alone)", "1 companion", "2 companions", "3 companions"], 0, func(i): opts.companions = i)
 	_row(grid, "Situational help", ["None", "A friend happens to be nearby"], 0, func(i): opts.situational = "none" if i == 0 else "friend")
-	_row(grid, "Your realm", ["Foundation Establishment 1", "Qi Condensation 12 (Mystical Ability locked)"], 0, func(i): opts.realm = "fe" if i == 0 else "qc")
+	_row(grid, "Your realm", [Cultivation.realm_label(2, 0), Cultivation.realm_label(1, 12) + " (Mystical Ability locked)"], 0, func(i): opts.realm = "fe" if i == 0 else "qc")
 	var start := Button.new()
 	start.text = "Start battle"
 	start.custom_minimum_size = Vector2(420, 72)
@@ -139,7 +139,7 @@ func _ready() -> void:
 	out.add_theme_font_size_override("font_size", Ui.fs(24))
 	box.add_child(out)
 	var help := Label.new()
-	help.text = "WASD move · mouse aim · LMB basic art · RMB/Q/E techniques · R divine art · F mystical ability · Space movement · Shift ward\n1-5 quick items · Tab swap loadout · T auto-battle · X (hold) run · F1/F2/F3 companion commands · G take over · L loadout · Esc pause menu"
+	help.text = "WASD move · mouse aim · LMB basic art · RMB/Q/E techniques · R divine art · F mystical ability · Space movement art · Shift ward\n1–5 pouch items · Tab swap technique set · T auto-battle · X (hold) flee · F1/F2/F3 companion commands · G take over · L technique set · Esc pause menu"
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.add_theme_font_size_override("font_size", Ui.fs(19))
 	help.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))

@@ -118,11 +118,11 @@ func _short_realm(r: String) -> String:
 
 func _status_list(a: Actor) -> Array:
 	var list: Array = []
-	if a.buff_t > 0.0: list.append(["↑", Color(0.95, 0.6, 0.2), ""])
+	if a.buff_t > 0.0: list.append(["增", Color(0.95, 0.6, 0.2), ""])
 	if a.domain_buff: list.append(["墨", Color(0.7, 0.7, 0.75), ""])
 	if a.shield > 0.0: list.append(["盾", Color(0.6, 0.85, 1.0), ""])
 	if a.burn_t > 0.0: list.append(["火", Color(1, 0.45, 0.15), ""])
-	if a.chill > 0: list.append(["冰", Color(0.6, 0.9, 1.0), str(a.chill)])
+	if a.chill > 0: list.append(["寒", Color(0.6, 0.9, 1.0), str(a.chill)])
 	if a.slow_t > 0.0: list.append(["缓", Color(0.4, 0.6, 1.0), ""])
 	if a.poison_t > 0.0: list.append(["毒", Color(0.4, 0.9, 0.3), ""])
 	if a.armor_break_t > 0.0: list.append(["破", Color(0.9, 0.85, 0.6), ""])
@@ -153,7 +153,7 @@ func _player_frame(p: Actor) -> void:
 	var hpmax := p.max_hp if p.max_hp < 1e8 else 1.0
 	_bar(Rect2(142, 64, 370, 20), p.hp / p.max_hp, HP_COL, false, p.shield / hpmax,
 		("%d / %d" % [p.hp, p.max_hp]) + (("  +%d" % p.shield) if p.shield > 0 else "") if p.max_hp < 1e8 else "∞")
-	_bar(Rect2(142, 92, 280, 12), p.qi / p.max_qi, QI_COL, false, 0.0, "%d qi" % p.qi)
+	_bar(Rect2(142, 92, 280, 12), p.qi / p.max_qi, QI_COL, false, 0.0, "%d Qi" % p.qi)
 	for k in int(p.max_stamina):
 		draw_circle(Vector2(442 + k * 20, 98), 6, Color(0.55, 0.95, 0.55) if p.stamina >= k + 1 else Color(0.2, 0.3, 0.2))
 	_statuses(Vector2(154, 124), p)
@@ -184,7 +184,7 @@ func _inspect_lines(t: Actor) -> Array:
 	if lvl == 2:
 		var b := Talents.best(npc.root)
 		var m := Talents.mutation(npc.root)
-		lines.append("Root: %s · %s %d" % [Talents.tier_name(npc.root).replace(" (rare)", "").replace(" (very rare)", ""), Talents.el_name(m if m != "" else String(b[0])), int(npc.root.elements[m]) if m != "" else int(b[1])])
+		lines.append("Spiritual root: %s · %s %d" % [Talents.tier_name(npc.root).replace(" (rare)", "").replace(" (very rare)", ""), Talents.el_name(m if m != "" else String(b[0])), int(npc.root.elements[m]) if m != "" else int(b[1])])
 		for k in ["physique", "bone", "eye"]:
 			if not (npc[k] as Dictionary).is_empty():
 				lines.append("%s: %s" % [Talents.KIND_NAME[k], Talents.data(k, String(npc[k].id)).name])
@@ -325,7 +325,7 @@ func _draw() -> void:
 
 func _quick_items() -> void:
 	_panel(Rect2(14, 948, 5 * 66 + 12, 118), 14)
-	_text(Vector2(26, 970), "Quick items 1–5", 14, DIM)
+	_text(Vector2(26, 970), "Pouch 1–5", 14, DIM)
 	for i in 5:
 		var r := Rect2(24 + i * 66, 980, 58, 58)
 		_panel(r, 8, Color(0.02, 0.02, 0.02, 0.75), Color(0.5, 0.45, 0.35, 0.8))
@@ -366,7 +366,7 @@ func _flee(p: Actor) -> void:
 	if world.fleeing:
 		draw_arc(rc, 48, -PI / 2, -PI / 2 + TAU * world.flee_t / 1.5, 40, Color(1, 0.9, 0.5), 5.0)
 	draw_string(brush, rc + Vector2(-20, 13), "逃", HORIZONTAL_ALIGNMENT_LEFT, -1, 38, GOLD if world.flee_cd <= 0.0 else Color(0.45, 0.45, 0.45))
-	_text(rc + Vector2(-70, 66), "X  Run %d%%" % roundi(chance * 100), 13, TEXT, HORIZONTAL_ALIGNMENT_CENTER, 140)
+	_text(rc + Vector2(-70, 66), "X  Flee %d%%" % roundi(chance * 100), 13, TEXT, HORIZONTAL_ALIGNMENT_CENTER, 140)
 
 ## Skill slot: painted icon (or glyph), cooldown sweep, key chip, name.
 func _skill_box(pos: Vector2, s: Array, p: Actor) -> void:

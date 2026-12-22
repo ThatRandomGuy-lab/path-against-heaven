@@ -3,6 +3,8 @@ extends Control
 ## Click a place to see it; travel walks the road leg by leg while the calendar runs (events can fire per leg).
 
 const MAP_RECT := Rect2(30, 96, 1360, 930)
+## DESIGN/17: how a place's kind is named in its title line.
+const KIND_NAME := {"sect": "Sect", "town": "Town", "city": "City", "village": "Village", "camp": "Camp", "ground": "Hunting Ground", "spot": "Spirit Spot", "realm": "Secret Realm"}
 const KIND_GLYPH := {"sect": "宗", "town": "镇", "city": "城", "village": "村", "camp": "营", "ground": "猎", "spot": "灵", "realm": "秘"}
 const KIND_COL := {"sect": Color(0.55, 0.16, 0.12), "town": Color(0.42, 0.32, 0.2), "city": Color(0.62, 0.48, 0.12),
 	"village": Color(0.45, 0.38, 0.26), "camp": Color(0.36, 0.3, 0.2), "ground": Color(0.22, 0.32, 0.18), "spot": Color(0.2, 0.42, 0.5), "realm": Color(0.4, 0.22, 0.42)}
@@ -145,36 +147,36 @@ func _show_place(id: String) -> void:
 	var L: Dictionary = WorldMap.loc(id)
 	var R: Dictionary = WorldMap.REGIONS[L.region]
 	_txt(L.name, 32)
-	_txt("%s (%s) · %s" % [R.name, R.zh, String(L.kind).capitalize()], 19, Color(0.35, 0.28, 0.2))
+	_txt("%s (%s) · %s" % [R.name, R.zh, KIND_NAME.get(String(L.kind), String(L.kind).capitalize())], 19, Color(0.35, 0.28, 0.2))
 	_txt(L.desc, 20)
 	var cv: Dictionary = c.caves.get(id, {})
 	var qi_line := "Qi density %.1f" % float(L.qi)
 	if not cv.is_empty():
 		qi_line += "  ·  your %s here: %.1f" % [("hut" if id == "qinghe_outskirts" else "cave") if cv.kind == "own" else "rented room", float(cv.qi)]
 	if id == "spirit_spring" and life.spring_flowing():
-		qi_line = "Qi density 2.0 (the spring runs with qi!)"
+		qi_line = "Qi density 2.0 (the spring runs with Qi!)"
 	var pels := WorldMap.place_elements(id)
 	if not pels.is_empty():
 		qi_line += "  ·  element %s" % " + ".join(pels.map(func(e): return Talents.el_name(e)))
 	_txt(qi_line, 20, Color(0.2, 0.3, 0.45))
 	var hsp: Dictionary = life.world.get("hidden_spot", {})
 	if String(hsp.get("loc", "")) == id:
-		_txt("Your Spirit-Seeing Eye sees hidden qi here (until %s)." % Life.date_text(float(hsp.until)), 19, Color(0.15, 0.35, 0.2))
+		_txt("Your Spirit-Seeing Eye sees hidden Qi here (until %s)." % Life.date_text(float(hsp.until)), 19, Color(0.15, 0.35, 0.2))
 	var svc := []
 	var S: Dictionary = L.services
 	if S.has("market"): svc.append(WorldMap.MARKETS[S.market].name)
-	if S.has("sect"): svc.append("%s%s" % [S.sect, " (your sect store)" if c.sect == S.sect and c.rank != "servant" else (" (your sect)" if c.sect == S.sect else "")])
-	if S.has("rooms"): svc.append("Quiet Rooms for rent (qi %.1f)" % WorldMap.ROOM_QI)
+	if S.has("sect"): svc.append("%s%s" % [S.sect, " (your Treasure Pavilion)" if c.sect == S.sect and c.rank != "servant" else (" (your sect)" if c.sect == S.sect else "")])
+	if S.has("rooms"): svc.append("Quiet Rooms for rent (Qi %.1f)" % WorldMap.ROOM_QI)
 	if S.has("tavern"): svc.append("tavern (rumours)")
 	if S.has("inn"): svc.append("inn (rest)")
-	if S.has("pleasure"): svc.append("pleasure house")
+	if S.has("pleasure"): svc.append("House of Drifting Lanterns (18+)")
 	if not svc.is_empty():
 		_txt("Here: " + ", ".join(svc), 19)
 	var g := WorldMap.ground_at(id)
 	if g != "":
 		var gd: Dictionary = CombatWorld.GROUNDS[g]
 		var risk := ground_risk(g)
-		_txt("Hunting ground · %s · %s" % [_band_text(gd.band), {"level": "your level", "below": "below you: little insight", "danger": "DANGEROUS: above your realm"}[risk]], 20,
+		_txt("Hunting ground · %s · %s" % [_band_text(gd.band), {"level": "your realm", "below": "below you: little insight", "danger": "DANGEROUS: above your realm"}[risk]], 20,
 			{"level": Color(0.15, 0.4, 0.15), "below": Color(0.4, 0.38, 0.35), "danger": Color(0.6, 0.1, 0.05)}[risk])
 		if not life.ground_open(g):
 			_txt("Only %s disciples may hunt here." % Life.members_sect(String(gd.members)), 19, Color(0.5, 0.1, 0.05))
@@ -206,8 +208,7 @@ func _days(d: float) -> String:
 	return ("%d" % roundi(d)) if absf(d - roundf(d)) < 0.05 else "%.1f" % d
 
 func _band_text(band: Array) -> String:
-	var hi := int(band[1])
-	return "Qi Condensation %d–%s" % [int(band[0]), ("%d" % hi) if hi <= 15 else "Foundation"]
+	return Cultivation.band_text(band)
 
 func _enter_here() -> void:
 	if travelling:
@@ -448,18 +449,18 @@ class MapLayer extends Control:
 			draw_string_outline(font, p2 + Vector2(-nw / 2.0, rad + 20), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 5, Color(0.95, 0.92, 0.84, 0.9))
 			draw_string(font, p2 + Vector2(-nw / 2.0, rad + 20), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.15, 0.1, 0.07))
 		# legend (M1b.1b)
-		var lg := Rect2(528, size.y - 168, 300, 138)
+		var lg := Rect2(528, size.y - 192, 300, 162)
 		draw_rect(lg, Color(0.96, 0.92, 0.82, 0.88))
 		draw_rect(lg, Color(0.35, 0.22, 0.12, 0.9), false, 2.0)
-		var items := [["宗", "sect"], ["镇", "town"], ["城", "city"], ["猎", "hunting ground"], ["灵", "spirit spot"], ["营", "camp · 村 village"]]
+		var items := [["宗", "sect"], ["镇", "town"], ["城", "city"], ["猎", "hunting ground"], ["灵", "spirit spot"], ["营", "camp · 村 village"], ["秘", "secret realm"]]
 		for i in items.size():
 			var lp := lg.position + Vector2(16 + (i % 2) * 140, 24 + (i / 2) * 26)
 			draw_circle(lp, 10, Color(0.45, 0.3, 0.2))
 			draw_string(brush, lp + Vector2(-8, 7), items[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.98, 0.95, 0.88))
 			draw_string(font, lp + Vector2(16, 6), items[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.2, 0.14, 0.1))
-		var rings := [[Color(0.45, 0.85, 0.4), "your level"], [Color(0.95, 0.25, 0.15), "dangerous"], [Color(0.7, 0.7, 0.68), "below you"], [Color(1.0, 0.8, 0.25), "your cave"]]
+		var rings := [[Color(0.45, 0.85, 0.4), "your realm"], [Color(0.95, 0.25, 0.15), "dangerous"], [Color(0.7, 0.7, 0.68), "below you"], [Color(1.0, 0.8, 0.25), "your cave"]]
 		for i in rings.size():
-			var rp := lg.position + Vector2(16 + (i % 2) * 140, 104 + (i / 2) * 22)
+			var rp := lg.position + Vector2(16 + (i % 2) * 140, 128 + (i / 2) * 22)
 			draw_arc(rp, 8, 0, TAU, 20, rings[i][0], 3.0, true)
 			draw_string(font, rp + Vector2(16, 5), rings[i][1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0.2, 0.14, 0.1))
 		# your token: a red seal

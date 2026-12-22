@@ -75,10 +75,10 @@ static func describe(id: String) -> String:
 	var st: Dictionary = it.get("stats", {})
 	var out := []
 	if st.has("power"): out.append("+%d%% power" % roundi(float(st.power) * 100))
-	if st.has("hp"): out.append("+%d%% HP" % roundi(float(st.hp) * 100))
+	if st.has("hp"): out.append("+%d%% Vitality" % roundi(float(st.hp) * 100))
 	if st.has("dr"): out.append("−%d%% damage taken" % roundi(float(st.dr) * 100))
-	if st.has("qi"): out.append("+%d%% qi" % roundi(float(st.qi) * 100))
-	if st.has("qi_regen"): out.append("+%d%% qi regen" % roundi(float(st.qi_regen) * 100))
+	if st.has("qi"): out.append("+%d%% Qi" % roundi(float(st.qi) * 100))
+	if st.has("qi_regen"): out.append("+%d%% Qi regen" % roundi(float(st.qi_regen) * 100))
 	if st.has("crit"): out.append("+%d%% crit" % roundi(float(st.crit) * 100))
 	if st.has("move"): out.append("+%d%% move speed" % roundi(float(st.move) * 100))
 	if st.has("stamina"): out.append("+%d%% stamina regen" % roundi(float(st.stamina) * 100))
@@ -88,7 +88,7 @@ static func describe(id: String) -> String:
 		out.append("%s +%d" % [Attributes.NAME[k], int(at[k])])
 	if it.has("skill"):
 		var sk := Arts.tech(String(it.skill))
-		out.append("skill: %s (cooldown %ds)" % [sk.get("name", "?"), roundi(float(sk.get("cd", 0)))])
+		out.append("ability: %s (cooldown %ds)" % [sk.get("name", "?"), roundi(float(sk.get("cd", 0)))])
 	return ", ".join(out) if not out.is_empty() else "no bonus"
 
 ## Sum of the equipped gear's stats.

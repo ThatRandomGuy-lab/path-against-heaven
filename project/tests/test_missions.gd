@@ -50,7 +50,7 @@ func _initialize() -> void:
 	var day0 := q.c.day
 	var r := MissionHall.do_chore(q, "herbs")
 	check(q.c.contribution == 8 and is_equal_approx(q.c.day - day0, 10.0) and r.contains("+8 contribution"), "tending the herb garden: 10 days, +8 contribution")
-	check(not MissionHall.can_take_exam(q) and MissionHall.exam_needs(q).contains("8 / 100 contribution") and MissionHall.exam_needs(q).contains("Qi Condensation 5"), "the examination needs 100 contribution and Qi Condensation 5")
+	check(not MissionHall.can_take_exam(q) and MissionHall.exam_needs(q).contains("8 / 100 contribution") and MissionHall.exam_needs(q).contains("Qi Condensation, 5th Layer"), "the examination needs 100 contribution and Qi Condensation 5")
 	q.c.contribution = 100
 	check(not MissionHall.can_take_exam(q), "100 contribution alone is not enough below Qi Condensation 5")
 	q.c.layer = 5

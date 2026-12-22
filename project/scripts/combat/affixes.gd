@@ -16,9 +16,9 @@ const POOL := {
 	"homing":  {"name": "Seeking Spirit",   "desc": "projectiles home in",        "fx": {"homing": 1.0}},
 	"split":   {"name": "Shattering Star",  "desc": "splits into 3 on hit",       "fx": {"split": 3}, "min_grade": 1},
 	"area":    {"name": "Vast Domain",      "desc": "+25% size",                  "mul": {"radius": 1.25}},
-	"refund":  {"name": "Returning Breath", "desc": "+1 qi on hit",               "fx": {"qi_refund": 1.0}},
-	"haste":   {"name": "Swift Hand",       "desc": "-15% attack interval",       "mul": {"interval": 0.85}},
-	"leech":   {"name": "Blood Drinker",    "desc": "5% life steal",              "fx_add": {"lifesteal": 0.05}},
+	"refund":  {"name": "Returning Breath", "desc": "+1 Qi on hit",               "fx": {"qi_refund": 1.0}},
+	"haste":   {"name": "Swift Hand",       "desc": "−15% attack interval",       "mul": {"interval": 0.85}},
+	"leech":   {"name": "Blood Drinker",    "desc": "5% lifesteal",              "fx_add": {"lifesteal": 0.05}},
 	"burn":    {"name": "Heart Fire",       "desc": "adds burn",                  "fx_add": {"burn": 3.0}},
 	"chain":   {"name": "Thunder Thread",   "desc": "chains to 1 enemy",          "fx_add": {"chain": 1}},
 	"crit":    {"name": "Fatal Point",      "desc": "+10% crit chance",           "fx_add": {"crit": 0.10}},
@@ -65,5 +65,5 @@ static func describe(affixes: Array, mastery: int) -> String:
 	var parts: Array = []
 	for i in affixes.size():
 		var a: Dictionary = POOL[affixes[i]]
-		parts.append(("" if i < n else "[locked] ") + "%s: %s" % [a.name, a.desc])
+		parts.append(("" if i < n else "(locked) ") + "%s: %s" % [a.name, a.desc])
 	return "\n".join(parts) if parts.size() > 0 else "(no affixes)"

@@ -5,8 +5,8 @@ extends PanelContainer
 var world: CombatWorld
 var _box: VBoxContainer
 
-const COND_LABEL := {"always": "Always", "hp_below": "My HP below %", "qi_above": "My Qi above %",
-	"enemy_close": "Enemy closer than", "enemy_far": "Enemy farther than", "bullets_near": "Bullets about to hit me"}
+const COND_LABEL := {"always": "Always", "hp_below": "My Vitality below %", "qi_above": "My Qi above %",
+	"enemy_close": "Enemy closer than", "enemy_far": "Enemy farther than", "bullets_near": "Shots about to hit me"}
 const VALUES := [0, 20, 40, 60, 80, 150, 300]
 
 func _ready() -> void:

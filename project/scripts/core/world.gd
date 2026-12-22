@@ -52,7 +52,7 @@ static func _spring(l: Life) -> void:
 		return
 	if l.rng.randf() < 0.012:   # ≈ once every 7 years
 		l.world.flags["spring_until"] = l.c.day + 90.0
-		l.add_rumour("Hunters swear the hidden Spirit Spring in Baishou runs with qi again. It never lasts long.")
+		l.add_rumour("Hunters swear the hidden Spirit Spring in Baishou runs with Qi again. It never lasts long.")
 
 # ---------------------------------------------------------------- M1b.2c 2.5: the Xuesha raids 血煞宗劫掠
 ## Your answers (2026-12-22): every 3–5 years (the first 1.5–3 years into a life), 3 months, rumoured 1–2 months

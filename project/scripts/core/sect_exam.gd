@@ -97,7 +97,7 @@ static func join(l: Life) -> String:
 		l.world.erase("missions")   # a fresh Mission Hall record for the new sect
 	var rk := "an outer disciple" if outer else "a servant disciple"
 	l.c.add_log("Passed the entrance examination of the %s and joined as %s." % [e.sect, rk], true)
-	return "You are %s of the %s %s now. A room is yours on the mountain (qi %.1f)." % [rk, e.sect, e.zh, WorldMap.START_CAVE_QI]
+	return "You are %s of the %s %s now. A room is yours on the mountain (Qi %.1f)." % [rk, e.sect, e.zh, WorldMap.START_CAVE_QI]
 
 ## Monthly: a rumour a month before each examination (only while you could still take it).
 static func month(l: Life) -> void:

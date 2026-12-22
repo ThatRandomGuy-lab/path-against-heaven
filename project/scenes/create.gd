@@ -244,7 +244,7 @@ func _build_identity(pv: VBoxContainer) -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		grow.add_child(b)
 		gender_btns[g] = b
-	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. Your looks come with the M2 art round.", 19, 760))
+	col.add_child(_wrap("Every life begins at fifteen or sixteen: a mortal youth on the first rung of Qi Condensation. (Portrait art comes in a later art pass.)", 19, 760))
 
 func _set_gender(g: String) -> void:
 	gender = g
@@ -323,7 +323,7 @@ func _set_start(s: String) -> void:
 func _build_root(pv: VBoxContainer) -> void:
 	var mrow := _row(16)
 	pv.add_child(mrow)
-	mode_btns["fate"] = _choice_btn("Fate: the testing stone decides\n+5 hidden Fortune · rerolls", 530, func(): _set_mode("fate"))
+	mode_btns["fate"] = _choice_btn("Fate: the Spirit-root Testing Stone decides\n+5 hidden Fortune · rerolls", 530, func(): _set_mode("fate"))
 	mode_btns["choice"] = _choice_btn("Choice: spend 12 points\nNo bonus · leftovers become attributes", 530, func(): _set_mode("choice"))
 	for k in mode_btns:
 		mrow.add_child(mode_btns[k])
@@ -415,10 +415,10 @@ func _build_talents(pv: VBoxContainer) -> void:
 
 func _talent_item(k: String, id: String) -> String:
 	if id == "":
-		return "0 · no %s" % Talents.KIND_NAME[k].to_lower()
+		return "0 · none"
 	var d := Talents.data(k, id)
 	var cost := Creation.talent_cost(k, id)
-	return "%s · %s (%s)" % [("+%d back" % -cost) if cost < 0 else str(cost), String(d.name), String(d.tier)]
+	return "%s · %s (%s)" % [("+%d back" % -cost) if cost < 0 else str(cost), String(d.name), String(d.tier).capitalize()]
 
 ## Choice: place or take back one attribute point (cap 25 at birth, never more than the leftover pool).
 func _place(a: String, d: int) -> void:
@@ -748,12 +748,12 @@ func _refresh(restart_stone := false, flip := "") -> void:
 	attr_label.text = "[table=3]" + "".join(cells) + "[/table]"
 	var sd: Dictionary = Cultivation.STARTS[start]
 	var lines := []
-	lines.append("[b]%s[/b] · %s" % [_display_name(), gender])
+	lines.append("[b]%s[/b] · %s" % [_display_name(), gender.capitalize()])
 	lines.append("Start: %s (%s)" % [sd.name, sd.sect if String(sd.sect) != "" else "no sect"])
 	lines.append("Destiny: %s" % ("Fate (rolled, +5 hidden Fortune)" if fate else "Choice (12 points)"))
 	for k in ["physique", "bone", "eye"]:
 		var tid := String((tl[k] as Dictionary).get("id", ""))
-		lines.append("%s: %s" % [Talents.KIND_NAME[k], "none" if tid == "" else "%s (%s)" % [String(Talents.data(k, tid).name), String(Talents.data(k, tid).tier)]])
+		lines.append("%s: %s" % [Talents.KIND_NAME[k], "none" if tid == "" else "%s (%s)" % [String(Talents.data(k, tid).name), String(Talents.data(k, tid).tier).capitalize()]])
 	lines.append("Difficulty: %s · when you die: %s" % [_diff_name(), _death_name()])
 	lines.append("Save: slot %s" % slot.trim_prefix("life"))
 	summary.text = "\n".join(lines)
@@ -841,7 +841,7 @@ class RootStone extends Control:
 			draw_rect(r, Color(0.16, 0.15, 0.17, 0.95))
 			draw_rect(r, Color(0.75, 0.6, 0.3), false, 3.0)
 		draw_rect(r.grow(-14), Color(0.03, 0.03, 0.04, 0.55))
-		draw_string(font, Vector2(28, 44), "Root-testing stone", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.95, 0.85, 0.6))
+		draw_string(font, Vector2(28, 44), "Spirit-root Testing Stone", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.95, 0.85, 0.6))
 		if root.is_empty():
 			return
 		var bars := Talents.root_bars(root)
@@ -932,7 +932,7 @@ class FateTablet extends Control:
 		var id := String(talent.get("id", ""))
 		if id == "":
 			draw_string(font, Vector2(16, 90), "None", HORIZONTAL_ALIGNMENT_LEFT, size.x - 30, 22, Color(0.9, 0.88, 0.8))
-			draw_string(font, Vector2(16, 118), "an ordinary %s" % ("body" if kind == "physique" else ("frame" if kind == "bone" else "pair of eyes")), HORIZONTAL_ALIGNMENT_LEFT, size.x - 30, 15, Color(0.8, 0.78, 0.7))
+			draw_string(font, Vector2(16, 118), "an ordinary %s" % ("body" if kind == "physique" else ("set of bones" if kind == "bone" else "pair of eyes")), HORIZONTAL_ALIGNMENT_LEFT, size.x - 30, 15, Color(0.8, 0.78, 0.7))
 			return
 		var d := Talents.data(kind, id)
 		var tc: Color = Talents.TIER_COL.get(d.tier, Color.WHITE)

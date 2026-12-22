@@ -156,7 +156,7 @@ func _initialize() -> void:
 	root.add_child(hw)
 	hw.setup("map", fo2)
 	check(hw.boss == null, "the hub's wolf hunt leaves the Wolf King out")
-	check(is_equal_approx(hw.hero.power, float(fo2.hero_stats.power)) and hw.hero.realm_name == "Qi Condensation 1", "the hero fights at the cultivator's realm")
+	check(is_equal_approx(hw.hero.power, float(fo2.hero_stats.power)) and hw.hero.realm_name == "Qi Condensation, 1st Layer", "the hero fights at the cultivator's realm")
 	hw.player_auto = true
 	hw.simulate(120.0)
 	var hr: Dictionary = hw.life_result()

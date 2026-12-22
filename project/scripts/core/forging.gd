@@ -93,7 +93,7 @@ static func attempt(l: Life) -> String:
 			c.injury_days = maxf(c.injury_days, l.rng.randf_range(20.0, 40.0))
 		c.add_log("Body forging failed at the %s stage." % st.name)
 		l.autosave()
-		return "The %s breaks you instead of remaking you. The materials are spent%s. (Body + Dao Heart + Vitality %d against %d.)" % [
+		return "The %s breaks you instead of remaking you. The materials are spent%s. (Body + Dao Heart + Life Force %d against %d.)" % [
 			BATHS[st.bath].name, "" if String(c.physique.get("id", "")) == "vajra" else "; weeks of injury", roundi(roll), roundi(float(st.diff))]
 	c.flags["forge_stage"] = stage(c) + 1
 	for k in st.attrs:

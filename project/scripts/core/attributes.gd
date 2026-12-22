@@ -5,19 +5,19 @@ extends RefCounted
 
 const LIST := ["comprehension", "body", "divine_sense", "dao_heart", "fortune", "charm", "soul", "qi_control", "vitality"]
 const NAME := {"comprehension": "Comprehension", "body": "Body", "divine_sense": "Divine Sense", "dao_heart": "Dao Heart",
-	"fortune": "Fortune", "charm": "Charm", "soul": "Soul", "qi_control": "Qi Control", "vitality": "Vitality"}
+	"fortune": "Fortune", "charm": "Charm", "soul": "Soul", "qi_control": "Qi Control", "vitality": "Life Force"}
 const CN := {"comprehension": "悟性", "body": "体魄", "divine_sense": "神识", "dao_heart": "道心", "fortune": "气运",
 	"charm": "魅力", "soul": "魂力", "qi_control": "控气", "vitality": "生机"}
 const DESC := {
 	"comprehension": "Art mastery speed, insight events, breakthrough chance, riddles.",
-	"body": "Max HP, physical-form damage, damage taken, injury recovery, graft success.",
+	"body": "Max Vitality, physical-form damage, damage taken, injury recovery, graft success.",
 	"divine_sense": "Faint in QC: spot ambushes, sense treasure, inspect others. From Foundation: flying swords, artifacts, soul attacks.",
 	"dao_heart": "Cultivation speed, breakthroughs, heart demon, foundation quality, impurity resistance.",
-	"fortune": "Loot, fortunate events, the foundation's fate roll, a little crit. Hidden: only a word shows.",
-	"charm": "Prices, NPC favour, event options.",
+	"fortune": "Spoils, fortunate events, the foundation's fate roll, a little crit. Hidden: only a word shows.",
+	"charm": "Prices, how people warm to you, event options.",
 	"soul": "Soul attack and defence, damage against your heart demon, illusion resistance.",
-	"qi_control": "Technique qi cost, qi regeneration, crit, spell and finger damage, cooldowns.",
-	"vitality": "Lifespan, HP regeneration, injury recovery, graft success.",
+	"qi_control": "Technique Qi cost, Qi regeneration, crit, spell and finger damage, cooldowns.",
+	"vitality": "Lifespan, Vitality regeneration, injury recovery, graft success.",
 }
 const AVG := 15.0
 const GRADES := [[0, "Poor"], [10, "Ordinary"], [20, "Good"], [35, "Excellent"], [50, "Outstanding"], [70, "Peerless"], [90, "Heaven-defying"]]

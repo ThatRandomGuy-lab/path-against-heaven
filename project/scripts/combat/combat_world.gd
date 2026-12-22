@@ -55,10 +55,10 @@ var strike_hits := 0              # M1b.2c 1.3a: telegraphed strikes that actual
 var tech_hits := {}               # M1b.2c 1.3b: per-tech direct hits on the hero (boulder, dive, charge, lunge); auto-dodge tests
 
 const ENEMIES := {
-	"wolf":       {"name": "Spirit Wolf", "realm": "Qi Condensation 6", "tier": 1.5, "rig": "wolf", "scale": 0.15, "kind": "beast", "hp": 70.0, "speed": 300.0, "radius": 34.0, "techs": ["bite", "pounce"], "range": 70.0, "dodge": 0.0, "level": 1.0},
-	"wolf_alpha": {"name": "Wolf Alpha", "realm": "Qi Condensation 10", "tier": 1.75, "rig": "wolf", "scale": 0.20, "kind": "beast", "hp": 170.0, "speed": 320.0, "radius": 44.0, "techs": ["howl", "pounce", "bite"], "range": 80.0, "dodge": 0.0, "level": 1.2},
-	"cub":        {"name": "Wolf Cub", "realm": "Qi Condensation 2", "tier": 1.0, "rig": "wolf", "scale": 0.085, "kind": "swarm", "hp": 16.0, "speed": 370.0, "radius": 20.0, "techs": ["nip"], "range": 40.0, "dodge": 0.0, "level": 0.6},
-	"wolf_king":  {"name": "Silvermane Wolf King", "realm": "Foundation Peak · Beast King", "tier": 2.75, "rig": "wolf", "scale": 0.55, "kind": "boss", "hp": 5200.0, "speed": 250.0, "radius": 110.0, "techs": ["sweep", "stomp", "howl_wave", "summon_cubs"], "range": 200.0, "dodge": 0.0, "level": 2.0},
+	"wolf":       {"name": "Spirit Wolf", "realm": "Qi Condensation, 6th Layer", "tier": 1.5, "rig": "wolf", "scale": 0.15, "kind": "beast", "hp": 70.0, "speed": 300.0, "radius": 34.0, "techs": ["bite", "pounce"], "range": 70.0, "dodge": 0.0, "level": 1.0},
+	"wolf_alpha": {"name": "Alpha Wolf", "realm": "Qi Condensation, 10th Layer", "tier": 1.75, "rig": "wolf", "scale": 0.20, "kind": "beast", "hp": 170.0, "speed": 320.0, "radius": 44.0, "techs": ["howl", "pounce", "bite"], "range": 80.0, "dodge": 0.0, "level": 1.2},
+	"cub":        {"name": "Wolf Cub", "realm": "Qi Condensation, 2nd Layer", "tier": 1.0, "rig": "wolf", "scale": 0.085, "kind": "swarm", "hp": 16.0, "speed": 370.0, "radius": 20.0, "techs": ["nip"], "range": 40.0, "dodge": 0.0, "level": 0.6},
+	"wolf_king":  {"name": "Silvermane Wolf King", "realm": "Foundation Establishment, Peak Stage · Beast King", "tier": 2.75, "rig": "wolf", "scale": 0.55, "kind": "boss", "hp": 5200.0, "speed": 250.0, "radius": 110.0, "techs": ["sweep", "stomp", "howl_wave", "summon_cubs"], "range": 200.0, "dodge": 0.0, "level": 2.0},
 	# M1a.1 beasts (base stats; each hunting ground scales them to its realm band)
 	"boar":       {"name": "Iron-hide Boar", "realm": "", "tier": 1.5, "rig": "boar", "scale": 0.17, "kind": "beast", "hp": 150.0, "speed": 270.0, "radius": 46.0, "techs": ["charge", "tusk"], "range": 110.0, "dodge": 0.0, "level": 1.0, "armor": 0.25},
 	"boar_king":  {"name": "Iron-hide Boar King", "realm": "", "tier": 1.9, "rig": "boar", "scale": 0.30, "kind": "boss", "hp": 3000.0, "speed": 250.0, "radius": 82.0, "techs": ["charge", "tusk", "stomp"], "range": 150.0, "dodge": 0.0, "level": 1.4, "armor": 0.3},
@@ -68,11 +68,11 @@ const ENEMIES := {
 	"serpent_queen": {"name": "Venom Serpent Queen", "realm": "", "tier": 2.1, "rig": "serpent", "scale": 0.34, "kind": "boss", "hp": 3600.0, "speed": 270.0, "radius": 80.0, "techs": ["spit", "lunge", "venom_rain"], "range": 420.0, "dodge": 0.0, "level": 1.5},
 	"hawk":       {"name": "Thunder Hawk", "realm": "", "tier": 1.8, "rig": "hawk", "scale": 0.16, "kind": "beast", "hp": 160.0, "speed": 380.0, "radius": 40.0, "techs": ["dive", "thunder_call"], "range": 480.0, "dodge": 0.25, "level": 1.15, "fly": 70.0},
 	"hawk_lord":  {"name": "Thunder Hawk Lord", "realm": "", "tier": 2.3, "rig": "hawk", "scale": 0.26, "kind": "boss", "hp": 4000.0, "speed": 360.0, "radius": 80.0, "techs": ["dive", "thunder_call", "storm"], "range": 520.0, "dodge": 0.0, "level": 1.6, "fly": 90.0},
-	"rogue":      {"name": "Rogue Disciple", "realm": "Qi Condensation 12", "tier": 1.75, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
+	"rogue":      {"name": "Rogue Disciple", "realm": "Qi Condensation, 12th Layer", "tier": 1.75, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 170.0, "speed": 290.0, "radius": 28.0, "element": "fire", "form": "sword", "techs": ["fan3"], "range": 360.0, "dodge": 0.35, "level": 1.0, "tint": Color(1.0, 0.72, 0.62)},
 	"caster":     {"name": "Tide Adept", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 150.0, "speed": 270.0, "radius": 28.0, "element": "water", "form": "spell", "techs": ["mines", "ring8"], "range": 480.0, "dodge": 0.45, "level": 1.3, "tint": Color(0.7, 0.85, 1.1)},
 	"elder":      {"name": "Rogue Elder", "realm": "Core Formation 1", "tier": 3.0, "rig": "m_v2", "scale": 0.25, "kind": "boss", "hp": 2600.0, "speed": 230.0, "radius": 40.0, "element": "blood", "form": "palm", "techs": ["slam", "ring12", "fan7"], "range": 420.0, "dodge": 0.0, "level": 3.0, "tint": Color(0.75, 0.45, 0.8)},
-	"hunter":     {"name": "Bounty Hunter", "realm": "Qi Condensation 10", "tier": 1.75, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 190.0, "speed": 300.0, "radius": 28.0, "element": "metal", "form": "sword", "techs": ["fan3"], "range": 380.0, "dodge": 0.4, "level": 1.1, "tint": Color(0.92, 0.96, 1.12)},
-	"digger":     {"name": "Bone Digger", "realm": "Qi Condensation 12", "tier": 1.9, "rig": "m_v2", "scale": 0.18, "kind": "human", "hp": 320.0, "speed": 300.0, "radius": 30.0, "element": "poison", "form": "finger", "techs": ["fan7"], "range": 420.0, "dodge": 0.35, "level": 1.3, "tint": Color(0.7, 0.85, 0.7)},
+	"hunter":     {"name": "Bounty Hunter", "realm": "Qi Condensation, 10th Layer", "tier": 1.75, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 190.0, "speed": 300.0, "radius": 28.0, "element": "metal", "form": "sword", "techs": ["fan3"], "range": 380.0, "dodge": 0.4, "level": 1.1, "tint": Color(0.92, 0.96, 1.12)},
+	"digger":     {"name": "Bone Digger", "realm": "Qi Condensation, 12th Layer", "tier": 1.9, "rig": "m_v2", "scale": 0.18, "kind": "human", "hp": 320.0, "speed": 300.0, "radius": 30.0, "element": "poison", "form": "finger", "techs": ["fan7"], "range": 420.0, "dodge": 0.35, "level": 1.3, "tint": Color(0.7, 0.85, 0.7)},
 	"rival":      {"name": "Rival Disciple", "realm": "Foundation Establishment 1", "tier": 2.0, "rig": "m_v2", "scale": 0.17, "kind": "human", "hp": 420.0, "speed": 330.0, "radius": 28.0, "element": "lightning", "form": "finger", "techs": [], "range": 420.0, "dodge": 0.6, "level": 1.0, "tint": Color(0.85, 0.85, 1.15), "swords": 1},
 }
 
@@ -152,7 +152,7 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 	hero.max_hp = 420.0; hero.hp = 420.0
 	var fe: bool = opts.get("realm", "fe") == "fe"
 	hero.realm_tier = 2.0 if fe else 1.75
-	hero.realm_name = "Foundation Establishment 1" if fe else "Qi Condensation 12"
+	hero.realm_name = Cultivation.realm_label(2, 0) if fe else Cultivation.realm_label(1, 12)
 	hero.element = opts.get("element", "fire")
 	var art := {"form": opts.get("form", "sword"), "grade": "mortal", "affixes": opts.get("affixes", []), "mastery": 5}
 	art["name"] = Arts.manual_name(art.form, art.grade, hero.element)
@@ -284,7 +284,7 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	if String(d.realm) == "" or (ground_id != "" and d.kind in ["beast", "swarm", "boss"]) or (mode == "encounter" and d.kind == "human"):
 		var band: Array = ground_band
 		var lay := (int(band[1]) + 1) if d.kind == "boss" else rng.randi_range(int(band[0]), int(band[1]))
-		a.realm_name = ("Qi Condensation %d" % mini(lay, 15)) if lay <= 15 else ("Foundation %s" % ["Early", "Middle", "Late", "Peak"][mini(lay - 16, 3)])
+		a.realm_name = Cultivation.realm_label(1, mini(lay, 15)) if lay <= 15 else Cultivation.realm_label(2, mini(lay - 16, 3))
 		a.realm_tier = (1.0 + 0.75 * float(mini(lay, 15) - 1) / 14.0) if lay <= 15 else 2.0 + 0.1 * float(lay - 16)
 		if d.kind == "boss":
 			a.realm_name += " · Beast King"
@@ -478,7 +478,7 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
 
 ## M1a tribulation: three waves of heavenly lightning, then the heart demon (your shadow self).
 func _build_tribulation(opts: Dictionary) -> void:
-	title = "Foundation Tribulation"
+	title = "Foundation Establishment Tribulation"
 	zoom_target = 0.95
 	bounds = Rect2(0, 0, 2400, 1500)
 	arena_center = Vector2(1200, 760)
@@ -710,7 +710,7 @@ const ENCOUNTERS := {
 	"realm_abode_apes": {"name": "Fallen Immortal's Cave Abode · apes in the rubble", "ground": "ravine", "enemies": [["ape", 2]]},
 	"realm_abode_puppet": {"name": "Fallen Immortal's Cave Abode · the guardian puppet", "enemies": [["digger", 1]],
 		"names": {"digger": "Bronze Guardian Puppet"}},
-	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultists", "enemies": [["rogue", 2], ["caster", 1]],
+	"realm_altar_cultists": {"name": "Blood Altar · Xuesha cultivators", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Blood Altar Cultist", "caster": "Blood Altar Adept"}},
 	# M1b.2c 2.8: sect-life and city events
 	"senior_bully": {"name": "A senior brother's pride", "enemies": [["rogue", 1]], "names": {"rogue": "Senior Brother Zhao"}},
@@ -1374,7 +1374,7 @@ func _relabel_by_player(a: Actor, type: String, opts: Dictionary) -> void:
 		a.realm_tier = float(Cultivation.combat_stats(pr, st).tier)
 		a.set_meta("rl", [pr, st])
 		return
-	a.set_meta("rl", [1, int(a.realm_name.get_slice(" ", 2)) if a.realm_name.begins_with("Qi Condensation") else 10])
+	a.set_meta("rl", [1, Cultivation.layer_of(a.realm_name) if a.realm_name.begins_with("Qi Condensation") else 10])
 
 ## M1b.2: a human foe's root, physique, bone and divine sense (read by inspection; plundered in 2b).
 func _npc_talents(a: Actor) -> void:
@@ -1704,7 +1704,7 @@ func spawn_summon(owner: Actor, pos: Vector2) -> void:
 	b.pref_range = 70.0
 	b.dodge_chance = 0.0
 	brains[s] = b
-	add_text(s.hit_center() + Vector2(0, -60), "Spirit wolf answers!", Color(0.7, 0.95, 1.0), 22)
+	add_text(s.hit_center() + Vector2(0, -60), "Spirit Wolf answers!", Color(0.7, 0.95, 1.0), 22)
 
 # ------------------------------------------------------------------ M1b.2: awakened talent skills (V / B / N)
 func _talent_level(a: Actor, id: String) -> int:
@@ -1921,7 +1921,7 @@ func add_domain(a: Actor, pos: Vector2, r: float, dur: float) -> void:
 		d.node = node
 	domains.append(d)
 	add_glyph(pos + Vector2(0, -120), "墨", Color(0.1, 0.1, 0.12))
-	message.emit("Ink Mountain Domain: allies +20% damage and double qi regeneration; enemies slowed, wards broken.", Color(0.85, 0.85, 0.9))
+	message.emit("Ink Mountain Domain: allies +20% damage and double Qi regeneration; enemies slowed, wards broken.", Color(0.85, 0.85, 0.9))
 
 func _step_domains(dt: float) -> void:
 	for a in actors:
@@ -2216,7 +2216,7 @@ func _pick(l: Dictionary) -> void:
 			for it in hero.items:
 				if it.id == l.item:
 					it.count += 1
-					message.emit("Obtained: %s (quick slot)" % it.name, col)
+					message.emit("Obtained: %s (pouch)" % it.name, col)
 					break
 
 # ------------------------------------------------------------------ fx

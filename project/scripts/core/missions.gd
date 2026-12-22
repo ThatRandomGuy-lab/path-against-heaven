@@ -28,7 +28,7 @@ const SECTS := {
 		"mats": ["Venom Sac", "Spirit Wolf Pelt"], "places": ["puppet_village", "mistvenom_marsh", "wanbao_city"], "form": "palm"},
 }
 const BEAST_MAT := {"boar": "Iron Tusk", "wolf": "Spirit Wolf Pelt", "ape": "Spirit Ape Hide", "serpent": "Venom Sac", "hawk": "Thunder Feather"}
-const BEAST_NAME := {"boar": "iron-hide boars", "wolf": "spirit wolves", "ape": "stone-arm apes", "serpent": "venom serpents", "hawk": "thunder hawks"}
+const BEAST_NAME := {"boar": "iron-hide boars", "wolf": "spirit wolves", "ape": "stone-arm spirit apes", "serpent": "venom serpents", "hawk": "thunder hawks"}
 
 ## Servant chores 杂役: done at once at the hall (time passes); no fighting.
 const CHORES := [
@@ -257,7 +257,7 @@ static func exam_needs(l: Life) -> String:
 	if l.c.contribution < PROMOTE_CP:
 		need.append("%d / %d contribution" % [l.c.contribution, PROMOTE_CP])
 	if l.c.realm == 1 and l.c.layer < PROMOTE_LAYER:
-		need.append("Qi Condensation %d" % PROMOTE_LAYER)
+		need.append(Cultivation.realm_label(1, PROMOTE_LAYER))
 	return ", ".join(need)
 
 static func promote(l: Life) -> void:
@@ -270,8 +270,8 @@ static func exchange(l: Life) -> Array:
 
 static func exchange_name(l: Life, e: Dictionary) -> String:
 	match String(e.id):
-		"manual": return "%s inheritance manual (spirit grade)" % l.c.sect
-		"quarters": return "Better quarters: your sect cave's qi 1.0 → %.1f" % QUARTERS_QI
+		"manual": return "%s inheritance manual (spirit-grade)" % l.c.sect
+		"quarters": return "Better quarters: your sect cave's Qi 1.0 → %.1f" % QUARTERS_QI
 	return String(Cultivation.HUB_ITEMS.get(String(e.id), {}).get("name", e.id))
 
 ## "" if you may buy it, else why not.
@@ -302,8 +302,8 @@ static func buy(l: Life, item_id: String) -> String:
 			"quarters":
 				var cv: Dictionary = l.c.caves[String(sect_info(l).hall)]
 				cv["qi"] = maxf(float(cv.get("qi", 1.0)), QUARTERS_QI)
-				l.c.add_log("Moved into better quarters at the %s (qi %.1f)." % [l.c.sect, QUARTERS_QI], true)
-				return "Your sect cave is now qi %.1f." % QUARTERS_QI
+				l.c.add_log("Moved into better quarters at the %s (Qi %.1f)." % [l.c.sect, QUARTERS_QI], true)
+				return "Your cave at the sect is now Qi %.1f." % QUARTERS_QI
 			_:
 				l.c.items[item_id] = int(l.c.items.get(item_id, 0)) + 1
 				return "You receive a %s." % exchange_name(l, e)

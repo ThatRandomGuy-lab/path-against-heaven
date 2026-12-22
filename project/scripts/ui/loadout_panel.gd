@@ -42,10 +42,10 @@ func _rebuild() -> void:
 		c.queue_free()
 	var p := world.player
 	var lo: Dictionary = p.loadout()
-	_box.add_child(Ui.label("%s — Loadout %d of 3 (Tab swaps in battle)" % [p.fname, p.loadout_idx + 1], 34))
+	_box.add_child(Ui.label("%s — Technique Set %d of 3 (Tab swaps in battle)" % [p.fname, p.loadout_idx + 1], 34))
 	var tabs := HBoxContainer.new()
 	for i in p.loadouts.size():
-		tabs.add_child(Ui.button("Loadout %d" % (i + 1), func(): p.loadout_idx = i; p.rebuild_basic(); _rebuild(), p.loadout_idx == i))
+		tabs.add_child(Ui.button("Set %d" % (i + 1), func(): p.loadout_idx = i; p.rebuild_basic(); _rebuild(), p.loadout_idx == i))
 	_box.add_child(tabs)
 	var art: Dictionary = lo.basic
 	_box.add_child(Ui.label("Basic Art (left click): %s  —  %s × %s" % [art.get("name", "?"), Arts.ELEMENTS[p.element].name, Arts.FORMS[art.form].name], 24))

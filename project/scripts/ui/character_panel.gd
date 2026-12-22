@@ -14,6 +14,12 @@ var box: VBoxContainer
 var title_l: Label
 var portrait: TextureRect
 
+## DESIGN/17: readable words for the element on-hit keys (Combat tab).
+const FX_WORDS := {"burn": "burn", "slow": "slow", "crit": "critical hits", "armor_break": "armour break", "poison": "poison",
+	"heal_on_hit": "heal on hit", "stun_build": "stun buildup", "chain": "chain lightning", "chill": "chill", "lifesteal": "lifesteal",
+	"poison_stack": "poison stacks", "ground_burn": "burning ground", "pull": "pull", "confuse": "confusion", "blind": "blind",
+	"vs_impure": "+30% vs impure", "cleanse": "cleanse", "pierce_def": "defence-piercing", "time_slow": "slows time", "chaos": "chaos"}
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -135,22 +141,22 @@ func _show(t: String) -> void:
 # ---------------------------------------------------------------- tabs
 func _overview() -> void:
 	var st: Dictionary = Cultivation.STARTS[c.start]
-	_h("%s · %s" % [st.name, "male" if c.gender == "male" else "female"])
+	_h("%s · %s" % [st.name, "Male" if c.gender == "male" else "Female"])
 	var bar := ProgressBar.new()
 	bar.custom_minimum_size = Vector2(1100, 30)
 	bar.max_value = 1.0
 	bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
 	bar.show_percentage = false
 	box.add_child(bar)
-	_t("%s · cultivation %d / %d%s" % [c.label(), roundi(c.base), roundi(c.needed()), "  · READY to break through" if c.bar_full() else ""])
+	_t("%s · cultivation base %d / %d%s" % [c.label(), roundi(c.base), roundi(c.needed()), "  · READY to break through" if c.bar_full() else ""])
 	if c.foundation >= 0:
 		var g := c.foundation
-		_t("%s Foundation (quality %d): power and HP ×%.2f · cultivation ×%.2f · breakthroughs %+d%% · lifespan ×%.2f" % [
+		_t("%s Foundation (quality %d): power and Vitality ×%.2f · cultivation speed ×%.2f · breakthroughs %+d%% · lifespan ×%.2f" % [
 			Cultivation.FOUNDATION[g], roundi(c.foundation_score), Cultivation.FOUNDATION_POWER[g], Cultivation.FOUNDATION_SPEED[g],
 			roundi(Cultivation.FOUNDATION_BT[g] * 100), Cultivation.FOUNDATION_LIFE[g]], 21, Color(0.24, 0.13, 0.38))
 	elif c.realm == 1:
 		var fc := life.foundation_forecast()
-		_t("If you built your Foundation now: %s (quality %d before fate: %s; best possible at QC %d: %s)." % [Cultivation.FOUNDATION[int(fc.grade)], roundi(fc.score), fc.text, c.layer, Cultivation.FOUNDATION[int(fc.cap)]], 20, Color(0.24, 0.13, 0.38))
+		_t("If you built your Foundation now: %s (quality %d before fate: %s; best possible at %s: %s)." % [Cultivation.FOUNDATION[int(fc.grade)], roundi(fc.score), fc.text, c.label(), Cultivation.FOUNDATION[int(fc.cap)]], 20, Color(0.24, 0.13, 0.38))
 	# M1b.2b (your note 5): the basic combat numbers on the Overview
 	var hs: Dictionary = life.fight_opts("hunt").hero_stats
 	var gt := Gear.totals(c.equipped)
@@ -169,7 +175,7 @@ func _overview() -> void:
 		cell.add_child(Ui.label(pair[0], 17, Color(0.3, 0.14, 0.08)))
 		cell.add_child(Ui.label(pair[1], 21))
 		grid0.add_child(cell)
-	_t("Root: %s" % Talents.root_name(c.root))
+	_t("Spiritual root: %s" % Talents.root_name(c.root))
 	_t("Age %.1f of %d (%d years left)%s" % [c.age_years(), roundi(c.lifespan()), floori(c.years_left()), " · declining with age" if c.declining() else ""])
 	# M1b.2: the nine attributes
 	_h("Attributes")
@@ -199,7 +205,7 @@ func _overview() -> void:
 		" (breakthroughs −%d%%)" % roundi(0.3 * c.impurity) if c.impurity >= 1.0 else "", roundi(c.infamy)])
 	if c.injury_days > 0.0:
 		_t("Injured: %d days left (gains halved)." % ceili(c.injury_days), 21, Color(0.55, 0.1, 0.05))
-	_t("Seclusion here: qi %.1f · place ×%.2f · %.2f base/day" % [life.density, life.place_mult(), life.speed_here()])
+	_t("Seclusion here: Qi %.1f · place ×%.2f · %.2f cultivation base/day" % [life.density, life.place_mult(), life.speed_here()])
 	_t("Spirit stones: %d" % c.spirit_stones)
 	_t("At %s, %s." % [WorldMap.loc(c.location).name, WorldMap.region_name(c.location)])
 	var caves := []
@@ -207,7 +213,7 @@ func _overview() -> void:
 		var cv: Dictionary = c.caves[id]
 		if String(cv.kind) == "rent" and c.day > float(cv.until):
 			continue
-		caves.append("%s (qi %.1f%s)" % [WorldMap.loc(id).name, float(cv.qi), ", rented" if String(cv.kind) == "rent" else ""])
+		caves.append("%s (Qi %.1f%s)" % [WorldMap.loc(id).name, float(cv.qi), ", rented" if String(cv.kind) == "rent" else ""])
 	_t("Your caves: " + ", ".join(caves))
 
 # ---------------------------------------------------------------- M1b.2: talents
@@ -227,7 +233,7 @@ func _talents() -> void:
 		_t("Cycle combo · " + String(Talents.COMBO_TEXT[cb]) + ".", 20, Color(0.15, 0.25, 0.12))
 	var nclash := Talents.clashes(c.root)
 	if nclash > 0:
-		_t("Clashing elements in your root (%d): techniques cost +%d%% qi." % [nclash, 5 * nclash], 20, Color(0.45, 0.12, 0.08))
+		_t("Clashing elements in your root (%d): techniques cost +%d%% Qi." % [nclash, 5 * nclash], 20, Color(0.45, 0.12, 0.08))
 	_t("You resist %s (−15%% damage); %s overcomes your %s (+15%% damage to you). Places of your elements speed seclusion: here ×%.2f." % [
 		", ".join(Talents.root_set(c.root).map(func(e): return Talents.el_name(e))), Talents.el_name(life._overcomer(String(Talents.best(c.root)[0]))),
 		Talents.el_name(String(Talents.best(c.root)[0])), life.place_mult()], 19, Color(0.22, 0.16, 0.12))
@@ -258,7 +264,7 @@ func _talents() -> void:
 		var sk := Arts.tech(String(d.get("skill", "")))
 		if not sk.is_empty():
 			var how := "passive" if sk.kind == "passive" else "key %s, cooldown %ds" % [keys[kind], roundi(float(sk.cd))]
-			_t("Awakened skill: %s (%s) — %s" % [sk.name, how, "unlocked, level %d" % (st + int(d.get("skill_bonus", 0))) if st >= 1 else "wakes at Foundation"], 20, Color(0.25, 0.2, 0.4) if st >= 1 else Color(0.28, 0.22, 0.17))
+			_t("Awakened ability: %s (%s) — %s" % [sk.name, how, "unlocked, level %d" % (st + int(d.get("skill_bonus", 0))) if st >= 1 else "wakes at Foundation"], 20, Color(0.25, 0.2, 0.4) if st >= 1 else Color(0.28, 0.22, 0.17))
 		if d.tier == "cursed":
 			_t("The curse: " + String(d.txt[1]), 20, Color(0.55, 0.1, 0.3))
 		elif d.txt.size() > 1:
@@ -273,32 +279,32 @@ func _combat() -> void:
 	var gt := Gear.totals(c.equipped)
 	var el: Dictionary = Arts.ELEMENTS[c.element()]
 	_h("In battle")
-	_t("HP %d · Power ×%.2f · Realm tier %.2f" % [roundi(float(hs.hp)), float(hs.power), float(hs.tier)])
+	_t("Vitality %d · Power ×%.2f · Realm tier %.2f" % [roundi(float(hs.hp)), float(hs.power), float(hs.tier)])
 	var parts := []
 	if c.foundation >= 0: parts.append("%s Foundation ×%.2f" % [Cultivation.FOUNDATION[c.foundation], Cultivation.FOUNDATION_POWER[c.foundation]])
 	if float(gt.power) > 0.0: parts.append("weapon +%d%% power" % roundi(float(gt.power) * 100))
-	if float(gt.hp) > 0.0: parts.append("robe +%d%% HP" % roundi(float(gt.hp) * 100))
+	if float(gt.hp) > 0.0: parts.append("robe +%d%% Vitality" % roundi(float(gt.hp) * 100))
 	if c.injury_days > 0.0: parts.append("injured −15% power")
 	if c.declining(): parts.append("old age −10%")
 	if not parts.is_empty():
 		_t("From: " + ", ".join(parts), 19, Color(0.24, 0.18, 0.13))
 	_t("Qi %d (+%.1f/s) · damage taken −%d%% · crit %d%% (×%.1f) · movement %d" % [roundi(100.0 * float(hs.get("qi_max", 1.0))), 7.0 * (1.0 + float(hs.qi_regen)),
 		roundi(float(hs.dr) * 100), roundi(float(hs.crit) * 100), 1.0 + float(hs.get("crit_dmg", 0.8)), roundi(330.0 * (1.0 + float(gt.move)))])
-	_t("Technique qi cost ×%.2f · cooldowns ×%.2f · divine sense pool ×%.2f · soul attacks ×%.2f · flying swords %d%s" % [float(hs.get("qi_cost", 1.0)),
+	_t("Technique Qi cost ×%.2f · cooldowns ×%.2f · divine sense pool ×%.2f · soul attacks ×%.2f · flying swords %d%s" % [float(hs.get("qi_cost", 1.0)),
 		float(hs.get("cd_mult", 1.0)), float(hs.get("ds_max", 1.0)), float(hs.get("soul", 1.0)), int(hs.get("swords", 3)),
-		" · HP regeneration %.1f%%/s" % (float(hs.regen) * 100.0) if float(hs.get("regen", 0.0)) > 0.0 else ""], 20)
+		" · Vitality regeneration %.1f%%/s" % (float(hs.regen) * 100.0) if float(hs.get("regen", 0.0)) > 0.0 else ""], 20)
 	var sk_names := []
 	for t in hs.get("skills", []):
 		if String(t[0]) != "":
 			sk_names.append("%s (level %d)" % [Arts.tech(String(t[0])).name, int(t[1])])
-	_t("Awakened skills on V / B / N: " + (", ".join(sk_names) if sk_names.size() > 0 else "none yet (talents wake at Foundation)"), 20, Color(0.25, 0.2, 0.4))
+	_t("Awakened abilities on V / B / N: " + (", ".join(sk_names) if sk_names.size() > 0 else "none yet (talents wake at Foundation)"), 20, Color(0.25, 0.2, 0.4))
 	_t("Basic art: %s · %s — %d damage per hit, %.1f hits/s, range ≈ %d, %d projectile(s)." % [Arts.FORMS[c.form].name, el.name,
 		roundi(float(spec.dmg)), 1.0 / float(spec.interval), roundi(float(spec.speed) * float(spec.life)), int(spec.count)])
 	var fx := []
 	for k in ["burn", "slow", "crit", "armor_break", "poison", "heal_on_hit", "stun_build", "chain", "chill", "lifesteal",
 			"poison_stack", "ground_burn", "pull", "confuse", "blind", "vs_impure", "cleanse", "pierce_def", "time_slow", "chaos"]:
-		if el.has(k): fx.append(k.replace("_", " "))
-	_t("Element %s on hit: %s." % [el.name, ", ".join(fx) if fx.size() > 0 else "none (pure qi)"])
+		if el.has(k): fx.append(String(FX_WORDS.get(k, k.replace("_", " "))))
+	_t("Element %s on hit: %s." % [el.name, ", ".join(fx) if fx.size() > 0 else "none (pure Qi)"])
 	_t("Dash stamina 3 (+0.9/s). Your shots hit harder against lower realms and weaker against higher ones.", 19, Color(0.24, 0.18, 0.13))
 
 func _equipment() -> void:
@@ -328,8 +334,8 @@ func _equipment() -> void:
 	var bag_col := VBoxContainer.new()
 	bag_col.add_theme_constant_override("separation", 8)
 	row.add_child(bag_col)
-	bag_col.add_child(Ui.label("Your bag", 28, Color(0.35, 0.12, 0.08)))
-	var hint := Ui.label("Drag an item onto a slot to wear it, or a slot onto the bag to take it off. Right-click does the same. Hover to compare.", 16, Color(0.24, 0.18, 0.13))
+	bag_col.add_child(Ui.label("Your Storage Ring", 28, Color(0.35, 0.12, 0.08)))
+	var hint := Ui.label("Drag an item onto a slot to wear it, or a slot onto the storage ring to take it off. Right-click does the same. Hover to compare.", 16, Color(0.24, 0.18, 0.13))
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.custom_minimum_size = Vector2(420, 0)
 	bag_col.add_child(hint)
@@ -353,7 +359,7 @@ func _equipment() -> void:
 			cell.tooltip_text = _gear_tip(String(id))
 			grid.add_child(cell)
 	if not any:
-		var e := Ui.label("Empty. Town markets sell gear; cultivators and beast kings drop it.", 18, Color(0.24, 0.18, 0.13))
+		var e := Ui.label("Empty. Town markets sell equipment; cultivators and beast kings drop it.", 18, Color(0.24, 0.18, 0.13))
 		e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		e.custom_minimum_size = Vector2(420, 0)
 		grid.add_child(e)
@@ -363,7 +369,7 @@ func _equipment() -> void:
 		var ab := Gear.attr_bonus(c.equipped, k)
 		if ab > 0.0:
 			sums.append("%s +%d" % [Attributes.NAME[k], roundi(ab)])
-	var tot := Ui.label("Worn: power +%d%%, HP +%d%%, damage taken −%d%%, qi +%d%%, crit +%d%%, move +%d%%%s%s" % [roundi(float(gt.power) * 100), roundi(float(gt.hp) * 100),
+	var tot := Ui.label("Worn: power +%d%%, Vitality +%d%%, damage taken −%d%%, Qi +%d%%, crit +%d%%, move +%d%%%s%s" % [roundi(float(gt.power) * 100), roundi(float(gt.hp) * 100),
 		roundi(float(gt.dr) * 100), roundi(float(gt.qi) * 100), roundi(float(gt.crit) * 100), roundi(float(gt.move) * 100),
 		(" · " + ", ".join(sums)) if not sums.is_empty() else "", (" · travel ×%.2f" % float(gt.travel)) if float(gt.travel) < 1.0 else ""], 18, Color(0.15, 0.25, 0.12))
 	tot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -391,7 +397,7 @@ func _gear_tip(id: String) -> String:
 	if id == "":
 		return ""
 	var it: Dictionary = Gear.ITEMS[id]
-	var t := "%s · %s grade %s\n%s" % [Gear.item_name(id, c.form), String(it.grade).capitalize(), String(Gear.SLOT_NAME.get(it.slot, it.slot)).to_lower(), Gear.describe(id)]
+	var t := "%s · %s-grade %s\n%s" % [Gear.item_name(id, c.form), String(it.grade).capitalize(), String(Gear.SLOT_NAME.get(it.slot, it.slot)).to_lower(), Gear.describe(id)]
 	var worn := Gear.slots_for(id).map(func(s): return String(c.equipped.get(s, ""))).filter(func(x): return x != "" and x != id)
 	if not worn.is_empty() and not c.equipped.values().has(id):
 		t += "\nReplaces %s: %s" % [Gear.item_name(String(worn[0]), c.form), Gear.describe(String(worn[0]))]
@@ -495,7 +501,7 @@ func _arts() -> void:
 	_h("Manuals")
 	for m in c.manuals:
 		var aff := Affixes.describe(m.get("affixes", []), int(m.get("mastery", 5))) if m.has("affixes") else ""
-		_t("%s — %s form, %s grade%s" % [m.get("name", "Manual"), Arts.FORMS[m.form].name, String(m.get("grade", "mortal")).capitalize(),
+		_t("%s — %s form, %s-grade%s" % [m.get("name", "Manual"), Arts.FORMS[m.form].name, String(m.get("grade", "mortal")).capitalize(),
 			("\n    " + aff) if aff != "" else ""], 20)
 	_h("Basic art (your normal attack)")
 	var forms := []
@@ -508,7 +514,7 @@ func _arts() -> void:
 			life.autosave()
 			_show("Arts"))
 		b.disabled = f == c.form
-	_t("The full arts collection, mastery and loadouts arrive in a later block.", 19, Color(0.24, 0.18, 0.13))
+	_t("The full arts collection, mastery and technique sets arrive in a later block.", 19, Color(0.24, 0.18, 0.13))
 
 func _items() -> void:
 	_h("Pills and items")
@@ -535,7 +541,7 @@ func _items() -> void:
 	if c.flags.get("incense", false): active.append("Heart-Calming Incense (heart demon −15%)")
 	if not active.is_empty():
 		_t("Active: " + ", ".join(active), 20, Color(0.2, 0.35, 0.2))
-	_h("Carried into battle (quick slots 1–5)")
+	_h("Carried into battle (pouch, keys 1–5)")
 	var quick := []
 	for id in c.combat_items:
 		if int(c.combat_items[id]) > 0:
@@ -553,7 +559,7 @@ func _items() -> void:
 
 func _companions() -> void:
 	_h("Companions")
-	_t("You travel alone. Companions will join you through events, bonds and sect life in a later block; they will appear here with their realm, mood and gear.", 21)
+	_t("You travel alone. Companions will join you through events, bonds and sect life in a later block; they will appear here with their realm, mood and equipment.", 21)
 
 func _chronicle() -> void:
 	_h("Chronicle")

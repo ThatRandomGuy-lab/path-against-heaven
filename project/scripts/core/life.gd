@@ -376,7 +376,7 @@ func collect_hidden_spot() -> String:
 		0:
 			var st := rng.randi_range(60, 160)
 			c.spirit_stones += st
-			msg = "Your Spirit-Seeing Eye follows a thread of qi to a cache under a stone: %d spirit stones." % st
+			msg = "Your Spirit-Seeing Eye follows a thread of Qi to a cache under a stone: %d spirit stones." % st
 		1:
 			c.items["qi_gathering"] = int(c.items.get("qi_gathering", 0)) + 2
 			msg = "Your Spirit-Seeing Eye finds a ring of spirit grass: two Qi Gathering Pills' worth."
@@ -387,7 +387,7 @@ func collect_hidden_spot() -> String:
 	return msg
 
 # ---------------------------------------------------------------- M1b.2: talents, curses, training
-## Attribute growth on a minor breakthrough: +1 to two attributes (leaning on your art's form) and +0.5 Vitality.
+## Attribute growth on a minor breakthrough: +1 to two attributes (leaning on your art's form) and +0.5 Life Force.
 func grow_minor() -> String:
 	var pool := ["comprehension", "body", "divine_sense", "dao_heart", "soul", "qi_control", "body" if c.form in ["sword", "saber", "spear", "fist", "palm"] else "qi_control"]
 	var got := []
@@ -396,7 +396,7 @@ func grow_minor() -> String:
 		c.add_attr(k, 1.0)
 		got.append("%s +1" % Attributes.NAME[k])
 	c.add_attr("vitality", 0.5)
-	return "Your body and spirit grow: " + ", ".join(got) + ", Vitality +0.5."
+	return "Your body and spirit grow: " + ", ".join(got) + ", Life Force +0.5."
 
 ## Foundation: Body +6, Soul +6, Divine Sense +10 (it fully opens), +3 to the rest; talents awaken.
 func grow_major() -> Array:
@@ -452,14 +452,14 @@ func _talent_month() -> void:
 	if String(c.bone.get("id", "")) == "kirin" and rng.randf() < 1.0 / 12.0:
 		var st := rng.randi_range(80, 200)
 		c.spirit_stones += st
-		news.append("Kirin's luck: a grateful merchant, a lost purse, a hermit's gift; somehow %d spirit stones find their way to you." % st)
-		c.add_log("A fortunate encounter (Kirin Bone): +%d spirit stones." % st)
+		news.append("Qilin's luck: a grateful merchant, a lost purse, a hermit's gift; somehow %d spirit stones find their way to you." % st)
+		c.add_log("A fortunate encounter (Qilin Bone): +%d spirit stones." % st)
 	if String(c.eye.get("id", "")) == "spirit_eye" and not world.has("hidden_spot"):
 		var near := WorldMap.neighbors(c.location).map(func(e): return String(e[0])).filter(func(id): return WorldMap.LOCATIONS.has(id))
 		near.append(c.location)
 		var at := String(near[rng.randi_range(0, near.size() - 1)])
 		world["hidden_spot"] = {"loc": at, "until": c.day + 60.0}
-		news.append("Your Spirit-Seeing Eye catches a glint of hidden qi near %s. It will fade in two months." % WorldMap.loc(at).name)
+		news.append("Your Spirit-Seeing Eye catches a glint of hidden Qi near %s. It will fade in two months." % WorldMap.loc(at).name)
 
 ## Monthly doom of a cursed physique.
 func _doom_month() -> void:
@@ -494,10 +494,10 @@ func _doom_strike(cause: String) -> void:
 
 ## Training actions (hub "Train"): spend days to raise attributes; passive cultivation runs at the road rate.
 const TRAINING := {
-	"body": {"name": "Body Tempering", "attrs": {"body": 1.0}, "desc": "Body (HP, physical damage, defence). Tempering Bath Herbs double it; 10% chance of a minor injury per month."},
+	"body": {"name": "Body Tempering", "attrs": {"body": 1.0}, "desc": "Body (Vitality, physical damage, defence). Tempering Bath Herbs double it; 10% chance of a minor injury per month."},
 	"sense": {"name": "Divine-Sense Meditation", "attrs": {"divine_sense": 0.7, "soul": 0.5}, "desc": "Divine Sense and Soul."},
-	"dao": {"name": "Dao Contemplation", "attrs": {"comprehension": 0.6, "dao_heart": 0.6}, "desc": "Comprehension and Dao Heart. Better at sects, quiet rooms and the Spirit Spring (qi ≥ 1.2); purges a little impurity."},
-	"qi": {"name": "Qi Circulation", "attrs": {"qi_control": 1.0}, "desc": "Qi Control (technique cost, qi regeneration, crit)."},
+	"dao": {"name": "Dao Contemplation", "attrs": {"comprehension": 0.6, "dao_heart": 0.6}, "desc": "Comprehension and Dao Heart. Better at sects, quiet rooms and the Spirit Spring (Qi ≥ 1.2); purges a little impurity."},
+	"qi": {"name": "Qi Circulation", "attrs": {"qi_control": 1.0}, "desc": "Qi Control (technique cost, Qi regeneration, crit)."},
 }
 func train(kind: String, months: int) -> Dictionary:
 	var t: Dictionary = TRAINING[kind]
@@ -548,7 +548,7 @@ func tavern_rumours() -> Array:
 	else:
 		pool.append("Old hunters say a beast tide comes out of Baishou every few years. It has been quiet. Too quiet, some say.")
 	if spring_flowing():
-		pool.append("The hidden Spirit Spring in Baishou runs with qi right now. Cultivate there while it lasts.")
+		pool.append("The hidden Spirit Spring in Baishou runs with Qi right now. Cultivate there while it lasts.")
 	else:
 		pool.append("Ma Ju at the Hunters' Camp knows how to wake the Spirit Spring, for a price.")
 	for g in ["baishou", "hills", "ravine", "marsh", "cliffs"]:
@@ -566,7 +566,7 @@ func tavern_rumours() -> Array:
 		"Somewhere in the Yunmu Mountains an old cave abode has collapsed, and things are crawling out of it.",
 		"The Xuesha Sect is buying medicine by the cartload. Nobody buys that much medicine for nothing.",
 		"A Foundation built with an overfull dantian is sturdier. Patient cultivators wait before the tribulation.",
-		"Heart-Calming Incense makes the heart demon weaker. Sect stores sell it, and so does Wanbao.",
+		"Heart-Calming Incense makes the heart demon weaker. Treasure Pavilions sell it, and so does Wanbao.",
 	])
 	var recent := {}
 	for r in world.rumours:
@@ -682,8 +682,8 @@ func _seclusion_event(months: float) -> Dictionary:
 					if String(c.physique.get("id", "")) == "dao_embryo":   # Innate Dao Embryo: enlightenment
 						c.add_attr("comprehension", 1.0)
 					Cultivation.grow_seed(c, Cultivation.SEED_GROW_INSIGHT)   # M1b.2c: everyone carries the seed
-					c.add_log("Insight during seclusion (+%d base)." % roundi(b))
-					return {"id": "insight", "text": "A flash of insight! +%d base (the black seed stirs)" % roundi(b), "stop": false}
+					c.add_log("Insight during seclusion (+%d cultivation base)." % roundi(b))
+					return {"id": "insight", "text": "A flash of insight! +%d cultivation base (the black seed stirs)" % roundi(b), "stop": false}
 				"deviation":
 					c.base = maxf(0.0, c.base - c.needed() * 0.1)
 					c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 60.0))
@@ -776,7 +776,7 @@ func use_item(id: String) -> String:
 			c.base = minf(c.base + b, c.needed() * 1.5)
 			pass_time(1.0)
 			c.items[id] -= 1
-			return "You refine the pill: +%d base." % roundi(b)
+			return "You refine the pill: +%d cultivation base." % roundi(b)
 		"layer_pill":
 			c.flags["layer_pill"] = true
 			c.items[id] -= 1
@@ -866,12 +866,12 @@ func foundation_forecast() -> Dictionary:
 	if c.declining():
 		parts.append(["old age", -15.0])
 	if c.day - c.deviation_day < Cultivation.DAYS_PER_YEAR:
-		parts.append(["recent qi deviation", -10.0])
+		parts.append(["recent Qi deviation", -10.0])
 	var fill := clampf((c.base / c.needed() - 1.0) / 0.5, 0.0, 1.0)
 	parts.append(["bar %d%%" % roundi(minf(c.base / c.needed(), 1.5) * 100.0), fill * 25.0])
 	if c.flags.get("tempering", false):
 		parts.append(["Foundation-Tempering Pill", 15.0])
-	parts.append(["qi %.1f here" % density, (density - 1.0) * 20.0])
+	parts.append(["Qi %.1f here" % density, (density - 1.0) * 20.0])
 	if c.realm == 1:
 		parts.append(["QC %d" % c.layer, Cultivation.foundation_layer_points(c.layer)])
 	if String(c.bone.get("id", "")) == "immortal_bone" and int(c.bone.get("stage", 0)) >= 0:
@@ -1165,7 +1165,7 @@ func apply_fight(r: Dictionary) -> Array:
 	c.combat_items = r.get("combat_items", c.combat_items)
 	if String(r.get("fight", "")) == "event:exam_blood_pit":
 		c.combat_items["pill_vitality"] = held
-	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
+	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d cultivation base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
 	if stones > 0:
 		lines.append("Spirit stones +%d (beast cores sold)" % stones)
 	lines.append_array(MissionHall.on_fight(self, r))   # M1b.2c 2.3: hunting missions count your kills
@@ -1245,7 +1245,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 		c.add_log("Survived the Heavenly Tribulation: Foundation Establishment, a %s Foundation! Lifespan now %d." % [gname, roundi(c.lifespan())], true)
 		lines.append("You survive the Heavenly Tribulation and reach Foundation Establishment!")
 		lines.append("You have built a %s Foundation (quality %d: %s; fate %+d)." % [gname, roundi(score), fc.text, roundi(fate)])
-		lines.append("In Foundation: power and HP ×%.2f, cultivation ×%.2f, breakthroughs %+d%%, lifespan ×%.2f." % [
+		lines.append("In Foundation Establishment: power and Vitality ×%.2f, cultivation speed ×%.2f, breakthroughs %+d%%, lifespan ×%.2f." % [
 			Cultivation.FOUNDATION_POWER[c.foundation], Cultivation.FOUNDATION_SPEED[c.foundation],
 			roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100), Cultivation.FOUNDATION_LIFE[c.foundation]])
 		lines.append("Your lifespan extends to %d years. Heaven has noticed you." % roundi(c.lifespan()))
@@ -1264,7 +1264,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 			if rng.randf() < 0.35:
 				c.layer = 12
 				c.base = 0.0
-				lines.append("Your foundation cracks: you fall back to Qi Condensation 12.")
+				lines.append("Your foundation cracks: you fall back to Qi Condensation, 12th Layer.")
 			else:
 				c.base = c.needed() * 0.4
 			lines.append("Severely injured, you lose %d years to recovery." % roundi(yrs2))

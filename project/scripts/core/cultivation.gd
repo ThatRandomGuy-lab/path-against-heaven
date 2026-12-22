@@ -20,13 +20,13 @@ const REALM_GAIN := {1: 10.5}
 ## sect + rank: the Wanderer has sect "" and rank "none"; a sect store needs c.sect == the place's sect service
 ## and rank != "servant" (the Qingxu servant's promotion comes in 2.3). kit: flags set at creation.
 const STARTS := {
-	"qingxu": {"name": "Qingxu servant", "sect": "Qingxu Sect", "rank": "servant", "location": "qingxu_sect",
+	"qingxu": {"name": "Qingxu servant disciple", "sect": "Qingxu Sect", "rank": "servant", "location": "qingxu_sect",
 		"stones": 20, "kit": {},
-		"blurb": "A Qingxu servant in the hut by the herb garden. Chores and no sect store until you are promoted."},
+		"blurb": "A Qingxu servant in the hut by the herb garden. Chores and no Treasure Pavilion until you are promoted."},
 	"xuanji": {"name": "Xuanji outer disciple", "sect": "Xuanji Sect", "rank": "outer", "location": "xuanji_sect",
 		"stones": 120, "kit": {},
-		"blurb": "An outer disciple of the Xuanji Sect: jade halls on the peaks, a sect store and the Beast Garden."},
-	"xuesha": {"name": "Xuesha disciple", "sect": "Xuesha Sect", "rank": "inner", "location": "xuesha_sect",
+		"blurb": "An outer disciple of the Xuanji Sect: jade halls on the peaks, a Treasure Pavilion and the Beast Garden."},
+	"xuesha": {"name": "Xuesha inner disciple", "sect": "Xuesha Sect", "rank": "inner", "location": "xuesha_sect",
 		"stones": 60, "kit": {"sutra_blood": true},
 		"blurb": "An inner disciple of the Xuesha Sect above the blood marsh. You begin knowing the Blood Devouring Sutra."},
 	"wanderer": {"name": "Wanderer", "sect": "", "rank": "none", "location": "qinghe_outskirts",
@@ -52,7 +52,7 @@ const HUB_ITEMS := {
 	"tempering_herbs": {"name": "Tempering Bath Herbs", "cost": 60, "market": 80, "desc": "Used by Body Tempering: twice the gain per session."},
 	"jade_face_pill": {"name": "Jade-Face Pill", "cost": 220, "market": 260, "desc": "Charm +2."},
 	"qi_thread_pill": {"name": "Qi-Thread Pill", "cost": 240, "market": 300, "desc": "Qi Control +2."},
-	"longevity_fruit": {"name": "Longevity Fruit", "cost": 0, "market": 900, "desc": "Vitality +3 (lifespan, recovery)."},
+	"longevity_fruit": {"name": "Longevity Fruit", "cost": 0, "market": 900, "desc": "Life Force +3 (lifespan, recovery)."},
 	"purification_pill": {"name": "Purification Pill", "cost": 180, "market": 220, "desc": "Impurity −20."},
 	# M1b.2: cures for cursed physiques
 	"sun_flame_fruit": {"name": "Sun-Flame Fruit", "cost": 0, "market": 3200, "desc": "Pure yang fire: cures Severed Yin Meridians and masters them."},
@@ -60,7 +60,7 @@ const HUB_ITEMS := {
 	"frost_spirit_jade": {"name": "Frost Spirit Jade", "cost": 0, "market": 1800, "desc": "Cools burning blood: halves the Burning Blood Body's lifespan loss."},
 	# M1b.2b demonic path (Puppet Village dark market; the Xuesha store for its disciples)
 	"blood_sutra": {"name": "Blood Devouring Sutra", "cost": 0, "market": 1500, "desc": "A demonic art: devour defeated cultivators, sacrifice captives; +40% battle insight."},
-	"graft_canon": {"name": "Heaven-Stealing Graft Canon", "cost": 2400, "market": 3200, "desc": "A demonic art: plunder a root, physique, bone or eyes and graft it into yourself."},
+	"graft_canon": {"name": "Heaven-Stealing Graft Canon", "cost": 2400, "market": 3200, "desc": "A demonic art: plunder a spiritual root, physique, bone or eyes and graft it into yourself."},
 	"lamp_scroll": {"name": "Soul-Transfer Lamp Art", "cost": 4200, "market": 6000, "desc": "A demonic art: with a Soul Lamp and a captive, escape death into the captive's body (needs Soul 50)."},
 	"soul_lamp": {"name": "Soul Lamp", "cost": 600, "market": 800, "desc": "Prepared for the Soul-Transfer Lamp Art. Burns once."},
 	"marrow_pill": {"name": "Marrow-Setting Pill", "cost": 240, "market": 320, "desc": "Taken before a graft: +15% success."},
@@ -149,8 +149,30 @@ static func realm_label(realm: int, layer: int) -> String:
 	if realm <= 0:
 		return "Mortal"
 	if realm == 1:
-		return "Qi Condensation %d" % layer
-	return "%s %s" % [REALMS[realm], STAGES[clampi(layer, 0, 3)]]
+		return "Qi Condensation, %s Layer" % ordinal(layer)
+	return "%s, %s Stage" % [REALMS[realm], STAGES[clampi(layer, 0, 3)]]
+
+## DESIGN/17: "1st", "2nd", "3rd", "4th" … "11th", "12th", "13th", "21st".
+static func ordinal(n: int) -> String:
+	if n % 100 in [11, 12, 13]:
+		return "%dth" % n
+	match n % 10:
+		1: return "%dst" % n
+		2: return "%dnd" % n
+		3: return "%drd" % n
+	return "%dth" % n
+
+## The Qi Condensation layer read back from a label ("Qi Condensation, 6th Layer" → 6; 0 if none).
+static func layer_of(label: String) -> int:
+	var m := RegEx.create_from_string("(\\d+)").search(label)
+	return int(m.get_string(1)) if m else 0
+
+## "Qi Condensation, Layers 4–9" / "Qi Condensation, Layer 14 – Foundation Establishment" (bands of a place).
+static func band_text(band: Array) -> String:
+	var hi := int(band[1])
+	if hi <= QC_LAYERS:
+		return "Qi Condensation, Layers %d–%d" % [int(band[0]), hi]
+	return "Qi Condensation, Layer %d – Foundation Establishment" % int(band[0])
 
 static func is_peak(realm: int, layer: int) -> bool:
 	return (realm == 1 and layer >= QC_LAYERS) or (realm >= 2 and layer >= 3)

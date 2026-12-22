@@ -176,7 +176,7 @@ func _initialize() -> void:
 	for d in _all(pm):
 		if d is Button and not (d is OptionButton) and _shown(d, pm):
 			p_btns.append(String((d as Button).text))
-	check(p_btns == ["Resume", "Loadout & Auto toggles (L)", "Auto-battle settings", "Settings", "Return to menu", "Quit game"],
+	check(p_btns == ["Resume", "Technique Set & Auto toggles (L)", "Auto-battle settings", "Settings", "Return to menu", "Quit game"],
 		"[pause %s] pause menu buttons in order: %s" % [sz, str(p_btns)])
 	var p_panel: PanelContainer = pm
 	var p_clip := _clip_problem(p_panel, sub.get_visible_rect(), true, pm)

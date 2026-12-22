@@ -22,7 +22,7 @@ func _ready() -> void:
 	var t := Ui.label("Paused", 40)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(t)
-	for spec in [["Resume", close], ["Loadout & Auto toggles (L)", func(): close(); open_loadout.emit()],
+	for spec in [["Resume", close], ["Technique Set & Auto toggles (L)", func(): close(); open_loadout.emit()],
 			["Auto-battle settings", func(): close(); open_ai.emit()], ["Settings", _open_settings],
 			["Return to menu", func(): close(); to_menu.emit()], ["Quit game", func(): get_tree().quit()]]:
 		var b := Ui.button(spec[0], spec[1])

@@ -296,7 +296,7 @@ func _x_goto(loc):
 
 func _x_gain_cave(loc, qi):
 	life.c.caves[String(loc)] = {"qi": float(qi), "kind": "own", "until": -1.0}
-	life.c.add_log("You now hold a cave at %s (qi %.1f)." % [WorldMap.loc(String(loc)).get("name", loc), float(qi)], true)
+	life.c.add_log("You now hold a cave at %s (Qi %.1f)." % [WorldMap.loc(String(loc)).get("name", loc), float(qi)], true)
 	return true
 
 ## M1b.2b: infamy changes; the bone digger takes your best rare physique or bone (it goes on the bounty board in 2c).

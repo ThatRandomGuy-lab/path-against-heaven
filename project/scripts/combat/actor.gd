@@ -7,7 +7,7 @@ extends Node2D
 var world                       # CombatWorld
 var rig: CutoutRig
 var fname := "Actor"
-var realm_name := "Qi Condensation 5"
+var realm_name := "Qi Condensation, 5th Layer"
 var realm_tier := 1.5           # QC=1, FE=2, CF=3, NS=4; +0.25 per minor stage
 var team := 0
 var kind := "human"             # human | beast | boss | swarm | summon
@@ -405,7 +405,7 @@ func _intents() -> void:
 		loadout_idx = (loadout_idx + 1) % loadouts.size()
 		swap_cd = 3.0
 		rebuild_basic()
-		world.add_text(hit_center() + Vector2(0, -90), "Loadout %d" % (loadout_idx + 1), Color(0.95, 0.85, 0.5), 24)
+		world.add_text(hit_center() + Vector2(0, -90), "Set %d" % (loadout_idx + 1), Color(0.95, 0.85, 0.5), 24)
 	if state in ["hit", "dead"]:
 		return
 	if want_item >= 0 and item_cd <= 0.0:
