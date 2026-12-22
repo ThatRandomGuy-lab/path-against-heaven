@@ -16,6 +16,7 @@ var dim: ColorRect
 var dialog_box: VBoxContainer
 var bt_btn: Button
 var act_box: VBoxContainer
+var nav_box: VBoxContainer
 var place_title: Label
 var place_desc: Label
 var place_img: TextureRect
@@ -175,9 +176,17 @@ func _build() -> void:
 	var right := _panel(Vector2(1292, 80), Vector2(612, 988))
 	right.clip_contents = true
 	var asc := ScrollContainer.new()
-	asc.custom_minimum_size = Vector2(532, 914)
+	asc.custom_minimum_size = Vector2(532, 0)
+	asc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	asc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	right.add_child(asc)
+	var rv := VBoxContainer.new()
+	rv.custom_minimum_size = Vector2(532, 914)
+	rv.add_theme_constant_override("separation", 6)
+	right.add_child(rv)
+	rv.add_child(asc)
+	nav_box = VBoxContainer.new()   # travel, journal, settings: under the scrolling actions, always in view
+	nav_box.add_theme_constant_override("separation", 3)
+	rv.add_child(nav_box)
 	act_box = VBoxContainer.new()
 	act_box.add_theme_constant_override("separation", 3)
 	act_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -237,8 +246,10 @@ func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
 	return p
 
 func _build_actions() -> void:
-	for ch in act_box.get_children():
-		ch.queue_free()
+	for box in [act_box, nav_box]:
+		for ch in box.get_children():
+			box.remove_child(ch)
+			ch.queue_free()
 	var S: Dictionary = life.here().get("services", {})
 	var cave := life.cave_here()
 	var sec := "Seclude in the open (Qi %.1f, risky)" % life.density
@@ -307,12 +318,12 @@ func _build_actions() -> void:
 			row.add_child(b)
 			if String(spec[1]).begins_with("Breakthrough"):
 				bt_btn = b
-	act_box.add_child(Ui.label("Travel & you", 24, Color(0.4, 0.12, 0.07)))
+	nav_box.add_child(Ui.label("Travel & you", 24, Color(0.4, 0.12, 0.07)))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 3)
-	act_box.add_child(grid)
+	nav_box.add_child(grid)
 	for spec in you:
 		grid.add_child(_action_button(spec[0], spec[1], 261))
 

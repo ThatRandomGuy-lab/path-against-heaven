@@ -153,6 +153,8 @@ func _all_screens() -> void:
 		await _hub_screens()
 	if _want("char"):
 		await _char_screens()
+	if _want("hub"):
+		await _homeless_screens()
 	if _want("event"):
 		await _event_screens()
 	if _want("map"):
@@ -271,6 +273,21 @@ func _char_screens() -> void:
 		h._open_character(t)
 		await _shot("char_" + String(t).to_lower(), h)
 	await _drop(h)
+
+## M1b.3: a home without a sect (letter in hand), a sect's gate, and its gate past 20 (tasks for outsiders).
+func _homeless_screens() -> void:
+	for at in [["hub_home", "wanbao_city", 16.0], ["hub_gate", "xuanji_sect", 16.0], ["hub_gate_late", "qingxu_sect", 24.0]]:
+		var l := _life("wanbao_city", at[1])
+		l.c.birth_day = l.c.day - float(at[2]) * Cultivation.DAYS_PER_YEAR
+		if at[2] <= SectExam.MAX_AGE:
+			SectExam.recommend(l, "xuanji_sect")
+		l.autosave()
+		var h: Control = await _scene("res://scenes/residence.tscn")
+		await _shot(at[0], h)
+		if at[0] == "hub_gate_late":
+			h._open_missions()
+			await _shot("missions_outsider", h)
+		await _drop(h)
 
 func _event_screens() -> void:
 	for ev in [["xuanji", "xuanji_garden"], ["xuanji", "elder_test"], ["qingxu", "qingxu_credit"], ["qingxu", "outer_exam"], ["wanderer", "exam_xuanji"]]:

@@ -90,7 +90,7 @@ static func gate_text(l: Life, loc: String) -> String:
 	var why := blocked(l, loc)
 	var e: Dictionary = EXAMS[loc]
 	if why == "":
-		return "Take the entrance examination 收徒大典 (%s)%s" % [e.test, " · with your letter" if has_letter(l, loc) else ""]
+		return "Entrance examination 收徒大典%s" % (" · with your letter" if has_letter(l, loc) else ": " + String(e.test))
 	return "Entrance examination 收徒大典 · %s" % why
 
 ## Entering the examination uses up this year's attempt (and the letter, if it is for this sect).
@@ -156,7 +156,7 @@ static func letter_text(l: Life) -> String:
 	if l.c.sect != "" or not has_letter(l, loc):
 		return ""
 	var road := travel_days(l, loc)
-	return "Recommendation Letter 荐帖 (%s): %d days left · %s" % [EXAMS[loc].sect, ceili(float(lt.until) - l.c.day),
+	return "Letter 荐帖 to %s · %d days left · %s" % [EXAMS[loc].sect, ceili(float(lt.until) - l.c.day),
 		"you are at its gate" if road == 0 else "%d days' travel" % road]
 
 ## Ink recommend(loc): the elder's letter.
