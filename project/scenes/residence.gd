@@ -238,6 +238,13 @@ func _build_actions() -> void:
 		here.append(["客", "Ask for a guest seat 客卿", func(): _play_event("guest_elder")])
 	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
 		here.append(["任", "Mission Hall · %d contribution" % c.contribution, func(): _open_missions()])
+	elif MissionHall.gate_sect(life) != "":   # M1b.3 D: past 20 without a sect, tasks for pay at its gate
+		here.append(["任", "Tasks for outsiders", func(): _open_missions()])
+	if MissionHall.late_open(life):
+		here.append(["袍", "The steward has something for you", func(): _play_event("late_join")])
+	var trip := MissionHall.current_trip(life)
+	if not trip.is_empty():
+		here.append(["事", "Task: %s" % trip.title, func(): _play_event("task_" + String(trip.trip))])
 	if life.peddler_here():
 		here.append(["货", "The peddler's cart (a few days only)", func(): _open_store("peddler")])
 	if S.has("rooms"):
@@ -334,6 +341,9 @@ func _refresh() -> void:
 	stat_box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 22))
 	var cn := _combat_numbers()
 	stat_box.add_child(Ui.label("Vitality %d · Attack ×%.2f" % [roundi(cn.hp), cn.power], 20, Color(0.22, 0.14, 0.32)))
+	var work := _work_line()
+	if work != "":
+		stat_box.add_child(Ui.label(work, 19, Color(0.1, 0.28, 0.2)))
 	var pg := life.take_passive()
 	if pg >= 1.0:
 		c.add_log("Passive cultivation: +%d cultivation base." % roundi(pg))
@@ -814,10 +824,21 @@ func _quick_name(id: String) -> String:
 			return it.name
 	return id
 
-## M1b.2c 2.3: the Mission Hall 任务堂: chores (servants) or the mission board, your active missions,
-## hand-ins, the outer-disciple examination and the Contribution Exchange.
+## M1b.3 D: the hub's one line about tasks and the allowance ("" with neither).
+func _work_line() -> String:
+	var parts := []
+	for m in life.world.get("missions", {}).get("active", []):
+		parts.append("%s: %s (%d days)" % [String(m.title), MissionHall.where_text(life, m), MissionHall.days_left(life, m)])
+	var n := Allowance.waiting(life)
+	if n > 0:
+		parts.append("Allowance: %d month%s wait at the hall" % [n, "" if n == 1 else "s"])
+	return "\n".join(parts)
+
+## The Mission Hall 任务堂: your tasks and their hand-ins, the allowance, the promotion, the month's notices and the
+## Contribution Exchange. As an outsider at a gate: the tasks and notices only.
 func _open_missions(msg := "") -> void:
-	_open_dialog("%s Mission Hall · %d contribution" % [c.sect, c.contribution])
+	var member := c.sect != ""
+	_open_dialog("%s Mission Hall · %d contribution" % [c.sect, c.contribution] if member else "%s gate · tasks for outsiders" % MissionHall.gate_sect(life))
 	_art("res://art/backdrops/board_mission.jpg", 200)   # M1b.2c 2.9
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
@@ -825,42 +846,60 @@ func _open_missions(msg := "") -> void:
 		_btn("Show your true root", func():
 			_close_dialog()
 			_play_event("root_reveal"))
-	if MissionHall.is_servant(life):
-		_text("Servant chores (杂役): no fighting, a little contribution. A servant with %d contribution at %s may sit the outer-disciple examination." % [MissionHall.PROMOTE_CP, Cultivation.realm_label(1, MissionHall.PROMOTE_LAYER)], 19, Color(0.24, 0.18, 0.13))
-		for ch in MissionHall.CHORES:
-			_btn("%s · %d days · +%d contribution, +%d spirit stones" % [ch.title, int(ch.days), int(ch.cp), int(ch.stones)], func():
-				var r := MissionHall.do_chore(life, String(ch.id))
-				if not c.alive:
+	var act: Array = MissionHall.data(life).active
+	_text("Your tasks (%d / %d)" % [act.size(), MissionHall.MAX_ACTIVE], 24)
+	if act.is_empty():
+		_text("None taken.", 20, Color(0.24, 0.18, 0.13))
+	for ln in MissionHall.journal(life):
+		_text("· " + String(ln), 19)
+	for m in act:
+		if MissionHall.ready_to_hand_in(life, m) and MissionHall.at_hand_in(life, m):
+			_btn("Hand in: %s" % m.title, func():
+				var r := MissionHall.hand_in(life, int(m.id))
+				if MissionHall.late_open(life):
 					_close_dialog()
-					_death_screen()
-					return
-				_open_missions(r))
-		var eb := _btn("Sit the outer-disciple examination", func():
-			_close_dialog()
-			_play_event("outer_exam"))
-		eb.disabled = not MissionHall.can_take_exam(life)
-		if eb.disabled:
-			eb.text += "   (needs %s)" % MissionHall.exam_needs(life)
-	else:
-		var act: Array = MissionHall.data(life).active
-		_text("Your missions (%d / %d)" % [act.size(), MissionHall.MAX_ACTIVE], 24)
-		if act.is_empty():
-			_text("None taken.", 20, Color(0.24, 0.18, 0.13))
-		for ln in MissionHall.journal(life):
-			_text("· " + String(ln), 19)
-		for m in act:
-			if MissionHall.ready_to_hand_in(life, m):
-				_btn("Hand in %d × %s" % [int(m.need), String(m.mat)], func(): _open_missions(MissionHall.hand_in(life, int(m.id))))
-		_text("The board (new missions each month)", 24)
-		var bd := MissionHall.board(life)
-		if bd.is_empty():
-			_text("The board is bare until next month.", 20, Color(0.24, 0.18, 0.13))
-		for m in bd:
-			var b := _btn("%s · %d days · +%d contribution, +%d spirit stones" % [m.title, int(m.days), int(m.cp), int(m.stones)], func():
-				MissionHall.accept(life, int(m.id))
-				_open_missions())
-			b.disabled = not MissionHall.can_accept(life)
+					_play_event("late_join")
+				else:
+					_open_missions(r))
+	if member:
+		var n := Allowance.waiting(life)
+		_text("Allowance 月例: %s" % ("nothing waits yet (%s each month)" % Allowance.describe(life) if n == 0 else "%d month%s: %s" % [n, "" if n == 1 else "s", Allowance.describe(life, n)]), 20)
+		if n > 0:
+			_btn("Collect your allowance", func():
+				var got := Allowance.collect(life)
+				if got.bully:
+					_close_dialog()
+					_play_event("allowance_bully")
+				else:
+					_open_missions(String(got.text)))
+		var up := MissionHall.next_promotion(life)
+		if not up.is_empty():
+			var eb := _btn("Promotion: %s" % up.name, func():
+				_close_dialog()
+				_play_event(String(up.event)))
+			eb.disabled = not MissionHall.can_take_exam(life)
+			if eb.disabled:
+				eb.text += "   (needs %s)" % MissionHall.exam_needs(life)
+	_text("The board (new notices each month)", 24)
+	var bd := MissionHall.board(life)
+	if bd.is_empty():
+		_text("The board is bare until next month.", 20, Color(0.24, 0.18, 0.13))
+	for m in bd:
+		var why := MissionHall.accept_block(life, m)
+		var pay := "+%d spirit stones" % int(m.stones)
+		if int(m.cp) > 0:
+			pay = "+%d contribution, %s" % [int(m.cp), pay]
+		var b := _btn("%s · %d days · %s%s" % [m.title, int(m.days), pay, "" if why == "" else "   (%s)" % why], func():
+			MissionHall.accept(life, int(m.id))
+			_open_missions())
+		b.disabled = why != ""
+	if not member:
+		_btn("Close", _close_dialog)
+		return
 	_text("Contribution Exchange (贡献兑换)", 24)
+	var saving := MissionHall.saving_text(life)
+	if saving != "":
+		_text(saving, 19, Color(0.45, 0.2, 0.05))
 	for e in MissionHall.exchange(life):
 		var why := MissionHall.exchange_block(life, e)
 		var xb := _btn("%s — %d contribution%s" % [MissionHall.exchange_name(life, e), int(e.cp), "" if why == "" else "   (%s)" % why], func():
@@ -1064,10 +1103,10 @@ func _open_journal() -> void:
 		_text("· %s — %s" % [Life.date_text(float(rs[i][0])), rs[i][1]], 20)
 	if World.tide_active(life):
 		_text("Now: the Baishou Beast Tide floods the Qinghe border.", 21, Color(0.5, 0.25, 0.05))
-	_text("Missions", 28)
+	_text("Tasks", 28)
 	var mj := MissionHall.journal(life)
 	if mj.is_empty():
-		_text("No missions. Take them at your sect's Mission Hall%s." % ("" if c.sect != "" else " (once a sect accepts you)"), 20, Color(0.24, 0.18, 0.13))
+		_text("No tasks. Take them at your sect's Mission Hall%s." % ("" if c.sect != "" else " (once a sect accepts you)"), 20, Color(0.24, 0.18, 0.13))
 	for ln in mj:
 		_text("· " + String(ln), 20)
 	if c.sect != "":

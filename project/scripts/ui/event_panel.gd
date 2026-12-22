@@ -80,6 +80,8 @@ func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.ts
 	event_id = id
 	done_cb = done
 	return_scene = ret
+	if id.begins_with("task_"):
+		MissionHall.begin_trip(life, id)
 	_load_story()
 	story.choose_path_string(id)
 	_open()
@@ -118,7 +120,8 @@ func _parse_story() -> void:
 	story = InkStory.new(FileAccess.get_file_as_string("res://ink/events.ink.json"))
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
 			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent",
-			"show_root", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join"]:
+			"show_root", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join",
+			"task_done", "rank_up", "late_enter"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
 	story.bind_external_function("hide_chance", self, "_x_hide_chance", true)
@@ -135,11 +138,13 @@ func _set_story_vars() -> void:
 	var c := life.c
 	var vs = story.variables_state
 	GameSettings.load_once()
+	var trip: Dictionary = MissionHall.current_trip(life, event_id) if event_id.begins_with("task_") else {}
+	var sect := String(trip.get("sect", c.sect))   # an outsider's task still speaks of the sect that set it
 	for kv in [["realm", c.realm], ["layer", c.layer], ["ladder", int(life.ladder())], ["start", c.start],
 			["location", c.location], ["region", String(life.here().get("region", ""))], ["stones", c.spirit_stones],
 			["age", int(c.age_years())], ["injured", c.injury_days > 0.0], ["tide", World.tide_active(life)],
 			["toggle18", GameSettings.adult], ["name", c.name], ["surname", c.address_surname()], ["given", c.address_given()], ["male", c.gender == "male"],
-			["sect", c.sect], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
+			["sect", sect], ["twist", int(trip.get("twist", 1))], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
 			["spring", life.spring_flowing()], ["raid", World.raid_active(life)], ["dark", GameSettings.dark],
 			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)],
 			["shown", SectExam.shown_tier(life)], ["hid", ""], ["hp", 1.0], ["veil", SectExam.has_talisman(life)]]:
@@ -236,6 +241,8 @@ func _finish() -> void:
 		done_cb.call()
 
 func _start_fight(enc: String) -> void:
+	if event_id in ["outer_exam", "inner_exam"]:
+		MissionHall.tried(life, event_id)   # M1b.3 D: the next try is 30 days off
 	var kneel := life.emperor_surrender(enc)   # Ancient Emperor Physique: lesser ambushers may kneel
 	if not kneel.is_empty():
 		prose.append_text("[i]%s[/i]\n\n" % "\n".join(kneel))
@@ -398,6 +405,16 @@ func _x_promote():
 
 func _x_escort_result(won):
 	return MissionHall.escort_result(life, bool(won))
+
+## M1b.3 part D: a task's scene ends, a promotion, an outsider's robe.
+func _x_task_done(grade):
+	return MissionHall.task_done(life, event_id, int(grade))
+
+func _x_rank_up():
+	return MissionHall.rank_up(life)
+
+func _x_late_enter():
+	return MissionHall.late_enter(life)
 
 ## M1b.2c 2.4: a Bounty Hall target's fight ended.
 func _x_bounty_result(won):

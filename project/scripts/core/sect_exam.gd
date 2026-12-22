@@ -253,6 +253,14 @@ static func _enter(l: Life, loc: String, rank: String) -> void:
 	l.c.caves[loc] = {"qi": maxf(WorldMap.START_CAVE_QI, float(cv.get("qi", 0.0))), "kind": "own", "until": -1.0}
 	l.world.erase("missions")   # a fresh Mission Hall record for the new sect
 	l.world.erase("root_due")
+	Allowance.start(l)
+
+## M1b.3 part D: an outsider takes a robe after three finished tasks (no examination, no gift, no hidden root).
+static func join_late(l: Life, loc: String) -> void:
+	_enter(l, loc, "outer")
+	l.c.shown_root = 0
+	if String(EXAMS[loc].sect) == "Xuesha Sect":
+		l.c.flags["sutra_blood"] = true
 
 ## Give the gift of a root of `tier` elements, less what was already given; returns it in words ("" for nothing).
 static func _give(l: Life, tier: int) -> String:

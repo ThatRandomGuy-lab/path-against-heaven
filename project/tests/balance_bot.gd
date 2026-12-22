@@ -26,7 +26,9 @@ extends RefCounted
 ## M1b.3: lives start in the six homes. The bot waits for the recruiter, takes the letter, walks to the sect and
 ## sits the examination (half show their root, half press it down; the test's outcome is its own stream), then
 ## lives from the sect's room. Sent home, it stays where it was born.
-## Not modelled: loot from human foes in event fights (auto fights give no stones or spoils), the dark path,
+## M1b.3 D: every bot collects the allowance when it is at its hall (free; a bully is paid off by the plain bot).
+## The content profiles also run task trips, hand them in and sit the promotion tests.
+## Not modelled: outsider tasks (the bot joins young or stays out), loot from human foes in event fights (auto fights give no stones or spoils), the dark path,
 ## gear and attribute pills. The Blood Altar is never entered in Qi Condensation.
 
 const LIVES_PER_START := 20
@@ -67,14 +69,14 @@ const TAVERN_EVERY := 360.0    # days between tavern trips
 const BOUNTY_RETRY := 180.0    # days before tracking down an escaped target again
 const SELL_AT := 100           # spare materials worth this many stones are taken to a market
 const EXAM_LEAD := 120         # plan for an entrance examination this many days ahead
-const SOURCES := ["hunts", "materials", "missions", "realms", "bounties", "events", "other"]
+const SOURCES := ["hunts", "materials", "missions", "allowance", "realms", "bounties", "events", "other"]
 ## Choices that cost stones (label start -> cost): skipped when paying would eat into the Foundation Pill money.
 const PAID_CHOICES := {"Buy a round": 5, "Ask Ma Ju": 30, "Buy your way out": 300, "Pay the three": 3, "Throw them 30": 30,
 	"Ransom a family": 80, "Bid on the Foundation Pill": 260, "Bid on the Enlightenment Tea": 200, "Bid on the sealed box": 150,
 	"Buy a jar": 3, "Look at the map-seller": 10, "Share tea": 10, "Buy the woman": 8, "Pay the twenty": 20, "Pay fifty": 50,
-	"Buy a puppet's eye": 40, "“A poor traveller": 40, "“Then write quickly": 40, "Let him name it": 40}
+	"Buy a puppet's eye": 40, "Pay him his price": 15, "Pay him": 3, "“A poor traveller": 40, "“Then write quickly": 40, "Let him name it": 40}
 const WALK_AWAY := ["Leave", "Back out", "Back away", "Not today", "Not yet", "Not now", "Turn back", "Retreat", "Refuse", "Give up", "Come back",
-	"Thank him", "Bow, and leave", "Look at the puppets"]
+	"Thank him", "Bow, and leave", "Look at the puppets", "Put the buckets", "Tell the hall the trail"]
 
 static func go(l: Life, dest: String) -> float:
 	## Walk the roads (the calendar runs; 20% passive cultivation on the way). Returns real seconds spent.
@@ -253,13 +255,26 @@ static func live(start: String, seed_val: int, root_override := {}, plain := fal
 		if l.c.sect != "":
 			w.count("entrance_exam")
 			w.count("joined_a_sect")
+	var allowance := 0
+	var joined_day := l.c.day
+	var promoted := {}   # rank -> years after joining
 	while l.c.alive and l.c.realm < 2 and turn < 3000:
 		turn += 1
+		if w == null and Allowance.waiting(l) > 0 and MissionHall.hall_here(l):
+			var before := l.c.spirit_stones
+			if Allowance.collect(l).bully:
+				l.c.spirit_stones = maxi(0, l.c.spirit_stones - 3)
+			allowance += l.c.spirit_stones - before
+			secs += SEC_MISC
+			s_misc += SEC_MISC
+		var rank_before := l.c.rank
 		if w != null:
 			w.errands()
 			home = w.home
 			if not l.c.alive:
 				break
+		if l.c.rank != rank_before:
+			promoted[l.c.rank] = (l.c.day - joined_day) / Cultivation.DAYS_PER_YEAR
 		var need_money := false
 		if l.can_major() and not l.can_minor():
 			# the QC 15 peak: tribulate, buy the pill, or go and earn it (never idle-seclude here)
@@ -335,7 +350,7 @@ static func live(start: String, seed_val: int, root_override := {}, plain := fal
 			s_misc += pill_s
 	var out := {"fe": l.c.realm >= 2, "age": l.c.age_years(), "qc_years": l.c.day / Cultivation.DAYS_PER_YEAR, "grade": l.c.foundation,
 		"alive": l.c.alive, "stones": l.c.spirit_stones, "minutes": secs / 60.0, "fights": fights, "seclusions": seclusions, "rests": rests,
-		"tier": tier_key(cv.root), "seed_base": cv.seed_base, "rank": joined.rank, "hid": joined.hid, "exam_min": float(joined.secs) / 60.0, "secs": {"fight": s_fight, "secl": s_secl, "break": s_break, "trib": s_trib, "misc": s_misc}}
+		"tier": tier_key(cv.root), "seed_base": cv.seed_base, "allowance": allowance, "promoted": promoted, "rank": joined.rank, "hid": joined.hid, "exam_min": float(joined.secs) / 60.0, "secs": {"fight": s_fight, "secl": s_secl, "break": s_break, "trib": s_trib, "misc": s_misc}}
 	if w != null:
 		w.finish(out, turn >= 3000)
 	return out
@@ -456,8 +471,8 @@ class Run extends RefCounted:
 			var gone := active.filter(func(m): return not still.has(int(m.id)))
 			gone.sort_custom(func(a, b): return float(a.deadline) > float(b.deadline))
 			for m in gone.slice(0, n):
-				paid += int(m.stones)
-				count("mission_" + String(m.kind))
+				paid += int(MissionHall.reward(m).stones)
+				count("mission_" + String(m.get("trip", m.kind)))
 		var delta := l.c.spirit_stones - stones - paid
 		income["missions"] += paid
 		if delta > 0:
@@ -485,7 +500,7 @@ class Run extends RefCounted:
 		if id == "" or not l.c.alive:
 			return
 		var guardian := id.begins_with("realm_") or id.begins_with("bounty_")
-		var progress := guardian or id.begins_with("exam_") or id in ["mission_escort", "outer_exam"]
+		var progress := guardian or id.begins_with("exam_") or id.begins_with("task_") or id in ["mission_escort", "outer_exam", "inner_exam", "core_ceremony"]
 		var source := "events"
 		if id.begins_with("realm_"):
 			source = "realms"
@@ -632,23 +647,29 @@ class Run extends RefCounted:
 		trip(home)
 
 	func _hall() -> void:
-		if not _ready_for_more() or not MissionHall.hall_here(l) or l.c.day - last_hall < HALL_EVERY:
+		if not MissionHall.hall_here(l) or not _ready_for_more():
+			return
+		for m in (MissionHall.data(l).active as Array).duplicate():
+			if MissionHall.ready_to_hand_in(l, m):
+				account("missions", func(): MissionHall.hand_in(l, int(m.id)))
+				secs.dialogs += SEC_MISSION
+		if Allowance.waiting(l) > 0:
+			var got := [{}]
+			account("allowance", func(): got[0] = Allowance.collect(l))
+			secs.dialogs += SEC_MISSION
+			count("allowance")
+			if got[0].bully:
+				play("allowance_bully")
+		if l.c.day - last_hall < HALL_EVERY or not _ready_for_more():
 			return
 		last_hall = l.c.day
 		secs.dialogs += SEC_HALL
 		if MissionHall.can_take_exam(l):
 			count("promotion_exam")
-			play("outer_exam")
-		if MissionHall.is_servant(l):
-			if take():
-				var ch: Dictionary = MissionHall.CHORES[0]
-				account("missions", func(): MissionHall.do_chore(l, String(ch.id)))
+			play(String(MissionHall.next_promotion(l).event))
+		for m in MissionHall.board(l).duplicate():
+			if MissionHall.accept_block(l, m) == "" and String(m.kind) != "raid" and want("mission_%d" % int(m.id)) and MissionHall.accept(l, int(m.id)):
 				secs.dialogs += SEC_MISSION
-				count("chore")
-		else:
-			for m in MissionHall.board(l).duplicate():
-				if MissionHall.can_accept(l) and String(m.kind) != "raid" and want("mission_%d" % int(m.id)) and MissionHall.accept(l, int(m.id)):
-					secs.dialogs += SEC_MISSION
 		if take():
 			_exchange()
 
@@ -680,9 +701,12 @@ class Run extends RefCounted:
 		for m in (l.world.missions.get("active", []) as Array).duplicate():
 			if not _ready_for_more():
 				return
+			if not (l.world.missions.active as Array).has(m):
+				continue
 			match String(m.kind):
 				"hunt":
-					_mission_hunts(m, String(m.ground), 3)
+					if not MissionHall.ready_to_hand_in(l, m):
+						_mission_hunts(m, String(m.ground), 3)
 				"gather":
 					var g := ""
 					for h in MissionHall.sect_info(l).hunts:
@@ -691,14 +715,18 @@ class Run extends RefCounted:
 							break
 					if g != "" and not MissionHall.ready_to_hand_in(l, m):
 						_mission_hunts(m, g, 4)
-					if l.c.alive and MissionHall.ready_to_hand_in(l, m):
-						trip(home)
-						if MissionHall.hall_here(l):
-							account("missions", func(): MissionHall.hand_in(l, int(m.id)))
-							secs.dialogs += SEC_MISSION
-				"deliver", "escort":
-					trip(String(m.dest))
-					trip(home)
+				"trip", "escort":
+					if not MissionHall.ready_to_hand_in(l, m):
+						trip(String(m.dest))   # arriving plays the scene
+						if _ready_for_more() and not MissionHall.current_trip(l).is_empty():
+							play("task_" + String(MissionHall.current_trip(l).trip))
+			if l.c.alive and (l.world.missions.active as Array).has(m) and MissionHall.ready_to_hand_in(l, m):
+				trip(home)
+				if MissionHall.at_hand_in(l, m):
+					account("missions", func(): MissionHall.hand_in(l, int(m.id)))
+					secs.dialogs += SEC_MISSION
+		if l.c.alive and l.c.location != home:
+			trip(home)
 
 	func _mission_hunts(m: Dictionary, g: String, tries: int) -> void:
 		if not l.ground_open(g):

@@ -301,7 +301,7 @@ The elder on duty has your record on his knees. "Three hundred contribution. Nin
 + ["Whoever is nearer. There is no time for your question in the water."]
     He laughs so suddenly that he drops the record.
 - "Good. Now show me the part that everybody can do."
-An inner disciple is waiting on the other side of the gate, and has already drawn a sword. # fight: elder_test
+An inner disciple is waiting on the other side of the gate, and has already drawn a sword. # fight: inner_gate
 {won:
     The sword goes back into its sheath. "Mind the third step," the inner disciple says, holding the gate open for you. "It's loose. Nobody ever tells the new ones."
     ~ temp rose = rank_up()

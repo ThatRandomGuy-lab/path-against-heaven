@@ -65,6 +65,8 @@ static func from_dict(d: Dictionary, p_slot: String) -> Life:
 		l.c.location = WorldMap.start_location(l.c.start)
 	if l.c.chronicle.is_empty() and not l.c.log.is_empty():
 		l.c.rebuild_chronicle()   # saves from before M1b.1
+	if l.c.sect != "" and not l.c.flags.has("allowance_from"):
+		Allowance.start(l)   # saves from before part D: the allowance counts from the day they are loaded
 	if l.c.caves.is_empty():
 		l.c.caves = {WorldMap.start_location(l.c.start): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	return l

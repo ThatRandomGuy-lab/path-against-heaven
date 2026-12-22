@@ -701,6 +701,8 @@ const ENCOUNTERS := {
 	"curious_beast": {"name": "A beast at your seclusion", "enemies": "home"},
 	"puppets": {"name": "Puppet Village · the master's puppets", "enemies": [["rogue", 2]]},
 	"elder_test": {"name": "Xuanji Sect · the elder's test", "enemies": [["caster", 1]]},
+	# M1b.3 D: outer → inner, the same gate at every sect
+	"inner_gate": {"spar": true, "name": "The inner gate · an inner disciple", "enemies": [["rogue", 1]], "names": {"rogue": "Inner Disciple"}},
 	"hunters": {"name": "Bounty hunters on the road", "enemies": [["hunter", 3]]},
 	"bone_digger": {"name": "The bone digger", "enemies": [["digger", 1]]},
 	# M1b.2c 2.2: secret-realm guardians (existing foes under their realm names; "names" relabels them)

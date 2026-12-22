@@ -55,7 +55,7 @@ const HOMES := {
 const CARD_HOMES := {"qingxu": "qinghe_city", "xuanji": "cloudmist_town", "xuesha": "puppet_village", "wanderer": "willow_ferry"}
 
 ## M1b.3: sect ranks. "guest" is a guest elder 客卿.
-const RANKS := {"none": "no sect", "servant": "servant disciple", "outer": "outer disciple", "inner": "inner disciple", "guest": "guest elder"}
+const RANKS := {"none": "no sect", "servant": "servant disciple", "outer": "outer disciple", "inner": "inner disciple", "core": "core disciple", "guest": "guest elder"}
 
 static func rank_name(rank: String) -> String:
 	return String(RANKS.get(rank, rank))
@@ -64,7 +64,7 @@ static func rank_with_article(rank: String) -> String:
 	return "%s %s" % ["an" if rank in ["outer", "inner"] else "a", rank_name(rank)]
 
 static func rank_order(rank: String) -> int:
-	return ["none", "servant", "outer", "inner", "guest"].find(rank)
+	return ["none", "servant", "outer", "inner", "core", "guest"].find(rank)
 
 ## Where a life began: a home, or one of the old starts.
 static func start_data(id: String) -> Dictionary:
