@@ -129,6 +129,17 @@ func _initialize() -> void:
 			failed = is_equal_approx(g.c.infamy, 70.0)
 			break
 	check(failed, "without Charm or Divine Sense 25 it is a gamble, and a failure doubles your infamy (35 → 70)")
+	# ---- M1b.2c 2.10d: losing to Bone-Digger Hu
+	var h := mk(9)
+	BountyHall.accept(h, "hu")
+	var was := String(BountyHall.data(h).where)
+	h.c.location = was
+	var hst := h.c.spirit_stones
+	p.auto_win = 0.0
+	p.play(h, "bounty_hu", func(): pass)
+	_press(p, "Take him")
+	_press(p, "Continue")
+	check(BountyHall.taken(h) == "hu" and String(BountyHall.data(h).where) != was and h.c.spirit_stones == hst and h.c.injury_days > 0.0, "losing to Hu: no reward, he moves on, you are hurt")
 	p.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_bounties.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)

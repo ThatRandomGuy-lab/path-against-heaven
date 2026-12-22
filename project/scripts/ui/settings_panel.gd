@@ -1,8 +1,8 @@
 class_name SettingsPanel
 extends Control
 ## M1b.2c (DESIGN/15 §4): the reusable Settings panel, opened over the title, in the place hub and over the
-## pause menu. Same items, in the same order, as the cave's Settings: 18+ content (with its note), event density
-## (with its note), screen shake, text size (hidden when `allow_text_size` is false), display mode (window mode
+## pause menu. Same items, in the same order, as the cave's Settings: 18+ content (with its note), dark path (with
+## its note), event density (with its note), screen shake, text size (hidden when `allow_text_size` is false), display mode (window mode
 ## lives only here, not on the title) and Close.
 ## A centred parchment panel (Ui.parchment) with dark ink text, a full-window dim behind it, Close/Esc to hide.
 ## Emits `closed` when hidden.
@@ -20,6 +20,7 @@ const CONTENT_W := 920.0   # PANEL_W minus the parchment's 40 px side margins
 var allow_text_size := true
 
 var _adult_b: Button
+var _dark_b: Button
 var _density_b: Button
 var _shake_b: Button
 var _size_b: Button
@@ -54,6 +55,11 @@ func _ready() -> void:
 		GameSettings.save()
 		_sync())
 	box.add_child(_note("Adult scenes involve adults only, with consent, and you can always decline. With 18+ off they are skipped."))
+	_dark_b = _btn(box, "", func():
+		GameSettings.dark = not GameSettings.dark
+		GameSettings.save()
+		_sync())
+	box.add_child(_note("Dark-path choices let you do cruel things, such as raiding a village or buying a captive. They are violence with consequences, never sexual. With this off they are hidden."))
 	_density_b = _btn(box, "", func():
 		GameSettings.event_density = DENSITIES[(DENSITIES.find(GameSettings.event_density) + 1) % DENSITIES.size()]
 		GameSettings.save()
@@ -107,6 +113,7 @@ func _unhandled_input(e: InputEvent) -> void:
 ## Refresh every control from GameSettings (toggles update in place, like the pause menu).
 func _sync() -> void:
 	_adult_b.text = "18+ content: %s" % ("On" if GameSettings.adult else "Off")
+	_dark_b.text = "Dark path: %s" % ("On" if GameSettings.dark else "Off")
 	_density_b.text = "Event density: %s" % GameSettings.event_density.capitalize()
 	_shake_b.text = "Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off")
 	if _size_b != null:

@@ -171,6 +171,45 @@ func _initialize() -> void:
 	add.call(x, {"kind": "deliver", "dest": "wanbao_city", "need": 1, "cp": 30, "stones": 30, "days": 40, "title": "Deliver a sealed letter to Wanbao City"})
 	var back := Life.from_dict(x.to_dict(), "test_missions")
 	check(back.c.contribution == 77 and (MissionHall.data(back).active as Array).size() == 1, "contribution and missions survive a save")
+	# ---- M1b.2c 2.10d: the other chores, every Exchange good, giving up a caravan, a Wanderer's promotion
+	var h := mk("qingxu", 61)
+	check(MissionHall.do_chore(h, "water") != "" and MissionHall.do_chore(h, "sutras") != "" and h.c.contribution == 11 and int(h.c.stats.get("chores", 0)) == 2, "carrying water and copying sutras pay 5 and 6 contribution")
+	var v := mk("xuesha", 62)
+	v.c.contribution = 500
+	var bought := []
+	for id in ["enlightenment_tea", "soul_jade", "pure_heart_pill", "marrow_pill"]:
+		if MissionHall.buy(v, id) != "" and int(v.c.items.get(id, 0)) >= 1:
+			bought.append(id)
+	check(bought.size() == 4 and v.c.contribution == 500 - 60 - 60 - 70 - 40, "tea, soul jade, Pure Heart and Marrow-Setting Pills can all be bought (%s)" % str(bought))
+	var g := mk("xuanji", 63)
+	g.c.location = "cloudmist_town"
+	g.c.contribution = 30
+	MissionHall.data(g).active.append({"id": 1, "kind": "escort", "dest": "cloudmist_town", "need": 1, "have": 0, "cp": 23, "stones": 21, "days": 16, "title": "Escort", "deadline": g.c.day + 30.0})
+	p.play(g, "mission_escort", func(): pass)
+	_press(p, "Give up the carts")
+	_press(p, "Continue")
+	check(g.c.contribution == 20 and MissionHall.data(g).active.is_empty(), "giving up the carts fails the escort (−10)")
+	var wn := 0
+	for loc in ["xuanji_sect", "xuesha_sect"]:
+		var n := mk("wanderer", 64 + wn)
+		n.c.location = loc
+		SectExam.join(n)
+		n.c.contribution = 100
+		n.c.layer = 5
+		var ready := MissionHall.hall_here(n) and MissionHall.can_take_exam(n)
+		var sect := n.c.sect
+		p.auto_win = 0.0
+		p.play(n, "outer_exam", func(): pass)
+		_press(p, "Step onto the training ground")
+		_press(p, "Continue")
+		var lost := n.c.rank == "servant"
+		p.auto_win = 1.0
+		p.play(n, "outer_exam", func(): pass)
+		_press(p, "Step onto the training ground")
+		_press(p, "Say that you do not want")
+		_press(p, "Continue")
+		check(ready and lost and n.c.rank == "outer" and n.c.sect == sect, "a Wanderer who joined the %s as a servant loses, then passes the promotion exam" % sect)
+		wn += 1
 	p.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_missions.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)

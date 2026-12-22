@@ -179,6 +179,7 @@ func _build() -> void:
 	add_child(dialog)
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(950, 650)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED   # wide content widens the dialog, never cut
 	dialog.add_child(sc)
 	dialog_box = VBoxContainer.new()
 	dialog_box.add_theme_constant_override("separation", 12)
@@ -342,7 +343,10 @@ func _refresh() -> void:
 func _open_dialog(title: String) -> void:
 	for ch in dialog_box.get_children():
 		ch.queue_free()
-	dialog_box.add_child(Ui.label(title, 34))
+	var head := Ui.label(title, 34)
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long title wraps; it must not widen the dialog
+	head.custom_minimum_size = Vector2(900, 0)
+	dialog_box.add_child(head)
 	dialog.visible = true
 	dim.visible = true
 
@@ -628,7 +632,7 @@ func _open_breakthrough() -> void:
 		if fails > 0:
 			_text("Your %d failed attempt%s taught you: +%d%% included." % [fails, "" if fails == 1 else "s", roundi(Cultivation.PITY_STEP * 100.0 * fails)], 20, Color(0.2, 0.4, 0.2))
 		if c.foundation >= 0:
-			_text("Your %s Foundation: %+d%% to this chance." % [Cultivation.FOUNDATION[c.foundation], roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100)], 20, Color(0.24, 0.13, 0.38))
+			_text("Your %s Foundation: %s%% to this chance." % [Cultivation.FOUNDATION[c.foundation], Cultivation.signed(roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100))], 20, Color(0.24, 0.13, 0.38))
 		_text("Failure costs 10%% of the layer and injures you for 1–3 months (gains halved), but each failure adds +%d%% to the next try." % roundi(Cultivation.PITY_STEP * 100.0), 20)
 		_btn("Attempt (%d%%)" % roundi(ch * 100), func():
 			var res := life.minor_breakthrough()
@@ -640,7 +644,7 @@ func _open_breakthrough() -> void:
 		# M1b.1: the foundation you would build now, and the heart demon you would face
 		var fc := life.foundation_forecast()
 		var g := int(fc.grade)
-		_text("Your foundation, if built now: %s (quality %d before fate ±10; at %s the best possible is %s). %s." % [Cultivation.FOUNDATION[g], roundi(float(fc.score)), c.label(), Cultivation.FOUNDATION[int(fc.cap)], String(fc.text).capitalize()], 21, Color(0.24, 0.13, 0.38))
+		_text("Your foundation, if built now: %s (quality %s before fate ±10; at %s the best possible is %s). %s." % [Cultivation.FOUNDATION[g], Cultivation.num(roundi(float(fc.score))), c.label(), Cultivation.FOUNDATION[int(fc.cap)], String(fc.text).capitalize()], 21, Color(0.24, 0.13, 0.38))
 		_text("Better: wait until your bar overfills (up to 150%), steady your Dao heart, take a Foundation-Tempering Pill, break through somewhere with dense Qi, and never while injured.", 19, Color(0.24, 0.18, 0.13))
 		var hd := life.heart_demon_mult()
 		_text("Your heart demon will be ×%.2f as strong (Dao Heart %.2f%s)." % [hd, c.dao_heart, ", incense lit" if c.flags.get("incense", false) else ""], 21, Color(0.45, 0.1, 0.1) if hd > 1.0 else Color(0.2, 0.35, 0.2))

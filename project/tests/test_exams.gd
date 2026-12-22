@@ -117,6 +117,34 @@ func _initialize() -> void:
 	_press(p, "Go down")
 	_press(p, "Continue")
 	check(b.c.sect == "Xuesha Sect" and b.c.rank == "servant" and bool(b.c.flags.get("sutra_blood", false)) and b.c.injury_days > 0.0, "climbing out: a Xuesha servant who knows the Blood Devouring Sutra, injured")
+	# ---- M1b.2c 2.10d: losing the Blood Pit, and both ends of the other Xuanji routes
+	var bl := mk("wanderer", 41)
+	to_exam(bl, "xuesha_sect")
+	p.auto_win = 0.0
+	p.play(bl, SectExam.begin(bl, "xuesha_sect"), func(): pass)
+	_press(p, "Go down")
+	_press(p, "Continue")
+	p.auto_win = 1.0
+	check(bl.c.sect == "" and bl.c.injury_days > 0.0 and SectExam.blocked(bl, "xuesha_sect").contains("next year"), "losing in the Blood Pit: thrown out hurt, no sect")
+	var ds := mk("wanderer", 42)
+	to_exam(ds, "xuanji_sect")
+	ds.c.attrs["divine_sense"] = 23.0
+	ds.c._mods_key = ""
+	p.play(ds, SectExam.begin(ds, "xuanji_sect"), func(): pass)
+	_press(p, "Feel which pillar")
+	_press(p, "Continue")
+	check(ds.c.sect == "Xuanji Sect", "Divine Sense 22 finds the pillar")
+	var seen := {}
+	for k in 30:
+		var s := mk("wanderer", 50 + k)
+		to_exam(s, "xuanji_sect")
+		p.play(s, SectExam.begin(s, "xuanji_sect"), func(): pass)
+		_press(p, "Ask to sit")
+		_press(p, "Continue")
+		seen[s.c.sect] = true
+		if seen.size() == 2:
+			break
+	check(seen.has("") and seen.has("Xuanji Sect"), "sitting with the pillars can both pass and fail")
 	p.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_exams.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)

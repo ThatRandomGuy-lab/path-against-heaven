@@ -151,12 +151,12 @@ func _overview() -> void:
 	_t("%s · cultivation base %d / %d%s" % [c.label(), roundi(c.base), roundi(c.needed()), "  · READY to break through" if c.bar_full() else ""])
 	if c.foundation >= 0:
 		var g := c.foundation
-		_t("%s Foundation (quality %d): power and Vitality ×%.2f · cultivation speed ×%.2f · breakthroughs %+d%% · lifespan ×%.2f" % [
-			Cultivation.FOUNDATION[g], roundi(c.foundation_score), Cultivation.FOUNDATION_POWER[g], Cultivation.FOUNDATION_SPEED[g],
-			roundi(Cultivation.FOUNDATION_BT[g] * 100), Cultivation.FOUNDATION_LIFE[g]], 21, Color(0.24, 0.13, 0.38))
+		_t("%s Foundation (quality %s): power and Vitality ×%.2f · cultivation speed ×%.2f · breakthroughs %s%% · lifespan ×%.2f" % [
+			Cultivation.FOUNDATION[g], Cultivation.num(roundi(c.foundation_score)), Cultivation.FOUNDATION_POWER[g], Cultivation.FOUNDATION_SPEED[g],
+			Cultivation.signed(roundi(Cultivation.FOUNDATION_BT[g] * 100)), Cultivation.FOUNDATION_LIFE[g]], 21, Color(0.24, 0.13, 0.38))
 	elif c.realm == 1:
 		var fc := life.foundation_forecast()
-		_t("If you built your Foundation now: %s (quality %d before fate: %s; best possible at %s: %s)." % [Cultivation.FOUNDATION[int(fc.grade)], roundi(fc.score), fc.text, c.label(), Cultivation.FOUNDATION[int(fc.cap)]], 20, Color(0.24, 0.13, 0.38))
+		_t("If you built your Foundation now: %s (quality %s before fate: %s; best possible at %s: %s)." % [Cultivation.FOUNDATION[int(fc.grade)], Cultivation.num(roundi(fc.score)), fc.text, c.label(), Cultivation.FOUNDATION[int(fc.cap)]], 20, Color(0.24, 0.13, 0.38))
 	# M1b.2b (your note 5): the basic combat numbers on the Overview
 	var hs: Dictionary = life.fight_opts("hunt").hero_stats
 	var gt := Gear.totals(c.equipped)
@@ -168,7 +168,7 @@ func _overview() -> void:
 	var spec := Arts.basic_spec(c.form, c.element(), {"affixes": [], "mastery": 5}, float(hs.power))
 	for pair in [["Attack", "×%.2f (%d / hit)" % [float(hs.power), roundi(float(spec.dmg))]], ["Vitality", "%d" % roundi(float(hs.hp))],
 			["Qi", "%d (+%.1f/s)" % [roundi(100.0 * float(hs.get("qi_max", 1.0))), 7.0 * (1.0 + float(hs.qi_regen))]],
-			["Defence", "−%d%% damage taken" % roundi(float(hs.dr) * 100.0)], ["Crit", "%d%% · ×%.1f" % [roundi(float(hs.crit) * 100.0), 1.0 + float(hs.get("crit_dmg", 0.8))]],
+			["Defence", "%s damage taken" % Cultivation.damage_taken(float(hs.dr))], ["Crit", "%d%% · ×%.1f" % [roundi(float(hs.crit) * 100.0), 1.0 + float(hs.get("crit_dmg", 0.8))]],
 			["Move", "%d" % roundi(330.0 * (1.0 + float(gt.move)))], ["Divine Sense", "×%.2f pool" % float(hs.get("ds_max", 1.0))],
 			["Flying swords", "%d" % int(hs.get("swords", 3))], ["Soul attack", "×%.2f" % float(hs.get("soul", 1.0))], ["Realm tier", "%.2f" % float(hs.tier)]]:
 		var cell := VBoxContainer.new()
@@ -201,13 +201,13 @@ func _overview() -> void:
 		grid.add_child(ds)
 	_t("Training and pills stop at %d in this realm (events and talents can go beyond). Heart demon at your next major breakthrough ×%.2f." % [roundi(Attributes.soft_cap(c.realm)), life.heart_demon_mult()], 19, Color(0.24, 0.18, 0.13))
 	_h("Standing")
-	_t("Karma %+d · Heaven's attention %d · Impurity %d%s · Infamy %d" % [roundi(c.karma), roundi(c.heaven_attention), roundi(c.impurity),
+	_t("Karma %s · Heaven's attention %d · Impurity %d%s · Infamy %d" % [Cultivation.signed(roundi(c.karma)), roundi(c.heaven_attention), roundi(c.impurity),
 		" (breakthroughs −%d%%)" % roundi(0.3 * c.impurity) if c.impurity >= 1.0 else "", roundi(c.infamy)])
 	if c.injury_days > 0.0:
 		_t("Injured: %d days left (gains halved)." % ceili(c.injury_days), 21, Color(0.55, 0.1, 0.05))
 	_t("Seclusion here: Qi %.1f · place ×%.2f · %.2f cultivation base/day" % [life.density, life.place_mult(), life.speed_here()])
 	_t("Spirit stones: %d" % c.spirit_stones)
-	_t("At %s, %s." % [WorldMap.loc(c.location).name, WorldMap.region_name(c.location)])
+	_t("At %s." % WorldMap.place_text(c.location))
 	var caves := []
 	for id in c.caves:
 		var cv: Dictionary = c.caves[id]
@@ -288,8 +288,8 @@ func _combat() -> void:
 	if c.declining(): parts.append("old age −10%")
 	if not parts.is_empty():
 		_t("From: " + ", ".join(parts), 19, Color(0.24, 0.18, 0.13))
-	_t("Qi %d (+%.1f/s) · damage taken −%d%% · crit %d%% (×%.1f) · movement %d" % [roundi(100.0 * float(hs.get("qi_max", 1.0))), 7.0 * (1.0 + float(hs.qi_regen)),
-		roundi(float(hs.dr) * 100), roundi(float(hs.crit) * 100), 1.0 + float(hs.get("crit_dmg", 0.8)), roundi(330.0 * (1.0 + float(gt.move)))])
+	_t("Qi %d (+%.1f/s) · damage taken %s · crit %d%% (×%.1f) · movement %d" % [roundi(100.0 * float(hs.get("qi_max", 1.0))), 7.0 * (1.0 + float(hs.qi_regen)),
+		Cultivation.damage_taken(float(hs.dr)), roundi(float(hs.crit) * 100), 1.0 + float(hs.get("crit_dmg", 0.8)), roundi(330.0 * (1.0 + float(gt.move)))])
 	_t("Technique Qi cost ×%.2f · cooldowns ×%.2f · divine sense pool ×%.2f · soul attacks ×%.2f · flying swords %d%s" % [float(hs.get("qi_cost", 1.0)),
 		float(hs.get("cd_mult", 1.0)), float(hs.get("ds_max", 1.0)), float(hs.get("soul", 1.0)), int(hs.get("swords", 3)),
 		" · Vitality regeneration %.1f%%/s" % (float(hs.regen) * 100.0) if float(hs.get("regen", 0.0)) > 0.0 else ""], 20)
@@ -369,8 +369,8 @@ func _equipment() -> void:
 		var ab := Gear.attr_bonus(c.equipped, k)
 		if ab > 0.0:
 			sums.append("%s +%d" % [Attributes.NAME[k], roundi(ab)])
-	var tot := Ui.label("Worn: power +%d%%, Vitality +%d%%, damage taken −%d%%, Qi +%d%%, crit +%d%%, move +%d%%%s%s" % [roundi(float(gt.power) * 100), roundi(float(gt.hp) * 100),
-		roundi(float(gt.dr) * 100), roundi(float(gt.qi) * 100), roundi(float(gt.crit) * 100), roundi(float(gt.move) * 100),
+	var tot := Ui.label("Worn: power +%d%%, Vitality +%d%%, damage taken %s, Qi +%d%%, crit +%d%%, move +%d%%%s%s" % [roundi(float(gt.power) * 100), roundi(float(gt.hp) * 100),
+		Cultivation.damage_taken(float(gt.dr)), roundi(float(gt.qi) * 100), roundi(float(gt.crit) * 100), roundi(float(gt.move) * 100),
 		(" · " + ", ".join(sums)) if not sums.is_empty() else "", (" · travel ×%.2f" % float(gt.travel)) if float(gt.travel) < 1.0 else ""], 18, Color(0.15, 0.25, 0.12))
 	tot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tot.custom_minimum_size = Vector2(420, 0)

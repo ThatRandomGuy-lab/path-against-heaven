@@ -184,6 +184,19 @@ static func band_text(band: Array) -> String:
 		return "Qi Condensation, Layers %d–%d" % [int(band[0]), hi]
 	return "Qi Condensation, Layer %d – Foundation Establishment" % int(band[0])
 
+## A whole number for the screen, with a real minus sign ("−3").
+static func num(n: int) -> String:
+	return str(n).replace("-", "−")
+
+## A change with its sign ("+3", "−3", "+0").
+static func signed(n: int) -> String:
+	return num(n) if n < 0 else "+%d" % n
+
+## What damage reduction `dr` does to the damage you take: "−5%" reduced, "+1%" increased, "0%" unchanged.
+static func damage_taken(dr: float) -> String:
+	var n := roundi(-dr * 100.0)
+	return "0%" if n == 0 else signed(n) + "%"
+
 static func is_peak(realm: int, layer: int) -> bool:
 	return (realm == 1 and layer >= QC_LAYERS) or (realm >= 2 and layer >= 3)
 

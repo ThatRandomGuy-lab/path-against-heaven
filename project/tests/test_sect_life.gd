@@ -124,6 +124,30 @@ func _initialize() -> void:
 	_press(p, "Bid on the sealed box")
 	_press(p, "Continue")
 	check(int(e.c.items.get("soul_jade", 0)) == 2, "the Truth-Seeing Eye picks the sealed box: two Soul-Nourishing Jades")
+	# ---- M1b.2c 2.10d: the three sect-life fights, won and lost
+	for won in [true, false]:
+		p.auto_win = 1.0 if won else 0.0
+		var how := "won" if won else "lost"
+		var fq := mk("qingxu", 31)
+		fq.c.location = "qingxu_sect"
+		p.play(fq, "qingxu_credit", func(): pass)
+		_press(p, "Call him out")
+		_press(p, "Continue")
+		check(fq.c.contribution == (15 if won else 0) and (won or fq.c.injury_days > 0.0), "calling Zhao out, " + how)
+		var fx := mk("xuanji", 32)
+		fx.c.location = "xuanji_sect"
+		var fxs := fx.c.spirit_stones
+		p.play(fx, "xuanji_garden", func(): pass)
+		_press(p, "Wrestle it down")
+		_press(p, "Continue")
+		check(fx.c.contribution == (12 if won else 0) and fx.c.spirit_stones == fxs + (20 if won else 0), "wrestling the garden ape, " + how)
+		var fg := mk("wanderer", 33)
+		fg.c.location = "qinghe_outskirts"
+		var fgm := fg.c.manuals.size()
+		p.play(fg, "wanderer_grave", func(): pass)
+		_press(p, "Take the bundle")
+		_press(p, "Continue")
+		check(fg.c.manuals.size() == fgm + (1 if won else 0) and (won or fg.c.injury_days > 0.0), "taking Old Gu's bundle, " + how)
 	p.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_sect_life.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)

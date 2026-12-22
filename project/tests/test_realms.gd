@@ -189,6 +189,44 @@ func _initialize() -> void:
 		if steps >= 20:
 			stuck += 1
 	check(stuck == 0, "30 random plays of the realm chains all end (no dead ends or loops)")
+	# ---- M1b.2c 2.10d: every realm fight, won and lost, also after the realm reopens
+	var s1 := mk("qingxu", "ancient_shrine", 71)
+	_play(p, s1, "realm_shrine", ["Draw your weapon"], 0.0)
+	check(SecretRealm.stage(s1, "ancient_shrine") == 0 and s1.c.injury_days > 0.0, "Ancient Shrine: losing to the boars passes nothing")
+	s1.c.attrs["body"] = 24.0
+	s1.c._mods_key = ""
+	_play(p, s1, "realm_shrine", ["Draw your weapon", "Force the doors", "Pay with your sword"], 1.0)
+	check(SecretRealm.inherited(s1, "ancient_shrine"), "Ancient Shrine: the Body 22 route reaches the inheritance")
+	var k1 := mk("qingxu", "ancient_shrine", 72)
+	SecretRealm.set_stage(k1, "ancient_shrine", 2)
+	_play(p, k1, "realm_shrine", ["Pay with your sword"], 0.0)
+	check(SecretRealm.stage(k1, "ancient_shrine") == 2 and not SecretRealm.inherited(k1, "ancient_shrine") and k1.c.injury_days > 0.0, "Ancient Shrine: losing to the keeper keeps the two passed steps")
+	s1.c.day += 361.0
+	_play(p, s1, "realm_shrine", ["Clear the courtyard"], 0.0)
+	check(SecretRealm.is_open(s1, "ancient_shrine"), "reopened shrine, lost: it stays open for another try")
+	var s1st := s1.c.spirit_stones
+	_play(p, s1, "realm_shrine", ["Clear the courtyard"], 1.0)
+	check(s1.c.spirit_stones == s1st + 80 and SecretRealm.days_closed(s1, "ancient_shrine") == 360, "reopened shrine, won: 80 stones and it seals again")
+	var a1 := mk("xuanji", "fallen_abode", 73)
+	SecretRealm.clear(a1, "fallen_abode")
+	a1.c.day += 361.0
+	_play(p, a1, "realm_abode", ["Clear them out"], 0.0)
+	check(SecretRealm.is_open(a1, "fallen_abode") and a1.c.injury_days > 0.0, "reopened abode, lost: injured, and it stays open")
+	var t1a := mk("xuesha", "blood_altar", 74)
+	_play(p, t1a, "realm_altar", ["Go in anyway"], 0.0)
+	check(SecretRealm.stage(t1a, "blood_altar") == 0 and t1a.c.injury_days > 0.0, "Blood Altar: losing at the gate passes nothing")
+	SecretRealm.set_stage(t1a, "blood_altar", 2)
+	_play(p, t1a, "realm_altar", ["Fight for the altar"], 0.0)
+	check(SecretRealm.stage(t1a, "blood_altar") == 2 and not SecretRealm.inherited(t1a, "blood_altar"), "Blood Altar: losing to the keeper keeps the two passed steps")
+	_play(p, t1a, "realm_altar", ["Fight for the altar"], 1.0)
+	check(SecretRealm.inherited(t1a, "blood_altar"), "and winning later takes the inheritance")
+	t1a.c.day += 361.0
+	_play(p, t1a, "realm_altar", ["Drive them off"], 0.0)
+	check(SecretRealm.is_open(t1a, "blood_altar"), "reopened altar, lost: the cultists keep it")
+	var t1st := t1a.c.spirit_stones
+	var t1pill := int(t1a.c.items.get("marrow_pill", 0))
+	_play(p, t1a, "realm_altar", ["Drive them off"], 1.0)
+	check(t1a.c.spirit_stones == t1st + 120 and int(t1a.c.items.get("marrow_pill", 0)) == t1pill + 1 and not SecretRealm.is_open(t1a, "blood_altar"), "reopened altar, won: 120 stones, a pill, sealed again")
 	p.queue_free()
 	for f in ["test_realms"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/%s.json" % f))

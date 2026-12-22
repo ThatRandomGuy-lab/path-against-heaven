@@ -881,7 +881,7 @@ func foundation_forecast() -> Dictionary:
 	for p in parts:
 		score += float(p[1])
 		if absf(float(p[1])) >= 0.5:
-			txt.append("%s %+d" % [p[0], roundi(float(p[1]))])
+			txt.append("%s %s" % [p[0], Cultivation.signed(roundi(float(p[1])))])
 	var cap := Cultivation.foundation_cap(c.layer) if c.realm == 1 else 4
 	return {"score": score, "parts": parts, "text": ", ".join(txt) if not txt.is_empty() else "nothing special", "cap": cap,
 		"grade": mini(Cultivation.foundation_grade(score), cap)}
@@ -1244,10 +1244,10 @@ func apply_tribulation(r: Dictionary) -> Array:
 			lines.append("Your Thunder Body drinks the tribulation's lightning: half of your next bar is already full.")
 		c.add_log("Survived the Heavenly Tribulation: Foundation Establishment, a %s Foundation! Lifespan now %d." % [gname, roundi(c.lifespan())], true)
 		lines.append("You survive the Heavenly Tribulation and reach Foundation Establishment!")
-		lines.append("You have built a %s Foundation (quality %d: %s; fate %+d)." % [gname, roundi(score), fc.text, roundi(fate)])
-		lines.append("In Foundation Establishment: power and Vitality ×%.2f, cultivation speed ×%.2f, breakthroughs %+d%%, lifespan ×%.2f." % [
+		lines.append("You have built a %s Foundation (quality %s: %s; fate %s)." % [gname, Cultivation.num(roundi(score)), fc.text, Cultivation.signed(roundi(fate))])
+		lines.append("In Foundation Establishment: power and Vitality ×%.2f, cultivation speed ×%.2f, breakthroughs %s%%, lifespan ×%.2f." % [
 			Cultivation.FOUNDATION_POWER[c.foundation], Cultivation.FOUNDATION_SPEED[c.foundation],
-			roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100), Cultivation.FOUNDATION_LIFE[c.foundation]])
+			Cultivation.signed(roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100)), Cultivation.FOUNDATION_LIFE[c.foundation]])
 		lines.append("Your lifespan extends to %d years. Heaven has noticed you." % roundi(c.lifespan()))
 		pass_time(7.0)
 		autosave()

@@ -12,6 +12,7 @@ var asked0 := false
 var shake0 := true
 var dens0 := "normal"
 var scale0 := 1.2
+var dark0 := false
 
 func check(c: bool, m: String) -> void:
 	if c:
@@ -68,6 +69,65 @@ func _esc() -> void:
 	Input.parse_input_event(u)
 	await process_frame
 
+## Read settings.cfg again, as a new start of the game would.
+func _reload() -> void:
+	GameSettings._loaded = false
+	GameSettings.load_once()
+
+func _choices(p: EventPanel) -> Array:
+	return p.choices_box.get_children().filter(func(b): return b is Button and not b.is_queued_for_deletion()).map(func(b): return String(b.text))
+
+## What a Xuesha disciple is offered during an active raid: a raid mission and "Lead the raid".
+func _raid_offers(events: EventPanel, seed_val: int) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_val
+	var cv := Cultivator.create("Raider", "male", "xuesha", Talents.roll_root(rng), "fate", "cultivator", "choose", rng,
+		{"physique": {}, "bone": {}, "eye": {}, "attrs": Attributes.neutral()})
+	var l := Life.start_new(cv, seed_val, "test_settings")
+	World.raid(l).merge({"stage": "active", "end": l.c.day + 90.0, "count": 1}, true)
+	var mission: bool = MissionHall.board(l).any(func(m): return String(m.kind) == "raid")
+	l.c.location = "willow_ferry"
+	events.play(l, "raid_village", Callable())
+	var lead: bool = _choices(events).any(func(s): return String(s).begins_with("Lead the raid"))
+	events.visible = false
+	return [mission, lead]
+
+## M1b.2c 2.10d: the "Dark path" button: off by default, saved and loaded back, and it shows or hides the raid.
+func _dark_path() -> void:
+	var rt = load("res://addons/inkgd/ink_runtime.gd").new()
+	root.add_child(rt)
+	var cf := ConfigFile.new()
+	cf.set_value("feel", "screen_shake", true)
+	cf.save(cfg_path)   # a settings file from before the button existed
+	GameSettings.dark = true
+	_reload()
+	check(not GameSettings.dark, "the dark path is off by default")
+	var sp := SettingsPanel.new()
+	root.add_child(sp)
+	var events := EventPanel.new()
+	events.auto = true
+	root.add_child(events)
+	await process_frame
+	sp.open()
+	var b: Button = _find_button(sp, "Dark path:")
+	check(b != null and b.text == "Dark path: Off", "Settings has a Dark path button, showing Off")
+	if b != null:
+		check(_raid_offers(events, 61) == [false, false], "off: no raid mission and no Lead the raid")
+		b.pressed.emit()
+		check(GameSettings.dark and b.text == "Dark path: On", "pressing it turns the dark path on")
+		GameSettings.dark = false
+		_reload()
+		check(GameSettings.dark, "and the choice is saved and loaded back")
+		check(_raid_offers(events, 62) == [true, true], "on: a Xuesha disciple in a raid sees a raid mission and Lead the raid")
+		b.pressed.emit()
+		GameSettings.dark = true
+		_reload()
+		check(not GameSettings.dark and b.text == "Dark path: Off", "pressing it again turns it off, also in the file")
+		check(_raid_offers(events, 63) == [false, false], "off again: both are hidden")
+	sp.queue_free()
+	events.queue_free()
+	await process_frame
+
 func _initialize() -> void:
 	had_cfg = FileAccess.file_exists(cfg_path)
 	cfg_orig = FileAccess.get_file_as_bytes(cfg_path) if had_cfg else PackedByteArray()
@@ -77,6 +137,7 @@ func _initialize() -> void:
 	shake0 = GameSettings.screen_shake
 	dens0 = GameSettings.event_density
 	scale0 = GameSettings.text_scale
+	dark0 = GameSettings.dark
 	Controls.ensure()
 	GameSettings.adult_asked = true   # no first-launch prompt; memory only
 
@@ -177,6 +238,13 @@ func _initialize() -> void:
 	for i in 2:
 		await process_frame
 
+	await _dark_path()
+
+	# ---- M1b.2c 2.10e: signed numbers on screen use a real minus, and a shared place name shows once
+	check(Cultivation.signed(3) == "+3" and Cultivation.signed(-1) == "−1" and Cultivation.signed(0) == "+0" and Cultivation.num(-12) == "−12", "signed numbers: +3, −1, +0, −12")
+	check(Cultivation.damage_taken(0.05) == "−5%" and Cultivation.damage_taken(-0.01) == "+1%" and Cultivation.damage_taken(0.0) == "0%", "damage taken: −5% reduced, +1% increased, 0% unchanged")
+	check(WorldMap.place_text("wanbao_city") == "Wanbao City" and WorldMap.place_text("qinghe_city") == "Qinghe City, Qinghe Kingdom", "a place named like its region is named once")
+
 	# ---- put the player's settings back exactly
 	if had_cfg:
 		var f := FileAccess.open(cfg_path, FileAccess.WRITE)
@@ -190,6 +258,7 @@ func _initialize() -> void:
 	GameSettings.screen_shake = shake0
 	GameSettings.event_density = dens0
 	GameSettings.text_scale = scale0
+	GameSettings.dark = dark0
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_settings.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

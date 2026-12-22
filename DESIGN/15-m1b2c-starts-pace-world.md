@@ -299,3 +299,6 @@ Medians over 20 lives per start; everyone reaches Foundation, no deaths, no stal
 **2.10b decision (you, 2026-12-22): no tuning.** The 20–30 minutes mean the **core loop only**; content is extra time the player chooses. Stones stay as they are and are judged at the playtest (a full spirit-grade set costs about 2,500, which the bot never buys).
 
 **2.10e review (lead, 2026-12-22):** 64 shots, 1920×1080 and 2520×1080, text 120% and 140%. Layouts hold. Defects sent to the executor: Treasure Pavilion dialog cut off at 140%; map "Character (C)" button off screen at 140%; the map legend covers Mistvenom Marsh; "−-1% damage taken"; "Wanbao City, Wanbao City". Left for the art redo (`DESIGN/18`): the white patch by the boots of the male equipment figure.
+
+### 2.10 closed (2026-12-22)
+2.10d: "Dark path" switch in Settings (off by default), extra play-through tests. 2.10e: all five screen defects fixed, `tests/render_screens.gd` scans every screen. 2.10f: Windows build exported and its package run (title, creation, combat: no errors); 30 suites pass on the same code. Delivered with the checklist.

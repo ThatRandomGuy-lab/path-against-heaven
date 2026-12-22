@@ -203,6 +203,12 @@ static func route(from: String, to: String) -> Dictionary:
 static func region_name(id: String) -> String:
 	return String(REGIONS.get(String(LOCATIONS.get(id, {}).get("region", "")), {}).get("name", "?"))
 
+## "Place, Region", or the name once when they are the same (Wanbao City).
+static func place_text(id: String) -> String:
+	var name := String(LOCATIONS.get(id, {}).get("name", ""))
+	var region := region_name(id)
+	return name if name == region else "%s, %s" % [name, region]
+
 ## The hunting ground at a location ("" if none).
 static func ground_at(id: String) -> String:
 	return String(LOCATIONS.get(id, {}).get("services", {}).get("ground", ""))

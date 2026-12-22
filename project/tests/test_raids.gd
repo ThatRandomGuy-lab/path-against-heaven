@@ -152,6 +152,59 @@ func _initialize() -> void:
 	_press(p, "Continue")
 	check(c.c.spirit_stones == 300, "ransoming a family costs 80")
 	GameSettings.dark = dark0
+	# ---- M1b.2c 2.10d: every raid fight, won and lost
+	GameSettings.dark = true
+	var v := mk("xuesha", 81)
+	World.raid(v).merge({"stage": "active", "end": v.c.day + 90.0, "count": 1}, true)
+	v.c.location = "willow_ferry"
+	p.auto_win = 0.0
+	p.play(v, "raid_village", func(): pass)
+	_press(p, "Lead the raid")
+	_press(p, "Continue")
+	check(World.raid_village_open(v) and (v.c.flags.get("captives", []) as Array).is_empty() and v.c.injury_days > 0.0, "leading a raid and losing: no captive, the village still stands")
+	var w := mk("wanderer", 82)
+	World.raid(w).merge({"stage": "active", "end": w.c.day + 90.0, "count": 1}, true)
+	w.c.location = "willow_ferry"
+	p.play(w, "raid_village", func(): pass)
+	_press(p, "Stand with")
+	_press(p, "Continue")
+	check(not World.village_defended(w, "willow_ferry") and w.c.injury_days > 0.0, "defending and losing: the village is not saved")
+	for won in [true, false]:
+		var r := mk("wanderer", 83)
+		r.c.location = "qinghe_city"
+		r.c.spirit_stones = 100
+		World.raid(r).merge({"stage": "active", "end": r.c.day + 90.0, "count": 1}, true)
+		p.auto_win = 1.0 if won else 0.0
+		p.play(r, "raid_road", func(): pass)
+		_press(p, "Fight")
+		_press(p, "Continue")
+		check(r.c.spirit_stones == (125 if won else 80), "the road ambush, %s: %d stones" % ["won" if won else "lost", r.c.spirit_stones])
+		var m := mk("wanderer", 84)
+		m.c.location = "qinghe_city"
+		m.c.spirit_stones = 0
+		m.c.eye = {"id": "fiend_eye", "stage": 0}
+		m.c.attrs["divine_sense"] = 5.0
+		m.c._mods_key = ""
+		var fought := false
+		for k in 30:   # below Divine Sense 22 the Fiend Eye is a coin flip: take a run where it fails
+			m.c.spirit_stones = 100
+			p.play(m, "raid_road", func(): pass)
+			_press(p, "Turn the Fiend Eye")
+			_press(p, "Continue")
+			if p.prose.get_parsed_text().contains("Demonic trickery"):
+				fought = true
+				break
+		check(fought and m.c.spirit_stones == (115 if won else 80), "a failed intimidation ends in the fight, %s (%d stones)" % ["won" if won else "lost", m.c.spirit_stones])
+		var g := mk("wanderer", 85)
+		g.c.location = "puppet_village"
+		World.raid(g).merge({"stage": "active", "end": g.c.day + 90.0, "count": 1}, true)
+		g.c.infamy = 10.0
+		p.play(g, "raid_captives", func(): pass)
+		_press(p, "Break the cages")
+		var txt := p.prose.get_parsed_text()
+		_press(p, "Continue")
+		check(txt.contains("cages stand open") == won and (g.c.injury_days > 0.0) == (not won), "breaking the cages, %s" % ("won" if won else "lost"))
+	GameSettings.dark = dark0
 	p.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_raids.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)

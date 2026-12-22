@@ -86,7 +86,7 @@ func _panel_checks(sp: SettingsPanel, where: String, with_size: bool) -> void:
 		elif d is Label:
 			seq.append(String((d as Label).text))
 			p_labels.append(d)
-	var want := ["Settings", "18+ content: ", "Adult scenes involve adults only", "Event density: ",
+	var want := ["Settings", "18+ content: ", "Adult scenes involve adults only", "Dark path: ", "Dark-path choices let you do cruel things", "Event density: ",
 		"Calm ×0.6 · Normal ×1 · Eventful ×1.5 events.", "Screen shake: "]
 	if with_size:
 		want.append("Text size: ")

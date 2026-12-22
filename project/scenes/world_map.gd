@@ -70,11 +70,11 @@ func _build() -> void:
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", Ui.parchment())
 	panel.position = Vector2(1410, 96)
-	panel.custom_minimum_size = Vector2(480, 930)
-	panel.size = Vector2(480, 930)
+	panel.custom_minimum_size = Vector2(480, 888)   # room below for the Character button at 140% text
+	panel.size = Vector2(480, 888)
 	add_child(panel)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(436, 886)
+	sc.custom_minimum_size = Vector2(436, 844)
 	panel.add_child(sc)
 	side = VBoxContainer.new()
 	side.add_theme_constant_override("separation", 10)
@@ -92,14 +92,13 @@ func _build() -> void:
 	add_child(char_panel)
 	var cb := Ui.button("Character (C)", func(): if not travelling: char_panel.open(life))
 	cb.toggle_mode = false
-	cb.position = Vector2(1410, 1032)
+	cb.position = Vector2(1410, 994)
 	cb.custom_minimum_size = Vector2(480, 44)
 	add_child(cb)
 	_refresh_top()
 
 func _refresh_top() -> void:
-	top_label.text = "%s   ·   Age %d   ·   %s, %s" % [Life.date_text(c.day), floori(c.age_years()),
-		WorldMap.loc(c.location).name, WorldMap.region_name(c.location)]
+	top_label.text = "%s   ·   Age %d   ·   %s" % [Life.date_text(c.day), floori(c.age_years()), WorldMap.place_text(c.location)]
 
 func map_pos(id: String) -> Vector2:
 	var p: Vector2 = WorldMap.loc(id).pos
@@ -383,6 +382,29 @@ class MapLayer extends Control:
 			if h2 != "":
 				screen._show_place(h2)
 
+	## The legend's box: in the empty ground between Qinghe Outskirts and Mistvenom Marsh.
+	func legend_rect() -> Rect2:
+		return Rect2(440, size.y - 172, 300, 162)
+
+	## Where the map's markers and names are drawn (map coordinates), as [what, rect]: nothing may cover them.
+	func name_rects() -> Array:
+		var out := []
+		for rid in WorldMap.REGIONS:
+			var R: Dictionary = WorldMap.REGIONS[rid]
+			out.append(_text_rect(brush, "%s %s" % [R.zh, R.name], 34, Vector2(R.label.x * size.x, R.label.y * size.y)))
+		for m in WorldMap.MIST:
+			out.append(_text_rect(font, "%s (unexplored)" % m[0], 16, Vector2(m[1].x * size.x, m[1].y * size.y)))
+		for id in WorldMap.LOCATIONS:
+			var p: Vector2 = screen.map_pos(id)
+			out.append(["%s marker" % WorldMap.LOCATIONS[id].name, Rect2(p - Vector2(20, 20), Vector2(40, 40))])
+			out.append(_text_rect(font, String(WorldMap.LOCATIONS[id].name), 17, p + Vector2(0, 34)))
+		return out
+
+	## A name centred on its baseline point, as drawn.
+	func _text_rect(f: Font, t: String, px: int, at: Vector2) -> Array:
+		var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+		return [t, Rect2(at.x - w / 2.0, at.y - f.get_ascent(px), w, f.get_height(px))]
+
 	func _draw() -> void:
 		var life: Life = screen.life
 		# region names (brush) and the regions still in the mist
@@ -449,7 +471,7 @@ class MapLayer extends Control:
 			draw_string_outline(font, p2 + Vector2(-nw / 2.0, rad + 20), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 5, Color(0.95, 0.92, 0.84, 0.9))
 			draw_string(font, p2 + Vector2(-nw / 2.0, rad + 20), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(0.15, 0.1, 0.07))
 		# legend (M1b.1b)
-		var lg := Rect2(528, size.y - 192, 300, 162)
+		var lg := legend_rect()
 		draw_rect(lg, Color(0.96, 0.92, 0.82, 0.88))
 		draw_rect(lg, Color(0.35, 0.22, 0.12, 0.9), false, 2.0)
 		var items := [["宗", "sect"], ["镇", "town"], ["城", "city"], ["猎", "hunting ground"], ["灵", "spirit spot"], ["营", "camp · 村 village"], ["秘", "secret realm"]]

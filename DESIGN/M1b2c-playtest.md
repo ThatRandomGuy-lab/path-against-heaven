@@ -1,4 +1,6 @@
-# M1b.2c playtest checklist (draft: the build is not out yet)
+# M1b.2c playtest checklist
+
+Unzip `path-against-heaven-m1b2c-windows.zip` and run `path-against-heaven.exe`. If Windows shows a blue SmartScreen warning (the game isn't signed), choose More info, then Run anyway.
 
 Start a **new life**: saves from 2b don't carry over. Cultivating and hunting alone, a Qi Condensation life should take 20–30 minutes; missions, events and secret realms can make it one to two hours. You don't need to do everything; the ★ rows matter most.
 
@@ -34,3 +36,9 @@ Start a **new life**: saves from 2b don't carry over. Cultivating and hunting al
 3. **Rewards:** did you buy equipment, and did you still have more spirit stones than you could use?
 4. **Eyes** get 1 Fate reroll, **Choice** allows minor talents only, and on **Mortal** difficulty a curse cripples instead of killing. Keep all three?
 5. **Sound:** the game has none yet. Should it be the next step?
+
+## Already known, no need to report
+- The art is still the old style. The 2D manhua redo starts after this playtest.
+- A female hero fights with the male figure. The new female fighter is the first job of the redo.
+- There is no sound yet.
+- Later content is marked "not yet in this build".
