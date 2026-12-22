@@ -707,3 +707,5 @@
 | 2026-12-22 03:26 | batch9a_main_cast | CH-YEW-r2 | 4.0 | succeeded |
 | 2026-12-22 03:26 | batch9a_main_cast | CH-LANQ-r2 | 4.0 | succeeded |
 | 2026-12-22 03:26 | batch9a_main_cast | CH-FANG-r2 | 4.0 | succeeded |
+| 2026-12-22 03:31 | batch8e_fighter_test | FIG-m-p2 | 4.0 | succeeded |
+| 2026-12-22 03:31 | batch8f_female_fighter | FIG-f-youth-3 | 4.0 | succeeded |

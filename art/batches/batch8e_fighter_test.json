@@ -25,6 +25,18 @@
    "prompt": "1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green xianxia sect robe with long tight sleeves, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, off-white trousers, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
    "mature": false,
    "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair"
+  },
+  {
+   "id": "FIG-m-p2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99201,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fix_m.png",
+   "strength": 0.38,
+   "prompt": "1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green xianxia sect robe with long tight sleeves, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, blue-grey trousers, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair, black shape behind hand, pocket"
   }
  ]
 }

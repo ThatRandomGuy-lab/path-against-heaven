@@ -10462,5 +10462,33 @@
     "seed": null
    }
   ]
+ },
+ "FIG-m-p2": {
+  "batch": "batch8e_fighter_test",
+  "workflow": "1744820-20261222033108126-jxqf",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99201,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green xianxia sect robe with long tight sleeves, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, blue-grey trousers, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch8e_fighter_test/FIG-m-p2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "FIG-f-youth-3": {
+  "batch": "batch8f_female_fighter",
+  "workflow": "1744820-20261222033108119-acd4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99312,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, 20 years old, athletic slender build, narrow waist, full body, standing, side view facing left, calm mature face in profile, fitted jade-green xianxia sect robe with long tight sleeves, high closed collar, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, blue-grey trousers, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch8f_female_fighter/FIG-f-youth-3_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

@@ -37,6 +37,18 @@
    "prompt": "1woman, solo, adult woman, 20 years old, athletic slender build, narrow waist, full body, standing, side view facing left, calm mature face in profile, fitted jade-green xianxia sect robe with long tight sleeves, high closed collar, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, blue-grey trousers, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
    "mature": false,
    "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, cleavage, midriff, bare legs, high heels, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair, muscular, male, 1boy, facial hair, young, cute, petite, curvy, large breasts, revealing clothes"
+  },
+  {
+   "id": "FIG-f-youth-3",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99312,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/fix_y.png",
+   "strength": 0.38,
+   "prompt": "1woman, solo, adult woman, 20 years old, athletic slender build, narrow waist, full body, standing, side view facing left, calm mature face in profile, fitted jade-green xianxia sect robe with long tight sleeves, high closed collar, white lapel trim, black wide waist sash, jade-green front panel with silver cloud pattern, blue-grey trousers, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", weapon, sword, sleeveless, bare arms, bare shoulders, cleavage, midriff, bare legs, high heels, wide sleeves, cape, cropped, different pose, shadow on ground, gradient hair, muscular, male, 1boy, facial hair, young, cute, petite, curvy, large breasts, revealing clothes, black shape behind hand, pocket"
   }
  ]
 }
