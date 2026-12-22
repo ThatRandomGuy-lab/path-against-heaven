@@ -46,9 +46,9 @@ vec4 layer(sampler2D tex, vec2 uv) {
 	} else if (move == 4) {
 		glow = 1.0 + 0.16 * sin(t * 1.6) * amount;
 	} else if (move == 5) {
-		uv = fract(uv + vec2(sin(t * 0.5 + uv.y * 6.0) * 0.01, t * 0.045));
+		uv += vec2(sin(t * 0.5 + uv.y * 6.0) * 0.01, t * 0.045);   // the picture repeats (PlaceView)
 	} else if (move == 6) {
-		uv = fract(uv + vec2(sin(t * 0.4 + uv.y * 5.0) * 0.012 - t * 0.008, -t * 0.03));
+		uv += vec2(sin(t * 0.4 + uv.y * 5.0) * 0.012 - t * 0.008, -t * 0.03);
 	} else if (move == 7) {
 		vec2 cell = floor(uv * vec2(46.0, 34.0));
 		float h = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);

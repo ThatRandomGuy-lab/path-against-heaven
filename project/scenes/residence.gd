@@ -34,6 +34,8 @@ var settings: SettingsPanel
 var lapse_days_left := 0.0
 var lapse_rate := 0.0          # days per second
 var lapse_on := false
+var lapse_fast := false        # "Skip to the end" is running
+var lapse_count := {}          # Souls.count() at the start
 var lapse_label: Label
 var lapse_events: RichTextLabel
 var lapse_total := 0.0
@@ -564,22 +566,14 @@ func _grid() -> GridContainer:
 	dialog_box.add_child(g)
 	return g
 
-## A painted banner across the dialog (a horizontal slice of an event painting).
-func _art(path: String, h := 230) -> void:
-	if not ResourceLoader.exists(path):
-		return
-	var tr := TextureRect.new()
-	tr.texture = load(path)
-	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	tr.custom_minimum_size = Vector2(DIALOG_W, h)
-	tr.clip_contents = true
-	dialog_box.add_child(tr)
+## A picture across the dialog: a slice of a place (data/places.json).
+func _art(place: String, h := 230) -> void:
+	dialog_box.add_child(PlaceView.named(place, Vector2(DIALOG_W, h)))
 
 func _message(title: String, lines: Array) -> void:
 	_open_dialog(title)
 	if life.world.has("soul_escape"):   # M1b.2b: woke in a captive's body
-		_art("res://art/events/ev_soul_lamp.jpg", 300)
+		_art("ev_soul_lamp", 300)
 		_text(String(life.world.soul_escape), 22, Color(0.3, 0.08, 0.05))
 		life.world.erase("soul_escape")
 	for ln in lines:
@@ -683,13 +677,14 @@ func _start_lapse(days: float) -> void:
 	lapse_total = 0.0
 	lapse_gain = 0.0
 	lapse_start_age = c.age_years()
+	lapse_count = Souls.count(life)
 	var secs := clampf(4.0 + 3.0 * log(days / 7.0) / log(10.0), 4.0, 16.0)
 	lapse_rate = days / secs
 	lapse_on = true
 	c.add_log("Entered seclusion (%s planned)." % _dur_text(days))
 
 func _process(delta: float) -> void:
-	if not lapse_on:
+	if not lapse_on or lapse_fast:
 		return
 	_lapse_advance(minf(lapse_days_left, lapse_rate * delta))
 
@@ -726,9 +721,19 @@ func _lapse_advance(days: float) -> void:
 	if lapse_days_left <= 0.0001:
 		_lapse_end("You complete your seclusion.")
 
+## DESIGN/38 §4: the years run by, and the picture stays alive.
 func _lapse_skip() -> void:
+	var still := DisplayServer.get_name() == "headless"
+	if lapse_fast:
+		return
+	lapse_fast = true
+	var t := Time.get_ticks_msec()
 	while lapse_on and lapse_days_left > 0.0001:
-		_lapse_advance(minf(lapse_days_left, 360.0))
+		_lapse_advance(minf(lapse_days_left, 90.0))
+		if not still and Time.get_ticks_msec() - t > 30:
+			await get_tree().process_frame
+			t = Time.get_ticks_msec()
+	lapse_fast = false
 
 func _lapse_prompt_breakthrough() -> void:
 	lapse_events.append_text("· Your cultivation bar is full: you can attempt to break through (%d%%).\n" % roundi(Cultivation.minor_chance(c, life.density) * 100))
@@ -767,6 +772,9 @@ func _lapse_end(why: String, beast := false) -> void:
 		lapse_events.append_text("\n[color=#6b2a18]While you were away[/color]\n")
 		for n in told.slice(0, 5):
 			lapse_events.append_text("· %s\n" % n[2])
+		var sum := Souls.sum_text(life, lapse_count)
+		if sum != "":
+			lapse_events.append_text("%s\n" % sum)
 		if told.size() > 5 and not beast:
 			_btn("Everything that happened (%d)" % told.size(), func(): _open_recap(since))
 	if beast:
@@ -895,7 +903,7 @@ func _doom_text() -> String:
 # ---------------------------------------------------------------- M1b.2b: the demonic path
 func _open_altar() -> void:
 	_open_dialog("The blood altar")
-	_art("res://art/events/ev_sacrifice.jpg")
+	_art("ev_sacrifice")
 	_text("The altar is of black stone, and red runes glow on it. Its candles never go out. Here the Blood Devouring Sutra turns an offering into cultivation: a mortal is a small burst (30% of a layer), a cultivator about a whole layer. Each offering costs karma (−15 for a mortal, −10 for a cultivator), impurity +12, Heaven's attention and infamy.", 20)
 	var cap := Demonic.captives(c)
 	if cap.is_empty():
@@ -919,9 +927,9 @@ func _open_spoils() -> void:
 	var d: Dictionary = list[0]
 	_open_dialog("Spoils of battle")
 	if Demonic.knows(c, "canon_graft"):
-		_art("res://art/events/ev_graft.jpg", 140)
+		_art("ev_graft", 140)
 	elif Demonic.knows(c, "sutra_blood"):
-		_art("res://art/events/ev_devour.jpg", 140)
+		_art("ev_devour", 140)
 	var lvl := 2 if c.attr("divine_sense") + c.tmod("inspect") >= float(d.npc.get("ds", 15.0)) + 10.0 else 1
 	_text("%s (%s) lies defeated before you%s." % [d.name, d.realm_name, (" · %d more after this" % (list.size() - 1)) if list.size() > 1 else ""], 22)
 	if lvl == 2:
@@ -1034,7 +1042,7 @@ func _work_line() -> String:
 func _open_missions(msg := "") -> void:
 	var member := c.sect != ""
 	_open_dialog("%s Mission Hall · %d contribution" % [c.sect, c.contribution] if member else "%s gate · tasks for outsiders" % MissionHall.gate_sect(life))
-	_art("res://art/backdrops/board_mission.jpg", 90)   # M1b.2c 2.9
+	_art("board_mission", 90)   # M1b.2c 2.9
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
 	if c.shown_root > 0:   # M1b.3: the truth can be told at any time
@@ -1121,7 +1129,7 @@ func _challenge_king(g: String) -> void:
 ## M1b.2c 2.4: Wanbao's Bounty Hall 悬赏堂: the named targets, and your own notice once you are wanted.
 func _open_bounties(msg := "") -> void:
 	_open_dialog("Wanbao Bounty Hall 悬赏堂 · %d spirit stones" % c.spirit_stones)
-	_art("res://art/backdrops/board_bounty.jpg", 90)
+	_art("board_bounty", 90)
 	if msg != "":
 		_text(msg, 21, Color(0.3, 0.16, 0.05))
 	_text("The hall pays everybody who brings the head. It does not ask how.", 19, Color(0.24, 0.18, 0.13))
@@ -1437,9 +1445,20 @@ func _open_souls() -> void:
 	var name_here := BondsText.known_as(life, c.location)
 	if name_here != "":
 		_text(name_here, 21, Color(0.24, 0.13, 0.38))
+	var many := Crowd.words(life, c.location)
+	if many != "":
+		_text(many, 21, Color(0.24, 0.18, 0.13))
 	var g := _grid()
 	for p in Souls.here(life):
 		_soul_row(p, g, "%s, %d\n%s" % [p.name if float(p.met) >= 0.0 else "A stranger", floori(Souls.age(p, c.day)), Cultivation.realm_label(int(p.realm), int(p.layer))])
+	if Crowd.can_speak(life):   # DESIGN/38 §3
+		var w := ceili(Crowd.waits(life))
+		var b := _btn("Speak to somebody in the crowd%s" % ("" if w <= 0 else "  (again in %d day%s)" % [w, "" if w == 1 else "s"]), func():
+			var p := Crowd.stranger(life)
+			if not p.is_empty():
+				_open_soul(p))
+		b.name = "crowd"
+		b.disabled = w > 0
 	_btn("Close", _close_dialog)
 
 func _soul_row(p: Dictionary, parent: Control, text: String) -> void:
@@ -1643,6 +1662,8 @@ func _open_world_page() -> void:
 	for p in all:
 		_text("%s, %d · %s · %s · at %s · %s %s" % [p.name, floori(Souls.age(p, c.day)), Cultivation.realm_label(int(p.realm), int(p.layer)), Souls.title(p), WorldMap.loc(p.loc).get("name", ""),
 			SoulsText.GOAL_TEXT[p.goal.id], ("(%s)" % p.goal.why) if p.goal.why != "" else ""], 17)
+	_btn("Write a snapshot of this life", func():
+		_message("Snapshot", ["Written to %s" % life.snapshot()]))
 	_btn("Close", _close_dialog)
 
 func _open_talk(p: Dictionary) -> void:

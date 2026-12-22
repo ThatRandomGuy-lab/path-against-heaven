@@ -88,17 +88,13 @@ func _ready() -> void:
 	bg.color = Color(0.1, 0.1, 0.12)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	if ResourceLoader.exists("res://art/ui/create_bg.jpg"):
-		var art: TextureRect = Ui.fill(TextureRect.new())
-		art.texture = load("res://art/ui/create_bg.jpg")
-		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		add_child(art)
-		var shade: ColorRect = Ui.fill(ColorRect.new())
-		shade.color = Color(0, 0, 0, 0.3)
-		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		add_child(shade)
+	var art: Control = Ui.fill(PlaceView.named("creation"))   # DESIGN/33
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(art)
+	var shade: ColorRect = Ui.fill(ColorRect.new())
+	shade.color = Color(0, 0, 0, 0.3)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(shade)
 	var title := _outlined(Ui.label("A New Life", 56, Color(1, 0.94, 0.8)), 10)
 	title.position = Vector2(70, 26)
 	add_child(title)
@@ -230,13 +226,7 @@ func _build_identity(pv: VBoxContainer) -> void:
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UiTheme._flat(Color(0.72, 0.76, 0.7), Color(0.75, 0.6, 0.3), 2, 3, 4.0))
 	row.add_child(frame)
-	var view := TextureRect.new()   # DESIGN/27: no face before you make one; the mountains you will climb
-	view.texture = load("res://art/events/ev_hermit_chess.jpg")
-	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	view.clip_contents = true
-	view.custom_minimum_size = Vector2(440, 640)
-	frame.add_child(view)
+	frame.add_child(PlaceView.named("ev_hermit_chess", Vector2(440, 640)))   # DESIGN/27: no face before you make one; the mountains you will climb
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 14)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL

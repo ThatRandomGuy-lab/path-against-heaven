@@ -1,11 +1,10 @@
 extends Control
-## DESIGN/32: the playable opening, "The Last Night of Jiuchong". Full-screen paintings, a few pages of text, two real
+## DESIGN/32: the playable opening, "The Last Night of Jiuchong". Full-screen places (PlaceView), a few pages of text, two real
 ## fights with the power of the last step below Heaven, then the fall, and on to character creation.
 ## The fights return here (meta "return_scene"); the page to go on with waits in the meta "prologue_at".
 ## What you answered on the last night is kept in the meta "prologue" and moves into the new life (create.gd).
 
 const NEXT := "res://scenes/create.tscn"
-const ART := "res://art/story/%s.jpg"
 
 ## One page: art, text (paragraphs), and either "next" (button text) or "choices" [[label, key, answer], ...] or
 ## "fight" [encounter, button text]. `won` / `lost` replace the first paragraph after a fight.
@@ -24,14 +23,14 @@ const PAGES := [
 			["\"You have served me well. Thank you.\"", "thanked", "He looks up, and for a moment there is pain in his eyes. \"Master has never said that to me before,\" he whispers."],
 			["\"Put it down and go.\"", "cold", "\"Yes, Master.\" He puts the tray down and bows until his forehead touches the stone. When he stands up again, his face is calm."],
 			["Drink, and say nothing.", "silent", "You do not even look at him. He waits for ten breaths. Then he bows deeply and goes, and he does not look back."]]},
-	{"id": "army", "art": "op_terrace", "text": [
+	{"id": "army", "art": "op_terrace_red", "text": [
 		"The tea is bitter tonight.",
 		"Then the great bell of the first mountain begins to ring. The second bell answers, and the third, until all nine are ringing. \"Enemies!\" voices scream far below. \"The gates are open! Who opened the gates?\"",
 		"The clouds around the terrace turn red. Three hundred masters from every great sect of the continent land on the stone and raise their weapons. For nine hundred years they have waited for this night.",
 		"\"Jiuchong Sovereign!\" roars an old man with a beard of fire. \"Hand over the Heaven-Mending Gem, and we will leave your body whole!\"",
 		"You stand up. The air becomes as heavy as a mountain, and the first row of them falls to its knees."],
 		"fight": ["prologue_army", "Sweep them from the terrace"]},
-	{"id": "poison", "art": "op_terrace", "text": [
+	{"id": "poison", "art": "op_terrace_red", "text": [
 		"The terrace is silent. Broken swords lie everywhere, and everybody who can still walk is fleeing into the clouds. None of them was worthy of your sword.",
 		"But your hand is shaking. An icy cold spreads from your stomach into your meridians, and your Qi scatters like sand. Your eyes fall on the empty cup. The tea was poisoned! And you know who picked the leaves."],
 		"next": "Look up"},
@@ -65,7 +64,8 @@ const PAGES := [
 ]
 
 var at := 0
-var art: TextureRect
+var art: PlaceView         # a place from parts (DESIGN/33)
+var shown := ""            # its name
 var text: VBoxContainer
 var row: VBoxContainer
 var card: PanelContainer
@@ -92,9 +92,7 @@ func _build() -> void:
 	var bg: ColorRect = Ui.fill(ColorRect.new())
 	bg.color = Color.BLACK
 	add_child(bg)
-	art = Ui.fill(TextureRect.new())
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art = Ui.fill(PlaceView.new())
 	add_child(art)
 	var shade: TextureRect = Ui.fill(TextureRect.new())   # dark towards the bottom, where the text stands
 	var g := Gradient.new()
@@ -140,9 +138,9 @@ func page() -> Dictionary:
 
 func show_page() -> void:
 	var p := page()
-	var path: String = ART % p.art
-	if ResourceLoader.exists(path):
-		art.texture = load(path)
+	if shown != p.art:   # the same place goes on moving
+		shown = p.art
+		art.show_place(Cast.data().places[shown])
 	card.visible = p.has("card")
 	if card.visible:
 		face.feel(p.get("mood", "calm"))

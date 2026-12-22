@@ -45,7 +45,7 @@ func _initialize() -> void:
 		print("   world %d: %s alive, %d dead, smallest sect %d, %s" % [i, str(rs), int(w.world.souls.dead), o.least, str(gs)])
 	var l := mk()
 	var s := Souls.state(l)
-	check(Souls.living(l).size() >= 140 and Souls.living(l).size() <= 170, "%d cultivators live at the start" % Souls.living(l).size())
+	check(Souls.living(l).size() >= 220 and Souls.living(l).size() <= 260, "%d cultivators live at the start" % Souls.living(l).size())
 	var names := Souls.living(l).map(func(p): return p.name)
 	check(names.size() == names.reduce(func(a, x): a[x] = 1; return a, {}).size(), "no two have the same name")
 	var out := run(l, 100)
@@ -55,7 +55,7 @@ func _initialize() -> void:
 		realms[int(p.realm)] += 1
 	var news: Array = s.news
 	print("after 100 years: %d alive %s, %d dead, %.2f ms a month, smallest sect %d" % [live.size(), str(realms), int(s.dead), out.ms, out.least])
-	check(live.size() >= 120 and live.size() <= 200, "the world neither empties nor overflows (%d)" % live.size())
+	check(live.size() >= 215 and live.size() <= 330, "the world neither empties nor overflows (%d)" % live.size())
 	check(out.least >= 20, "no sect dies out (%d)" % out.least)
 	check(int(s.dead) >= 60, "people die (%d)" % int(s.dead))
 	check(realms[1] >= 50 and realms[2] >= 20 and realms[3] >= 4, "people of every realm: %s" % str(realms))

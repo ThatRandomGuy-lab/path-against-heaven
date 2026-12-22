@@ -29,7 +29,7 @@ func _initialize() -> void:
 	for k in 40:
 		await process_frame
 	await _shot("seclusion_lapse")
-	rs._lapse_skip()
+	await rs._lapse_skip()
 	await _shot("seclusion_end")
 	rs._close_dialog()
 	rs._open_store()

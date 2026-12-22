@@ -307,13 +307,7 @@ func _on_stage(it: Dictionary) -> Control:
 	sb.set_border_width_all(4)
 	sb.set_content_margin_all(4)
 	f.add_theme_stylebox_override("panel", sb)
-	var hall := TextureRect.new()
-	hall.texture = load("res://art/events/ev_auction.jpg")
-	hall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	hall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	hall.custom_minimum_size = Vector2(LEFT_W - 8, 330)
-	hall.clip_contents = true
-	f.add_child(hall)
+	f.add_child(PlaceView.named("ev_auction", Vector2(LEFT_W - 8, 330), 0.66))
 	var mid := CenterContainer.new()
 	f.add_child(mid)
 	mid.add_child(_picture(it, 200.0))

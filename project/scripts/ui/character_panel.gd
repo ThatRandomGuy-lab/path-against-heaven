@@ -142,15 +142,8 @@ func _show(t: String) -> void:
 func _gem() -> void:
 	var row := _row()
 	row.add_theme_constant_override("separation", 26)
-	var pic := TextureRect.new()
-	var at := AtlasTexture.new()
-	at.atlas = load("res://art/events/sc_gem_found.jpg")
-	at.region = Rect2(150, 400, 400, 330)
-	pic.texture = at
-	pic.custom_minimum_size = Vector2(364, 300)
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	pic.clip_contents = true
+	var pic := PlaceView.named("sc_gem_found", Vector2(364, 300), 0.72)
+	pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(pic)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)

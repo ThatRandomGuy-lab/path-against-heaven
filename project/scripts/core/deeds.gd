@@ -27,6 +27,12 @@ static func add(l: Life, kind: String, by: String, to: String, good: float, migh
 static func weight(e: Dictionary) -> float:
 	return absf(float(e.good)) + absf(float(e.might))
 
+static var _near := {}
+static func near(loc: String) -> Array:
+	if not _near.has(loc):
+		_near[loc] = WorldMap.neighbors(loc)
+	return _near[loc]
+
 ## Once a month: word travels to the neighbouring places, and may change on the way.
 static func month(l: Life, day: float, r: RandomNumberGenerator) -> void:
 	var left := []
@@ -34,14 +40,21 @@ static func month(l: Life, day: float, r: RandomNumberGenerator) -> void:
 		if day - float(e.day) > float(KEEP_DAYS.get(e.kind, 1800.0)):
 			continue
 		left.append(e)
+		if e.get("full", false):   # everybody has heard it
+			continue
+		var open := false
 		var fast := clampf(weight(e) / 60.0, 0.06, 0.6)
 		var places: Array = (e.known as Dictionary).keys()
 		places.sort()
 		for loc in places:
 			if float(e.known[loc][2]) >= day:
+				open = true
 				continue
-			for nb in WorldMap.neighbors(loc):
-				if (e.known as Dictionary).has(nb[0]) or r.randf() > fast * 10.0 / (8.0 + float(nb[1])):
+			for nb in near(loc):
+				if (e.known as Dictionary).has(nb[0]):
+					continue
+				open = true
+				if r.randf() > fast * 10.0 / (8.0 + float(nb[1])):
 					continue
 				var how := String(e.known[loc][0])
 				if r.randf() < 0.125:
@@ -49,6 +62,8 @@ static func month(l: Life, day: float, r: RandomNumberGenerator) -> void:
 					if how == "wrong":
 						_blame(l, e, r)
 				e.known[nb[0]] = [how, loc, snappedf(day, 0.1)]
+		if not open:
+			e["full"] = true
 	l.world["deeds"] = left
 
 ## The wrong person: somebody of a similar kind, now and then you.

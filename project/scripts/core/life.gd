@@ -78,6 +78,24 @@ func autosave(why := "") -> void:
 	var data := {"life": to_dict(), "world": {"day": c.day}, "characters": [c.to_dict()]}
 	SaveSystem.save(slot, data)
 
+## DESIGN/38 §5: the whole life as a file, for finding bugs. The last five are kept.
+const SNAPS := "user://snapshots"
+func snapshot() -> String:
+	if slot.begins_with("test") or slot in ["", "prof", "shots"]:
+		return ""
+	DirAccess.make_dir_recursive_absolute(SNAPS)
+	var path := "%s/%s_%06d.json" % [SNAPS, slot, floori(c.day)]
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return ""
+	f.store_string(JSON.stringify({"life": to_dict(), "world": {"day": c.day}, "characters": [c.to_dict()]}))
+	f.close()
+	var old := Array(DirAccess.get_files_at(SNAPS)).filter(func(x): return String(x).begins_with(slot + "_"))
+	old.sort()
+	for x in old.slice(0, maxi(0, old.size() - 5)):
+		DirAccess.remove_absolute("%s/%s" % [SNAPS, x])
+	return ProjectSettings.globalize_path(path)
+
 static func load_life(p_slot: String) -> Life:
 	var d := SaveSystem.load_slot(p_slot)
 	if d.is_empty() or not d.has("life") or (d["life"] as Dictionary).is_empty() or d["life"].has("incompatible"):

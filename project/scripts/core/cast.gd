@@ -1,9 +1,9 @@
 class_name Cast
 extends RefCounted
-## DESIGN/27: where an event plays and who stands in it. Places are mixed from pictures, pieces and light; the people are
-## made from the same parts as everybody. All of it is listed in data/places.json:
-##   places: name -> {pic, flip, grade, light: colour on the people, pieces: [{p, at: [middle, foot], s: scale, flip, grade}]}
-##   scenes: event -> place, where it differs from the event's own picture
+## DESIGN/27, 33: where an event plays and who stands in it. Places are put together from the parts in art/scene; the people
+## are made from the same parts as everybody. All of it is listed in data/places.json:
+##   places: name -> {light: colour on the people, wide, layers: [{p: part, at: [middle, foot], s: size, ...}]} (all keys: PlaceView)
+##   scenes: event -> place, where it differs from the event's own `# cg`
 ##   cast:   event -> people ("event@picture" where a later picture has others, or nobody). A person: g (m, f, o = not the hero's, anything else = either), age, span (lifespan), face, hair [id, colour], eyes, skin, cloth, robe, hue, beard,
 ##           mark, mark_col; sect + rank ("own" = yours, "here" = the sect of this place); "town" = that villager if there is
 ##           one here; "bidder" = whoever you shamed at the auction. What is missing is rolled: "as" gives the same person in every life, else it is somebody new each life.
@@ -15,14 +15,12 @@ static func data() -> Dictionary:
 		_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/places.json"))
 	return _data
 
-## The place of an event: its own entry, else its picture, else the backdrop of where you are.
+## The place of an event: its own entry, else the one its `# cg` names, else the picture of where you are.
 static func place(l: Life, event: String, cg: String) -> Dictionary:
 	var d := data()
 	var nm := String(d.scenes.get(event, cg))
 	if d.places.has(nm):
 		return d.places[nm]
-	if nm != "" and ResourceLoader.exists("res://art/events/%s.jpg" % nm):
-		return {"pic": nm}
 	return {"path": WorldMap.picture(l.c.location)}
 
 ## Everybody who stands in an event, as portrait layers. `cg` "p_<id>" = one of the twelve.

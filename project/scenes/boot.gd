@@ -18,12 +18,7 @@ func _ready() -> void:
 	bg.color = Color(0.1, 0.1, 0.12)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	# M1b.1b: painted title screen
-	var art: TextureRect = Ui.fill(TextureRect.new())
-	if ResourceLoader.exists("res://art/ui/title_bg.jpg"):
-		art.texture = load("res://art/ui/title_bg.jpg")
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var art: Control = Ui.fill(PlaceView.named("title"))   # DESIGN/33
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(art)
 	var shade: ColorRect = Ui.fill(ColorRect.new())

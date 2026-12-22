@@ -50,7 +50,7 @@ func _initialize() -> void:
 				top = x
 		share = maxf(share, Sects.strength(l, top) / Sects.BASE.keys().reduce(func(a, x): return a + Sects.strength(l, x), 0.0))
 		print("   200 years, world %d: %s · %d people · heads of Qingxu: %d" % [i, ", ".join(Sects.BASE.keys().map(func(x): return "%s %d people, %d stones, name %d, strength %d" % [x.get_slice(" ", 0), Sects.members(l, x).size(), Sects.state(l)[x].stones, Sects.state(l)[x].name, Sects.strength(l, x)])), Souls.living(l).size(), seen.size()])
-		check(Sects.BASE.keys().all(func(x): return Sects.members(l, x).size() >= 20), "world %d: no sect is empty" % i)
+		check(Sects.BASE.keys().all(func(x): return Sects.members(l, x).size() >= 40), "world %d: no sect is empty" % i)
 	check(heads >= 4, "the seat of the Sect Master changes hands (%d heads in 300 years)" % heads)
 	check(moods.size() == 3, "there are rich, steady and poor years (%s)" % str(moods))
 	check(share < 0.6, "no sect holds more than %d%% of all power" % roundi(share * 100.0))

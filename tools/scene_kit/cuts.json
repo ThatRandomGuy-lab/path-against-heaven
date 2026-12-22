@@ -1893,64 +1893,6 @@
   ],
   "keep": 0.1
  },
- "wall_colonnade": {
-  "src": "art/raw/batch13a_event_places/SC-old_grave_0.jpg",
-  "how": "sam",
-  "box": [
-   0,
-   40,
-   832,
-   1010
-  ],
-  "points": [
-   [
-    415,
-    120,
-    1
-   ],
-   [
-    160,
-    700,
-    1
-   ],
-   [
-    720,
-    700,
-    1
-   ],
-   [
-    415,
-    350,
-    1
-   ],
-   [
-    250,
-    600,
-    1
-   ],
-   [
-    590,
-    600,
-    1
-   ],
-   [
-    420,
-    760,
-    0
-   ],
-   [
-    50,
-    500,
-    0
-   ],
-   [
-    790,
-    450,
-    0
-   ]
-  ],
-  "keep": 0.03
- },
  "wall_veranda": {
   "src": "art/raw/batch13a_event_places/SC-red_silk_0.jpg",
   "how": "sam",
@@ -2291,7 +2233,16 @@
     0,
     1216
    ]
-  ]
+  ],
+  "drop": [
+   [
+    165,
+    140,
+    190,
+    52
+   ]
+  ],
+  "keep": 0.2
  },
  "ground_field": {
   "src": "art/raw/batch13a_event_places/SC-village_boars-2_0.jpg",
@@ -2662,24 +2613,6 @@
   ],
   "fill": true,
   "keep": 0.05
- },
- "obj_column": {
-  "src": "art/raw/batch14a_story/OP-tear_1.jpg",
-  "how": "sam",
-  "box": [
-   935,
-   400,
-   1015,
-   640
-  ],
-  "points": [
-   [
-    965,
-    520,
-    1
-   ]
-  ],
-  "keep": 0.1
  },
  "obj_isle": {
   "src": "art/raw/batch14a_story/OP-burning_0.jpg",
@@ -3109,27 +3042,28 @@
  },
  "fx_flame": {
   "src": "art/raw/batch13a_event_places/SC-open_thief_0.jpg",
+  "crop": [
+   225,
+   500,
+   605,
+   852
+  ],
   "how": "sam",
   "box": [
-   225,
-   520,
-   600,
-   905
+   5,
+   15,
+   370,
+   352
   ],
   "points": [
    [
-    415,
-    800,
+    190,
+    300,
     1
    ],
    [
-    330,
-    890,
-    1
-   ],
-   [
-    510,
-    890,
+    190,
+    200,
     1
    ]
   ],
@@ -3138,59 +3072,43 @@
    [
     [
      0,
-     868
+     290
     ],
     [
-     832,
-     868
+     118,
+     322
     ],
     [
-     832,
-     1216
+     118,
+     352
     ],
     [
      0,
-     1216
+     352
     ]
    ],
    [
     [
-     230,
-     800
+     380,
+     280
     ],
     [
-     352,
-     832
+     270,
+     322
     ],
     [
-     352,
-     900
+     270,
+     352
     ],
     [
-     230,
-     900
-    ]
-   ],
-   [
-    [
-     600,
-     790
-    ],
-    [
-     500,
-     836
-    ],
-    [
-     500,
-     900
-    ],
-    [
-     600,
-     900
+     380,
+     352
     ]
    ]
   ],
-  "fade": {},
+  "fade": {
+   "bottom": 34
+  },
   "keep": 0.01
  },
  "fx_blaze": {
@@ -3321,7 +3239,7 @@
   "how": "sam",
   "box": [
    0,
-   170,
+   150,
    1216,
    832
   ],
@@ -3352,15 +3270,57 @@
     1
    ]
   ],
-  "erase": [
+  "keep": 0.02,
+  "less": [
    [
-    440,
-    60,
-    580,
-    205
+    [
+     476,
+     60
+    ],
+    [
+     506,
+     60
+    ],
+    [
+     506,
+     228
+    ],
+    [
+     476,
+     226
+    ]
+   ],
+   [
+    [
+     518,
+     40
+    ],
+    [
+     558,
+     40
+    ],
+    [
+     558,
+     178
+    ],
+    [
+     546,
+     190
+    ],
+    [
+     546,
+     202
+    ],
+    [
+     534,
+     204
+    ],
+    [
+     518,
+     190
+    ]
    ]
-  ],
-  "keep": 0.02
+  ]
  },
  "ground_grass": {
   "src": "art/raw/batch15a_scenekit/SK-ground_grass_1.jpg",
@@ -3886,11 +3846,52 @@
   "keep": 0.02
  },
  "obj_tree_bare": {
-  "src": "art/raw/batch15e_scenekit/SK5-obj_tree_bare_1.jpg",
+  "src": "art/raw/batch15g_scenekit/SK7-obj_tree_bare_0.jpg",
   "how": "flood",
-  "tol": 70,
-  "holes": 4,
-  "eat": 0
+  "tol": 34,
+  "holes": 6,
+  "eat": 0,
+  "keep": 0.02,
+  "erase": [
+   [
+    660,
+    840,
+    830,
+    985
+   ],
+   [
+    0,
+    872,
+    372,
+    1024
+   ],
+   [
+    612,
+    872,
+    1024,
+    1024
+   ],
+   [
+    0,
+    965,
+    1024,
+    1024
+   ]
+  ],
+  "drop": [
+   [
+    158,
+    170,
+    196,
+    34
+   ],
+   [
+    185,
+    195,
+    218,
+    26
+   ]
+  ]
  },
  "obj_tree_pine": {
   "src": "art/raw/batch15d_scenekit/SK4-src_pine_0.jpg",
@@ -3899,11 +3900,6 @@
  },
  "obj_tree_broad": {
   "src": "art/raw/batch15d_scenekit/SK4-src_broad_0.jpg",
-  "how": "flood",
-  "keep": 0.03
- },
- "obj_bamboo": {
-  "src": "art/raw/batch15d_scenekit/SK4-src_bamboo_0.jpg",
   "how": "flood",
   "keep": 0.03
  },
@@ -4039,5 +4035,9 @@
   "tol": 20,
   "keep": 0.02,
   "holes": 200
+ },
+ "obj_well": {
+  "src": "project/art/buildings/village/well.png",
+  "how": "copy"
  }
 }

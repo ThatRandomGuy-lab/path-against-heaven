@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvpb1i6lg8wdb"
-path="res://.godot/imported/obj_column.png-0c9b68bddd0950efc2cd59b603dd7fb8.ctex"
+uid="uid://b8p4fafpjcdis"
+path="res://.godot/imported/obj_well.png-1f40537d8e707d5edea911b613e82544.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/scene/obj_column.png"
-dest_files=["res://.godot/imported/obj_column.png-0c9b68bddd0950efc2cd59b603dd7fb8.ctex"]
+source_file="res://art/scene/obj_well.png"
+dest_files=["res://.godot/imported/obj_well.png-1f40537d8e707d5edea911b613e82544.ctex"]
 
 [params]
 

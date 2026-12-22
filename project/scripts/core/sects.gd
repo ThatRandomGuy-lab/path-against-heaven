@@ -3,11 +3,11 @@ extends RefCounted
 ## DESIGN/37 (L4d): the three sects as living houses (treasury, name, head, two factions), and the Heavenly Dao that keeps
 ## the balance. State: life.world.sects = {sect: {stones, name: prestige, head: id, way: "old"|"new", quarrel: day until}}.
 
-const BASE := {"Qingxu Sect": 330.0, "Xuanji Sect": 470.0, "Xuesha Sect": 400.0}
+const BASE := {"Qingxu Sect": 500.0, "Xuanji Sect": 690.0, "Xuesha Sect": 590.0}
 const UPKEEP := 60.0
 const PAY := {"servant": 2, "outer": 5, "inner": 14, "elder": 40}
-const RICH := 6000.0
-const POOR := 500.0
+const RICH := 9000.0
+const POOR := 800.0
 const HEADS := {"Xuanji Sect": "p:qin_wuya", "Xuesha Sect": "p:ku_rong"}
 const WAY := {"old": "the old way", "new": "the new way"}
 
@@ -15,7 +15,7 @@ static func state(l: Life) -> Dictionary:
 	if not l.world.has("sects"):
 		var s := {}
 		for x in BASE:
-			s[x] = {"stones": 2600.0, "name": {"Qingxu Sect": 20.0, "Xuanji Sect": 40.0, "Xuesha Sect": -20.0}[x], "head": HEADS.get(x, ""), "way": {"Qingxu Sect": "old", "Xuanji Sect": "old", "Xuesha Sect": "new"}[x], "quarrel": -1.0}
+			s[x] = {"stones": 4200.0, "name": {"Qingxu Sect": 20.0, "Xuanji Sect": 40.0, "Xuesha Sect": -20.0}[x], "head": HEADS.get(x, ""), "way": {"Qingxu Sect": "old", "Xuanji Sect": "old", "Xuesha Sect": "new"}[x], "quarrel": -1.0}
 		l.world["sects"] = s
 	return l.world.sects
 
@@ -52,7 +52,7 @@ static func strength(l: Life, sect: String) -> float:
 	var n := 0.0
 	for p in members(l, sect):
 		n += pow(1.35, Souls.power(p) / 3.0)
-	return n + (150.0 if String(state(l)[sect].head).begins_with("p:") else 0.0)
+	return n + Crowd.of_sect(l, sect) * 0.25 + (220.0 if String(state(l)[sect].head).begins_with("p:") else 0.0)
 
 static func mood(l: Life, sect: String) -> String:
 	var st: float = state(l)[sect].stones
@@ -79,8 +79,9 @@ static func month(l: Life, day: float, r: RandomNumberGenerator) -> void:
 		for p in them:
 			cost += float(PAY.get(p.rank, 0)) * pay(l, sect)
 		var gain: float = BASE[sect] * (1.0 + float(s.name) / 250.0) + elders(l, sect).size() * 12.0
+		gain *= 0.7 + 0.3 * Crowd.size(l, sect)
 		gain *= (0.85 if float(s.quarrel) > day else 1.0) * (1.12 if s.way == "new" else 1.0)
-		s.stones = snappedf(clampf(float(s.stones) + gain - cost, 0.0, 20000.0), 0.1)
+		s.stones = snappedf(clampf(float(s.stones) + gain - cost, 0.0, 30000.0), 0.1)
 		s.name = snappedf(float(s.name) * 0.998 + (0.05 if s.way == "old" else 0.0), 0.01)
 		_head(l, sect, s, day, r)
 		if m % 6 == 0:

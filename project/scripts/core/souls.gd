@@ -9,12 +9,12 @@ extends RefCounted
 ## Every soul has its own dice (life, id, month), so that a life tells the same story again after loading.
 
 const SECTS := {"Qingxu Sect": "qingxu_sect", "Xuanji Sect": "xuanji_sect", "Xuesha Sect": "xuesha_sect"}
-## [how many, realm, lowest layer, highest layer, youngest, oldest] (L4e: about 160 cultivators)
-const START := [[11, 1, 1, 4, 18, 24], [10, 1, 5, 9, 19, 34], [6, 1, 10, 14, 26, 60], [5, 2, 0, 1, 42, 110], [3, 2, 2, 3, 80, 180], [3, 3, 0, 2, 140, 330]]
-const WANDER := [[9, 1, 2, 7, 19, 40], [9, 1, 8, 14, 26, 70], [7, 2, 0, 1, 45, 130], [4, 2, 2, 3, 90, 200], [3, 3, 0, 2, 160, 400]]
-const SECT_MIN := 34
-const SECT_MAX := 42
-const WANDER_MIN := 30
+## [how many, realm, lowest layer, highest layer, youngest, oldest] (DESIGN/38: about 240 cultivators)
+const START := [[17, 1, 1, 4, 18, 24], [15, 1, 5, 9, 19, 34], [10, 1, 10, 14, 26, 60], [8, 2, 0, 1, 42, 110], [4, 2, 2, 3, 80, 180], [4, 3, 0, 2, 140, 330]]
+const WANDER := [[19, 1, 2, 7, 19, 40], [19, 1, 8, 14, 26, 70], [14, 2, 0, 1, 45, 130], [8, 2, 2, 3, 90, 200], [6, 3, 0, 2, 160, 400]]
+const SECT_MIN := 56
+const SECT_MAX := 63
+const WANDER_MIN := 66
 const LAYER_MONTHS := [0, 5, 8, 12, 17, 24]
 const STAGE_MONTHS := [0, 50, 80, 125, 200, 320]
 const REALM_SLOW := {2: 1.0, 3: 3.2, 4: 8.0}
@@ -22,7 +22,7 @@ const PILL := {1: 300, 2: 1500, 3: 6000}
 const GREAT := {1: 0.17, 2: 0.11, 3: 0.08}
 const GREAT_DEATH := {1: 0.2, 2: 0.22, 3: 0.28}
 const ROOTS := [1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5]
-const NEWS_KEPT := 240
+const NEWS_KEPT := 300
 const MONTH := 30.0
 ## The six town traits in the five pairs of the persona.
 const OF_TRAIT := {"kind": [60, 20, 30, -20, 30], "gruff": [10, -45, 45, 20, 10], "nosy": [0, -20, -25, 0, -10], "shy": [20, 40, 20, -60, 20], "merry": [25, -30, 10, 0, 15], "proud": [0, 20, 10, 70, 25]}
@@ -43,8 +43,19 @@ static func dice(l: Life, salt: String) -> RandomNumberGenerator:
 static func get_soul(l: Life, id: String) -> Dictionary:
 	return (state(l).list as Dictionary).get(id, {})
 
+static var _all := []          # everybody alive, kept until somebody comes, dies or is forgotten
+static var _all_of := {}
+static var _all_key := []
+
+## Everybody alive, in the order they came into the story. Do not change this list: filter or duplicate it.
 static func living(l: Life) -> Array:
-	return (state(l).list as Dictionary).values().filter(func(p): return not p.has("died"))
+	var s := state(l)
+	var key := [int(s.next), int(s.dead), (s.list as Dictionary).size()]
+	if not is_same(_all_of, s.list) or key != _all_key:
+		_all = (s.list as Dictionary).values().filter(func(p): return not p.has("died"))
+		_all_of = s.list
+		_all_key = key
+	return _all
 
 ## A loaded save may have its keys in another order: put everybody back in the order of their birth into the story.
 static func in_order(l: Life) -> void:
@@ -151,7 +162,7 @@ static func month(l: Life) -> void:
 	var s := state(l)
 	s.m = int(s.m) + 1
 	var day := minf(float(s.start) + float(s.m) * MONTH, l.c.day)
-	for p in living(l):
+	for p in living(l).duplicate():
 		_live(l, p, day, dice(l, "%s|%d" % [p.id, int(s.m)]))
 	_meetings(l, day, dice(l, "meet|%d" % int(s.m)))
 	Deeds.month(l, day, dice(l, "deeds|%d" % int(s.m)))
@@ -163,13 +174,40 @@ static func month(l: Life) -> void:
 		for n in s.news:
 			if float(n[0]) == snappedf(day, 0.1) and float(n[1]) >= 62.0:
 				l.news.append(String(n[2]))
-	while (s.news as Array).size() > NEWS_KEPT:
-		s.news.pop_front()
+	if (s.news as Array).size() > NEWS_KEPT + 60:
+		_forget_news(s)
+	if int(s.m) % 12 == 0:
+		Crowd.year(l, dice(l, "crowd|%d" % int(s.m)))
+		if int(s.m) % 120 == 0:
+			l.snapshot()
 	var ids: Array = (s.list as Dictionary).keys()
 	for id in ids:   # the long dead are forgotten, unless you knew them
 		var q: Dictionary = s.list[id]
 		if q.has("died") and float(q.met) < 0.0 and day - float(q.died) > 5.0 * Cultivation.DAYS_PER_YEAR:
 			s.list.erase(id)
+
+## Of the older half the light news go first: after a hundred years the great names are still there.
+static func _forget_news(s: Dictionary) -> void:
+	var all: Array = s.news
+	var half := all.size() / 2
+	var w := all.slice(0, half).map(func(n): return float(n[1]))
+	w.sort()
+	var limit: float = w[mini(half - 1, all.size() - NEWS_KEPT)]
+	s.news = all.slice(0, half).filter(func(n): return float(n[1]) > limit) + all.slice(half)
+
+## What the world has counted so far; the recap shows the difference (DESIGN/38 §4).
+static func count(l: Life) -> Dictionary:
+	var s := state(l)
+	return {"dead": int(s.dead), "came": int(s.next), "rose": int(s.get("rose", 0))}
+
+static func sum_text(l: Life, before: Dictionary) -> String:
+	var now := count(l)
+	var parts := []
+	for x in [["rose", "%d broke through to a new realm", "one broke through to a new realm"], ["dead", "%d died", "one died"], ["came", "%d new faces appeared", "one new face appeared"]]:
+		var n := int(now[x[0]]) - int(before.get(x[0], now[x[0]]))
+		if n > 0:
+			parts.append(x[2] if n == 1 else x[1] % n)
+	return "" if parts.is_empty() else "Of all the cultivators you could know by name, %s." % (", ".join(parts.slice(0, -1)) + " and " + parts[-1] if parts.size() > 1 else parts[0])
 
 ## Who shares a place gets to know each other, for better or worse: up to two meetings at each place in a month.
 static func _meetings(l: Life, day: float, r: RandomNumberGenerator) -> void:
@@ -340,6 +378,7 @@ static func _rise(l: Life, p: Dictionary, day: float) -> void:
 	if great:
 		Sects.praise(l, p.sect, 1.5 * int(p.realm))
 		p["rose"] = day
+		l.world.souls["rose"] = int(l.world.souls.get("rose", 0)) + 1
 		p.erase("luck")
 		_note(p, day, "broke through to %s at the age of %d" % [Cultivation.REALMS[int(p.realm)], floori(age(p, day))])
 		Deeds.add(l, "rise", p.id, "", 0.0, 10.0 + 9.0 * int(p.realm), p.loc, day)["whom"] = Cultivation.REALMS[int(p.realm)]
@@ -453,7 +492,7 @@ static func _newcomers(l: Life, day: float, r: RandomNumberGenerator) -> void:
 				names.append(q.name)
 			if not names.is_empty():
 				_push(l, day, 9.0 * (1.6 if sect == l.c.sect else 0.6), "The %s has taken in new disciples: %s." % [sect, ", ".join(names)], "")
-	if living(l).filter(func(p): return p.sect == "").size() < WANDER_MIN and r.randf() < 0.45:
+	if living(l).filter(func(p): return p.sect == "").size() < WANDER_MIN and r.randf() < 0.6:
 		var q := _add(l, "w|%d" % m, "", 1, r.randi_range(3, 11), 19.0, 45.0, day)
 		_note(q, day, "came to %s from far away" % WorldMap.loc(q.home).get("name", "this land"))
 
