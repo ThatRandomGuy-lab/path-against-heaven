@@ -7,7 +7,8 @@ extends SceneTree
 const Bot = preload("res://tests/balance_bot.gd")
 const PROFILES := ["plain", "typical", "full"]
 ## Content every full run should reach. Not listed: the Blood Altar (Foundation only) and raid missions (dark path).
-const CONTENT := ["chore", "mission_hunt", "mission_gather", "mission_deliver", "mission_escort", "exchange",
+const CONTENT := ["mission_herbs", "mission_water", "mission_sutra", "mission_flag", "mission_letter", "allowance",
+	"mission_hunt", "mission_gather", "mission_escort", "exchange",
 	"promotion_exam", "entrance_exam", "joined_a_sect", "realm_ancient_shrine", "realm_fallen_abode",
 	"bounty_red_silk", "bounty_hu", "tavern", "event_travel", "event_enter", "event_rest", "event_seclusion", "event_tavern"]
 var fails := 0

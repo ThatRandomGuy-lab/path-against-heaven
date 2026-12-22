@@ -54,7 +54,7 @@ func _paging() -> void:
 	var cr := await _new_screen()
 	cr.rng.seed = 99
 	cr._roll_all()
-	cr._set_start("xuesha")
+	cr._set_home("puppet_village")
 	cr._set_gender("female")
 	cr.difficulty = "mortal"
 	cr.slot = "life2"
@@ -113,7 +113,7 @@ func _paging() -> void:
 	cr._toggle("metal", true)
 	cr._toggle("water", true)
 	cr._go(3)
-	cr._set_start("wanderer")
+	cr._set_home("willow_ferry")
 	(cr.talent_pick.physique as OptionButton).item_selected.emit((cr.talent_ids.physique as Array).find("war_body"))
 	cr._place("body", 1)
 	var cp := _picks(cr)
@@ -138,7 +138,7 @@ func _paging() -> void:
 	await process_frame
 	# through the menu: Back on page 1 leaves the scene, so the next visit is a new screen
 	cr = await _new_screen()
-	check(cr.page == 0 and cr.surname_edit.text == "Lin" and cr.given_edit.text == "Mo" and cr.gender == "male" and cr.start == "qingxu" and cr.root_mode == "fate"
+	check(cr.page == 0 and cr.surname_edit.text == "Lin" and cr.given_edit.text == "Mo" and cr.gender == "male" and cr.start == "qinghe_city" and cr.root_mode == "fate"
 		and cr.difficulty == "cultivator" and cr.rerolls == cr.REROLLS and cr.chosen.size() > 0 and cr.placement.is_empty() and cr.choice_base.is_empty(), "after the menu a new life starts afresh")
 	cr.free()
 	await process_frame
@@ -447,7 +447,7 @@ func _initialize() -> void:
 	check(tc_cr._choice_valid() and not tc_cr.begin_btn.disabled and tc_cr.info.text.contains("2 left = 6 attribute points"), "Choice: 10 spent, 2 left = 6 attribute points; placed 3 body + 3 Fortune → valid")
 	var tc_choice_made: Cultivator = tc_cr._make_cultivator()
 	check(tc_choice_made.root_mode == "choice" and is_equal_approx(float(tc_choice_made.attrs.body), float(tc_cr.attrs.body) + 3.0) and is_equal_approx(float(tc_choice_made.attrs.fortune), float(tc_cr.attrs.fortune) + 3.0) and String(tc_choice_made.physique.id) == "war_body" and String(tc_choice_made.bone.id) == "jade_marrow" and (tc_choice_made.eye as Dictionary).is_empty(), "Choice: the placed attributes reach the new life (body +3, Fortune +3, no +5) with the picked talents")
-	check(tc_choice_made.start == "qingxu" and tc_choice_made.realm == 1 and tc_choice_made.age_years() >= 15.0 and tc_choice_made.age_years() < 17.0, "the Choice life still starts at Qingxu, Qi Condensation 1, 15–16 years old")
+	check(tc_choice_made.start == "qinghe_city" and tc_choice_made.realm == 1 and tc_choice_made.age_years() >= 15.0 and tc_choice_made.age_years() < 17.0, "the Choice life starts at the home of the Qingxu card, Qi Condensation 1, 15–16 years old")
 	tc_cr.placement = {"body": 7}
 	tc_cr._refresh()
 	check(tc_cr.begin_btn.disabled and not tc_cr._choice_valid() and tc_cr.info.text.contains("Cannot begin"), "Choice: placing 7 attribute points with only 6 available disables Begin with a reason")
@@ -474,7 +474,18 @@ func _initialize() -> void:
 	check(tc_cr.page == 0 and tc_cr.pages[0].visible and not tc_cr.pages[1].visible and tc_cr.back_btn.text == "Menu" and tc_cr.next_btn.visible and not tc_cr.begin_btn.visible and not tc_cr.sidebar.visible, "1.7: page 1 (Name) first: Menu + Next visible, Begin hidden, no sidebar")
 	check(tc_cr.step_btns.size() == 5 and tc_cr.pages.size() == 5, "1.7: five pages and a five-step bar")
 	tc_cr._next()
-	check(tc_cr.page == 1 and tc_cr.back_btn.text == "Back" and tc_cr.card_text("xuesha").contains(String(Cultivation.STARTS.xuesha.blurb)), "1.7: Next goes to the start cards (each card shows its blurb)")
+	check(tc_cr.page == 1 and tc_cr.back_btn.text == "Back" and tc_cr.home_map.is_visible_in_tree() and tc_cr.home_map.btns.size() == 6, "M1b.3: Next goes to the map of six homes")
+	tc_cr._set_home("qinghe_city")
+	var arrow := InputEventKey.new()
+	arrow.keycode = KEY_RIGHT
+	arrow.physical_keycode = KEY_RIGHT
+	arrow.pressed = true
+	tc_cr.home_map._unhandled_key_input(arrow)
+	check(tc_cr.start == "willow_ferry", "the right arrow picks the next home to the east (got %s)" % tc_cr.start)
+	for hid in Cultivation.HOMES:
+		tc_cr.home_map.btns[hid].pressed.emit()
+		var htext := " ".join(tc_cr.home_map.panel_text.get_children().map(func(x): return String(x.text)))
+		check(tc_cr.start == hid and htext.contains(String(Cultivation.HOMES[hid].name)) and htext.contains(String(Cultivation.HOMES[hid].blurb)) and htext.contains("Hunting: ") and tc_cr.summary.text.contains(String(Cultivation.HOMES[hid].name)), "picking %s shows it and sets it" % hid)
 	tc_cr._go(4)
 	check(tc_cr.page == 4 and tc_cr.begin_btn.visible and not tc_cr.next_btn.visible and tc_cr.sidebar.visible and tc_cr.summary.text.contains("Difficulty"), "1.7: Fate can jump to page 5: Begin replaces Next, the summary is shown")
 	tc_cr._back()

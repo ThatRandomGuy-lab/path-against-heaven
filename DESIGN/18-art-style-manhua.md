@@ -93,6 +93,9 @@ Finished parts are in `art/rigs_c/` and are **not in the game yet**: the playtes
 
 **Still to polish (task A1):** the far shoulder shows a hard point when the arm swings back; a small step on the hip; a sword grip that sits in the fist; feet that slide or sink; stiff in-betweens in every move. Then the rigs go into the game with the switch at 18.
 
+## Hidden trousers (batch 9b, 24 of 40 Buzz) ✅
+A single painting has no cloth under the front panel. Second painting per figure without panel and arms: guide from the source (`tools/portrait_parts/under_guide.py`), strength 0.42–0.5. **Lesson:** a hard edge in the guide becomes a garment edge (we got shorts), so blend it; the good adult result, warped, was the best guide for the others. Painted grip hands looked cartoonish and are not needed.
+
 ## Main cast (batch 9a, 84 of 100 Buzz) ✅
 14 portraits in `DESIGN/shots/cast/main_cast.jpg`; looks and names in `art/CHARACTER_SHEETS.md`. Not in the game yet.
 

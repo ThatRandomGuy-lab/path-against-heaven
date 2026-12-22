@@ -17,7 +17,7 @@ func _initialize() -> void:
 	var cr: Node = load("res://scenes/create.tscn").instantiate()
 	root.add_child(cr)
 	await process_frame
-	cr._set_start("xuanji")
+	cr._set_home("cloudmist_town")
 	cr._go(2)   # 1.7: the root stone is page 3
 	cr.root = {"elements": {"lightning": 93}, "fused": ["earth", "water"]}
 	cr.talents = {"physique": {"id": "emperor", "stage": 0}, "bone": {"id": "sword_bone", "stage": 0}, "eye": {"id": "double_pupil", "stage": 0}}
@@ -28,7 +28,7 @@ func _initialize() -> void:
 	for i in 200:
 		await process_frame
 	await _shot("create_xuanji")
-	cr._set_start("xuesha")
+	cr._set_home("puppet_village")
 	for i in 240:
 		await process_frame
 	await _shot("create_xuesha")

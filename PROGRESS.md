@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** ~71% (M1b.2c stage 1 done: your 6 playtest notes — keys in auto, darker warnings, auto-dodge, Settings on the title, 4 starts, Choice point shop, QC in 20–30 min, creation as 5 pages. Next: stage 2 world content, then the combined 2b+2c playtest build.)
+**Last updated:** 2026-12-22 · **Overall:** ~74% (M1b.3 Living Sects, parts A–D built: bigger text, homes on the map, examination by root, hidden root, allowance, real sect tasks. **Playtest build 1** is out. Next: your notes, then new fighters and portraits in the game.)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -22,6 +22,26 @@
 - 2026-12-19: M0 gate feedback: Android set aside (PC only); combat to become a top-down 3/4 action RPG with bullet elements, like Tale of Immortal (left/right-flip figures, mouse-aimed element × form basic attack, random art affixes, bullets grow with realm); auto skills off by default (per-skill toggle); hybrid fighting locations (action maps + arenas); tiles + painted props; mouse + keyboard only. Draft `DESIGN/06b-combat-v2.md`; proposed milestone M0b.
 
 - 2026-12-19: Combat v2 approved; docs 01/06/08/09 annotated; M0b started.
+
+- 2026-12-22: r2 playtest: 7 notes → **M1b.3 Living Sects** (`DESIGN/19`). Origins removed; home picked on the map; sect rank from the root, a strong test raises it one; the root can be hidden (skill check, consequences); joining stays possible later; tasks are real trips; allowance collected monthly; ~4 deep NPCs per sect; text 40% bigger; polish before new content.
+
+- 2026-12-22: Story without origins approved: every hero is the reborn formation master of the Jiuchong Sect; the sect you join decides who hunts you (Fang Ji / Qin Wuya / Ku Rong).
+
+## M1b.3 status (Living Sects, `DESIGN/19`)
+| Part | Status |
+|---|---|
+| A Bigger text (Small / Normal / Large), friendly spars without spoils, common forging materials, clean icons | ✅ |
+| Motion polish for the new fighters (branch `art-redo`) | ✅ 3 rounds; joins the game in F1 |
+| B Homes: six homes on the painted map (creation page 2) | ✅ |
+| C Examination: the root sets the rank, a strong fight raises it one, the root can be hidden | ✅ |
+| D Monthly allowance, task trips, promotions, joining after 20 | ✅ |
+| **Playtest build 1** (`DESIGN/M1b3-playtest1.md`) | 🔨 waiting for your notes |
+| F1 New fighters, motions and portraits in the game | ⬜ |
+| E People of the three sects (about 4 deep characters each) → playtest build 2 | ⬜ |
+| F2 Rest of the art redo | ⬜ each step priced and approved first |
+
+**Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
+**Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.
 
 ## M0b status
 | Task | Status |
@@ -114,7 +134,7 @@
 - 2026-12-22: **Xianxia proofread** of all player text (two read-only passes: UI/HUD/data 165 changes + 15 global rules; story/world 98 changes; 汉字 all correct except 帝体 → 古帝体; no content breaches). Your names: HP → **Vitality**, the Vitality attribute → **Life Force**, sect store → **Treasure Pavilion** 藏宝阁, bag → **Storage Ring**, quick items → **Pouch**, realms "Qi Condensation, 6th Layer" / "Foundation Establishment, Early Stage", **Truth-Seeing Eye**, **Black Market**, **rogue cultivator**, **core disciple**, **spar**; Loadout → Technique Set. Content-rule fix: "Lead the raid" (takes captives) goes behind the dark toggle like buying captives, because coercive content may only live on the toggled dark path. Design `DESIGN/17-proofread.md` (+ appendices), approved; glossary `DESIGN/16` extended.
 
 ## Open questions
-- 2026-12-22: **Art style change started** (`DESIGN/18`): you want a 2D manhua look for everything, mix-and-match creation, the full redo after the M1b.2c playtest. Style test 8a: 80 Buzz. **You picked C** for everything; Large mix-and-match, robe by sect and rank, fighter fully matches. Parts pilot 8b + 8c: **88 Buzz**, passed. Second pilot 8d: **80 Buzz**, male and female parts cut out, recoloured in code and assembled ✅. Fighter test 8e: **8 Buzz**, the repainted figure works with the existing rig and animations ✅ (you: a female fighter is the first job of the redo; today women fight with the male body). Female fighter 8f: **12 Buzz**, first version works with all animations; slender at 15–17, curvier only from 18 ✅. Main cast: 14 portraits, **84 Buzz** ✅. Clean fighter rigs for male, female 18+ and female 15–17, **8 Buzz** ✅ (in `art/rigs_c`, not in the game yet). Total spent 3,852. Full redo about 4,600–5,100 Buzz, after the playtest.
+- 2026-12-22: **Art style change started** (`DESIGN/18`): you want a 2D manhua look for everything, mix-and-match creation, the full redo after the M1b.2c playtest. Style test 8a: 80 Buzz. **You picked C** for everything; Large mix-and-match, robe by sect and rank, fighter fully matches. Parts pilot 8b + 8c: **88 Buzz**, passed. Second pilot 8d: **80 Buzz**, male and female parts cut out, recoloured in code and assembled ✅. Fighter test 8e: **8 Buzz**, the repainted figure works with the existing rig and animations ✅ (you: a female fighter is the first job of the redo; today women fight with the male body). Female fighter 8f: **12 Buzz**, first version works with all animations; slender at 15–17, curvier only from 18 ✅. Main cast: 14 portraits, **84 Buzz** ✅. Clean fighter rigs for male, female 18+ and female 15–17, **8 Buzz** ✅ (in `art/rigs_c`, not in the game yet). Hidden trousers for the three fighters (batch 9b), **24 of 40 Buzz** ✅; painted grip hands rejected, the spear grip is solved in code. Total spent 3,876. Full redo about 4,600–5,100 Buzz, after the playtest.
 - None blocking. **M1b.2c r2 is out for playtest** (`builds/path-against-heaven-m1b2c-r2-windows.zip`: name boxes and creation paging from round 1; report `DESIGN/M1b2c-report.md`, checklist `DESIGN/M1b2c-playtest.md`). Waiting for your notes. Next: fix the notes, then the 2D manhua art redo (`DESIGN/18`), female fighter first. Sound is still missing and has no milestone yet.
 - Proposed in 2a, still to confirm at your next playtest: eyes get 1 Fate reroll; Choice mode allows minor talents only; Mortal difficulty cripples instead of killing on a cursed doom.
 - All design phases 1–9 approved. M0 tech prototype in progress.

@@ -16,14 +16,15 @@ const LEARNED := {
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
-	position = Vector2(200, 60)
-	custom_minimum_size = Vector2(1520, 940)
+	position = Vector2(40, 30)
+	custom_minimum_size = Vector2(1840, 1020)
 	add_theme_stylebox_override("panel", Ui.parchment())
 	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(1470, 900)
+	scroll.custom_minimum_size = Vector2(1780, 970)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	_box = VBoxContainer.new()
-	_box.add_theme_constant_override("separation", 10)
+	_box.add_theme_constant_override("separation", 6)
 	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_box)
 
@@ -31,6 +32,7 @@ func open(w: CombatWorld) -> void:
 	world = w
 	get_tree().paused = true
 	visible = true
+	move_to_front()   # above the HUD's auto-battle button
 	_rebuild()
 
 func close() -> void:
@@ -72,7 +74,7 @@ func _rebuild() -> void:
 func _slot_row(label: String, kind: String, key: String) -> void:
 	var p := world.player
 	var cur := p.slot_tech(key)
-	var row := HBoxContainer.new()
+	var row := HFlowContainer.new()   # M1b.3: the buttons wrap under a long label at the largest text
 	row.add_child(Ui.label(label + ":  ", 20))
 	row.add_child(Ui.button(Arts.tech(cur).get("name", "—") + "  ▸", func(): _cycle(kind, key)))
 	if kind != "move":

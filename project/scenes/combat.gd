@@ -37,7 +37,7 @@ func _ready() -> void:
 	auto_btn.offset_bottom = -93
 	auto_btn.theme = UiTheme.get_theme()
 	auto_btn.custom_minimum_size = Vector2(230, 52)
-	auto_btn.add_theme_font_size_override("font_size", Ui.fs(20))
+	auto_btn.add_theme_font_size_override("font_size", CombatHud.scaled(20))
 	auto_btn.text = "Auto-battle: Off  (T)"
 	for st in [["normal", Color(0.06, 0.06, 0.07, 0.8)], ["hover", Color(0.16, 0.13, 0.08, 0.9)], ["pressed", Color(0.45, 0.3, 0.05, 0.92)], ["hover_pressed", Color(0.5, 0.35, 0.08, 0.95)]]:
 		var sb := StyleBoxFlat.new()
@@ -67,8 +67,8 @@ func _ready() -> void:
 	result_box = HBoxContainer.new()
 	# centred under the result banner (your note 6), whatever the screen width
 	result_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	result_box.offset_left = -400
-	result_box.offset_right = 400
+	result_box.offset_left = -600
+	result_box.offset_right = 600
 	result_box.offset_top = 70
 	result_box.offset_bottom = 150
 	result_box.alignment = BoxContainer.ALIGNMENT_CENTER

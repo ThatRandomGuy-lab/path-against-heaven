@@ -1,9 +1,9 @@
 extends SceneTree
 ## M1b.2c (DESIGN/15 §4) title screen: checks and screenshots.
 ## Shots land in user:// (%APPDATA%\Godot\app_userdata\Path Against Heaven\):
-##   shot_<SHOT_TAG>_<SHOT_SIZE>_title.png             the title at the saved text size (default 120%)
+##   shot_<SHOT_TAG>_<SHOT_SIZE>_title.png             the title at the saved text size (default Normal)
 ##   shot_<SHOT_TAG>_<SHOT_SIZE>_settings.png          the Settings panel over the title
-##   shot_<SHOT_TAG>_<SHOT_SIZE>_settings_140.png      Settings at the largest text size (140%)
+##   shot_<SHOT_TAG>_<SHOT_SIZE>_settings_190.png      Settings at the largest text size (Large)
 ## The shots are rendered through a SubViewport of exactly SHOT_SIZE, because Windows can clamp a window to the
 ## desktop work area; the canvas coordinates are then exactly SHOT_SIZE, as on a real screen of that size.
 ## Run: SHOT_TAG=title SHOT_SIZE=1920x1080 godot --rendering-driver opengl3 -s res://tests/render_title.gd
@@ -323,8 +323,8 @@ func _initialize() -> void:
 	Controls.ensure()
 	await _root_pass()
 	await _viewport_pass("viewport %s" % sz, scale0, true)
-	if not is_equal_approx(scale0, 1.4):
-		await _viewport_pass("viewport %s 140%%" % sz, 1.4, false)
+	if not is_equal_approx(scale0, 1.9):
+		await _viewport_pass("viewport %s largest" % sz, 1.9, false)
 	# put the player's settings back exactly (the toggle and text-size presses call GameSettings.save())
 	if had_cfg:
 		var f := FileAccess.open(cfg_path, FileAccess.WRITE)

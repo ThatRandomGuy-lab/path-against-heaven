@@ -709,3 +709,9 @@
 | 2026-12-22 03:26 | batch9a_main_cast | CH-FANG-r2 | 4.0 | succeeded |
 | 2026-12-22 03:31 | batch8e_fighter_test | FIG-m-p2 | 4.0 | succeeded |
 | 2026-12-22 03:31 | batch8f_female_fighter | FIG-f-youth-3 | 4.0 | succeeded |
+| 2026-12-22 05:06 | batch9b_hidden_cloth | UND-m | 4.0 | succeeded |
+| 2026-12-22 05:06 | batch9b_hidden_cloth | GRIP-1 | 4.0 | succeeded |
+| 2026-12-22 05:06 | batch9b_hidden_cloth | UND-f-adult | 4.0 | succeeded |
+| 2026-12-22 05:06 | batch9b_hidden_cloth | UND-f-youth | 4.0 | succeeded |
+| 2026-12-22 05:07 | batch9b_hidden_cloth | UND-m-2 | 4.0 | succeeded |
+| 2026-12-22 05:08 | batch9b_hidden_cloth | UND-f-youth-2 | 4.0 | succeeded |

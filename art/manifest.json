@@ -10490,5 +10490,89 @@
     "seed": null
    }
   ]
+ },
+ "UND-m": {
+  "batch": "batch9b_hidden_cloth",
+  "workflow": "1744820-20261222050550072-ji2g",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99400,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green waist-length jacket, arms behind back, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9b_hidden_cloth/UND-m_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "GRIP-1": {
+  "batch": "batch9b_hidden_cloth",
+  "workflow": "1744820-20261222050550079-fml8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99410,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, close-up of two fists gripping a horizontal wooden staff, five fingers each, fingers wrapped around the staff, thumb underneath, black leather wrist guards, fair skin, hands only, no humans, plain white background, simple background, firm clean black outlines, flat cel shading",
+  "images": [
+   {
+    "path": "art/raw/batch9b_hidden_cloth/GRIP-1_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UND-f-adult": {
+  "batch": "batch9b_hidden_cloth",
+  "workflow": "1744820-20261222050550546-8o4x",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99401,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 26 years old, adult full figure, curvy hips, narrow waist, full bust under a closed robe, full body, standing, side view facing left, calm mature face in profile, fitted jade-green waist-length jacket, arms behind back, high closed collar, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9b_hidden_cloth/UND-f-adult_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UND-f-youth": {
+  "batch": "batch9b_hidden_cloth",
+  "workflow": "1744820-20261222050550450-x759",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99402,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, 20 years old, athletic slender build, narrow waist, full body, standing, side view facing left, calm mature face in profile, fitted jade-green waist-length jacket, arms behind back, high closed collar, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9b_hidden_cloth/UND-f-youth_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UND-m-2": {
+  "batch": "batch9b_hidden_cloth",
+  "workflow": "1744820-20261222050739362-u0q3",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99450,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 24 years old, full body, standing, side view facing left, fitted jade-green waist-length jacket, arms behind back, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9b_hidden_cloth/UND-m-2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "UND-f-youth-2": {
+  "batch": "batch9b_hidden_cloth",
+  "workflow": "1744820-20261222050739089-gmbo",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99452,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, 20 years old, athletic slender build, narrow waist, full body, standing, side view facing left, calm mature face in profile, fitted jade-green waist-length jacket, arms behind back, high closed collar, white lapel trim, black wide waist sash, loose blue-grey cloth trousers from waist to knee, cloth folds, tall black boots, black wrist guards, solid blue hair in a long high flowing ponytail, silver hair ring, plain white background, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9b_hidden_cloth/UND-f-youth-2_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

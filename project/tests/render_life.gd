@@ -12,7 +12,7 @@ func _initialize() -> void:
 	var cr: Node = load("res://scenes/create.tscn").instantiate()
 	root.add_child(cr)
 	await _shot("create")
-	cr._set_start("xuanji")
+	cr._set_home("cloudmist_town")
 	await _shot("create_xuanji")
 	cr.queue_free()
 	var rng := RandomNumberGenerator.new()

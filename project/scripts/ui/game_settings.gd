@@ -7,7 +7,9 @@ static var adult := false            # M1b: 18+ content toggle (off by default; 
 static var adult_asked := false
 static var dark := false             # dark-path scenes (Phase 7 §8; off by default)
 static var event_density := "normal" # calm ×0.6 · normal ×1 · eventful ×1.5 (Phase 7 §2)
-static var text_scale := 1.2          # M1b.2b (your note 1): 1.0 / 1.2 (default) / 1.4
+## M1b.3 (playtest): text is Small / Normal / Large. Normal is 40% bigger than the old default.
+const TEXT_SIZES := {"small": 1.4, "normal": 1.68, "large": 1.9}
+static var text_scale := 1.68
 static var _loaded := false
 
 static func load_once() -> void:
@@ -21,7 +23,16 @@ static func load_once() -> void:
 		adult_asked = bool(cf.get_value("content", "adult_asked", false))
 		dark = bool(cf.get_value("content", "dark", false))
 		event_density = String(cf.get_value("events", "density", "normal"))
-		text_scale = float(cf.get_value("display", "text_scale", 1.2))
+		# a new key: the old "text_scale" value (100 / 120 / 140%) is dropped, everybody starts at Normal
+		text_scale = float(TEXT_SIZES.get(String(cf.get_value("display", "text_size", "normal")), TEXT_SIZES.normal))
+
+## The name of the step nearest to the current scale ("small" / "normal" / "large").
+static func text_size_name() -> String:
+	var best := "normal"
+	for k in TEXT_SIZES:
+		if absf(float(TEXT_SIZES[k]) - text_scale) < absf(float(TEXT_SIZES[best]) - text_scale):
+			best = k
+	return best
 
 static func save() -> void:
 	var cf := ConfigFile.new()
@@ -31,5 +42,7 @@ static func save() -> void:
 	cf.set_value("content", "adult_asked", adult_asked)
 	cf.set_value("content", "dark", dark)
 	cf.set_value("events", "density", event_density)
-	cf.set_value("display", "text_scale", text_scale)
+	if cf.has_section_key("display", "text_scale"):
+		cf.erase_section_key("display", "text_scale")
+	cf.set_value("display", "text_size", text_size_name())
 	cf.save("user://settings.cfg")

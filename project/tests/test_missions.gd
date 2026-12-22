@@ -45,11 +45,9 @@ func _initialize() -> void:
 	check(not MissionHall.hall_here(x), "another sect's hall does not serve you")
 	x.c.location = "xuanji_sect"
 
-	# ---- servant chores and promotion
-	check(MissionHall.is_servant(q) and MissionHall.board(q).is_empty(), "a servant disciple gets chores, not the mission board")
-	var day0 := q.c.day
-	var r := MissionHall.do_chore(q, "herbs")
-	check(q.c.contribution == 8 and is_equal_approx(q.c.day - day0, 10.0) and r.contains("+8 contribution"), "tending the herb garden: 10 days, +8 contribution")
+	# ---- servant tasks (M1b.3 D: trips replace the chores) and promotion
+	check(MissionHall.is_servant(q) and MissionHall.board(q).size() == 4 and MissionHall.board(q).all(func(m): return String(m.kind) == "trip"), "a servant disciple reads trip notices only")
+	q.c.contribution = 8
 	check(not MissionHall.can_take_exam(q) and MissionHall.exam_needs(q).contains("8 / 100 contribution") and MissionHall.exam_needs(q).contains("Qi Condensation, 5th Layer"), "the examination needs 100 contribution and Qi Condensation 5")
 	q.c.contribution = 100
 	check(not MissionHall.can_take_exam(q), "100 contribution alone is not enough below Qi Condensation 5")
@@ -80,11 +78,11 @@ func _initialize() -> void:
 	var kinds := {}
 	for m in bd:
 		kinds[String(m.kind)] = true
-	check(bd.size() == 3 and bd.all(func(m): return int(m.cp) > 0 and int(m.stones) > 0 and int(m.days) > 0), "the board offers 3 missions, each paying contribution and some stones")
+	check(bd.size() == 4 and bd.all(func(m): return int(m.cp) > 0 and int(m.stones) > 0 and int(m.days) > 0), "the board offers 4 notices, each paying contribution and some stones")
 	var ids_before := bd.map(func(m): return int(m.id))
 	x.pass_time(31.0)
 	var bd2 := MissionHall.board(x)
-	check(bd2.size() == 3 and not bd2.any(func(m): return ids_before.has(int(m.id))), "the board refreshes after a month")
+	check(bd2.size() == 4 and not bd2.any(func(m): return ids_before.has(int(m.id))), "the board refreshes after a month")
 	var g_bad := 0
 	var gx := mk("xuanji", 21)
 	for k in 12:
@@ -95,6 +93,7 @@ func _initialize() -> void:
 			if String(m.kind) == "hunt" and String(m.ground) == "cliffs":
 				g_bad += 1
 	check(g_bad == 0, "at Qi Condensation 1 the board never asks for Thunder Cliffs hawks or their feathers")
+	bd2 = MissionHall.board(x).duplicate()
 	check(MissionHall.accept(x, int(bd2[0].id)) and MissionHall.accept(x, int(bd2[1].id)) and not MissionHall.accept(x, int(bd2[0].id)) and not MissionHall.can_accept(x), "you may hold two missions at once")
 	MissionHall.data(x).active.clear()
 
@@ -115,18 +114,19 @@ func _initialize() -> void:
 	fight(x, "hunt:ravine", true, {"boar": 5})
 	check(x.c.contribution == cp0, "kills on another ground do not count")
 	var l2 := fight(x, "hunt:beast_garden", true, {"boar": 1})
-	check(x.c.contribution == cp0 + 18 and x.c.spirit_stones >= st0 + 15 and l2.any(func(s): return String(s).begins_with("Mission complete")) and MissionHall.data(x).active.is_empty(), "the third boar finishes the hunt: +18 contribution and stones")
+	check(x.c.contribution == cp0 and l2.any(func(s): return String(s).contains("Return to the hall")) and MissionHall.ready_to_hand_in(x, MissionHall.data(x).active[0]), "the third boar finishes the hunt: hand it in at the hall")
+	check(MissionHall.hand_in(x, int(MissionHall.data(x).active[0].id)).begins_with("Task complete") and x.c.contribution == cp0 + 18 and x.c.spirit_stones >= st0 + 15 and MissionHall.data(x).active.is_empty(), "handed in: +18 contribution and stones")
 	add.call(x, {"kind": "gather", "mat": "Spirit Ape Hide", "need": 3, "cp": 15, "stones": 9, "days": 45, "title": "Bring 3 × Spirit Ape Hide"})
 	x.c.materials["Spirit Ape Hide"] = 2
 	var gm: Dictionary = MissionHall.data(x).active[0]
 	check(not MissionHall.ready_to_hand_in(x, gm) and MissionHall.hand_in(x, int(gm.id)) == "", "gathering cannot be handed in short")
 	x.c.materials["Spirit Ape Hide"] = 4
 	var cp1 := x.c.contribution
-	check(MissionHall.hand_in(x, int(gm.id)).begins_with("Mission complete") and int(x.c.materials["Spirit Ape Hide"]) == 1 and x.c.contribution == cp1 + 15, "handing in uses up the hides and pays")
+	check(MissionHall.hand_in(x, int(gm.id)).begins_with("Task complete") and int(x.c.materials["Spirit Ape Hide"]) == 1 and x.c.contribution == cp1 + 15, "handing in uses up the hides and pays")
 	add.call(x, {"kind": "deliver", "dest": "cloudmist_town", "need": 1, "cp": 11, "stones": 11, "days": 16, "title": "Deliver a sealed letter to Cloudmist Town"})
 	x.travel_leg("cloudmist_town")
 	var arr := MissionHall.on_arrive(x)
-	check((arr.lines as Array).size() == 1 and String(arr.event) == "" and MissionHall.data(x).active.is_empty(), "a delivery finishes when you arrive")
+	check((arr.lines as Array).size() == 1 and String(arr.event) == "" and MissionHall.data(x).active.is_empty(), "a letter taken before part D is still paid on arrival")
 	add.call(x, {"kind": "escort", "dest": "cloudmist_town", "need": 1, "cp": 23, "stones": 21, "days": 16, "title": "Escort a sect caravan to Cloudmist Town"})
 	check(String(MissionHall.on_arrive(x).event) == "mission_escort", "an escort ends in the caravan's last-stretch fight")
 	var cp2 := x.c.contribution
@@ -134,7 +134,10 @@ func _initialize() -> void:
 	_press(p, "Stand in front of the carts")
 	var esc_txt := p.prose.get_parsed_text()
 	_press(p, "Continue")
-	check(x.c.contribution == cp2 + 23 and esc_txt.contains("Mission complete") and MissionHall.data(x).active.is_empty(), "winning the escort fight pays the mission")
+	check(x.c.contribution == cp2 and esc_txt.contains("Return to the hall") and MissionHall.data(x).active[0].ready, "winning the escort fight readies the task")
+	x.c.location = "xuanji_sect"
+	check(MissionHall.hand_in(x, int(MissionHall.data(x).active[0].id)) != "" and x.c.contribution == cp2 + 23, "and the hall pays it")
+	x.c.location = "cloudmist_town"
 	add.call(x, {"kind": "escort", "dest": "cloudmist_town", "need": 1, "cp": 23, "stones": 21, "days": 16, "title": "Escort a sect caravan to Cloudmist Town"})
 	var cp3 := x.c.contribution
 	p.auto_win = 0.0
@@ -171,9 +174,7 @@ func _initialize() -> void:
 	add.call(x, {"kind": "deliver", "dest": "wanbao_city", "need": 1, "cp": 30, "stones": 30, "days": 40, "title": "Deliver a sealed letter to Wanbao City"})
 	var back := Life.from_dict(x.to_dict(), "test_missions")
 	check(back.c.contribution == 77 and (MissionHall.data(back).active as Array).size() == 1, "contribution and missions survive a save")
-	# ---- M1b.2c 2.10d: the other chores, every Exchange good, giving up a caravan, a Wanderer's promotion
-	var h := mk("qingxu", 61)
-	check(MissionHall.do_chore(h, "water") != "" and MissionHall.do_chore(h, "sutras") != "" and h.c.contribution == 11 and int(h.c.stats.get("chores", 0)) == 2, "carrying water and copying sutras pay 5 and 6 contribution")
+	# ---- M1b.2c 2.10d: every Exchange good, giving up a caravan, a Wanderer's promotion
 	var v := mk("xuesha", 62)
 	v.c.contribution = 500
 	var bought := []
@@ -193,7 +194,7 @@ func _initialize() -> void:
 	for loc in ["xuanji_sect", "xuesha_sect"]:
 		var n := mk("wanderer", 64 + wn)
 		n.c.location = loc
-		SectExam.join(n)
+		SectExam._enter(n, loc, "servant")
 		n.c.contribution = 100
 		n.c.layer = 5
 		var ready := MissionHall.hall_here(n) and MissionHall.can_take_exam(n)
@@ -203,6 +204,7 @@ func _initialize() -> void:
 		_press(p, "Step onto the training ground")
 		_press(p, "Continue")
 		var lost := n.c.rank == "servant"
+		n.c.day += MissionHall.PROMOTE_WAIT   # M1b.3 D: the next try is 30 days off
 		p.auto_win = 1.0
 		p.play(n, "outer_exam", func(): pass)
 		_press(p, "Step onto the training ground")

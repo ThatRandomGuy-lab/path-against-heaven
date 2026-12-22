@@ -17,6 +17,7 @@ var prose: RichTextLabel
 var choices_box: VBoxContainer
 var auto := false        # tests and bots: fights resolve at once (won by chance), no scene change
 var auto_win := 0.7
+var auto_hp := 0.5     # health left after an automatic victory (above 0.6 is a strong showing)
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -32,9 +33,9 @@ func _ready() -> void:
 	add_child(dim)
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", Ui.parchment())
-	panel.position = Vector2(140, 70)
-	panel.custom_minimum_size = Vector2(1640, 940)
-	panel.size = Vector2(1640, 940)
+	panel.position = Vector2(24, 36)
+	panel.custom_minimum_size = Vector2(1872, 1008)
+	panel.size = Vector2(1872, 1008)
 	add_child(panel)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 26)
@@ -48,26 +49,25 @@ func _ready() -> void:
 	frame.add_theme_stylebox_override("panel", fsb)
 	hb.add_child(frame)
 	img = TextureRect.new()
-	img.custom_minimum_size = Vector2(600, 870)
+	img.custom_minimum_size = Vector2(540, 930)
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	img.clip_contents = true
 	frame.add_child(img)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
-	vb.custom_minimum_size = Vector2(930, 890)
+	vb.custom_minimum_size = Vector2(1240, 940)
 	hb.add_child(vb)
 	title_l = Ui.label("", 34)
 	vb.add_child(title_l)
 	prose = RichTextLabel.new()
 	prose.bbcode_enabled = true
-	prose.custom_minimum_size = Vector2(930, 560)
+	prose.custom_minimum_size = Vector2(1240, 300)
 	prose.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	prose.add_theme_font_size_override("normal_font_size", Ui.fs(26))
-	prose.add_theme_font_size_override("italics_font_size", 25)
+	prose.add_theme_font_size_override("italics_font_size", Ui.fs(26))
 	prose.add_theme_font_override("italics_font", UiTheme.body_font())
 	prose.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
-	prose.scroll_following = true
 	vb.add_child(prose)
 	choices_box = VBoxContainer.new()
 	choices_box.add_theme_constant_override("separation", 10)
@@ -79,6 +79,8 @@ func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.ts
 	event_id = id
 	done_cb = done
 	return_scene = ret
+	if id.begins_with("task_"):
+		MissionHall.begin_trip(life, id)
 	_load_story()
 	story.choose_path_string(id)
 	_open()
@@ -96,6 +98,7 @@ func resume(l: Life, result: Dictionary, done: Callable) -> void:
 	_load_story()
 	story.state.load_json(String(pe.get("state", "")))
 	story.variables_state.set_variable("won", String(result.get("result", "")) == "victory")
+	story.variables_state.set_variable("hp", float(result.get("hp_frac", 0.0)))
 	_open()
 	prose.append_text("[color=#5a3a20][i]%s[/i][/color]\n\n" % "\n".join(lines))
 	if not life.c.alive:
@@ -115,29 +118,35 @@ func _load_story() -> void:
 func _parse_story() -> void:
 	story = InkStory.new(FileAccess.get_file_as_string("res://ink/events.ink.json"))
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
-			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent"]:
+			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent",
+			"show_root", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join",
+			"task_done", "rank_up", "late_enter"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
+	story.bind_external_function("hide_chance", self, "_x_hide_chance", true)
 	story.bind_external_function("adult_ok", self, "_x_adult_ok", true)
 	story.bind_external_function("attr", self, "_x_attr", true)
 	story.bind_external_function("talent", self, "_x_talent", true)
 	story.bind_external_function("realm_stage", self, "_x_realm_stage", true)
 	story.bind_external_function("realm_first", self, "_x_realm_first", true)
 	story.bind_external_function("captives", self, "_x_captives", true)
-	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "exam_join", "intimidate", "cp", "give_captive"]:
+	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 
 func _set_story_vars() -> void:
 	var c := life.c
 	var vs = story.variables_state
 	GameSettings.load_once()
+	var trip: Dictionary = MissionHall.current_trip(life, event_id) if event_id.begins_with("task_") else {}
+	var sect := String(trip.get("sect", c.sect))   # an outsider's task still speaks of the sect that set it
 	for kv in [["realm", c.realm], ["layer", c.layer], ["ladder", int(life.ladder())], ["start", c.start],
 			["location", c.location], ["region", String(life.here().get("region", ""))], ["stones", c.spirit_stones],
 			["age", int(c.age_years())], ["injured", c.injury_days > 0.0], ["tide", World.tide_active(life)],
 			["toggle18", GameSettings.adult], ["name", c.name], ["surname", c.address_surname()], ["given", c.address_given()], ["male", c.gender == "male"],
-			["sect", c.sect], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
+			["sect", sect], ["twist", int(trip.get("twist", 1))], ["rank", c.rank], ["won", false], ["open_air", life.open_air()],
 			["spring", life.spring_flowing()], ["raid", World.raid_active(life)], ["dark", GameSettings.dark],
-			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)]]:
+			["xuesha", c.sect == "Xuesha Sect"], ["root_tier", Talents.tier(c.root)],
+			["shown", SectExam.shown_tier(life)], ["hid", ""], ["hp", 1.0], ["veil", SectExam.has_talisman(life)]]:
 		vs.set_variable(kv[0], kv[1])
 
 func _open() -> void:
@@ -205,19 +214,22 @@ func _show_choices() -> void:
 func _choice_button(t: String, cb: Callable) -> Button:
 	var b := Ui.button(t, cb)
 	b.toggle_mode = false
-	b.custom_minimum_size = Vector2(930, 56)
-	b.add_theme_font_size_override("font_size", Ui.fs(21))
+	b.custom_minimum_size = Vector2(1240, 58)
+	b.add_theme_font_size_override("font_size", Ui.fs(20))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	choices_box.add_child(b)
 	return b
 
 func _choose(idx: int, t: String) -> void:
+	# M1b.3: with bigger text a long reply may not fit: show it from its start, not its end
+	var at := maxi(0, prose.get_paragraph_count() - 1)
 	prose.append_text("[i][color=#6b2a18]» %s[/color][/i]\n\n" % t)
 	for ch in choices_box.get_children():
 		ch.queue_free()
 	story.choose_choice_index(idx)
 	_continue()
+	prose.scroll_to_paragraph.call_deferred(at)
 
 func _end_button() -> void:
 	for ch in choices_box.get_children():
@@ -231,18 +243,23 @@ func _finish() -> void:
 		done_cb.call()
 
 func _start_fight(enc: String) -> void:
+	if event_id in ["outer_exam", "inner_exam"]:
+		MissionHall.tried(life, event_id)   # M1b.3 D: the next try is 30 days off
 	var kneel := life.emperor_surrender(enc)   # Ancient Emperor Physique: lesser ambushers may kneel
 	if not kneel.is_empty():
 		prose.append_text("[i]%s[/i]\n\n" % "\n".join(kneel))
 		story.variables_state.set_variable("won", true)
+		story.variables_state.set_variable("hp", 1.0)
 		_continue()
 		return
 	if auto:
 		var won := life.rng.randf() < auto_win
+		var hp_left := auto_hp if won else 0.0
 		var lines := life.apply_fight({"fight": "event:" + enc, "result": "victory" if won else "defeat", "kills": {},
-			"spirit_stones": 0, "cores": 0, "hp_frac": 0.5 if won else 0.0})
+			"spirit_stones": 0, "cores": 0, "hp_frac": hp_left})
 		prose.append_text("[i]%s[/i]\n\n" % "\n".join(lines))
 		story.variables_state.set_variable("won", won)
+		story.variables_state.set_variable("hp", hp_left)
 		_continue()
 		return
 	life.world["pending_event"] = {"id": event_id, "state": story.state.to_json(), "return": return_scene}
@@ -391,6 +408,16 @@ func _x_promote():
 func _x_escort_result(won):
 	return MissionHall.escort_result(life, bool(won))
 
+## M1b.3 part D: a task's scene ends, a promotion, an outsider's robe.
+func _x_task_done(grade):
+	return MissionHall.task_done(life, event_id, int(grade))
+
+func _x_rank_up():
+	return MissionHall.rank_up(life)
+
+func _x_late_enter():
+	return MissionHall.late_enter(life)
+
 ## M1b.2c 2.4: a Bounty Hall target's fight ended.
 func _x_bounty_result(won):
 	return BountyHall.result(life, bool(won))
@@ -439,9 +466,28 @@ func _x_give_captive():
 	Demonic.karma(life, -6.0)
 	return true
 
-## M1b.2c 2.6: you passed a sect's entrance examination here.
-func _x_exam_join():
-	return SectExam.join(life)
+## M1b.3: the examination, the recruiter's letter, the hidden root and the guest seat (SectExam).
+func _x_hide_chance(tier):   # read only: Ink may call it while looking ahead
+	return SectExam.hide_chance(life, int(tier))
+
+func _x_show_root(tier):
+	return SectExam.show_root(life, int(tier))
+
+func _x_exam_silence():
+	SectExam.exam_silence(life)
+	return true
+
+func _x_exam_result(score):
+	return SectExam.exam_result(life, int(score))
+
+func _x_recommend(loc):
+	return SectExam.recommend(life, String(loc))
+
+func _x_root_unveil(how):
+	return SectExam.root_unveil(life, String(how))
+
+func _x_guest_join():
+	return SectExam.guest_join(life)
 
 ## Buy a caged captive at Puppet Village (dark path only).
 func _x_buy_captive():

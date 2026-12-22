@@ -86,19 +86,23 @@ static func _raid(l: Life) -> void:
 				t["stage"] = "active"
 				t["end"] = d + RAID_DAYS
 				t["count"] = int(t.get("count", 0)) + 1
-				l.news.append("The Xuesha raids have begun! Raiders ambush the Qinghe roads, Willow Ferry and Qinghe Outskirts need defenders, and Puppet Village is selling captives.")
+				l.news.append("The Xuesha raids have begun! Raiders ambush the Qinghe roads, %s need%s defenders, and Puppet Village is selling captives." % [" and ".join(raid_villages(l).map(func(x): return String(WorldMap.loc(x).name))), "s" if raid_villages(l).size() == 1 else ""])
 				l.c.add_log("The Xuesha Sect began raiding the Qinghe Kingdom.")
 		"active":
 			if d >= float(t.end):
 				t["stage"] = ""
 				t["next"] = d + l.rng.randf_range(3.0, 5.0) * 360.0
 				var burned := []
-				for v in RAID_VILLAGES:
+				for v in raid_villages(l):
 					if not village_defended(l, v):
 						burned.append(v)
 						_burn(l, v)
 				l.add_rumour("The Xuesha raiders have gone back to the marsh. %s" % ("Every village held." if burned.is_empty() else "%s burned." % " and ".join(burned.map(func(x): return String(WorldMap.loc(x).name)))))
 				l.c.add_log("The Xuesha raids ended%s." % ("" if burned.is_empty() else " (%s burned)" % ", ".join(burned.map(func(x): return String(WorldMap.loc(x).name)))))
+
+## The villages a raid can strike: only places on this cultivator's map (M1b.3).
+static func raid_villages(l: Life) -> Array:
+	return RAID_VILLAGES.filter(func(v): return WorldMap.shown(l.c, v))
 
 static func raid_active(l: Life) -> bool:
 	return String(raid(l).get("stage", "")) == "active"

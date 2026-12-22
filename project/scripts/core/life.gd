@@ -65,6 +65,8 @@ static func from_dict(d: Dictionary, p_slot: String) -> Life:
 		l.c.location = WorldMap.start_location(l.c.start)
 	if l.c.chronicle.is_empty() and not l.c.log.is_empty():
 		l.c.rebuild_chronicle()   # saves from before M1b.1
+	if l.c.sect != "" and not l.c.flags.has("allowance_from"):
+		Allowance.start(l)   # saves from before part D: the allowance counts from the day they are loaded
 	if l.c.caves.is_empty():
 		l.c.caves = {WorldMap.start_location(l.c.start): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	return l
@@ -125,7 +127,7 @@ func cave_here() -> Dictionary:
 	if cv.is_empty():
 		return {}
 	if String(cv.get("kind", "own")) == "rent" and c.day > float(cv.get("until", 0.0)):
-		return {}
+		return {"qi": float(cv.own_qi), "kind": "own", "until": -1.0} if cv.has("own_qi") else {}
 	if c.day < float(cv.get("ruined_until", -1.0)):   # M1b.2c 2.5: burned in a Xuesha raid, being rebuilt
 		return {}
 	return cv
@@ -148,6 +150,12 @@ func spring_flowing() -> bool:
 func open_air() -> bool:
 	return cave_here().is_empty()
 
+## What your own dwelling at a place is called: a hut, the room you started in, or a cave.
+func dwelling(loc: String) -> String:
+	if loc == "qinghe_outskirts":
+		return "hut"
+	return "room" if Cultivation.HOMES.has(c.start) and loc == WorldMap.start_location(c.start) else "cave"
+
 func rent_room(months: int) -> bool:
 	var cost := WorldMap.ROOM_RENT * months
 	if c.location != "wanbao_city" or c.spirit_stones < cost:
@@ -155,7 +163,12 @@ func rent_room(months: int) -> bool:
 	c.spirit_stones -= cost
 	var cv: Dictionary = c.caves.get("wanbao_city", {})
 	var start := maxf(c.day, float(cv.get("until", c.day))) if String(cv.get("kind", "")) == "rent" else c.day
-	c.caves["wanbao_city"] = {"qi": WorldMap.ROOM_QI, "kind": "rent", "until": start + 30.0 * months}
+	var room := {"qi": WorldMap.ROOM_QI, "kind": "rent", "until": start + 30.0 * months}
+	# M1b.3: a Wanbao home keeps its own small room for when the rent runs out
+	var own_qi := float(cv.get("qi", 0.0)) if String(cv.get("kind", "")) == "own" else float(cv.get("own_qi", 0.0))
+	if own_qi > 0.0:
+		room["own_qi"] = own_qi
+	c.caves["wanbao_city"] = room
 	c.add_log("Rented a Quiet Room in Wanbao City for %d month%s." % [months, "" if months == 1 else "s"])
 	return true
 
@@ -520,6 +533,9 @@ func train(kind: String, months: int) -> Dictionary:
 			c.injury_days = maxf(c.injury_days, 15.0)
 		if not pass_time(MONTH, true, Cultivation.ROAD_RATE):
 			break
+		if SectExam.recruit_due(self) != "":   # M1b.3: someone is at the door
+			months = i + 1
+			break
 	var parts := []
 	for k in gains:
 		parts.append("%s +%.1f" % [Attributes.NAME[k], float(gains[k])])
@@ -593,8 +609,7 @@ func take_passive() -> float:
 	last_passive = 0.0
 	return g
 
-## M1b.2c: your sect has a store for you when you belong to one and are not a servant (the Qingxu start is a
-## servant; promotion comes in 2.3). The Wanderer (sect "") has none.
+## M1b.2c: your sect has a store for you when you belong to one and are not a servant disciple.
 func has_sect_store() -> bool:
 	return c.sect != "" and c.rank != "servant"
 
@@ -638,6 +653,10 @@ func seclude_step(days: float) -> Dictionary:
 	var was_full := c.bar_full()   # only the moment the bar fills stops a seclusion
 	while left > 0.0001:
 		var step := minf(left, MONTH)
+		# M1b.3: a stay at home breaks off on the day the recruiting elder arrives
+		var knock := SectExam.recruit_day(self)
+		if knock > c.day:
+			step = minf(step, knock - c.day)
 		# gain for this slice (injury may end inside it; close enough at month resolution)
 		var g := Cultivation.gain_per_day(c, density, place_mult()) * step * (1.25 if c.tmod("qi_vortex") > 0.0 else 1.0)   # Immortal Physique: qi vortex
 		var cap := c.needed() * 1.5
@@ -651,6 +670,9 @@ func seclude_step(days: float) -> Dictionary:
 		left -= step
 		if not _check_old_age():
 			out.stop = "death"
+			return out
+		if knock >= 0.0 and c.day - step < knock - 0.001 and SectExam.recruit_due(self) != "":
+			out.stop = "recruit"
 			return out
 		if step >= MONTH - 0.001 or left <= 0.0001:
 			var ev := _seclusion_event(step / MONTH)
@@ -694,7 +716,9 @@ func _seclusion_event(months: float) -> Dictionary:
 					c.add_log("A spirit beast attacked the cave; seclusion broken.")
 					return {"id": "beast", "text": "A spirit beast prowls at your cave mouth. Your seclusion is broken.", "stop": true}
 				"visitor":
-					c.add_log("A sect messenger called you out of seclusion.")
+					c.add_log("A sect messenger called you out of seclusion." if c.sect != "" else "A visitor called you out of seclusion.")
+					if c.sect == "":
+						return {"id": "visitor", "text": "A stranger knocks and will not go away. Your seclusion ends.", "stop": true}
 					return {"id": "visitor", "text": "A sect messenger knocks: you are summoned. Your seclusion ends.", "stop": true}
 	return {"id": "", "text": "", "stop": false}
 
@@ -753,6 +777,21 @@ func sell_material(name: String, n := -1, store := "market") -> int:
 		c.materials.erase(name)
 	c.spirit_stones += got
 	return got
+
+## M1b.3: common hide and bone are cheap and sold in every market (-1 elsewhere).
+func material_price(name: String, store: String) -> int:
+	if not WorldMap.MARKETS.has(store) or not CombatWorld.COMMON_MATS.has(name):
+		return -1
+	return maxi(1, int(round(Cultivation.COMMON_MAT_PRICE * float(WorldMap.MARKETS[store].get("buy", 1.0)) * charm_mult(false))))
+
+func buy_material(name: String, store: String) -> bool:
+	var cost := material_price(name, store)
+	if cost <= 0 or c.spirit_stones < cost:
+		return false
+	c.spirit_stones -= cost
+	c.materials[name] = int(c.materials.get(name, 0)) + 1
+	autosave()
+	return true
 
 func buy(id: String, store := "market") -> bool:
 	if store == "sect" and not has_sect_store():
@@ -839,6 +878,8 @@ func use_item(id: String) -> String:
 			Demonic.karma(self, -5.0)
 			c.add_log("Learned the %s." % Demonic.ARTS[art].name, true)
 			return "You commit the %s to memory and burn the pages. It unlocks: %s." % [Demonic.ARTS[art].name, Demonic.ARTS[art].unlocks]
+		"veil_talisman":
+			return "Kept for a Testing Stone: hiding your root there uses it up."
 		"soul_lamp", "marrow_pill":
 			return "Kept for its purpose (%s)." % ("the Soul-Transfer Lamp Art" if id == "soul_lamp" else "grafts: +15% success")
 	if Cultivation.ATTR_PILLS.has(id):
@@ -931,13 +972,18 @@ func danger_factor(ground: String) -> float:
 	var mid := (float(band[0]) + float(band[1])) * 0.5
 	return clampf(1.0 + (mid - ladder()) * 0.08, 0.3, 1.4)
 
+## Where you live: your room at your sect, else the place this life began.
+func home_place() -> String:
+	var hall := String(MissionHall.sect_info(self).get("hall", ""))
+	return hall if c.caves.has(hall) else WorldMap.start_location(c.start)
+
 ## The ground that suits you now: your realm inside its band, near its middle, and near your home cave
 ## (M1b: travel days count; a beast that disturbs your seclusion comes from here).
 func home_ground() -> String:
 	var best := "baishou"
 	var best_d := 1e9
 	var you := ladder()
-	var home := WorldMap.start_location(c.start)
+	var home := home_place()
 	for g in CombatWorld.GROUNDS:
 		var band: Array = CombatWorld.GROUNDS[g].band
 		if you < float(band[0]) or not ground_open(g):
@@ -1119,6 +1165,14 @@ func heart_demon_mult() -> float:
 	m *= 1.0 + 0.003 * maxf(0.0, -c.karma)   # M1b.2b: your victims' faces in the heart demon
 	return m
 
+## M1b.3: a friendly fight ("spar"): an examination, a test, a challenge. No spoils, no body, no one is killed.
+static func is_spar(fight_id: String) -> bool:
+	if fight_id == "spar":
+		return true
+	if not fight_id.begins_with("event:"):
+		return false
+	return bool((CombatWorld.ENCOUNTERS.get(fight_id.trim_prefix("event:"), {}) as Dictionary).get("spar", false))
+
 ## Apply a fight's outcome. Returns lines for the result panel.
 func apply_fight(r: Dictionary) -> Array:
 	var lines := []
@@ -1127,7 +1181,8 @@ func apply_fight(r: Dictionary) -> Array:
 		return apply_tribulation(r)
 	var result: String = r.get("result", "retreat")
 	var won := result == "victory"
-	if won and not (r.get("defeated", []) as Array).is_empty():
+	var spar := is_spar(id)
+	if won and not spar and not (r.get("defeated", []) as Array).is_empty():
 		world["spoils"] = r.defeated   # M1b.2b: the Spoils panel opens next
 	if r.get("nirvana_used", false):
 		c.flags["nirvana_used"] = true
@@ -1155,6 +1210,10 @@ func apply_fight(r: Dictionary) -> Array:
 	if war and sp[0] == "king":
 		base *= 1.5
 	c.base = minf(c.base + base, c.needed() * 1.5)
+	if spar:   # nothing is taken in a friendly fight
+		r = r.duplicate()
+		for k2 in ["spirit_stones", "cores", "gear", "materials"]:
+			r.erase(k2)
 	var cores := int(r.get("cores", 0))
 	if World.tide_active(self) and sp[1] in ["baishou", "hills"] and sp[0] in ["hunt", "king"]:
 		cores *= 2   # the beast tide: double cores on the Qinghe border
@@ -1242,6 +1301,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 		if String(c.physique.get("id", "")) == "thunder_body":
 			c.base = c.needed() * 0.5
 			lines.append("Your Thunder Body drinks the tribulation's lightning: half of your next bar is already full.")
+		SectExam.on_major_breakthrough(self)   # M1b.3: a hidden root may show itself
 		c.add_log("Survived the Heavenly Tribulation: Foundation Establishment, a %s Foundation! Lifespan now %d." % [gname, roundi(c.lifespan())], true)
 		lines.append("You survive the Heavenly Tribulation and reach Foundation Establishment!")
 		lines.append("You have built a %s Foundation (quality %s: %s; fate %s)." % [gname, Cultivation.num(roundi(score)), fc.text, Cultivation.signed(roundi(fate))])
