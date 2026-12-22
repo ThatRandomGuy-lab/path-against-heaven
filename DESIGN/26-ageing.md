@@ -1,6 +1,6 @@
 # 26 · Looks change with age (L2, part 2)
 
-State: **decided with you 2026-12-22.** Follows character creation (`DESIGN/25`).
+State: **decided with you 2026-12-22, built the same day.** Follows character creation (`DESIGN/25`). A whole life on one page: `DESIGN/shots/kit/ageing_male_l2.jpg`, `ageing_female_l2.jpg`.
 
 ## Your decisions
 | Topic | Decision |
@@ -40,7 +40,8 @@ You and everybody made from the people kit (the ten villagers, later all others)
 | Test: one man, one woman | 5 | 20 |
 | Mature, middle-aged, old for the other faces | 19 | 76 |
 | Youth version for the 4 faces without one | 4 | 16 |
-| Repaints | up to 7 | 28 |
+| Repaints: three middle-aged women (now painted from their mature look, so they can only get older) and one old woman's mouth | 4 | 16 |
+| **Total** | 32 | **128 of 140** |
 
 Each older picture is painted over the young adult one, so it stays the same person and the lines meet when it fades. Tools: `tools/portrait_parts/age_guides.py`, `age_cut.py`. File names: `face_<id>_mature`, `_middle`, `_old`, `_youth`, each with `_iris`.
 
@@ -50,3 +51,16 @@ Each older picture is painted over the young adult one, so it stays the same per
 3. A breakthrough makes an older face younger, never below young adult.
 4. Creation offers all faces, each with its own youth version.
 5. Creation, page, town, events and fights show the same age.
+
+## As built
+| What | Where |
+|---|---|
+| Which look at which age, the fade, grey hair, growing up | `PersonLook.stage()`, `faces()`, `hair_colour()`, `figure()` |
+| Clothes and hairstyle of the fighter | `Looks.fighter()`, `Looks.dressed()`: village clothes until you join a sect, then its robe |
+| Whole lives, step by step | `tests/test_age.gd` (8 faces, 5 lifespans, 2,000 steps each) |
+| The sheets | `tests/render_age.gd` (`WHO=male` or `female`) |
+
+- The biggest step anywhere after 18 is 4% of a fade, too small to see.
+- At 18 a woman's fighter changes from the youth figure to the adult one. The man's figure is the same one all his life and only grows.
+- The painted eyebrows of old men and women are grey; between middle-aged and old they fade along.
+- The shared old face from `DESIGN/22` is no longer used in the game.

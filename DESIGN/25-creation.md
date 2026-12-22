@@ -26,7 +26,7 @@ The gender choice stays on "Name". A new gender rolls a new look. Only painted p
 
 **Coming of age.** At the first moment at home after you turn 18, a page opens once: your adult portrait, and the sliders waist and hips, for women bust. "Keep as it is" closes it. The hair, face, colours and your four first sliders stay. Clothed, no romance or scene on this page. If you are away or in seclusion it waits.
 
-**Everywhere else.** The hero's portrait (page, town, character screen, events, fights) and fighter use the look, in the robe of sect and rank. Age shows as in `DESIGN/22`.
+**Everywhere else.** The hero's portrait (page, town, character screen, events, fights) and fighter use the look, in the robe of sect and rank. Age shows as in `DESIGN/26`.
 
 **Events.** Ink gets `look_set(part, value)` and a condition to read it, for example hair colour to "ffffff" after a tribulation. It refuses unknown or unpainted parts, and body sliders that are not open at that age. No new event texts in this step.
 
@@ -69,7 +69,6 @@ The gender choice stays on "Name". A new gender rolls a new look. Only painted p
 - Damaged or edited looks in a save are cleaned when loaded. If nothing usable is left, the life gets a random look, always the same one.
 - Old lives stay listed on the title screen and in the save slots. If you start a new life in such a slot, the old file is renamed `life1_old1.json`, not deleted.
 
-**For event writers.** `look_set("hair_colour", "ffffff")` returns false when refused; `look("hair_colour")` reads. Parts: hair, face, beard, mark, jewel (an id), hair_colour, eye_colour, cloth_colour, skin (0 to 1), and the body sliders (-1 to 1). In `# cond:` tags `look(...)` works in the game, but the word is still missing in `COND_NAMES` of `tools/inkc/ink_build.js`.
+**For event writers.** `look_set("hair_colour", "ffffff")` returns false when refused; `look("hair_colour")` reads. Parts: hair, face, beard, mark, jewel (an id), hair_colour, eye_colour, cloth_colour, skin (0 to 1), and the body sliders (-1 to 1). `look(...)` also works in `# cond:` tags.
 
-**Open**
-- On this branch the fighter always has a ponytail and the same clothes, whatever hairstyle you chose. The figure art for that is on `main`; after the merge it needs the hairstyle and robe from `PersonLook.figure()`.
+**After the merge.** The fighter has the chosen hairstyle, and village clothes until you join a sect. All eight faces can be chosen at creation. How the look ages: `DESIGN/26`.

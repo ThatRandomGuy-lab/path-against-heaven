@@ -62,7 +62,8 @@ void fragment() {
 	}
 	if (hair_on) {
 		float k = smoothstep(0.535, 0.56, h.x) * (1.0 - smoothstep(0.72, 0.75, h.x)) * smoothstep(0.12, 0.24, h.y);
-		t.rgb = mix(t.rgb, clamp(hair * (0.35 + 1.5 * h.z), 0.0, 1.0), k);
+		float light = smoothstep(0.4, 0.75, max(hair.r, max(hair.g, hair.b)));   // light hair keeps its strands, as in the portraits
+		t.rgb = mix(t.rgb, clamp(hair * mix(0.35 + 1.5 * h.z, 0.3 + 0.95 * h.z, light), 0.0, 1.0), k);
 	}
 	COLOR = vec4(t.rgb, t.a) * vc;
 }

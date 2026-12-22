@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** new plan approved; **L1 test region: Willow Ferry can be played** (`DESIGN/24`), 9 of 10 tasks done, the fight figures of 1.2 moved to L2 (`DESIGN/21`). The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people. **Playtest build 2** is out; your notes go into L1.
+**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation and ageing are in the game** (`DESIGN/25`, `DESIGN/26`), first sounds still to do. The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -45,13 +45,28 @@
 - 2026-12-22: **Willow Ferry polished** (no Buzz): boards with brush writing over the doors (杂货 shop, 酒馆 tavern, 医馆 clinic), a wine banner, a new village gate with its name 柳渡, a roof colour per building, and the shop window is clear. Tool: `tools/building_parts/signs_gate.py`. Picture: `DESIGN/shots/kit/willow_ferry_l2.jpg`.
 - 2026-12-22: **Qinghe City's ground is painted** (8 of the 12 Buzz): canal, city wall, drum tower, two paved streets; the skyline is made from our own roofs. It is only the picture (`project/art/towns/qinghe_city.jpg`). Its shops, people and menus come with the next town step and need your answers first. Preview with a few buildings: `DESIGN/shots/kit/qinghe_city_preview.jpg`.
 
+- 2026-12-22: **Character creation is in the game** (executor, reviewed and merged): a Look page with hair, face, clothes, body and Random; portrait and fighter change at once; the coming-of-age page at 18; events can change the look (`look_set`). Old saves are listed but start fresh.
+- 2026-12-22: **Looks change with age** (you: "instead changing face at 18, I want appearance to change as character ageing"): driven by the share of the lifespan, four adult looks per face with slow fades, grey hair, a breakthrough makes you younger, 15 to 18 you grow bit by bit (`DESIGN/26`). 128 of the 140 Buzz. *Kept as a hard rule:* the face before 18 is always a youth's and is never blended with an adult one, so that one step stays. All eight faces now have a youth version and can be chosen at creation.
+- 2026-12-22: The cutting tool was at fault for small damage on some men's faces (a notch in a brow, pale spots on the ears, dark patches under the brows of one face). Fixed, all faces cut again.
+
+## L2 status (people kit)
+| Task | Status |
+|---|---|
+| 2.1 Character creation: parts, sliders, Random, coming of age (`DESIGN/25`) | ✅ |
+| 2.2 Portrait art: 6 hairstyles and 4 faces per gender, each face at five ages | ✅ |
+| 2.3 Fighters: 6 hairstyles, village clothes, sect robe, grow, go grey and bend | ✅ |
+| 2.4 Ageing for you and the villagers (`DESIGN/26`) | ✅ |
+| 2.5 Willow Ferry polish, Qinghe City's ground | ✅ (the city is not clickable yet; its shops and people need your answers first) |
+| 2.6 First sounds | ⬜ needs a question round |
+| **Playtest build 4** (`DESIGN/L2-playtest.md`) | 🔨 |
+
 ## L1 status (test region)
 | Task | Status |
 |---|---|
 | 1.1 Parts list and person description (`DESIGN/22`) | ✅ 94 parts listed, none painted for the kit yet |
 | 1.3 Body shapes and sliders | ✅ no Buzz spent |
 | 1.4 Make-a-person tool | ✅ portraits: 36 combinations, any hair, skin, eye and cloth colour (`DESIGN/shots/kit/portraits_game.jpg`). Figures keep one hairstyle and one robe until they are painted |
-| 1.2 Painting test 1, people | 🟡 portraits ✅: per gender 3 hairstyles, 3 faces (one old), 2 robes. Fight figures (new hair and village clothes) not painted yet. 92 of 140 Buzz spent; 8 of that were repaints |
+| 1.2 Painting test 1, people | ✅ portraits: per gender 3 hairstyles, 3 faces (one old), 2 robes. 92 of 140 Buzz spent; 8 of that were repaints. Fight figures came with L2 |
 | 1.5 Painting test 2, buildings | ✅ 32 parts from 9 paintings, 36 of 70 Buzz (`DESIGN/23`) |
 | 1.6 Five buildings from parts | ✅ approved (`DESIGN/shots/kit/buildings.jpg`); in the game |
 | 1.7 Willow Ferry as one picture (`DESIGN/24`) | ✅ ground painted for 12 of 12 Buzz; buildings light up with their name |
@@ -62,7 +77,7 @@
 
 **Checks (2026-12-22, build 3):** 34 suites and three balance suites pass; `test_town` plays every menu and 300 years of villagers. 18 screen scans pass (three text sizes, normal and wide window). The bullet test passes alone (7.4–8.0 ms, limit 8.0) but fails when the machine is busy. The Windows file was started on Linux only, and showed a save in Willow Ferry correctly.
 
-**Watch (from the world simulation, not a failure):** a typical life reaches Foundation after about 137–153 minutes, against a printed target of 20–30, with 3,700–5,700 spirit stones unspent. Not compared with build 2. To look at when alchemy and crafting (L5) give money a use.
+**Watch (from the world simulation, not a failure):** a typical life with all its content reaches Foundation after about 132–153 minutes, with 3,300–4,400 spirit stones unspent. Build 2 was the same; the 20–30 minute target is for the core loop only. To look at when alchemy and crafting (L5) give money a use.
 
 ## M1b.3 status (Living Sects, `DESIGN/19`)
 | Part | Status |
@@ -79,7 +94,7 @@
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
-**Art budget:** about 4,176 of 20,000 Buzz spent (batches 10a to 10c: 140).
+**Art budget:** about 4,304 of 20,000 Buzz spent (ageing, batches 12a to 12d: 128).
 
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
 **Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.

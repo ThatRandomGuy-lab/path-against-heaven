@@ -17,9 +17,9 @@ func _initialize() -> void:
 	rng.seed = 5
 	var c := Cultivator.create("Test", "female", "qinghe_city", Talents.roll_root(rng), "fate", "cultivator", "choose", rng)
 	var l := Life.start_new(c, 5, "test_looks")
-	check(c.age_years() < 18.0 and l.hero_stats().look.rig == "f_youth" and String(l.hero_stats().look.portrait).contains("youth"), "a new life (%.1f years) fights and shows as a youth" % c.age_years())
+	check(c.age_years() < 18.0 and l.hero_stats().look.rig == "f_youth_village" and String(l.hero_stats().look.portrait).contains("youth"), "a new life (%.1f years) fights and shows as a youth" % c.age_years())
 	c.birth_day = c.day - 18.01 * Cultivation.DAYS_PER_YEAR
-	check(l.hero_stats().look.rig == "f_adult" and String(l.hero_stats().look.portrait).contains("adult"), "after the 18th birthday: the adult look")
+	check(l.hero_stats().look.rig == "f_adult_village" and String(l.hero_stats().look.portrait).contains("adult"), "after the 18th birthday: the adult look")
 	var seen := {}
 	for sect in ["Qingxu Sect", "Xuanji Sect", "Xuesha Sect"]:
 		for rank in ["servant", "outer", "inner"]:

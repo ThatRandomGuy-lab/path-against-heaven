@@ -26,7 +26,7 @@ One painted body is stretched row by row in the shader, so no body costs Buzz an
 | Sliders before 18 | height, shoulders, weight, muscle, up to 70% |
 | Sliders from 18 | also waist, hips; for women bust |
 | Male youth | the man's body, narrower and shorter until 18 |
-| Age | shows in the last 30% of the **lifespan**: grey hair, thinner, bent back, old face. A 200-year-old elder with 500 years to live still looks young |
+| Age | follows the share of the **lifespan** (`DESIGN/26`): the face ages in slow fades, hair greys from 48%, the body thins and bends in the last 30%. A 200-year-old elder with 500 years to live still looks young |
 
 Checked: 1,200 random bodies keep every joint in its socket; 2,000 random people have only parts that exist, and nobody under 18 has an adult body, face or beard.
 
@@ -54,5 +54,5 @@ Pictures: `DESIGN/shots/kit/portraits_36.jpg` (all combinations), `portraits_gam
 - A part that isn't painted yet is replaced by a painted one, always the same for that person.
 - **Under 18 only a youth face is drawn.** Somebody whose face has no youth version yet borrows another youth face, always the same one, and shows their own from 18. An adult face is never shown for a youth. Without any youth face the kit portrait stays empty and the old painted youth portrait stands in.
 - The code finds youth faces by their file names; nothing to list in `parts.json`. The first ten villagers are all adults.
-- All old people of one gender share one old face for now.
+- Every face has its own youth, mature, middle-aged and old version since L2 (`DESIGN/26`).
 - Tools: `tools/portrait_parts/kit_guides.py` (drawn guides), `kit_cut.py` (cutting), `kit_sheet.py` (check sheet).
