@@ -296,6 +296,9 @@ static func talk(l: Life, p: Dictionary) -> Array:
 		out.append("\"The beasts are on the border. We sleep with our shoes on.\"")
 	elif World.raid_active(l):
 		out.append("\"Red robes on the river road, they say. If the Xuesha come here, will you stand with us?\"")
+	var money := Prices.talk(l, p.role)
+	if money != "":
+		out.append(money)
 	out.append(WORK[p.role][(h / 2) % (WORK[p.role] as Array).size()])
 	p.met = l.c.day
 	return out

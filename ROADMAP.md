@@ -10,7 +10,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | L0 | The plan (`DESIGN/21`) | ✅ approved |
 | L1 | Test region: a village you click through, 10 people and 5 buildings from parts (11 tasks in `DESIGN/21`) | 🔨 playtest build 3 is out, waiting for your yes (fight figures moved to L2) |
 | L2 | People kit, new character creation with sliders, looks that change with age (`DESIGN/25`, `26`), the named people and all event scenes from parts (`27`), first sounds | 🔨 all but the sounds is in the game |
-| L3 | Building kit and the whole Qinghe region; Qinghe City first (`DESIGN/28`) | 🔨 3.1a done: three clickable districts, 30 people, split shops. **3.2 done: every place has its own mix-and-match picture (`DESIGN/29`).** Next (all approved): 3.1b moving prices, 3.1c auction, 3.1d law, 3.1e requests, 3.1f build 6 |
+| L3 | Building kit and the whole Qinghe region; Qinghe City first (`DESIGN/28`) | 🔨 3.1a done: three clickable districts, 30 people, split shops. **3.2 done: every place has its own mix-and-match picture (`DESIGN/29`).** **3.1b done: prices move, with reasons, and the guild has a price board.** Next (all approved): 3.1c auction, 3.1d law, 3.1e requests, 3.1f build 6 |
 | L4 | Living world: 60 people, then 300 (L4a–L4d) | ⬜ |
 | L5 | Allies in fights, alchemy, crafting | ⬜ |
 | L6 | Romance, children, heirs and legacy | ⬜ |
@@ -56,6 +56,8 @@ The fixed acts, the "M1c+" and "M2" rows and the rest of art redo F2 are replace
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
 
 ## Ideas / Backlog
+
+- **Trade goods** (tea, silk, salt): buy in one town, carry to the next, now that prices move (idea from L3.1b, 2026-12-22).
 - Qinghe City: a shrine for the river god, a day of dock work for a few stones (found while planning `DESIGN/28`).
 - Beards and scars for the hero in character creation.
 - After version 1 (you, 2026-12-22): found your own sect · rise to elder or sect master and give orders · the other seven regions · the other six companions · front and back views of figures · adult pictures built from parts · live AI text as an option

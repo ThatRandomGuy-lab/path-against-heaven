@@ -298,6 +298,15 @@ func _city_screens() -> void:
 	h._refresh()
 	h._town_spot("moon")
 	await _shot("city_moon_18", h)
+	# the busiest price board: a raid, a tide fading and a lot sold (DESIGN/28 b)
+	l.world["raid"] = {"stage": "active", "end": l.c.day + 60.0}
+	l.world.tide = {"stage": "", "end": l.c.day - 20.0}
+	for m in ["Iron Tusk", "Spirit Wolf Pelt", "Coarse Beast Hide"]:
+		l.c.materials[m] = 30
+		l.sell_material(m, 18, "qinghe")
+	for s in ["guild", "pills", "smith"]:
+		h._town_spot(s)
+		await _shot("city_prices_" + s, h)
 	await _drop(h)
 
 ## L3.2: every place with its own picture, and an event that plays in front of one.

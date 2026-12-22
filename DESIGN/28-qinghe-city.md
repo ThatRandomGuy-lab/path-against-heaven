@@ -34,7 +34,7 @@ State: **decided with you 2026-12-22 (two question rounds). Part a is in the gam
 
 Same rules as in Willow Ferry: made by dice of their own, all adults, they move around, grow old, die and are followed by others. Rich people wear better robes.
 
-## b · Prices (approved, next)
+## b · Prices (in the game)
 
 | Cause | What moves | How much | How long |
 |---|---|---|---|
@@ -47,6 +47,21 @@ Same rules as in Willow Ferry: made by dice of their own, all adults, they move 
 - An arrow and a short reason beside each price. The guild has a board with everything that is unusual now.
 - The tavern hints one month early. Listening pays.
 - Safety: buying and selling the same thing never makes money on one day. The simulated lives must not reach Foundation earlier because of trade.
+
+**As built** (`project/scripts/core/prices.gd`; shops, board, tavern, traders' talk and tests all read this one list):
+
+| Cause | Exact numbers |
+|---|---|
+| Raid | Meridian Healing Pill +40% · Vitality Pill and talismans +25% · pelts and hides −25% |
+| Beast tide | weapons +35% · robes, boots, belts, hairpins +20% · beast materials −30% |
+| Harvest | each year 30% good, 25% poor · good −20%, poor +25% · autumn, then fading over 60 days |
+| High water | 30% of the years, 30 days in spring · boat goods +15% |
+| All together | never more than 40% up or down |
+
+- Where: the city's shops and the guild, and the village shop and clinic of Willow Ferry. Other regions keep their old prices.
+- Selling: "Sell ×5" and "Sell all" buttons. Small lots or one big lot bring the same.
+- Harvests and high water use dice of their own, so they never change the rest of a life.
+- Checks: 4,228 in `tests/test_prices.gd`, among them 12 years of days with four levels of Charm: the cheapest shop always asks more than the best buyer pays.
 
 ## c · Auction (after b)
 - One day every four months, 4 to 6 goods: gear, rare pills, a manual now and then, materials. The list hangs out ten days before.

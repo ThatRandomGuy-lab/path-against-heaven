@@ -233,7 +233,7 @@ func gear_price(id: String, store: String) -> int:
 	var mk: Dictionary = WorldMap.MARKETS.get(store, {})
 	if not (mk.get("gear", []) as Array).has(id):
 		return 0
-	return int(round(int(Gear.ITEMS[id].price) * float(mk.get("buy", 1.0)) * charm_mult()))
+	return int(round(int(Gear.ITEMS[id].price) * float(mk.get("buy", 1.0)) * charm_mult() * Prices.mult(self, id, store)))
 
 func buy_gear(id: String, store: String) -> bool:
 	var p := gear_price(id, store)
@@ -245,12 +245,15 @@ func buy_gear(id: String, store: String) -> bool:
 		equip(id)
 	return true
 
+func gear_value(id: String, store: String) -> int:
+	return int(round(int(Gear.ITEMS[id].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0)) * charm_mult(true) * Prices.mult(self, id, store)))
+
 ## Markets buy gear you are not wearing at 40% of its price.
 func sell_gear(id: String, store: String) -> int:
 	var spare := int(c.gear.get(id, 0)) - c.equipped.values().count(id)
 	if spare <= 0 or not WorldMap.MARKETS.has(store) or store == "peddler":
 		return 0
-	var got := int(round(int(Gear.ITEMS[id].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0)) * charm_mult(true)))
+	var got := gear_value(id, store)
 	c.gear[id] = int(c.gear[id]) - 1
 	if int(c.gear[id]) <= 0:
 		c.gear.erase(id)
@@ -598,7 +601,12 @@ func tavern_rumours(most := 0) -> Array:
 			recent[String(r[1])] = true
 	var fresh := pool.filter(func(t): return not recent.has(t))
 	var out := []
-	for i in mini(most if most > 0 else 1 + (1 if rng.randf() < 0.5 else 0), fresh.size()):
+	var n := most if most > 0 else 1 + (1 if rng.randf() < 0.5 else 0)
+	for t in (Prices.tips(self) if c.location in ["qinghe_city", "willow_ferry"] else []):   # DESIGN/28 b: listening pays
+		if not recent.has(t) and out.size() < n:
+			out.append(t)
+			world.rumours.append([c.day, t])
+	for i in mini(n - out.size(), fresh.size()):
 		var k := rng.randi_range(0, fresh.size() - 1)
 		out.append(fresh[k])
 		world.rumours.append([c.day, fresh[k]])
@@ -627,8 +635,7 @@ func price(id: String, store: String) -> int:
 	if store != "sect" and not mk.is_empty() and not (mk.stock as Array).has(id):
 		return 0
 	var mult := float(mk.get("buy", 1.0))
-	if store == "qinghe" and World.tide_active(self):
-		mult *= 1.2   # the beast tide drives Qinghe prices up
+	mult *= Prices.mult(self, id, store)   # DESIGN/28 b: raid, tide, harvest, river
 	if Cultivation.QUICK_PRICES.has(id):
 		return int(round(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2 * mult)))
 	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})
@@ -772,14 +779,19 @@ func minor_breakthrough() -> Dictionary:
 	return {"ok": false, "chance": ch, "text": "The breakthrough fails. Qi backlash injures you (gains halved while injured).\nYou learned from it: next attempt +%d%%." % roundi(Cultivation.PITY_STEP * 100.0 * int(c.flags.bt_fails))}
 
 # ---------------------------------------------------------------- items / store
+## Spirit stones for `n` pieces of a beast material. In the Qinghe towns the price moves, also with what you sold there.
+func material_value(name: String, n: int, store: String) -> int:
+	var each := int(Cultivation.MATERIAL_PRICES.get(name, 3)) * float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0)) * charm_mult(true)
+	return Prices.sale(self, name, n, store, each) if store in Prices.STORES else n * int(round(each))
+
 ## Beast materials sell at the town market (and are kept for crafting later).
 func sell_material(name: String, n := -1, store := "market") -> int:
 	var have := int(c.materials.get(name, 0))
 	var k := have if n < 0 else mini(n, have)
 	if k <= 0:
 		return 0
-	var each := int(round(int(Cultivation.MATERIAL_PRICES.get(name, 3)) * float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0)) * charm_mult(true)))
-	var got := k * each
+	var got := material_value(name, k, store)
+	Prices.note_sale(self, name, k, store)
 	c.materials[name] = have - k
 	if int(c.materials[name]) <= 0:
 		c.materials.erase(name)
@@ -790,7 +802,7 @@ func sell_material(name: String, n := -1, store := "market") -> int:
 func material_price(name: String, store: String) -> int:
 	if not WorldMap.MARKETS.has(store) or not CombatWorld.COMMON_MATS.has(name):
 		return -1
-	return maxi(1, int(round(Cultivation.COMMON_MAT_PRICE * float(WorldMap.MARKETS[store].get("buy", 1.0)) * charm_mult(false))))
+	return maxi(1, int(round(Cultivation.COMMON_MAT_PRICE * float(WorldMap.MARKETS[store].get("buy", 1.0)) * charm_mult(false) * Prices.mult(self, name, store))))
 
 func buy_material(name: String, store: String) -> bool:
 	var cost := material_price(name, store)

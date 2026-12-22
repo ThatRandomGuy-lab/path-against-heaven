@@ -11,7 +11,7 @@ static func month(l: Life) -> void:
 # ---------------------------------------------------------------- Baishou Beast Tide
 ## About every 4–6 years (the first 2–4 years into a life): rumour 1–2 months ahead, then 2 months of tide.
 ## While it lasts: hunts on the Qinghe border (Baishou Forest Edge, Iron-Tusk Hills) yield double cores,
-## Qinghe City prices rise 20%, and Willow Ferry begs for defenders (an event).
+## prices in the Qinghe towns move (Prices), and Willow Ferry begs for defenders (an event).
 static func _tide(l: Life) -> void:
 	var t: Dictionary = l.world.tide
 	var d := l.c.day

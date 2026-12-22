@@ -1123,22 +1123,26 @@ func _open_store(store := "market", only := "") -> void:
 	var all := only == ""
 	var title := "Treasure Pavilion · %s (disciple prices)" % c.sect if store == "sect" else (String(WorldMap.MARKETS.get(store, {}).get("name", "Market")) if all else Town.place_name(c.location, at_place))
 	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
+	if only == "mats":
+		_price_board()
 	if store != "sect" and not c.materials.is_empty() and (all or only == "mats"):
+		var moving := store in Prices.STORES
 		var mult := float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0))
 		_text("Sell beast materials%s:" % ("" if is_equal_approx(mult, 1.0) else " (they pay ×%.2f here)" % mult), 20)
 		for m in c.materials.keys():
 			var n := int(c.materials[m])
-			var each := int(round(int(Cultivation.MATERIAL_PRICES.get(m, 3)) * mult))
-			Ui.with_icon(_btn("Sell %s ×%d — %d spirit stones each (%d)" % [m, n, each, n * each], func():
-				life.sell_material(m, -1, store)
-				_refresh()
-				_open_store(store, only)), m)
+			for k in ([Prices.FREE, n] if moving and n > Prices.FREE else [n]):   # where prices move, you can also sell a few
+				var line := "Sell %s ×%d — %d spirit stones" % [m, k, life.material_value(m, k, store)]
+				Ui.with_icon(_btn(line + Prices.tag(life, m, store, true), func():
+					life.sell_material(m, k, store)
+					_refresh()
+					_open_store(store, only)), m)
 	var shelf := _grid()
 	for m in (CombatWorld.COMMON_MATS if all or only == "mats" else []):   # M1b.3: hide and bone for body forging, in every market
 		var mp := life.material_price(m, store)
 		if mp <= 0:
 			continue
-		var mb := _btn("Buy %s — %d spirit stones: for body forging (you have %d)" % [m, mp, int(c.materials.get(m, 0))], func():
+		var mb := _btn("Buy %s — %d spirit stones%s: for body forging (you have %d)" % [m, mp, Prices.tag(life, m, store), int(c.materials.get(m, 0))], func():
 			if life.buy_material(m, store):
 				_refresh()
 				_open_store(store, only), shelf)
@@ -1149,7 +1153,7 @@ func _open_store(store := "market", only := "") -> void:
 		var p := life.price(id, store)
 		if p <= 0 or not (all or only == Town.shelf(id)):
 			continue
-		var b := _btn("Buy %s — %d spirit stones: %s" % [it.name, p, it.desc], func():
+		var b := _btn("Buy %s — %d spirit stones%s: %s" % [it.name, p, Prices.tag(life, id, store), it.desc], func():
 			if life.buy(id, store):
 				_refresh()
 				_open_store(store, only), shelf)
@@ -1159,7 +1163,7 @@ func _open_store(store := "market", only := "") -> void:
 		var p2 := life.price(q, store)
 		if p2 <= 0 or not (all or only == Town.shelf(q)):
 			continue
-		var b2 := _btn("Buy %s — %d spirit stones (pouch item)" % [_quick_name(q), p2], func():
+		var b2 := _btn("Buy %s — %d spirit stones%s: pouch item" % [_quick_name(q), p2, Prices.tag(life, q, store)], func():
 			if life.buy(q, store):
 				_refresh()
 				_open_store(store, only), shelf)
@@ -1184,7 +1188,7 @@ func _open_store(store := "market", only := "") -> void:
 		for gid in gear_list:
 			var gp := life.gear_price(gid, store)
 			var own := int(c.gear.get(gid, 0))
-			var gb := _btn("Buy %s — %d spirit stones: %s%s" % [Gear.item_name(gid, c.form), gp, Gear.describe(gid), "  (you own %d)" % own if own > 0 else ""], func():
+			var gb := _btn("Buy %s — %d spirit stones%s: %s%s" % [Gear.item_name(gid, c.form), gp, Prices.tag(life, gid, store), Gear.describe(gid), "  (you own %d)" % own if own > 0 else ""], func():
 				if life.buy_gear(gid, store):
 					life.autosave()
 					_refresh()
@@ -1196,8 +1200,7 @@ func _open_store(store := "market", only := "") -> void:
 			var spare := int(c.gear[gid]) - c.equipped.values().count(gid)
 			if spare <= 0:
 				continue
-			var sp := int(round(int(Gear.ITEMS[gid].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0))))
-			_btn("Sell spare %s — %d spirit stones" % [Gear.item_name(gid, c.form), sp], func():
+			_btn("Sell spare %s — %d spirit stones%s" % [Gear.item_name(gid, c.form), life.gear_value(gid, store), Prices.tag(life, gid, store)], func():
 				life.sell_gear(gid, store)
 				life.autosave()
 				_refresh()
@@ -1207,6 +1210,15 @@ func _open_store(store := "market", only := "") -> void:
 	elif store != "sect" and life.has_sect_store() and only in ["", "pills"]:
 		_text("The Treasure Pavilion sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
+
+## DESIGN/28 b: the Merchants' Guild writes up everything that does not cost what it always costs.
+func _price_board() -> void:
+	_text("Price board of the guild:", 22)
+	var bd := Prices.board(life)
+	if bd.is_empty():
+		_text("Everything costs what it always costs.", 20, Color(0.24, 0.18, 0.13))
+	for b in bd:
+		_text("%s\n%s." % [b[0], " · ".join(b[1])], 20, Color(0.24, 0.18, 0.13))
 
 # --- M1b: rooms, tavern, rest, journal, settings, travel, events
 func _open_rooms() -> void:
@@ -1415,7 +1427,7 @@ func _town_clinic() -> void:
 	for id in ["healing_pill", "pill_vitality"]:
 		var p := life.price(id, shelf)
 		var nm: String = Cultivation.HUB_ITEMS[id].name if Cultivation.HUB_ITEMS.has(id) else _quick_name(id)
-		var ib := _btn("Buy %s — %d spirit stones" % [nm, p], func():
+		var ib := _btn("Buy %s — %d spirit stones%s" % [nm, p, Prices.tag(life, id, shelf)], func():
 			if life.buy(id, shelf):
 				life.autosave()
 				_refresh()
