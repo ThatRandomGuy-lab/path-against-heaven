@@ -1,0 +1,138 @@
+{
+ "batch": "batch12b_ageing_men",
+ "buzz_cap": 44,
+ "jobs": [
+  {
+   "id": "AGE-m-rough-mature",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106000,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_rough_mature.png",
+   "strength": 0.4,
+   "prompt": "1man, solo, adult man, mature male, (42 years old, mature adult face:1.2), faint lines beside the mouth, faint lines under the eyes, rugged stern face, heavy jaw, narrow eyes, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, stern serious expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, smile, beard, stubble, fangs, tusks, monster, ogre, orc, red nose, colored nose, teeth, open mouth, smooth skin, green jewelry, very old, elderly, grey hair, beard, moustache"
+  },
+  {
+   "id": "AGE-m-rough-middle",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106007,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_rough_middle.png",
+   "strength": 0.44,
+   "prompt": "1man, solo, adult man, mature male, (58 years old, middle-aged, older face:1.25), lines beside the mouth, crow's feet, lines on the forehead, slightly hollow cheeks, rugged stern face, heavy jaw, narrow eyes, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, stern serious expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, smile, beard, stubble, fangs, tusks, monster, ogre, orc, red nose, colored nose, teeth, open mouth, smooth skin, green jewelry, very old, elderly, grey hair, beard, moustache"
+  },
+  {
+   "id": "AGE-m-rough-old",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106014,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_rough_old.png",
+   "strength": 0.5,
+   "prompt": "1man, solo, adult man, mature male, (75 years old, elderly, old face:1.3), wrinkled face, crow's feet, sunken cheeks, deep lines beside the mouth, forehead lines, thin grey eyebrows, rugged stern face, heavy jaw, narrow eyes, thick neck, broad shoulders, thin grey eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, stern serious expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, smile, beard, stubble, fangs, tusks, monster, ogre, orc, red nose, colored nose, teeth, open mouth, smooth skin, green jewelry, beard, moustache"
+  },
+  {
+   "id": "AGE-m-sharp-mature",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106021,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_sharp_mature.png",
+   "strength": 0.4,
+   "prompt": "1man, solo, adult man, mature male, (42 years old, mature adult face:1.2), faint lines beside the mouth, faint lines under the eyes, (lean sharp face, narrow phoenix eyes, high cheekbones, pointed chin:1.2), thin slanted black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, cold expression, thin lips, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, bangs, smile, beard, stubble, glowing eyes, smooth skin, green jewelry, very old, elderly, grey hair, beard, moustache"
+  },
+  {
+   "id": "AGE-m-sharp-middle",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106028,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_sharp_middle.png",
+   "strength": 0.44,
+   "prompt": "1man, solo, adult man, mature male, (58 years old, middle-aged, older face:1.25), lines beside the mouth, crow's feet, lines on the forehead, slightly hollow cheeks, (lean sharp face, narrow phoenix eyes, high cheekbones, pointed chin:1.2), thin slanted black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, cold expression, thin lips, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, bangs, smile, beard, stubble, glowing eyes, smooth skin, green jewelry, very old, elderly, grey hair, beard, moustache"
+  },
+  {
+   "id": "AGE-m-sharp-old",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106035,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_sharp_old.png",
+   "strength": 0.5,
+   "prompt": "1man, solo, adult man, mature male, (75 years old, elderly, old face:1.3), wrinkled face, crow's feet, sunken cheeks, deep lines beside the mouth, forehead lines, thin grey eyebrows, (lean sharp face, narrow phoenix eyes, high cheekbones, pointed chin:1.2), thin grey eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, cold expression, thin lips, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, bangs, smile, beard, stubble, glowing eyes, smooth skin, green jewelry, beard, moustache"
+  },
+  {
+   "id": "AGE-m-gentle-mature",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106042,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_gentle_mature.png",
+   "strength": 0.4,
+   "prompt": "1man, solo, adult man, mature male, (42 years old, mature adult face:1.2), faint lines beside the mouth, faint lines under the eyes, (kind round face, full cheeks, soft wide nose, round friendly eyes:1.2), soft thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, warm friendly smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, bangs, fangs, beard, stubble, smooth skin, green jewelry, very old, elderly, grey hair, beard, moustache"
+  },
+  {
+   "id": "AGE-m-gentle-middle",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106049,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_gentle_middle.png",
+   "strength": 0.44,
+   "prompt": "1man, solo, adult man, mature male, (58 years old, middle-aged, older face:1.25), lines beside the mouth, crow's feet, lines on the forehead, slightly hollow cheeks, (kind round face, full cheeks, soft wide nose, round friendly eyes:1.2), soft thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, warm friendly smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, bangs, fangs, beard, stubble, smooth skin, green jewelry, very old, elderly, grey hair, beard, moustache"
+  },
+  {
+   "id": "AGE-m-gentle-old",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106056,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_gentle_old.png",
+   "strength": 0.5,
+   "prompt": "1man, solo, adult man, mature male, (75 years old, elderly, old face:1.3), wrinkled face, crow's feet, sunken cheeks, deep lines beside the mouth, forehead lines, thin grey eyebrows, (kind round face, full cheeks, soft wide nose, round friendly eyes:1.2), thin grey eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, warm friendly smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, lipstick, long eyelashes, bangs, fangs, beard, stubble, smooth skin, green jewelry, beard, moustache"
+  },
+  {
+   "id": "AGE-m-sharp-youth",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106563,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_sharp_youth.png",
+   "strength": 0.46,
+   "prompt": "1man, solo, young man, 20 years old, smooth clear skin, clean-shaven, lean face, narrow eyes, high cheekbones, thin slanted eyebrows, slender neck, slender build, sharp straight black eyebrows, determined eyes, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, cool calm expression, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, makeup, lipstick, long eyelashes, bangs, beard, moustache, stubble, wrinkles, lines around mouth, muscular, harsh face, old, middle-aged, smile"
+  },
+  {
+   "id": "AGE-m-gentle-youth",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 106570,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/age_m_gentle_youth.png",
+   "strength": 0.46,
+   "prompt": "1man, solo, young man, 20 years old, smooth clear skin, clean-shaven, round friendly face, soft wide nose, slender neck, slender build, natural black eyebrows, large clear eyes, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, friendly faint smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", tilted head, from side, earrings, gradient background, green clothes, hat, crown, hairpin, scarf, tattoo, forehead mark, bald, child, young, chibi, 1girl, female, feminine, makeup, lipstick, long eyelashes, bangs, beard, moustache, stubble, wrinkles, lines around mouth, muscular, harsh face, old, middle-aged"
+  }
+ ]
+}

@@ -11512,5 +11512,75 @@
     "seed": null
    }
   ]
+ },
+ "AGE-m-calm-mature": {
+  "batch": "batch12a_ageing_test",
+  "workflow": "1744820-20261222143757939-35rq",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, (42 years old, mature adult face:1.2), faint lines beside the mouth, faint lines under the eyes, masculine face, strong square jaw, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, calm confident expression, faint smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch12a_ageing_test/AGE-m-calm-mature_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "AGE-m-calm-middle": {
+  "batch": "batch12a_ageing_test",
+  "workflow": "1744820-20261222143808057-4hso",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106007,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, (58 years old, middle-aged, older face:1.25), lines beside the mouth, crow's feet, lines on the forehead, slightly hollow cheeks, masculine face, strong square jaw, thick neck, broad shoulders, straight thick black eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, calm confident expression, faint smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch12a_ageing_test/AGE-m-calm-middle_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "AGE-m-calm-old": {
+  "batch": "batch12a_ageing_test",
+  "workflow": "1744820-20261222143818604-hxsm",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106014,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, mature male, (75 years old, elderly, old face:1.3), wrinkled face, crow's feet, sunken cheeks, deep lines beside the mouth, forehead lines, thin grey eyebrows, masculine face, strong square jaw, thick neck, broad shoulders, thin grey eyebrows, brown eyes, straight front view, symmetrical, looking at viewer, head and shoulders portrait, calm confident expression, faint smile, closed mouth, (solid blue hair slicked back tightly into a small topknot bun:1.2), full forehead visible, ears visible, plain white hanfu robe with crossed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch12a_ageing_test/AGE-m-calm-old_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "AGE-f-proud-middle": {
+  "batch": "batch12a_ageing_test",
+  "workflow": "1744820-20261222143841064-tsfd",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106021,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, (58 years old, middle-aged, older face:1.25), lines beside the mouth, crow's feet, lines on the forehead, slightly hollow cheeks, (proud sharp mature face, narrow fox-like eyes:1.2), high cheekbones, arched black eyebrows, brown eyes, dark red lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch12a_ageing_test/AGE-f-proud-middle_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "AGE-f-proud-old": {
+  "batch": "batch12a_ageing_test",
+  "workflow": "1744820-20261222143853458-sg30",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 106028,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, (75 years old, elderly, old face:1.3), wrinkled face, crow's feet, sunken cheeks, deep lines beside the mouth, forehead lines, thin grey eyebrows, (proud sharp mature face, narrow fox-like eyes:1.2), high cheekbones, thin grey eyebrows, brown eyes, muted dark red lips, straight front view, symmetrical, facing viewer, looking at viewer, upper body portrait, head and shoulders, centered, small natural head, neutral calm expression, closed mouth, detailed eyes, (solid blue hair slicked back tightly into a small topknot bun:1.3), full forehead visible, ears visible, no loose strands, plain white hanfu robe with high closed grey collar, (flat plain bright green background:1.2), green screen, simple background, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch12a_ageing_test/AGE-f-proud-old_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

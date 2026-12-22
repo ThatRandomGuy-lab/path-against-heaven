@@ -782,3 +782,8 @@
 | 2026-12-22 13:56 | batch11a_people_kit2 | KIT2-f-wavy | 4.0 | succeeded |
 | 2026-12-22 13:57 | batch11a_people_kit2 | KIT2-m-wild-2 | 4.0 | succeeded |
 | 2026-12-22 13:57 | batch11a_people_kit2 | KIT2-m-sharp-2 | 4.0 | succeeded |
+| 2026-12-22 14:38 | batch12a_ageing_test | AGE-m-calm-mature | 4.0 | succeeded |
+| 2026-12-22 14:38 | batch12a_ageing_test | AGE-m-calm-middle | 4.0 | succeeded |
+| 2026-12-22 14:38 | batch12a_ageing_test | AGE-m-calm-old | 4.0 | succeeded |
+| 2026-12-22 14:38 | batch12a_ageing_test | AGE-f-proud-middle | 4.0 | succeeded |
+| 2026-12-22 14:39 | batch12a_ageing_test | AGE-f-proud-old | 4.0 | succeeded |
