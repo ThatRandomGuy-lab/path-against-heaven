@@ -11,6 +11,8 @@ const LIT := Color(1.2, 1.15, 1.02)
 
 var loc := ""
 var wild := false
+var district := ""      # which picture of a city; "" in a village
+var tabs: HBoxContainer
 var pic: TextureRect
 var world_box: Node2D
 var hits: Control
@@ -57,6 +59,10 @@ func _init() -> void:
 	notes.custom_minimum_size = Vector2(544, 0)
 	notes.add_theme_constant_override("separation", 6)
 	add_child(notes)
+	tabs = HBoxContainer.new()   # the districts of a city
+	tabs.position = Vector2(16, 84)
+	tabs.add_theme_constant_override("separation", 8)
+	add_child(tabs)
 	bar = HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 8)
 	bar.position = Vector2(16, 1004)
@@ -98,8 +104,11 @@ func _button(text: String, cb: Callable, parent: Control) -> Button:
 ## Bring the picture up to date. `extra` = [[text, Callable], ...]: what else this place offers today.
 func update(life: Life, extra: Array) -> void:
 	loc = life.c.location
+	var ds := Town.districts(loc)
+	if not district in ds:
+		district = "" if ds.is_empty() else ds[0]
 	var burned := World.burned(life, loc)
-	var key := "%s|%s|%s" % [loc, wild, burned]
+	var key := "%s|%s|%s|%s" % [loc, district, wild, burned]
 	if key != _built:
 		_built = key
 		_build(burned)
@@ -118,11 +127,34 @@ func update(life: Life, extra: Array) -> void:
 	if not wild:
 		for e in extra:
 			_button(e[0], e[1], notes)
+	for ch in tabs.get_children():
+		tabs.remove_child(ch)
+		ch.queue_free()
+	for i in ds.size():
+		var t := _button(Town.view(loc, ds[i]).name, go.bind(ds[i], life, extra), tabs)
+		t.name = "district_" + String(ds[i])
+		t.toggle_mode = true
+		t.set_pressed_no_signal(ds[i] == district)
+		t.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		t.autowrap_mode = TextServer.AUTOWRAP_OFF
+		t.custom_minimum_size = Vector2(190, 54)
+	tabs.position = Vector2(162, notes.position.y)   # beside your portrait
+	tabs.visible = not wild and not ds.is_empty()
 	bar.visible = not wild
 	tag.visible = false
 
+## Walk to another district: another picture, no time passes.
+func go(id: String, life: Life, extra: Array) -> void:
+	district = id
+	update(life, extra)
+
+## The n-th district (keys 1 to 3).
+func step(n: int) -> void:
+	if n < tabs.get_child_count():
+		(tabs.get_child(n) as Button).pressed.emit()
+
 func _build(burned: bool) -> void:
-	var d := Town.data(loc)
+	var d := Town.data(loc) if wild else Town.view(loc, district)
 	pic.texture = load(d.wild.art if wild else d.art)
 	for ch in world_box.get_children() + hits.get_children():   # not free(): one of them may be the button just clicked
 		ch.get_parent().remove_child(ch)
@@ -131,6 +163,16 @@ func _build(burned: bool) -> void:
 		for id in d.wild.spots:
 			_hit(id, d.wild.spots[id][0], d.wild.spots[id][1], null)
 		return
+	world_box.y_sort_enabled = true   # what stands further down the picture is in front
+	for e in d.get("decor", []):
+		var it := Building.new()
+		world_box.add_child(it)
+		if String(e[0]).begins_with("plan:"):
+			it.build(Building.PLANS[String(e[0]).substr(5)])
+		else:
+			it._piece(e[0], Vector2.ZERO)
+		it.position = Vector2(e[1], e[2])
+		it.scale = Vector2(e[3], e[3])
 	for s in d.spots:
 		var b: Building = null
 		var r: Rect2 = d.get("area", {}).get(s[0], Rect2())
@@ -139,7 +181,7 @@ func _build(burned: bool) -> void:
 			var half := (Building.BAY * (Building.PLANS[s[1]].get("bays", [0, 0, 0]) as Array).size() * 0.5 + 40.0) * float(s[4])
 			sh.polygon = PackedVector2Array([Vector2(-half, -16), Vector2(half, -16), Vector2(half + 26, 5), Vector2(half - 14, 15), Vector2(-half + 34, 15), Vector2(-half + 6, 3)])
 			sh.color = Color(0.1, 0.12, 0.05, 0.28)
-			sh.position = Vector2(s[2], s[3])
+			sh.position = Vector2(s[2], s[3] - 0.5)
 			world_box.add_child(sh)
 			b = Building.new()
 			world_box.add_child(b)

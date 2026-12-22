@@ -14,6 +14,27 @@ const TOWNS := {
 		"area": {"ferry": Rect2(236, 372, 420, 190)},
 		"wild": {"name": "Willow woods", "art": "res://art/backdrops/ground.jpg",
 			"spots": {"boars": ["Boar tracks", Rect2(860, 640, 460, 330)], "back": ["Back to the village", Rect2(40, 760, 420, 210)]}},
+		"clinic": "willow_clinic", "own": "home",
+	},
+	# DESIGN/28: three districts, each a picture of its own. decor = [piece or "plan:<id>", x, ground y, scale], not clickable.
+	"qinghe_city": {
+		"parts": {
+			"market": {"name": "East Market", "art": "res://art/towns/qinghe_city.jpg",
+				"spots": [["tavern", "c_tavern", 300, 584, 0.5], ["pills", "c_pills", 798, 584, 0.5], ["auction", "c_auction", 1300, 586, 0.5],
+					["store", "c_store", 290, 950, 0.66], ["smith", "c_smith", 770, 950, 0.64], ["gate", "c_gate", 1664, 958, 0.62]],
+				"decor": [["city/stall_red", 1346, 936, 0.86], ["city/stall_blue", 1096, 936, 0.8], ["barrel", 1226, 940, 0.5]]},
+			"upper": {"name": "Upper Town", "art": "res://art/towns/qinghe_upper.jpg",
+				"spots": [["lord", "c_lord", 1110, 640, 0.5], ["homes", "c_house2", 330, 604, 0.5],
+					["clinic", "c_clinic", 400, 950, 0.64], ["moon", "c_moon", 1610, 950, 0.56]],
+				"decor": [["plan:c_house", 1690, 600, 0.46]]},
+			"harbour": {"name": "Harbour", "art": "res://art/towns/qinghe_harbour.jpg", "area": {"quay": Rect2(400, 235, 1060, 260)},
+				"spots": [["quay", "", 700, 500, 1.0], ["huts", "home", 230, 628, 0.5], ["guild", "c_guild", 420, 950, 0.6], ["inn", "c_inn", 1590, 950, 0.6]],
+				"decor": [["city/crane", 1180, 626, 0.62], ["city/sacks", 1010, 622, 0.72], ["crate", 890, 624, 0.5], ["barrel", 800, 626, 0.55], ["city/stall_blue", 560, 610, 0.68]]},
+		},
+		"names": {"tavern": "Drunken Moon Tavern", "pills": "Returning Spring Pill Hall", "auction": "Jade Hammer Auction House", "store": "Hundred Goods Store",
+			"smith": "Cold Iron Smithy", "gate": "City gate", "lord": "City Lord's Hall", "homes": "Town houses", "clinic": "Clinic", "moon": "Moon-Viewing Pavilion",
+			"huts": "Boatmen's Row", "quay": "The quay", "guild": "Merchants' Guild", "inn": "Boatmen's Inn"},
+		"clinic": "qinghe", "own": "huts",
 	},
 }
 
@@ -29,9 +50,54 @@ const ROLES := {
 	"weaver": ["Weaver", "home", "", ["shop", "clinic"], 4],
 	"guard": ["Gate guard", "gate", "", ["tavern"], 2],
 	"herbalist": ["Herb gatherer", "gate", "", ["clinic", "home", "shop"], 6],
+	# Qinghe City: East Market
+	"storekeeper": ["Storekeeper", "store", "", [], 0],
+	"fruiter": ["Fruit seller", "store", "", ["gate", "homes", "inn"], 3],
+	"clothier": ["Cloth seller", "store", "", ["homes", "moon", "quay"], 4],
+	"smith": ["Weapon smith", "smith", "", [], 0],
+	"journeyman": ["Journeyman smith", "smith", "", ["tavern", "store"], 3],
+	"pillmaster": ["Pill master", "pills", "", [], 0],
+	"pillclerk": ["Pill hall clerk", "pills", "", ["clinic", "tavern"], 3],
+	"taverner": ["Tavern keeper", "tavern", "", [], 0],
+	"storyteller": ["Storyteller", "tavern", "", ["moon", "inn", "gate"], 4],
+	"auctioneer": ["Auctioneer", "auction", "", ["guild", "tavern"], 2],
+	"appraiser": ["Appraiser", "auction", "", ["smith", "pills", "guild"], 4],
+	"captain": ["Gate captain", "gate", "", ["lord"], 2],
+	# Upper Town
+	"citylord": ["City lord", "lord", "", ["auction", "moon"], 2],
+	"hallclerk": ["Hall clerk", "lord", "", ["guild", "gate"], 3],
+	"physician": ["City physician", "clinic", "", [], 0],
+	"helper": ["Physician's helper", "clinic", "", ["pills", "huts"], 3],
+	"mistress": ["Mistress of the pavilion", "moon", "female", [], 0],
+	"zither": ["Zither player", "moon", "", ["homes"], 2],
+	"scholar": ["Scholar", "homes", "", ["tavern", "lord", "quay"], 6],
+	"widow": ["Rich widow", "homes", "female", ["auction", "store", "moon"], 5],
+	"gardener": ["Gardener", "homes", "", ["lord", "gate"], 5],
+	# Harbour
+	"guildmaster": ["Guild master", "guild", "", ["lord", "auction"], 1],
+	"accountant": ["Guild accountant", "guild", "", ["quay"], 2],
+	"innkeeper": ["Innkeeper", "inn", "", [], 0],
+	"cook": ["Cook", "inn", "", ["quay", "store"], 3],
+	"harbourmaster": ["Harbour master", "quay", "", ["guild", "inn"], 2],
+	"boatbuilder": ["Boat builder", "quay", "", ["huts", "inn"], 3],
+	"fishseller": ["Fish seller", "huts", "", ["quay", "store"], 6],
+	"foreman": ["Dock foreman", "quay", "", ["inn", "guild"], 4],
+	"pilot": ["River pilot", "huts", "", ["quay", "inn", "tavern"], 6],
 }
 ## Whose portrait stands beside a place's menu (if they are there today; else whoever is).
-const HOSTS := {"shop": "shopkeeper", "tavern": "keeper", "clinic": "doctor", "home": "headman", "gate": "guard", "ferry": "ferryman"}
+const HOSTS := {"shop": "shopkeeper", "tavern": ["keeper", "taverner"], "clinic": ["doctor", "physician"], "home": "headman", "gate": ["guard", "captain"], "ferry": "ferryman",
+	"store": "storekeeper", "smith": "smith", "pills": "pillmaster", "auction": "auctioneer", "lord": "citylord", "homes": "widow", "moon": "mistress",
+	"guild": "guildmaster", "inn": "innkeeper", "quay": "harbourmaster", "huts": "pilot"}
+## Better clothes than village cloth: role -> [robe, [hue, saturation, brightness]].
+const DRESS := {"citylord": ["elder", [0.02, 1.0, 0.72]], "guildmaster": ["elder", [0.6, 0.9, 0.62]], "auctioneer": ["inner", [0.12, 0.9, 0.95]], "mistress": ["inner", [0.92, 0.75, 1.0]],
+	"widow": ["inner", [0.78, 0.6, 0.85]], "pillmaster": ["elder", [0.4, 0.7, 0.8]], "physician": ["inner", [0.45, 0.5, 0.9]], "hallclerk": ["servant", [0.6, 0.35, 0.8]],
+	"captain": ["servant", [0.0, 0.8, 0.7]], "zither": ["disciple", [0.55, 0.35, 1.15]], "appraiser": ["servant", [0.1, 0.5, 0.75]]}
+const CITY := ["storekeeper", "fruiter", "clothier", "smith", "journeyman", "pillmaster", "pillclerk", "taverner", "storyteller", "auctioneer", "appraiser", "captain",
+	"citylord", "hallclerk", "physician", "helper", "mistress", "zither", "scholar", "widow", "gardener",
+	"guildmaster", "accountant", "innkeeper", "cook", "harbourmaster", "boatbuilder", "fishseller", "foreman", "pilot"]
+const MOON_FEE := 6
+const MOON_NEWS := 3          # a tavern gives one or two
+const MOON_AGE := 18.0        # the Moon-Viewing Pavilion opens its door to adults only
 const TRAITS := ["kind", "gruff", "nosy", "shy", "merry", "proud"]
 const LIFESPAN := 80.0       # a mortal's, for looks (DESIGN/26): grey hair from about 40, middle-aged at 43, old at 62
 const MIN_AGE := 20.0         # everybody in a town list is an adult
@@ -45,6 +111,41 @@ static func has(loc: String) -> bool:
 
 static func data(loc: String) -> Dictionary:
 	return TOWNS.get(loc, {})
+
+## The districts of a town in order; none for a village, which is one picture.
+static func districts(loc: String) -> Array:
+	return (data(loc).get("parts", {}) as Dictionary).keys()
+
+## What one picture shows: {name, art, spots, area, decor}.
+static func view(loc: String, district := "") -> Dictionary:
+	var ps: Dictionary = data(loc).get("parts", {})
+	return data(loc) if ps.is_empty() else ps.get(district, ps.values()[0])
+
+## The district a place is in ("" in a village).
+static func district_of(loc: String, place: String) -> String:
+	for id in districts(loc):
+		if (view(loc, id).spots as Array).any(func(s): return s[0] == place):
+			return id
+	return ""
+
+static func places(loc: String) -> Array:
+	var out := []
+	for id in (districts(loc) if not districts(loc).is_empty() else [""]):
+		out.append_array((view(loc, id).spots as Array).map(func(s): return s[0]))
+	return out
+
+## Everybody's work in this town: the roles whose home place is here.
+static func roles(loc: String) -> Array:
+	var here := places(loc)
+	return ROLES.keys().filter(func(x): return (x in CITY) == (loc == "qinghe_city") and ROLES[x][1] in here)
+
+## Which shop of a city sells an item: pills in the Pill Hall, everything else in the store.
+static func shelf(id: String) -> String:
+	return "pills" if id.ends_with("_pill") or id.begins_with("pill_") or id == "qi_gathering" else "goods"
+
+## The colours of a better robe, for PersonPortrait.show_person ([] = everyday cloth in its own colour).
+static func robe(p: Dictionary) -> Array:
+	return DRESS[p.role][1] if DRESS.has(p.role) else []
 
 static func place_name(loc: String, place: String) -> String:
 	return String(data(loc).get("names", {}).get(place, place))
@@ -67,11 +168,14 @@ static func _make(l: Life, loc: String, role: String, gen: int, day: float, take
 	while taken.has("%s %s" % [nm.surname, nm.given]):
 		nm = CharNames.random(g, r, l.c.name)
 	var age := r.randf_range(23.0, 66.0) if gen == 0 else r.randf_range(23.0, 40.0)
+	var look := PersonLook.make(r, g, "village")
+	if DRESS.has(role):
+		look.robe.id = DRESS[role][0]
 	return {"name": "%s %s" % [nm.surname, nm.given], "g": g, "role": role, "gen": gen, "trait": TRAITS[r.randi_range(0, TRAITS.size() - 1)],
 		"born": snappedf(day - age * Cultivation.DAYS_PER_YEAR, 0.1), "dies": snappedf(r.randf_range(68.0, 90.0), 0.1),
-		"look": PersonLook.make(r, g, "village"), "met": -1.0, "before": ""}
+		"look": look, "met": -1.0, "before": ""}
 
-## The town's ten people today. Somebody who has died of old age is followed by a new adult in the same job.
+## The town's people today. Somebody who has died of old age is followed by a new adult in the same job.
 static func folk(l: Life, loc: String) -> Array:
 	if not has(loc):
 		return []
@@ -81,7 +185,8 @@ static func folk(l: Life, loc: String) -> Array:
 	if not all.has(loc):
 		all[loc] = {}
 	var mine: Dictionary = all[loc]
-	for role in ROLES:
+	var jobs := roles(loc)
+	for role in jobs:
 		if not mine.has(role):
 			mine[role] = _make(l, loc, role, 0, l.c.day, _names(mine))
 		var p: Dictionary = mine[role]
@@ -91,7 +196,7 @@ static func folk(l: Life, loc: String) -> Array:
 			next.before = p.name if float(p.met) >= 0.0 else ""   # only if you knew them
 			mine[role] = next
 			p = next
-	return ROLES.keys().map(func(role): return mine[role])
+	return jobs.map(func(role): return mine[role])
 
 static func _names(mine: Dictionary) -> Array:
 	return mine.values().map(func(p): return p.name)
@@ -117,7 +222,7 @@ static func at(l: Life, place: String) -> Array:
 static func host(l: Life, place: String) -> Dictionary:
 	var here := at(l, place)
 	for p in here:
-		if p.role == HOSTS.get(place, ""):
+		if p.role in ([HOSTS.get(place, "")] if HOSTS.get(place, "") is String else HOSTS[place]):
 			return p
 	return {} if here.is_empty() else here[0]
 
@@ -142,6 +247,36 @@ const WORK := {
 	"farmer": ["\"Boars. It is always boars.\"", "\"Rain is late. Or I am early. One of us will be sorry.\"", "\"Your sort walks over a field and never sees that it is one.\""],
 	"weaver": ["\"This cloth will last longer than the one who wears it. No offence.\"", "\"Blue is dear this year. Everybody wants to look like a disciple.\"", "\"Your sleeve is torn. Give it here. There. Now go away.\""],
 	"guard": ["\"I have one spear and good eyes. So far, that was enough.\"", "\"Tracks in the woods again. Boars, I hope.\"", "\"When the bell rings, run to the river. Well. You need not run, I suppose.\""],
+	"storekeeper": ["\"A hundred goods, it says. I counted once. A hundred and four.\"", "\"Hides and bones go to the guild, dear customer. My floor remembers the last ones.\"", "\"If you cannot find it here, you do not need it. Or it is illegal.\""],
+	"fruiter": ["\"Pears from upriver! They bruise if you look at them sternly.\"", "\"When the river is high, my prices are higher. I do not make the rain.\"", "\"Cultivators squeeze every peach. Peaches do not have meridians.\""],
+	"clothier": ["\"This blue came by boat, by mule and by argument.\"", "\"The Upper Town wants silk. The Harbour wants something that dries.\"", "\"Your robe says 'poor sect'. I can make it say 'poor sect, good taste'.\""],
+	"smith": ["\"Iron tells you when it is ready. Customers never do.\"", "\"A spirit weapon? Not from me. From me you get a blade that does not run away.\"", "\"When the beasts come, everybody wants a spear by the evening.\""],
+	"journeyman": ["\"Seven years at the bellows. My left arm is a fairy, my right arm is an ox.\"", "\"The master hears a bad weld from across the street. I have seen it. Heard it. He heard it.\"", "\"One day my own mark will be on a sword. A small one. On the inside.\""],
+	"pillmaster": ["\"A good pill is patience you can swallow.\"", "\"Three furnaces, two hundred herbs, and one rule: nobody talks to me during the third fire.\"", "\"The sects make better pills. They also blow up more often.\""],
+	"pillclerk": ["\"Please do not open the jars. The last person laughed for two days.\"", "\"Foundation Pills are dear because everybody only needs one. Usually.\"", "\"I write the labels. If you ever get the wrong pill, it was the other clerk.\""],
+	"taverner": ["\"The moon is drunk, the guests are drunk, I add water and stay sober.\"", "\"News is the cheapest thing on the table. People forget to take it with them.\"", "\"Upstairs drinks plum wine. Downstairs drinks what I say is plum wine.\""],
+	"storyteller": ["\"Tonight: the fall of the Nine-Fold Heaven Sect! Again. They never let me tell another one.\"", "\"In my stories the hero is always handsome. You may sit in the front row anyway.\"", "\"Every tale is true once you have paid for it.\""],
+	"auctioneer": ["\"A price is a story two people tell each other. I only hold the hammer.\"", "\"Never scratch your nose in my hall. A young lord bought a well that way.\"", "\"The next sale is being prepared. The doors open when the list is ready.\""],
+	"appraiser": ["\"Fake. Oh, not you. That is a habit.\"", "\"Old and dirty is worth more than new and shining. In jade and in people.\"", "\"I once held a true heirloom of the Jiuchong Sect. For the space of a breath. Then its owner woke up.\""],
+	"captain": ["\"Weapons stay in the sheath, quarrels stay outside. That is all the law I have by heart.\"", "\"Forty guards for four gates. The other three are bricked up, thank the river.\"", "\"Your kind can jump the wall. It is polite to use the gate.\""],
+	"citylord": ["\"I rule a river, a wall and nine hundred complaints.\"", "\"The Qingxu Sect sends us blessings, and a bill. I keep both.\"", "\"A city lives on trade. Trade lives on nobody being eaten on the road.\""],
+	"hallclerk": ["\"Form it into a line, please. You are a line of one. Good.\"", "\"Everything is written down. Everything. You were taller last time.\"", "\"The lord is busy. The lord is always busy. I am what is left.\""],
+	"physician": ["\"I treat merchants for fat and boatmen for knives. You look like knives.\"", "\"Qi heals the body and ruins the sleep. Choose.\"", "\"People pay for the pill and ignore the advice. The advice was the medicine.\""],
+	"helper": ["\"Hold this. No, higher. Thank you. What was wrong with you again?\"", "\"I can set a finger already. Nobody lets me near the legs.\"", "\"The Harbour cannot pay, so I go there on my free days. Do not tell the Pill Hall.\""],
+	"mistress": ["\"Everybody comes to look at the moon. Nobody ever looks up.\"", "\"My house sells music and discretion. The second is dearer.\"", "\"I know who owes whom in this city. It keeps the roof on.\""],
+	"zither": ["\"Seven strings, and still people ask for the one song.\"", "\"I play softer when somebody is lying. You would be surprised how soft it gets.\"", "\"A cultivator once wept at the third verse. He tipped badly.\""],
+	"scholar": ["\"I have failed the examination four times. The examiners are very consistent.\"", "\"Look at the old wall by the moat: three kinds of stone. Somebody rebuilt this city twice and wrote it down nowhere.\"", "\"You live for centuries and read so little. It hurts me.\""],
+	"widow": ["\"My husband left me two ships and his mother. The ships were kinder.\"", "\"I bid on things I do not want, to see who sweats.\"", "\"Do sit. Not on that one, it is older than your sect.\""],
+	"gardener": ["\"Blossoms again. Everybody claps. Nobody sweeps.\"", "\"These trees flower when they are frightened. They have had a fine few years.\"", "\"The lord wants peonies in the shade. I nod, and plant ferns.\""],
+	"guildmaster": ["\"Buy when they weep, sell when they sing. The rest is carrying.\"", "\"Salt goes up, silk comes down, and everybody pays my bridge.\"", "\"Bring me pelts and tusks. I pay the same to a beggar and to an immortal. Little.\""],
+	"accountant": ["\"One grain is missing. One. I will be here tonight.\"", "\"People lie. Numbers only get tired.\"", "\"The guild lost money once. The page is framed.\""],
+	"innkeeper": ["\"Dry beds, thick walls, thin soup. I tell everybody first, so nobody shouts later.\"", "\"Boatmen sleep like stones and snore like boats.\"", "\"No fighting indoors. The river is right there, use it.\""],
+	"cook": ["\"Eel today. Yesterday also eel. The river decides the menu.\"", "\"Immortals say they do not need to eat. Then they smell this.\"", "\"If it moves, it is fresh. If it stops, it is soup.\""],
+	"harbourmaster": ["\"Every boat has a name, a load and a lie. I write down the first two.\"", "\"High water in spring, sand banks in autumn. In between I sleep.\"", "\"Wanbao boats pay late, Yunmu boats pay in tea.\""],
+	"boatbuilder": ["\"A hull is like a promise. You find out in the first storm.\"", "\"Camphor against worms, cedar against rot, a prayer against pilots.\"", "\"You fly on a sword? Where do you put the cargo?\""],
+	"fishseller": ["\"Fresh! That one winked at you.\"", "\"My hands smell, my money does not.\"", "\"The big ones go to the Upper Town. The honest ones stay here.\""],
+	"foreman": ["\"Up on your shoulder, down on the stones, a hundred times. That is my cultivation.\"", "\"Do not stand under the crane. It has opinions.\"", "\"My people carry what your spirit beasts will not.\""],
+	"pilot": ["\"The river moves its bed every year, like a guest who cannot sleep.\"", "\"I read water. Books keep still, that is cheating.\"", "\"Red sails on the horizon mean Wanbao. Red robes mean row.\""],
 	"herbalist": ["\"Spirit herbs glow a little at dusk. So do some snakes.\"", "\"I leave the roots. Those who take the roots come only once.\"", "\"The woods were quiet today. I do not like them quiet.\""],
 }
 

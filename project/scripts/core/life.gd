@@ -561,7 +561,8 @@ func add_rumour(text: String) -> void:
 	news.append("Rumour: " + text)
 
 ## M1b.1 tavern: a drink (3 stones) buys 1–2 rumours you have not heard lately, drawn from the world's state.
-func tavern_rumours() -> Array:
+## `most` > 0 = that many (the Moon-Viewing Pavilion).
+func tavern_rumours(most := 0) -> Array:
 	var pool := []
 	var tide := String(world.tide.get("stage", ""))
 	if tide == "rumour":
@@ -597,7 +598,7 @@ func tavern_rumours() -> Array:
 			recent[String(r[1])] = true
 	var fresh := pool.filter(func(t): return not recent.has(t))
 	var out := []
-	for i in mini(1 + (1 if rng.randf() < 0.5 else 0), fresh.size()):
+	for i in mini(most if most > 0 else 1 + (1 if rng.randf() < 0.5 else 0), fresh.size()):
 		var k := rng.randi_range(0, fresh.size() - 1)
 		out.append(fresh[k])
 		world.rumours.append([c.day, fresh[k]])

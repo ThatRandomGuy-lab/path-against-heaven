@@ -1,0 +1,77 @@
+# 28 · Qinghe City 清河城 (L3.1)
+
+State: **decided with you 2026-12-22 (two question rounds). Part a is in the game; parts b to e wait for your yes on the details below.** Picture: `DESIGN/shots/kit/qinghe_city.jpg`. Art tool: `tools/building_parts/city.py`.
+
+## Your decisions
+| Topic | Decision |
+|---|---|
+| Layout | Three districts: East Market, Upper Town, Harbour |
+| Buildings | Weapon and pill shops, auction house, city lord's hall, pleasure house; plus store, tavern, clinic, homes, gate |
+| People | 30, with small requests |
+| Why come here | Trade: the best choice in the region, and prices that move |
+| Auction | Live bidding against others |
+| Prices | Up to about 40% up or down, each with a reason |
+| The infamous | Step by step: stares, a fine, arrest |
+| Art | By mix and match. Up to 60 Buzz was allowed; **0 was needed** |
+
+## The three districts
+| District | Places | From what the ground is made |
+|---|---|---|
+| **East Market 东市** | Hundred Goods Store 百货铺, Cold Iron Smithy 寒铁铺, Returning Spring Pill Hall 回春堂, Drunken Moon Tavern 醉月楼, Jade Hammer Auction House 玉槌拍卖行, city gate | The painted ground from before |
+| **Upper Town 上城** | City Lord's Hall 城主府, clinic, Moon-Viewing Pavilion 望月楼, town houses | An unused painting (tower, moat, stairs), a terrace, trees in blossom |
+| **Harbour 清河埠** | Merchants' Guild 商会, Boatmen's Inn 客栈, the quay, Boatmen's Row (homes; your room if you live here) | The river of an unused village painting, a paved quay, junks |
+
+- Three buttons on top switch the district; keys 1 to 3 do the same. Switching costs no time.
+- The one long market list is split: goods in the store, gear at the smithy, pills in the Pill Hall, beast materials at the guild. Prices are the same as before.
+- "Cultivate & tasks" still opens the old page, with the whole market in one list.
+
+## 30 people
+| District | Who |
+|---|---|
+| East Market (12) | storekeeper, fruit seller, cloth seller, weapon smith, journeyman smith, pill master, pill hall clerk, tavern keeper, storyteller, auctioneer, appraiser, gate captain |
+| Upper Town (9) | city lord, hall clerk, city physician, physician's helper, mistress of the pavilion, zither player, scholar, rich widow, gardener |
+| Harbour (9) | guild master, guild accountant, innkeeper, cook, harbour master, boat builder, fish seller, dock foreman, river pilot |
+
+Same rules as in Willow Ferry: made by dice of their own, all adults, they move around, grow old, die and are followed by others. Rich people wear better robes.
+
+## b · Prices (next)
+*Filled in by me; tell me what to change.*
+
+| Cause | What moves | How much | How long |
+|---|---|---|---|
+| Xuesha raid | healing pills, talismans up; pelts down | +25 to +40% | while it lasts, then fading over 60 days |
+| Beast tide | weapons, armour up; beast materials down | +20 to +35%, −30% | the same |
+| Harvest (autumn) good or bad | herbs, vitality pills | −20% or +25% | one season |
+| River in flood (spring, some years) | everything that comes by boat | +15% | 30 days |
+| You sell a lot of one thing | that material | −4% per piece above five, at most −40% | back to normal in 60 days |
+
+- An arrow and a short reason beside each price. The guild has a board with everything that is unusual now.
+- The tavern hints one month early. Listening pays.
+- Safety: buying and selling the same thing never makes money on one day. The simulated lives must not reach Foundation earlier because of trade.
+
+## c · Auction (after b)
+- One day every four months, 4 to 6 goods: gear, rare pills, a manual now and then, materials. The list hangs out ten days before.
+- Three to five rivals with a face, a purse and a temper: careful, greedy, proud, sly (drives you up and drops out). You raise a little, raise a lot, or stop.
+- You can hand in up to two finds of your own; the house keeps 10%.
+- Outbid a proud rival by a lot, and they may wait for you on the road.
+
+## d · The law (after c)
+| Infamy | What happens |
+|---|---|
+| under 30 | nothing |
+| 30 to 59 | stares, prices +10%; people talk less |
+| 60 to 99 | a fine at the gate, 1 spirit stone per point |
+| 100 and more | guards want to arrest you: pay double, talk (Charm), flee, or fight |
+
+- City jobs and good deeds bring infamy down (−5 to −15 each). The tavern and the harbour still deal with you.
+- A lost fight means the cells: 60 days and half your spirit stones, never your gear.
+
+## e · Requests (after d)
+- Each day some of the 30 have a wish: bring something, carry a letter to another town, find out who steals from the stall, settle a quarrel. One at a time.
+- Reward: 3 to 15 spirit stones or a small thing, and they remember it: a friendlier greeting, a small discount, a tip.
+
+## The pleasure house
+Wine, zither, gossip: three pieces of news for 6 spirit stones (a tavern gives one or two for 3). The door is closed to you until you are 18, checked in code. For now nothing more happens there; adult scenes come with romance (L6), behind the same check.
+
+## Tests
+`test_town`: every place in every district can be clicked, opens its menu and closes again; 30 people with different names through 300 years; the split shops sell exactly what the old market sold; the pavilion is closed at 17 and open at 18. Screens group `city`.

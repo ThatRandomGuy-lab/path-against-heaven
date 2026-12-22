@@ -154,6 +154,8 @@ func _all_screens() -> void:
 		await _hub_screens()
 	if _want("town"):
 		await _town_screens()
+	if _want("city"):
+		await _city_screens()
 	if _want("char"):
 		await _char_screens()
 	if _want("hub"):
@@ -272,6 +274,29 @@ func _hub_screens() -> void:
 			h._open_store("camp")
 			await _shot("market_camp", h)
 		await _drop(h)
+
+## DESIGN/28: the three districts of Qinghe City and every menu in them; the pavilion at 17 and at 18.
+func _city_screens() -> void:
+	var l := _life("qinghe_city", "qinghe_city")
+	l.c.injury_days = 40.0
+	l.c.materials["Iron Tusk"] = 3
+	var h: Control = await _scene("res://scenes/residence.tscn")
+	for d in Town.districts("qinghe_city"):
+		h.town.step(Town.districts("qinghe_city").find(d))
+		await _shot("city_" + d, h)
+		for s in Town.view("qinghe_city", d).spots:
+			h.town.hits.get_node("spot_" + s[0]).mouse_entered.emit()
+			h._town_spot(s[0])
+			await _shot("city_%s_%s" % [d, s[0]], h)
+			h._close_dialog()
+	h._open_folk()
+	await _shot("city_people", h)
+	h._close_dialog()
+	l.c.day += (18.5 - l.c.age_years()) * Cultivation.DAYS_PER_YEAR
+	h._refresh()
+	h._town_spot("moon")
+	await _shot("city_moon_18", h)
+	await _drop(h)
 
 ## L1.7: the town picture on a crowded day (hurt, with a task and a peddler), its menus, a burned village, the woods.
 func _town_screens() -> void:

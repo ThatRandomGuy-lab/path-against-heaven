@@ -42,6 +42,13 @@ Write the English term in the game. Add the Chinese when it is a proper name, on
 | Wanbao City | 万宝城 | The free city. |
 | Willow Ferry | 柳渡 | The fishing village on the Qinghe river, the first town you click (DESIGN/24). |
 | The Moored Boat | 泊舟酒肆 | Its tavern. |
+| Qinghe City | 清河城 | The river capital; districts East Market 东市, Upper Town 上城, Harbour 清河埠 (DESIGN/28). |
+| Hundred Goods Store / Cold Iron Smithy / Returning Spring Pill Hall | 百货铺 / 寒铁铺 / 回春堂 | Its three shops. |
+| Drunken Moon Tavern | 醉月楼 | Its tavern in the East Market. |
+| Jade Hammer Auction House | 玉槌拍卖行 | Its auction house (not Wanbao's 万宝拍卖会). |
+| City Lord's Hall | 城主府 | Seat of the city lord 城主 in the Upper Town. |
+| Moon-Viewing Pavilion | 望月楼 | The pleasure house; adults only. |
+| Merchants' Guild / Boatmen's Inn | 商会 / 客栈 | In the harbour. |
 | The Red-Silk Thief | 红绸盗 | A road thief on the Bounty Hall board (2.4). |
 | Bone-Digger Hu | 挖骨胡 | A bone digger who sells cut-out talents (2.4). |
 | The Xuesha raids | 血煞宗劫掠 | The Blood Fiend Sect's captive-taking season in the Qinghe Kingdom (2.5). |

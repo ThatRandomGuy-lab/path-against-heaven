@@ -1116,10 +1116,12 @@ func _open_bounties(msg := "") -> void:
 		_text("A forged claim passes for sure with Charm or Divine Sense %d; otherwise it is a gamble, and a failure doubles your infamy." % int(BountyHall.FORGE_STAT), 18, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 
-func _open_store(store := "market") -> void:
-	var title := "Treasure Pavilion · %s (disciple prices)" % c.sect if store == "sect" else String(WorldMap.MARKETS.get(store, {}).get("name", "Market"))
+## `only` = one shop of a city (DESIGN/28): "goods", "gear", "pills" or "mats"; "" = everything this market has.
+func _open_store(store := "market", only := "") -> void:
+	var all := only == ""
+	var title := "Treasure Pavilion · %s (disciple prices)" % c.sect if store == "sect" else (String(WorldMap.MARKETS.get(store, {}).get("name", "Market")) if all else Town.place_name(c.location, at_place))
 	_open_dialog("%s · %d spirit stones" % [title, c.spirit_stones])
-	if store != "sect" and not c.materials.is_empty():
+	if store != "sect" and not c.materials.is_empty() and (all or only == "mats"):
 		var mult := float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0))
 		_text("Sell beast materials%s:" % ("" if is_equal_approx(mult, 1.0) else " (they pay ×%.2f here)" % mult), 20)
 		for m in c.materials.keys():
@@ -1128,37 +1130,37 @@ func _open_store(store := "market") -> void:
 			Ui.with_icon(_btn("Sell %s ×%d — %d spirit stones each (%d)" % [m, n, each, n * each], func():
 				life.sell_material(m, -1, store)
 				_refresh()
-				_open_store(store)), m)
+				_open_store(store, only)), m)
 	var shelf := _grid()
-	for m in CombatWorld.COMMON_MATS:   # M1b.3: hide and bone for body forging, in every market
+	for m in (CombatWorld.COMMON_MATS if all or only == "mats" else []):   # M1b.3: hide and bone for body forging, in every market
 		var mp := life.material_price(m, store)
 		if mp <= 0:
 			continue
 		var mb := _btn("Buy %s — %d spirit stones: for body forging (you have %d)" % [m, mp, int(c.materials.get(m, 0))], func():
 			if life.buy_material(m, store):
 				_refresh()
-				_open_store(store), shelf)
+				_open_store(store, only), shelf)
 		Ui.with_icon(mb, m)
 		mb.disabled = c.spirit_stones < mp
 	for id in Cultivation.HUB_ITEMS:
 		var it: Dictionary = Cultivation.HUB_ITEMS[id]
 		var p := life.price(id, store)
-		if p <= 0:
+		if p <= 0 or not (all or only == Town.shelf(id)):
 			continue
 		var b := _btn("Buy %s — %d spirit stones: %s" % [it.name, p, it.desc], func():
 			if life.buy(id, store):
 				_refresh()
-				_open_store(store), shelf)
+				_open_store(store, only), shelf)
 		Ui.with_icon(b, id)
 		b.disabled = c.spirit_stones < p
 	for q in Cultivation.QUICK_PRICES:
 		var p2 := life.price(q, store)
-		if p2 <= 0:
+		if p2 <= 0 or not (all or only == Town.shelf(q)):
 			continue
 		var b2 := _btn("Buy %s — %d spirit stones (pouch item)" % [_quick_name(q), p2], func():
 			if life.buy(q, store):
 				_refresh()
-				_open_store(store), shelf)
+				_open_store(store, only), shelf)
 		Ui.with_icon(b2, q)
 		b2.disabled = c.spirit_stones < p2
 	# M1b.2b: the dark market sells mortal captives to those who know the Blood Devouring Sutra
@@ -1171,10 +1173,10 @@ func _open_store(store := "market") -> void:
 				Demonic.karma(life, -3.0)
 				c.add_log("Bought a mortal captive at the Puppet Village Black Market.")
 				_refresh()
-				_open_store(store))
+				_open_store(store, only))
 		cb.disabled = c.spirit_stones < cp
 	var gear_list: Array = WorldMap.MARKETS.get(store, {}).get("gear", []) if store != "sect" else []
-	if not gear_list.is_empty():
+	if not gear_list.is_empty() and (all or only == "gear"):
 		_text("Equipment:", 22)
 		var rack := _grid()
 		for gid in gear_list:
@@ -1184,10 +1186,10 @@ func _open_store(store := "market") -> void:
 				if life.buy_gear(gid, store):
 					life.autosave()
 					_refresh()
-					_open_store(store), rack)
+					_open_store(store, only), rack)
 			Ui.with_icon(gb, gid)
 			gb.disabled = c.spirit_stones < gp
-	if store != "sect" and store != "peddler":
+	if store != "sect" and store != "peddler" and (all or only == "gear"):
 		for gid in c.gear.keys():
 			var spare := int(c.gear[gid]) - c.equipped.values().count(gid)
 			if spare <= 0:
@@ -1197,10 +1199,10 @@ func _open_store(store := "market") -> void:
 				life.sell_gear(gid, store)
 				life.autosave()
 				_refresh()
-				_open_store(store))
+				_open_store(store, only))
 	if store == "peddler":
 		_text("The peddler charges extra for carrying it all the way out here, and pays less for your materials.", 19, Color(0.24, 0.18, 0.13))
-	elif store != "sect" and life.has_sect_store():
+	elif store != "sect" and life.has_sect_store() and only in ["", "pills"]:
 		_text("The Treasure Pavilion sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 
@@ -1241,6 +1243,7 @@ func _town_spot(id: String) -> void:
 			_open_boars()
 		return
 	at_place = id
+	town.district = Town.district_of(c.location, id)   # a click in a list can lead to another district
 	if Town.closed(life, id):
 		_open_dialog(Town.place_name(c.location, id))
 		_text("Black beams and wet ash. A board is nailed over the door. They hope to open again within the year.")
@@ -1248,10 +1251,17 @@ func _town_spot(id: String) -> void:
 		return
 	match id:
 		"shop": _open_store(String(life.here().services.market))
+		"store": _open_store("qinghe", "goods")
+		"smith": _open_store("qinghe", "gear")
+		"pills": _open_store("qinghe", "pills")
+		"guild": _open_store("qinghe", "mats")
 		"tavern": _town_tavern()
 		"clinic": _town_clinic()
-		"home": _town_home()
-		"gate", "ferry": _town_road(id)
+		"home", "homes", "huts": _town_home(id)
+		"gate", "ferry", "quay": _town_road(id)
+		"inn": _town_inn()
+		"moon": _town_moon()
+		"auction", "lord": _town_hall(id)
 
 func _walk(wild: bool) -> void:
 	at_place = ""
@@ -1268,7 +1278,7 @@ func _show_side(p: Dictionary, others: bool) -> void:
 		return
 	var pic := PersonPortrait.new()
 	pic.custom_minimum_size = Vector2(SIDE_W - 14, 400)
-	pic.show_person(p.look, Town.age(life, p), Town.LIFESPAN)
+	pic.show_person(p.look, Town.age(life, p), Town.LIFESPAN, Town.robe(p))
 	side_box.add_child(pic)
 	var nm := Ui.label(p.name, 28)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1295,7 +1305,7 @@ func _person_row(p: Dictionary, parent: Control, text: String) -> void:
 	parent.add_child(row)
 	var pic := PersonPortrait.new()
 	pic.custom_minimum_size = Vector2(70, 100)
-	pic.show_person(p.look, Town.age(life, p), Town.LIFESPAN, [], true)
+	pic.show_person(p.look, Town.age(life, p), Town.LIFESPAN, Town.robe(p), true)
 	var frame := PanelContainer.new()
 	var fs := StyleBoxFlat.new()
 	fs.bg_color = Color(0.72, 0.76, 0.7)
@@ -1320,7 +1330,11 @@ func _folk_grid(people: Array, with_place: bool) -> void:
 func _open_folk() -> void:
 	at_place = ""
 	_open_dialog("People of %s: where they are today" % life.here().get("name", ""))
-	_folk_grid(Town.folk(life, c.location), true)
+	var ds := Town.districts(c.location)
+	for id in (ds if not ds.is_empty() else [""]):   # a city's list goes by where people are today
+		if id != "":
+			_text(Town.view(c.location, id).name, 26, Color(0.4, 0.12, 0.07))
+		_folk_grid(Town.folk(life, c.location).filter(func(p): return Town.district_of(c.location, Town.place_of(life, p)) == id), true)
 	_btn("Close", _close_dialog)
 
 func _open_talk(p: Dictionary) -> void:
@@ -1338,14 +1352,49 @@ func _open_talk(p: Dictionary) -> void:
 
 func _town_tavern() -> void:
 	_open_dialog(Town.place_name(c.location, "tavern"))
-	_text("Low beams, river smoke, and a floor that creaks like a hull.", 21, Color(0.24, 0.18, 0.13))
+	var city := c.location == "qinghe_city"
+	_text("Two floors of noise. On the wall somebody has painted a moon, and somebody else has given it a nose." if city else "Low beams, river smoke, and a floor that creaks like a hull.", 21, Color(0.24, 0.18, 0.13))
 	var b := _btn("Buy a jar of wine and listen — 3 spirit stones", _open_tavern)
 	b.disabled = c.spirit_stones < 3
+	if not city:   # in the city the inn has the beds
+		_btn("Take a bed and rest", _open_rest)
+	_btn("Leave", _close_dialog)
+
+# --- DESIGN/28: Qinghe City
+func _town_inn() -> void:
+	_open_dialog(Town.place_name(c.location, "inn"))
+	_text("Straw mats, a tiled stove, and the river under the window all night.", 21, Color(0.24, 0.18, 0.13))
 	_btn("Take a bed and rest", _open_rest)
+	_btn("Leave", _close_dialog)
+
+## The pleasure house: music, wine and gossip. Adults only; adult scenes come with romance (L6).
+func _town_moon() -> void:
+	_open_dialog(Town.place_name(c.location, "moon"))
+	if c.age_years() < Town.MOON_AGE:
+		_show_side({}, false)
+		_text("Music behind a silk curtain. The doorkeeper looks you up and down and does not move aside.")
+		_text("\"Not before you are eighteen, young one. The moon will still be there.\"")
+		_btn("Leave", _close_dialog)
+		return
+	_text("Lamps behind rose silk, a zither, and low voices that stop when you come in and then go on.", 21, Color(0.24, 0.18, 0.13))
+	var b := _btn("Wine, music and gossip (%d pieces of news) — %d spirit stones" % [Town.MOON_NEWS, Town.MOON_FEE], func(): _open_tavern(Town.MOON_FEE))
+	b.disabled = c.spirit_stones < Town.MOON_FEE
+	_btn("Leave", _close_dialog)
+
+## The auction house and the city lord's hall: people to meet. Sales and city business come with parts c and d.
+func _town_hall(id: String) -> void:
+	_open_dialog(Town.place_name(c.location, id))
+	if id == "auction":
+		_text("Rows of empty chairs before a small stage. On a cushion lies a hammer of green jade.", 21, Color(0.24, 0.18, 0.13))
+		_text("The next sale is still being prepared.")
+	else:
+		_text("Red pillars, a cool stone floor, and a long bench for people who wait.", 21, Color(0.24, 0.18, 0.13))
+		_text("Today there is no business for you here.")
 	_btn("Leave", _close_dialog)
 
 func _town_clinic() -> void:
 	_open_dialog("%s · %d spirit stones" % [Town.place_name(c.location, "clinic"), c.spirit_stones])
+	var shelf := String(Town.data(c.location).clinic)
 	_text("Bundles of drying roots hang from every beam. The bed is clean and very hard.", 21, Color(0.24, 0.18, 0.13))
 	if c.injury_days > 0.0:
 		_text("You are injured: %d days left on your own." % ceili(c.injury_days), 22, Color(0.5, 0.1, 0.05))
@@ -1362,10 +1411,10 @@ func _town_clinic() -> void:
 	else:
 		_text("You are in good health.", 22)
 	for id in ["healing_pill", "pill_vitality"]:
-		var p := life.price(id, "willow_clinic")
+		var p := life.price(id, shelf)
 		var nm: String = Cultivation.HUB_ITEMS[id].name if Cultivation.HUB_ITEMS.has(id) else _quick_name(id)
 		var ib := _btn("Buy %s — %d spirit stones" % [nm, p], func():
-			if life.buy(id, "willow_clinic"):
+			if life.buy(id, shelf):
 				life.autosave()
 				_refresh()
 				_town_spot("clinic"))
@@ -1373,23 +1422,26 @@ func _town_clinic() -> void:
 		ib.disabled = c.spirit_stones < p
 	_btn("Leave", _close_dialog)
 
-func _town_home() -> void:
-	_open_dialog(Town.place_name(c.location, "home"))
+func _town_home(id := "home") -> void:
+	_open_dialog(Town.place_name(c.location, id))
 	var cave := life.cave_here()
-	if not cave.is_empty():
+	if not cave.is_empty() and id == String(Town.data(c.location).own):
 		_text("Your %s is here: small, dry, and yours." % life.dwelling(c.location), 21, Color(0.24, 0.18, 0.13))
 		_btn("Seclude in your %s (Qi %.1f)" % [life.dwelling(c.location), life.density], func():
 			at_place = ""
 			_open_seclusion())
 		_btn("Rest in your %s" % life.dwelling(c.location), _open_rest)
-	var there := Town.at(life, "home")
+	var there := Town.at(life, id)
 	_text("At home today:" if not there.is_empty() else "Everybody is out today. A chicken watches you.", 22)
 	_folk_grid(there, false)
 	_btn("Leave", _close_dialog)
 
 func _town_road(id: String) -> void:
 	_open_dialog(Town.place_name(c.location, id))
-	if id == "gate":
+	if c.location == "qinghe_city":
+		_text("The guards count the carts and let the people through. The road goes to Willow Ferry, the Iron Tusk Hills and up to the Qingxu Sect." if id == "gate"
+			else "Tar, fish and wet rope. Junks for Wanbao lie beside boats that never leave the bay.", 21, Color(0.24, 0.18, 0.13))
+	elif id == "gate":
 		_text("The road goes on to Qinghe City, two days away. A footpath leaves it for the woods.", 21, Color(0.24, 0.18, 0.13))
 		_btn("Walk into the %s" % String(Town.data(c.location).wild.name).to_lower(), func(): _walk(true))
 	else:
@@ -1407,15 +1459,15 @@ func _open_boars() -> void:
 		_text("Old prints, half full of rain. The boars have not come back yet.")
 	_btn("Leave them", _close_dialog)
 
-func _open_tavern() -> void:
-	_open_dialog("Tavern · %s" % life.here().get("name", ""))
-	if c.spirit_stones < 3:
+func _open_tavern(fee := 3) -> void:
+	_open_dialog("Tavern · %s" % life.here().get("name", "") if fee == 3 else Town.place_name(c.location, "moon"))
+	if c.spirit_stones < fee:
 		_text("You cannot afford even a cup of the cheap wine. The tavern keeper looks through you.", 21)
 		_btn("Leave", _close_dialog)
 		return
-	c.spirit_stones -= 3
-	_text("You buy a jar of wine (3 spirit stones) and listen.", 21, Color(0.24, 0.18, 0.13))
-	var heard := life.tavern_rumours()
+	c.spirit_stones -= fee
+	_text("You buy a jar of wine (%d spirit stones) and listen." % fee, 21, Color(0.24, 0.18, 0.13))
+	var heard := life.tavern_rumours(0 if fee == 3 else Town.MOON_NEWS)
 	if heard.is_empty():
 		_text("Nothing you haven't heard already.", 21)
 	for h in heard:
@@ -1515,6 +1567,9 @@ func _open_character(start := "Overview") -> void:
 	char_panel.open(life, start)
 
 func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode <= KEY_9 and town.visible and not town.wild and not dialog.visible \
+			and not char_panel.visible and not people_panel.visible and not events.visible and not settings.visible and not age_page.visible:
+		town.step(e.keycode - KEY_1)   # the districts of a city
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
 		_open_character()
 		get_viewport().set_input_as_handled()

@@ -24,6 +24,8 @@ func _run() -> void:
 	_years()
 	_menus()
 	await _screen()
+	_city()
+	await _city_screen()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_town.json"))
 	print("PASS %d checks" % passes)
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
@@ -89,7 +91,7 @@ func _years() -> void:
 	var heir: Dictionary = Town.folk(l2, "willow_ferry")[0]
 	check(heir.name != keeper.name and heir.role == "shopkeeper" and heir.before == keeper.name, "somebody you knew is followed by a new shopkeeper")
 	check(Town.talk(l2, heir).any(func(x): return String(x).contains(keeper.name)), "who tells you so")
-	check(Town.folk(l2, "qinghe_city").is_empty(), "no such list in a town without a picture yet")
+	check(Town.folk(l2, "hunters_camp").is_empty() and not Town.has("hunters_camp"), "no such list in a place without a picture yet")
 
 func _menus() -> void:
 	var l := new_life()
@@ -198,8 +200,122 @@ func _screen() -> void:
 	await process_frame
 	check(_say(h, "Buy") == null and _say(h, "Leave") != null, "a burned shop sells nothing")
 	h._close_dialog()
-	l.c.location = "qinghe_city"
+	l.c.location = "hunters_camp"
 	h._refresh()
 	check(not h.town.visible, "other places keep their page")
+	h.queue_free()
+	await process_frame
+
+## DESIGN/28: Qinghe City, three districts and thirty people.
+func _city() -> void:
+	var loc := "qinghe_city"
+	var l := new_life(21)
+	l.c.location = loc
+	check(Town.districts(loc) == ["market", "upper", "harbour"] and Town.districts("willow_ferry").is_empty(), "three districts; a village has none")
+	var folk := Town.folk(l, loc)
+	check(folk.size() == 30 and Town.folk(l, "willow_ferry").size() == 10, "thirty people here, still ten in the village")
+	check(folk.all(func(p): return p.role in Town.CITY) and Town.folk(l, "willow_ferry").all(func(p): return not p.role in Town.CITY), "each place has its own work")
+	var places := Town.places(loc)
+	check(places.size() == 14 and places.all(func(x): return Town.data(loc).names.has(x) and Town.district_of(loc, x) != ""), "14 places, each with a name and a district")
+	for role in Town.CITY:
+		check(Town.WORK.get(role, []).size() >= 3, role + " has three things to say about the work")
+		check(Town.ROLES[role][1] in places and (Town.ROLES[role][3] as Array).all(func(x): return x in places), role + " only goes to places that exist")
+	for x in places:
+		check(Town.HOSTS.has(x), x + " has a host")
+	for role in Town.DRESS:
+		var p: Dictionary = folk.filter(func(q): return q.role == role)[0]
+		check(p.look.robe.id == Town.DRESS[role][0] and Town.robe(p).size() == 3, role + " wears the better robe")
+	for y in 60:
+		l.c.day += 5.0 * Cultivation.DAYS_PER_YEAR
+		var names := {}
+		for p in Town.folk(l, loc):
+			names[p.name] = true
+			check(Town.age(l, p) >= Town.MIN_AGE and Town.age(l, p) < float(p.dies) and Town.place_of(l, p) in places, "year %d: %s is a living adult somewhere in the city" % [y * 5, p.name])
+			check(Town.talk(l, p).size() >= 2, p.name + " talks")
+		check(names.size() == 30, "thirty different names after %d years" % (y * 5))
+	# the shops share the old market list: nothing lost, nothing twice
+	var shelves := {}
+	for id in WorldMap.MARKETS.qinghe.stock:
+		shelves[id] = Town.shelf(id)
+	check(shelves.values().has("goods") and shelves.values().has("pills") and shelves.values().all(func(x): return x in ["goods", "pills"]), "every good of the market is on one shelf (%s)" % str(shelves))
+	check(shelves.foundation_pill == "pills" and shelves.pill_qi == "pills" and shelves.qi_gathering == "pills" and shelves.tal_edge == "goods" and shelves.tempering_herbs == "goods", "pills in the Pill Hall, talismans and herbs in the store")
+
+func _buys(h: Node) -> Array:
+	return h.dialog_box.find_children("*", "Button", true, false).filter(func(b): return not b.is_queued_for_deletion() and String(b.text).begins_with("Buy ")).map(func(b): return String(b.text).get_slice(" — ", 0))
+
+func _city_screen() -> void:
+	var loc := "qinghe_city"
+	var l := new_life(22)
+	l.c.location = loc
+	l.c.materials["Iron Tusk"] = 2
+	check(l.c.age_years() < 18.0, "the hero is a youth")
+	var h: Control = load("res://scenes/residence.tscn").instantiate()
+	root.add_child(h)
+	await process_frame
+	check(h.town.visible and h.town.tabs.visible and h.town.tabs.get_child_count() == 3, "the city opens as a picture with three district buttons")
+	check(not h.town_card.get_rect().intersects(h.town.tabs.get_rect()), "your portrait does not cover them")
+	for d in Town.districts(loc):
+		var day := l.c.day
+		check(_press(h, "district_" + d) and h.town.district == d and l.c.day == day, "walk to %s, no time passes" % d)
+		await process_frame
+		for s in Town.view(loc, d).spots:
+			var spot: Control = h.town.hits.get_node("spot_" + s[0])
+			check(Rect2(0, 0, 1920, 1000).encloses(Rect2(spot.position, spot.size).grow(-40.0)) and spot.size.x > 150.0, s[0] + " can be clicked")
+			for o in Town.view(loc, d).spots:   # nothing in front may hide a place: most of every door stays free
+				var os: Control = h.town.hits.get_node("spot_" + o[0])
+				if o[0] != s[0] and os.get_index() > spot.get_index():
+					var cut := Rect2(os.position, os.size).intersection(Rect2(spot.position, spot.size)).get_area()
+					check(cut < 0.35 * spot.size.x * spot.size.y, "%s is not hidden by %s" % [s[0], o[0]])
+			check(_press(h, "spot_" + s[0]) and h.dialog.visible and h.town.district == d, s[0] + " opens its menu")
+			await process_frame
+			check(_say(h, "Leave") != null or _say(h, "Close") != null or _say(h, "Stay here") != null, s[0] + " can be left")
+			h._close_dialog()
+	# keys 1 to 3
+	for i in 3:
+		var e := InputEventKey.new()
+		e.keycode = KEY_1 + i
+		e.pressed = true
+		h._unhandled_input(e)
+		check(h.town.district == Town.districts(loc)[i], "key %d" % (i + 1))
+	# together the four shops sell what the market page sells
+	h._open_store("qinghe")
+	await process_frame
+	var all := _buys(h)
+	var parts := []
+	for s in ["store", "smith", "pills", "guild"]:
+		h._town_spot(s)
+		await process_frame
+		var some := _buys(h)
+		check(not some.is_empty(), s + " sells something")
+		parts.append_array(some)
+	all.sort()
+	parts.sort()
+	check(all == parts and all.size() > 15, "the shops together sell exactly the market's %d goods (%d)" % [all.size(), parts.size()])
+	_say(h, "Sell Iron Tusk").pressed.emit()
+	check(not l.c.materials.has("Iron Tusk"), "the guild buys tusks")
+	await process_frame
+	check(h.at_place == "guild" and _say(h, "Buy Beast Bone") != null and _say(h, "Buy Qi") == null, "and stays the guild afterwards")
+	# the pavilion
+	h._town_spot("moon")
+	await process_frame
+	check(_say(h, "Wine") == null and not h.side.visible and _say(h, "Leave") != null, "under 18 the pavilion stays shut")
+	h._close_dialog()
+	l.c.day += (18.01 - l.c.age_years()) * Cultivation.DAYS_PER_YEAR
+	h._refresh()
+	h._town_spot("moon")
+	await process_frame
+	var had := l.c.spirit_stones
+	check(_say(h, "Wine") != null and h.side.visible, "from 18 it opens")
+	_say(h, "Wine").pressed.emit()
+	check(l.world.rumours.size() == Town.MOON_NEWS, "three pieces of news in one evening")
+	check(l.c.spirit_stones == had - Town.MOON_FEE, "wine and gossip cost %d stones" % Town.MOON_FEE)
+	h._close_dialog()
+	h._town_action("people")
+	await process_frame
+	check(h.dialog_box.find_children("talk_*", "Button", true, false).filter(func(b): return not b.is_queued_for_deletion()).size() == 30, "the list shows thirty people")
+	h._close_dialog()
+	l.c.location = "willow_ferry"
+	h._refresh()
+	check(h.town.visible and h.town.district == "" and not h.town.tabs.visible, "the village has no district buttons")
 	h.queue_free()
 	await process_frame

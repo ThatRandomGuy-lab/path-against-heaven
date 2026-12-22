@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation, ageing and all event scenes from parts are in the game** (`DESIGN/25`–`27`), first sounds still to do. **Next: L3, Qinghe City.** The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
+**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation, ageing and all event scenes from parts are in the game** (`DESIGN/25`–`27`), first sounds still to do. **L3 has begun: Qinghe City can be clicked, three districts and 30 people (`DESIGN/28`); prices, auction, law and requests come next.** The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -51,6 +51,20 @@
 - 2026-12-22: **Your five notes on build 4** (`DESIGN/27`): no portrait on the Name page; mutated roots count at the examination by rarity; kit parts cleaned; the 12 named people and every event scene are made from parts; Qinghe City comes next. Event pictures are an empty place with the people and you in front.
 - 2026-12-22: "recreate place using mix and match" (you): places are one base picture plus pieces plus light, written in `project/data/places.json`. New places cost no Buzz.
 
+- 2026-12-22: **Qinghe City** (`DESIGN/28`, two question rounds): three districts, 14 places, 30 people, trade as the reason to come. Made by mix and match from paintings we already had: **0 of the 60 Buzz spent**. *Filled in by me, please check:* the numbers for prices, auction, law and requests in `DESIGN/28`.
+
+## L3 status (Qinghe region)
+| Task | Status |
+|---|---|
+| 3.1a Qinghe City: three districts, 14 places, 30 people, shops split up | ✅ in the game (`DESIGN/shots/kit/qinghe_city.jpg`) |
+| 3.1b Prices that move, with reasons | ⬜ needs your yes on the numbers |
+| 3.1c Auction with live bidding | ⬜ the auction house is open, no sales yet |
+| 3.1d City lord's hall and the law | ⬜ the hall is open, no business yet |
+| 3.1e Small requests | ⬜ |
+| 3.1f Tests, balance, playtest build 6 | ⬜ |
+
+**Checks (2026-12-22, 3.1a):** 37 test suites pass (the bullet test alone, 5.6 ms, limit 8.0); the town test now has over 5,000 checks. 24 of 24 screen scans pass with the three districts and all 14 menus. The balance suites were not run again: no price or rule changed.
+
 ## L2 status (people kit)
 | Task | Status |
 |---|---|
@@ -58,7 +72,7 @@
 | 2.2 Portrait art: 6 hairstyles and 4 faces per gender, each face at five ages | ✅ |
 | 2.3 Fighters: 6 hairstyles, village clothes, sect robe, grow, go grey and bend | ✅ |
 | 2.4 Ageing for you and the villagers (`DESIGN/26`) | ✅ |
-| 2.5 Willow Ferry polish, Qinghe City's ground | ✅ (the city is not clickable yet; its shops and people need your answers first) |
+| 2.5 Willow Ferry polish, Qinghe City's ground | ✅ (the city itself is L3.1) |
 | 2.7 Your notes on build 4 (`DESIGN/27`): Name page, mutated roots, clean parts, named people and event scenes from parts | ✅ |
 | 2.6 First sounds | ⬜ needs a question round |
 | **Playtest build 4** (`DESIGN/L2-playtest.md`) | ✅ your five notes are done |

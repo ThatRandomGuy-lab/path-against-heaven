@@ -12,12 +12,27 @@ const BAY := 176.0
 const SCALE := 1.0           # painting px to world px: a door is a little taller than a person
 const SKIRT := 118.0         # how much of a lower roof shows below the floor above it
 const GROUND := 38.0         # the stone base below the wall line
+const LIFT := 60.0           # height of a hall's stone platform
 const PLANS := {
 	"home": {"name": "Village home", "walls": "thatch", "roof": "thatch", "bays": ["window", "door", "plain"], "extras": [["barrel", 2.55, 0, 0.8]]},
 	"shop": {"name": "Shop", "walls": "tile", "roof": "tile", "bays": ["window", "door", "window2"], "tiles": Color(1.25, 0.95, 0.76), "signs": [["plaque", 1.5, 250, 0.95, "杂货"]], "extras": [["lantern", 0.98, 232, 0.55], ["lantern", 2.02, 232, 0.55], ["crate", 0.3, 0, 0.6], ["crate", 0.42, 52, 0.45]]},
 	"tavern": {"name": "Tavern", "walls": "tile", "roof": "tile", "bays": ["window", "window2", "door", "window", "window2"], "floors": 2, "signs": [["plaque", 2.5, 250, 0.95, "酒馆"], ["banner", 5.17, 236, 0.8, "酒"]], "extras": [["lantern", 2.0, 232, 0.6], ["lantern", 3.0, 232, 0.6], ["lantern", 0.05, 232, 0.6], ["lantern", 4.95, 232, 0.6], ["barrel", 0.45, 0, 0.8], ["barrel", 0.0, 0, 0.8], ["bench", 4.3, -14, 0.7]]},
 	"clinic": {"name": "Clinic", "walls": "thatch", "roof": "tile", "bays": ["plain", "door", "window", "plain2"], "tiles": Color(0.86, 1.08, 0.8), "signs": [["plaque", 1.5, 250, 0.95, "医馆"]], "extras": [["crate", 2.5, 0, 0.5], ["bench", 3.5, -14, 0.6]]},
 	"gate": {"name": "Village gate", "single": "gate", "scale": 1.0, "signs": [["", 0, 308, 1.0, "柳渡"]]},
+	# Qinghe City (DESIGN/28): "hall" walls have vermilion pillars; "base" puts the house on a stone platform with stairs
+	"c_store": {"name": "Store", "walls": "tile", "roof": "tile", "bays": ["window2", "door", "window"], "tiles": Color(1.25, 0.95, 0.76), "signs": [["plaque", 1.5, 250, 0.95, "百货"]], "extras": [["lantern", 0.98, 232, 0.55], ["lantern", 2.02, 232, 0.55], ["city/sacks", 2.5, -14, 0.8], ["barrel", 0.35, 0, 0.8]]},
+	"c_smith": {"name": "Smithy", "walls": "thatch", "roof": "tile", "bays": ["window", "door", "plain2"], "tiles": Color(0.72, 0.68, 0.66), "signs": [["plaque", 1.5, 250, 0.95, "兵器"]], "extras": [["city/rack", 2.5, -12, 0.9], ["barrel", 0.3, 0, 0.8]]},
+	"c_pills": {"name": "Pill hall", "walls": "hall", "roof": "tile", "bays": ["window", "door", "window2", "plain2"], "tiles": Color(0.8, 1.3, 0.86), "signs": [["plaque", 1.5, 250, 0.95, "回春堂"]], "extras": [["lantern", 0.98, 232, 0.6], ["lantern", 2.02, 232, 0.6], ["city/jars", 3.5, -10, 0.95]]},
+	"c_tavern": {"name": "Tavern", "walls": "tile", "roof": "tile", "bays": ["window", "window2", "door", "window", "window2"], "floors": 2, "signs": [["plaque", 2.5, 250, 0.95, "醉月楼"], ["banner", 5.17, 236, 0.8, "酒"]], "extras": [["lantern", 2.0, 232, 0.6], ["lantern", 3.0, 232, 0.6], ["lantern", 0.05, 232, 0.6], ["lantern", 4.95, 232, 0.6], ["barrel", 0.45, 0, 0.8], ["barrel", 0.0, 0, 0.8], ["bench", 4.3, -14, 0.7]]},
+	"c_auction": {"name": "Auction house", "walls": "hall", "roof": "tile", "bays": ["window2", "window", "door", "window", "window2"], "floors": 2, "tiles": Color(1.75, 1.3, 0.62), "signs": [["plaque", 2.5, 250, 1.1, "拍卖行"], ["banner", -0.2, 236, 0.8, "玉"], ["banner", 5.17, 236, 0.8, "槌"]], "extras": [["lantern", 1.0, 232, 0.6], ["lantern", 4.0, 232, 0.6]]},
+	"c_lord": {"name": "City lord's hall", "walls": "hall", "roof": "tile", "bays": ["window2", "window", "window2", "door", "window2", "window", "window2"], "floors": 2, "base": true, "tiles": Color(0.72, 1.12, 0.86), "signs": [["plaque", 3.5, 250, 1.15, "城主府"]], "extras": [["lantern", 2.0, 232, 0.65], ["lantern", 5.0, 232, 0.65]]},
+	"c_clinic": {"name": "Clinic", "walls": "tile", "roof": "tile", "bays": ["plain", "door", "window", "plain2"], "tiles": Color(1.05, 1.0, 0.94), "signs": [["plaque", 1.5, 250, 0.95, "医馆"]], "extras": [["city/jars", 0.45, -8, 0.8], ["bench", 3.5, -14, 0.6]]},
+	"c_moon": {"name": "Pavilion", "walls": "hall", "roof": "tile", "bays": ["window2", "window", "door", "window", "window2"], "floors": 2, "tiles": Color(1.42, 0.86, 1.12), "signs": [["plaque", 2.5, 250, 1.0, "望月楼"], ["banner", -0.2, 236, 0.8, "月"]], "extras": [["lantern", 1.0, 232, 0.6], ["lantern", 2.0, 232, 0.6], ["lantern", 3.0, 232, 0.6], ["lantern", 4.0, 232, 0.6], ["lantern", 4.95, 232, 0.6]]},
+	"c_house": {"name": "Town house", "walls": "tile", "roof": "tile", "bays": ["window", "door", "window2"], "tiles": Color(0.92, 0.94, 1.0), "extras": [["lantern", 0.98, 232, 0.5], ["lantern", 2.02, 232, 0.5]]},
+	"c_house2": {"name": "Town house", "walls": "tile", "roof": "tile", "bays": ["plain", "window2", "door", "window"], "tiles": Color(1.12, 0.98, 0.88)},
+	"c_guild": {"name": "Guild", "walls": "tile", "roof": "tile", "bays": ["window", "window2", "door", "window", "window2"], "tiles": Color(0.78, 0.84, 0.98), "signs": [["plaque", 2.5, 250, 1.05, "商会"], ["banner", -0.2, 236, 0.8, "商"]], "extras": [["lantern", 2.0, 232, 0.6], ["lantern", 3.0, 232, 0.6], ["city/sacks", 4.45, -14, 0.9], ["crate", 0.5, 0, 0.6], ["crate", 0.62, 52, 0.45]]},
+	"c_inn": {"name": "Inn", "walls": "thatch", "roof": "tile", "bays": ["window", "door", "window2", "window"], "floors": 2, "tiles": Color(1.1, 0.92, 0.8), "signs": [["plaque", 1.5, 250, 0.95, "客栈"], ["banner", 4.17, 236, 0.8, "宿"]], "extras": [["lantern", 0.98, 232, 0.55], ["lantern", 2.02, 232, 0.55], ["bench", 3.0, -14, 0.7]]},
+	"c_gate": {"name": "City gate", "single": "city/gate", "scale": 1.0, "signs": [["", 0, 340, 1.05, "清河"]]},
 }
 
 static var _meta: Dictionary = {}
@@ -45,7 +60,7 @@ func build(p: Dictionary) -> void:
 		c.free()
 	scale = Vector2(SCALE, SCALE)
 	if p.has("single"):
-		_part("village", p.single, Vector2.ZERO, p.get("scale", 1.0))
+		_piece(p.single, Vector2.ZERO, p.get("scale", 1.0))
 		_signs(0.0)
 		return
 	var bays: Array = p.bays
@@ -72,10 +87,38 @@ func build(p: Dictionary) -> void:
 				spr.region_enabled = true
 				spr.region_rect = Rect2(0, sz.y - SKIRT, sz.x, SKIRT)
 				spr.offset.y += sz.y - SKIRT
-	left = -BAY * (p.bays as Array).size() * 0.5
+		if f < floors - 1:   # a ridge closes the lower roof where it meets the wall above
+			_ridge(left - 50.0, left + bays.size() * BAY + 45.0, y - 306.0, p.get("tiles", Color.WHITE))
+	var bays_n := (p.bays as Array).size()
+	left = -BAY * bays_n * 0.5
 	for e in p.get("extras", []):
-		_part("village", e[0], Vector2(left + float(e[1]) * BAY, -float(e[2])), e[3])
+		_piece(e[0], Vector2(left + float(e[1]) * BAY, -float(e[2])), e[3])
 	_signs(left)
+	if p.get("base", false):   # lift the finished house and put the platform under it, the stairs in front
+		for ch in get_children():
+			ch.position.y -= LIFT
+		for i in bays_n + 1:
+			_piece("city/platform", Vector2(left - BAY * 0.5 + i * BAY, -LIFT - 4.0))
+		_piece("city/stairs", Vector2(0, 12), 0.72)
+
+func _ridge(x0: float, x1: float, y: float, tiles: Color) -> void:
+	var pts := PackedVector2Array([Vector2(x0 - 6, y + 9), Vector2(x0 + 2, y - 5), Vector2(x1 - 2, y - 5), Vector2(x1 + 6, y + 9)])
+	var body := Polygon2D.new()
+	body.polygon = pts
+	body.color = Color(0.4, 0.48, 0.6) * tiles
+	body.color.a = 1.0
+	add_child(body)
+	var edge := Line2D.new()
+	edge.points = pts
+	edge.closed = true
+	edge.width = 4.0
+	edge.joint_mode = Line2D.LINE_JOINT_ROUND
+	edge.default_color = Color(0.1, 0.09, 0.1)
+	add_child(edge)
+
+## A single piece: "lantern" from the village set, or "set/part".
+func _piece(id: String, at: Vector2, k := 1.0) -> Sprite2D:
+	return _part(id.get_slice("/", 0), id.get_slice("/", 1), at, k) if id.contains("/") else _part("village", id, at, k)
 
 func _signs(left: float) -> void:
 	for s in plan.get("signs", []):

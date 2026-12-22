@@ -102,16 +102,19 @@ func _initialize() -> void:
 	check(PersonLook.hair_colour(q, 79.0, 80.0).is_equal_approx(PersonLook.GREY) and float(PersonLook.figure(q, 79.0, 80.0, Looks.ROBES.none).body.stoop) > 0.9, "an old mortal is grey and bent")
 	# --- buildings (L1.6)
 	var gone := []
+	var piece := func(id: String): return ["village", id] if not id.contains("/") else [id.get_slice("/", 0), id.get_slice("/", 1)]
 	for k in Building.PLANS:
 		var pl: Dictionary = Building.PLANS[k]
 		var need := []
 		if pl.has("single"):
-			need.append(["village", pl.single])
+			need.append(piece.call(pl.single))
 		else:
 			for b in pl.bays: need.append([pl.walls, "bay_" + b])
 			for r2 in ["end_l", "end_r"]: need.append([pl.walls, r2])
 			for r2 in ["roof_l", "roof_m1", "roof_m2", "roof_m3", "roof_r"]: need.append([pl.roof, r2])
-			for e in pl.get("extras", []): need.append(["village", e[0]])
+			for e in pl.get("extras", []): need.append(piece.call(e[0]))
+			if pl.get("base", false):
+				need.append_array([["city", "platform"], ["city", "stairs"]])
 		var boards: Array = pl.get("signs", [])
 		for sg in boards:
 			if sg[0] != "": need.append(["village", sg[0]])
@@ -120,7 +123,13 @@ func _initialize() -> void:
 				gone.append("%s: %s" % [k, str(n)])
 		var bld := Building.new()
 		bld.build(pl)
-		if bld.get_child_count() != need.size() - (0 if pl.has("single") else 5 - (pl.bays as Array).size()) + (8 if pl.get("floors", 1) == 2 else 0) + boards.size():   # each board has its writing
+		var want: int = boards.size() + boards.filter(func(b): return b[0] != "").size() + 1   # each board has its writing
+		if not pl.has("single"):
+			var wide := (pl.bays as Array).size()
+			want += -1 + (pl.get("extras", []) as Array).size() + (wide + 2 if pl.get("base", false) else 0)
+			for f in int(pl.get("floors", 1)):   # walls, two ends, roof; two pieces for the ridge under an upper floor
+				want += (wide - 2 * f) * 2 + 2 + (2 if f > 0 else 0)
+		if bld.get_child_count() != want:
 			gone.append("%s: %d pieces" % [k, bld.get_child_count()])
 		bld.free()
 	check(gone.is_empty(), "%d buildings: every part exists and is placed (%s)" % [Building.PLANS.size(), str(gone)])
