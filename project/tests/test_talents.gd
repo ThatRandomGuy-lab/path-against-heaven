@@ -211,13 +211,13 @@ func _initialize() -> void:
 	lg2.equip("head_spirit")
 	lg2.unequip("ring1")
 	check(lg2.c.equipped.ring1 == "", "unequip a slot")
-	# ---- saves: v6, v5 and older lives need a new game
+	# ---- saves: v7, v6 and older lives need a new game
 	var old4 := {"version": 4, "life": {"cultivator": {"name": "Old"}}, "characters": []}
 	var mig4 := SaveSystem.migrate(old4)
-	check(int(mig4.version) == 6 and mig4.life.has("incompatible"), "M1b.1 saves migrate to v6 and are marked: new game required")
+	check(int(mig4.version) == 7 and mig4.life.has("incompatible"), "M1b.1 saves migrate to v7 and are marked: new game required")
 	var old5 := {"version": 5, "life": {"cultivator": {"name": "Old5", "origin": "genius", "seed_mult": 1.0}}, "characters": []}
 	var mig5 := SaveSystem.migrate(old5)
-	check(int(mig5.version) == 6 and mig5.life.has("incompatible"), "M1b.2 saves (v5) are marked: new game required")
+	check(int(mig5.version) == 7 and mig5.life.has("incompatible"), "M1b.2 saves (v5) are marked: new game required")
 	var d := mk("xuanji", 40).to_dict()
 	var back := Life.from_dict(d, "test_talents")
 	check(back.c.start == "xuanji" and back.c.sect == "Xuanji Sect" and back.c.rank == "outer" and is_equal_approx(back.c.seed_base, float(mk("xuanji", 40).c.seed_base)) and back.c.physique == mk("xuanji", 40).c.physique and float(back.c.attrs.body) == float(mk("xuanji", 40).c.attrs.body), "start, sect, rank, seed and talents survive a v6 save")

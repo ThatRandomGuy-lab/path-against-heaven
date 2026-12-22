@@ -18,7 +18,7 @@ func _initialize() -> void:
 	root.add_child(cr)
 	await process_frame
 	cr._set_home("cloudmist_town")
-	cr._go(2)   # 1.7: the root stone is page 3
+	cr._go(cr.ROOT)
 	cr.root = {"elements": {"lightning": 93}, "fused": ["earth", "water"]}
 	cr.talents = {"physique": {"id": "emperor", "stage": 0}, "bone": {"id": "sword_bone", "stage": 0}, "eye": {"id": "double_pupil", "stage": 0}}
 	cr._refresh(true)

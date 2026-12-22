@@ -239,14 +239,14 @@ func _initialize() -> void:
 	check(cr._choice_valid() and cr_mut.elements.has("lightning") and int(cr_mut.elements.lightning) == 90 and (cr_mut.fused as Array) == ["earth", "water"], "Choice mode offers the fusion mutations (a single lightning root at 90, fused from Earth + Water)")
 	cr.queue_free()
 	await process_frame
-	# ---- save v6: v5 and older are incompatible
-	check(SaveSystem.VERSION == 6, "save VERSION is 6")
+	# ---- save v7: v6 and older are incompatible
+	check(SaveSystem.VERSION == 7, "save VERSION is 7")
 	var v5 := {"version": 5, "life": {"cultivator": {"name": "Old5", "origin": "mortal", "realm": 1, "layer": 3}, "rng_state": "7"}, "characters": []}
 	var mig5 := SaveSystem.migrate(v5)
-	check(int(mig5.version) == 6 and mig5.life.has("incompatible") and String(mig5.life.incompatible) == "M1b.2c", "a v5 save migrates to v6 and is marked incompatible (M1b.2c)")
+	check(int(mig5.version) == 7 and mig5.life.has("incompatible") and String(mig5.life.incompatible) == "M1b.2c", "a v5 save migrates to v7 and is marked incompatible (M1b.2c)")
 	var v4 := {"version": 4, "life": {"cultivator": {"name": "Old4"}}, "characters": []}
 	var mig4 := SaveSystem.migrate(v4)
-	check(int(mig4.version) == 6 and mig4.life.has("incompatible"), "the v4 -> v5 new-game rule stays intact (and ends at v6)")
+	check(int(mig4.version) == 7 and mig4.life.has("incompatible"), "the v4 -> v5 new-game rule stays intact (and ends at v7)")
 	var v6 := _mk("xuesha", 61).to_dict()
 	var back := Life.from_dict(v6, "test_starts")
 	check(back.c.start == "xuesha" and back.c.sect == "Xuesha Sect" and back.c.rank == "inner" and is_equal_approx(back.c.seed_base, float(_mk("xuesha", 61).c.seed_base)) and back.c.flags.get("sutra_blood", false) and not back.c.to_dict().has("origin"), "a v6 life round-trips start, sect, rank, seed_base and the kit")

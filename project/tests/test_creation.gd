@@ -24,7 +24,7 @@ func _roll(cr: Control) -> Array:
 ## What must survive every kind of navigation.
 func _picks(cr: Control) -> String:
 	return str([cr.surname_edit.text, cr.given_edit.text, cr.gender, cr.start, cr.root_mode, cr.difficulty, cr.death_mode, cr.slot,
-		cr.chosen, cr.choice_talent, cr.placement])
+		cr.chosen, cr.choice_talent, cr.placement, cr.look])
 
 ## The sidebar's root, talents, attributes and name are the ones the new life gets.
 func _sidebar_is_life(cr: Control) -> String:
@@ -53,6 +53,7 @@ func _sidebar_is_life(cr: Control) -> String:
 func _paging() -> void:
 	var cr := await _new_screen()
 	cr.rng.seed = 99
+	cr.look_rng.seed = 99
 	cr._roll_all()
 	cr._set_home("puppet_village")
 	cr._set_gender("female")
@@ -60,77 +61,77 @@ func _paging() -> void:
 	cr.slot = "life2"
 	var picks := _picks(cr)
 	var first := _roll(cr)
-	for p in 5:
+	for p in 6:
 		cr._go(p)
 	check(_roll(cr) == first and _picks(cr) == picks, "Fate, first visit of every page forward: the opening roll stands")
-	for p in [3, 2, 1, 0]:
+	for p in [4, 3, 2, 1, 0]:
 		cr._go(p)
 	check(_roll(cr) == first and _picks(cr) == picks, "Fate, every page back: nothing changes")
-	cr._go(4)
-	cr._go(0)
-	cr._go(4)
-	cr._go(2)
-	check(_roll(cr) == first and _picks(cr) == picks, "Fate, jumping over pages by the step bar, then back onto page 3: nothing changes")
-	# page 3: use a reroll, go back, return
+	cr._go(cr.FINAL)
+	cr._go(cr.NAME)
+	cr._go(cr.FINAL)
+	cr._go(cr.ROOT)
+	check(_roll(cr) == first and _picks(cr) == picks, "Fate, jumping over pages by the step bar, then back onto the root page: nothing changes")
+	# the root page: use a reroll, go back, return
 	cr._reroll("root")
 	var used := str(cr.root)
 	check(int(cr.rerolls.root) == 2, "a root reroll is used")
-	cr._go(1)
+	cr._go(cr.HOME)
 	check(str(cr.root) == used and int(cr.rerolls.root) == 2, "going back changes nothing")
 	var old_talents := [str(cr.talents), str(cr.attrs)]
-	cr._go(2)
-	check(str(cr.root) != used and int(cr.rerolls.root) == 3 and [str(cr.talents), str(cr.attrs)] == old_talents, "page 3 forward again: a new root, 3 rerolls, talents and attributes untouched")
+	cr._go(cr.ROOT)
+	check(str(cr.root) != used and int(cr.rerolls.root) == 3 and [str(cr.talents), str(cr.attrs)] == old_talents, "root page forward again: a new root, 3 rerolls, talents and attributes untouched")
 	check(cr.stone.t == 0.0 and cr.root_hint.text.contains("rolls this page again"), "the stone ceremony plays again and the page says why")
 	cr._reroll("root")
 	check(int(cr.rerolls.root) == 2 and _sidebar_is_life(cr) == "", "reroll again; the sidebar is what the life gets %s" % _sidebar_is_life(cr))
-	# page 4
-	cr._go(3)
-	check(int(cr.rerolls.physique) == 2 and cr.attr_note.text.contains("rolls this page again"), "page 4 forward again")
+	# the talents page
+	cr._go(cr.TALENTS)
+	check(int(cr.rerolls.physique) == 2 and cr.attr_note.text.contains("rolls this page again"), "talents page forward again")
 	cr._reroll("physique")
 	cr._reroll("bone")
 	cr._reroll("eye")
 	var t4 := [str(cr.talents), str(cr.attrs)]
 	var r4 := str(cr.root)
-	cr._go(2)
-	check([str(cr.talents), str(cr.attrs)] == t4 and str(cr.root) == r4 and int(cr.rerolls.physique) == 1, "page 4 back to 3: nothing changes")
-	cr._go(3)
+	cr._go(cr.ROOT)
+	check([str(cr.talents), str(cr.attrs)] == t4 and str(cr.root) == r4 and int(cr.rerolls.physique) == 1, "talents page back to the root: nothing changes")
+	cr._go(cr.TALENTS)
 	check(cr.rerolls.physique == 2 and cr.rerolls.bone == 2 and cr.rerolls.eye == 1 and [str(cr.talents), str(cr.attrs)] != t4 and int(cr.rerolls.root) == 2,
-		"page 4 forward again: new talents and attributes, rerolls 2/2/1 (the root's used reroll stays used)")
-	check(str(cr.root) == r4, "the root stays when only page 4 is rolled again")
+		"talents page forward again: new talents and attributes, rerolls 2/2/1 (the root's used reroll stays used)")
+	check(str(cr.root) == r4, "the root stays when only the talents page is rolled again")
 	cr._reroll("eye")
 	check(int(cr.rerolls.eye) == 0 and _sidebar_is_life(cr) == "", "and can be rerolled again; sidebar matches %s" % _sidebar_is_life(cr))
-	cr._go(4)
+	cr._go(cr.FINAL)
 	var r5 := _roll(cr)
-	cr._go(2)
-	check(_roll(cr) == r5, "page 5 back to 3 keeps the whole roll")
-	cr._go(4)
-	check(_roll(cr) == r5 and _picks(cr).contains("mortal"), "3 to 5 by the step bar keeps it too, and difficulty and slot stay")
+	cr._go(cr.ROOT)
+	check(_roll(cr) == r5, "the last page back to the root keeps the whole roll")
+	cr._go(cr.FINAL)
+	check(_roll(cr) == r5 and _picks(cr).contains("mortal"), "root to the last page by the step bar keeps it too, and difficulty and slot stay")
 	# ---- Choice: nothing is ever rolled; switching modes loses nothing
-	cr._go(2)
+	cr._go(cr.ROOT)
 	var fate := _roll(cr)
 	cr._set_mode("choice")
 	cr.chosen.clear()
 	cr._toggle("metal", true)
 	cr._toggle("water", true)
-	cr._go(3)
+	cr._go(cr.TALENTS)
 	cr._set_home("willow_ferry")
 	(cr.talent_pick.physique as OptionButton).item_selected.emit((cr.talent_ids.physique as Array).find("war_body"))
 	cr._place("body", 1)
 	var cp := _picks(cr)
 	var base := str(cr._choice_base())
-	for p in [4, 3, 2, 1, 0, 1, 2, 3, 4, 0, 4, 2, 0, 3]:
+	for p in [5, 4, 3, 2, 1, 0, 1, 2, 3, 4, 5, 0, 5, 3, 1, 4]:
 		cr._go(p)
 	check(_picks(cr) == cp and str(cr._choice_base()) == base and _roll(cr) == fate, "Choice: picks, talents, points and base attributes survive every navigation")
 	check(_sidebar_is_life(cr) == "", "Choice: the sidebar is what the life gets %s" % _sidebar_is_life(cr))
-	cr._go(2)
+	cr._go(cr.ROOT)
 	cr._set_mode("fate")
-	check(_roll(cr) == fate, "back to Fate on page 3: the same roll")
+	check(_roll(cr) == fate, "back to Fate on the root page: the same roll")
 	cr._set_mode("choice")
 	check(_picks(cr) == cp and str(cr._choice_base()) == base, "and the Choice build is still there")
 	cr._set_mode("fate")
-	cr._go(1)
-	cr._go(2)
-	cr._go(3)
+	cr._go(cr.HOME)
+	cr._go(cr.ROOT)
+	cr._go(cr.TALENTS)
 	check(_roll(cr) != fate and str(cr._choice_base()) == base and str(cr.chosen) == str({"metal": true, "water": true}) and cr.placement == {"body": 1},
 		"a Fate re-roll leaves the Choice picks, points and base attributes alone")
 	check(_sidebar_is_life(cr) == "", "sidebar matches after the re-roll %s" % _sidebar_is_life(cr))
@@ -464,17 +465,19 @@ func _initialize() -> void:
 	tc_cr._toggle("fire", true)
 	tc_cr._refresh()
 	check(tc_cr.begin_btn.disabled and tc_cr.info.text.contains("Over budget: 13 / 12"), "Choice: the controls enforce the 12-point budget (fire 7 + Emperor 6 = 13)")
-	# ---- 1.7: the five step pages (DESIGN/15 §2.4)
+	# ---- 1.7: the step pages (DESIGN/15 §2.4)
 	tc_cr.root_mode = "fate"
 	tc_cr.placement = {}
 	tc_cr.choice_talent = {"physique": "", "bone": "", "eye": ""}
 	tc_cr.attrs = Attributes.neutral()
 	tc_cr.attrs["vitality"] = 24.0
-	tc_cr._go(0)
+	tc_cr._go(tc_cr.NAME)
 	check(tc_cr.page == 0 and tc_cr.pages[0].visible and not tc_cr.pages[1].visible and tc_cr.back_btn.text == "Menu" and tc_cr.next_btn.visible and not tc_cr.begin_btn.visible and not tc_cr.sidebar.visible, "1.7: page 1 (Name) first: Menu + Next visible, Begin hidden, no sidebar")
-	check(tc_cr.step_btns.size() == 5 and tc_cr.pages.size() == 5, "1.7: five pages and a five-step bar")
+	check(tc_cr.step_btns.size() == 6 and tc_cr.pages.size() == 6, "six pages and a six-step bar")
 	tc_cr._next()
-	check(tc_cr.page == 1 and tc_cr.back_btn.text == "Back" and tc_cr.home_map.is_visible_in_tree() and tc_cr.home_map.btns.size() == 6, "M1b.3: Next goes to the map of six homes")
+	check(tc_cr.page == tc_cr.LOOK and tc_cr.look_page.is_visible_in_tree() and not tc_cr.sidebar.visible, "Next goes to the Look page")
+	tc_cr._next()
+	check(tc_cr.page == tc_cr.HOME and tc_cr.back_btn.text == "Back" and tc_cr.home_map.is_visible_in_tree() and tc_cr.home_map.btns.size() == 6, "M1b.3: Next goes to the map of six homes")
 	tc_cr._set_home("qinghe_city")
 	var arrow := InputEventKey.new()
 	arrow.keycode = KEY_RIGHT
@@ -486,22 +489,22 @@ func _initialize() -> void:
 		tc_cr.home_map.btns[hid].pressed.emit()
 		var htext := " ".join(tc_cr.home_map.panel_text.get_children().map(func(x): return String(x.text)))
 		check(tc_cr.start == hid and htext.contains(String(Cultivation.HOMES[hid].name)) and htext.contains(String(Cultivation.HOMES[hid].blurb)) and htext.contains("Hunting: ") and tc_cr.summary.text.contains(String(Cultivation.HOMES[hid].name)), "picking %s shows it and sets it" % hid)
-	tc_cr._go(4)
-	check(tc_cr.page == 4 and tc_cr.begin_btn.visible and not tc_cr.next_btn.visible and tc_cr.sidebar.visible and tc_cr.summary.text.contains("Difficulty"), "1.7: Fate can jump to page 5: Begin replaces Next, the summary is shown")
+	tc_cr._go(tc_cr.FINAL)
+	check(tc_cr.page == tc_cr.FINAL and tc_cr.begin_btn.visible and not tc_cr.next_btn.visible and tc_cr.sidebar.visible and tc_cr.summary.text.contains("Difficulty"), "1.7: Fate can jump to the last page: Begin replaces Next, the summary is shown")
 	tc_cr._back()
-	check(tc_cr.page == 3, "1.7: Back returns one page")
+	check(tc_cr.page == tc_cr.TALENTS, "1.7: Back returns one page")
 	tc_cr.root_mode = "choice"
 	tc_cr.chosen.clear()
-	tc_cr._go(2)
-	check(tc_cr.page == 2 and tc_cr.next_btn.disabled and tc_cr.next_btn.tooltip_text.contains("Pick 1–5") and tc_cr.status.text.contains("Pick 1–5"), "1.7: Choice with no element: Next disabled with the reason")
+	tc_cr._go(tc_cr.ROOT)
+	check(tc_cr.page == tc_cr.ROOT and tc_cr.next_btn.disabled and tc_cr.next_btn.tooltip_text.contains("Pick 1–5") and tc_cr.status.text.contains("Pick 1–5"), "1.7: Choice with no element: Next disabled with the reason")
 	tc_cr._next()
-	tc_cr._go(4)
-	check(tc_cr.page == 2 and (tc_cr.step_btns[3] as Button).disabled and (tc_cr.step_btns[4] as Button).disabled and not (tc_cr.step_btns[0] as Button).disabled, "1.7: an invalid page blocks Next and the later steps, earlier steps stay open")
+	tc_cr._go(tc_cr.FINAL)
+	check(tc_cr.page == tc_cr.ROOT and (tc_cr.step_btns[4] as Button).disabled and (tc_cr.step_btns[5] as Button).disabled and not (tc_cr.step_btns[0] as Button).disabled, "1.7: an invalid page blocks Next and the later steps, earlier steps stay open")
 	tc_cr._toggle("metal", true)
 	check(not tc_cr.next_btn.disabled and tc_cr.root_hint.text.contains("costs 7"), "1.7: picking Metal (Heavenly, 7 points) unlocks Next")
 	tc_cr._toggle("water", true)
 	tc_cr._next()
-	check(tc_cr.page == 3 and int(Creation.validate(tc_cr._choice_spec()).left) == 7, "1.7: Metal + Water (5 points) → page 4 with 7 points left")
+	check(tc_cr.page == tc_cr.TALENTS and int(Creation.validate(tc_cr._choice_spec()).left) == 7, "1.7: Metal + Water (5 points) → the talents page with 7 points left")
 	var tc_o: OptionButton = tc_cr.talent_pick.physique
 	check(tc_o.visible and not tc_o.fit_to_longest_item and tc_o.get_item_text(0).begins_with("0 ·") and tc_o.get_item_text(1).split(" · ")[0].is_valid_int(), "1.7: the talent shop lists the cost first and never widens to its longest item")
 	var tc_emp: int = (tc_cr.talent_ids.physique as Array).find("emperor")
@@ -523,10 +526,10 @@ func _initialize() -> void:
 	tc_cr.placement = {}
 	tc_o.item_selected.emit(tc_emp)
 	(tc_cr.talent_pick.eye as OptionButton).item_selected.emit((tc_cr.talent_ids.eye as Array).find("double_pupil"))
-	check(tc_cr.next_btn.disabled and tc_cr.status.text.contains("Over budget") and (tc_cr.step_btns[4] as Button).disabled, "1.7: over budget on page 4 blocks Next with the reason")
+	check(tc_cr.next_btn.disabled and tc_cr.status.text.contains("Over budget") and (tc_cr.step_btns[5] as Button).disabled, "1.7: over budget on the talents page blocks Next with the reason")
 	(tc_cr.talent_pick.eye as OptionButton).item_selected.emit(0)
 	tc_cr._next()
-	check(tc_cr.page == 4 and tc_cr.slot_btns.size() == 3 and tc_cr.diff_btns.size() == 3 and not tc_cr.begin_btn.disabled, "1.7: page 5 has 3 difficulties and 3 save slots; Begin enabled")
+	check(tc_cr.page == tc_cr.FINAL and tc_cr.slot_btns.size() == 3 and tc_cr.diff_btns.size() == 3 and not tc_cr.begin_btn.disabled, "1.7: the last page has 3 difficulties and 3 save slots; Begin enabled")
 	tc_cr.slot_btns.life3.pressed.emit()
 	tc_cr.diff_btns.heaven.pressed.emit()
 	check(tc_cr.slot == "life3" and tc_cr.slot_btns.life3.button_pressed and tc_cr.difficulty == "heaven" and tc_cr.death_btns.choose.disabled and tc_cr.summary.text.contains("Heaven-Defier") and tc_cr.summary.text.contains("slot 3"), "1.7: picking slot 3 and Heaven-Defier updates the summary; death mode is locked")

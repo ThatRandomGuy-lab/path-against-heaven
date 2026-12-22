@@ -104,7 +104,7 @@ func _initialize() -> void:
 	var v3 := {"version": 3, "life": {"cultivator": {"name": "Old", "origin": "demonic", "realm": 1, "layer": 4}, "rng_state": "5"}}
 	var mig := SaveSystem.migrate(v3)
 	var lm := Life.from_dict(mig.life, "x")
-	check(int(mig.version) == 6 and mig.life.has("incompatible") and lm.c.location == "qingxu_sect" and not lm.cave_here().is_empty(), "old saves migrate to v6, marked new-game-required (their data still reads)")
+	check(int(mig.version) == 7 and mig.life.has("incompatible") and lm.c.location == "qingxu_sect" and not lm.cave_here().is_empty(), "old saves migrate to v7, marked new-game-required (their data still reads)")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/test_world.json"))
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(fails)

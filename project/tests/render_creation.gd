@@ -1,9 +1,9 @@
 extends SceneTree
-## M1b.2c 1.7 (DESIGN/15 §2.4): the five creation pages at SHOT_SIZE (default 1920x1080; also run 2520x1080),
+## M1b.2c 1.7 (DESIGN/15 §2.4): the six creation pages at SHOT_SIZE (default 1920x1080; also run 2520x1080),
 ## at text size Small, Normal and Large. For every page, in Fate and in Choice, it checks that:
 ##   - the page and the "Your life" sidebar fit their parchment without scrolling and without anything clipped
 ##     at the sides (the 1.6 save-slot dropdown pushed its panel to 748 px; Executor review 9);
-##   - Back and Next (or Begin on page 5) are visible, below the parchment, and do not overlap it;
+##   - Back and Next (or Begin on page 6) are visible, below the parchment, and do not overlap it;
 ##   - the step bar, title and reason line do not overlap the parchment.
 ## Shots land in user:// (%APPDATA%\Godot\app_userdata\Path Against Heaven\) as
 ##   shot_<SHOT_TAG>_<SHOT_SIZE>_t<text%>_<page>.png
@@ -105,8 +105,8 @@ func _initialize() -> void:
 				cr.chosen = {"metal": true, "water": true}
 				cr.choice_talent = {"physique": "war_body", "bone": "jade_marrow", "eye": ""}
 				cr.placement = {"body": 2, "fortune": 2}
-			for p in 5:
-				if mode == "choice" and p < 2:
+			for p in 6:
+				if mode == "choice" and p < cr.ROOT:
 					continue
 				await _page(cr, p)
 				var bad: String = _fits(cr.page_scroll)
@@ -115,9 +115,9 @@ func _initialize() -> void:
 				check(bad_side == "", "%s %d%% %s page %d sidebar fits%s" % [sz, pct, mode, p + 1, "" if bad_side == "" else " — " + bad_side])
 				var ov: String = _overlaps(cr)
 				check(ov == "", "%s %d%% %s page %d: buttons, step bar and reason line clear of the parchment%s" % [sz, pct, mode, p + 1, "" if ov == "" else " — " + ov])
-				check(cr.back_btn.visible and (cr.next_btn.visible != cr.begin_btn.visible) and (cr.begin_btn.visible == (p == 4)), "%s %d%% %s page %d: Back plus Next (Begin on page 5) visible" % [sz, pct, mode, p + 1])
+				check(cr.back_btn.visible and (cr.next_btn.visible != cr.begin_btn.visible) and (cr.begin_btn.visible == (p == cr.FINAL)), "%s %d%% %s page %d: Back plus Next (Begin on page 6) visible" % [sz, pct, mode, p + 1])
 				if shoot and (pct == 168 or p >= 1):
-					if p == 2 or p == 3:   # let the stone and the tablets finish their ceremony
+					if p == cr.ROOT or p == cr.TALENTS:   # let the stone and the tablets finish their ceremony
 						for i in 150:
 							await process_frame
 					await _shot("t%d_%s_p%d" % [pct, mode, p + 1])

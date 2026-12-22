@@ -9,6 +9,7 @@ extends SceneTree
 ## "SCROLL" lines (not findings) name the screens whose content needs a vertical scroll.
 ## Shots land in user:// as screen_<size>_t<text>_<name>.png. All six combinations run by default; one of them:
 ## SHOT_SIZE=1920x1080 TEXT=168 xvfb-run -a godot --rendering-driver opengl3 --fixed-fps 20 -s res://tests/render_screens.gd
+const FakeYouth := preload("res://tests/fake_youth.gd")
 var sub: SubViewport
 var tag := ""
 var bad := 0
@@ -163,6 +164,8 @@ func _all_screens() -> void:
 		await _event_screens()
 	if _want("map"):
 		await _map_screens()
+	if _want("age"):
+		await _age_screens()
 	if _want("create"):
 		await _create_screens()
 	if _want("combat"):
@@ -372,7 +375,60 @@ func _map_screens() -> void:
 	await _shot("map_ambush", h)
 	await _drop(h)
 
+## DESIGN/25: the Look page, every group, both genders, with today's stand-in portrait and with youth faces.
+func _look_screens() -> void:
+	for faces in ["", "_faces"]:
+		if faces != "":
+			FakeYouth.on()
+		var h: Control = await _scene("res://scenes/create.tscn")
+		for g in ["male", "female"]:
+			h.look_rng.seed = 5
+			h.gender = "" if h.gender == g else h.gender
+			h._set_gender(g)
+			h._go(h.LOOK)
+			for tab in h.look_page.GROUPS:
+				h.look_page.show_group(tab)
+				h.look_page.locks["Clothes"].button_pressed = tab == "Clothes"
+				await _shot("look%s_%s_%s" % [faces, g, String(tab).to_lower()], h)
+			_look_fits(h)
+			h.look_page.preset("heavy" if g == "male" else "strong")
+			await _shot("look%s_%s_preset" % [faces, g], h)
+		h._go(h.NAME)
+		await _shot("look%s_name" % faces, h)
+		await _drop(h)
+	FakeYouth.off()
+
+## The page needs no scrolling.
+func _look_fits(h: Control) -> void:
+	var sc: ScrollContainer = h.page_scroll
+	var bar := sc.get_v_scroll_bar()
+	if bar.max_value > bar.page + 1.0:
+		_finding("look", "needs %d px more height" % int(bar.max_value - bar.page), h.look_page.group)
+
+## DESIGN/25: the page that opens once at home after the 18th birthday; you in a town, in an event and on your page.
+func _age_screens() -> void:
+	for g in ["male", "female"]:
+		var l := _life("willow_ferry", "willow_ferry")
+		l.c.gender = g
+		l.c.birth_day = l.c.day - 18.2 * Cultivation.DAYS_PER_YEAR
+		l.c.flags.erase("came_of_age")
+		var h: Control = await _scene("res://scenes/residence.tscn")
+		await _shot("age_" + g, h)
+		if not h.age_page.visible:
+			_finding("age", "the page did not open", g)
+		(h.age_page.rows.get_child(0).get_node("slider") as HSlider).value = 0.9
+		await _shot("age_moved_" + g, h)
+		h.age_page.keep.pressed.emit()
+		await _shot("age_town_" + g, h)
+		h._open_character("Equipment")
+		await _shot("age_character_" + g, h)
+		h.char_panel.close_panel()
+		h._play_event("ferry_night" if Director.index().has("ferry_night") else String(Director.index().keys()[0]))
+		await _shot("age_event_" + g, h, 8)
+		await _drop(h)
+
 func _create_screens() -> void:
+	await _look_screens()
 	var h: Control = await _scene("res://scenes/create.tscn")
 	for mode in ["fate", "choice"]:
 		h.root_mode = mode
@@ -381,7 +437,7 @@ func _create_screens() -> void:
 			h.choice_talent = {"physique": "war_body", "bone": "jade_marrow", "eye": ""}
 			h.placement = {"body": 2, "fortune": 2}
 		for i in h.STEPS.size():
-			if mode == "choice" and i < 2:
+			if mode == "choice" and i < h.ROOT:
 				continue
 			h._go(i)
 			h._refresh()
@@ -389,7 +445,7 @@ func _create_screens() -> void:
 				_finding("create", "page did not open", str(i + 1))
 			# let the testing stone and the tablets finish; nothing is drawn meanwhile (run with --fixed-fps 20)
 			sub.render_target_update_mode = SubViewport.UPDATE_DISABLED
-			for f in (400 if i in [2, 3] else 1):
+			for f in (400 if i in [h.ROOT, h.TALENTS] else 1):
 				await process_frame
 			sub.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 			await _shot("create_%s%d" % ["" if mode == "fate" else "choice_", i + 1], h)

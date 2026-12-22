@@ -56,7 +56,7 @@ func _initialize() -> void:
 		await process_frame
 	check(cr.home_map.btns.size() == 6, "creation shows six homes on the map")
 	check(cr.home_map.btns.qinghe_city.button_pressed and cr.start == "qinghe_city", "Qinghe City is selected by default")
-	cr._go(1)   # 1.7: the homes are page 2
+	cr._go(cr.HOME)
 	for i in 3:
 		await process_frame
 	var mid: Control = cr.page_scroll
