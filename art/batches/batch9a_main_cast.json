@@ -210,7 +210,7 @@
    "recipe": "manhua",
    "prompt": "1man, solo, adult man, 35 years old, {YEW}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
    "mature": false,
-   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl, long hair, gradient hair, extra fingers, fused fingers"
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl, gradient hair, extra fingers, fused fingers"
   }
  ]
 }

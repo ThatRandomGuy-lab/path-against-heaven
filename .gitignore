@@ -6,3 +6,6 @@ builds/
 __pycache__/
 art/raw/
 art/manifest.json.lock
+.comfyui/
+comfyui.log
+gpu_results.zip
