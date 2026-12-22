@@ -61,8 +61,8 @@
 | 3.1b Prices that move, with reasons, and the guild's price board | ✅ in the game |
 | 3.1c Auction with live bidding, and a proud loser on the road | ✅ in the game (`DESIGN/shots/kit/auction.jpg`) |
 | 3.1d City lord's hall, the law, and work for the city | ✅ in the game (`DESIGN/shots/kit/law.jpg`) |
-| 3.1e Small requests | ⬜ approved (2 or 3 people a month) |
-| 3.1f Tests, balance, playtest build 6 | ⬜ |
+| 3.1e Small wishes of the thirty (2 or 3 a month) | ✅ in the game (`DESIGN/shots/kit/wishes.jpg`) |
+| 3.1f Tests, balance, playtest build 6 | 🔨 |
 
 **Checks (2026-12-22, 3.1a):** 37 test suites pass (the bullet test alone, 5.6 ms, limit 8.0); the town test now has over 5,000 checks. 24 of 24 screen scans pass with the three districts and all 14 menus. The balance suites were not run again: no price or rule changed.
 

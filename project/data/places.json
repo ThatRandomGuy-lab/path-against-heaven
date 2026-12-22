@@ -4,6 +4,8 @@
  "ev_city_gate": {"pic": "ev_city_gate", "light": [1.0, 0.98, 0.94], "pieces": []},
  "ev_city_cells": {"pic": "ev_city_cells", "light": [0.7, 0.72, 0.86], "pieces": []},
  "ev_city_wall_night": {"pic": "ev_city_wall_night", "light": [0.66, 0.7, 0.96], "pieces": []},
+ "ev_city_market": {"pic": "ev_city_market", "light": [1.0, 0.98, 0.94], "pieces": []},
+ "ev_city_market_night": {"pic": "ev_city_market_night", "light": [0.66, 0.7, 0.96], "pieces": []},
  "ev_river_road": {"pic": "ev_river_road", "light": [1.0, 0.96, 0.88], "pieces": []},
  "ev_river_wall": {"pic": "ev_river_wall", "light": [1.0, 0.98, 0.96], "pieces": []},
  "ev_hu": {"pic": "ev_pickpocket", "flip": true, "grade": {"turn": 0.23, "sat": 0.8, "light": 0.8}, "light": [0.8, 0.98, 0.84], "pieces": [{"p": "lantern", "at": [556, 300], "s": 0.62, "grade": {"turn": 0.27, "sat": 0.85, "light": 0.95}}, {"p": "lantern", "at": [128, 356], "s": 0.42, "grade": {"turn": 0.27, "sat": 0.85, "light": 0.85}}]},
@@ -189,6 +191,10 @@
  "city_arrest": [
   {"town": "captain", "g": "", "robe": "servant", "age": 42, "span": 80},
   {"as": "city guard", "g": "m", "robe": "servant", "hue": [0.0, 0.8, 0.7], "face": "rough", "hair": ["topknot", "2a2422"], "age": 31, "span": 80}],
+ "wish_thief": [
+  {"wish": "giver", "g": "", "age": 30, "span": 80}],
+ "wish_quarrel": [
+  {"wish": "giver", "g": "", "age": 30, "span": 80}, {"wish": "other", "g": "", "age": 30, "span": 80}],
  "city_arrest@ev_city_cells": [],
  "city_watch": [
   {"town": "captain", "g": "", "robe": "servant", "age": 42, "span": 80}],

@@ -165,6 +165,8 @@ func _parse_story() -> void:
 	story.bind_external_function("law", self, "_x_law", true)
 	story.bind_external_function("gate_end", self, "_x_gate_end", false)
 	story.bind_external_function("job_done", self, "_x_job_done", false)
+	story.bind_external_function("wish", self, "_x_wish", true)
+	story.bind_external_function("wish_end", self, "_x_wish_end", false)
 	story.bind_external_function("look", self, "_x_look", true)
 	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
@@ -563,6 +565,13 @@ func _x_gate_end(how):
 
 func _x_job_done(id):
 	return CityLaw.job_done(life, String(id))
+
+## DESIGN/28 e: the small wishes of the thirty.
+func _x_wish(what):
+	return int(Wishes.mine(life).get("twist", 1)) if String(what) == "twist" else Wishes.word(life, String(what))
+
+func _x_wish_end(how):
+	return Wishes.finish(life, String(how))
 
 func _x_captives():
 	return (life.c.flags.get("captives", []) as Array).size()

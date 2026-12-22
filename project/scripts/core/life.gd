@@ -233,7 +233,7 @@ func gear_price(id: String, store: String) -> int:
 	var mk: Dictionary = WorldMap.MARKETS.get(store, {})
 	if not (mk.get("gear", []) as Array).has(id):
 		return 0
-	return int(round(int(Gear.ITEMS[id].price) * float(mk.get("buy", 1.0)) * charm_mult() * Prices.mult(self, id, store) * CityLaw.markup(self, store)))
+	return int(round(int(Gear.ITEMS[id].price) * float(mk.get("buy", 1.0)) * charm_mult() * Prices.mult(self, id, store) * CityLaw.markup(self, store) * Wishes.discount(self, store)))
 
 func buy_gear(id: String, store: String) -> bool:
 	var p := gear_price(id, store)
@@ -635,7 +635,7 @@ func price(id: String, store: String) -> int:
 	if store != "sect" and not mk.is_empty() and not (mk.stock as Array).has(id):
 		return 0
 	var mult := float(mk.get("buy", 1.0))
-	mult *= Prices.mult(self, id, store) * CityLaw.markup(self, store)   # DESIGN/28 b: raid, tide, harvest, river; d: your name
+	mult *= Prices.mult(self, id, store) * CityLaw.markup(self, store) * Wishes.discount(self, store)   # DESIGN/28 b: raid, tide, harvest, river; d: your name; e: your friends
 	if Cultivation.QUICK_PRICES.has(id):
 		return int(round(Cultivation.QUICK_PRICES[id] * (1.0 if store == "sect" else 1.2 * mult)))
 	var it: Dictionary = Cultivation.HUB_ITEMS.get(id, {})

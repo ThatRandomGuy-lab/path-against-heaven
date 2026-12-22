@@ -10,7 +10,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | L0 | The plan (`DESIGN/21`) | ✅ approved |
 | L1 | Test region: a village you click through, 10 people and 5 buildings from parts (11 tasks in `DESIGN/21`) | 🔨 playtest build 3 is out, waiting for your yes (fight figures moved to L2) |
 | L2 | People kit, new character creation with sliders, looks that change with age (`DESIGN/25`, `26`), the named people and all event scenes from parts (`27`), first sounds | 🔨 all but the sounds is in the game |
-| L3 | Building kit and the whole Qinghe region; Qinghe City first (`DESIGN/28`) | 🔨 3.1a done: three clickable districts, 30 people, split shops. **3.2 done: every place has its own mix-and-match picture (`DESIGN/29`).** **3.1b done: prices move, with reasons, and the guild has a price board.** **3.1c done: the auction house holds sales with live bidding.** **3.1d done: a bad name costs you at the gate, and work for the city mends it.** Next (approved): 3.1e requests, 3.1f build 6 |
+| L3 | Building kit and the whole Qinghe region; Qinghe City first (`DESIGN/28`) | 🔨 3.1a done: three clickable districts, 30 people, split shops. **3.2 done: every place has its own mix-and-match picture (`DESIGN/29`).** **3.1b done: prices move, with reasons, and the guild has a price board.** **3.1c done: the auction house holds sales with live bidding.** **3.1d done: a bad name costs you at the gate, and work for the city mends it.** **3.1e done: two or three people a month have a small wish.** Next: 3.1f build 6 |
 | L4 | Living world: 60 people, then 300 (L4a–L4d) | ⬜ |
 | L5 | Allies in fights, alchemy, crafting | ⬜ |
 | L6 | Romance, children, heirs and legacy | ⬜ |

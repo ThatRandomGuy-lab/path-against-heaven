@@ -36,6 +36,10 @@ static func layers(l: Life, event: String, d: Dictionary) -> Array:
 	if d.has("bidder"):   # the proud loser of the last sale
 		var b := Auction.rival(l)
 		return PersonLook.portrait(b.look, Town.age(l, b), Town.LIFESPAN, b.dress)
+	if d.has("wish") and Town.has(Wishes.PLACE):   # somebody of the thirty, and whom they quarrel with
+		var m := Wishes.mine(l)
+		var q := Wishes.person(l, String(m.get("role", "fruiter") if d.wish == "giver" else m.get("other", "fishseller")))
+		return PersonLook.portrait(q.look, Town.age(l, q), Town.LIFESPAN, Town.robe(q))
 	if d.has("town") and Town.has(l.c.location):
 		for p in Town.folk(l, l.c.location):
 			if p.role == d.town:

@@ -290,6 +290,11 @@ static func talk(l: Life, p: Dictionary) -> Array:
 		out.append(FIRST[p.trait])
 		if String(p.before) != "":
 			out.append("\"You knew %s? Gone, some time ago now. I do this work these days.\"" % p.before)
+	elif Wishes.friend(l, p) > 0:   # DESIGN/28 e: you helped them
+		out.append(Wishes.HELLO[p.trait])
+		var tip := Wishes.tip(l, p)
+		if tip != "":
+			out.append(tip)
 	else:
 		out.append(HELLO[p.trait][h % 2])
 	if World.burned(l, l.c.location):

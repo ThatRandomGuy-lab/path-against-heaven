@@ -83,6 +83,8 @@ func _ready() -> void:
 				_message("A hidden spot", [hs])
 			elif life.world.has("spoils"):
 				_open_spoils.call_deferred()   # spoils from a fight on the road
+			if String(arr.letter) != "" and hs == "" and not life.world.has("spoils"):   # else the journal tells it
+				_message("The letter is delivered", [arr.letter])
 			if not (arr.lines as Array).is_empty() and hs == "" and not life.world.has("spoils"):
 				_message("Mission complete", arr.lines)
 			if String(arr.event) != "":
@@ -1310,17 +1312,18 @@ func _show_side(p: Dictionary, others: bool) -> void:
 	side_box.add_child(jb)
 	if not others:
 		return
-	var tb := _btn("Talk", func(): _open_talk(p), side_box)
+	var marks := Wishes.marks(life)
+	var tb := _btn({"wish": "Talk (has a small wish)", "mine": "Talk (waits for you)"}.get(marks.get(p.role, ""), "Talk"), func(): _open_talk(p), side_box)
 	tb.name = "talk_" + String(p.role)
 	var rest := Town.at(life, at_place).filter(func(q): return q.role != p.role)
 	if at_place == "home" or rest.is_empty():   # the homes' menu lists everybody itself
 		return
 	side_box.add_child(Ui.label("Also here", 22, Color(0.4, 0.12, 0.07)))
 	for q in rest:
-		_person_row(q, side_box, q.name)
+		_person_row(q, side_box, q.name, marks.get(q.role, ""))
 
 ## One person of a list: small portrait and name.
-func _person_row(p: Dictionary, parent: Control, text: String) -> void:
+func _person_row(p: Dictionary, parent: Control, text: String, mark := "") -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1337,26 +1340,51 @@ func _person_row(p: Dictionary, parent: Control, text: String) -> void:
 	frame.add_theme_stylebox_override("panel", fs)
 	frame.add_child(pic)
 	row.add_child(frame)
+	if mark != "":
+		frame.add_child(_wish_mark(mark))
 	var b := _btn(text, func(): _open_talk(p), row)
 	b.name = "talk_" + String(p.role)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
+## The small mark of somebody with a wish: red "!" = has one, gold "!" = waits for you.
+func _wish_mark(kind: String) -> Label:
+	var m := Ui.label("!", 17, Color(1, 0.96, 0.86) if kind == "wish" else Color(0.2, 0.08, 0.03))
+	m.name = "mark"
+	var d := Ui.fs(17) * 1.4
+	m.custom_minimum_size = Vector2(d, d)
+	m.size_flags_horizontal = Control.SIZE_SHRINK_END
+	m.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	m.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	m.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var s := StyleBoxFlat.new()
+	s.bg_color = Color(0.72, 0.13, 0.08) if kind == "wish" else Color(0.95, 0.75, 0.25)
+	s.border_color = Color(0.2, 0.08, 0.05)
+	s.set_border_width_all(2)
+	s.set_corner_radius_all(int(d))
+	m.add_theme_stylebox_override("normal", s)
+	return m
+
 func _folk_grid(people: Array, with_place: bool) -> void:
 	var g := _grid()
+	var marks := Wishes.marks(life)
 	for p in people:
 		var line := "%s, %d · %s" % [p.name, floori(Town.age(life, p)), Town.job(p)]
 		if with_place:
 			line = "%s, %d\n%s · %s" % [p.name, floori(Town.age(life, p)), Town.job(p), Town.place_name(c.location, Town.place_of(life, p)).get_slice(" (", 0)]
-		_person_row(p, g, line)
+		_person_row(p, g, line, marks.get(p.role, ""))
 
 func _open_folk() -> void:
 	at_place = ""
 	_open_dialog("People of %s: where they are today" % life.here().get("name", ""))
+	var marks := Wishes.marks(life)
+	if not marks.is_empty():
+		_text("Small wishes this month", 26, Color(0.4, 0.12, 0.07))
+		_folk_grid(Town.folk(life, c.location).filter(func(p): return marks.has(p.role)), true)
 	var ds := Town.districts(c.location)
 	for id in (ds if not ds.is_empty() else [""]):   # a city's list goes by where people are today
 		if id != "":
 			_text(Town.view(c.location, id).name, 26, Color(0.4, 0.12, 0.07))
-		_folk_grid(Town.folk(life, c.location).filter(func(p): return Town.district_of(c.location, Town.place_of(life, p)) == id), true)
+		_folk_grid(Town.folk(life, c.location).filter(func(p): return not marks.has(p.role) and Town.district_of(c.location, Town.place_of(life, p)) == id), true)
 	_btn("Close", _close_dialog)
 
 func _open_talk(p: Dictionary) -> void:
@@ -1365,12 +1393,56 @@ func _open_talk(p: Dictionary) -> void:
 	_show_side(p, false)
 	for ln in Town.talk(life, p):
 		_text(String(ln), 24)
+	_wish_talk(p, from)
 	life.autosave()
 	_btn("Back", func():
 		if from == "":
 			_open_folk()
 		else:
 			_town_spot(from))
+
+## DESIGN/28 e: what somebody would like from you, or what you promised them.
+func _wish_talk(p: Dictionary, from: String) -> void:
+	var mark := String(Wishes.marks(life).get(p.role, ""))
+	if mark == "":
+		return
+	var again := func():
+		at_place = from
+		_open_talk(p)
+	if mark == "wish":
+		var w := Wishes.offer_of(life, p.role)
+		_text(Wishes.words(w), 24, Color(0.4, 0.12, 0.07))
+		var b := _btn("Promise to %s" % Wishes.task(w), func():
+			var ev := Wishes.take(life, p.role)
+			life.autosave()
+			if ev != "":
+				_close_dialog()
+				_play_event(ev)
+			else:
+				again.call())
+		b.name = "promise"
+		var m := Wishes.mine(life)
+		if not m.is_empty():
+			b.disabled = true
+			_text("You have given your word to %s already. One promise at a time." % Wishes.person(life, m.role).name, 20, Color(0.24, 0.18, 0.13))
+		return
+	var mine := Wishes.mine(life)
+	_text("You promised to %s. %s waits %d more days." % [Wishes.task(mine), p.name, ceili(float(mine.until) - life.c.day)], 22, Color(0.4, 0.12, 0.07))
+	var g := _btn(Wishes.give_text(life), func():
+		var ev := Wishes.event_of(mine)
+		if ev != "":
+			_close_dialog()
+			_play_event(ev)
+			return
+		var got := Wishes.finish(life)
+		life.autosave()
+		_refresh()
+		_message("%s · %s" % [p.name, Town.job(p)], [Wishes.THANKS[p.trait], got]))
+	g.name = "keep"
+	g.disabled = not Wishes.ready(life)
+	_btn("Say that you cannot do it", func():
+		Wishes.data(life).mine = {}
+		again.call())
 
 func _town_tavern() -> void:
 	_open_dialog(Town.place_name(c.location, "tavern"))
@@ -1581,6 +1653,8 @@ func _open_journal() -> void:
 		_text("· " + String(ln), 20)
 	if c.sect != "":
 		_text("Contribution: %d points (%s)" % [c.contribution, c.sect], 20, Color(0.24, 0.18, 0.13))
+	for ln in Wishes.journal(life):
+		_text("· " + String(ln), 20)
 	for ln in Auction.journal(life):
 		_text("· " + String(ln), 20)
 	for ln in BountyHall.journal(life):

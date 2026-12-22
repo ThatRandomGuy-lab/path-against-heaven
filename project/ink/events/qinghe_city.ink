@@ -220,3 +220,112 @@ The river has eaten a hole into the harbour wall, as wide as two carts. The fore
     The first stone rises by itself, and forty people stop breathing. After that they only show you where. In twelve days it is done. "Come back," says the foreman. "Come back every year."
     {job_done("wall")}
     -> END
+
+// ---- e: the wishes of the thirty. wish("giver"), wish("other"), wish("goods"), wish("twist") come from Wishes;
+// wish_end("yes" | "half" | "no") settles the promise and says what you get.
+
+=== wish_thief ===
+# id: wish_thief
+# title: Somebody Comes at Night
+# trigger: service
+# weight: 1
+# cg: ev_city_market_night
+# kind: wish
+~ temp who = wish("twist")
+~ wait(1)
+When the lamps are out, you and {wish("giver")} sit down behind a pile of baskets. {wish("giver")} has brought a ladle, "for the fight". Now and then the ladle nods, and wakes up again.
+You look at the place where the {wish("goods")} are kept.
+{
+- who == 1:
+    The cloth over them has a hole near the ground, no wider than a hand. Three grey hairs hang on its edge.
+- who == 2:
+    On the paving stones there is a drop of lamp oil, and then another. They come from the street, stop here, and go back to the street, always at the same distance.
+- else:
+    Nothing is broken. The cloth was lifted and laid back carefully, even the fold is right. And on the board lie two copper coins that were not there in the evening.
+}
++ {attr("divine_sense") >= 18} [Close your eyes and listen to the whole street (Divine Sense 18)]
+    You let your sense run over the stones like water. It does not take long.
+    -> wish_thief_found
++ [Watch the ground: this one has four legs]
+    {who == 1:
+        -> wish_thief_found
+    - else:
+        -> wish_thief_lost
+    }
++ [Watch the lantern of the night watchman]
+    {who == 2:
+        -> wish_thief_found
+    - else:
+        -> wish_thief_lost
+    }
++ [Wait for somebody who is hungry, and ashamed of it]
+    {who == 3:
+        -> wish_thief_found
+    - else:
+        -> wish_thief_lost
+    }
+
+=== wish_thief_found ===
+{
+- wish("twist") == 1:
+    She comes a little after midnight: a grey cat, thin, with a white foot. She takes one thing, very politely, and carries it under the steps, where four small voices are waiting. {wish("giver")} lowers the ladle. "Well," says {wish("giver")} after a while. "Then I will have to put out five."
+- wish("twist") == 2:
+    The night watchman comes round the corner, looks left, looks right, and lifts the cloth. "Good evening," you say. He drops the lantern. "It is a long street," he says at last, "and nobody ever offers." From tomorrow on, somebody will. He will also look at this door twice as often.
+- else:
+    An old boatman comes, without a lantern. He lifts the cloth, takes the smallest one, lays down a coin, and puts the fold back. Then he sees you both. Nobody says anything. {wish("giver")} gets up, takes the coin, and puts it back into his hand. "You are paying too much," says {wish("giver")}. "Come by day. We will talk about the price."
+}
+{wish_end("yes")}
+-> END
+
+=== wish_thief_lost ===
+You stare at the wrong shadow until your eyes water. Behind you there is a small sound, no louder than a breath, and when you turn round, the {wish("goods")} are fewer.
+"It is always like that," says {wish("giver")}, and looks at the ladle.
+{wish_end("no")}
+-> END
+
+=== wish_quarrel ===
+# id: wish_quarrel
+# title: Two People Who Are Right
+# trigger: service
+# weight: 1
+# cg: ev_city_market
+# kind: wish
+~ temp what = wish("twist")
+{wish("giver")} takes you along, three steps ahead, and stops in front of {wish("other")}. They look past each other, at two different clouds.
+{
+- what == 1:
+    It is about a ladder. {wish("other")} borrowed it in spring, and gave back two halves of a ladder. "It was half broken when I got it," says {wish("other")}. "Then you had half of it to break," says {wish("giver")}.
+- what == 2:
+    It is about two words. In front of witnesses, {wish("other")} called the work of {wish("giver")} "good enough". "But that was praise!" says {wish("other")}. "It was not," says {wish("giver")}. "I saw your eyebrows."
+- else:
+    It is about the boat race. They had a bet, five spirit stones, and both boats sank. "Mine sank later," says {wish("giver")}. "Mine sank further ahead," says {wish("other")}.
+}
+Then they both look at you.
++ {attr("charm") >= 15} [Sit them down at one table, and order for three (Charm 15)]
+    You ask about something else: the first winter here, the year of the big flood, who pulled whom out of the water. By the second cup they are correcting each other's stories, and by the third they are correcting yours.
+    {wish_end("yes")}
+    -> END
++ {attr("charm") < 15} [§fate:some donkeys are funnier than others§Tell them the one about the two donkeys]
+    ~ temp laughed = chance(0.5)
+    {laughed:
+        You tell it badly. You forget which donkey is which, and have to start again. {wish("other")} is the first to make a sound, and then {wish("giver")} has to sit down on a crate.
+        {wish_end("yes")}
+        -> END
+    - else:
+        There is a long silence. "And which of us," asks {wish("other")}, "is the donkey?" Now they are of one mind, at least.
+        {wish_end("no")}
+        -> END
+    }
++ {stones >= 5} [Put five spirit stones on the crate between them]
+    ~ money(-5)
+    "The city has settled it," you say, "and the city pays." It is not true, and all three of you know it. {wish("other")} pushes two of the stones across. {wish("giver")} pushes one back. It takes a while until the sum is right, and by then they are talking.
+    {wish_end("yes")}
+    -> END
++ [Say that {wish("giver")} is right]
+    "You see," says {wish("giver")}. {wish("other")} looks at you, not angry, only tired, and goes back to work. You were asked to say it, and you have said it.
+    {wish_end("half")}
+    -> END
++ [Say that {wish("other")} is right]
+    "You see," says {wish("other")}. {wish("giver")} looks at you for a long time. "I brought you along," says {wish("giver")}, "for that?"
+    {wish_end("no")}
+    -> END

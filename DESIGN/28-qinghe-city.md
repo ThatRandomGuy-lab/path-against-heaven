@@ -1,6 +1,6 @@
 # 28 · Qinghe City 清河城 (L3.1)
 
-State: **decided with you 2026-12-22 (two question rounds). Part a is in the game; you approved the details of parts b to e the same day.** Picture: `DESIGN/shots/kit/qinghe_city.jpg`. Art tool: `tools/building_parts/city.py`.
+State: **decided with you 2026-12-22 (two question rounds). All parts (a to e) are in the game.** Picture: `DESIGN/shots/kit/qinghe_city.jpg`. Art tool: `tools/building_parts/city.py`.
 
 ## Your decisions
 | Topic | Decision |
@@ -112,12 +112,28 @@ Checks: 13,152 in `tests/test_auction.gd`.
 
 - Pictures: five new event pictures by mix and match (`tools/places/events.py`): city gate, cells, wall at night, river road, river wall. 0 Buzz.
 
-## e · Requests (after d)
+## e · Small wishes (in the game, `shots/kit/wishes.jpg`)
 - Two or three of the 30 have a wish each month *(your choice)*; a small mark in the People list shows who: bring something, carry a letter to another town, find out who steals from the stall, settle a quarrel. One at a time.
 - Reward: 3 to 15 spirit stones or a small thing, and they remember it: a friendlier greeting, a small discount, a tip.
+
+**How it works in the game** (`project/scripts/core/wishes.gd`, two events in `qinghe_city.ink`; *numbers filled in by me*):
+- **People** lists the wishes of the month first. A red mark means "has a wish", a gold one "waits for you". The mark also shows beside a place's menu. Talk to them to hear it and to promise.
+- They wait 90 days. You can say that you cannot do it, at no cost.
+
+| Wish | What you do |
+|---|---|
+| Bring something (14 people) | hides, bones, a tusk, a feather; they always pay more than the usual price |
+| Carry a letter (5 letters) | to Willow Ferry or the Hunters' Camp, then come back and tell |
+| Somebody comes at night (8 people) | one night, one clue, three guesses; Divine Sense 18 sees everything |
+| Settle a quarrel (12 pairs) | Charm 15, a joke (half the time), five stones on the table, or take a side |
+
+- A good deed also mends your name (infamy −5).
+- A friend greets you warmly even when the city looks away, and gives a tip: what sells well now, when the next auction is, who else has a wish. Each friend among the seven traders takes 2% off the city's prices, 6% at most, and the price says so: `(▼ your friends)`.
+- When somebody dies, the next one in that job has to get to know you first.
+- The city lord never asks. Below infamy 30 everybody may ask you; above it only the tavern, the harbour and your friends.
 
 ## The pleasure house
 Wine, zither, gossip: three pieces of news for 6 spirit stones (a tavern gives one or two for 3). The door is closed to you until you are 18, checked in code. For now nothing more happens there; adult scenes come with romance (L6), behind the same check.
 
 ## Tests
-`test_town`: every place in every district can be clicked, opens its menu and closes again; 30 people with different names through 300 years; the split shops sell exactly what the old market sold; the pavilion is closed at 17 and open at 18. Screens group `city`.
+`test_town`: every place in every district can be clicked, opens its menu and closes again; 30 people with different names through 300 years; the split shops sell exactly what the old market sold; the pavilion is closed at 17 and open at 18. `test_prices`, `test_auction`, `test_law`, `test_wishes`: one for each part b to e. Screens group `city`.

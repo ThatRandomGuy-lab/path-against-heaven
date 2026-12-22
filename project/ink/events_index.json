@@ -1378,6 +1378,34 @@
    "dark": false,
    "kind": "job"
   },
+  "wish_thief": {
+   "title": "Somebody Comes at Night",
+   "trigger": "service",
+   "region": "",
+   "location": "",
+   "weight": 1,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_city_market_night",
+   "adult": false,
+   "dark": false,
+   "kind": "wish"
+  },
+  "wish_quarrel": {
+   "title": "Two People Who Are Right",
+   "trigger": "service",
+   "region": "",
+   "location": "",
+   "weight": 1,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "ev_city_market",
+   "adult": false,
+   "dark": false,
+   "kind": "wish"
+  },
   "ferry_toll": {
    "title": "The Ferryman's Toll",
    "trigger": "travel",

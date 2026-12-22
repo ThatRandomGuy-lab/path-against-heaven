@@ -350,6 +350,51 @@ func _city_screens() -> void:
 			await _shot("city_law_cells", h)
 		h.events.visible = false
 	l.c.infamy = 0.0
+	# small wishes (DESIGN/28 e): the marks in the People list, a wish, a promise, thanks, a friend, the two events
+	var day0: float = l.c.day
+	var shown := {}
+	for i in 200:
+		for w in Wishes.offers(l):
+			if shown.has(w.kind) or shown.size() < 1 and w.kind != "bring":
+				continue
+			shown[w.kind] = true
+			var who := Wishes.person(l, w.role)
+			if w.kind == "bring":
+				h._town_spot(Town.place_of(l, who))
+				await _shot("city_wish_place", h)
+				h._open_talk(who)
+				await _shot("city_wish_asks", h)
+				Wishes.take(l, w.role)
+				h._open_folk()
+				await _shot("city_wish_people", h)
+				l.c.materials[Wishes.BRING[w.role][int(w.k)][0]] = 5
+				h._open_talk(who)
+				await _shot("city_wish_promise", h)
+				for b in h.dialog_box.find_children("keep", "Button", true, false):
+					b.pressed.emit()
+				await _shot("city_wish_thanks", h)
+				h._open_talk(who)
+				await _shot("city_wish_friend", h)
+				h._close_dialog()
+			elif w.kind == "letter":
+				Wishes.take(l, w.role)
+				l.c.location = Wishes.LETTERS[int(w.k)][0]
+				var told := Wishes.on_arrive(l)
+				l.c.location = "qinghe_city"
+				h._message("The letter is delivered", [told])
+				await _shot("city_wish_letter", h)
+				Wishes.data(l).mine = {}
+				h._close_dialog()
+			else:
+				h._play_event(Wishes.take(l, w.role))
+				await _shot("city_wish_" + w.kind, h)
+				h.events.visible = false
+				Wishes.data(l).mine = {}
+			break
+		if shown.size() == 4:
+			break
+		l.c.day += 30.0
+	l.c.day = day0
 	# the busiest price board: a raid, a tide fading and a lot sold (DESIGN/28 b)
 	l.world["raid"] = {"stage": "active", "end": l.c.day + 60.0}
 	l.world.tide = {"stage": "", "end": l.c.day - 20.0}

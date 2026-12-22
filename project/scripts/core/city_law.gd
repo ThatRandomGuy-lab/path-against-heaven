@@ -45,7 +45,7 @@ static func markup(l: Life, store: String) -> float:
 	return MARKUP if store == "qinghe" and level(l) > 0 else 1.0
 
 static func cold(l: Life, p: Dictionary) -> bool:
-	return l.c.location == PLACE and level(l) > 0 and not p.role in WARM
+	return l.c.location == PLACE and level(l) > 0 and not p.role in WARM and Wishes.friend(l, p) == 0   # a friend stays a friend
 
 static func fine(l: Life) -> int:
 	return roundi(l.c.infamy)
