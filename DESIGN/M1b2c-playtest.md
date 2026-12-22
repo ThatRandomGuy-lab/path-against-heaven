@@ -1,12 +1,12 @@
 # M1b.2c playtest checklist (draft: the build is not out yet)
 
-Start a **new life**: saves from 2b don't carry over. A Qi Condensation life should take 20–30 minutes. You don't need to do everything; the ★ rows matter most.
+Start a **new life**: saves from 2b don't carry over. Cultivating and hunting alone, a Qi Condensation life should take 20–30 minutes; missions, events and secret realms can make it one to two hours. You don't need to do everything; the ★ rows matter most.
 
 ## Every start
 | | Try this | Tell me |
 |---|---|---|
 | ★ | Make a character through the 5 creation pages, once with Fate and once with Choice | Anything cut off, overlapping or unclear? |
-| ★ | Play one life to Foundation Establishment | How long did it take? Where did it drag? |
+| ★ | Play one life to Foundation Establishment | How long did it take, and how much extra content did you do? Did travel events come too often? |
 | ★ | Press 1–5 during auto-battle | Does the item work, and does auto stay on? |
 | ★ | Watch auto-battle in a tribulation | It now dodges almost every bolt. Good, or too safe? |
 | | Read a few events and menus | Any word that breaks the xianxia mood? |
@@ -31,6 +31,6 @@ Start a **new life**: saves from 2b don't carry over. A Qi Condensation life sho
 ## Decisions I need from you
 1. **Root pace:** a Heavenly root is about 1.5× faster than a five-element root. Does it feel special enough?
 2. **Tribulation auto-dodge:** keep it, or make auto miss sometimes?
-3. **Rewards:** did you ever have more spirit stones than you could use?
+3. **Rewards:** did you buy equipment, and did you still have more spirit stones than you could use?
 4. **Eyes** get 1 Fate reroll, **Choice** allows minor talents only, and on **Mortal** difficulty a curse cripples instead of killing. Keep all three?
 5. **Sound:** the game has none yet. Should it be the next step?

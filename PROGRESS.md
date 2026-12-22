@@ -115,7 +115,7 @@
 
 ## Open questions
 - 2026-12-22: **Art style change started** (`DESIGN/18`): you want a 2D manhua look for everything, mix-and-match creation, the full redo after the M1b.2c playtest. Style test 8a: 80 Buzz. **You picked C** for everything; Large mix-and-match, robe by sect and rank, fighter fully matches. Parts pilot 8b + 8c: **88 Buzz**, passed. Total spent 3,660. Full redo about 4,600–5,100 Buzz, after the playtest.
-- None blocking. **2.10 in progress (plan: DESIGN/15 §11).** M1b.2c stage 2: 2.1–2.9 done (2.9 art: 108 Buzz, ≈769 left of the M1b.2 cap); proofread P.1–P.3 done (UI/data, story/world with "Lead the raid" behind the dark toggle, glossary + screenshot review). Next: 2.10 (balance incl. the 1.45× root-pace ratio, tests, renders, builds, report), then your playtest.
+- None blocking. **2.10 in progress (plan: DESIGN/15 §11): a, b, c ✅ (no tuning: 20–30 min means the core loop, your call), d and e running, f next.** M1b.2c stage 2: 2.1–2.9 done (2.9 art: 108 Buzz, ≈769 left of the M1b.2 cap); proofread P.1–P.3 done (UI/data, story/world with "Lead the raid" behind the dark toggle, glossary + screenshot review). Next: 2.10 (balance incl. the 1.45× root-pace ratio, tests, renders, builds, report), then your playtest.
 - Proposed in 2a, still to confirm at your next playtest: eyes get 1 Fate reroll; Choice mode allows minor talents only; Mortal difficulty cripples instead of killing on a cursed doom.
 - All design phases 1–9 approved. M0 tech prototype in progress.
 

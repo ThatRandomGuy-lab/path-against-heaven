@@ -295,3 +295,5 @@ Medians over 20 lives per start; everyone reaches Foundation, no deaths, no stal
 - The bot goes home after every errand, which adds roads and travel events.
 - It never buys equipment or most pills, so the surplus is overstated.
 - Event time is an estimate (40 s to read, 90 s per fight), and event fights give no loot here.
+
+**2.10b decision (you, 2026-12-22): no tuning.** The 20–30 minutes mean the **core loop only**; content is extra time the player chooses. Stones stay as they are and are judged at the playtest (a full spirit-grade set costs about 2,500, which the bot never buys).
