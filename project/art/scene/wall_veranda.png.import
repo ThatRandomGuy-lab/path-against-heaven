@@ -3,15 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqo2r4di5losy"
-path="res://.godot/imported/wall_veranda.png-0d2cae5835ebe21430a3a866ca1db74a.ctex"
-metadata={
-"vram_texture": false
-}
+valid=false
 
 [deps]
 
 source_file="res://art/scene/wall_veranda.png"
-dest_files=["res://.godot/imported/wall_veranda.png-0d2cae5835ebe21430a3a866ca1db74a.ctex"]
 
 [params]
 

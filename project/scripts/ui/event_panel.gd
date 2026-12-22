@@ -238,7 +238,7 @@ func _parse_story() -> void:
 	for f in ["money", "give", "mat", "insight", "injure", "wait", "setflag", "rumour", "chance", "log", "goto",
 			"gain_cave", "dao", "spring_flow", "defend_ferry", "infamy", "lose_talent",
 			"show_root", "hide_mutation", "exam_silence", "exam_result", "recommend", "root_unveil", "guest_join",
-			"task_done", "rank_up", "late_enter", "like", "trait", "remember", "look_set", "story_end"]:
+			"task_done", "rank_up", "late_enter", "like", "trait", "remember", "look_set", "story_end", "soul_do"]:
 		story.bind_external_function(f, self, "_x_" + f, false)
 	story.bind_external_function("flag", self, "_x_flag", true)
 	story.bind_external_function("persona", self, "_x_persona", true)
@@ -259,6 +259,8 @@ func _parse_story() -> void:
 	story.bind_external_function("wish_end", self, "_x_wish_end", false)
 	story.bind_external_function("look", self, "_x_look", true)
 	story.bind_external_function("night", self, "_x_night", true)
+	for f3 in ["soul", "soul_is", "soul_can"]:
+		story.bind_external_function(f3, self, "_x_" + f3, true)
 	for f2 in ["realm_pass", "realm_clear", "manual", "promote", "escort_result", "bounty_result", "raid_defend", "raid_lead", "buy_captive", "intimidate", "cp", "give_captive"]:
 		story.bind_external_function(f2, self, "_x_" + f2, false)
 
@@ -559,6 +561,19 @@ func _x_look_set(part, value):
 ## DESIGN/32: what you answered in the opening ("tea": thanked, cold, silent · "disciples": accused, asked, drew), "" if skipped.
 func _x_night(what):
 	return String((Story.state(life).night as Dictionary).get(String(what), ""))
+
+## DESIGN/36: the person of an event that grew out of somebody's life.
+func _x_soul(what):
+	return Arcs.word(life, String(what))
+
+func _x_soul_is(what):
+	return Arcs.is_so(life, String(what))
+
+func _x_soul_can(what):
+	return Arcs.can(life, String(what))
+
+func _x_soul_do(what):
+	Arcs.act(life, String(what))
 
 func _x_story_end(how):
 	Story.finish(life, String(how))

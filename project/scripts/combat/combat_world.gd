@@ -249,6 +249,8 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	entities.add_child(a)
 	var enc_names: Dictionary = (ENCOUNTERS.get(String(life_opts.get("encounter", "")), {}) as Dictionary).get("names", {})
 	var look := Looks.foe(type, String(enc_names.get(type, d.name)), actors.size())
+	if life_opts.has("foe") and team_of_foe:   # DESIGN/35: with their own hair, robe and body
+		look = life_opts.foe.look
 	a.setup(self, look.get("rig", d.rig), d.scale, 1)
 	a.set_look(look)
 	a.home = pos
@@ -765,6 +767,9 @@ const ENCOUNTERS := {
 		"names": {"rogue": "Caravan Raider", "caster": "Raider Adept"}},
 	"outer_exam": {"spar": true, "name": "Outer-disciple examination", "enemies": [["rogue", 1]],
 		"names": {"rogue": "Examining Senior Brother"}},
+	# DESIGN/35: somebody of the world (Life.fight_opts puts the person into opts.foe)
+	"soul_spar": {"spar": true, "name": "A friendly fight", "enemies": [["rogue", 1]]},
+	"soul_duel": {"name": "A duel", "enemies": [["rogue", 1]]},
 	# DESIGN/32: the opening
 	"prologue_army": {"name": "The ninth terrace · three hundred masters", "enemies": [["rogue", 5], ["caster", 4], ["hunter", 4], ["elder", 1]],
 		"names": {"rogue": "Sect Master", "caster": "Grand Elder", "hunter": "Ancestor", "elder": "Flame-Beard Patriarch"},
@@ -776,6 +781,8 @@ const ENCOUNTERS := {
 		"names": {"digger": "Altar Keeper", "caster": "Blood Altar Adept"}},
 }
 const REGION_LOOK := {"qinghe": "hills", "baishou": "baishou", "yunmu": "ravine", "xuezhao": "marsh", "wanbao": "hills"}
+
+var team_of_foe := false
 
 func _build_encounter(opts: Dictionary) -> void:
 	var enc: Dictionary = ENCOUNTERS.get(String(opts.get("encounter", "")), ENCOUNTERS.rogue_toll)
@@ -799,6 +806,7 @@ func _build_encounter(opts: Dictionary) -> void:
 	_make_hero(arena_center + Vector2(-500, 0), opts)
 	var list: Array = opts.get("enemies", [])
 	var i := 0
+	team_of_foe = opts.has("foe")
 	for e in list:
 		for k in int(e[1]):
 			var p := arena_center + Vector2(380 + 90 * (i % 3), -200 + 160 * (i % 4))
@@ -813,6 +821,12 @@ func _build_encounter(opts: Dictionary) -> void:
 				a.fname = String(enc.names[String(e[0])])
 			if enc.has("realm"):
 				a.realm_name = String(enc.realm)
+			if opts.has("foe"):
+				a.fname = String(opts.foe.name)
+				a.realm_name = String(opts.foe.realm)
+				a.realm_tier = float(opts.foe.tier)
+				a.set_meta("rl", opts.foe.rl)
+				title = "%s · %s" % [enc.name, opts.foe.name]
 			var carry: Dictionary = opts.get("npc_carry", {})   # M1b.2c 2.4: Bone-Digger Hu carries a stolen talent
 			if not carry.is_empty() and String(carry.type) == String(e[0]) and a.has_meta("npc"):
 				var npc: Dictionary = a.get_meta("npc")

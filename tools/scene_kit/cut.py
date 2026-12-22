@@ -12,10 +12,13 @@ A cut: src (from the repo root), and
          sam     an object inside a painting: box [x0,y0,x1,y1] and points [[x,y,1 = in, 0 = out], ...]
          poly    a hand-drawn outline [[x,y], ...], smoothed
          black   light on black: the brightness becomes the alpha
+         key     white clouds on a blue sky: red [lo, hi] becomes the alpha
          band    ground or far things: crop, the top edge fades over `soft` pixels, or follows `line` [[x,y], ...]
   crop   [x0,y0,x1,y1] first (all other numbers are measured after it)
   mirror  the picture and its mirror image side by side (first the crop)
   more, less   for sam: polygons or {"oval": box} to add or take away
+  heal   [[x0,y0,x1,y1,green], ...] paints out bright signs in a box
+  drop   [[r,g,b,tolerance], ...] takes away a colour of the old background between leaves
   erase  boxes that become background;  keep: keep only pieces bigger than this share of the biggest one
   h, w   largest height and width of the result;  flip;  grade {sat, light, tint}
   fade   {"left","right","top","bottom": pixels} soft sides;  feet: rows to trim at the bottom
@@ -110,6 +113,13 @@ def cut(name, d):
         im = t
     a = np.asarray(im).astype(np.float32)
     H, W = a.shape[:2]
+    for x0, y0, x1, y1, lo in d.get("heal", []):   # paint out signs: everything in the box with more green than `lo`
+        import cv2
+        m = np.zeros((H, W), np.uint8)
+        m[y0:y1, x0:x1] = (a[y0:y1, x0:x1, 1] > lo) * 255
+        m = cv2.dilate(m, np.ones((7, 7), np.uint8))
+        a = cv2.inpaint(a.astype(np.uint8), m, 7, cv2.INPAINT_TELEA).astype(np.float32)
+        im = Image.fromarray(a.astype(np.uint8))
     how = d.get("how", "both")
     al = None
     bg = None
@@ -123,7 +133,9 @@ def cut(name, d):
             al = np.clip((al - 0.08) / 0.84, 0, 1)
         if how != "net":
             out = flood(a, bg, d.get("tol", 26), d.get("holes", 60))
-            f = 1 - ndi.gaussian_filter(ndi.binary_dilation(out, iterations=d.get("eat", 1)).astype(np.float32), 0.7)
+            if d.get("eat", 1):
+                out = ndi.binary_dilation(out, iterations=d.get("eat", 1))
+            f = 1 - ndi.gaussian_filter(out.astype(np.float32), 0.7)
             al = f if al is None else np.minimum(al, f)
     elif how == "sam":
         import cv2
@@ -155,6 +167,11 @@ def cut(name, d):
         lo = d.get("low", 10)
         al = np.clip((m - lo) / (255 - lo), 0, 1)
         a = np.clip(a / np.maximum(m, 1)[..., None] * 255, 0, 255)
+    elif how == "key":                       # white clouds on blue: the red channel is the alpha
+        lo, hi = d["red"]
+        al = ndi.gaussian_filter(np.clip((a[..., 0] - lo) / (hi - lo), 0, 1), 0.8)
+        y = np.arange(H)[:, None] / H
+        al = np.maximum(al, np.clip((y - d.get("full", 0.75)) * 8, 0, 1) * (a[..., 2] > 0))
     elif how == "band":
         al = np.ones((H, W), np.float32)
         y = np.arange(H)[:, None].astype(np.float32)
@@ -164,13 +181,16 @@ def cut(name, d):
             top = np.interp(np.arange(W), xs, ys).astype(np.float32)
         al = np.clip((y - top[None, :]) / max(1.0, d.get("soft", 4)), 0, 1) * np.ones((H, W), np.float32)
     if al is not None:
+        for r, g, b, tol in d.get("drop", []):   # a colour of the old background that still shows between leaves
+            q = np.abs(a - np.array([r, g, b], np.float32)).max(axis=2)
+            al = al * np.clip((q - tol) / 14, 0, 1)
         if "keep" in d:
             al = pieces(al, d["keep"])
         for side, n in d.get("fade", {}).items():
             r = np.clip(np.arange(W if side in ("left", "right") else H) / n, 0, 1)
             r = r[::-1] if side in ("right", "bottom") else r
             al = al * (r[None, :] if side in ("left", "right") else r[:, None])
-        if how not in ("black", "band"):
+        if how not in ("black", "band", "key"):
             a = clean_edges(a, al, bg)
     if "grade" in d:
         g = d["grade"]

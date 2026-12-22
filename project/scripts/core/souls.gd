@@ -134,6 +134,8 @@ static func month(l: Life) -> void:
 	var day := minf(float(s.start) + float(s.m) * MONTH, l.c.day)
 	for p in living(l):
 		_live(l, p, day, dice(l, "%s|%d" % [p.id, int(s.m)]))
+	_meetings(l, day, dice(l, "meet|%d" % int(s.m)))
+	Deeds.month(l, day, dice(l, "deeds|%d" % int(s.m)))
 	_newcomers(l, day, dice(l, "new|%d" % int(s.m)))
 	_town(l, day)
 	if float(l.world.get("shut", 0.0)) <= 0.0:   # you hear of great things at once, unless you sit behind a closed door
@@ -147,6 +149,23 @@ static func month(l: Life) -> void:
 		var q: Dictionary = s.list[id]
 		if q.has("died") and float(q.met) < 0.0 and day - float(q.died) > 20.0 * Cultivation.DAYS_PER_YEAR:
 			s.list.erase(id)
+
+## Who shares a place gets to know each other, for better or worse: up to two meetings at each place in a month.
+static func _meetings(l: Life, day: float, r: RandomNumberGenerator) -> void:
+	var at := {}
+	for p in living(l):
+		if not at.has(p.loc):
+			at[p.loc] = []
+		at[p.loc].append(p)
+	for loc in at:
+		var there: Array = at[loc]
+		for i in 2:
+			if there.size() < 2 or r.randf() > 0.4:
+				continue
+			var a: Dictionary = there[r.randi() % there.size()]
+			var b: Dictionary = there[r.randi() % there.size()]
+			if a.id != b.id and not a.has("died") and not b.has("died"):
+				Bonds.meet(l, a, b, day, r)
 
 static func _live(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
 	if age(p, day) >= lifespan(p):
@@ -169,11 +188,12 @@ static func _live(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) 
 		"travel": _travel(l, p, day, r)
 		"flee": _go(p, p.goal.to if p.goal.to != "" else SAFE[0])
 		"befriend": _befriend(l, p, day, r)
+		"revenge": _revenge(l, p, day, r)
 	if p.has("died"):
 		return
 	if p.sect != "":   # the monthly allowance
 		p.stones = int(p.stones) + {"servant": 2, "outer": 6, "inner": 25, "elder": 90}.get(p.rank, 0)
-	if not String(p.goal.id) in ["travel", "flee"] and p.loc != p.home:
+	if not String(p.goal.id) in ["travel", "flee", "revenge"] and p.loc != p.home:
 		_go(p, p.home)
 
 ## The goals with their urgency and their reason; the strongest wins.
@@ -197,6 +217,9 @@ static func wishes(l: Life, p: Dictionary, day: float) -> Array:
 				out.append(["break", 78.0, "the pill is ready"])
 		else:
 			out.append(["earn", 66.0, "a pill for the next realm costs %d spirit stones" % PILL.get(int(p.realm), 0)])
+	var foe := Bonds.wants_revenge(l, p, day)
+	if not foe.is_empty() and float(p.inj) <= 0.0:
+		out.append(["revenge", 58.0 + 12.0 * int(foe.lv) - int(n[1]) * 0.12 - int(n[0]) * 0.08, String(foe.why), foe.who])
 	if int(p.stones) < 15 * int(p.realm):
 		out.append(["earn", 52.0, "the purse is empty"])
 	if float(p.prog) < 1.0:
@@ -226,6 +249,7 @@ static func _choose(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator
 			g.left = 2
 		"train": g.left = r.randi_range(1, 5)
 		"heal": g.left = 0
+		"revenge": g.to = best[3]
 	p.goal = g
 
 static func _danger(l: Life, loc: String) -> bool:
@@ -265,7 +289,7 @@ static func _break(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator,
 		return
 	if not forced:
 		p.stones = maxi(0, int(p.stones) - int(PILL[realm]))
-	var ch: float = GREAT[realm] + (3 - int(p.root)) * 0.07 + (0.03 * (int(p.layer) - 10) if realm == 1 else 0.0) - (0.15 if forced else 0.0)
+	var ch: float = GREAT[realm] + (3 - int(p.root)) * 0.07 + (0.03 * (int(p.layer) - 10) if realm == 1 else 0.0) - (0.15 if forced else 0.0) + float(p.get("luck", 0.0))
 	if r.randf() < ch:
 		_rise(l, p, day)
 		return
@@ -292,7 +316,10 @@ static func _rise(l: Life, p: Dictionary, day: float) -> void:
 	var rank := rank_for(p.sect, int(p.realm), int(p.layer))
 	var label := Cultivation.realm_label(int(p.realm), int(p.layer))
 	if great:
+		p["rose"] = day
+		p.erase("luck")
 		_note(p, day, "broke through to %s at the age of %d" % [Cultivation.REALMS[int(p.realm)], floori(age(p, day))])
+		Deeds.add(l, "rise", p.id, "", 0.0, 10.0 + 9.0 * int(p.realm), p.loc, day)["whom"] = Cultivation.REALMS[int(p.realm)]
 		_tell(l, p, day, 26.0 + 22.0 * int(p.realm), SoulsText.pick(SoulsText.RISE, p, day) % [p.name, Cultivation.REALMS[int(p.realm)]])
 	else:
 		_tell(l, p, day, 3.0 + int(p.realm) * 4.0, "%s has reached %s." % [p.name, label])
@@ -338,11 +365,29 @@ static func _travel(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator
 		else:
 			_befriend(l, p, day, r)
 
+## They go to the one they hate. If that is you, they wait for you: an event comes to your door (L4c).
+static func _revenge(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
+	var who := String(p.goal.to)
+	if who == "me":
+		p.goal.left = 2
+		_go(p, l.c.location if r.randf() < 0.6 else p.home)
+		if Bonds.grudge(p, "me", day) < 3 and r.randf() < 0.35:
+			Deeds.add(l, "insult", "me", p.id, -7.0, 0.0, p.loc, day)   # speaks ill of you
+		return
+	var q := get_soul(l, who)
+	if q.is_empty() or q.has("died"):
+		return
+	_go(p, q.loc)
+	Bonds.duel(l, p, q, day, r)
+
 static func _befriend(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
 	var near := where(l, p.loc).filter(func(q): return q.id != p.id and absi(int(q.realm) - int(p.realm)) <= 1)
 	if near.is_empty():
 		return
 	var q: Dictionary = near[r.randi() % near.size()]
+	if r.randf() < 0.4:
+		Bonds.meet(l, p, q, day, r)
+		return
 	var fit := 0.0
 	for i in 5:
 		fit += 1.0 - absf(int(p.nat[i]) - int(q.nat[i])) / 90.0

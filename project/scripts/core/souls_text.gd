@@ -56,6 +56,7 @@ const GOAL := {
 	"heal": ["\"Do not ask how it happened.\" A hand is pressed to a bandaged side. \"I will live. That is enough for now.\"", "\"The wound is deep, and healing pills are dear. So I sit in the sun and I am patient.\""],
 	"flee": ["\"My home is no longer safe. I am strong enough to run, and not strong enough to stay.\"", "\"They came at night. I took my sword and my mother's comb, and I ran.\""],
 	"live": ["\"I can count my years on my fingers now. If I do not break through soon, I will be a grave with a pretty stone.\"", "\"When I was young, I wasted ten years on wine. What would I give for them today!\""],
+	"revenge": ["\"There is somebody to whom I owe a visit. A cultivator's revenge is not late after ten years.\"", "\"I sharpen my sword every evening, and with every stroke I say a name.\""],
 	"befriend": ["\"I have been alone in my cave for too long. Today I only want to hear human voices.\"", "\"Power is good. But who will burn incense for you if you have no friends?\""],
 }
 ## For those who gave up after three failures.
@@ -95,7 +96,7 @@ static func face(l: Life, p: Dictionary) -> String:
 	return {"righteous": "calm", "ruthless": "cold", "calm": "calm", "hot": "smile", "honest": "calm", "cunning": "sneer", "proud": "proud", "humble": "shy", "loyal": "smile", "free": "joy"}[Souls.leaning(p)]
 
 const GOAL_TEXT := {"train": "Trains every day.", "break": "Prepares for a breakthrough.", "earn": "Earns spirit stones.", "travel": "Travels.", "heal": "Recovers from wounds.",
-	"flee": "Has fled from home.", "live": "Fights against the end of life.", "befriend": "Looks for company."}
+	"flee": "Has fled from home.", "live": "Fights against the end of life.", "befriend": "Looks for company.", "revenge": "Seeks revenge."}
 
 ## The biography: a few lines.
 static func life(p: Dictionary, day: float) -> Array:

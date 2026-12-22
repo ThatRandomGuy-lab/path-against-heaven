@@ -27,6 +27,13 @@ static func place(l: Life, event: String, cg: String) -> Dictionary:
 
 ## Everybody who stands in an event, as portrait layers. `cg` "p_<id>" = one of the twelve.
 static func people(l: Life, event: String, cg: String) -> Array:
+	if event.begins_with("soul_"):   # DESIGN/36: the living people of this event
+		var out := []
+		for id in ["id", "other"] if event == "soul_quarrel" else ["id"]:
+			var p := Souls.get_soul(l, String((l.world.get("soul_ev", {}) as Dictionary).get(id, "")))
+			if not p.is_empty() and event != "soul_funeral":
+				out.append(Souls.layers(l, p))
+		return out
 	if cg.begins_with("p_"):
 		return [People.layers(l, cg.substr(2))] if People.LOOK.has(cg.substr(2)) else []
 	var all: Dictionary = data().cast

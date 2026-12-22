@@ -1404,6 +1404,9 @@ func _folk_grid(people: Array, with_place: bool) -> void:
 func _open_folk() -> void:
 	at_place = ""
 	_open_dialog("People of %s: where they are today" % life.here().get("name", ""))
+	var name_here := BondsText.known_as(life, c.location)
+	if name_here != "":
+		_text(name_here, 21, Color(0.24, 0.13, 0.38))
 	var marks := Wishes.marks(life)
 	if not marks.is_empty():
 		_text("Small wishes this month", 26, Color(0.4, 0.12, 0.07))
@@ -1421,6 +1424,9 @@ func _open_folk() -> void:
 func _open_souls() -> void:
 	at_place = ""
 	_open_dialog("Cultivators at %s today" % life.here().get("name", ""))
+	var name_here := BondsText.known_as(life, c.location)
+	if name_here != "":
+		_text(name_here, 21, Color(0.24, 0.13, 0.38))
 	var g := _grid()
 	for p in Souls.here(life):
 		_soul_row(p, g, "%s, %d\n%s" % [p.name if float(p.met) >= 0.0 else "A stranger", floori(Souls.age(p, c.day)), Cultivation.realm_label(int(p.realm), int(p.layer))])
@@ -1440,9 +1446,7 @@ func _soul_row(p: Dictionary, parent: Control, text: String) -> void:
 	b.name = "soul_" + String(p.id)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
-func _open_soul(p: Dictionary) -> void:
-	var said := Souls.meet(life, p)
-	_open_dialog(p.name)
+func _show_soul_side(p: Dictionary, moods: Array) -> void:
 	for ch in side_box.get_children():
 		side_box.remove_child(ch)
 		ch.queue_free()
@@ -1450,7 +1454,7 @@ func _open_soul(p: Dictionary) -> void:
 	var pic := PersonPortrait.new()
 	pic.custom_minimum_size = Vector2(SIDE_W - 14, 400)
 	pic.show_layers(Souls.layers(life, p))
-	pic.feel_all([SoulsText.face(life, p)] + said.map(func(t): return Mood.of_words(String(t), SoulsText.face(life, p))) + [SoulsText.face(life, p)])
+	pic.feel_all(moods)
 	side_box.add_child(pic)
 	for row in [[p.name, 28, Color(0.15, 0.1, 0.08)], [Souls.title(p), 18, Color(0.3, 0.24, 0.18)], ["%s · age %d" % [Cultivation.realm_label(int(p.realm), int(p.layer)), floori(Souls.age(p, c.day))], 18, Color(0.3, 0.24, 0.18)],
 			["Nature: %s" % String(People.WORD[Souls.leaning(p)]).to_lower(), 18, Color(0.24, 0.13, 0.38)]]:
@@ -1459,8 +1463,25 @@ func _open_soul(p: Dictionary) -> void:
 		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lb.custom_minimum_size = Vector2(SIDE_W - 14, 0)
 		side_box.add_child(lb)
+
+func _open_soul(p: Dictionary) -> void:
+	var said := Souls.meet(life, p)
+	_open_dialog(p.name)
+	_show_soul_side(p, [SoulsText.face(life, p)] + said.map(func(t): return Mood.of_words(String(t), SoulsText.face(life, p))) + [SoulsText.face(life, p)])
 	for t in said:
 		_text(String(t), 24)
+	var th := Bonds.opinion(life, p)
+	_text("What %s thinks of you: %s (%s)%s" % [p.name, People.attitude(th).to_lower(), Cultivation.signed(roundi(th)), "" if Bonds.grudge(p, "me", c.day) == 0 else " · %s" % Bonds.LEVEL[Bonds.grudge(p, "me", c.day)]], 21, Color(0.24, 0.13, 0.38))
+	_soul_actions(p)
+	var mem: Array = p.get("mem", []).filter(func(m): return m[2] == "me")
+	for m in mem.slice(-4):
+		_text("%s: %s" % [Life.date_text(float(m[0])).get_slice(", day", 0), m[4]], 19, Color(0.24, 0.18, 0.13))
+	var ties := []
+	for who in (p.get("ties", {}) as Dictionary):
+		if who != "me" and not Souls.get_soul(life, who).is_empty():
+			ties.append("%s (%s)" % [Bonds.name_of(life, who), Bonds.TIE[p.ties[who]]])
+	if not ties.is_empty():
+		_text("Ties: %s" % ", ".join(ties), 19, Color(0.24, 0.18, 0.13))
 	var story := SoulsText.life(p, c.day)
 	if not story.is_empty():
 		_text("What people tell about %s" % p.name, 24, Color(0.4, 0.12, 0.07))
@@ -1468,6 +1489,45 @@ func _open_soul(p: Dictionary) -> void:
 			_text(String(t), 20)
 	life.autosave()
 	_btn("Back", _open_souls)
+
+## DESIGN/35 §6: what you can do. Everything is remembered, by them and by those who see it.
+func _soul_actions(p: Dictionary) -> void:
+	var g := _grid()
+	var again := func(said: String) -> void:
+		var how := Bonds.opinion(life, p)
+		_open_dialog(p.name)
+		_show_soul_side(p, [Mood.of_words(said, "smile" if how >= 0.0 else "angry"), SoulsText.face(life, p)])
+		_text(said, 24)
+		life.autosave()
+		_btn("Go on", func(): _open_soul(p))
+		_btn("Leave", _close_dialog)
+	var act := func(label: String, cb: Callable, block := "") -> void:
+		var b := _btn(label + ("  (%s)" % block if block != "" else ""), cb, g)
+		b.disabled = block != ""
+	var n := Bonds.gift_size(p)
+	act.call("Give %d spirit stones" % n, func(): again.call(Bonds.give(life, p)), "" if c.spirit_stones >= n else "not enough")
+	if float(p.inj) > 0.0:
+		act.call("Heal the wound (Meridian Healing Pill)", func(): again.call(Bonds.heal(life, p)), "" if int(c.items.get("healing_pill", 0)) > 0 else "you have none")
+	var wait := ceili(30.0 - (c.day - float(p.get("spar_day", -1000.0))))
+	act.call("Cross swords as friends", func():
+		life.world["soul_foe"] = p.id
+		_start_fight("event:soul_spar"), "you are injured" if c.injury_days > 0.0 else "wounded" if float(p.inj) > 0.0 else "in %d days" % wait if wait > 0 else "")
+	act.call("Ask for news", func(): again.call(_soul_news(p)))
+	if Bonds.grudge(p, "me", c.day) > 0:
+		act.call("Make peace (%d spirit stones)" % Bonds.peace_cost(p), func(): again.call(Bonds.make_peace(life, p)), "" if c.spirit_stones >= Bonds.peace_cost(p) else "not enough")
+	act.call("Mock", func(): again.call(Bonds.mock(life, p)))
+
+## A rumour that is known here, or something from the world, told by this person.
+func _soul_news(p: Dictionary) -> String:
+	if Bonds.opinion(life, p) < -25.0:
+		return "\"From me you will hear nothing,\" says %s, and turns away." % p.name
+	var all := Deeds.heard(life, c.location, 8)
+	if all.is_empty():
+		return "\"Nothing happens here,\" says %s, and shrugs. \"Be glad about it.\"" % p.name
+	var e: Dictionary = all[absi(hash("%s|%d" % [p.id, floori(c.day / 4.0)])) % all.size()]
+	var way := Deeds.way(e, c.location)
+	return "%s lowers the voice. \"Have you heard? %s\"%s" % [p.name, BondsText.rumour(life, e, c.location), "\n\nThe story has come here by way of %s." % ", ".join(way.slice(0, -1)) if way.size() > 1 else ""]
+
 
 ## What the world did while you sat behind a closed door: the five weightiest things, the rest on request.
 func _open_recap(since: float) -> void:
@@ -1712,6 +1772,8 @@ func _open_tavern(fee := 3) -> void:
 		_text("Nothing you haven't heard already.", 21)
 	for h in heard:
 		_text("· " + String(h), 21)
+	for e in Deeds.heard(life, c.location, 2 if fee == 3 else 4):   # DESIGN/35: what is known here, true or not
+		_text("· " + BondsText.rumour(life, e, c.location), 21)
 	if World.tide_active(life):
 		_text("Everyone talks about the Beast Tide on the Qinghe border.", 20, Color(0.5, 0.25, 0.05))
 	var ev := Director.pick(life, "tavern")
@@ -1847,6 +1909,8 @@ func _quiet_event() -> void:
 		ev = Story.take(life)   # DESIGN/32: the main story, at a quiet moment at home
 	if ev == "" and c.alive:
 		ev = People.take_visit(life)   # M1b.3 E: somebody comes to see you
+	if ev == "":
+		ev = Arcs.take(life)   # DESIGN/36: somebody of the world has something to settle with you
 	if ev != "":
 		_play_event(ev)
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wb0uiqkgutyf"
-path="res://.godot/imported/obj_table.png-a340bff071c466898167be04bdd02494.ctex"
+uid="uid://jg55shl3wl8f"
+path="res://.godot/imported/obj_cart.png-b7e5b0b955bf033fb05a1e924b98a208.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/scene/obj_table.png"
-dest_files=["res://.godot/imported/obj_table.png-a340bff071c466898167be04bdd02494.ctex"]
+source_file="res://art/scene/obj_cart.png"
+dest_files=["res://.godot/imported/obj_cart.png-b7e5b0b955bf033fb05a1e924b98a208.ctex"]
 
 [params]
 

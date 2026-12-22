@@ -1110,6 +1110,15 @@ func fight_opts(id: String) -> Dictionary:
 		o["enemies"] = enemies
 		var gid := String(o.get("ground", ""))
 		o["band"] = CombatWorld.GROUNDS[gid].band if gid != "" else REGION_BAND.get(region, [1, 8])
+		if enc_id.begins_with("soul_"):   # DESIGN/35: as strong as this person really is
+			var q := Souls.get_soul(self, String(world.get("soul_foe", "")))
+			if not q.is_empty():
+				var qs := Cultivation.combat_stats(int(q.realm), int(q.layer))
+				o["foe"] = {"name": q.name, "realm": Cultivation.realm_label(int(q.realm), int(q.layer)), "tier": qs.tier, "rl": [int(q.realm), int(q.layer)],
+					"look": Looks.fighter(q.look, Souls.age(q, c.day), Souls.lifespan(q), q.sect, q.rank)}
+				o["enemies"] = [[{"proud": "rival", "hot": "rival", "cunning": "caster", "calm": "caster", "ruthless": "hunter"}.get(Souls.leaning(q), "rogue") if int(q.realm) < 3 else "elder", 1]]
+				o["enemy_scale"] = (0.8 if enc_id == "soul_spar" else 0.95) * float(qs.power) * (0.45 if int(q.realm) >= 3 else 1.0) * (0.8 if float(q.inj) > 0.0 else 1.0)
+				o["faces"] = {q.name: Souls.layers(self, q)}
 		o.erase("king_scale")
 		return o
 	if kind == "hunt" or kind == "king":
@@ -1295,7 +1304,7 @@ func apply_fight(r: Dictionary) -> Array:
 	var days := 0.25
 	if not won and result != "retreat":
 		var inj := rng.randf_range(30.0, 90.0) * (1.0 - clampf(c.tmod("injury"), 0.0, 0.8))
-		if id.begins_with("event:spar_"):
+		if id.begins_with("event:spar_") or id == "event:soul_spar":
 			inj = 5.0   # bruises
 		c.injury_days = maxf(c.injury_days, inj)
 		days += 3.0
@@ -1305,6 +1314,8 @@ func apply_fight(r: Dictionary) -> Array:
 		lines.append("Badly hurt: 15 days of light injury.")
 	if id.begins_with("event:spar_"):   # M1b.3 E: a friendly fight with somebody you know
 		lines.append(People.after_spar(self, id.trim_prefix("event:spar_"), won))
+	if id.begins_with("event:soul_"):   # DESIGN/35: they remember it
+		lines.append_array(Bonds.after_fight(self, String(world.get("soul_foe", "")), won, spar))
 	c.add_log("%s: %s." % [fight_label(id), result])
 	var alive_after := pass_time(0.25, false)   # the hunt itself: away from the cave
 	if alive_after and days > 0.25:

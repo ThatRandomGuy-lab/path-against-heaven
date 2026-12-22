@@ -72,6 +72,10 @@ EXTERNAL look_set(part, value)
 EXTERNAL look(part)
 EXTERNAL night(what)
 EXTERNAL story_end(how)
+EXTERNAL soul(what)
+EXTERNAL soul_is(what)
+EXTERNAL soul_can(what)
+EXTERNAL soul_do(what)
 
 VAR realm = 1
 VAR layer = 1

@@ -5,7 +5,7 @@ extends Control
 
 signal changed
 
-const TABS := ["Overview", "Talents", "Combat", "Equipment", "Arts", "Items", "Gem", "Companions", "Chronicle"]
+const TABS := ["Overview", "Talents", "Combat", "Equipment", "Arts", "Items", "Gem", "Bonds", "Chronicle"]
 var life: Life
 var c: Cultivator
 var tab := "Overview"
@@ -134,7 +134,7 @@ func _show(t: String) -> void:
 		"Arts": _arts()
 		"Items": _items()
 		"Gem": _gem()
-		"Companions": _companions()
+		"Bonds": _bonds()
 		"Chronicle": _chronicle()
 
 # ---------------------------------------------------------------- tabs
@@ -633,9 +633,53 @@ func _items() -> void:
 		mats.append("%s ×%d" % [m, int(c.materials[m])])
 	_t(", ".join(mats) + " (sell at a market)" if not mats.is_empty() else "None.")
 
-func _companions() -> void:
-	_h("Companions")
-	_t("You travel alone. Companions will join you through events, bonds and sect life in a later block; they will appear here with their realm, mood and equipment.", 21)
+## DESIGN/35 §7: friends, rivals, enemies, and your name in every place.
+func _bonds() -> void:
+	var some := false
+	for k in [["sworn", "Sworn siblings"], ["friend", "Friends"], ["rival", "Rivals"], ["enemy", "Enemies"]]:
+		var them := Bonds.tied(life, k[0])
+		if them.is_empty():
+			continue
+		some = true
+		_h(k[1])
+		var row := HFlowContainer.new()
+		row.add_theme_constant_override("h_separation", 14)
+		row.custom_minimum_size = Vector2(1390, 0)
+		box.add_child(row)
+		for p in them:
+			var v := VBoxContainer.new()
+			v.custom_minimum_size = Vector2(250, 0)
+			var pic := PersonPortrait.new()
+			pic.cover = true
+			pic.show_layers(Souls.layers(life, p), true)
+			pic.feel(Mood.of_opinion(Bonds.opinion(life, p)), true)
+			var fr := PersonPortrait.framed(pic, Vector2(130, 150))
+			fr.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			v.add_child(fr)
+			var l := Ui.label("%s\n%s\nlast seen: %s" % [p.name, Cultivation.realm_label(int(p.realm), int(p.layer)), WorldMap.loc(p.home).get("name", "")], 17)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size = Vector2(250, 0)
+			v.add_child(l)
+			row.add_child(v)
+	var hate := Souls.living(life).filter(func(p): return Bonds.grudge(p, "me", c.day) > 0)
+	if not hate.is_empty():
+		some = true
+		_h("Grudges against you")
+		for p in hate:
+			_t("%s, %s: %s. %s" % [p.name, Cultivation.realm_label(int(p.realm), int(p.layer)), Bonds.LEVEL[Bonds.grudge(p, "me", c.day)], p.grudge.me.why], 20)
+	if not some:
+		_t("You have no friends yet, and no enemies. Speak with the cultivators you meet: what you give and what you take is remembered.", 21)
+	_h("Your name in the world")
+	var any := false
+	for loc in WorldMap.LOCATIONS:
+		var f := Deeds.fame(life, loc)
+		if (f.best as Dictionary).is_empty():
+			continue
+		any = true
+		var way := Deeds.way(f.best, loc)
+		_t("%s: %s. \"%s\"%s" % [WorldMap.loc(loc).name, f.word, BondsText.rumour(life, f.best, loc), "  (heard by way of %s)" % ", ".join(way.slice(0, -1)) if way.size() > 1 else ""], 20)
+	if not any:
+		_t("Nobody speaks of you yet.", 21)
 
 func _chronicle() -> void:
 	_h("Chronicle")

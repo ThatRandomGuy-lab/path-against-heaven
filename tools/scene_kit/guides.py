@@ -98,32 +98,6 @@ def palace_wall():
     save(im, "wall_palace")
 
 
-def shelves():
-    r = random.Random(6)
-    im, d = new((74, 48, 34))
-    for x in range(0, W, 304):
-        for y in range(20, H - 60, 128):
-            d.rectangle([x + 18, y, x + 290, y + 110], fill=(44, 28, 24), outline=LINE, width=5)
-            k = r.random()
-            xx = x + 26
-            while xx < x + 262:
-                if k < 0.45:
-                    w, h = r.randint(14, 24), r.randint(66, 98)
-                    d.rectangle([xx, y + 108 - h, xx + w, y + 108], fill=r.choice([(60, 84, 110), (140, 116, 80), (120, 52, 44), (76, 98, 80), (190, 170, 130)]), outline=LINE, width=3)
-                    xx += w + 1
-                elif k < 0.8:
-                    for q in range(3):
-                        d.ellipse([xx, y + 80 - q * 26, xx + 28, y + 108 - q * 26], fill=(222, 206, 168), outline=LINE, width=3)
-                    xx += 30
-                else:
-                    w = r.randint(50, 80)
-                    d.rectangle([xx, y + 50, xx + w, y + 108], fill=(150, 96, 58), outline=LINE, width=4)
-                    xx += w + 12
-        d.rectangle([x - 12, 0, x + 18, H], fill=(96, 62, 42), outline=LINE, width=5)
-    d.rectangle([0, H - 60, W, H], fill=(96, 62, 42), outline=LINE, width=5)
-    save(im, "wall_shelves")
-
-
 def rock_wall():
     r = random.Random(7)
     im, d = new((58, 62, 78))
@@ -403,6 +377,60 @@ def goboard():
     save(im, "obj_goboard")
 
 
+def cage():
+    """A wooden prison cage, as they stand in Puppet Village: thick posts, bars, a plank floor."""
+    im, d = new((255, 255, 255), (1024, 1024))
+    w = (130, 92, 60)
+    d.rectangle([120, 120, 904, 190], fill=w, outline=LINE, width=8)
+    for i in range(8):
+        x = 190 + i * 90
+        d.rectangle([x, 190, x + 30, 840], fill=shade(w, 0.82), outline=LINE, width=6)
+    for y in (420, 640):
+        d.rectangle([120, y, 904, y + 40], fill=shade(w, 0.95), outline=LINE, width=6)
+    for x in (110, 860):
+        d.rectangle([x, 90, x + 56, 900], fill=shade(w, 1.1), outline=LINE, width=8)
+    d.rectangle([90, 840, 934, 920], fill=shade(w, 0.9), outline=LINE, width=8)
+    d.rectangle([470, 560, 560, 660], fill=(90, 92, 100), outline=LINE, width=6)
+    save(im, "obj_cage")
+
+
+def shelves2():
+    """Scroll shelves: heaps of rolled scrolls, flat stacks of thread-bound books, boxes and jars."""
+    r = random.Random(16)
+    im, d = new((60, 38, 28))
+    for i, x in enumerate(range(0, W, 304)):
+        for y in range(16, H - 60, 128):
+            d.rectangle([x + 18, y, x + 290, y + 112], fill=(36, 23, 20), outline=LINE, width=5)
+            xx = x + 26
+            while xx < x + 240:
+                k = r.random()
+                if k < 0.5:
+                    n = r.randint(3, 4)
+                    for row in range(3):
+                        for q in range(n - row):
+                            cx, cy = xx + 15 + q * 29 + row * 14, y + 96 - row * 25
+                            c = r.choice([(226, 208, 166), (206, 182, 136), (238, 226, 194)])
+                            d.ellipse([cx - 14, cy - 14, cx + 14, cy + 14], fill=c, outline=LINE, width=3)
+                            d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(120, 60, 44))
+                    xx += n * 29 + 12
+                elif k < 0.85:
+                    w = r.randint(70, 96)
+                    yy = y + 110
+                    for q in range(r.randint(3, 5)):
+                        h = r.randint(12, 18)
+                        o = r.randint(-4, 4)
+                        d.rectangle([xx + 4 + o, yy - h, xx + w + o, yy], fill=r.choice([(70, 92, 112), (92, 74, 60), (112, 52, 46), (202, 186, 150)]), outline=LINE, width=3)
+                        yy -= h
+                    xx += w + 12
+                else:
+                    d.ellipse([xx + 4, y + 50, xx + 54, y + 112], fill=(96, 122, 118), outline=LINE, width=4)
+                    d.rectangle([xx + 18, y + 38, xx + 40, y + 56], fill=(150, 60, 46), outline=LINE, width=3)
+                    xx += 66
+        d.rectangle([x - 12, 0, x + 18, H], fill=(96, 62, 42), outline=LINE, width=5)
+    d.rectangle([0, H - 60, W, H], fill=(96, 62, 42), outline=LINE, width=5)
+    save(im, "wall_shelves")
+
+
 def fence():
     im, d = new((255, 255, 255))
     r = random.Random(8)
@@ -442,8 +470,8 @@ if __name__ == "__main__":
     floor("ground_tiles", (92, 84, 96), 8, 12, brick=False, jitter=0.05)
     floor("ground_wood", (150, 104, 68), 5, 26, brick=False, jitter=0.14, lw=5)
     floor("ground_cave", (78, 82, 100), 8, 9, jitter=0.2, seed=5, lw=5)
-    planks_wall(); stone_wall(); stone_wall("wall_city", (168, 166, 160), 240); palace_wall(); shelves(); rock_wall(); water()
+    planks_wall(); stone_wall(); stone_wall("wall_city", (168, 166, 160), 240); palace_wall(); shelves2(); rock_wall(); water()
     blobs("ground_marsh", (96, 84, 62), (90, 124, 118), 26, 4)
     blobs("ground_snow", (226, 236, 248), (206, 222, 242), 30, 8, 1.2, (190, 208, 232))
     pillar("obj_pillar_red", (176, 46, 38), (150, 150, 156)); broken(); doll(); boat(); teststone(); board(); cart(); rail(); bed(); screen(); puppet(); roofs()
-    table(); cell(); bridge(); goboard(); fence()
+    table(); cell(); bridge(); goboard(); fence(); cage()

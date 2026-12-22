@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv38i1epk67e0"
-path="res://.godot/imported/obj_table_tea.png-7015de7a86c68c11bb651dab4ef15db1.ctex"
+uid="uid://d0fgur0ffsmpo"
+path="res://.godot/imported/obj_tree_pine.png-4d2e54debc446133da1995df3328b729.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/scene/obj_table_tea.png"
-dest_files=["res://.godot/imported/obj_table_tea.png-7015de7a86c68c11bb651dab4ef15db1.ctex"]
+source_file="res://art/scene/obj_tree_pine.png"
+dest_files=["res://.godot/imported/obj_tree_pine.png-4d2e54debc446133da1995df3328b729.ctex"]
 
 [params]
 

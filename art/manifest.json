@@ -14518,5 +14518,227 @@
     "seed": null
    }
   ]
+ },
+ "SK4-src_stall": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230705847-bc9y",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153220,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single market stall with a red and white striped cloth roof, fruit and jars on a wooden counter:1.4), ancient china, xianxia, (flat plain bright green background:1.4), green screen, simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-src_stall_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-far_karst": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230718306-b59y",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153230,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (rows of steep chinese karst mountains with small pines, mist between them:1.4), far away, plain white sky, ancient china, xianxia, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-far_karst_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-far_roofs": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230735505-29zh",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153240,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (rows of blue tiled roofs of an ancient chinese city, warm lit windows:1.4), far away, plain white sky, ancient china, xianxia, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-far_roofs_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-far_forest": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230748350-l9bo",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153250,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (deep green forest of tall old trees, mist and light between the trunks:1.4), narrow path, ancient china, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-far_forest_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-far_clouds": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230807513-fhu3",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153260,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (endless sea of white clouds seen from a mountain top:1.5), clouds fill the lower part of the picture, plain blue sky above, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-far_clouds_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-far_hills": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230821894-qfm7",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153270,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (low rolling green hills one behind the other:1.5), soft mist between them, plain white sky above, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-far_hills_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-ground_water": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230833087-8mm8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153280,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, (calm wide river:1.5), only water surface with small ripples and soft reflections, straight horizon near the top, plain white sky, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-ground_water_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-obj_candles": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230935778-7ius",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153290,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single group of white candles of different height with small flames on a dark stone, melted wax:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-obj_candles_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-obj_herb": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222230948201-6f3n",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153300,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single glowing blue spirit herb with seven leaves with silver veins growing out of moss:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-obj_herb_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-obj_bones": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222231002073-0m8r",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153310,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single heap of old bones and skulls:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-obj_bones_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-obj_tree_bare": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222231013436-fbd5",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153320,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single bare black tree without leaves, crooked branches, winter:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-obj_tree_bare_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK4-obj_haystack": {
+  "batch": "batch15d_scenekit",
+  "workflow": "1744820-20261222231034043-fl14",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 153330,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single heap of golden straw:1.4), ancient china, xianxia, (white background:1.3), simple background, full object in view, warm light from the upper left, deep shadows, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15d_scenekit/SK4-obj_haystack_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK5-obj_herb": {
+  "batch": "batch15e_scenekit",
+  "workflow": "1744820-20261222231217038-udm3",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 154000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one small magic plant with seven long pointed leaves with silver veins, glowing soft blue, growing in a clump of green moss, botanical:1.4), ancient china, xianxia, (plain white background:1.3), simple background, full object in view, soft light from the upper left, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15e_scenekit/SK5-obj_herb_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15e_scenekit/SK5-obj_herb_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK5-obj_bones": {
+  "batch": "batch15e_scenekit",
+  "workflow": "1744820-20261222231235676-wno9",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 154010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (small heap of old white bones and one skull on the ground:1.4), ancient china, xianxia, (plain white background:1.3), simple background, full object in view, soft light from the upper left, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15e_scenekit/SK5-obj_bones_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15e_scenekit/SK5-obj_bones_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK5-obj_tree_bare": {
+  "batch": "batch15e_scenekit",
+  "workflow": "1744820-20261222231251962-ku38",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 154020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one dead leafless tree, black crooked trunk and few branches:1.4), ancient china, xianxia, (plain white background:1.3), simple background, full object in view, soft light from the upper left, detailed anime film background, painterly light and shadow, rich texture, clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch15e_scenekit/SK5-obj_tree_bare_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15e_scenekit/SK5-obj_tree_bare_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }
