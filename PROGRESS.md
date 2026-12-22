@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation, ageing and all event scenes from parts are in the game** (`DESIGN/25`–`27`), first sounds still to do. **L3 has begun: Qinghe City can be clicked, three districts and 30 people (`DESIGN/28`). Every place on the map has its own picture (`DESIGN/29`). Prices, auction, law and requests are approved and come next.** The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
+**Last updated:** 2026-12-22 · **Overall:** new plan; L1 (Willow Ferry, `DESIGN/24`) is built and waits for your notes; **L2 people kit: character creation, ageing and all event scenes from parts are in the game** (`DESIGN/25`–`27`), first sounds still to do. **L3 has begun: Qinghe City can be clicked, three districts and 30 people (`DESIGN/28`). Every place on the map has its own picture (`DESIGN/29`). Prices, auction, law and small wishes are in the game: L3.1 is finished and out as playtest build 6.** The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -62,7 +62,7 @@
 | 3.1c Auction with live bidding, and a proud loser on the road | ✅ in the game (`DESIGN/shots/kit/auction.jpg`) |
 | 3.1d City lord's hall, the law, and work for the city | ✅ in the game (`DESIGN/shots/kit/law.jpg`) |
 | 3.1e Small wishes of the thirty (2 or 3 a month) | ✅ in the game (`DESIGN/shots/kit/wishes.jpg`) |
-| 3.1f Tests, balance, playtest build 6 | 🔨 |
+| 3.1f Tests, balance, **playtest build 6** (`DESIGN/L3-playtest6.md`) | ✅ out; waiting for your notes |
 
 **Checks (2026-12-22, 3.1a):** 37 test suites pass (the bullet test alone, 5.6 ms, limit 8.0); the town test now has over 5,000 checks. 24 of 24 screen scans pass with the three districts and all 14 menus. The balance suites were not run again: no price or rule changed.
 
@@ -73,6 +73,8 @@
 **Checks (2026-12-22, 3.1c):** all 37 suites and the look test pass, with the new auction test (13,152 checks). The city screens pass at 100, 140, 168 and 190% text. No shop price and no fight rule changed, so the life simulations were not run again.
 
 **Checks (2026-12-22, 3.1d):** all 38 suites and the look test pass, with the new law test (255 checks). The city screens pass at 140, 168 and 190% text. The life simulations were run again, because the gate can now stop a life with a bad name. All six home towns pass, and 20 of 20 lives reach Foundation in each group.
+
+**Checks (2026-12-22, build 6):** all 39 suites pass, with the new wishes test (1,247 checks), and the look test. The bullet test passes alone (4.4 ms, limit 8.0). 24 of 24 screen scans pass (three text sizes, two window widths). The life simulations pass again; the test players do not use the auction, the city's work or the wishes, so only your play can tell if those pay too much or too little. The Windows file was started on Linux only. No Buzz spent.
 
 ## L2 status (people kit)
 | Task | Status |
