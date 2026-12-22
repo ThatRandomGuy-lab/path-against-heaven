@@ -141,6 +141,76 @@
    "prompt": "1man, solo, adult man, 55 years old, {KURONG}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
    "mature": false,
    "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl"
+  },
+  {
+   "id": "CH-MOC-r2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99105,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 30 years old, {MOC}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl, empty eyes, black eyes, no pupils, eyeless, blindfold, old"
+  },
+  {
+   "id": "CH-XUEL-r2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99110,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 27 years old, {XUEL}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl, furry, animal ears, wolf, snout, werewolf, monster, robot arm"
+  },
+  {
+   "id": "CH-FANG-r2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99111,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, elderly, 65 years old, {FANG}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl, top hat, brim, wizard, western clothes, fire, magic"
+  },
+  {
+   "id": "CH-QIN-r2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99112,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, very old, 80 years old, {QIN}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl, horns, antlers, crown, cross, christian, priest, western clothes, scepter"
+  },
+  {
+   "id": "CH-XIAO-r2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99109,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 29 years old, {XIAO}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl, horns, dragon horns, large headdress, helmet, crossguard"
+  },
+  {
+   "id": "CH-LANQ-r2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99104,
+   "recipe": "manhua",
+   "prompt": "1woman, solo, adult woman, mature female, 26 years old, {LANQ}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, male, 1boy, leather jacket, zipper, modern clothes, biker, tattoo, shark teeth"
+  },
+  {
+   "id": "CH-YEW-r2",
+   "size": "portrait",
+   "quantity": 1,
+   "seed": 99107,
+   "recipe": "manhua",
+   "prompt": "1man, solo, adult man, 35 years old, {YEW}, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+   "mature": false,
+   "neg_extra": ", katana, revealing clothes, cleavage, young, cute, round face, multiple people, 1girl, long hair, gradient hair, extra fingers, fused fingers"
   }
  ]
 }

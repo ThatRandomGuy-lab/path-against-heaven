@@ -10168,5 +10168,299 @@
     "seed": null
    }
   ]
+ },
+ "CH-BAI": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032528889-iys2",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 28 years old, cold proud expression, long straight silver-white hair, half-up hairstyle with a jade hairpin, pale blue eyes, cold elegant beautiful face, white and pale-blue layered hanfu with silver cloud embroidery, slender chinese jian sword at the hip, slim figure, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-BAI_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-CHI": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032528953-0ip7",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99003,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 28 years old, very long straight black hair with crimson tips, crimson eyes, pale skin, dark red lips, playful dangerous smile, black and crimson layered robe with red puppet threads wound around the fingers, ruby spider-lily hair ornament, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-CHI_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-MOC": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032528850-ovq4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99005,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 30 years old, long loose ash-grey hair, dark hollow eyes, faint stubble, calm haunted expression, worn charcoal travelling cloak over a faded white robe, broken jade token at the neck, plain sword hilt behind the shoulder, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-MOC_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-KURONG": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032530825-uwl0",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99013,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 55 years old, long black hair with white temples, gaunt handsome face, glowing dark red eyes, grey bloodless skin, black crown of thorns, heavy black and blood-red sect master robe, red threads hanging from the sleeves, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-KURONG_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-XIAO": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032530847-f1rp",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99009,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 29 years old, long black hair half-up with a silver crown, sharp proud ice-grey eyes, tense jaw, perfect jade-green and white Xuanji robe with golden cloud trim, one hand on a sword hilt, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-XIAO_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-FANG": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032530860-5bx2",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99011,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, elderly, 65 years old, thin grey goatee, grey hair under a stiff black official's hat, hooked nose, greedy narrow eyes, false polite smile, dark blue Law Hall robe, holding a bamboo ledger and a string of spirit stones, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-FANG_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-QIN": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032531180-xmfe",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99012,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, very old, 80 years old, long flowing white beard and white hair, kind grandfatherly smile with cold hungry pale-gold eyes, sunken cheeks, white and jade patriarch's robe with golden cranes, dragon-headed wooden staff, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-QIN_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-YEW": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032531015-8149",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99007,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 35 years old, short black hair falling over one eye, narrow violet eyes, thin scar across the lips, cold faint smile, high-collared black assassin robe with silver clasps, dark scarf, throwing needles between the fingers, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-YEW_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-HUA": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032528865-m317",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99002,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 31 years old, long wavy dark brown hair pinned to one side with a golden abacus-bead hairpin, amber eyes, beauty mark under the left eye, knowing half smile, plum-purple silk robe with gold coin embroidery and high collar, round appraiser's lens on a chain, folding fan, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-HUA_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-YAN": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032529222-h2i8",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99006,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 30 years old, long white hair tied low with a green ribbon, warm grey eyes, gentle wry smile, soft moss-green robe with herb embroidery, small bronze pill furnace in one hand, dried herbs at the belt, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-YAN_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-TUOBA": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032528890-po4m",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99001,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 33 years old, broad warm grin, (dark red hair:1.3), tall broad muscular tanned man, messy dark red braided long hair with bone beads, golden eyes, red war paint stripe across the nose, fur-trimmed crimson and black clan coat over leather armour, huge curved saber on his back, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-TUOBA_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-LANQ": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032529099-li73",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99004,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 26 years old, short windblown sea-blue hair with a red bandana, tanned skin, bright green eyes, wide fearless grin, scar on the chin, sleeveless leather coat over a white wrapped shirt, shark-tooth necklace, coiled rope over one shoulder, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-LANQ_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-ZHOU": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032530473-m062",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99008,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 22 years old, short brown topknot with an expensive gold clasp, small arrogant eyes, smug sneer, heavy jaw, blue and white Qingxu sect robe worn too richly with jade ornaments, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-ZHOU_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-XUEL": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032531229-gteg",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 27 years old, wild dark hair shaved on one side, blood-red eyes, sharp canine grin, claw scar over one cheek, wolf-fur collar on a dark crimson Xuesha robe, iron claw gauntlet, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-XUEL_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-MOC-r2": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032608531-rah6",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99105,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 30 years old, long loose ash-grey hair, tired dark grey eyes with visible pupils, faint stubble, calm sad expression, worn charcoal travelling cloak over a faded white robe, broken jade token at the neck, plain sword hilt behind the shoulder, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-MOC-r2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-XIAO-r2": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032608588-rka4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99109,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 29 years old, long black hair half-up with a small simple silver hair crown on the topknot, sharp proud ice-grey eyes, tense jaw, perfect jade-green and white Xuanji robe with golden cloud trim, one hand on a sword hilt, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-XIAO-r2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-QIN-r2": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032608486-prfj",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99112,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, very old, 80 years old, long flowing white beard and white hair, kind grandfatherly smile with cold hungry pale-gold eyes, sunken cheeks, white and jade patriarch's robe with golden cranes, plain gnarled wooden cane, simple jade hairpin, white topknot, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-QIN-r2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-XUEL-r2": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032608694-l0jk",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99110,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 27 years old, human man, wild dark hair shaved on one side, red eyes, cruel grin, claw scar over one cheek, grey fur collar on a dark crimson xianxia robe, iron clawed glove, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-XUEL-r2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-YEW-r2": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032608670-nt11",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99107,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, 35 years old, (short black hair:1.4) falling over one eye, narrow violet eyes, thin scar across the lips, cold faint smile, high-collared black assassin robe with silver clasps, dark scarf, throwing needles between the fingers, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-YEW-r2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-LANQ-r2": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032608488-l4aj",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99104,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1woman, solo, adult woman, mature female, 26 years old, short windblown sea-blue hair with a red bandana, tanned skin, bright green eyes, wide fearless grin, scar on the chin, ancient chinese sea-captain outfit, indigo cross-collar tunic with rolled sleeves, wide leather sash, shark-tooth necklace, coiled rope over one shoulder, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-LANQ-r2_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "CH-FANG-r2": {
+  "batch": "batch9a_main_cast",
+  "workflow": "1744820-20261222032608501-oq8d",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 99111,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, 1man, solo, adult man, elderly, 65 years old, thin grey goatee, grey hair in a tight topknot under a small black gauze ancient chinese scholar cap (futou), hooked nose, greedy narrow eyes, false polite smile, dark blue Law Hall robe, holding a bamboo ledger and a string of spirit stones, upper body, looking at viewer, soft muted atmospheric background matching the character, firm clean black outlines",
+  "images": [
+   {
+    "path": "art/raw/batch9a_main_cast/CH-FANG-r2_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }
