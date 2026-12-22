@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** ~71% (M1b.2c stage 1 done: your 6 playtest notes — keys in auto, darker warnings, auto-dodge, Settings on the title, 4 starts, Choice point shop, QC in 20–30 min, creation as 5 pages. Next: stage 2 world content, then the combined 2b+2c playtest build.)
+**Last updated:** 2026-12-22 · **Overall:** ~74% (M1b.3 Living Sects, parts A–D built: bigger text, homes on the map, examination by root, hidden root, allowance, real sect tasks. **Playtest build 1** is out. Next: your notes, then new fighters and portraits in the game.)
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -30,13 +30,18 @@
 ## M1b.3 status (Living Sects, `DESIGN/19`)
 | Part | Status |
 |---|---|
-| A Quick fixes: text +40%, no spoils after spars, common forging materials, icon background | 🔨 building |
-| Motion polish for the new fighters (branch `art-redo`) | 🔨 round 1 reviewed: gait, planted feet, grip, springs, death ✅; round 2: shoulders, hip with painted trousers, two-handed spear |
-| B Homes, C Examination (branch `m1b3-homes-exam`) | ✅ logic built and reviewed (30 suites; core pace 25–28 min from all six homes, examination not counted); the map page follows A |
-| D Allowance and tasks → playtest build 1 | 🔨 9 scenes and rules written (`DESIGN/19` §11), code next |
+| A Bigger text (Small / Normal / Large), friendly spars without spoils, common forging materials, clean icons | ✅ |
+| Motion polish for the new fighters (branch `art-redo`) | ✅ 3 rounds; joins the game in F1 |
+| B Homes: six homes on the painted map (creation page 2) | ✅ |
+| C Examination: the root sets the rank, a strong fight raises it one, the root can be hidden | ✅ |
+| D Monthly allowance, task trips, promotions, joining after 20 | ✅ |
+| **Playtest build 1** (`DESIGN/M1b3-playtest1.md`) | 🔨 waiting for your notes |
 | F1 New fighters, motions and portraits in the game | ⬜ |
-| E People of the three sects → playtest build 2 | ⬜ |
-| F2 Rest of the art redo | ⬜ |
+| E People of the three sects (about 4 deep characters each) → playtest build 2 | ⬜ |
+| F2 Rest of the art redo | ⬜ each step priced and approved first |
+
+**Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
+**Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.
 
 ## M0b status
 | Task | Status |

@@ -475,6 +475,13 @@ func _initialize() -> void:
 	check(tc_cr.step_btns.size() == 5 and tc_cr.pages.size() == 5, "1.7: five pages and a five-step bar")
 	tc_cr._next()
 	check(tc_cr.page == 1 and tc_cr.back_btn.text == "Back" and tc_cr.home_map.is_visible_in_tree() and tc_cr.home_map.btns.size() == 6, "M1b.3: Next goes to the map of six homes")
+	tc_cr._set_home("qinghe_city")
+	var arrow := InputEventKey.new()
+	arrow.keycode = KEY_RIGHT
+	arrow.physical_keycode = KEY_RIGHT
+	arrow.pressed = true
+	tc_cr.home_map._unhandled_key_input(arrow)
+	check(tc_cr.start == "willow_ferry", "the right arrow picks the next home to the east (got %s)" % tc_cr.start)
 	for hid in Cultivation.HOMES:
 		tc_cr.home_map.btns[hid].pressed.emit()
 		var htext := " ".join(tc_cr.home_map.panel_text.get_children().map(func(x): return String(x.text)))

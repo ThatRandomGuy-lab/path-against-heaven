@@ -88,6 +88,18 @@ func _init() -> void:
 	panel_text.add_theme_constant_override("separation", 4)
 	side.add_child(panel_text)
 
+## Left and right arrows step through the homes from west to east.
+func _unhandled_key_input(ev: InputEvent) -> void:
+	if not is_visible_in_tree() or not ev.is_pressed():
+		return
+	var step := int(ev.is_action_pressed("ui_right", true)) - int(ev.is_action_pressed("ui_left", true))
+	if step == 0:
+		return
+	var ids: Array = Cultivation.HOMES.keys()
+	ids.sort_custom(func(a, b): return at(a).x < at(b).x)
+	picked.emit(ids[posmod(ids.find(home) + step, ids.size())])
+	get_viewport().set_input_as_handled()
+
 ## The closest hunting ground open to someone without a sect: {name, days, beast}.
 static func nearest_ground(id: String) -> Dictionary:
 	var best := {}

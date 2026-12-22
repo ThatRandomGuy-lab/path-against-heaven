@@ -126,7 +126,7 @@ Scenes: `ink/events/exams.ink`, `ink/events/recruit.ink`. Ink names below are fi
 **B. Homes**
 - `Cultivation.HOMES`: `qinghe_city` 40 stones, `willow_ferry` 30, `hunters_camp` 30, `cloudmist_town` 60, `puppet_village` 40, `wanbao_city` 80. Each: name, location, blurb, danger (Low / Medium / High), nearest sect. New lives: `c.start` = the home id, sect "", rank "none", QC 1st Layer, a room (`START_CAVE_QI`) at the home.
 - `STARTS` stays only so old saves load and read correctly. New lives never use it. Qinghe Outskirts shows on the map only to a cultivator who owns the hut there.
-- Creation page 2 is **"2 Home"**: the painted map with six markers, and a panel for the chosen home (Qi, beasts within 3 days, nearest sect and days, danger, stones). Keyboard and mouse both work. Qinghe City is the default.
+- Creation page 2 is **"2 Home"**: the painted map with six markers, and a panel for the chosen home (Qi, the nearest open hunting ground, nearest sect and days, danger, stones). Mouse, or the left and right arrow keys. Qinghe City is the default.
 - `World`: sect members only get sect events; check every condition that assumed a sect from day one.
 
 **C. Recruiter and letter**
