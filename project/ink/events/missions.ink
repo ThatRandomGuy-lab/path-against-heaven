@@ -67,5 +67,5 @@ The Outer Affairs Steward reads your record twice, as if the numbers might chang
 
 === outer_exam_pass ===
 ~ promote()
-"From today you are an outer disciple of the Qingxu Sect." The steward hands you a jade token. The Treasure Pavilion will serve you now, and the Mission Hall will give you real work.
+"From today you are an outer disciple of the {sect}." The steward hands you a jade token. The Treasure Pavilion will serve you now, and the Mission Hall will give you real work.
 -> END
