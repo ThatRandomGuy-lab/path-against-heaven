@@ -683,3 +683,6 @@
 | 2026-12-22 02:54 | batch8d_parts_pilot2 | F-robe2-p2 | 4.0 | succeeded |
 | 2026-12-22 03:00 | batch8e_fighter_test | FIG-m-p1b | 4.0 | succeeded |
 | 2026-12-22 03:00 | batch8e_fighter_test | FIG-m-p1 | 4.0 | succeeded |
+| 2026-12-22 03:21 | batch8f_female_fighter | FIG-f-adult-1 | 4.0 | succeeded |
+| 2026-12-22 03:21 | batch8f_female_fighter | FIG-f-adult-0 | 4.0 | succeeded |
+| 2026-12-22 03:21 | batch8f_female_fighter | FIG-f-youth-2 | 4.0 | succeeded |

@@ -72,6 +72,17 @@ Sheet and clip: `10_fighter_old_new` (old left or top, new right or bottom).
 
 **Gap found:** the game has **one** human fighting body, a man's. Female heroes and every human enemy use it. **(you)** A new female fighter in style C, cut and rigged for all animations, is the **first job of the art redo**.
 
+## Female fighter (batch 8f, 12 of 40 Buzz) ✅ first version
+Sheet and clip: `11_female_fighter`. The male figure is slimmed around its spine and the rig's cuts and pivots go through the same warp (`tools/portrait_parts/fighter_female.py`), then she is painted once. She runs and fights with the **existing animations unchanged**.
+
+**Two builds, same closed robe:**
+| Build | Ages | Picture |
+|---|---|---|
+| Slender, athletic | **15–17** | `FIG-f-youth-2` |
+| Curvier **(you)** | **18+ only** | `FIG-f-adult-1` |
+
+The switch at 18 follows the portraits' youth/adult rule and must be a check in code. **To finish in the final rig:** cut the hands by skin colour (they take a bit of trouser now), shoulder cuts for sleeves, remove the modern-looking trouser pocket.
+
 ## Creation parts list (your choices of 2026-12-22)
 | Part, per gender | Count | Notes |
 |---|---|---|
