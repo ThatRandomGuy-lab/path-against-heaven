@@ -43,6 +43,9 @@
 | **Playtest build 2** (`DESIGN/M1b3-playtest2.md`) | 🔨 waiting for your notes |
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
+**Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
+**Art budget:** about 3,940 of 20,000 Buzz spent.
+
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
 **Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.
 
