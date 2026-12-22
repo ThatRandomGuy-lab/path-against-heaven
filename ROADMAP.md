@@ -8,7 +8,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | # | Milestone | Status |
 |---|---|---|
 | L0 | The plan (`DESIGN/21`) | ✅ approved |
-| L1 | Test region: a village you click through, 10 people and 5 buildings from parts (11 tasks in `DESIGN/21`) | 🟡 8 of 10 done; tests and build 3 next |
+| L1 | Test region: a village you click through, 10 people and 5 buildings from parts (11 tasks in `DESIGN/21`) | 🔨 playtest build 3 is out, waiting for your yes (fight figures moved to L2) |
 | L2 | People kit, new character creation with sliders, first sounds | ⬜ |
 | L3 | Building kit and the whole Qinghe region | ⬜ |
 | L4 | Living world: 60 people, then 300 (L4a–L4d) | ⬜ |

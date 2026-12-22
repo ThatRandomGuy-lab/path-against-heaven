@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-22 · **Overall:** new plan approved; **L1 test region: Willow Ferry can be played** (`DESIGN/24`), 8 of 10 tasks done (`DESIGN/21`). The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people. **Playtest build 2** is out; your notes go into L1.
+**Last updated:** 2026-12-22 · **Overall:** new plan approved; **L1 test region: Willow Ferry can be played** (`DESIGN/24`), 9 of 10 tasks done, the fight figures of 1.2 moved to L2 (`DESIGN/21`). The old "77%" counted toward the old plan and no longer applies. Built and kept: combat, cultivation, talents, gear, sects, tasks, 12 people. **Playtest build 2** is out; your notes go into L1.
 
 ## Decisions log
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
@@ -33,6 +33,8 @@
 
 - 2026-12-22: **Places are clicked, not walked** (you): a town is one picture, clicking a building opens its menu, wild places work the same way, fights stay in the arena. Every place lists the people in it with name and portrait. The walking area, the walking clock and fights on the spot are dropped from the plan.
 
+- 2026-12-22: "build Willow Ferry this way" (you): five buildings, menus with the owner's portrait, ten villagers. *Filled in by me:* the clinic's fee stays below the price of a healing pill; villagers grow old and are followed by others; the old page stays behind "Cultivate & tasks".
+
 ## L1 status (test region)
 | Task | Status |
 |---|---|
@@ -45,9 +47,12 @@
 | 1.7 Willow Ferry as one picture (`DESIGN/24`) | ✅ ground painted for 12 of 12 Buzz; buildings light up with their name |
 | 1.8 Menus: shop, tavern, clinic, homes, gate, ferry; willow woods with a boar fight | ✅ |
 | 1.10 Ten villagers who change places, grow old and are followed by others | ✅ they only talk for now |
-| 1.11 Tests, screens, balance, build 3 | 🟡 |
+| 1.11 Tests, screens, balance | ✅ |
+| **Playtest build 3** (`DESIGN/L1-playtest.md`) | 🔨 waiting for your notes |
 
-**Checks (2026-12-22):** all 33 suites pass, the bullet speed test included (limit 8.0 ms).
+**Checks (2026-12-22, build 3):** 34 suites and three balance suites pass; `test_town` plays every menu and 300 years of villagers. 18 screen scans pass (three text sizes, normal and wide window). The bullet test passes alone (7.4–8.0 ms, limit 8.0) but fails when the machine is busy. The Windows file was started on Linux only, and showed a save in Willow Ferry correctly.
+
+**Watch (from the world simulation, not a failure):** a typical life reaches Foundation after about 137–153 minutes, against a printed target of 20–30, with 3,700–5,700 spirit stones unspent. Not compared with build 2. To look at when alchemy and crafting (L5) give money a use.
 
 ## M1b.3 status (Living Sects, `DESIGN/19`)
 | Part | Status |
@@ -64,7 +69,7 @@
 | F2 Rest of the art redo | ⬜ each step priced and approved first |
 
 **Build 2 checks (2026-12-22):** 31 test suites, the bullet test (7.2–8.0 ms, limit 8.0) and three balance suites pass; every choice in the 60 scenes is played by a test; screens checked at three text sizes on normal and wide windows; the Windows file was started on Linux only, not on a Windows PC.
-**Art budget:** about 4,070 of 20,000 Buzz spent (batches 10a and 10b: 128).
+**Art budget:** about 4,080 of 20,000 Buzz spent (batches 10a to 10c: 140).
 
 **Watch at the playtest:** few lives reach inner disciple by promotion (7 of 120 simulated typical lives); outsider tasks pay only 3–6 spirit stones.
 **Known leftovers:** plain cloth behind a raised arm on the new male fighter; the pause, loadout and auto panels in fights are still plain grey; the market list is long (idea: tabs); sound has no milestone yet.
