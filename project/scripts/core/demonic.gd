@@ -29,7 +29,7 @@ static func add_infamy(l: Life, n: float) -> void:
 	var before := l.c.infamy
 	l.c.infamy = maxf(0.0, l.c.infamy + n)
 	if before < 30.0 and l.c.infamy >= 30.0:
-		l.news.append("Righteous sects have posted a bounty on you in Wanbao City. Hunters will be watching the roads.")
+		l.news.append("The righteous sects have put a bounty on your head in Wanbao City. From today on, hunters are watching the roads.")
 		l.c.add_log("A bounty was posted on you.", true)
 
 # ---------------------------------------------------------------- spoils
@@ -52,7 +52,7 @@ static func part_name(d: Dictionary, part: String) -> String:
 static func spare(l: Life, d: Dictionary) -> String:
 	karma(l, 3.0)
 	l.c.add_log("Spared %s." % d.name)
-	return "You let %s go. Somewhere, someone will remember this." % d.name
+	return "You lower your weapon and let %s go. One day somebody will remember this mercy." % d.name
 
 static func kill(_l: Life, d: Dictionary) -> String:
 	return "%s does not get up again." % d.name
@@ -67,7 +67,7 @@ static func capture(l: Life, d: Dictionary) -> String:
 	l.c.flags["captives"] = (l.c.flags.get("captives", []) as Array) + [{"kind": "cultivator", "name": d.name, "realm": int(d.get("realm", 1)), "layer": int(d.get("layer", 1)), "npc": d.get("npc", {})}]
 	karma(l, -2.0)
 	l.c.add_log("Took %s captive with a Binding Talisman." % d.name)
-	return "A Binding Talisman snaps shut around %s's meridians. You have a captive." % d.name
+	return "A Binding Talisman closes around the meridians of %s. You have a captive." % d.name
 
 ## Devour: 35% of the victim's layer bar becomes your base.
 static func devour(l: Life, d: Dictionary) -> String:
@@ -84,7 +84,7 @@ static func devour(l: Life, d: Dictionary) -> String:
 	c.heaven_attention += 2.0
 	add_infamy(l, 6.0)
 	c.add_log("Devoured %s's cultivation (+%d cultivation base)." % [d.name, roundi(gain)], true)
-	return "You lay your palm on %s's chest and the Blood Devouring Sutra turns. Their cultivation pours into you: +%d cultivation base. Foreign Qi stirs in your meridians (impurity +%d)." % [d.name, roundi(gain), roundi(imp)]
+	return "You lay your palm on %s's chest, and the Blood Devouring Sutra begins to turn. All that cultivation pours into you: +%d cultivation base. Foreign Qi rages in your meridians (impurity +%d)." % [d.name, roundi(gain), roundi(imp)]
 
 static func graft_chance(l: Life, d: Dictionary) -> float:
 	var c := l.c
@@ -113,7 +113,7 @@ static func plunder(l: Life, d: Dictionary, part: String) -> String:
 		c.injury_days = maxf(c.injury_days, l.rng.randf_range(60.0, 120.0))
 		add_impurity(l, 20.0)
 		c.add_log("A graft failed: %s's %s rotted away in you." % [d.name, nm], true)
-		return "The graft rejects you (chance was %d%%). %s burns away in your meridians; you are badly hurt (impurity +20, 2–4 months of injury)." % [roundi(ch * 100), nm]
+		return "The graft fails (chance was %d%%). %s burns away in your meridians, and you scream with pain. You are badly hurt (impurity +20, 2–4 months of injury)." % [roundi(ch * 100), nm]
 	var npc: Dictionary = d.get("npc", {})
 	if part == "root":
 		var r: Dictionary = (npc.get("root", {}) as Dictionary).duplicate(true)
@@ -128,7 +128,7 @@ static func plunder(l: Life, d: Dictionary, part: String) -> String:
 		c.set(part, t)
 		c._mods_key = ""
 	c.add_log("Grafted %s's %s into yourself." % [d.name, nm], true)
-	return "The Heaven-Stealing Graft Canon holds (chance was %d%%). %s is yours now: it wakes slowly, one stage a month, until it matches your realm." % [roundi(ch * 100), nm]
+	return "The graft of the Heaven-Stealing Graft Canon holds (chance was %d%%). %s is yours now. It wakes slowly, one stage a month, until it matches your realm." % [roundi(ch * 100), nm]
 
 # ---------------------------------------------------------------- sacrifice and the Soul Lamp
 static func captives(c: Cultivator) -> Array:
@@ -160,7 +160,7 @@ static func sacrifice(l: Life, idx: int) -> String:
 	add_infamy(l, 10.0)
 	l.pass_time(3.0, false)
 	c.add_log("Offered %s on the blood altar (+%d cultivation base)." % ["a mortal captive" if mortal else String(v.name), roundi(gain)], true)
-	return "The altar's runes drink the offering and the red mist rises into you: +%d cultivation base. Impurity +12; somewhere a bounty notice is copied out again." % roundi(gain)
+	return "The runes of the altar drink the blood, and a red mist rises into your meridians: +%d cultivation base. Impurity +12. Such a deed does not stay secret, and more hunters will come for you." % roundi(gain)
 
 ## Dying with the Soul-Transfer Lamp Art, a prepared Soul Lamp, a captive and Soul 50: you wake in the captive's body.
 static func try_soul_escape(l: Life, cause: String) -> bool:
@@ -197,7 +197,7 @@ static func try_soul_escape(l: Life, cause: String) -> bool:
 	c.heaven_attention += 10.0
 	add_impurity(l, 30.0)
 	c.add_log("Died of %s, and woke in %s's body through the Soul-Transfer Lamp." % [cause, String(host.get("name", "a captive"))], true)
-	var woke := "Death came for you (%s), and the Soul Lamp burned. You open eyes that are not yours, in %s's body: %s. The body is weak (Body and Life Force start over), your realm cannot exceed the host's, and Heaven noticed." % [cause, String(host.get("name", "a captive")), c.label()]
+	var woke := "Death came for you (%s), and the Soul Lamp burned. You open your eyes, and they are not your own. You are in %s's body: %s. The body is weak (Body and Life Force start over), your realm cannot exceed the host's, and Heaven has noticed you." % [cause, String(host.get("name", "a captive")), c.label()]
 	l.news.append(woke)
 	l.world["soul_escape"] = woke
 	return true

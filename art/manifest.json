@@ -13584,5 +13584,365 @@
     "seed": null
    }
   ]
+ },
+ "SK-gate_stone": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223554850-ajq1",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), game asset, still life, (one single tall white stone chinese paifang memorial archway with three openings and grey tiled roofs:1.5), ancient china, xianxia, (white background:1.4), simple background, full object in view, centered, straight front view, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-gate_stone_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-gate_stone_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-hall": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223621727-foq8",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), game asset, still life, (one single chinese temple hall with a sweeping dark tiled roof, red pillars, wide stone steps in front:1.5), ancient china, xianxia, (white background:1.4), simple background, full object in view, centered, straight front view, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-hall_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-hall_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-tree_pine": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223641996-1hie",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), game asset, still life, (one single old twisted chinese pine tree with flat green cloud-shaped crowns:1.5), ancient china, xianxia, (white background:1.4), simple background, full object in view, centered, straight front view, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-tree_pine_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-tree_pine_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-cart": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223659829-er7c",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), game asset, still life, (one single old wooden ox cart loaded with crates and sacks, two big wheels, side view:1.5), ancient china, xianxia, (white background:1.4), simple background, full object in view, centered, straight front view, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-cart_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-cart_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-altar": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223725603-l7qt",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150040,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), game asset, still life, (one single dark stone altar block with carved runes on three steps:1.5), ancient china, xianxia, (white background:1.4), simple background, full object in view, centered, straight front view, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-altar_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-altar_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-table": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223752094-ce8m",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150050,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), game asset, still life, (one single low dark wooden chinese tea table with carved legs:1.5), ancient china, xianxia, (white background:1.4), simple background, full object in view, centered, straight front view, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-table_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-table_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-throne": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223807867-9r4v",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150060,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), game asset, still life, (one single black and red lacquered chinese throne chair with a high carved back:1.5), ancient china, xianxia, (white background:1.4), simple background, full object in view, centered, straight front view, clean black outlines, flat cel shading with soft gradients, soft light from the upper left",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-throne_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-throne_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-ground_stone": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223821503-n9g2",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150070,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, (empty grey flagstone terrace floor:1.5), wide open flat ground from the horizon to the viewer, nothing standing on it, high horizon, (plain white sky:1.4), nothing in the distance, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-ground_stone_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-ground_stone_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-ground_grass": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223848652-hbpc",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150080,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, (empty green meadow with short grass and a narrow dirt path in the middle:1.5), wide open flat ground from the horizon to the viewer, nothing standing on it, high horizon, (plain white sky:1.4), nothing in the distance, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-ground_grass_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-ground_grass_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-wall_wood": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223905504-3c2l",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150090,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), background art for a game, (plain old brown wooden plank wall of a poor house with dark posts and beams:1.5), flat straight front view, orthographic, symmetrical, no perspective, the wall fills the whole picture, empty, ancient china, xianxia, clean black outlines, flat cel shading with soft gradients",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-wall_wood_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-wall_wood_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-sky_day": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223922400-xngc",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (only sky:1.5), (clear blue sky with soft white cumulus clouds in the lower half:1.4), no ground, no horizon, anime background painting, soft gradients, clean shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-sky_day_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-sky_day_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-far_karst": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222223944162-lz06",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150110,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), scenery, background art for a game, (row of tall steep needle-like chinese karst mountains in pale blue mist:1.5), far away, in one row from the left edge to the right edge, (plain white sky:1.4), simple background, ancient china, xianxia, clean outlines, flat cel shading, soft colors",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-far_karst_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-far_karst_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK-fx_flame": {
+  "batch": "batch15a_scenekit",
+  "workflow": "1744820-20261222224018500-wgmo",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 150120,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), game effect, (one tall orange and yellow flame:1.5), (solid pure black background:1.5), simple background, nothing else, glowing, clean cel shaded shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15a_scenekit/SK-fx_flame_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch15a_scenekit/SK-fx_flame_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sky_night": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225023935-ec9u",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), (only sky:1.4), (deep blue night sky full of small stars, a few thin clouds, no moon:1.4), no ground, no horizon, anime background painting, soft gradients, clean shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-sky_night_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sky_dawn": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225044611-hu24",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), (only sky:1.4), (soft pink and pale blue dawn sky, thin peach clouds:1.4), no ground, no horizon, anime background painting, soft gradients, clean shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-sky_dawn_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sky_dusk": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225055779-k7se",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), (only sky:1.4), (orange and violet evening sky, long lit clouds:1.4), no ground, no horizon, anime background painting, soft gradients, clean shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-sky_dusk_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sky_storm": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225132229-s5c2",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), (only sky:1.4), (dark blue grey storm clouds, heavy dramatic sky:1.4), no ground, no horizon, anime background painting, soft gradients, clean shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-sky_storm_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sky_blood": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225144629-00i3",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151040,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), (only sky:1.4), (dark red sky, black smoke clouds, ominous:1.4), no ground, no horizon, anime background painting, soft gradients, clean shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-sky_blood_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sky_snow": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225157256-jzf0",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151050,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), (only sky:1.4), (pale grey white winter sky, soft overcast clouds:1.4), no ground, no horizon, anime background painting, soft gradients, clean shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-sky_snow_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sky_gold": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225209591-a1bw",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151060,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), (only sky:1.4), (golden sky with huge glowing golden cumulus clouds, divine light:1.4), no ground, no horizon, anime background painting, soft gradients, clean shapes",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-sky_gold_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-ground_stone": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225231974-fly4",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151070,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (empty terrace of grey stone slabs:1.4), floor seen in perspective, nothing on it, plain white sky, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-ground_stone_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-ground_tiles": {
+  "batch": "batch15b_scenekit",
+  "workflow": "1744820-20261222225247541-xaxd",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 151080,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.4), scenery, background art for a game, (empty palace floor of dark polished square stone tiles:1.4), floor seen in perspective, nothing on it, plain white sky, ancient china, clean black outlines, flat cel shading with soft gradients, soft even light",
+  "images": [
+   {
+    "path": "art/raw/batch15b_scenekit/SK2-ground_tiles_0.jpg",
+    "seed": null
+   }
+  ]
  }
 }

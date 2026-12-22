@@ -10,40 +10,40 @@
 # weight: 30
 # cg: ev_elder_test
 # kind: story
-Elder Mo of the Xuanji Sect is waiting for you on the Cloud-Washing Terrace, hands folded inside his sleeves, smiling the way the Xuanji elders always smile.
-"Disciple {surname}. The Patriarch asks how his hope is growing." His eyes measure you like a merchant measuring silk. "Show me. Answer a question, or spar with my attendant. Your choice."
+At sunrise Elder Mo is waiting for you on the Cloud-Washing Terrace. He is two hundred and ninety years old, he has a silver beard and a gentle smile, and he reports to the Patriarch himself. # mood: 0=smile, you=calm
+"Disciple {surname}, the Patriarch asks every morning how his hope is growing," he says warmly. But his eyes measure you like a merchant who is about to buy silk, and a chill runs down your back. "Answer a question, or spar with my attendant. You may choose." # mood: 0=smile, you=fear
 + [Answer his question]
-    "What is the difference," Elder Mo asks, "between a sword that cuts and a sword that is never drawn?"
+    "What is the difference," asks Elder Mo, "between a sword that cuts and a sword that is never drawn?" # mood: 0=think, you=think
     + + ["The drawn sword has already chosen its enemy."]
-        He is quiet for a long moment, then nods slowly. "The Patriarch will be pleased. Perhaps too pleased." He gives you a jade bottle. Inside is a Layer-Crossing Pill.
+        "The Patriarch will be pleased, perhaps too pleased," he says slowly. For one moment there is something like pity in his eyes. Then he puts a jade bottle into your hand, and a Layer-Crossing Pill lies in it. # mood: 0=surprise, you=surprise
         ~ give("layer_pill", 1)
         ~ insight(0.1)
         -> END
     + + {attr("comprehension") >= 22} ["Neither. The difference is in the hand that holds it." (Comprehension 22)]
-        Elder Mo's smile goes still for a heartbeat. "Who taught you that?" No one did, and he can see it. He gives you a jade bottle and, after a moment, a second.
+        The smile freezes on his face. "Who taught you that?" he asks sharply. Nobody did, and when he sees it, he draws a cold breath. He gives you a jade bottle, and after a moment a second one. When you leave, he is already writing your answer down. # mood: 0=shock, you=calm
         ~ give("layer_pill", 1)
         ~ give("qi_gathering", 2)
         ~ insight(0.15)
         -> END
     + + {attr("comprehension") < 22} [§lock:Comprehension 22§"Neither. The difference is in the hand."] -> END
     + + ["The sheathed sword is still being sharpened."]
-        "A disciple's answer." His smile does not change. "Correct, and useless. Here." A single Qi Gathering Pill.
+        "That is correct, and I have heard it from a hundred disciples," he says, and the interest leaves his eyes. He gives you a single Qi Gathering Pill. You should be disappointed, but what you feel is relief. # mood: 0=tired, you=relief
         ~ give("qi_gathering", 1)
         -> END
 + {talent("truth_eye")} [Look at what his smile is hiding (Truth-Seeing Eye)]
-    Behind the smile there is a ledger: your root, your age, a price, and a name you do not know written beside your own. Elder Mo sees you seeing it, and his smile does not move at all. "Another day, then," he says, and gives you a Qi Gathering Pill as if nothing had happened.
+    Behind the smile you see a book, and in it stand your spiritual root, your age and a price. Seven names are written above yours, and all seven are crossed out. Your heart misses a beat. Elder Mo has noticed your look, and his smile does not move at all. "Another day, then," he says kindly, and he gives you a Qi Gathering Pill. # mood: 0=smile, you=shock
     ~ give("qi_gathering", 1)
     ~ setflag("mo_ledger")
-    ~ log("Saw through Elder Mo's smile: the Xuanji Sect is pricing you.")
+    ~ log("Saw through Elder Mo's smile: the Xuanji Sect has put a price on you, and seven names above yours are crossed out.")
     -> END
 + [Spar with the attendant]
-    His attendant steps forward, a young woman in water-blue robes. Her palms already shine with water Qi. # fight: elder_test
+    His attendant, a young woman in water-blue robes, steps forward and cups her fists. Water Qi already flows around her palms. # fight: elder_test # mood: 0=calm, you=resolve
     {won:
-        Elder Mo claps three times. "Heaven-grade, truly. Here, a gift from the Patriarch." A Layer-Crossing Pill, and a look you do not like.
+        Elder Mo claps his hands three times. "Truly a talent of Heaven! The Patriarch has chosen well," he says, and he gives you a Layer-Crossing Pill. You want to ask what you have been chosen for, and you do not dare. # mood: 0=joy, you=doubt
         ~ give("layer_pill", 1)
-        ~ log("Passed Elder Mo's test on the Cloud-Washing Terrace by defeating his attendant.")
+        ~ log("Defeated Elder Mo's attendant on the Cloud-Washing Terrace. He says that the Patriarch has chosen well.")
     - else:
-        "Still young," Elder Mo says gently, and the gentleness is the worst part. "We will be patient. The Patriarch is very patient."
+        "You are still young," says Elder Mo gently, and he helps you to your feet. His hand is ice cold. "The Patriarch is very patient, and he will wait for you." # mood: 0=smile, you=hurt
     }
     -> END
 
@@ -56,35 +56,35 @@ Elder Mo of the Xuanji Sect is waiting for you on the Cloud-Washing Terrace, han
 # weight: 30
 # cg: ev_hermit_chess
 # kind: fortune
-At the summit an old pine leans over a stone Go board. A hermit in a patched grey robe sits on one side, playing against no one. The black and white stones are worn smooth as river pebbles.
-"A guest," he says without looking up. "Sit. If you win, the cave under this peak is yours. It has good Qi and bad neighbours. If you lose, you sweep my terrace for a month."
+On the summit of Hermit's Peak, high above the sea of clouds, an old pine bends over a stone Go board. A white-haired hermit in a patched robe is playing against himself. You can feel no cultivation in him at all. Either he is a mortal, or he is far above you. # mood: 0=calm, you=doubt
+"A guest at last!" he cries, and his whole face lights up with joy. "Sit down and play with me, little friend! If you win, the cave under this peak is yours, and its Qi is excellent. If you lose, you will sweep my terrace for a month." # mood: 0=joy, you=surprise
 + [§fate:a month of sweeping, or a cave§Sit and play]
-    The game is long. The hermit plays like water, filling every space you leave open.
+    The game lasts the whole day. The hermit plays like water, and he flows into every space that you leave open. Sweat drips from your forehead. # mood: 0=calm, you=think
     ~ temp odds = 0.35
     {attr("comprehension") >= 22:
         ~ odds = 0.6
-        You read his shape early: he is patient, but he is old, and old players love their corners.
+        But you soon understand his style. He is patient, and he loves his corners too much. # mood: 0=think, you=resolve
     }
     ~ temp win = chance(odds + ladder * 0.02)
     {win:
-        In the final hour you find a living group where he thought there was none. He stares at the board, then laughs until he coughs.
-        "Take it, take it. The key is under the third root." The cave below the peak breathes cool, dense Qi.
+        In the last hour you find a living group where he believed that everything was dead. He stares at the board, and then he laughs until he has to cough. "How wonderful it is to lose! Take the cave, for the key lies under the third root of the pine." # mood: 0=laugh, you=smile
+        When you open the door under the peak, cool and heavy Qi streams towards you. Many elders do not live in a place like this. # mood: 0=smile, you=joy
         ~ gain_cave("hermits_peak", 1.5)
         ~ log("Won a cave abode on Hermit's Peak from a hermit at Go.")
     - else:
-        Your great dragon dies in the corner. You sweep his terrace for a month, and on the last day he tells you a single sentence about breath that you will remember for years.
+        Your great dragon dies in the corner. For a month you sweep his terrace every morning, and on the last day he tells you one single sentence about breathing. You bow to him until your forehead touches the stone, for this sentence is worth more than the cave. # mood: 0=smile, you=sad
         ~ wait(30)
         ~ insight(0.12)
         ~ dao(0.03)
     }
     -> END
 + {talent("truth_eye")} [Look at the hermit properly (Truth-Seeing Eye)]
-    The patched robe is a cloud; the old man is an old immortal, and he has been waiting a long time for someone to notice. He laughs and sweeps the stones off the board. "Sit, then, and I will teach instead of play." He talks until dark.
+    His patched robe is woven from cloud, and behind his wrinkles you see a power as deep as the sea. You fall to your knees. "This junior had eyes, but could not see Mount Tai!" The old immortal laughs and sweeps the stones from the board. "At last somebody looks properly! Then we will not play. Sit, and I will teach you." He speaks until the stars come out. # mood: 0=laugh, you=awe
     ~ insight(0.2)
     ~ dao(0.03)
     -> END
 + [Decline politely]
-    "Wise," he says. "Most who sit lose more than a month." He goes back to playing against no one.
+    "As you wish," he says, and the joy leaves his face. He picks up a black stone and goes on playing against himself. # mood: 0=sad, you=calm
     -> END
 
 === puppet_offer ===
@@ -96,10 +96,10 @@ At the summit an old pine leans over a stone Go board. A hermit in a patched gre
 # cooldown: 360
 # cg: ev_puppet_offer
 # kind: dark
-In the square of Puppet Village a man in a red-lacquered mask sits behind a table of glass jars. Each jar holds something that moves a little.
-"A living cultivator!" He spreads his hands. "Rare as honesty in Xuezhao. I buy blood, Fellow Daoist. Fresh, from the wrist, sixty spirit stones a bowl. Or perhaps you would like to buy? A puppet's eye sees through walls."
+In the square of Puppet Village people with empty eyes walk past you without a sound. A man in a mask of red lacquer is sitting behind a table full of glass jars, and in each jar something small and pale is moving. # mood: 0=calm, you=doubt
+"A living cultivator!" he cries, and he spreads his arms. "How rare that is in Xuezhao! I buy blood, Fellow Daoist, fresh from the wrist, sixty spirit stones for a bowl. Or would you like to buy? The eye of a puppet can see through walls." Sixty spirit stones are four months' allowance for an outer disciple. # mood: 0=joy, you=surprise
 + [§fate:your blood will walk again somewhere§Sell him a bowl of your blood]
-    The knife is very clean. That is the only comforting thing about it. You leave with sixty spirit stones and a wrist that aches like old shame.
+    The knife is clean, and it is over quickly. Your lips become cold while the bowl fills. Behind the man a puppet slowly turns its head, looks at you and moves its wrist exactly as you do. You leave with sixty spirit stones and with the feeling that something of you has stayed behind. # mood: 0=greedy, you=cold
     ~ money(60)
     ~ injure(20)
     ~ dao(-0.03)
@@ -107,30 +107,30 @@ In the square of Puppet Village a man in a red-lacquered mask sits behind a tabl
 + {stones >= 40} [Buy a puppet's eye (a Binding Talisman, 40 spirit stones)]
     ~ money(-40)
     ~ give("tal_bind", 1)
-    He wraps a glass eye in a paper talisman covered in red script. "Throw it at an enemy," he says. "It will hold them. It will hold them very tightly."
+    He wraps a glass eye in a paper talisman covered with red script. "Throw it at your enemy, and it will hold him," he says. "It cannot bear to be alone, you see. It never lets go again." # mood: 0=smile, you=doubt
     -> END
 + {stones < 40} [§lock:You need 40 spirit stones§Buy a puppet's eye (a Binding Talisman, 40 spirit stones)] -> END
 + {talent("ethereal")} [Listen to what is in the jars (Ethereal Soul Body)]
-    The things in the jars are souls, and they are whispering, all of them, the same word: the name of the man behind the mask. You say it aloud. The jars crack by themselves, one after another, and the man in the mask runs.
+    The things in the jars are human souls, and all of them are whispering the same word. It is the true name of the man behind the mask. You say it aloud, and he screams. One after another the jars burst. Small lights rise into the evening air, and when he runs, they follow him. # mood: 0=terror, you=resolve
     ~ dao(0.05)
-    ~ log("Spoke the puppet master's true name in Puppet Village. His jars broke and the souls went free.")
+    ~ log("Spoke the true name of a puppet master in Puppet Village. His jars broke, and the souls went free.")
     -> END
 + {talent("truth_eye") and not talent("ethereal")} [Read what is carved inside his mask (Truth-Seeing Eye)]
-    Under the lacquer the mask is carved bone, and the name of its maker is cut inside it. You say the name aloud. The jars crack by themselves, one after another, and the man in the mask runs.
+    Under the red lacquer the mask is made of bone, and the true name of its owner is cut into the inside. You read it aloud, and he screams. One after another the jars burst. Small lights rise into the evening air, and when he runs, they follow him. # mood: 0=terror, you=resolve
     ~ dao(0.05)
-    ~ log("Spoke the puppet master's true name in Puppet Village. His jars broke and the souls went free.")
+    ~ log("Spoke the true name of a puppet master in Puppet Village. His jars broke, and the souls went free.")
     -> END
-+ [§fate:a child's voice, and then thanks§Smash his jars]
-    The first jar breaks, and something inside it screams in a child's voice. The mask turns toward you. Two villagers with empty eyes rise from the crowd and draw knives. # fight: puppets
++ [§fate:a human voice, and then thanks§Smash his jars]
+    The first jar breaks, and something in it cries out with a human voice. "You should not have done that," says the man, and all the friendliness has left him. Two villagers with empty eyes step out of the crowd and draw their knives. # fight: puppets # mood: 0=cold, you=surprise
     {won:
-        The puppets fall like dropped coats. The man in the mask is gone, and so is his table. The villagers blink, as if waking.
+        The puppets collapse and do not move again, and the man in the mask has fled. All around the square the villagers blink like people who are waking up. An old woman looks at her own hands and begins to weep. "Thank you, Immortal," she whispers again and again. # mood: 0=fear, you=warm
         ~ dao(0.04)
-        ~ log("Broke a puppet master's jars in Puppet Village and cut down his puppets.")
+        ~ log("Broke the jars of a puppet master in Puppet Village and cut down his puppets.")
     - else:
-        You wake in a ditch outside the village with your pouch lighter and your arm in a sling you did not tie.
+        You wake up in a ditch outside the village. Your pouch is lighter, and your arm lies in a sling that you did not tie. Somebody in that village still has a heart. # mood: 0=calm, you=pain
         ~ money(-20)
     }
     -> END
 + [Walk on]
-    "Another time!" he calls after you. "Everyone comes back to me eventually!"
+    "Everybody comes back to me one day, Fellow Daoist!" he calls after you. # mood: 0=laugh, you=cold
     -> END

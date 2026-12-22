@@ -17,28 +17,28 @@ const THINGS := ["pill_vitality", "pill_qi", "tal_edge", "tal_bind"]   # a small
 
 ## Bring something: role -> [[material, how many, their words], ...]. What they pay is always more than a shop gives.
 const BRING := {
-	"clothier": [["Spirit Wolf Pelt", 1, "\"A lady wants a wolf collar before the first frost. One pelt, but no holes, please.\""]],
-	"smith": [["Iron Tusk", 1, "\"There is a trick: ground tusk in the quenching oil. I need one, and the hunters only sell by the cart.\""]],
-	"journeyman": [["Beast Bone", 3, "\"I am making my masterpiece, a knife. The handle must be bone, and I have ruined three already.\""]],
-	"helper": [["Venom Sac", 1, "\"The master says a drop of it saves a heart and two drops stop one. We have no drops at all.\""]],
-	"physician": [["Venom Sac", 1, "\"For a patient. No, not to kill the patient. People always ask that.\""]],
-	"boatbuilder": [["Coarse Beast Hide", 3, "\"Hides under the oarlocks, and a boat goes past the customs like a duck. Three would do.\""]],
-	"scholar": [["Thunder Feather", 1, "\"I have written the same page for two years. I believe it is the pen. A thunder hawk's feather, they say, never blots.\""]],
-	"widow": [["Spirit Ape Hide", 1, "\"My late husband always promised me an ape rug. I would like to put my feet on something he did not do.\""]],
-	"foreman": [["Coarse Beast Hide", 3, "\"Shoulder pads for my people. The guild says shoulders are free.\""]],
-	"cook": [["Beast Bone", 3, "\"Soup is bones and patience. I have the patience.\""]],
-	"pilot": [["Thunder Feather", 1, "\"A thunder feather on the mast, and lightning strikes the next boat. I am not saying it is nice.\""]],
-	"gardener": [["Beast Bone", 3, "\"Bone meal for the white peonies. The roses must not hear of it.\""]],
-	"zither": [["Spirit Wolf Pelt", 1, "\"The damp gets into the zither at night. It ought to sleep in fur, like somebody loved.\""]],
-	"storyteller": [["Iron Tusk", 1, "\"I tell them how I pulled a tusk from a living boar. It would help if I had one.\""]],
+	"clothier": [["Spirit Wolf Pelt", 1, "\"A noble lady has ordered a collar of wolf fur before the first frost. I need one pelt, a good one, without holes. If I fail, she'll never buy from me again.\""]],
+	"smith": [["Iron Tusk", 1, "\"I want to try something new, Immortal Master: powder of iron tusk in the quenching oil. It should make the steel much harder! I only need a single tusk.\""]],
+	"journeyman": [["Beast Bone", 3, "\"I'm making my masterpiece, a knife with a handle of beast bone. I've already ruined three of them, and I've got no money left for a fourth. Please help me!\""]],
+	"helper": [["Venom Sac", 1, "\"One drop of serpent venom can save a weak heart. An old man in Boatmen's Row needs it, and we haven't got a single drop left.\""]],
+	"physician": [["Venom Sac", 1, "\"A mother of three has been poisoned, and only poison can drive out poison. I need a venom sac to prepare the medicine. I know how dangerous it is, and I would not ask you otherwise.\""]],
+	"boatbuilder": [["Coarse Beast Hide", 3, "\"I want to line a new boat with beast hide, so that the rocks can't tear it open. Four families will sail in it. Three hides would be enough.\""]],
+	"scholar": [["Thunder Feather", 1, "\"They say that a brush made from the feather of a thunder hawk never makes a mistake! The examination is close, and I cannot fail a fifth time! I would give everything for one!\""]],
+	"widow": [["Spirit Ape Hide", 1, "\"My late husband always promised me a rug of spirit ape hide, and then he died. It is a foolish wish, but I would like to have it in my room at last.\""]],
+	"foreman": [["Coarse Beast Hide", 3, "\"My people carry sacks until their shoulders bleed. With three good hides I could make pads for all of them. I've asked the guild, and the guild said no.\""]],
+	"cook": [["Beast Bone", 3, "\"Soup from beast bones gives strength to the sick. I'd like to cook a big pot of it for Boatmen's Row. Could you bring me three bones, Immortal Master?\""]],
+	"pilot": [["Thunder Feather", 1, "\"My father always had a thunder hawk's feather on his mast, and no lightning ever struck him. Mine has been stolen, and now I'm afraid of every cloud.\""]],
+	"gardener": [["Beast Bone", 3, "\"The white peonies are dying, and the city lord loves them more than anything! Ground beast bone in the soil would save them. I need three, and I need them soon!\""]],
+	"zither": [["Spirit Wolf Pelt", 1, "\"My zither is a hundred years old, and the damp air from the river is destroying the wood. If I could wrap it in wolf fur at night, I could save it.\""]],
+	"storyteller": [["Iron Tusk", 1, "\"I tell the story of the great boar hunt every week, and nobody believes me! If I could lift up a real iron tusk at the end, they would scream with fear!\""]],
 }
 ## Carry a letter: [where to, their words, what comes back].
 const LETTERS := [
-	["willow_ferry", "\"My sister married a ferryman, and I said something at the wedding. That was nine years ago. Would you take her this?\"", "The sister in Willow Ferry reads it standing up, and then again sitting down. She gives you a jar of plums to take back, and no words."],
-	["willow_ferry", "\"An old debt. Not money: I owe somebody in Willow Ferry an apology. I have written it down before I lose the courage.\"", "The old man in Willow Ferry laughs until he coughs. \"I forgot that years ago! Tell them I forgot it. No, wait. Tell them I forgive it.\""],
-	["willow_ferry", "\"Somebody down in Willow Ferry has my grandmother's recipe, and will not say so. Put this into their hand and watch their face.\"", "In Willow Ferry the letter is read, folded, and put into the stove. A minute later you hold a scrap of paper with a recipe on it."],
-	["hunters_camp", "\"My brother went to the hunters' camp to become a hero. He does not write. Give him this, and count his fingers for me.\"", "The brother at the hunters' camp has all his fingers, and a beard. \"Tell them I am well,\" he says, and then runs after you with a wolf's tooth on a string."],
-	["hunters_camp", "\"A certain person at the hunters' camp said they would come back in spring. It is not spring any more. No, I am not worried. Take the letter.\"", "At the hunters' camp somebody with an arm in a sling turns very red over the letter. The answer is three words long. It takes them an hour."],
+	["willow_ferry", "\"My sister lives in Willow Ferry. At her wedding I said something terrible to her, and we have not spoken for nine years. Would you take this letter to her?\"", "The sister in Willow Ferry reads the letter twice, and tears run down her cheeks. \"Nine years,\" she says. \"I have waited for this every single day.\" She gives you a jar of plums to take back."],
+	["willow_ferry", "\"Long ago I did a great wrong to an old man in Willow Ferry. I have written down everything, and I ask him to forgive me. Please take it to him before I lose my courage.\"", "The old man in Willow Ferry reads slowly, and his lips move with every word. \"I forgave that many years ago,\" he says hoarsely. \"Say that my door is open, and that I still drink the same tea.\""],
+	["willow_ferry", "\"Somebody in Willow Ferry has my grandmother's recipe for pickled plums, and has denied it for years! Please hand over this letter, and look closely at the face!\"", "In Willow Ferry the face above the letter turns dark red. \"I wanted to give it back every year, and I was too ashamed,\" somebody murmurs, and an old, stained piece of paper is laid into your hand."],
+	["hunters_camp", "\"My brother ran away to the hunters' camp, because he wants to become a hero. He never writes. Please give him this letter, and tell me if he is still in one piece.\"", "The brother at the hunters' camp is healthy, and he has grown a beard. He reads the letter and quickly wipes his eyes. \"Say that I am well,\" he says, and he gives you a wolf's tooth on a string to take back."],
+	["hunters_camp", "\"Somebody at the hunters' camp promised to come back in spring. Spring is long over, and I cannot sleep any more. Please take this letter there.\"", "At the hunters' camp you find a young hunter with an arm in a sling, who turns very red over the letter. \"I did not want to frighten anybody,\" the hunter says. The answer takes an hour, and it has only four words: I am coming home."],
 ]
 ## Who may be robbed at night, and of what.
 const THIEF := {"storekeeper": "candied plums", "fruiter": "pears", "clothier": "blue ribbons", "fishseller": "small fish", "cook": "dumplings",
@@ -49,22 +49,22 @@ const QUARREL := [["fruiter", "fishseller"], ["smith", "journeyman"], ["boatbuil
 
 ## How a friend greets you.
 const HELLO := {
-	"kind": "\"There you are! Sit down, sit down. I told everybody what you did for me.\"",
-	"gruff": "\"You.\" A nod, and something that is nearly a smile. \"You can stay a moment.\"",
-	"nosy": "\"You I do not even have to ask! I have told your story in three streets already.\"",
-	"shy": "\"I hoped that you would come by,\" they say, very quietly, and look at their shoes.",
-	"merry": "\"Make room! Here comes the only cultivator in this city worth a dumpling!\"",
-	"proud": "\"I do not bow to many people.\" The bow is small, but it is there.",
+	"kind": "\"There you are, Immortal Master! Please sit down. I have told everybody here what you did for me.\"",
+	"gruff": "\"It is you.\" The hard face grows a little softer. \"Come in. For you I have time.\"",
+	"nosy": "\"Immortal Master! I have told your story in three streets already, and everybody wants to hear more! What have you done since then?\"",
+	"shy": "\"I hoped that you would come,\" says a very quiet voice, and this time there is a smile with it.",
+	"merry": "\"Make room, make room! Here comes the best cultivator in the whole city!\"",
+	"proud": "\"I do not bow to many people, Immortal Master.\" But this time the bow is deep, and it comes from the heart.",
 }
 
 ## Their thanks for something brought or a letter carried.
 const THANKS := {
-	"kind": "\"You really did it. Wait, do not go yet, you must eat something first.\"",
-	"gruff": "A long look. \"Hm,\" they say. And then, when you are nearly at the door: \"Thanks.\"",
-	"nosy": "\"Tell me everything. From the beginning, and slowly!\"",
-	"shy": "They thank you three times, each time more quietly, until only the lips move.",
-	"merry": "\"Ha! I bet a dumpling that you would forget. I have never been so glad to lose a dumpling.\"",
-	"proud": "\"I do not like to owe anybody anything. Here.\" It is said to the wall, but it is said warmly.",
+	"kind": "\"You really did it! May Heaven bless you, Immortal Master. Please do not go before you have eaten something.\"",
+	"gruff": "There is a long silence. \"Thank you,\" says a rough voice at last. \"I did not believe that you would do it. I was wrong.\"",
+	"nosy": "\"You did it! Was it far? Was it dangerous? Please tell me everything, from the beginning!\"",
+	"shy": "\"Thank you,\" you hear, so quietly that you almost miss it. \"I will never forget this.\" There are tears in both eyes.",
+	"merry": "\"You did it! I knew it, and I told everybody!\" Your hand is shaken so hard that your shoulder hurts.",
+	"proud": "\"I do not like to be in anybody's debt. Please take this, and take my thanks with it. You have earned both, Immortal Master.\"",
 }
 
 static func data(l: Life) -> Dictionary:
@@ -150,9 +150,9 @@ static func words(w: Dictionary) -> String:
 	match String(w.kind):
 		"bring": return BRING[w.role][int(w.k)][2]
 		"letter": return LETTERS[int(w.k)][1]
-		"thief": return "\"Somebody comes at night. Never for the money, only for %s. Three nights now. Would you sit up with me and look?\"" % THIEF[w.role]
-	return ["\"Would you come and tell somebody that I am right? You do not have to know what it is about.\"", "\"It is a small thing. We have not spoken for a month, that is all. Would you come along?\"",
-		"\"You look like somebody with sense. I need somebody with sense, for an hour.\""][int(w.twist) - 1]
+		"thief": return "\"Somebody comes at night and steals %s, and never touches the money! It has been three nights now, and I am afraid. Would you keep watch with me?\"" % THIEF[w.role]
+	return ["\"Immortal Master, somebody has done me a great wrong! Would you come with me and be our judge? If a cultivator says it, everybody has to believe it!\"", "\"We were such good friends, and now we have not spoken for a month. It hurts me every day. Would you come with me and help us?\"",
+		"\"You belong to neither side, Immortal Master, and people listen to you. Would you come with me and put an end to a quarrel?\""][int(w.twist) - 1]
 
 ## What there is to do, for buttons and the journal.
 static func task(w: Dictionary) -> String:
@@ -193,7 +193,7 @@ static func on_arrive(l: Life) -> String:
 	if String(m.get("kind", "")) != "letter" or bool(m.get("brought", false)) or l.c.location != String(LETTERS[int(m.k)][0]):
 		return ""
 	m["brought"] = true
-	return "%s Now %s in Qinghe City should hear of it." % [LETTERS[int(m.k)][2], person(l, m.role).name]
+	return "%s Now %s is waiting for you in Qinghe City." % [LETTERS[int(m.k)][2], person(l, m.role).name]
 
 ## Done: "yes", "half" (they are content, no more) or "no". Returns what you get, in one line.
 static func finish(l: Life, how := "yes") -> String:
@@ -212,7 +212,7 @@ static func finish(l: Life, how := "yes") -> String:
 	d.mine = {}
 	d.done = {str(month(l)): (d.done.get(str(month(l)), []) as Array) + [m.role]}   # only this month matters
 	if how == "no":
-		return "%s says that it is nothing, and means that it is something." % p.name
+		return "\"It does not matter,\" says %s, but anybody can see the disappointment." % p.name
 	var got := ""
 	if how == "half":
 		pay = int(REWARD[0])
@@ -269,14 +269,14 @@ static func tip(l: Life, p: Dictionary) -> String:
 	var tips := []
 	for k in l.c.materials:
 		if int(l.c.materials[k]) > 0 and Cultivation.MATERIAL_PRICES.has(k) and Prices.mult(l, k, "qinghe") >= 1.08:
-			tips.append("\"%s, did you say? Sell it here, and sell it now. It will not stay at that price.\"" % k)
+			tips.append("\"%s? Sell it here, Immortal Master, and sell it today! The price has not been this good for a long time.\"" % k)
 			break
 	var d := Auction.days_left(l)
 	if d > 0 and d <= 60:
-		tips.append("\"There is a sale at the Jade Hammer in %d day%s. Come with a full purse, or do not come.\"" % [d, "" if d == 1 else "s"])
+		tips.append("\"There is a sale at the Jade Hammer in %d day%s. Take enough spirit stones with you, because the rich families never give way.\"" % [d, "" if d == 1 else "s"])
 	for w in offers(l):
 		if w.role != p.role:
-			tips.append("\"%s has something on the heart, but will never say so. You did not hear it from me.\"" % person(l, w.role).name)
+			tips.append("\"%s is worried about something, but is too shy to ask you for help. Please go there and have a talk, Immortal Master.\"" % person(l, w.role).name)
 			break
 	return "" if tips.is_empty() else tips[floori(l.c.day) % tips.size()]
 

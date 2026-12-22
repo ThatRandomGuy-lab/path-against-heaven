@@ -23,7 +23,7 @@ func _files(ls: Array) -> Array:
 	return ls.map(func(x): return String(x.tex))
 
 func _good(ls: Array) -> bool:
-	return ls.size() >= 4 and _files(ls).all(func(t): return ResourceLoader.exists(t)) and _files(ls).any(func(t): return t.contains("/face_")) and not _files(ls).any(func(t): return t.contains("_youth"))
+	return ls.size() >= 4 and _files(ls).all(func(t): return ResourceLoader.exists(t)) and _files(ls).any(func(t): return t.contains("/f/")) and not _files(ls).any(func(t): return t.contains("_youth"))
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -121,7 +121,7 @@ func _run() -> void:
 			bad.append("%s %d" % [ev, shown])
 		if n > 0:
 			var me: PersonPortrait = panel.place.folk.get_child(shown - 1)
-			if me.get_child_count() < 4 or me.position.x < 100.0 or me.position.y + me.size.y < 900.0:
+			if me.files().size() < 8 or me.position.x < 100.0 or me.position.y + me.size.y < 900.0:
 				bad.append(ev + ": you stand wrong")
 	check(bad.is_empty(), "the event page shows the people with you beside them, or your small portrait when nobody is there %s" % [bad])
 	panel._set_cast([People.layers(l, "fang_ji")])

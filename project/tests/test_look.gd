@@ -1,7 +1,6 @@
 extends SceneTree
 ## DESIGN/25: your own look. Nothing adult before 18 on any path (creation, Random, Ink, saves, make), the
 ## coming-of-age page once and only from 18, the same person everywhere and after a save, old saves refused politely.
-const FakeYouth := preload("res://tests/fake_youth.gd")
 const ADULT_ONLY := ["waist", "hips", "bust"]
 var fails := 0
 var passes := 0
@@ -21,7 +20,7 @@ func young(p: Dictionary, age: float) -> String:
 		return "figure %s" % str(f)
 	for sect in [["", "none"], ["Qingxu Sect", "outer"]]:
 		var ls := Looks.layers(p, age, 100.0, sect[0], sect[1])
-		if ls.any(func(l): return "/face_" in l.tex and not "_youth" in l.tex):
+		if ls.any(func(l): return "/f/" in l.tex and not "_youth" in l.tex):
 			return "adult face"
 		if not ls.is_empty() and not ls.any(func(l): return "/robe_" in l.tex):
 			return "no clothes"
@@ -42,11 +41,7 @@ func _run() -> void:
 	GameSettings.load_once()
 	root.add_child(load("res://addons/inkgd/ink_runtime.gd").new())
 	await process_frame
-	# both ways: without any youth face (PersonLook.no_youth hides painted ones) and with them
-	for faces in [false, true]:
-		PersonLook.no_youth = not faces
-		if faces:
-			FakeYouth.on()
+	for faces in [true]:   # every face of the kit has its youth version since DESIGN/26 (without one: _missing_youth)
 		var w := "youth faces" if faces else "no youth faces"
 		_rules(w, faces)
 		await _creation(w, faces)
@@ -56,7 +51,6 @@ func _run() -> void:
 	_missing_youth()
 	await _coming_of_age()
 	_old_saves()
-	FakeYouth.off()
 	for s in ["test_look", "life1", "life2", "life3"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://saves/%s.json" % s))
 	print("%d passed" % passes)
@@ -85,7 +79,7 @@ func _rules(w: String, faces: bool) -> void:
 		# an adult's data under a youth's age: what is drawn is still a youth
 		var adult := PersonLook.make(rng, g)
 		var f := PersonLook.figure(adult, age, 100.0, Looks.ROBES.none)
-		if f.rig.begins_with("f_adult") or f.body.keys().any(func(k): return k in ADULT_ONLY) or PersonLook.beard(adult, age) != "" or PersonLook.portrait(adult, age, 100.0).any(func(l): return "/face_" in l.tex and not "_youth" in l.tex):
+		if f.rig.begins_with("f_adult") or f.body.keys().any(func(k): return k in ADULT_ONLY) or PersonLook.beard(adult, age) != "" or PersonLook.portrait(adult, age, 100.0).any(func(l): return "/f/" in l.tex and not "_youth" in l.tex):
 			bad.append("drawn adult")
 		# and tidying it for a hero of that age takes the adult parts out of the data
 		var t := young(PersonLook.tidy(adult, g, age), age)
@@ -123,7 +117,7 @@ func _missing_youth() -> void:
 		var p := PersonLook.make_hero(RandomNumberGenerator.new(), g, 16.0)
 		p.face = id
 		check(not PersonLook.choices("face", g, 16.0).any(func(o): return o.id == id) and not PersonLook.put(p, 16.0, "face", id), "%s: the face '%s' has no youth version, so creation does not offer it" % [g, id])
-		check(young(p, 16.0) == "" and PersonLook.portrait(p, 16.0, 100.0).any(func(l): return l.tex.ends_with("_youth.png")) and PersonLook.portrait(p, 18.0, 100.0).any(func(l): return l.tex.ends_with("face_%s.png" % id)), "%s: whoever has it borrows a youth face, and shows their own at 18" % g)
+		check(young(p, 16.0) == "" and PersonLook.portrait(p, 16.0, 100.0).any(func(l): return "_youth_" in l.tex) and PersonLook.portrait(p, 18.0, 100.0).any(func(l): return l.tex.ends_with("/f/%s_skin.png" % id)), "%s: whoever has it borrows a youth face, and shows their own at 18" % g)
 
 # ---------------------------------------------------------------- creation
 func _creation(w: String, faces: bool) -> void:
@@ -256,9 +250,8 @@ func _saves(w: String) -> void:
 
 # ---------------------------------------------------------------- the same person everywhere
 func _tex(pic: PersonPortrait) -> String:
-	return "|".join(pic.get_children().map(func(r):
-		var t: Texture2D = r.texture
-		return (t.atlas if t is AtlasTexture else t).resource_path + (str(r.material.get_shader_parameter("col")) if r.material.get_shader_parameter("mode") != null else "")))
+	return "|".join(pic.stage.get_children().filter(func(r): return r.has_meta("tex")).map(func(r):
+		return String(r.get_meta("tex")) + str(r.material.get_shader_parameter("col"))))
 
 func _same_person(w: String, faces: bool) -> void:
 	for g in ["male", "female"]:
@@ -346,7 +339,7 @@ func _coming_of_age() -> void:
 		h._refresh()
 		for i in 3: await process_frame
 		check(h.age_page.visible and h.age_page.rows.get_children().map(func(r): return String(r.name)) == (["waist", "hips", "bust"] if g == "female" else ["waist", "hips"]), g + ": at home, at 18, the page opens with the last sliders")
-		check(_tex(h.age_page.portrait).contains("face_" + face) and _tex(h.age_page.portrait).contains("robe_") and h.age_page.done.disabled, g + ": your own adult face, clothed")
+		check(_tex(h.age_page.portrait).contains("/f/" + face + "_skin") and _tex(h.age_page.portrait).contains("robe_") and h.age_page.done.disabled, g + ": your own adult face, clothed")
 		var before := str(l.c.look)
 		(h.age_page.rows.get_child(0).get_node("slider") as HSlider).value = 0.6
 		check(is_equal_approx(l.c.look.body.waist, 0.6) and not h.age_page.done.disabled, g + ": the slider works")

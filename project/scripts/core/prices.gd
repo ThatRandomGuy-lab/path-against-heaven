@@ -33,22 +33,22 @@ const RULES := {
 }
 ## cause -> [beside a price, on the board]
 const WHY := {
-	"raid": ["the raids", "The Xuesha raids: everybody wants medicine, nobody wants pelts."],
-	"tide": ["the beast tide", "The beast tide: blades and armour sell out, and hunters bring in more than anybody can use."],
-	"harvest_good": ["good harvest", "A good harvest: herbs by the cartload."],
+	"raid": ["the raids", "The Xuesha raids: everybody needs medicine, and nobody buys pelts."],
+	"tide": ["the beast tide", "The beast tide: blades and armour are sold out, and the hunters bring in more pelts and bones than anybody needs."],
+	"harvest_good": ["good harvest", "A good harvest: there are herbs on every cart."],
 	"harvest_bad": ["poor harvest", "A poor harvest: herbs are scarce."],
 	"flood": ["high water", "High water on the river: few boats come through."],
-	"name": ["your name", "Your name: the shops of the city ask a tenth more."],
+	"name": ["your name", "Your bad name: the shops of the city ask a tenth more."],
 	"friends": ["your friends", "Your friends among the traders take a little off."],
 	"sold": ["you sold a lot", "You sold a lot of it lately."],
 }
 ## A trader's own words about it.
 const TALK := {
-	"raid": "\"The raids eat medicine faster than anybody can boil it. I did not make the price, the red robes did.\"",
-	"tide": "\"With the beasts at the border, people pay for iron and give away tusks. Sell your spare blade now, keep your pelts.\"",
-	"harvest_good": "\"Herbs on every cart this autumn. Fill your jars while it lasts.\"",
-	"harvest_bad": "\"Rain at the wrong time. Do not ask me what herbs cost, I might cry.\"",
-	"flood": "\"High water. The boats sit in the reeds, and I sell what I have left.\"",
+	"raid": "\"Since the raids began, everybody needs medicine, and we cannot make enough of it. Please do not be angry about the price, Immortal Master.\"",
+	"tide": "\"The beasts are at the border, so everybody buys weapons, and nobody wants tusks. If you have a spare blade, sell it now, and keep your pelts for later.\"",
+	"harvest_good": "\"It was a good harvest, Heaven be thanked! There are herbs on every cart. Buy them now, Immortal Master, while they are cheap.\"",
+	"harvest_bad": "\"The rain came at the wrong time, and the herbs rotted in the fields. I am ashamed of my prices, but I have to pay more myself.\"",
+	"flood": "\"The river is too high, and the boats cannot come through. I can only sell what I still have, and nobody knows how long it will last.\"",
 }
 const TRADERS := ["storekeeper", "fruiter", "clothier", "smith", "journeyman", "pillmaster", "pillclerk", "guildmaster", "accountant", "harbourmaster", "foreman", "shopkeeper", "herbalist"]
 
@@ -196,18 +196,18 @@ static func board(l: Life) -> Array:
 static func tips(l: Life) -> Array:
 	var out := []
 	if World.raid_rumoured(l):
-		out.append("A Xuesha buyer paid double for bandages. When the red robes ride, healing pills in Qinghe cost nearly half as much again. Stock up now, and sell your pelts first.")
+		out.append("A buyer of the Xuesha Sect paid double for bandages. When the red robes ride out, healing pills in Qinghe will cost nearly half as much again. Buy them now, and sell your pelts before it begins.")
 	if World.tide_rumoured(l):
-		out.append("The smiths of Qinghe City are hiding their blades: when the beasts come, iron goes up by a third and tusks are worth nothing. Sell your beast materials now.")
+		out.append("The smiths of Qinghe City are putting their blades aside. When the beasts come, weapons will cost a third more, and tusks will be worth very little. Sell your beast materials now.")
 	var d := fposmod(l.c.day, YEAR)
 	var y := year(l)
 	if d >= AUTUMN - 30.0 and d < AUTUMN:
 		match harvest(l, y):
-			"harvest_good": out.append("The herb fields along the river stand shoulder high. Wait for autumn: bath herbs and Vitality Pills will be cheap.")
-			"harvest_bad": out.append("Rust in the herb fields. By autumn, bath herbs and Vitality Pills will cost a quarter more.")
+			"harvest_good": out.append("The herbs in the fields along the river stand as high as a man's shoulder, and the farmers are singing. Wait for autumn, and bath herbs and Vitality Pills will be cheap.")
+			"harvest_bad": out.append("A sickness has come over the herb fields, and the farmers are in despair. By autumn, bath herbs and Vitality Pills will cost a quarter more.")
 	var f := flood_day(l, y)
 	if f >= 0.0 and d >= f - 30.0 and d < f:
-		out.append("There is too much snow in the mountains, the pilots say. In spring the river will rise, and everything that comes by boat gets dearer for a month.")
+		out.append("The river pilots are worried, for there is too much snow in the mountains. In spring the river will rise, and for a month everything that comes by boat will cost more.")
 	return out
 
 ## One sentence from somebody who sells things, or "".

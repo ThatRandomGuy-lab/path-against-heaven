@@ -1,4 +1,5 @@
 // M1b.3 part E (DESIGN/20): the Xuesha Sect's people, five scenes each. See people_qingxu.ink for the rules.
+// Rewritten for DESIGN/30 Part 0 and the secrets of DESIGN/32 §7. The body on the altar is the Sovereign's own: the hero knows it, nobody else does.
 // Everybody here is an adult and the player may be fifteen: nothing in these scenes is romantic.
 
 // ================================================================ Granny Mei 梅婆婆
@@ -11,26 +12,29 @@
 # open: true
 # cg: p_granny_mei
 # kind: people
-In the Xuesha Sect, nobody gives anything away. So when an old woman in a wheeled chair holds out a bowl to you in the west yard, you stop and look for the trick.
-"It's soup," says Granny Mei. There are four needles stuck through her collar. "Bone, ginger, and a root I'm not going to tell you about. It hasn't got anything in it. If I wanted to poison you I'd do it through your sleeves."
-All round the yard, coats are hanging on lines to be mended. Most of them have a hole in the same place: in front, and a little to the left.
+It is a cold evening, and red lanterns burn over the west yard of the Xuesha Sect. Nobody in this sect gives anything away. So when an old woman in a wheeled chair holds out a bowl of hot soup to you, you stop and look around for the trap. # mood: you=doubt, 0=warm
+"Quiet, that's Granny Mei!" whispers a disciple behind you. "She's four hundred years old, and she's at Core Formation. She lost her legs here, and nobody dares to ask how." # mood: you=surprise
+All around her, coats hang on long lines and wait to be mended. Most of them have a hole in the same place, in front and a little to the left. You understand that their owners will not come back for them. # mood: you=think, 0=calm
+"It's bone broth with ginger, little one," says Granny Mei, and her small black eyes are warm. "You're thin, and you're shivering. Come and eat before it gets cold." # mood: 0=warm, you=surprise
 + [Drink it]
-    It's hot, and it's good, and it goes all the way down to your feet. She watches you with small black eyes. "Straight down," she says to herself. "Didn't even sniff it. Heaven help us, who let you in here?"
+    The soup is good, and its warmth goes down into your cold feet. You cannot remember when somebody last cooked for you. Granny Mei watches you with a smile, but slowly the smile becomes sad. "You didn't even smell it first," she says. "Oh, little one. Who let you come through that gate?" # mood: you=moved, 0=sad
     ~ trait("honest", 4)
     ~ like("granny_mei", 8)
 + ["You drink first."]
-    "Ha!" She takes a noisy mouthful and gives you back the bowl. "That's right. You'll do. You do that every time, with everybody, and one of these days you do it with me too."
+    She is not offended. She takes a large mouthful herself and gives the bowl back to you. "Good," says Granny Mei, and she nods with satisfaction. "Do that every time, with everybody in this sect. One day you must do it with me too. Promise your Granny." # mood: you=resolve, 0=smile
     ~ trait("cunning", 5)
     ~ like("granny_mei", 7)
 + [Take down the nearest coat and hold it for her while she sews]
-    "I didn't ask for that," says Granny Mei. She sews. The needle goes so fast that it hums. When the hole's gone, she tips the soup down your throat herself, as if you were a goose. "And that wasn't for the coat," she says. "I don't pay. I just hate to see a cold child."
+    You hold the torn cloth tight, and her needle flies through it so fast that it hums. Within ten breaths the hole is gone. Then she puts the bowl to your lips herself, and she does not take it away until it is empty. # mood: you=moved, 0=warm
+    "That isn't payment for the coat," she says sternly, but her voice trembles a little. "I just can't bear to see anybody cold. Come back tomorrow, and I'll find you a scarf." # mood: you=surprise, 0=moved
     ~ trait("humble", 5)
     ~ like("granny_mei", 10)
 + ["What do you want for it?"]
-    "There it is," sighs the old woman. "Eight days here, is it? They get you so quick." She sets the bowl down on the ground where you can reach it, and turns her chair around, so that you can take it without anyone seeing you take it.
+    The warmth goes out of her eyes. "So they've taught you that already," sighs Granny Mei. "It always goes so fast." She sets the bowl down on the ground and turns her chair around, so that you can take the soup without losing face. When you bring back the empty bowl, neither of you says a word. # mood: you=shame, 0=sad
     ~ trait("proud", 4)
     ~ like("granny_mei", 2)
-- -> END
+- As you leave, you notice one coat on the line that is not torn at all. It was made for a slender young woman, and a tiny plum blossom is sewn into the collar. The dust lies thick on its shoulders. Granny Mei sees where you are looking, and she quickly turns her face away. # mood: you=think, 0=sad
+-> END
 
 === granny_mei_2 ===
 # id: granny_mei_2
@@ -42,26 +46,30 @@ All round the yard, coats are hanging on lines to be mended. Most of them have a
 # layer: 3
 # cg: p_granny_mei
 # kind: people
-It isn't a coat. It's on a frame by her brazier, under a sheet, and it's about as big as a fist. She's lining it with silk, inch by inch, with stitches that you can't see.
-"A bag," says Granny Mei before you can ask. "For somebody who keeps something in it." She works on. "I've made thirty-nine. They're always for him, and they're always the same, only a bit bigger or smaller, according to who. This one's to be your size."
-She says it in the tone in which she says that it'll rain.
-"I shouldn't have told you that," says the old woman, "should I? My tongue's going. It must be my age."
-+ ["Who's it for? What does he keep in it?"]
-    "It goes where a heart goes," says Granny Mei, "when somebody doesn't need theirs any more. It ticks. You'd never know, not from outside. He's a very fine workman. So am I." She bites off the thread. "That's what is wrong with me, dear. I'm so very good at it."
+It is long after midnight, and there is still light in Granny Mei's workshop. You find her bent over a wide wooden frame, and what lies on it is no coat. It is a robe of white silk that shines like moonlight, and it is worth more than everything else in the west yard together. # mood: you=surprise, 0=think
+Then you see the hem, and your heart misses a beat. Nine mountains run along it in silver thread, each one higher than the last. You know this robe, for you wore it for nine hundred years. # mood: you=shock, 0=calm
+Every winter the whole world burns a straw figure of the Mad Sovereign. Why does the Xuesha Sect sew the Sovereign's robe in secret? # mood: you=doubt
+Granny Mei looks up, and the blood leaves her face. "You shouldn't have seen that, little one," she whispers. "The Sect Master has forbidden me to show it to anybody. I've been working on it for three hundred and sixty years." # mood: you=shock, 0=fear
++ ["Who is it for?"]
+    She looks at the door before she answers. "For somebody who stopped breathing a very long time ago," says Granny Mei. "The Sect Master believes that the dead can stand up again, and on that day this robe has to be ready." # mood: you=think, 0=sad
+    The needle trembles between her fingers. "Don't ask me any more tonight. And if he ever sends you something to eat, bring it to me first." # mood: you=doubt, 0=fear
     ~ trait("honest", 5)
     ~ like("granny_mei", 6)
     ~ setflag("mei_bag")
 + [Thread her next needle, and say nothing at all]
-    Your hands aren't steady, but the thread goes through. She takes it. Your fingers touch: hers are warm. "It takes me a year," says Granny Mei. "Could be two. I'm so slow, these days. I keep having to unpick." And with her eyes on yours she pulls out the last three hours' work, one stitch at a time.
+    Your hands are not steady, but the thread goes through. She takes the needle and finishes one long seam, and every stitch is perfect. Then she looks you straight in the eyes and pulls the whole seam out again, three hours of work, stitch by stitch. # mood: you=surprise, 0=calm
+    "I'm old, and I make mistakes," says Granny Mei slowly. "That's what you saw tonight, isn't it, little one?" You nod, and relief floods her tired face. # mood: you=relief, 0=relief
     ~ trait("calm", 6)
     ~ like("granny_mei", 10)
     ~ setflag("mei_bag")
-+ [Throw it in the brazier]
-    It burns green. It smells like a temple. "Well," says Granny Mei after a while. "That's the first time anyone's done *that*." She takes a new square of silk out of her basket. Her hands are shaking, and it seems to be with laughter. "He'll make me start again, you know. From the very beginning. Oh dear. What a shame."
++ [Tear it from the frame, and throw it into the brazier]
+    Anger rises to your head, and you do not stop to think. Green flames leap up with a hiss, and the left sleeve is gone before the old woman pulls the robe out of the fire with her bare hands. You wait for her to scream at you. # mood: you=rage, 0=shock
+    But tears run down her wrinkled cheeks, and you see with surprise that they are tears of joy. "That sleeve took me eleven years," she whispers. "Now I have to begin it again from the first stitch. Oh, little one. What a terrible misfortune." # mood: you=surprise, 0=moved
     ~ trait("hot", 7)
     ~ like("granny_mei", 9)
     ~ setflag("mei_bag")
-- -> END
+- At the door you look back once more. Granny Mei is already bent over the frame again, and her lips are moving without a sound. With every stitch she says the same short name. # mood: you=think, 0=sad
+-> END
 
 === granny_mei_3 ===
 # id: granny_mei_3
@@ -75,29 +83,32 @@ She says it in the tone in which she says that it'll rain.
 # like: -10
 # cg: p_granny_mei
 # kind: people
-You hear the wheels first. She has got herself up forty steps in that chair, and you've no idea how. Her palms are bleeding.
-"They've moved your bed to the west hall," says Granny Mei. "It's an honour. Dry walls. Don't sleep there."
-"Why?"
-"There's a vent under the third bed. He has a smoke that he uses; it doesn't hurt. You lie there with your eyes open, and he comes and measures." She wipes her hands on her skirt. "He'll want you to have slept there. So you'll have to have slept there. And you mustn't."
+Somebody knocks at your door at dusk, and outside sits Granny Mei. Forty steps lead up to this place. She has pulled her chair up every one of them with her own hands, and her palms are bleeding. # mood: you=shock, 0=pain
+"They're moving your bed to the west hall tonight," she gasps. "Everybody will congratulate you, little one, because the walls are dry and the rice is good. Don't sleep there!" # mood: 0=fear, you=surprise
+There is naked fear in her eyes. "At midnight a white smoke comes up through the floor, and whoever breathes it can't move until morning. Then the Sect Master comes himself, with a bone needle on a red thread. He holds it over your heart, and he waits to see if it moves." # mood: 0=terror, you=fear
+She grips your sleeve. "He's looking for one single heart among thousands, little one. I don't know what he does when he finds it. I only know who never came back." # mood: 0=sad, you=think
+Under your ribs the gem gives one slow beat. If the bed is empty tonight, he will know that somebody has warned you. # mood: you=think, 0=fear
 + [Stuff the bed with straw, and lie on the roof beam above it]
-    In the third hour, smoke comes up like milk. Then the door opens. Sect Master Ku Rong bends over your bed, cord in hand, and looks for a while at a very nicely dressed heap of straw. You don't breathe.
-    "Hm," says Ku Rong. He measures the straw. He writes it down. On the way out he says, to nobody, "The beam is oak. It will hold."
+    At midnight the smoke rises from the floor. The door opens without a sound, and the air grows so heavy that you can hardly breathe. Sect Master Ku Rong, who stands at Nascent Soul, bends over your bed and looks at a heap of straw in your clothes. # mood: you=fear, 0=closed
+    For ten breaths he holds the needle over it, and it does not move. At the door he stops, but he does not lift his head. "The beam is made of oak, and it will hold," he says softly to the empty room. Cold sweat runs down your back until the sun rises. # mood: you=terror
     ~ trait("cunning", 5)
     ~ like("granny_mei", 7)
     ~ like("ku_rong", 5)
     ~ setflag("kurong_beam")
 + ["Then where should I sleep?"]
-    "Under my table, with the cats." So that's where you sleep, among scraps of red silk, with one cat on your feet and another on your face; and nobody comes. In the morning there's a blanket over you that wasn't there before. It has your name sewn in the corner. She must have started on it a long time ago.
+    "Under my big worktable, where the stove is," says Granny Mei at once. "If he asks, you had a fever, and I nursed you." # mood: you=surprise, 0=resolve
+    So you sleep among scraps of silk, and nobody comes. In the morning a quilted blanket lies over you, and your name is sewn into one corner. Nobody can sew such a blanket in one night. She must have begun it weeks ago, and your throat grows tight when you understand that. # mood: you=moved, 0=warm
     ~ trait("humble", 5)
     ~ like("granny_mei", 12)
 + [Lie down in the bed, and hold your breath]
-    You've always wanted to know how long you can do it. It turns out to be long enough. A cold cord goes round your wrist, your neck, your chest. There it stops. A long nail taps you over the heart, twice, as you'd tap a melon.
-    "Not empty," murmurs the Sect Master. You can feel him wondering. The cord goes back in his sleeve.
+    When the smoke comes, you close your eyes and hold your breath. The door opens, and the air grows heavy. Something hangs above your chest, and a deadly cold comes from it. The gem makes itself small and still, like a hare when the hawk is in the sky. # mood: you=closed, 0=calm
+    The needle trembles, swings once, and then hangs still again. A long fingernail taps twice on the place above your heart. "Not empty," whispers the Sect Master, and for the first time you hear something like hope in his voice. Then the thread slides back into his sleeve, and he goes. # mood: you=fear, 0=calm
     ~ trait("calm", 7)
     ~ like("granny_mei", 4)
     ~ like("ku_rong", 7)
     ~ setflag("kurong_seed")
-- -> END
+- The next morning the Sect Master's clerk comes and asks for your full name. He writes it down on a list on which there are no other names. # mood: you=doubt, 0=fear
+-> END
 
 === granny_mei_4 ===
 # id: granny_mei_4
@@ -110,28 +121,34 @@ You hear the wheels first. She has got herself up forty steps in that chair, and
 # like: 0
 # cg: p_granny_mei
 # kind: people
-"I had a girl," says Granny Mei. "She'd be three hundred and eighty."
-She's drunk, a little. It's somebody's death day. "She was ill. He said that he could make her well. He was only an elder then; he was so *courteous*. And I had the best hands in the marsh. So I made him what he asked for. It was the first one, and I put everything I knew in it." She turns up her palms and looks at them. "And she got up. She walked, she ate, she called me Mama. For eleven days. Then I put my ear on her chest, to hear her sleeping."
-The brazier ticks.
-"I ran," the old woman says, "with her on my back. So he took the legs. He left me the hands. He's not a wasteful man."
+Tonight there is no needle in Granny Mei's hands. She is sitting alone in the dark yard with a jug of wine, and three sticks of incense are burning before her. The coat that nobody ever fetched lies in her lap. # mood: you=think, 0=sad
+"I had a daughter," she says hoarsely. "Lian was my only child, and she wasn't afraid of anybody. Today is the day she died." # mood: 0=sad, you=surprise
+Her voice begins to shake. "There's an altar under the great hall, and a dead body lies on it, with a mask of jade on its face. It hasn't decayed for three thousand years, because they give it blood. The old signs say that only a mother whose own child has gone to the altar may sew its robe." # mood: 0=moved, you=shock
+She stares at her hands with horror. "I had the best hands in the whole marsh, little one. He didn't choose Lian because of Lian. He chose her because of these." # mood: 0=terror, you=think
+You cannot breathe, for you wore that mask. The body on that altar is your own. A young woman had to die so that your dead flesh would not decay, and her mother has fed you with soup. # mood: you=shock, 0=sad
+"At night I took her off the altar, and I ran, with her on my back," says Granny Mei. "He took my legs for that, and he left me my hands. So I sew for him. But every night I sew one seam wrong, little one. As long as the robe isn't finished, the dead one can't stand up." # mood: 0=bitter, you=sad
 + [Take her hands]
-    They're all needle-scars and knuckles. She lets you. "They're only hands, dear," she says; but it's a long while before she wants them back.
+    They are hard with scars, and they tremble in yours. You want to tell her that you are sorry, and you cannot tell her why. "They're only hands, little one," says Granny Mei. # mood: you=sad, 0=fear
+    But then she begins to weep without a sound, and she holds on to you until the incense has burned down. # mood: you=moved, 0=weep
     ~ trait("righteous", 6)
     ~ like("granny_mei", 13)
-+ ["What did you do with her?"]
-    "I buried her under the plum tree by the north wall. It never flowered before that." Granny Mei sniffs. "He knows. He thinks it's interesting." So there's one tree in the whole Xuesha Sect that nobody has ever hanged anything on; and now you know why.
++ ["Where is she now?"]
+    "Under the plum tree by the north wall," says Granny Mei, and she wipes her eyes with her sleeve. "Since then it has flowered every winter, in the deepest snow." She strokes the collar of the small coat. "When you walk past it, stop for a moment and greet her. Nobody else here knows that she was ever alive." # mood: you=sad, 0=moved
     ~ trait("honest", 4)
     ~ like("granny_mei", 10)
 + ["Then help me kill him."]
-    She doesn't laugh. "Hark at you," says Granny Mei. "Do you know how many children have said that to me, sitting where you are?" She picks up her needle again. After a dozen stitches she says, in quite a different voice, "None. They only ever asked me how to hide."
+    She does not laugh at you. "Hundreds of disciples have sat where you're sitting," she says slowly. "They asked me how to hide, and they asked me how to run. In all those years nobody has ever said that to me." She picks up her needle, and her hands no longer tremble. # mood: you=rage, 0=surprise
+    "He's at Nascent Soul, and you'd be dead before your sword was out. So eat well, grow strong, and don't say a word to anybody. I've waited for three hundred and sixty years, little one. I can wait for you." # mood: 0=resolve, you=bitter
     ~ trait("hot", 7)
     ~ like("granny_mei", 9)
     ~ setflag("mei_kill")
-+ ["You've made thirty-nine since then. You could have stopped."]
-    The needle stays where it is. "Yes," she says. "I could have stopped. He'd have got somebody with worse hands. I told myself that it hurt them less, the way I do it." She nods, over and over. "You go on saying that to me. Somebody ought to."
++ ["You have sewn for him for three hundred and sixty years. You could have stopped."]
+    Granny Mei lowers her head and is silent for a long time. "Yes," she says. "I could have thrown the needle into the marsh. Then he would have looked for another mother with good hands, and her child would have gone to the altar. So I told myself that it was better if it was me." # mood: you=hurt, 0=shame
+    Shame burns in her old face. "But I'm still sewing a robe for the thing that drank my daughter's blood. Say it to me again, when I forget it. Somebody has to." # mood: 0=shame, you=sad
     ~ trait("honest", 7)
     ~ like("granny_mei", 3)
-- -> END
+- On the way back you walk past the great hall. Somewhere under these stones lies what is left of the Jiuchong Sovereign. In your chest the gem slowly turns towards it, and it takes all your strength to walk on. # mood: you=resolve, 0=sad
+-> END
 
 === granny_mei_5 ===
 # id: granny_mei_5
@@ -145,26 +162,30 @@ The brazier ticks.
 # like: 10
 # cg: p_granny_mei
 # kind: people
-"It's done," says Granny Mei. "I couldn't be slow any longer. He's started sending a boy to count the stitches."
-It lies in her lap: a small bag of red silk, perfectly plain. You could hold it in one hand. It's just your size.
-"Now listen. When he puts it in, he'll wake it with a word, and it'll do whatever he says, and so will you. That's how they work. I sewed it just as he likes it. He's been over it with a lens." She turns back the hem with her thumbnail. "He looked at the stitches. He never looked at the *thread*."
-It's grey, and very fine. It is hair. It's hers.
-"There's one knot that isn't his," the old woman says. "It'll sit there and wait for a word. A different word. When you say it, the whole thing comes undone, and all his nice obedience comes undone with it, all the way back up the string to him. But you've got to be the one who picks it. It must be a word he'd never say."
+An old servant wakes you in the middle of the night and puts a scrap of silk into your hand. A plum blossom is sewn on it. When you reach the workshop, Granny Mei lets you in, and for the first time she locks the door behind you. # mood: you=surprise, 0=think
+The white robe lies across her knees. The nine silver mountains are complete, and only the collar is still open. "I can't be slow for much longer," she says, and her face is grey with fear. "He sends a disciple every evening now to count the stitches. So listen well, little one." # mood: you=think, 0=fear
+Her finger follows one of the seams. "Every stitch in this robe is a sign of obedience. When the dead one gets a heart, the robe will wake up, and then the body and the heart both have to do whatever he says. He has looked at every stitch through a crystal, but he never looked at the thread." # mood: 0=think, you=shock
+She turns the collar inside out. One single thread in the collar is grey and very fine. "It's my own hair," whispers Granny Mei. "I've tied a knot with it, and the knot is waiting for a word. If somebody lays a hand on this robe and says it, every seam will open, and all his commands will break." # mood: 0=resolve, you=awe
+She takes your hand and lays it on the collar. "Choose the word, little one. Take one that he would never say." # mood: 0=smile, you=think
 + ["Soup."]
-    She laughs so much that she has to be thumped on the back. "Soup," says Granny Mei, wiping her eyes with a doll's sleeve. "Nine hundred years old, and he's never once... Oh, he'll be so *cross*." She bends to the hem and whispers the word into the knot, and you see it pull tight.
+    She stares at you. Then she laughs until tears run down her cheeks, and you have never heard her laugh before. "Soup!" cries Granny Mei. "Nine hundred years old, and he has never once asked anybody for a bowl of soup!" # mood: you=smile, 0=laugh
+    She bends down and whispers the word into the knot, and the grey thread pulls itself tight. # mood: 0=resolve, you=calm
     ~ trait("humble", 5)
     ~ like("granny_mei", 14)
 + ["Your daughter's name."]
-    For a long time there's only the brazier. "Lian," she says, at last. "It was Lian. I haven't said it since the plum tree." She holds the knot against her lips to say it again. "There," says Granny Mei. "Now she'll be there with you. She was a terror. She'll bite him."
+    The needle falls out of her fingers. "Lian," says the old woman, and her voice breaks. "He has never said it. I don't think that he even knows it. In his book he only wrote: the first one." # mood: you=sad, 0=weep
+    She holds the knot to her lips and breathes the name into it. "There," she whispers. "Now you'll be with this child when it happens, my Lian. And you were never afraid of anybody." # mood: you=moved, 0=moved
     ~ trait("loyal", 8)
     ~ like("granny_mei", 17)
 + ["No."]
-    "No what, dear?" Then she sees. Slowly her whole face folds up into the best smile you've ever seen on it. "*No*," she repeats, savouring it. "Oh, that's right. Nobody has ever said that to him. He wouldn't know it if he heard it." And she ties it in.
+    "No? What's wrong, little one?" Then she understands, and slowly a fierce smile spreads over her old face. "No," she repeats, and she straightens her back. "He never has to say it, because everybody obeys before he opens his mouth. And nobody has ever dared to say it to him." # mood: you=resolve, 0=proud
+    She ties the word into the thread, and her hands are perfectly steady. # mood: 0=resolve, you=calm
     ~ trait("proud", 7)
     ~ like("granny_mei", 14)
-- ~ setflag("mei_thread")
+- Then Granny Mei picks up her needle, and before your eyes she sews the last seam wrong. "I can still win you some time," she says. "A few years, perhaps more. Use it well, and wear something warm." # mood: you=warm, 0=smile
+~ setflag("mei_thread")
 ~ setflag("ally_granny_mei")
-~ log("Granny Mei sewed a word of yours into the thing that was made to own you.")
+~ log("Granny Mei tied a word of yours into the robe for the body on the altar. When it is spoken, every seam will open.")
 -> END
 
 // ================================================================ Chi Yao 赤瑶
@@ -176,25 +197,33 @@ It's grey, and very fine. It is hair. It's hers.
 # scene: 1
 # cg: p_chi_yao
 # kind: people
-The man at the bridge bows to you. He has a pleasant face, neatly painted. "Good morning," he says, without moving his mouth.
-"Don't answer him, he gets ideas," calls a voice. An elder in red is sitting on the rail with her fingers in the air; there's a thread on every one. "I'm Chi Yao. That's Old Gao. He owed me money. We came to an arrangement." The puppet offers you its hand. "Everybody who's new has to cross my bridge, and everybody pays a toll. It's only small. I collect *secrets*. One will do."
+In the morning mist a narrow bridge leads over the red water of the marsh. A man in a clean blue robe is standing in the middle of it, and he bows to you. "Good morning," he says in a friendly voice. Then your skin begins to crawl, for his lips have not moved. # mood: 0=calm, you=fear
+"He greeted you all by himself! I did not pull a single thread!" A woman in red comes running over the planks, and thin red threads hang from all ten of her fingers. # mood: 0=joy, you=surprise
+The disciples behind you bow at once. This is Elder Chi Yao, the puppet mistress of the Xuesha Sect, a hundred and forty years old and at the middle stage of Core Formation. # mood: 0=proud, you=awe
+"This is Old Gao!" she says, much too fast. "He had debts, and so he sold me his body for the time after his death! It was a fair contract! All my children have contracts." She claps the dead man proudly on the shoulder. # mood: 0=proud, you=doubt
+"Everybody who is new pays a toll on my bridge, and I want a secret! When a person dies, where do his secrets go? Do they stay in the flesh? I have studied this for ninety years, and I need examples. Quick, tell me one!" # mood: 0=joy, you=shock
 + [Give her a true one, a small one]
-    You tell her something you've never told anyone. It isn't much; it's about a dog. She listens with her chin on her fist, and Old Gao listens in just the same way. "Oh, I'll keep that," says Chi Yao. "That one was fresh." The puppet steps aside.
+    You tell her something that you have never told anybody, about a dog that you could not save when you were little. Your throat grows tight while you speak. Chi Yao writes down every word, and she does not laugh. # mood: you=sad, 0=think
+    "This one is real," she says with shining eyes. "One can hear it, because the voice goes down at the end. Thank you! I will take good care of it." # mood: 0=joy, you=surprise
     ~ trait("honest", 5)
     ~ like("chi_yao", 5)
 + [Give her a false one, and tell it well]
-    You're three sentences in when the puppet starts to applaud. "The limp was good," says Chi Yao. "The uncle was too much. Never have an uncle." She flicks a finger, and the way is clear. "That's a much better toll than the truth, by the way. Anyone can bring *that*."
+    You tell her about a lame servant, a murdered uncle and a hidden will. In the middle of the third sentence Old Gao begins to clap. # mood: you=calm, 0=think
+    "The lame servant was excellent!" cries Chi Yao. "The uncle was too much. But a lie is even better than a secret, because it shows me what a person wants to hide! Come to my workshop soon, and bring me more of them!" # mood: 0=laugh, you=surprise
     ~ trait("cunning", 7)
     ~ like("chi_yao", 9)
-+ ["Here's one. Your puppet's left knee is about to give."]
-    Old Gao looks down. The knee goes. He sits in the road with a clatter, and Chi Yao gazes at him, and then at you. "Four elders walked past that this morning," she says slowly. "Do come and see me. Bring your eyes."
++ ["Here is one. Your puppet's left knee is about to break."]
+    Chi Yao laughs at you. Then Old Gao takes one step, and his left knee breaks with a dry crack. The laughter dies on her lips, and she falls on her knees beside him in the dirt. # mood: 0=shock, you=surprise
+    "Four elders have crossed this bridge since sunrise, and not one of them saw it!" When she looks up at you, there is real respect in her eyes. "You will visit my workshop! That is an order. No, it is a request!" # mood: 0=awe, you=surprise
     ~ trait("calm", 4)
     ~ like("chi_yao", 8)
 + [Walk through the shallows instead]
-    It's cold, and up to your waist. Behind you a slow handclap begins, two hands and then a dozen. "Now *that* I've never seen," says the voice from the bridge. "Do you always do that? Get wet, I mean, rather than owe somebody?"
+    You climb down the bank and wade through the marsh. The red water is ice cold, and it reaches up to your chest. Chi Yao runs along the railing beside you so that she will not miss anything. # mood: you=cold, 0=joy
+    "You would rather freeze than owe me something?" she calls, and she is delighted. "In thirty years nobody has ever done that! What is your name? I must write it down!" # mood: 0=joy, you=resolve
     ~ trait("free", 7)
     ~ like("chi_yao", 5)
-- -> END
+- When you look back from the other bank, Chi Yao has already turned away, and all her threads are hanging loose. But Old Gao has lifted his head, and his eyes are following you. # mood: you=doubt, 0=calm
+-> END
 
 === chi_yao_2 ===
 # id: chi_yao_2
@@ -206,24 +235,30 @@ The man at the bridge bows to you. He has a pleasant face, neatly painted. "Good
 # layer: 3
 # cg: p_chi_yao
 # kind: people
-Her workshop is bright and tidy, and a dozen people are standing in it who aren't people. She's giving one of them a new ear.
-"I'll go first," says Chi Yao. "I'm generous. Every spring the Sect Master picks out one disciple. He's so kind to them. Better rice. A better bed. And around the first snow there's one more attendant behind his chair." She pegs in the ear. "He has eleven. He told me once that he's always wanted a set of twelve."
-She holds out her hand, palm up. "Your turn. What did he say to you, at the inspection?"
+Sunlight falls into Chi Yao's workshop. Twelve people are standing along the wall, and not one of them is alive. The puppet mistress is painting new eyebrows on a face, and she does not stop when you come in. # mood: 0=calm, you=fear
+"A secret for a secret, and I will begin!" she says. "Every spring the Sect Master chooses one disciple. The best rice, the best bed, only kind words! When the first snow falls, this disciple goes down into the cellar. And in some years one more attendant stands behind the Sect Master's chair afterwards. By now there are eleven." # mood: 0=joy, you=shock
+A chill runs through you. You have seen those eleven attendants, and they never blink. # mood: you=terror, 0=calm
+"He is searching for something in them, and he never finds it," says Chi Yao, and she stamps her foot with anger. "I have built puppets for him for sixty years, and he will not tell me what it is! Me!" # mood: 0=rage, you=surprise
+She holds out her hand. "Now you. What did he say to you at the inspection? Every single word, please. The exact words are important!" # mood: 0=think, you=doubt
 + [Tell her exactly what he said]
-    She makes you repeat the last sentence. "Joints," she says. "He said *joints*?" She doesn't smile, for once. "He said that about the ninth, and I liked the ninth. Thank you. That was worth more than mine; I'll owe you the change."
+    She makes you repeat the last sentence twice. "He asked who made you?" says Chi Yao, and her smile is gone. "He asked the ninth one the same question, and I liked the ninth one." # mood: 0=shock, you=think
+    She puts down her brush. "Your secret was worth more than mine. I owe you something, and I always pay." # mood: 0=resolve, you=calm
     ~ trait("honest", 6)
     ~ like("chi_yao", 7)
     ~ setflag("chi_owes")
-+ ["He asked about you, actually."]
-    All twelve puppets turn their heads. "Did he," says Chi Yao lightly. The awl has stopped. "What did he ask?" You say that you'd need to think. She starts to laugh, low down. "You little *weasel*. I can't tell! Do you know how long it is since I couldn't tell?"
++ ["He asked about you, Elder."]
+    All twelve puppets turn their heads towards you at the same moment. "About me?" says Chi Yao, and the brush stops in the air. "What did he want to know?" You answer that you must think about it first. # mood: you=think, 0=surprise
+    She stares at you, and her cheeks grow red with excitement. "I cannot tell if that is a lie! I can always tell!" She walks around you twice. "Do not say it, I want to find it out by myself!" # mood: you=calm, 0=joy
     ~ trait("cunning", 8)
     ~ like("chi_yao", 8)
 + ["Why do you want to know?"]
-    "Because I want to sit in his chair," says Chi Yao, and she looks honestly surprised that she's said it. She checks the door. "Well! There's a thing. You ask a person straight out, and it simply *falls* out of them." She points the awl at you. "If you repeat that, I'll have you stuffed."
+    "Because I want to sit in his chair," says Chi Yao. Then she hears her own words, and the blood leaves her face. She runs to the door, looks out, and locks it. # mood: you=surprise, 0=fear
+    "You ask a plain question, and out comes the plain answer! What a dreadful method!" She points her brush at your heart, and suddenly there is killing intent in the bright room. "If you repeat that to anybody, you will stand against this wall as number thirteen." # mood: you=fear, 0=threat
     ~ trait("honest", 4)
     ~ like("chi_yao", 5)
     ~ setflag("chi_chair")
-- -> END
+- You are already at the door when she calls you back. "If your rice becomes better one day, do not be glad about it," says Chi Yao, and all the joy has gone out of her voice. "Come to me, and come at once." # mood: you=think, 0=sad
+-> END
 
 === chi_yao_3 ===
 # id: chi_yao_3
@@ -236,22 +271,26 @@ She holds out her hand, palm up. "Your turn. What did he say to you, at the insp
 # layer: 5
 # cg: p_chi_yao
 # kind: people
-Two hall guards have you by the arms. Somebody has been in the Sect Master's records, and somebody has said that it was you. As it happens, it wasn't.
-"There you are," says Chi Yao crossly from the doorway. "I've been waiting for an hour. This one was with *me*, you great turnips, all night, holding a lamp, while I did Old Gao's knees. Badly, too." Old Gao, behind her, shows them his knees.
-The guards look at one another. They let go.
-When they've gone round the corner, she stops smiling. "It was me, of course," she says. "In the records. I've just spent a very good lie on you. I wonder why I did that? I wonder what you'll do about it?"
-+ ["Thank you. I'll remember it."]
-    "Oh, don't *thank* me, it's horrible. I feel as if I'd stepped in something." But she stays there, picking at a thread. "He's got a page on you," says Chi Yao. "It's got a drawing. You ought to see how nicely he's done the hands."
+Before sunrise two guards seize you by the arms. Last night somebody opened the Sect Master's secret records, and a witness says that it was you. It is not true, but the punishment for this crime is death, and in the Xuesha Sect nobody asks twice. # mood: 0=calm, you=shock
+"There you are at last!" Chi Yao comes running down the corridor with ink on her sleeves, and her face is red with anger. "This disciple held the lamp for me all night, while I repaired Old Gao's knees! Let go, you fools, or you will explain to the Sect Master why my work is standing still!" # mood: 0=rage, you=surprise
+Behind her Old Gao lifts the hem of his robe and shows them two new knees. The guards turn pale. The word of an elder stands above the word of a witness. They let go of you, bow, and hurry away. # mood: 0=proud, you=relief
+Chi Yao waits until their steps have died away. "It was me," she says quietly. "I read the records. By noon you would have been dead for it, and nobody would ever have suspected me." # mood: 0=sad, you=shock
+She looks at you, and she seems almost frightened of herself. "I only had to keep my mouth shut. Why did I not do that? What will you do now?" # mood: 0=fear, you=think
++ ["Thank you. I will not forget it."]
+    "Do not thank me! It gives me such a strange feeling, here, under the ribs." She pulls at a thread on her sleeve, and she does not leave. # mood: 0=shy, you=warm
+    "He has a page about you," she says at last. "He has drawn a figure on it, and over its heart there is a circle of red ink. Only one word stands beside it. Perhaps." # mood: 0=think, you=shock
     ~ trait("loyal", 6)
     ~ like("chi_yao", 7)
     ~ setflag("chi_page")
-+ ["You needed someone to have seen you, too. So we're even."]
-    She stops. She goes back over it: two people with a witness, for the price of one lie. "I *hadn't* thought of that," Chi Yao says slowly; and then, with delight, "Yes, I had! I must have. How clever I am. How horrid that you noticed." She sends you a puppet's hand in a box the next day. It's a compliment, apparently.
++ ["You needed a witness for last night too. So we are even."]
+    She opens her mouth and closes it again. One lie, and now both of you have a witness! "I did not even think of that," says Chi Yao slowly. Then her eyes begin to shine. "And you saw it faster than I did! For that I will give you something in return." # mood: you=calm, 0=joy
+    She bends down to your ear. "He has a whole page about you. He has drawn a red circle on it, exactly over your heart. Take care of that heart. I mean it just as I say it." # mood: 0=sad, you=fear
     ~ trait("cunning", 7)
     ~ like("chi_yao", 11)
     ~ setflag("chi_page")
-+ ["I didn't ask you to lie for me."]
-    "No," says Chi Yao. "People don't, generally. They just hang." She pats Old Gao's cheek. "Honest people are so expensive. I can never afford to keep one."
++ ["I did not ask you to lie for me."]
+    It becomes very quiet in the corridor. "Nobody ever asks me," says Chi Yao. "They simply die." Her face closes, and she sounds hurt. "Honest people are so expensive. I have never managed to keep one alive." # mood: you=think, 0=hurt
+    She walks away quickly, and Old Gao follows her. At the corner the puppet looks back at you, and slowly he shakes his head. # mood: you=sad, 0=sad
     ~ trait("proud", 6)
     ~ like("chi_yao", -4)
 - -> END
@@ -266,35 +305,42 @@ When they've gone round the corner, she stops smiling. "It was me, of course," s
 # layer: 7
 # cg: p_chi_yao
 # kind: people
-She has sent the others away. Only one puppet is left, on a stool: a boy with a chipped nose, in a robe a hundred years out of fashion.
-"This is the ninth," says Chi Yao. "The Master threw him out. He'd got something wrong with him. I fished him up out of the marsh." She doesn't have any threads on her fingers. She holds up her bare hands, to show you. "Watch. I'm not doing this."
-The puppet's head comes up a very little at a time. Its painted eyes don't move. Its mouth does.
-"*Is it morning?*" it says.
-"He asks me that every night," says Chi Yao. "He's still in there. I think they're all still in there. I've got a whole *houseful* of them, and I used to make them dance."
-+ [Kneel down in front of him: "Not yet. Go back to sleep."]
-    The head sinks down. You could swear that the shoulders ease. Chi Yao has turned to the wall, and she's very busy with a drawer. "I always tell him yes," she says into it. "I never thought of telling him that."
+It is almost midnight, and Chi Yao has sent all her puppets out of the workshop. Only one is sitting on a stool under the lamp, a young man with a chipped nose. On the collar of his ancient robe there are nine mountains in faded silver thread. # mood: 0=think, you=surprise
+Your knees grow weak. He was a disciple of Jiuchong. He was one of yours. # mood: you=shock, 0=calm
+"My eldest child," says Chi Yao softly. "The Sect Master had him dug out of the ice under the broken mountains, because he wanted to know what happened on the last night. But this one answers no questions, and so he was thrown into the marsh. I went in up to my neck and brought him home." # mood: 0=warm, you=think
+She holds up both hands, and there is not one thread on them. "Now! Watch him! I am not doing this!" # mood: 0=joy, you=surprise
+The head rises. The painted eyes look past you, at steps that fell down three thousand years ago. "Somebody is coming up to the ninth terrace," says a young and frightened voice. "One. Two. Three." It falls silent. "Four," it says then. "Shall I ring the bell?" # mood: 0=awe, you=fear
+The hair on your neck stands up. On that night three people came to you with drawn swords. Who was the fourth? # mood: you=terror, 0=fear
+"The whole world prays to three saints, and every night he counts to four!" whispers Chi Yao, and tears stand in her eyes. "And he is afraid, so he is still in there! Perhaps they are all still in there, all my children. And every New Year I made them dance." # mood: 0=moved, you=think
++ [Kneel down in front of him: "No. Your watch is over. Go to sleep."]
+    "The watch is over," the young voice repeats slowly. His shoulders sink, and he looks like a man who may put down a heavy load after a very long road. # mood: 0=surprise, you=relief
+    Chi Yao has turned to the wall. "I always told him yes," she says in a choked voice. "Then he searched for his bell until the morning. I thought that I was being kind." # mood: 0=weep, you=sad
     ~ trait("righteous", 8)
     ~ like("chi_yao", 10)
     ~ setflag("chi_ninth")
-+ ["Ask him what the Master did wrong with him."]
-    "You're as bad as I am," says Chi Yao with respect. She asks. It takes until dawn, a word here and a word there. *Too warm. Would not go quiet. Somebody sewed him kindly.* You both know of only one person who sews. Chi Yao looks out of the window toward the west yard. "Well, well," she breathes. "Granny."
++ ["Ask him who the fourth one was."]
+    She asks and she writes until dawn, for he gives away only one or two words in an hour. "He walked without a sound. He smiled. He said, do not ring." Then the head turns towards the west yard. "The old woman sews it wrong," says the puppet. "Every night one seam. I have watched her." # mood: 0=think, you=shock
+    Chi Yao's brush stops. Granny Mei mends his robe every spring, and then he sits beside her frame for days. "Three hundred and sixty years for a single robe!" breathes Chi Yao. "Granny! So that is what you are doing!" # mood: 0=shock, you=surprise
     ~ trait("cunning", 7)
     ~ like("chi_yao", 8)
     ~ setflag("chi_ninth")
     ~ setflag("chi_knows_mei")
-+ ["Then stop making them dance."]
-    You think that she'll throw you out. She looks at her bare hands, front and back. "I was so *lonely*, you see," says Chi Yao, quite simply. It's the only thing you've ever heard her say that had no hook in it. In the morning Old Gao is sitting in the sun, on the bridge, with his strings cut and a hat on.
++ ["Then never make them dance again."]
+    You expect her to throw you out. But Chi Yao only looks at her empty hands. "They brought me here in a cage," she says, and for once she speaks slowly. "For nine years nobody talked to me. So I built somebody who did." # mood: 0=sad, you=think
+    In the morning Old Gao is sitting on the bridge in the sun. All his threads have been cut, and he can go wherever he likes. Chi Yao waits at her window all day with a pale face. In the evening he comes home. # mood: 0=fear, you=warm
     ~ trait("honest", 6)
     ~ like("chi_yao", 6)
     ~ setflag("chi_ninth")
 + {persona("ruthless") >= 25} ["A houseful of witnesses. We can use that." (Ruthless)]
-    Her eyes narrow, and widen. Eleven behind his chair; and every one of them was in the room, every time that he's ever spoken. "They *remember*," says Chi Yao. She has begun to smile, and there isn't any joke in it at all. "Oh, you're going to be terrible. I'm so glad that I met you early."
+    Chi Yao's eyes grow narrow, and then they grow wide. Eleven attendants stand behind the Sect Master's chair, day and night, and they hear every word that he speaks. "They remember!" she whispers. "He never sends them out, because he believes that nobody is there! All his secrets are standing behind him in a row!" # mood: 0=shock, you=resolve
+    A smile appears on her face, and there is nothing friendly in it. "One day you will be terrible," says Chi Yao. "I am glad that I did not let you die." # mood: 0=threat, you=surprise
     ~ trait("ruthless", 5)
     ~ like("chi_yao", 13)
     ~ setflag("chi_ninth")
     ~ setflag("chi_witness")
 + {persona("ruthless") < 25} [§lock:Ruthless 25§"A houseful of witnesses. We can use that."]
-- -> END
+- On the way home you count your own steps on the stairs, and you cannot stop. One. Two. Three. And each time you listen for the fourth. # mood: you=fear, 0=calm
+-> END
 
 === chi_yao_5 ===
 # id: chi_yao_5
@@ -307,26 +353,33 @@ The puppet's head comes up a very little at a time. Its painted eyes don't move.
 # like: 5
 # cg: p_chi_yao
 # kind: people
-"I've had an offer for you," says Chi Yao. She lays a scroll on the table. It has Ku Rong's seal on it. "The north hall. Six workshops. A seat at his right hand. And all I've got to do is bring you to supper at the first snow, and see that you don't get wet on the way."
-Then she puts down a second paper. It's blank.
-"I'm showing you both because I can't decide," she says. "I'm really very wicked. I want that hall *dreadfully*. So come along. Buy me. What have you got?"
-+ ["His chair. I'll be the one who empties it."]
-    "And I'd only have to wait for you to grow up, and hope that you don't die, or go soft." She taps the seal, and then the blank page. "That's a rotten bargain. I'd be betting a hall that I can have on a chair that I can't." She dips her brush. "I do *love* to gamble," says Chi Yao, and she signs the empty paper at the bottom, and leaves you to fill in the rest.
+Chi Yao lays a scroll on the table between you. It carries the seal of Sect Master Ku Rong, and her fingers do not want to let go of it. # mood: 0=bitter, you=doubt
+"He has made me an offer for you," she says. "The north hall! Six workshops! And I would be allowed to work on the body that lies on the altar! It is the body of the Mad Sovereign, the strongest that ever lived! Do you know what that means to a scholar?" # mood: 0=greedy, you=shock
+Her eyes shine with fever. "I only have to bring you to his supper when the first snow falls, and see to it that you drink the wine. Whoever drinks it says yes to everything." # mood: 0=greedy
+You feel cold to the bone. She is talking about your corpse and about your death, and she tells you both to your face. # mood: you=cold, 0=joy
+Then she lays a second paper beside the first one, and it is empty. "I have not slept for three nights," says Chi Yao, and suddenly she looks tired and ashamed. "I want it so much! But since I brought this scroll into the house, my eldest turns his face to the wall." # mood: 0=shame, you=surprise
+She pushes the empty paper towards you. "So talk to me! Offer me something better, and I will sign this one. Please!" # mood: 0=fear, you=think
++ ["His chair. I will be the one who empties it."]
+    "He is at Nascent Soul, and you are a disciple!" cries Chi Yao. "I would give up a hall that I can have for a chair that you may never win. That is a terrible trade!" # mood: 0=angry, you=calm
+    Her eyes run from the seal to your face and back again. Then she dips her brush in the ink and signs the empty paper at the bottom. "Write whatever you like above it," she says breathlessly. "I have never done anything so stupid in my life. Feel how my hands are shaking!" # mood: 0=resolve, you=surprise
     ~ trait("proud", 6)
     ~ like("chi_yao", 10)
     ~ setflag("chi_pact")
-+ ["Nothing. I thought we were friends."]
-    There's a terrible pause. All down the room puppets are covering their eyes. "That's not *fair*," says Chi Yao. She has gone quite pink. "You can't just *say* that to people." She takes up the scroll with the Sect Master's seal and puts it into the stove, and stands looking into the fire with an expression of horror. "Six *workshops*," she says.
++ ["Nothing. I thought that we were friends."]
+    Chi Yao turns red, and then she turns white. Along the wall all her puppets lower their heads in shame, and she does not even notice that she is doing it. "Nobody has ever said that to me," she says in a small voice. # mood: 0=shame, you=cold
+    She takes the scroll with the seal and throws it into the stove. "Six workshops," she whispers while it burns, and tears run down her cheeks. But she does not reach out her hand to save it. # mood: 0=weep, you=surprise
     ~ trait("honest", 7)
     ~ like("chi_yao", 15)
     ~ setflag("chi_pact")
-+ ["Take the offer. Sit at his right hand. And bring me to supper on *our* day."]
-    Bit by bit, her mouth falls open. "I'd have the hall," she says. "I'd have his trust. I'd be *carrying the soup*." She gets up, and walks right round the table to look at you from the back. "Who raised you? I want to send them something."
++ ["Accept it. Sit at his right hand. And take me to that supper on a day that we choose."]
+    It takes her three breaths to understand. "I would have the hall," says Chi Yao slowly. "I would have his trust. And I would be the one who pours the wine!" # mood: 0=shock, you=proud
+    She walks all the way around the table and looks at you from every side, with the respect of one master for another. "The mantis stalks the cicada, and the oriole is behind it," she murmurs. "And I always believed that I was the clever one here." # mood: 0=awe, you=smile
     ~ trait("cunning", 8)
     ~ like("chi_yao", 14)
     ~ setflag("chi_pact")
     ~ setflag("chi_inside")
-- ~ setflag("ally_chi_yao")
+- At the door she holds you back by the sleeve, and her fingers are cold. "If he wins, promise me one thing," says Chi Yao. "Do not let him put me behind his chair. I know now that they hear everything." # mood: 0=fear, you=cold
+~ setflag("ally_chi_yao")
 -> END
 
 // ================================================================ Xue Lang 血狼
@@ -338,29 +391,34 @@ Then she puts down a second paper. It's blank.
 # scene: 1
 # cg: p_xue_lang
 # kind: people
-"Sit," says Xue Lang. He has a table to himself. The rest of the mess hall is eating against the walls.
-He rolls two dice in front of you. They're bone, and hand-carved, and rather fine. "I made them out of the first man who tried to kill me in my sleep. Here's the game. High number asks a question. Low number answers it, or bleeds." A knife is standing upright in the table. "It's how I make friends," he says. He thinks about it. "It hasn't worked yet."
-You throw a four. He throws an eleven.
-"What are you most afraid of?"
-+ [Answer him truthfully]
-    You tell him. He doesn't laugh. He turns the dice over a few times with one finger. "Mine's the sound of a door that somebody is trying to open quietly," says Xue Lang. You hadn't won that throw. He gets up, leaving half of his meat on the table, on your side.
+It is suppertime, and two hundred disciples crowd together along the walls of the great hall. In the middle a young man with wild red hair sits alone at a long table, and nobody dares to come near him. You are looking for a free place when he kicks a stool towards you. "Sit, brat." # mood: 0=cold, you=surprise
+The hall falls silent. "Xue Lang isn't even thirty, and he's already at Foundation Establishment!" somebody whispers. "Forty disciples came out of the Blood Pit with him, and he's the only one left." "He murdered his best friend, and they say that he carved those dice out of his bones!" # mood: 0=cold, you=fear
+Xue Lang hears every word, and he does not deny it. He throws two yellow bone dice on the table, and beside them he rams a knife into the wood. "High number asks a question," he says. "Low number tells the truth, or bleeds." # mood: 0=threat, you=calm
+He throws an eleven, and you throw a four. He bends forward, and his eyes are as yellow as a wolf's. "What are you most afraid of?" # mood: 0=threat, you=think
++ [Tell him the truth]
+    You tell him, and your voice is not quite steady. He does not laugh. For a while he turns the dice over with one finger. "With me it's a knock at the door," says Xue Lang suddenly. "At night." # mood: 0=think, you=fear
+    He did not have to answer, for he had won. He gets up and leaves half of his meat on the table, on your side. # mood: 0=calm, you=surprise
     ~ trait("honest", 6)
     ~ like("xue_lang", 8)
 + [Take the knife and cut your own palm]
-    You don't even look at it. A ring of blood spreads over the wood. All along the walls people have stopped chewing. "Huh," says Xue Lang. He tears a strip off his own sleeve, and throws it to you. "Most of them do the finger."
+    You do not say a word. You pull the knife out of the wood and draw it across your palm, and your blood drips onto the table. All along the walls people stop chewing. Xue Lang looks at the cut and then at your face, and joy flashes in his eyes. # mood: 0=joy, you=resolve
+    "Most of them just prick a finger," he says. He tears a strip off his own sleeve and throws it to you. "Tie it up, brat. Don't waste blood in this place." # mood: 0=surprise, you=pain
     ~ trait("proud", 7)
     ~ injure(3)
     ~ like("xue_lang", 9)
-+ ["Those dice are weighted. Roll the other pair, the one up your sleeve."]
-    He's very still. Then he shakes his cuff, and two more dice fall out. "Nine years," he says. "Nine years, and everyone either answered or bled. You're the first who *looked*." He seems to be trying to decide if he should stab you. He pushes the fair dice over to you instead.
++ ["These dice are loaded. Take the other pair, the one in your sleeve."]
+    His hand closes around the knife, and his killing intent strikes you in the face. You do not look away. At last he shakes his sleeve, and two more dice fall out. They are old and worn smooth. "For nine years they've all answered or bled," says Xue Lang. "You're the first one who looked." # mood: 0=threat, you=resolve
+    Very carefully, with two fingers, he pushes the old pair across the table to you. "These are fair. Drop them, and I'll kill you." # mood: 0=threat, you=surprise
     ~ trait("cunning", 5)
     ~ like("xue_lang", 9)
 + [Flip the table over]
-    It's a memorable supper. Afterward the two of you are sitting with your backs to the same wall, with one good eye each. "That's not the game," says Xue Lang, spitting out a tooth. He sounds almost happy. "That's a *better* game."
+    Bowls, dice and soup fly through the air, and somebody screams. The fight is short and very loud. Afterwards the two of you are sitting on the floor with your backs against the same wall, and blood runs from both your noses. # mood: 0=rage, you=rage
+    "That's not how the game goes," says Xue Lang, out of breath. Then he grins, and the whole hall stares, because nobody here has ever seen him do it. "It's better. We'll play again tomorrow, brat." # mood: 0=laugh, you=surprise
     ~ trait("hot", 8)
     ~ injure(4)
     ~ like("xue_lang", 10)
-- -> END
+- When you leave the hall, a pale disciple catches your arm. "Are you tired of living?" he whispers. "The last one who sat down at his table is dead." # mood: 0=calm, you=surprise
+-> END
 
 === xue_lang_2 ===
 # id: xue_lang_2
@@ -372,23 +430,28 @@ You throw a four. He throws an eleven.
 # layer: 3
 # cg: p_xue_lang
 # kind: people
-You open your eyes. It's the middle of the night, and Xue Lang is squatting on the end of your bed, with his chin on his knees.
-"Eleven," he says. "People breathe fourteen times when they're asleep. Fifteen, if they're scared. You go down to eleven, and then you stop, and something *else* does it for you for a bit." He leans closer and sniffs. "I'm good at this. I've listened to a lot of people sleep. I could always tell which ones would still be there in the morning. I can't tell with you."
-His knife is out, though he doesn't seem to be aware of it.
-+ ["There's something in my chest. I don't know what it is."]
-    He nods, as if you'd told him the time. "Does it want anything?" You say that it's hungry. "So's everything," says Xue Lang. He puts the knife away. "I won't tell. If he hears about it, he'll open you up to look, and then I won't get to fight you."
+You wake in the middle of the night, and you know at once that you are not alone. Xue Lang is squatting on the floor with his back against your door. A naked knife lies across his knees. # mood: 0=cold, you=shock
+"Eleven," he says quietly. "A sleeper breathes fourteen times, or fifteen if he's scared. You go down to eleven, and then you stop. And then something else goes on breathing for you." # mood: 0=think, you=doubt
+He tilts his head and listens. "I've listened to a lot of people sleep, brat. In my dormitory I always knew who'd still be there in the morning. With you I can't tell." # mood: 0=doubt, you=think
+Cold sweat breaks out on your forehead. He can hear the gem. If the Sect Master learns of it, you will not live to see another sunrise, and one word from this man is enough. # mood: 0=doubt, you=fear
++ ["There is something in my chest. It keeps me alive."]
+    He nods slowly, and he does not seem surprised. "Is it hungry?" You think of the grey grass on the hill, and you say yes. # mood: 0=calm, you=think
+    "Everything's hungry," says Xue Lang, and he puts the knife away. "He won't hear about it from me. I swear it by my blood. If he finds out, he'll cut you open, and then I'll never get to fight you." # mood: 0=resolve, you=surprise
     ~ trait("honest", 7)
     ~ like("xue_lang", 9)
     ~ setflag("xue_seed")
-+ ["Fourteen now. Shall I go on, or are you leaving?"]
-    You're wide awake, and your breathing is as smooth as oil. He grins with all his teeth. "There. *That's* a person." He goes out by the window. For the next week, wherever you sleep, there's a thin line of ash across the sill; so that you'll know, you slowly realise, if anyone else comes in.
++ ["Fourteen. Listen. Shall I go on, or will you leave?"]
+    You sit up, and your breath goes calm and even. He listens until he is sure, and then he shows all his teeth. "Now you sound like a person," says Xue Lang with satisfaction. "Breathe like that when the Sect Master stands outside." # mood: 0=joy, you=relief
+    From that night on, somebody spreads a thin line of ash on your windowsill every evening. After a week you understand why. If a stranger climbs in, you will see it. # mood: 0=calm, you=doubt
     ~ trait("calm", 7)
     ~ like("xue_lang", 7)
 + [Hit him]
-    He goes off the bed backward and comes up laughing. "Fast! You were awake at eleven!" The whole dormitory is sitting up in the dark, pretending to be asleep. Nobody else ever wakes you at night again; it's possible that he's had a word with them.
+    Your fist strikes his chin, and his head hits the door. In the blink of an eye he is on his feet, and he is laughing. "Fast! You weren't asleep at all!" Behind the thin walls your neighbours lie stiff with fear and pretend to snore. # mood: 0=laugh, you=angry
+    After that, nobody ever disturbs your sleep again. Later you hear that Xue Lang went from bed to bed the next morning and spoke with every single one of them. # mood: 0=proud, you=relief
     ~ trait("hot", 6)
     ~ like("xue_lang", 8)
-- -> END
+- When he has gone, you look at the place where he was sitting. He came in through the window, and he could have sat anywhere. But the whole time his back was pressed against the door, as if somebody outside wanted to come in. # mood: 0=calm, you=think
+-> END
 
 === xue_lang_3 ===
 # id: xue_lang_3
@@ -401,27 +464,31 @@ His knife is out, though he doesn't seem to be aware of it.
 # layer: 5
 # cg: p_xue_lang
 # kind: people
-"Somebody's paid for you," says Xue Lang through your door. "Two knives, on the marsh bridge, at dusk. They offered it to me first. It was good money." There's a scrape as he sits down with his back to the wood. "I said no. I don't know why I said no. It's been bothering me all day."
-"Are you coming with me?"
-"I didn't say *that*," says Xue Lang. But when you go, there's a second set of steps behind you, all the way to the marsh.
+"Somebody's bought your death, brat," says Xue Lang through your closed door. You hear him sit down in the corridor and lean his back against the wood. "Two knives, at dusk, on the marsh bridge, for sixty spirit stones. They offered it to me first." # mood: 0=cold, you=shock
+Your mouth goes dry, and you ask him why he refused. For a while he says nothing. "Don't know," he growls, and he sounds angry with himself. "I've been chewing on it all day." Then his voice becomes rough. "Don't think that I'm coming with you. Whoever walks beside me dies, and everybody knows it." # mood: 0=angry, you=fear
+But he does not go away either. When you open the door at dusk he is still sitting there, and he has sharpened both of his knives. # mood: 0=calm, you=surprise
 + [Walk out onto the bridge]
-    They come from both ends at once, and they're good. # fight: scene_bridge
+    Two masked men come from both ends of the bridge at the same time, and they do not waste a word. # fight: scene_bridge # mood: 0=threat, you=resolve
     {won:
-        When you turn round, Xue Lang is sitting on the rail with his knife across his knees. It's clean. "You didn't need me," he says, a bit put out. There are three men lying on the bridge. You'd only counted two. "The other one came late," says Xue Lang, looking at the sky.
+        When the second man falls, you turn around. Xue Lang is sitting on the railing, and at his feet lies a third man whom you never saw. "That one had a poisoned needle for your back," he says, and he looks at the sky. "The other two you did alone. Not bad, brat." # mood: 0=sneer, you=surprise
+        He wipes his knife clean, and you see that his hands are shaking. He was afraid, and it was not for himself. # mood: 0=fear, you=think
         ~ trait("proud", 4)
         ~ like("xue_lang", 9)
     - else:
-        You wake up with your head on something hard. It's his boot. "They thought that you were alone," says Xue Lang. He's bleeding in several places and he's whittling something. "I told them they were wrong. It took me a while." It's a die. "You want this one?" he asks. "I got two out of him."
+        You wake with your head on a folded cloak. Xue Lang is sitting beside you, and blood runs from three wounds that he does not seem to notice. "They thought that you were alone," he says. "I told them that they were wrong." # mood: 0=calm, you=pain
+        His hand is clenched around your sleeve, and his face is white. "You stopped breathing. Don't you ever do that again, brat. By my blood, don't you ever do that again." # mood: 0=fear, you=surprise
         ~ trait("humble", 4)
         ~ like("xue_lang", 11)
     }
-+ [Find out who paid, and send them the knives back]
-    It takes you till midnight, and most of a purse. An inner disciple, third bed from the door, opens his eyes to find both of his own hired blades stuck in the pillow, one on either side of his nose. Xue Lang, at the window, is shaking all over. It's laughter. You didn't know that he could do it quietly.
++ [Find out who paid, and send him the knives back]
+    It costs you half a night and fifteen spirit stones. Then you have the name of an inner disciple who cannot bear how fast you are rising. When he wakes in the morning, two knives are stuck in his pillow, one on each side of his head. From then on he turns pale whenever he sees you. # mood: 0=calm, you=cold
+    Xue Lang watched it from the window, and his shoulders were shaking. It took you a moment to understand that he was laughing. "I knew somebody who would've liked that," he says. Then he hears what he has said, and he is gone before you can ask. # mood: 0=laugh, you=smile
     ~ trait("cunning", 7)
     ~ money(-15)
     ~ like("xue_lang", 10)
-+ ["Then let's not go."]
-    "Not go?" says Xue Lang. It has plainly never crossed his mind. The two of you spend the evening on the kitchen roof, eating stolen dumplings, and watching two men on a far-off bridge get rained on. "They look so *sad*," he says, amazed.
++ ["Then let us not go."]
+    "Not go?" Xue Lang stares at you. That has clearly never occurred to him. So you sit on the roof of the kitchen and eat stolen dumplings, while two masked men wait in the rain on a distant bridge and slowly freeze. # mood: 0=surprise, you=smile
+    "I used to sit up here," he says suddenly. "There were two of us. He always took the burned ones, and he swore that he liked them better." He throws the last dumpling far out into the dark. "Forget that I told you that, brat." # mood: 0=sad, you=think
     ~ trait("calm", 6)
     ~ like("xue_lang", 9)
 - -> END
@@ -436,33 +503,40 @@ His knife is out, though he doesn't seem to be aware of it.
 # layer: 7
 # cg: p_xue_lang
 # kind: people
-"I was picked, once," says Xue Lang. He's leading you down a stair that you never knew was there. The walls are wet. It's not water. "Seven years ago. Better rice. A better bed. I bit through the strap." He holds up his left arm, and you see the scar go all the way round it, like a bracelet. "He wasn't even angry. He said, *Too much noise in it.* I've been making noise ever since."
-At the bottom there's an iron door. Something on the other side of it is walking up and down.
-"That's the one he tried after me," says Xue Lang. "He never finished it. He keeps it. I come down here sometimes. I've never gone in."
+Behind the kitchen there is a stair that nobody ever speaks about. Xue Lang leads you down. The deeper you go, the colder it becomes, and red water runs down the walls. He has not said a word since the first step, and his face is white. # mood: 0=fear, you=doubt
+"Seven years ago it was my turn," he says at last. "Good rice, good bed, and then the altar. I bit through the strap." He pushes up his left sleeve and shows you a white scar. "I was too loud for the Sect Master, so he sent me back up. The next night they took my friend instead." # mood: 0=bitter, you=shock
+At the bottom there is an iron door. Behind it somebody is walking up and down with dragging steps, up and down, without a pause. # mood: 0=fear, you=fear
+"They all say that I murdered him, and I let them say it," says Xue Lang. "Then nobody sits down beside me, and nobody else gets taken because of me." # mood: 0=sad, you=think
+He lays his hand on the iron, and it shakes. "The altar took what it wanted out of him, and this is what it left. He's been walking for seven years, brat. I come down here every month, and I've never had the guts to go in." # mood: 0=fear, you=sad
 + [Go in with him]
-    The thing turns round. It has half a face, and it used to be somebody. # fight: scene_cellar
+    He draws his knife, and together you push the door open. The one who turns around was once a disciple like you, and there is no light left in his eyes. # fight: scene_cellar # mood: 0=threat, you=resolve
     {won:
-        It lies quiet at last. Xue Lang gets down on his knees in the wet and shuts the one eye with his thumb. "Bo," he says. "His name was Bo. He slept by the door." You've never seen Xue Lang's hands be careful before.
+        At last he lies still. Xue Lang kneels down in the red water and closes his friend's eyes, so gently that you hardly recognise his hands. "His name was Bo," he says. "He slept in the bed by the door, because I was scared of it." # mood: 0=sad, you=sad
+        Then the wolf of the Xuesha Sect lays his forehead on the dead man's shoulder and weeps aloud. You stand guard at the stairs until he has finished. # mood: 0=weep, you=sad
         ~ trait("righteous", 5)
         ~ like("xue_lang", 14)
         ~ setflag("xue_bo")
     - else:
-        He drags you out by the collar and gets the door shut with his back. You both slide down it. On the other side the steps begin again, up and down, up and down. "He remembered me," says Xue Lang. "Did you see? He went for you, and went *round* me." He puts his forehead on his knees.
+        He is too strong for you. Xue Lang drags you out by the collar, throws the door shut, and presses his back against it until the bolt falls. Then you both slide down to the floor. "He went for you, but he went around me," he gasps. "Did you see that? He went around me!" # mood: 0=shock, you=shock
+        Behind the iron the steps begin again. Xue Lang hides his face in his arms. "Bo still knows me," he says, and his whole body shakes. # mood: 0=sad, you=think
         ~ trait("hot", 4)
         ~ like("xue_lang", 10)
     }
 + ["What was his name?"]
-    He doesn't answer for so long that you think he has forgotten how. "Bo," says Xue Lang. The steps behind the door stop. He looks at the door. "Bo?" he says again, louder. Something scratches on the iron, low down, where a hand would be if you were sitting on the floor. He sits down there on his side. When you leave he's still talking, in a rusty sort of voice, about dumplings.
+    He is silent for so long that you think he has not heard you. "Bo," says Xue Lang. Behind the door the steps stop. "Bo?" he says again, louder, and his voice cracks. Something scratches at the iron, low down, where a hand would be if somebody sat on the floor. # mood: 0=moved, you=surprise
+    Slowly Xue Lang sits down on his own side and lays his palm against the same place. When you climb the stairs, he is still talking. He talks about old bets and stolen dumplings, and seven years of silence break out of him all at once. # mood: 0=weep, you=moved
     ~ trait("righteous", 7)
     ~ like("xue_lang", 15)
     ~ setflag("xue_bo")
 + ["Why are you showing me this?"]
-    "Because you've got the good rice," says Xue Lang. "Haven't you? Since last week." You have. You'd thought that it was a kitchen mistake. "Bite the strap," he says. "It's leather. Go for the stitching."
+    "Because you've had the good rice since last week," says Xue Lang. "Haven't you?" You have. You believed that the kitchen had made a mistake, and now your stomach turns to ice. # mood: 0=cold, you=shock
+    He grips your shoulder so hard that it hurts. "The strap on the left is the old one, brat. Don't pull at it. Bite it, right where it's sewn together, and keep biting when it hurts. And scream as loud as you can. That's the only thing he can't stand." # mood: 0=resolve, you=pain
     ~ trait("calm", 4)
     ~ like("xue_lang", 8)
     ~ setflag("xue_strap")
-+ ["It's broken. Leave it. Let's go."]
-    "Yeah," he says after a moment. "That's what he said about me." He goes up the stairs ahead of you, making a good deal of noise.
++ ["He is gone. Nobody can help him now. Let us go."]
+    Slowly Xue Lang takes his hand from the iron. "Gone," he repeats. "That's what the Sect Master said too." # mood: 0=hurt, you=sad
+    He climbs the stairs ahead of you, and he does not turn around once. When you come out into the light, he spits on the ground in front of your feet. "I'll remember it, brat," he says coldly. "For the day when it's you in there." # mood: 0=cold, you=hurt
     ~ trait("ruthless", 7)
     ~ like("xue_lang", -8)
 - -> END
@@ -478,25 +552,30 @@ At the bottom there's an iron door. Something on the other side of it is walking
 # like: -10
 # cg: p_xue_lang
 # kind: people
-He wants to see you at the plum tree by the north wall. He's washed. It's alarming.
-"I thought it through," says Xue Lang. "I'm not good at it, so it took me a month. There were forty of us. I'm what's left. I always reckoned that was because I was the strongest." He kicks at the snow. "But it was because I never opened the door. When they knocked. I used to hear them, and I'd hold it shut."
-He takes out the dice, the fair pair, and puts them down on the root of the tree.
-"So. When he comes for you, are you going to knock?"
-+ ["Yes."]
-    He nods. He's breathing as if he'd been running. "All right," says Xue Lang. "Then I'll open it." He thinks it over, looking for the catch. "I'll *hate* it," he adds.
+Snow lies on the old plum tree by the north wall, and yet it is in full flower. Xue Lang is waiting under it. He has washed and combed his wild hair, and you have never seen him so frightened. # mood: 0=fear, you=surprise
+"His name was Bo, and I didn't tell you all of it," he says. "Nobody knows the rest." He looks at the ground, and the words come out of him one by one. "That night he got away from them. He ran back to the dormitory, and he knocked, and he called my name." # mood: 0=shame, you=think
+He has to stop and breathe. "I was awake, brat. I stood behind the door and held it shut with both hands, until they'd dragged him off again. So when they say that I killed him, I let them. It's true enough." # mood: 0=bitter, you=shock
+He takes the two old dice out of his sleeve and lays them on a root of the tree. "He carved these for me out of an ox bone. Now you know what I'm worth." # mood: 0=sad, you=sad
+Then he forces himself to look you in the eyes. "One day the Sect Master will come for you too. When you run, and you get as far as my door... will you knock?" # mood: 0=fear, you=calm
++ ["Yes. I will knock."]
+    The breath goes out of him, as if he had been holding it for seven years. "Then I'll open," says Xue Lang. "I swear it by my blood, and by his. If ten elders stand behind you, I'll open." # mood: 0=relief, you=smile
+    He rubs his sleeve across his eyes and glares at you. "But knock loud, brat. I'll be scared to death, and I want to be sure that it's you." # mood: 0=angry, you=warm
     ~ trait("honest", 6)
     ~ trait("humble", 3)
     ~ like("xue_lang", 16)
-+ ["No. I'll be on your side of the door, holding it with you."]
-    He turns that round and round. You can see him try to picture it: a door, a hand on it, and, next to that hand, another. "That's not..." he says. "Nobody did it like that." And then, roughly, "You'd have to sleep further from the door. You're no good in the mornings."
++ ["No. I will be on your side of the door, and we will hold it together."]
+    He frowns, and you can see how he tries to imagine it, a door with his two hands on it, and beside them two more. "There was never anybody beside me," he says slowly. His eyes grow wet, and he turns his head away at once. # mood: 0=doubt, you=resolve
+    "Then you take the left side," says Xue Lang roughly. "My left arm's been weak since the strap." # mood: 0=shy, you=smile
     ~ trait("loyal", 8)
     ~ like("xue_lang", 17)
-+ ["When he comes for me, I'm going to need somebody loud."]
-    It starts in his chest, and it takes some time to get out: a howl, a real one, head back, that brings down the snow from the plum tree and sets every dog in the marsh going. Lamps come on in the great hall. "Like *that*?" says Xue Lang, hoarse, and shining with joy.
++ ["When he comes for me, I will need somebody loud."]
+    Xue Lang stares at you. Then he throws back his head, and a howl breaks out of his chest, long and wild, with seven years of pain in it. Snow falls from the branches, and every dog in the marsh howls with him. In the great hall lamps are lit, and somebody slams a window shut. # mood: 0=weep, you=surprise
+    "Like that?" he asks hoarsely. His cheeks are wet, and he is laughing. # mood: 0=laugh, you=warm
     ~ trait("hot", 7)
     ~ like("xue_lang", 15)
     ~ setflag("xue_loud")
-- ~ setflag("ally_xue_lang")
+- He takes one of the two dice and closes your fingers around it. "One for you, one for me," says Xue Lang. "If you're ever in trouble, send me yours, and I'll come. I don't care who's standing in the way, brat." # mood: 0=smile, you=moved
+~ setflag("ally_xue_lang")
 -> END
 
 // ================================================================ Sect Master Ku Rong 枯荣
@@ -508,26 +587,27 @@ He takes out the dice, the fair pair, and puts them down on the root of the tree
 # scene: 1
 # cg: p_ku_rong
 # kind: people
-Forty new disciples stand in a row on the black stone, and the Sect Master walks along it. He doesn't speak. Now and then he stops and lifts somebody's hand, or turns a chin to the light, and behind him a clerk makes a mark.
-Eleven attendants follow him, in step. Not one of them blinks.
-He stops in front of you. He looks for longer than he's looked at anyone.
-"Bend your arm," says Ku Rong. His voice is quite soft. "Slowly. Now the wrist. Yes." He is close enough that you can smell him: cedar, and cold iron, and nothing else, nothing at all that's alive. "Who made you?"
+At sunrise forty new disciples stand in one line on the black stone of the courtyard, and nobody dares to cough. Then the air grows heavy. It presses down on your shoulders until your knees want to bend, and you have not even seen him yet. # mood: 0=proud, you=fear
+Sect Master Ku Rong walks slowly along the line, a tall man in a black robe with a pale and flawless face. He is nine hundred years old, and he stands at the middle stage of Nascent Soul. Behind him eleven attendants in red silk walk in perfect step. Not one of them blinks. # mood: 0=proud, you=surprise
+Here he lifts a hand, and there he turns a face to the light, and a clerk makes a mark for each of you. In front of you he stops, and he looks at you for longer than at anybody else. # mood: 0=think, you=doubt
+"Bend your arm," says Ku Rong, and his voice is deep and soft. "This seat has looked at ten thousand arms. Flesh is a flower, and it is beautiful for one morning." # mood: 0=awe, you=cold
+His ice-cold fingers rest on your pulse, and under your ribs the gem beats more quietly, as if it wanted to hide. "And yet there is something here that does not wither. Who made you?" # mood: 0=doubt, you=fear
 + ["My parents, Sect Master."]
-    "No," he says after a moment. He isn't contradicting you. It's more as though he'd tasted something. "Not only they." The clerk's brush has been still for some time. Ku Rong nods to him, and he makes three marks.
+    "They made the vessel," he says thoughtfully. "This seat asks about what is in it." The clerk's brush hangs in the air, for nobody else in this line has been asked a question. Then Ku Rong nods to him, and the clerk puts three marks behind your name. Behind all the others there is only one. # mood: 0=think, you=surprise
     ~ trait("honest", 4)
     ~ like("ku_rong", 5)
 + [Bend the arm badly, as if it had been broken once]
-    "An old injury," says the Sect Master. He takes your elbow between his finger and thumb. "Which you acquired," he goes on, "just now." The corner of the clerk's mouth twitches, and the clerk goes grey with fright at it. "Do not spoil the line of it again," says Ku Rong. "It's a good arm."
+    The Sect Master takes your elbow between two fingers, and a stream of cold Qi runs through your bones. "This is a very young injury," he says. "It is as old as our conversation." # mood: 0=sneer, you=pain
+    The clerk turns white, for he has seen people die for smaller lies. But Ku Rong only lets go of your arm. "Do not spoil such a line again," he says gently. "This seat will not forgive it twice." # mood: 0=smile, you=relief
     ~ trait("cunning", 5)
     ~ like("ku_rong", 4)
-+ [Look past him, at the attendants, and count the ones whose chests move]
-    None. He follows your eyes. "You are the first one in this row to look at them," says Ku Rong. "The others are looking at me, because they're afraid of me. How many breathe?"
-    "None, Sect Master."
-    "Look again tomorrow," he says, and passes on.
++ [Look past him, at the attendants, and count those who breathe]
+    You look at eleven chests, one after the other, and none of them moves. Fear crawls up your back. "The others look at this seat, because they are afraid," says Ku Rong, who has followed your eyes. "You look behind this seat. How many of them breathe?" # mood: 0=proud, you=fear
+    "None, Sect Master," you answer. "They do not grow old, and they never weep," he says, and there is real tenderness in his voice. "Remember that on the day when you are tired of breathing." # mood: 0=warm, you=think
     ~ trait("calm", 6)
     ~ like("ku_rong", 7)
-+ ["Nobody made me. I'm not a chair."]
-    The entire row stops breathing. "No," agrees Ku Rong. He considers the word. "A chair can be replaced." It might, just possibly, have been a joke. No one will ever be sure.
++ ["Nobody made me. I am not a puppet."]
+    A gasp of horror runs along the line. "That one is finished!" somebody whispers. Ku Rong lowers his head a little, and there is surprise in his dark eyes. "Not yet," he agrees, and he walks on. The clerk has to ask you for your name twice, because his hand is shaking so much that he cannot write. # mood: 0=surprise, you=resolve
     ~ trait("proud", 7)
     ~ like("ku_rong", 6)
 - -> END
@@ -543,29 +623,35 @@ He stops in front of you. He looks for longer than he's looked at anyone.
 # layer: 3
 # cg: p_ku_rong
 # kind: people
-You turn round, and he's there. There was no step and no door. He's looking at your blanket.
-"Sit down," says the Sect Master. "I ask everybody one question in their first year. I find it saves time later." He stays on his feet. "What do you fear?"
-You think about what a man like him might do with the answer.
-+ ["Being used up."]
-    "Yes," he says. "It's the correct fear. Most of them say *pain*." He turns your cup until the handle's straight. "I'll tell you a thing in return. Nothing here is used up. I waste nothing. I've thirty-nine of them, and I remember where each one goes."
+At night you bolt your door, and when you turn around, he is standing in your room. You heard no step, and you felt no breath of wind. Sect Master Ku Rong is looking at your thin blanket and your crooked clay cup, and his presence fills the room until the lamp burns low. # mood: 0=calm, you=shock
+You fall to your knees. "Sit," he says. "This seat puts one question to every disciple in the first year. The answer shows what a person is made of." # mood: you=fear
+He remains standing by the window. The moonlight falls on a face in which nine hundred years have not left a single line. "What do you fear?" asks Ku Rong. # mood: 0=think
+Your heart is pounding. Such a man does not ask out of kindness. He will keep your answer, and one day he will use it. # mood: you=think
++ ["To be used up and thrown away."]
+    "That is the right fear," says Ku Rong, and he looks at you as if he saw you for the first time. "The others say pain, but pain is over so quickly." # mood: 0=surprise, you=calm
+    With one finger he moves your cup until it stands in the middle of the table. "Be calm, for this seat has never thrown anybody away. Whoever has served this seat stands in the gallery, and this seat knows every one of their names." # mood: 0=calm, you=doubt
     ~ trait("honest", 6)
     ~ like("ku_rong", 6)
 + ["You, Sect Master."]
-    "No, you don't," says Ku Rong. "You're afraid of what I will do. It isn't the same. The one who fears me runs. The one who fears what I will do *watches*." You have been watching his hands. He puts them slowly back into his sleeves. "Good," he says.
+    "Many say so, and they are mistaken," he answers. "Whoever fears this seat looks at the floor. You are looking at this seat's hands." # mood: 0=proud, you=surprise
+    You notice that he is right. "You fear what these hands will do. That is wiser, and it will keep you alive for some time." Slowly he draws his white hands back into his sleeves, and he does not say for how long. # mood: 0=smile, you=think
     ~ trait("humble", 3)
     ~ like("ku_rong", 5)
 + {persona("cunning") >= 25} ["Dogs." (Cunning)]
-    For the next three weeks dogs are everywhere: outside your door, along the path to the hall, asleep on your doorstep. You're terrified of them. You put on a wonderful show. Every one of those dogs learns to love you, and not one of them, in all the time that it matters, will ever bark.
+    You let your voice tremble, and you tell him about a bite that never happened. Ku Rong nods. From the next day on there are dogs everywhere, on the path, at your bench and in front of your door. You turn pale whenever you see one, and at night you feed them in secret. # mood: 0=calm, you=fear
+    After three weeks every watchdog in the sect loves you. If you ever have to run away in the dark, not one of them will bark. # mood: 0=calm, you=relief
     ~ trait("cunning", 5)
     ~ like("ku_rong", 4)
     ~ setflag("kurong_dogs")
 + {persona("cunning") < 25} [§lock:Cunning 25§"Dogs."]
-+ ["What do *you* fear?"]
-    There isn't a sound anywhere. Then the Sect Master does something unexpected, and sits down. He gives it real thought. "Noise," says Ku Rong. He seems interested to hear it. When you look up, the place where he was sitting is empty, and it isn't even warm.
++ ["And what does the Sect Master fear?"]
+    The flame of the lamp stands still. Nobody has dared to ask him that for hundreds of years. "Noise," says Ku Rong at last, and he seems surprised by his own answer. "While a song lasts, it is alive. Then it ends, and nobody in the world can hold it." # mood: 0=surprise, you=surprise
+    For a moment you see an old and helpless grief in his face. You blink, and the place by the window is empty. # mood: 0=sad, you=sad
     ~ trait("proud", 5)
     ~ like("ku_rong", 7)
     ~ setflag("kurong_noise")
-- -> END
+- When he has gone, you run to the door and look at the bolt. It is still closed, and it was never opened. # mood: 0=calm, you=shock
+-> END
 
 === ku_rong_3 ===
 # id: ku_rong_3
@@ -577,28 +663,31 @@ You think about what a man like him might do with the answer.
 # layer: 5
 # cg: p_ku_rong
 # kind: people
-"You may ask questions," says Ku Rong, "if they're good."
-It's a long, cool, quiet room. They sit, or stand, or lean on the sills in the grey light: a girl reading, two men at a weiqi board, an old woman with a cat. None of them moves. The cat doesn't either.
-"The world is loud, and it rots," the Sect Master says. "I had a brother who sang. In four days he was black. I was seven. I thought: this is badly made." He moves one stone on the board. Presumably it's been that side's turn for a century. "These don't rot. They don't quarrel. They're never lonely. I've never understood why people weep in here."
-+ ["Do they know that they're here?"]
-    It takes him some time to answer. "I had not found that a useful question," says Ku Rong. He's looking at the girl with the book. "She turned a page, once," he says. "In the ninth winter. I assumed a draught."
-    There are no windows on that side.
+Today Ku Rong himself opens a door for you that even the elders may not pass. Behind it lies a hall so long that you cannot see its end, and in the cool grey light stand hundreds of people in silk robes. # mood: 0=proud, you=awe
+A woman is reading a book, and two men are sitting over a game of Go. None of them moves. They are all dead, and they all look as if they would turn their heads at any moment. Horror closes your throat. The Sect Master walks among them slowly, as a king walks through his garden. # mood: 0=warm, you=terror
+"The world is loud, and it rots," he says. "When this seat was seven years old, he had a brother who sang. A fever took him in the middle of summer, and after four days nobody could bear to look at him any more. These here do not rot, and they are never alone." # mood: 0=sad, you=think
+His voice is calm, and only his hand is not quite still. "You may ask one question," says Ku Rong. # mood: 0=calm, you=doubt
+At the far end of the hall there is an empty stand under a canopy of white silk, broader than all the others. His eyes rest on it with longing, and he does not explain it. # mood: 0=moved, you=think
++ ["Do they know that they are here?"]
+    He is silent for a long time. "This seat has never asked that," says Ku Rong, and he looks at the woman with the book. "In the ninth winter she turned a page. This seat believed that it was the wind." # mood: 0=think, you=surprise
+    There is not one window in the whole hall. The Sect Master sees it too, and doubt appears in his flawless face. When he leads you out, he walks faster than before. # mood: 0=doubt, you=think
     ~ trait("righteous", 5)
     ~ like("ku_rong", 4)
     ~ setflag("kurong_page")
-+ ["Your brother. What did he sing?"]
-    The Sect Master opens his mouth. Nothing comes out. He stands like that, with his lips a little apart, a tall man in black among his quiet people, for so long that you wonder if you should call someone.
-    "I don't recall," he says at last. He doesn't show you any more of the gallery.
++ ["What did your brother sing?"]
+    The Sect Master opens his mouth, and nothing comes out. He can name every puppet in this hall, and now he stands among them with parted lips and looks lost. "This seat does not remember," he says at last, and his voice is hoarse. # mood: 0=hurt, you=surprise
+    The doors open by themselves. The visit is over, and he does not look at you again. # mood: 0=cold, you=think
     ~ trait("honest", 4)
     ~ like("ku_rong", 2)
     ~ setflag("kurong_brother")
-+ [Walk along the row and look at the joins]
-    Wrists, neck, behind the knee: the seams are finer than a hair. On every one of them, the last stitch is a tiny plum blossom, on the inside, where he'd never see it unless he bent down. You straighten up. "Very fine work, Sect Master," you say.
-    "Yes," says Ku Rong. "I'm fortunate in my seamstress."
++ [Walk along the row and look at the seams]
+    You bend down and look at the robes of the dead. On the inside of every collar, where nobody ever looks, there is a tiny plum blossom. You count forty of them, and then you cannot go on. Somebody has mourned for every single one of these people, in secret, with a needle. # mood: 0=calm, you=sad
+    "Very fine work, Sect Master," you say, and you keep your voice calm. "This seat is fortunate in his seamstress," says Ku Rong. He has never noticed the blossoms. # mood: 0=proud, you=calm
     ~ trait("calm", 6)
     ~ like("ku_rong", 7)
     ~ setflag("kurong_blossom")
-- -> END
+- That night you dream of the empty stand under the white silk. In your dream it is not empty any more, and the one who stands there wears a mask of jade. # mood: 0=closed, you=closed
+-> END
 
 === ku_rong_4 ===
 # id: ku_rong_4
@@ -611,23 +700,25 @@ It's a long, cool, quiet room. They sit, or stand, or lean on the sills in the g
 # layer: 7
 # cg: p_ku_rong
 # kind: people
-They've moved your seat. It used to be at the end of the ninth bench. Now it's on the dais, on a small black stool, to the left of the Sect Master's chair. Three hundred disciples are looking at you with something that you take for envy. After a while you see that it's pity.
-"Eat," says Ku Rong. The rice is excellent. In all the time you've been here you have never seen him eat. "You sleep well? You're not in any pain? You must tell me at once if you're in pain. It leaves marks in the grain."
-On the other side of him are the eleven. Beside the eleventh there's a space, just wide enough.
+Yesterday you ate at the end of the ninth bench. Tonight a small black stool is waiting for you on the dais, to the left of the Sect Master himself, and three hundred disciples look up at you. First you believe that it is envy in their eyes. Then you understand that it is pity. # mood: 0=smile, you=surprise
+"So this is the one for this year," somebody whispers. "Don't look up there!" # mood: 0=calm, you=fear
+"Eat," says Ku Rong. The rice is the best that you have ever tasted. He himself eats nothing, and nobody has ever seen him eat. "Do you sleep well? Does your heart beat evenly? You must tell this seat at once if it does not." # mood: 0=smile, you=doubt
+He leans towards you, and his voice grows almost tender. "Under this hall lies a body more perfect than any that Heaven has made since. It lacks only a heart. Eleven times this seat believed that he had found it. Eleven times it was only the heart of a human being." # mood: 0=warm, you=fear
+On his other side stand the eleven attendants. Beside the last one there is a free space, just wide enough for one more. # mood: 0=smile, you=terror
 + [Eat it all, and ask for a second bowl]
-    A rustle goes through the hall. "Appetite," notes the Sect Master with approval. At the very back Xue Lang has put down his chopsticks. When your eyes meet, he bares his teeth, and bites slowly on nothing. *The stitching.*
+    You put the empty bowl down, and your hand does not shake. "More, please," you say loudly, and a murmur goes through the hall. "Good," says Ku Rong with approval. "A strong heart must be fed." # mood: 0=smile, you=resolve
+    At the very back Xue Lang has jumped up from his table. That man is afraid of nobody. But now he looks at you with naked fear, and slowly he shakes his head. # mood: 0=calm, you=surprise
     ~ trait("calm", 5)
     ~ like("ku_rong", 6)
 + [Give the bowl to the nearest hungry disciple]
-    She doesn't dare to take it. You put it in her hands. "Unnecessary," says Ku Rong.
-    "I'm not hungry."
-    "Then it was not a gift," he says, "but a disposal." He thinks about it. "But she'll remember it as a gift. How inefficient." The next day everybody on the ninth bench has the good rice. It's impossible to say what he means by it.
+    You step down from the dais, walk to the ninth bench, and put the bowl into the hands of the thinnest disciple there. She trembles so much that she nearly drops it. # mood: 0=surprise, you=resolve
+    "Why?" asks Ku Rong. He is not angry, only astonished. "Because she is hungry," you answer. "Tomorrow she will be hungry again," he says. "You have written a word on running water." # mood: 0=surprise, you=calm
+    But his eyes stay on her while she eats and weeps. The next day everybody on the ninth bench gets the good rice. Nobody knows if this is mercy, or if he is now choosing among all of them. # mood: 0=think, you=warm
     ~ trait("righteous", 7)
     ~ like("ku_rong", 2)
 + [Get up, walk over, and stand in the empty space]
-    You can hear the torches burn. You stand between the eleventh attendant and the wall. You look straight ahead, and you don't blink. You count to a hundred. Then you turn your head and look at him.
-    "Is it like this?" you ask. "It's rather dull."
-    Slowly, for the first time in the memory of the Xuesha Sect, Ku Rong smiles. It's the worst thing that you've ever seen. "It fits," he says.
+    The hall becomes so quiet that you can hear the torches burn. You stand beside the eleventh attendant, look straight ahead, and do not blink. You count to a hundred. Then you turn your head and look the Sect Master in the eyes. "Is it like this?" you ask. "I do not like it." # mood: 0=surprise, you=resolve
+    At the back of the hall Xue Lang gives one wild laugh. And Ku Rong smiles, for the first time that anybody here can remember, and three hundred disciples lower their heads in terror. "It suits you," he says. # mood: 0=smile, you=calm
     ~ trait("proud", 8)
     ~ like("ku_rong", 9)
     ~ like("xue_lang", 5)
@@ -644,35 +735,41 @@ On the other side of him are the eleven. Beside the eleventh there's a space, ju
 # layer: 9
 # cg: p_ku_rong
 # kind: people
-In the workshop there's a wooden stand of the kind on which one puts armour. It's new. It has been made to measure. You know the measurements.
-"I don't deceive people," says the Sect Master. He's wiping a small blade that doesn't need it. "It's noisy. So. At your Foundation you'll be hard enough to work. I'll take out the core that you've built, and put in one that is better made. You will not be in pain, or afraid, or old. You'll stand at my left hand, and you'll be perfect, and that will go on for ever."
-He hangs the blade up in its place in the row.
-"I've done it to thirty-nine. You're the first to whom I've wanted to explain it. I don't know why that is." He looks at you: he really is asking. "Have you anything to say?"
-+ ["You're lonely."]
-    The lamps don't lean, and the walls don't bleed. He just stands there, among his clean tools. "That's not one of the words I use," says Ku Rong.
-    "I know."
-    He turns the stand a little, so that it faces the wall. "You may go," says the Sect Master. "It isn't snowing yet."
+In the middle of the night two attendants who do not breathe lead you to the Sect Master's workshop. The empty stand from the gallery is there, and above it hangs a mask of jade that somebody has taken from a dead face. # mood: 0=calm, you=fear
+Your heart stands still. You know every scratch on that mask, for you wore it on the night when you died. # mood: 0=calm, you=shock
+"This seat does not deceive anybody. Deceit is ugly," says Ku Rong, and he wipes the dust from the mask as gently as if there were a face under it. "This place belongs to the Jiuchong Sovereign. The body lies on the altar, and in three thousand years it has not decayed." # mood: 0=warm, you=shock
+His hand comes to rest on the jade forehead. "But it is empty. A guest in a grey robe told this seat what it lacks. The Sovereign's heart was a stone, and today it beats in somebody who is alive." # mood: 0=calm, you=fear
+He takes a bone needle on a red thread from its nail and holds it up. It swings towards your chest, trembles, and stops. # mood: 0=think, you=fear
+"Perhaps it is only the wind. This seat has been wrong eleven times," he says, and he hangs the needle back on its nail. "But this heart breaks if one cuts it out, and so it must be given. This seat does not command. He asks." # mood: 0=calm, you=surprise
+He looks you in the face. "Give it to this body, and you will never be old, or afraid, or alone. The greatest being of all time will rise, and you will be what beats in its breast. Is that not more beautiful than dying?" # mood: 0=warm, you=fear
+There is a plea in the eyes of this terrible man, and he is really waiting for your answer. # mood: 0=moved, you=think
++ ["You are lonely."]
+    Nobody strikes you down. He only stands there among his clean tools. "That is a word that this seat does not use," says Ku Rong. "I know," you answer. # mood: 0=hurt, you=cold
+    He looks at the attendants who have obeyed him for hundreds of years, and none of them looks back. Slowly he turns the jade mask to the wall. "Go," he says, and for the first time his voice sounds old. "This seat will ask you again." # mood: 0=tired, you=resolve
     ~ trait("righteous", 6)
     ~ trait("honest", 3)
     ~ like("ku_rong", 3)
     ~ setflag("kurong_word")
-+ ["Thank you for telling me. Now I'll tell you: I'm going to stop you."]
-    "Yes," he says. "That is what I'd do." There's no anger in it. He inclines his head to you, by exactly the depth that one craftsman gives another. "I'll leave the strap a little loose," says Ku Rong. "It would be of interest to see it tried properly."
++ ["Thank you for your honesty. I will be honest too. I am going to stop you."]
+    The pressure of a Nascent Soul crashes down on you, and you taste blood. You stay on your feet. Then the weight is gone, and Ku Rong bows his head to you, as deep as one master bows to another. # mood: 0=resolve, you=pain
+    "Hundreds have knelt here and begged this seat for their lives," he says. "Not one has ever declared war on him. When your day comes, this seat will leave the strap a little loose. He wishes to see you try." # mood: 0=smile, you=resolve
     ~ trait("honest", 7)
     ~ like("ku_rong", 7)
     ~ setflag("kurong_dared")
-+ [Sing something. Anything. Loudly.]
-    It's a stupid song, about a goat. You sing it straight at him. A muscle jumps under his eye. Somewhere behind you in the long quiet gallery, something falls on the floor; it sounds like a book.
-    "Stop," says the Sect Master. You sing the second verse. "*Stop*," says Ku Rong, and his voice has a crack right down it, and through the crack, for just a moment, you can see a very small boy.
++ [Sing him a song, as loudly as you can]
+    It is a silly song about a goat, and every village child knows it. You sing it straight into his face. A muscle twitches under his eye. Behind you, in the silent gallery, something falls to the floor, and it sounds like a book. # mood: 0=surprise, you=sneer
+    "Stop," says the Sect Master. You sing the second verse. "Stop!" he cries, and his voice breaks. For one breath a boy of seven is standing before you, beside a bed in which nobody sings any more. Then he points to the door, and his hand is trembling. # mood: 0=terror, you=surprise
     ~ trait("hot", 8)
     ~ like("ku_rong", -10)
     ~ setflag("kurong_noise")
     ~ setflag("kurong_song")
-+ [Say nothing. Take the measuring cord off its nail, and put it in your sleeve.]
-    He watches you do it. You go to the door. He doesn't call the guards. "I have others," he remarks. But you hear him, as you go up the stairs, open one drawer, and then the next one, and then the next.
++ [Say nothing. Take the bone needle from its nail, and put it into your sleeve]
+    He watches you do it. Without this needle he cannot find the heart, not in you and not in anybody else. You walk to the door with a straight back, and with every step you wait for death. It does not come. # mood: 0=fear, you=resolve
+    "This seat has others," says Ku Rong calmly. But when you are on the stairs, you hear him open a drawer, and then the next one, and then the next, faster and faster. # mood: 0=calm, you=surprise
     ~ trait("cunning", 6)
     ~ trait("calm", 3)
     ~ like("ku_rong", 4)
-- ~ setflag("kurong_stand")
-~ log("Sect Master Ku Rong showed you the stand that was made for you.")
+- Outside the sky is growing light. Deep under your feet lies the body that was once yours, and it is waiting. Ku Rong will not command you. He will ask you again and again, until you are tired, and he has all the time in the world. # mood: 0=smile, you=tired
+~ setflag("kurong_stand")
+~ log("Sect Master Ku Rong showed you the empty stand. It is meant for the dead body of the Jiuchong Sovereign, and he believes that you carry its heart.")
 -> END

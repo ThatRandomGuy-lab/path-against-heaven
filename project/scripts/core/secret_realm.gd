@@ -13,11 +13,11 @@ const REOPEN := 360.0
 const ABODE_QI := 1.3
 const REALMS := {
 	"ancient_shrine": {"name": "Ancient Shrine Secret Realm", "zh": "古祠秘境", "event": "realm_shrine", "danger": 1,
-		"blurb": "A forgotten shrine whose inner hall is a small sealed world. It opens once a year."},
+		"blurb": "A forgotten shrine. Behind its inner hall lies a small sealed world, and it opens only once a year."},
 	"fallen_abode": {"name": "Fallen Immortal's Cave Abode", "zh": "陨仙洞府", "event": "realm_abode", "danger": 1,
-		"blurb": "The collapsed cave abode of a long-dead master, and the inheritance he left behind."},
+		"blurb": "The collapsed cave abode of a master who died long ago. Its formations and its puppets still guard the inheritance."},
 	"blood_altar": {"name": "Blood Altar Secret Realm", "zh": "血坛秘境", "event": "realm_altar", "danger": 2,
-		"blurb": "A demonic altar sunk in the marsh. Its guardians are of Foundation Establishment."},
+		"blurb": "An altar of blood that has sunk into the marsh. Its guardians are at Foundation Establishment, and they show no mercy."},
 }
 
 static func state(l: Life, id: String) -> Dictionary:

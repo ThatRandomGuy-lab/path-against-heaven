@@ -104,6 +104,12 @@ static func foe(type: String, fname: String, n: int) -> Dictionary:
 			break
 	return out
 
+## DESIGN/32, 33: the Jiuchong Sovereign, from the parts of the people kit. Nobody knows the face behind the mask.
+static func sovereign() -> Array:
+	var p := {"gender": "female", "body": {}, "skin": 0.0, "hair": {"id": "long_loose", "col": "f2f2f6"}, "face": "calm", "eyes": {"id": "", "col": "3fd39a"},
+		"robe": {"id": "elder", "col": "ffffff"}, "beard": "", "mark": "jade_mask", "jewel": "jade_crown"}
+	return PersonLook.portrait(p, 30.0, 1000.0, [0.13, 0.16, 1.95])
+
 static func material(p_robe: Array, hair := Color(0, 0, 0, 0)) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = SHADER

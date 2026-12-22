@@ -34,7 +34,7 @@ const LIST := {
 	"bai_ruxue": {"name": "Bai Ruxue", "zh": "白如雪", "title": "Senior sister", "sect": "Xuanji Sect", "g": "f", "age": 28, "p": [35, 70, 55, 75, 50],
 		"at": [2, 2], "cap": [3, 0], "years": 4.0, "spar": true, "love": ["pill"], "tone": {"listen": 1, "plain": 1, "flatter": -1},
 		"help": "insight", "about": "The training ground is cold for an hour after she leaves."},
-	"xiao_chengfeng": {"name": "Xiao Chengfeng", "zh": "萧乘风", "title": "Golden disciple", "sect": "Xuanji Sect", "g": "m", "age": 29, "p": [10, -30, 15, 80, -10],
+	"xiao_chengfeng": {"name": "Xiao Chengfeng", "zh": "萧乘风", "title": "Core disciple", "sect": "Xuanji Sect", "g": "m", "age": 29, "p": [10, -30, 15, 80, -10],
 		"at": [2, 1], "cap": [3, 0], "years": 4.0, "spar": true, "love": ["trophy"], "tone": {"challenge": 1, "plain": 1, "flatter": -1},
 		"help": "cp", "about": "The sect's pride, until the sect began looking at you."},
 	"qin_wuya": {"name": "Patriarch Qin Wuya", "zh": "秦无涯", "title": "Patriarch", "sect": "Xuanji Sect", "g": "m", "age": 1100, "p": [-60, 85, -85, 30, -40],

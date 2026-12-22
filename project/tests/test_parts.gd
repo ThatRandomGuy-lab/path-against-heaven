@@ -161,7 +161,7 @@ func _initialize() -> void:
 	for n in 1500:
 		var pg: String = ["male", "female"][n % 2]
 		var pp := PersonLook.make(rng, pg)
-		if PersonLook.portrait(pp, 17.99, 80.0).any(func(l): return "/face_" in l.tex and not "_youth" in l.tex):
+		if PersonLook.portrait(pp, 17.99, 80.0).any(func(l): return "/f/" in l.tex and not "_youth" in l.tex):
 			pt_bad.append("a youth got an adult portrait")
 		for pa in [18.0, 40.0, 79.0]:
 			var pl2 := PersonLook.portrait(pp, pa, 80.0, Looks.ROBES.none)
@@ -174,10 +174,10 @@ func _initialize() -> void:
 	check(pt_seen.size() >= pt_all * 0.95 and pt_seen.size() <= pt_all * 3, "nearly all %d combinations of painted face, hair and robe turn up (%d)" % [pt_all, pt_seen.size()])
 	var pn := PersonPortrait.new()
 	pn.show_person(PersonLook.make(rng, "female", "village"), 30.0, 80.0)
-	check(pn.get_child_count() >= 4 and pn.get_children().all(func(c): return c.texture != null and c.material != null), "a portrait stacks its layers")
+	check(pn.files().size() >= 8 and pn.stage.get_children().all(func(c): return c.texture != null and c.material != null), "a portrait stacks its layers")
 	pn.show_person(PersonLook.make(rng, "male", "village"), 16.0, 80.0)
-	var young := pn.get_children().map(func(c): return c.texture.resource_path if not c.texture is AtlasTexture else c.texture.atlas.resource_path)
-	check(young.any(func(t): return t.contains("_youth")) and not young.any(func(t): return t.contains("/face_") and not t.contains("_youth")), "before 18 a portrait shows a youth's face")
+	var young := pn.files()
+	check(young.any(func(t): return t.contains("_youth")) and not young.any(func(t): return t.contains("/f/") and not t.contains("_youth")), "before 18 a portrait shows a youth's face")
 	pn.free()
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(1 if fails > 0 else 0)

@@ -28,9 +28,9 @@ func _initialize() -> void:
 		var missing := []
 		for id in ids:
 			for st in ["_youth", "", "_mature", "_middle", "_old"]:
-				for l in ["", "_iris"]:
-					if not ResourceLoader.exists(PersonLook.ART % [g, "face_%s%s%s" % [id, st, l]]):
-						missing.append(id + st + l)
+				for l in PersonLook.FACE_PARTS:   # DESIGN/33: a face is a set of parts
+					if not ResourceLoader.exists(PersonLook.ART % [g, "f/%s%s_%s" % [id, st, l]]) or not (PersonLook.face_data(g, id + st).get("rects", {}) as Dictionary).has(l):
+						missing.append(id + st + "_" + l)
 		check(ids.size() == 4 and missing.is_empty(), "%s: 4 faces, each painted for a youth and four adult looks (%s)" % [g, str(missing)])
 		check(PersonLook.choices("face", g, 16.0).size() == 4, g + ": creation offers all four faces")
 		var bad := []

@@ -92,6 +92,9 @@ func _scene(path: String) -> Control:
 	sub.add_child(h)
 	for i in 5:
 		await process_frame
+	if "events" in h and h.events is EventPanel:
+		h.events.paged = false   # the whole text at once: the fullest screen
+	PersonPortrait.still = true
 	return h
 
 func _drop(h: Node) -> void:

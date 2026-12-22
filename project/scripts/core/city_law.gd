@@ -24,12 +24,12 @@ const JOBS := {
 ## The tavern and the harbour deal with everybody.
 const WARM := ["taverner", "storyteller", "guildmaster", "accountant", "innkeeper", "cook", "harbourmaster", "boatbuilder", "fishseller", "foreman", "pilot"]
 const COLD := {
-	"kind": "\"I... have to go. I am sorry.\" They do not look sorry. They look afraid.",
-	"gruff": "\"No.\" The door of the conversation closes before you have opened it.",
-	"nosy": "For once there are no questions. They have heard the answers already.",
-	"shy": "They see you, turn round, and find something to do at the other end of the street.",
-	"merry": "The laughing stops when you come near. It starts again when you have gone.",
-	"proud": "\"I know your name. That is why I do not say it.\"",
+	"kind": "\"I... I have to go. Please forgive me.\" There is naked fear in this friendly face.",
+	"gruff": "\"I have nothing to say to you.\" A hard look, and then you see only a broad back.",
+	"nosy": "For once there are no questions. \"I have heard what you did,\" somebody whispers, and moves away from you.",
+	"shy": "They see you, turn pale, and hurry away to the other end of the street.",
+	"merry": "The laughter stops at once when you come near. Everybody looks at the ground until you have gone past.",
+	"proud": "\"I know your name, and I know what people say about you. I do not wish to be seen with you.\"",
 }
 
 static func data(l: Life) -> Dictionary:
@@ -114,14 +114,14 @@ static func job_done(l: Life, id: String) -> String:
 		out.append("Spirit stones +%d." % int(j.pay))
 	if less > 0.0:
 		out.append("Infamy −%d." % roundi(less))
-	return "The clerk writes it down. " + " ".join(out)
+	return "The clerk writes your work into the book and thanks you. " + " ".join(out)
 
 ## What the city thinks of you, for the City Lord's Hall.
 static func standing(l: Life) -> String:
 	var n := fine(l)
 	var free := ceili(float(data(l).free) - l.c.day)
 	match level(l):
-		0: return "The clerk looks for your name in the black book and does not find it." if n < 1 else "Your name stands in the black book, in small writing (infamy %d). Nobody has asked about it." % n
-		1: return "Your name is known here (infamy %d). People stare, and the shops ask a tenth more." % n
-		2: return "Your name is on the list at the gate (infamy %d). %s" % [n, ("You have paid, and the gate lets you pass for %d more days." % free) if free > 0 else "The next time you come through it, they will want %d spirit stones." % n]
-	return "Your picture hangs in the guardroom (infamy %d). %s" % [n, ("For %d more days they look the other way." % free) if free > 0 else "The next time you come through the gate, they will try to arrest you."]
+		0: return "The clerk looks for your name in the black book and does not find it." if n < 1 else "Your name stands in the black book, but only in small writing (infamy %d). Nobody has asked about you yet." % n
+		1: return "People know your name here (infamy %d). They stare at you and whisper, and the shops ask a tenth more." % n
+		2: return "Your name is on the list at the gate (infamy %d). %s" % [n, ("You have paid, and the gate lets you pass for %d more days." % free) if free > 0 else "The next time that you come through it, the guards will demand %d spirit stones." % n]
+	return "Your picture hangs in the guardroom (infamy %d). %s" % [n, ("For %d more days the guards will look the other way." % free) if free > 0 else "The next time that you come through the gate, the guards will try to arrest you."]

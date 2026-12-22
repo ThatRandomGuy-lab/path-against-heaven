@@ -26,6 +26,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	brush = load("res://fonts/MaShanZheng-Regular.ttf")
+	_you = _round_face(Vector2(76, 78), 50.0)
+	_foe = _round_face(Vector2(1844, 70), 42.0)
 
 ## Battle log: kills, drops, statuses (world.message feeds it).
 func push_log(text: String, col: Color) -> void:
@@ -53,6 +55,8 @@ func _process(dt: float) -> void:
 	for l in log_lines:
 		l.t += dt
 	log_lines = log_lines.filter(func(l): return l.t < 14.0)
+	if world and world.player:
+		_live_faces(world.player, world.hud_target())
 	queue_redraw()
 
 func _font() -> Font:
@@ -107,19 +111,89 @@ func _bar(r: Rect2, frac: float, col: Color, right := false, shield_frac := 0.0,
 	if label != "":
 		_text(r.position + Vector2(0, r.size.y - 3), label, int(clampf(r.size.y - 4, 10, 15)), TEXT, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 
+# ---------------------------------------------------------------- living faces (DESIGN/33)
+var _you: PersonPortrait
+var _foe: PersonPortrait
+var _foe_of := ""
+
+## A portrait inside a circle, over what _draw paints.
+func _round_face(c: Vector2, rad: float) -> PersonPortrait:
+	var ring := Panel.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.72, 0.76, 0.7)
+	sb.set_corner_radius_all(int(rad))
+	sb.corner_detail = 20
+	ring.add_theme_stylebox_override("panel", sb)
+	ring.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	ring.position = c - Vector2(rad, rad)
+	ring.size = Vector2(rad, rad) * 2.0
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.visible = false
+	add_child(ring)
+	var p := PersonPortrait.new()
+	p.cover = true
+	p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ring.add_child(p)
+	return p
+
 ## M1b.3 E: a foe you know by face (Cast.foes: the named people and those of the event) shows it; the others have a seal.
-func _foe_face(fname: String) -> Texture2D:
+func _foe_layers(fname: String) -> Array:
 	if fname.contains("Puppet"):
-		return null
+		return []
 	var faces: Dictionary = world.life_opts.get("faces", {})
 	for nm in faces:
 		if fname.contains(nm):
-			return Looks.baked(faces[nm])
-	return null
+			return faces[nm]
+	return []
 
-func _hero_face() -> Texture2D:
-	var look: Dictionary = (world.life_opts.get("hero_stats", {}) as Dictionary).get("look", {})
-	return Looks.hero_face(look)
+func _hero_layers() -> Array:
+	return ((world.life_opts.get("hero_stats", {}) as Dictionary).get("look", {}) as Dictionary).get("layers", [])
+
+## What a fight does to a face.
+static func fight_mood(a: Actor, other: Actor, base: String) -> String:
+	if not a.alive():
+		return "pain"
+	if a.stun_t > 0.0 or a.freeze_t > 0.0:
+		return "shock"
+	if a.state == "hit":
+		return "pain" if a.hurt_heavy else "bitter"
+	if a.fear_t > 0.0:
+		return "fear"
+	if a.enraged:
+		return "rage"
+	if a.state == "ult" or a.state == "cast" and a.state_dur > 0.6:
+		return "power"
+	var hp := a.hp / maxf(a.max_hp, 1.0)
+	var his := other.hp / maxf(other.max_hp, 1.0) if other != null else 1.0
+	if hp < 0.25:
+		return "hurt"
+	if his < 0.25 and hp > 0.5:
+		return "proud"
+	return base
+
+func _live_faces(p: Actor, t: Actor) -> void:
+	var ring := _you.get_parent() as Control
+	if not ring.visible:
+		var ls := _hero_layers()
+		if ls.is_empty():
+			return
+		_you.show_layers(ls, true)
+		ring.visible = true
+	_you.feel(fight_mood(p, t, "resolve"))
+	var fring := _foe.get_parent() as Control
+	fring.position.x = 1844.0 - 42.0 + _ex
+	if t == null:
+		fring.visible = false
+		_foe_of = ""
+		return
+	if _foe_of != t.fname:
+		_foe_of = t.fname
+		var fl := _foe_layers(t.fname)
+		fring.visible = not fl.is_empty()
+		if fring.visible:
+			_foe.show_layers(fl, true)
+	if fring.visible:
+		_foe.feel(fight_mood(t, p, "cold" if t.hp > t.max_hp * 0.6 else "angry"))
 
 ## Round portrait: a texture clipped to a circle, or a seal with a glyph.
 func _portrait(c: Vector2, rad: float, t: Texture2D, glyph: String, ring := GOLD) -> void:
@@ -173,7 +247,7 @@ func _statuses(pos: Vector2, a: Actor, right := false) -> void:
 # ---------------------------------------------------------------- frames
 func _player_frame(p: Actor) -> void:
 	_panel(Rect2(14, 14, 520, 128), 14)
-	_portrait(Vector2(76, 78), 50, _hero_face(), "我")
+	_portrait(Vector2(76, 78), 50, null, "我")
 	var rn := _short_realm(p.realm_name)
 	var bw := _font().get_string_size(rn, HORIZONTAL_ALIGNMENT_LEFT, -1, scaled(14)).x + 16
 	# a long name gets a smaller font, so the realm badge stays inside the frame
@@ -195,7 +269,7 @@ func _player_frame(p: Actor) -> void:
 func _target_frame(t: Actor) -> void:
 	_panel(Rect2(1386, 14, 520, 112), 14)
 	var glyph := "王" if t.kind == "boss" else ("人" if t.kind == "human" else "兽")
-	_portrait(Vector2(1844, 70), 42, _foe_face(t.fname), glyph, Color(0.9, 0.3, 0.25) if t.kind == "boss" else GOLD)
+	_portrait(Vector2(1844, 70), 42, null, glyph, Color(0.9, 0.3, 0.25) if t.kind == "boss" else GOLD)
 	var nm: String = t.fname
 	_text(Vector2(1400, 48), nm, 28, TEXT, HORIZONTAL_ALIGNMENT_RIGHT, 380, brush)
 	var rl: String = ("Beast King · " if t.kind == "boss" else "") + _short_realm(t.realm_name.replace(" · Beast King", ""))

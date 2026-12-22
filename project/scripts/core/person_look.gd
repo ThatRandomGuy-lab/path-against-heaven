@@ -65,7 +65,7 @@ static func options(slot: String, gender: String, age := 100.0) -> Array:
 
 ## A painted face of a youth (DESIGN/25): the face and its iris layer are both there. They need no entry in parts.json.
 static func youth_face(gender: String, id: String) -> bool:
-	return not no_youth and ResourceLoader.exists(ART % [gender, "face_%s_youth" % id]) and ResourceLoader.exists(ART % [gender, "face_%s_youth_iris" % id])
+	return not no_youth and not face_data(gender, id + "_youth").is_empty()
 
 ## What a player may choose for the hero at this age: only painted parts, and before 18 only faces with a youth version
 ## (an empty list while none is painted).
@@ -244,7 +244,7 @@ static func faces(g: String, id: String, age: float, lifespan: float) -> Array:
 
 ## A look that is not painted yet is shown by the one before it.
 static func _look(g: String, id: String, i: int) -> String:
-	while i > 0 and not ResourceLoader.exists(ART % [g, "face_" + id + LOOKS[i][0]]):
+	while i > 0 and face_data(g, id + LOOKS[i][0]).is_empty():
 		i -= 1
 	return id + LOOKS[i][0]
 
@@ -288,8 +288,7 @@ static func portrait(p: Dictionary, age: float, lifespan: float, robe_col: Array
 	if ResourceLoader.exists(ART % [g, "hair_%s_back" % hair]):
 		out.append({"tex": ART % [g, "hair_%s_back" % hair], "mode": "hair", "col": hc})
 	for f in fs:
-		out.append({"tex": ART % [g, "face_" + f[0]], "mode": "mul", "col": SKIN_PALE.lerp(SKIN_DARK, float(p.skin)), "a": f[1]})
-		out.append({"tex": ART % [g, "face_%s_iris" % f[0]], "mode": "mul", "col": Color.html(p.eyes.col).lightened(0.15), "a": f[1]})
+		out += face_parts(g, f[0], SKIN_PALE.lerp(SKIN_DARK, float(p.skin)), Color.html(p.eyes.col).lightened(0.15), f[1])
 	var mark: String = p.get("mark", "")
 	var worn_mark := mark != "" and bool(find("mark", g, mark).get("painted", false))
 	var over := mark in ["veil", "mask"]   # hangs over the collar
@@ -305,6 +304,28 @@ static func portrait(p: Dictionary, age: float, lifespan: float, robe_col: Array
 	if worn_mark and over:
 		out.append({"tex": ART % [g, "mark_" + mark], "mode": "mul", "col": Color.html(p.get("mark_col", "ffffff"))})
 	out.append({"tex": ART % [g, "hair_" + hair], "mode": "hair", "col": hc})
+	var jewel: String = p.get("jewel", "")
+	if jewel != "" and bool(find("jewel", g, jewel).get("painted", false)):
+		out.append({"tex": ART % [g, "jewel_" + jewel], "mode": "mul", "col": Color.WHITE})
+	return out
+
+const FACE_PARTS := ["skin", "white", "iris", "lash", "brow", "mouth"]
+static var _face_data := {}
+
+## Where the parts of every face lie (data/faces.json, made by tools/portrait_parts/face_split.py).
+static func face_data(g: String, id: String) -> Dictionary:
+	if _face_data.is_empty():
+		_face_data = JSON.parse_string(FileAccess.get_file_as_string("res://data/faces.json"))
+	return (_face_data[g] as Dictionary).get(id, {})
+
+## DESIGN/33: a face is drawn from its parts, so that it can move. `rect` = place in the 624x912 portrait.
+static func face_parts(g: String, id: String, skin: Color, iris: Color, a: float) -> Array:
+	var d := face_data(g, id)
+	var out := []
+	for k in FACE_PARTS:
+		if (d.get("rects", {}) as Dictionary).has(k):
+			var col := iris if k == "iris" else Color.WHITE.lerp(skin, 0.35) if k == "white" else skin
+			out.append({"tex": ART % [g, "f/%s_%s" % [id, k]], "mode": "mul", "col": col, "a": a, "part": k, "face": [g, id], "rect": d.rects[k]})
 	return out
 
 ## Only the hair of a look (for a picture of a hairstyle while there is no face to put it on).
@@ -341,8 +362,13 @@ static func bake(layers: Array, px: int) -> Image:
 			return null
 		if im.is_compressed():
 			im.decompress()
-		im = im.get_region(Rect2i(10, HEAD.position.y, HEAD.size.y, HEAD.size.y))
 		im.convert(Image.FORMAT_RGBA8)
+		if l.has("rect"):   # a part of a face: put it where it belongs
+			var whole := Image.create(HEAD.size.y, HEAD.size.y, false, Image.FORMAT_RGBA8)
+			whole.blit_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(int(l.rect[0]) - 10, int(l.rect[1]) - HEAD.position.y))
+			im = whole
+		else:
+			im = im.get_region(Rect2i(10, HEAD.position.y, HEAD.size.y, HEAD.size.y))
 		im.resize(px, px, Image.INTERPOLATE_BILINEAR)
 		for y in px:
 			for x in px:

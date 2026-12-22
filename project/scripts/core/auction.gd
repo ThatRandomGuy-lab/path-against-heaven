@@ -37,22 +37,22 @@ const REGULARS := [
 ## How far each temper goes, of what a thing is worth.
 const REACH := {"careful": 0.8, "greedy": 1.0, "proud": 0.92, "sly": 0.7}
 const TEMPER := {
-	"careful": "Careful. Counts twice before every bid.",
-	"greedy": "Greedy. Wants everything on the stage.",
+	"careful": "Careful. Counts every spirit stone twice.",
+	"greedy": "Greedy. Wants to own every single thing.",
 	"proud": "Proud. Cannot bear to be outbid.",
-	"sly": "Sly. Smiles at your bids, not at the goods.",
+	"sly": "Sly. Likes to drive up the price for others.",
 }
 const BIDS := {
-	"careful": ["{n} lifts one finger, slowly.", "{n} looks at the purse, then nods."],
-	"greedy": ["{n} bids before the hammer hand has stopped moving.", "{n} leans so far forward that the chair creaks."],
-	"proud": ["{n} names the price without looking at anybody.", "{n} lifts a fan as if to chase a fly."],
-	"sly": ["{n} smiles at you and nods to the stage.", "{n} bids, and watches your face."],
+	"careful": ["{n} hesitates, and then slowly lifts one hand.", "{n} counts the spirit stones once more, and nods."],
+	"greedy": ["{n} jumps up and shouts the price.", "{n} leans forward with burning eyes."],
+	"proud": ["{n} names the price coldly and looks at nobody.", "{n} flicks a sleeve, as if the sum were nothing."],
+	"sly": ["{n} smiles at you and nods to the stage.", "{n} bids, and watches your face closely."],
 }
 const LEAVES := {
-	"careful": ["{n} puts the purse away.", "{n} shakes the head, relieved."],
-	"greedy": ["{n} groans and sits back.", "{n} hits the arm of the chair and says nothing more."],
-	"proud": ["{n} looks out of the window, as if it had never mattered.", "{n} studies a sleeve. The thing was not that good."],
-	"sly": ["{n} spreads both hands. Yours, friend.", "{n} stops smiling, and stops bidding."],
+	"careful": ["{n} sighs with relief and closes the purse.", "{n} shakes the head. \"That is too much for me.\""],
+	"greedy": ["{n} groans aloud and falls back into the chair.", "{n} strikes the arm of the chair in anger and falls silent."],
+	"proud": ["{n} gives a cold snort and looks away.", "{n} turns pale with anger, but bids no more."],
+	"sly": ["{n} spreads both hands and smiles. \"It is yours, friend.\"", "{n} is no longer smiling, and no longer bidding."],
 }
 
 # ---------------------------------------------------------------- the calendar
@@ -351,11 +351,11 @@ static func bid(l: Life, big := false) -> void:
 		for k in (b.in as Array).duplicate():
 			if temper(l, int(k)) == "careful" and r.randf() < 0.6:
 				b.in.erase(k)
-				_say(b, "%s blinks, and gives up." % _name(l, int(k)))
+				_say(b, "%s turns pale and gives up." % _name(l, int(k)))
 		if before != "" and temper(l, int(before)) == "proud":
 			b.crossed[before] = int(b.crossed.get(before, 0)) + 1
 			b.limit[int(before)] = minf(minf(float(b.limit[int(before)]) + worth(lot(l)) * 0.12, worth(lot(l)) * 1.4), float(d.crowd[int(before)].purse))
-			_say(b, "%s goes white around the lips." % _name(l, int(before)))
+			_say(b, "%s turns white with anger." % _name(l, int(before)))
 	if not _turn(l):
 		_hammer(l)
 
@@ -377,19 +377,19 @@ static func _hammer(l: Life) -> void:
 	var nm := lot_name(l, it)
 	it["sold"] = {"to": b.holder, "price": int(b.price)}
 	if String(b.holder) == "":
-		_say(b, "Nobody lifts a hand. The %s goes back into its box." % nm)
+		_say(b, "Nobody lifts a hand, and the %s is put back into its box." % nm)
 		if it.has("yours"):
 			_give(l, it)
 			_say(b, "You get it back.")
 		return
-	_say(b, "Once. Twice. The jade hammer falls.")
+	_say(b, "\"Once! Twice! Sold!\" The jade hammer falls.")
 	if String(b.holder) == "me":
 		l.c.spirit_stones -= int(b.price)
 		_give(l, it)
 		l.c.add_log("Won the %s at the Jade Hammer Auction House for %d spirit stones." % [nm, int(b.price)])
 		for k in b.crossed:
 			if _dice(l, "grudge|%d|%d|%s" % [int(d.n), int(d.at), k]).randf() < GRUDGE:
-				_say(b, "%s leaves the hall without a word, and looks back at you once, from the door." % _name(l, int(k)))
+				_say(b, "%s leaves the hall without a word. From the door one last look falls on you, and it is full of hatred." % _name(l, int(k)))
 				l.world["grudge"] = {"who": int(d.crowd[int(k)].i), "item": nm, "price": int(b.price), "until": l.c.day + GRUDGE_DAYS}
 		return
 	d.crowd[int(b.holder)].purse = int(d.crowd[int(b.holder)].purse) - int(b.price)

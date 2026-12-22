@@ -212,7 +212,7 @@
    "like": -10
   },
   "old_liu_4": {
-   "title": "Don't Carry Anything Heavy",
+   "title": "The Carts Go South",
    "trigger": "person",
    "region": "",
    "location": "",
@@ -231,7 +231,7 @@
    "like": -10
   },
   "old_liu_5": {
-   "title": "What the Gatekeeper Is",
+   "title": "The Ninth Gate",
    "trigger": "person",
    "region": "",
    "location": "",
@@ -307,7 +307,7 @@
    "like": -10
   },
   "su_wan_4": {
-   "title": "The Thirty-Second Name",
+   "title": "The Thirtieth Name",
    "trigger": "person",
    "region": "",
    "location": "",
@@ -649,7 +649,7 @@
    "like": -100
   },
   "bai_ruxue_2": {
-   "title": "The Sword She Won't Lend",
+   "title": "The Sword She Will Not Lend",
    "trigger": "person",
    "region": "",
    "location": "",
@@ -687,7 +687,7 @@
    "like": -20
   },
   "bai_ruxue_4": {
-   "title": "The Seventh Disciple",
+   "title": "The Frozen Meridians",
    "trigger": "person",
    "region": "",
    "location": "",
@@ -782,7 +782,7 @@
    "like": -100
   },
   "xiao_chengfeng_4": {
-   "title": "His Test Results",
+   "title": "The Line That Was Crossed Out",
    "trigger": "person",
    "region": "",
    "location": "",
@@ -1407,7 +1407,7 @@
    "kind": "wish"
   },
   "ferry_toll": {
-   "title": "The Ferryman's Toll",
+   "title": "The Ferryman of Willow Ferry",
    "trigger": "travel",
    "region": "",
    "location": "willow_ferry",
@@ -1449,7 +1449,7 @@
    "kind": "world"
   },
   "black_seed": {
-   "title": "The Black Seed Stirs",
+   "title": "The Nine-Stepped Mountain",
    "trigger": "rest",
    "region": "",
    "location": "",
@@ -2191,7 +2191,7 @@
    "kind": "fight"
   },
   "sect_summons": {
-   "title": "A Knock on the Cave Door",
+   "title": "A Paper Crane at the Cave Door",
    "trigger": "seclusion",
    "region": "",
    "location": "",

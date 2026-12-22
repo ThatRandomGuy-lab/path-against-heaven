@@ -20,10 +20,10 @@ const FORGE_COOLDOWN := 360.0
 const TARGETS := {
 	"red_silk": {"name": "The Red-Silk Thief", "zh": "红绸盗", "reward": 300, "event": "bounty_red_silk",
 		"places": ["willow_ferry", "qinghe_city", "cloudmist_town", "hunters_camp"],
-		"blurb": "Robs travellers on the river roads and leaves a strip of red silk on each victim. Fast, and never alone for long."},
+		"blurb": "She robs the merchants on the river roads and ties a strip of red silk around the wrist of everybody she has beaten. She is very fast, and nobody has ever caught her."},
 	"hu": {"name": "Bone-Digger Hu", "zh": "挖骨胡", "reward": 500, "event": "bounty_hu",
 		"places": ["puppet_village", "hunters_camp", "rockfall_ravine", "mistvenom_marsh"],
-		"blurb": "A bone digger who cuts rare talents out of the living and sells them. He carries his latest prize in a jade box."},
+		"blurb": "A bone digger who cuts rare talents out of living people and sells them. He carries his latest prey in a jade box, and many families pray for his death."},
 }
 
 static func data(l: Life) -> Dictionary:
@@ -81,7 +81,7 @@ static func result(l: Life, won: bool) -> String:
 	if not won:
 		var places: Array = (t.places as Array).filter(func(p): return p != l.c.location)
 		d["where"] = places[l.rng.randi_range(0, places.size() - 1)]
-		return "%s gets away. Word at the Bounty Hall will be that they went to %s." % [t.name, WorldMap.loc(String(d.where)).get("name", d.where)]
+		return "%s escapes. A few days later the Bounty Hall hears of a new hiding place: %s." % [t.name, WorldMap.loc(String(d.where)).get("name", d.where)]
 	d["taken"] = ""
 	d["where"] = ""
 	d.done[id] = true
@@ -104,11 +104,11 @@ static func recover_talent(l: Life) -> String:
 	l.world.flags.erase("bone_thief")
 	if not (l.c.get(k) as Dictionary).is_empty():
 		l.c.spirit_stones += 300
-		return "In Hu's jade box is your own %s, but something else has grown in its place. A Wanbao physician buys it for 300 spirit stones." % nm
+		return "In Hu's jade box lies your own %s, but something else has grown in its place. A physician in Wanbao buys it for 300 spirit stones." % nm
 	l.c.set(k, (st.talent as Dictionary).duplicate())
 	l.c._mods_key = ""
 	l.c.add_log("Took back your %s from Bone-Digger Hu." % nm, true)
-	return "In Hu's jade box is your own %s. A Wanbao physician sets it back in you for free: the hall owes you that much." % nm
+	return "In Hu's jade box lies your own %s, and your hands tremble when you see it. A physician in Wanbao gives it back to your body, and the Bounty Hall pays for it." % nm
 
 # ---------------------------------------------------------------- your own notice
 static func wanted(l: Life) -> bool:
@@ -127,7 +127,7 @@ static func withdraw(l: Life) -> String:
 	l.c.spirit_stones -= cost
 	l.c.infamy = maxf(0.0, l.c.infamy - WITHDRAW_POINTS)
 	l.c.add_log("Paid the Bounty Hall %d spirit stones to quietly withdraw your notice." % cost, true)
-	return "A clerk takes your spirit stones and your notice comes down from the board. Infamy −%d." % int(WITHDRAW_POINTS)
+	return "A clerk counts your spirit stones and takes your notice down from the board without a word. Infamy −%d." % int(WITHDRAW_POINTS)
 
 static func can_forge(l: Life) -> String:
 	if not wanted(l):
@@ -151,10 +151,10 @@ static func forge(l: Life) -> String:
 		l.c.infamy = maxf(0.0, l.c.infamy - 30.0)
 		l.c.spirit_stones += pay
 		l.c.add_log("Collected half the bounty on your own head with a forged claim and a stranger's corpse.", true)
-		return "The clerk lifts the sheet, sniffs, and stamps the claim. You walk out with half your own bounty (%d spirit stones). Infamy −30." % pay
+		return "The clerk lifts the sheet, turns pale at the sight, and stamps the claim. You leave the hall with half of the reward for your own head (%d spirit stones). Infamy −30." % pay
 	l.c.infamy *= 2.0
 	l.c.add_log("A forged claim on your own head was seen through. Your notice now hangs in red.", true)
-	return "The clerk looks at the corpse, then at you, and rings a bell. You get out of Wanbao, but by evening your notice hangs in red ink. Infamy doubled."
+	return "The clerk looks at the corpse, then at your face, and rings the bell. With a pounding heart you escape from Wanbao, but by evening your notice hangs there in red ink. Infamy doubled."
 
 static func journal(l: Life) -> Array:
 	var out := []

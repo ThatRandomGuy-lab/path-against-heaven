@@ -22,7 +22,7 @@ static func _tide(l: Life) -> void:
 			if d >= float(t.next):
 				t["stage"] = "rumour"
 				t["start"] = d + l.rng.randf_range(30.0, 60.0)
-				l.add_rumour("Hunters say the beasts of Baishou Forest are restless. A beast tide is coming to the Qinghe border.")
+				l.add_rumour("Hunters say that the beasts of Baishou Forest are restless. A beast tide will soon break over the Qinghe border.")
 		"rumour":
 			if d >= float(t.start):
 				t["stage"] = "active"
@@ -35,7 +35,7 @@ static func _tide(l: Life) -> void:
 				t["next"] = d + l.rng.randf_range(4.0, 6.0) * 360.0
 				t["count"] = int(t.get("count", 0)) + 1
 				var saved := bool(l.world.flags.get("ferry_defended_%d" % int(t.count), false))
-				l.add_rumour("The beast tide has ebbed. %s" % ("Willow Ferry still stands, and they speak your name there." if saved else "Willow Ferry counts its dead."))
+				l.add_rumour("The beast tide has ebbed. %s" % ("Willow Ferry still stands, and its people speak your name with gratitude." if saved else "The people of Willow Ferry are burying their dead."))
 				l.c.add_log("The beast tide ebbed%s." % (" (you defended Willow Ferry)" if saved else ""))
 	l.world.tide = t
 
@@ -52,7 +52,7 @@ static func _spring(l: Life) -> void:
 		return
 	if l.rng.randf() < 0.012:   # ≈ once every 7 years
 		l.world.flags["spring_until"] = l.c.day + 90.0
-		l.add_rumour("Hunters swear the hidden Spirit Spring in Baishou Forest runs with Qi again. It never lasts long.")
+		l.add_rumour("Hunters swear that the hidden Spirit Spring in Baishou Forest is flowing with Qi again. It never lasts for long.")
 
 # ---------------------------------------------------------------- M1b.2c 2.5: the Xuesha raids 血煞宗劫掠
 ## Your answers (2026-12-22): every 3–5 years (the first 1.5–3 years into a life), 3 months, rumoured 1–2 months
@@ -97,7 +97,7 @@ static func _raid(l: Life) -> void:
 					if not village_defended(l, v):
 						burned.append(v)
 						_burn(l, v)
-				l.add_rumour("The Xuesha raiders have gone back to the marsh. %s" % ("Every village held." if burned.is_empty() else "%s burned." % " and ".join(burned.map(func(x): return String(WorldMap.loc(x).name)))))
+				l.add_rumour("The Xuesha raiders have gone back to the marsh. %s" % ("All the villages are still standing." if burned.is_empty() else "%s burned." % " and ".join(burned.map(func(x): return String(WorldMap.loc(x).name)))))
 				l.c.add_log("The Xuesha raids ended%s." % ("" if burned.is_empty() else " (%s burned)" % ", ".join(burned.map(func(x): return String(WorldMap.loc(x).name)))))
 
 ## The villages a raid can strike: only places on this cultivator's map (M1b.3).
@@ -136,7 +136,7 @@ static func _burn(l: Life, v: String) -> void:
 	var cv: Dictionary = l.c.caves.get(v, {})
 	if not cv.is_empty():
 		cv["ruined_until"] = l.c.day + HUT_RUIN_DAYS
-		l.news.append("Raiders burned %s while you were away. Your hut there lies in ashes; it will take a month to rebuild." % WorldMap.loc(v).name)
+		l.news.append("Raiders burned %s while you were away. Your hut there lies in ashes, and it will take a month to build it up again." % WorldMap.loc(v).name)
 
 ## A burned village's inn stays closed for a year.
 static func burned(l: Life, v: String) -> bool:

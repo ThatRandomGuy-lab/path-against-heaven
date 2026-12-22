@@ -20,9 +20,10 @@ var title_l: Label
 var prose: RichTextLabel
 var more: Button
 var choices_box: VBoxContainer
-var paged := true       # long text is read page by page, and the choices come after its end
-var _unread := false
-var _wait := 0           # frames until the new text has its size
+var paged := DisplayServer.get_name() != "headless"   # text comes paragraph by paragraph (click, Space or "Read on"); tests get it whole
+var _queue := []         # paragraphs that are still to come: {text, mood, cg, cast, fight}
+var _moods := {}         # who -> the face they make: "you", "0", "1"
+var _typing: Tween
 var auto := false        # tests and bots: fights resolve at once (won by chance), no scene change
 var auto_win := 0.7
 var auto_hp := 0.5     # health left after an automatic victory (above 0.6 is a strong showing)
@@ -85,7 +86,7 @@ func _ready() -> void:
 	prose.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
 	vb.add_child(prose)
 	prose.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and _unread:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and waiting():
 			read_on())
 	more = Ui.button("Read on  ▼", read_on)   # M1b.3 E: long scenes
 	more.toggle_mode = false
@@ -100,55 +101,93 @@ func _ready() -> void:
 	vb.add_child(choices_box)
 
 func _process(_dt: float) -> void:
-	if not visible:
-		return
-	if _wait > 0:
-		_wait -= 1
-		if _wait == 0 and _left() < 1.0 and _blank() >= choices_box.get_combined_minimum_size().y + 12.0:
-			_all_read()   # the text fits together with the choices
-		return
-	var below := _left() > 12.0
-	more.modulate.a = 1.0 if _unread or below else 0.0
-	more.disabled = not (_unread or below)
+	if visible:
+		var on := waiting() or _left() > 12.0
+		more.modulate.a = 1.0 if on else 0.0
+		more.disabled = not on
 
-## How much text is still below the window, and how much of the window is empty below the text.
+## How much text is still below the window.
 func _left() -> float:
 	var sb := prose.get_v_scroll_bar()
 	return maxf(0.0, sb.max_value - sb.page - sb.value)
 
-func _blank() -> float:
-	return maxf(0.0, prose.size.y - (float(prose.get_content_height()) - prose.get_v_scroll_bar().value))
-
-## New text: the choices wait until it has been read to its end.
-func _new_text() -> void:
-	_unread = paged and not auto
-	choices_box.visible = not _unread
-	_wait = 3 if _unread else 0
-
-func _all_read() -> void:
-	var end := _left() <= 12.0
-	_unread = false
-	choices_box.visible = true
-	if end:   # the choices take room: keep the last lines in view
-		for i in 2:
-			await get_tree().process_frame
-		prose.get_v_scroll_bar().value = prose.get_v_scroll_bar().max_value
+## Is there text the player has not been shown yet?
+func waiting() -> bool:
+	return not _queue.is_empty()
 
 func read_on() -> void:
-	if _unread and _left() <= 12.0:
-		_all_read()
+	if _typing and _typing.is_running():   # first show the whole paragraph
+		_typing.kill()
+		prose.visible_characters = -1
 		return
-	var sb := prose.get_v_scroll_bar()
-	var to := minf(sb.value + prose.size.y - Ui.fs(26) * 2.6, sb.max_value - sb.page)
-	if _unread:
-		create_tween().tween_property(sb, "value", to, 0.18)
+	if waiting():
+		_next()
 	else:
-		sb.value = to
+		var sb := prose.get_v_scroll_bar()
+		sb.value = minf(sb.value + prose.size.y - Ui.fs(26) * 2.6, sb.max_value - sb.page)
 
 func _unhandled_key_input(e: InputEvent) -> void:
-	if visible and _unread and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_PAGEDOWN]:
+	if visible and waiting() and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_PAGEDOWN]:
 		read_on()
 		get_viewport().set_input_as_handled()
+
+## Show the next paragraph; after the last one the choices come.
+func _next() -> void:
+	var s: Dictionary = _queue.pop_front()
+	_show_step(s)
+	if s.get("fight", "") != "":
+		if _queue.is_empty() and not s.has("seen"):   # the words before a fight are read first
+			more.text = "To battle  ▶"
+			_queue.append({"fight": s.fight, "seen": true})
+		else:
+			_queue.clear()
+			_start_fight(s.fight)
+		return
+	more.text = "Read on  ▼"
+	if _queue.is_empty():
+		_show_choices()
+	_follow()
+
+## Keep the newest lines in the window.
+func _follow() -> void:
+	for i in 2:
+		await get_tree().process_frame
+	if is_inside_tree():
+		var sb := prose.get_v_scroll_bar()
+		create_tween().tween_property(sb, "value", sb.max_value - sb.page, 0.2)
+
+func _show_step(s: Dictionary) -> void:
+	if s.has("cg"):
+		_set_cg(s.cg)
+		_show_you()
+	if s.has("cast"):   # one of the twelve steps in
+		_set_cast([People.layers(life, s.cast)])
+	if s.has("mood"):
+		_feel(s.mood)
+	if String(s.get("text", "")) == "":
+		return
+	var from := prose.get_total_character_count()
+	prose.append_text(_emph(s.text) + "\n\n")
+	if paged and not auto:
+		var n := prose.get_total_character_count()
+		prose.visible_characters = from
+		_typing = create_tween()
+		_typing.tween_property(prose, "visible_characters", n, clampf((n - from) / 420.0, 0.05, 0.8))
+		_typing.tween_callback(func(): prose.visible_characters = -1)
+
+## "you=fear, 0=cold": the faces from this paragraph on.
+func _feel(tag: String, quick := false) -> void:
+	for pair in tag.split(","):
+		var kv := pair.split("=")
+		if kv.size() == 2:
+			_moods[kv[0].strip_edges()] = kv[1].strip_edges()
+	_show_moods(quick)
+
+func _show_moods(quick := false) -> void:
+	var n := place.folk.get_child_count()
+	for i in n:
+		(place.folk.get_child(i) as PersonPortrait).feel(String(_moods.get("you" if i == n - 1 else str(i), "calm")), quick)
+	you.feel(String(_moods.get("you", "calm")), quick)
 
 # ---------------------------------------------------------------- playing
 func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.tscn") -> void:
@@ -164,7 +203,6 @@ func play(l: Life, id: String, done: Callable, ret := "res://scenes/residence.ts
 	story.choose_path_string(id)
 	_open()
 	_continue()
-	_new_text()
 
 ## Back from a fight an event started: apply the fight, then carry on from the saved story state.
 func resume(l: Life, result: Dictionary, done: Callable) -> void:
@@ -185,7 +223,6 @@ func resume(l: Life, result: Dictionary, done: Callable) -> void:
 		_end_button()
 		return
 	_continue()
-	_new_text()
 
 ## The parsed story is kept on the panel (parsing the JSON takes about half a second): the first event parses and
 ## binds it, later ones reset its state (variables, visit counts, flow) and set the variables again.
@@ -245,6 +282,11 @@ func _set_story_vars() -> void:
 func _open() -> void:
 	var meta: Dictionary = Director.index().get(event_id, {})
 	title_l.text = String(meta.get("title", "An Encounter"))
+	_queue.clear()
+	_moods.clear()
+	var who := String(meta.get("cg", "")).trim_prefix("p_")
+	if People.LIST.has(who):   # the face they show you before a word is said
+		_moods["0"] = Mood.of_opinion(People.opinion(life, who))
 	_set_cg(String(meta.get("cg", "")))
 	_show_you()
 	prose.clear()
@@ -263,25 +305,33 @@ func _set_cg(cg: String) -> void:
 func _set_cast(people: Array) -> void:
 	place.show_people(people, Looks.layers(life.c.person(), life.c.age_years(), life.c.lifespan(), life.c.sect, life.c.rank))
 	you_frame.visible = place.folk.get_child_count() == 0
+	_show_moods(true)
 
 func _continue() -> void:
 	while story.can_continue:
 		var line: String = story.continue_story()
-		var fight := ""
-		for t in story.current_tags:
-			var kv := String(t).split(":", true, 1)
-			var k := kv[0].strip_edges()
-			var v := kv[1].strip_edges() if kv.size() > 1 else ""
-			match k:
-				"cg":
-					_set_cg(v)
-					_show_you()
-				"cast": _set_cast([People.layers(life, v)])   # one of the twelve steps in
-				"fight": fight = v
-		if line.strip_edges() != "":
-			prose.append_text(_emph(line.strip_edges()) + "\n\n")
-		if fight != "":
-			_start_fight(fight)
+		var s := {"text": line.strip_edges()}
+		for tag in story.current_tags:
+			var kv := String(tag).split(":", true, 1)
+			if kv.size() > 1 and kv[0].strip_edges() in ["cg", "cast", "fight", "mood"]:
+				s[kv[0].strip_edges()] = kv[1].strip_edges()
+		if s.size() == 1 and s.text == "":
+			continue
+		_queue.append(s)
+		if s.has("fight"):
+			break
+	if paged and not auto:
+		if _queue.is_empty():
+			_show_choices()
+		else:
+			_next()
+		return
+	var steps := _queue.duplicate()
+	_queue.clear()
+	for s in steps:
+		_show_step(s)
+		if s.has("fight"):
+			_start_fight(s.fight)
 			return
 	_show_choices()
 
@@ -339,8 +389,8 @@ func _choose(idx: int, t: String) -> void:
 		ch.queue_free()
 	story.choose_choice_index(idx)
 	_continue()
-	_new_text()
-	prose.scroll_to_paragraph.call_deferred(at)
+	if not paged or auto:
+		prose.scroll_to_paragraph.call_deferred(at)
 
 func _end_button() -> void:
 	for ch in choices_box.get_children():

@@ -317,14 +317,14 @@ static func task_done(l: Life, event: String, grade: int) -> String:
 	m.erase("busy")
 	if grade <= 0:
 		_fail(l, m, "the task was given up")
-		return "There is nothing to bring back.%s" % (" The hall will strike it from your record (−%d contribution)." % MISS_PENALTY if l.c.sect != "" else "")
+		return "You have nothing that you could bring back.%s" % (" The hall will strike it from your record (−%d contribution)." % MISS_PENALTY if l.c.sect != "" else "")
 	_finish(l, m, grade)
 	var hall := "the hall" if l.c.sect != "" else "the %s hall" % _own(l, m)
 	var line := "Bring it back to %s." % hall
 	if String(m.trip) == "letter":
 		line = "Take word back to %s." % hall
 	if grade >= 2:
-		line += " It will be worth more than they asked."
+		line += " It is worth more than they asked for, and they will reward you for it."
 	return line
 
 static func _finish(l: Life, m: Dictionary, grade: int) -> void:

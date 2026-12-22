@@ -10,7 +10,7 @@ const ART := "res://art/story/%s.jpg"
 ## One page: art, text (paragraphs), and either "next" (button text) or "choices" [[label, key, answer], ...] or
 ## "fight" [encounter, button text]. `won` / `lost` replace the first paragraph after a fight.
 const PAGES := [
-	{"id": "peak", "art": "op_peak", "card": "sovereign", "text": [
+	{"id": "peak", "art": "op_peak", "card": true, "text": [
 		"Three thousand years ago, on the longest night of the year.",
 		"Nine mountains rise above the sea of clouds, and ten thousand lamps burn on them. This is the Jiuchong Heaven Sect, the greatest sect under Heaven.",
 		"You are its master. For nine hundred years nobody has defeated you, and nobody alive has seen the face behind your jade mask. The world calls you the Jiuchong Sovereign.",
@@ -69,6 +69,7 @@ var art: TextureRect
 var text: VBoxContainer
 var row: VBoxContainer
 var card: PanelContainer
+var face: PersonPortrait
 var box: VBoxContainer
 var answers := {}
 var _lines: Array = []
@@ -117,22 +118,17 @@ func _build() -> void:
 	row = VBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
-	card = PanelContainer.new()   # a portrait beside the text
-	var fr := StyleBoxFlat.new()
-	fr.bg_color = Color(0.05, 0.05, 0.08)
+	face = PersonPortrait.new()   # you, beside the text
+	face.cover = true
+	card = PersonPortrait.framed(face, Vector2(500, 731), 4)
+	var fr: StyleBoxFlat = card.get_theme_stylebox("panel")
+	fr.bg_color = Color(0.07, 0.12, 0.16)
 	fr.border_color = Color(0.78, 0.62, 0.3)
-	fr.set_border_width_all(4)
-	fr.set_content_margin_all(4)
 	fr.shadow_color = Color(0, 0, 0, 0.6)
 	fr.shadow_size = 18
-	card.add_theme_stylebox_override("panel", fr)
 	card.position = Vector2(1290, 120)
-	var pic := TextureRect.new()
-	pic.custom_minimum_size = Vector2(500, 731)
-	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	card.add_child(pic)
 	add_child(card)
+	face.show_layers(Looks.sovereign())
 	var skip := Ui.button("Skip the opening", _create)
 	skip.toggle_mode = false
 	skip.position = Vector2(1610, 24)
@@ -149,7 +145,7 @@ func show_page() -> void:
 		art.texture = load(path)
 	card.visible = p.has("card")
 	if card.visible:
-		(card.get_child(0) as TextureRect).texture = load(ART % p.card)
+		face.feel(p.get("mood", "calm"))
 	_say(p.text, true)
 	_buttons()
 
@@ -196,7 +192,7 @@ func _fight(enc: String) -> void:
 static func fight_opts(enc: String) -> Dictionary:
 	var poisoned := enc == "prologue_disciples"
 	var look := {"rig": "m_c1", "robe": [0.12, 0.35, 1.9], "hair": Color(0.86, 0.88, 0.92),
-		"portrait": ART % "sovereign", "portrait_robe": []}
+		"layers": Looks.sovereign()}
 	var stats := {"name": "Jiuchong Sovereign", "gender": "", "look": look, "power": 7.0 if poisoned else 22.0,
 		"hp": 5200.0 if poisoned else 9000.0, "tier": 4.9, "realm_name": "One step below Heaven", "dr": 0.1 if poisoned else 0.4,
 		"qi_regen": 1.0 if poisoned else 6.0, "crit": 0.2, "crit_dmg": 1.0, "move": 0.1, "qi_max": 3.0, "stamina": 1.0,

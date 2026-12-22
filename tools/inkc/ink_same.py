@@ -30,7 +30,7 @@ def bones(lines):
         if not s or s.startswith("//"):
             continue
         for t in re.findall(r"#\s*([a-z_]+(?::[^#]*)?)", s):
-            if not t.startswith("title"):
+            if not t.startswith(("title", "mood")):
                 b.append("#" + re.sub(r"\s+", " ", t).strip())
         s = re.sub(r"\s#\s*[a-z_]+.*$", "", s)
         if s.startswith("#"):
@@ -84,7 +84,7 @@ def main():
             i = next((i for i in range(min(len(x), len(y))) if x[i] != y[i]), min(len(x), len(y)))
             print("KNOT %s differs at step %d:\n   old %s\n   new %s" % (k, i, x[i:i + 3], y[i:i + 3]))
     for w in BANNED:
-        for m in re.finditer(re.escape(w), new):
+        for m in re.finditer(re.escape(w), re.sub(r"(?m)^#.*$", "", new)):
             print("WORD '%s' in line %d" % (w, new.count("\n", 0, m.start()) + 1)); bad += 1
     print("old:", style(old)); print("new:", style(new))
     print("SAME BONES" if not bad else "%d PROBLEMS" % bad)

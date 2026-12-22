@@ -342,7 +342,7 @@ func emperor_surrender(enc: String) -> Array:
 	var stones := rng.randi_range(20, 60) * (1 + c.realm)
 	c.spirit_stones += stones
 	c.add_log("Under the pressure of your Emperor Physique, the ambushers knelt and gave up their pouch (%d spirit stones)." % stones)
-	return ["Your bloodline's pressure falls on them like a mountain. They kneel before a single blow is struck and empty their pouches: +%d spirit stones." % stones]
+	return ["The pressure of your bloodline falls on them like a mountain. Before a single blow is struck, they kneel in the dust and empty their pouches: +%d spirit stones." % stones]
 
 ## M1b.2c 2.7: Tyrant Body ("tyrant", Body 22) or Fiend Eye ("fiend", Divine Sense 22) intimidation.
 ## Below the attribute it is a coin flip; a failure makes the next event fight 25% harder.
@@ -390,7 +390,7 @@ func dragon_accept(ground: String) -> String:
 		c.materials[String(mat[0])] = int(c.materials.get(String(mat[0]), 0)) + n
 	var kn := String(CombatWorld.ENEMIES[kid].name)
 	c.add_log("The %s yielded before your True Dragon Bone and gave up its core." % kn, true)
-	return "The %s lowers its great head until its jaw touches the earth, and coughs up its core at your feet. +%d spirit stones%s. It slinks back into its lair; it will remember you." % [kn, stones, (", %s ×%d" % [mat[0], n]) if n > 0 else ""]
+	return "The %s lowers its great head until its jaw touches the earth, and coughs up its core at your feet. +%d spirit stones%s. Then it goes back into its lair, and it will not forget you." % [kn, stones, (", %s ×%d" % [mat[0], n]) if n > 0 else ""]
 
 ## Spirit-Seeing Eye: collect the month's hidden spot if you stand on it.
 func collect_hidden_spot() -> String:
@@ -410,7 +410,7 @@ func collect_hidden_spot() -> String:
 			msg = "Your Spirit-Seeing Eye finds a ring of spirit grass: two Qi Gathering Pills' worth."
 		2:
 			c.items["enlightenment_tea"] = int(c.items.get("enlightenment_tea", 0)) + 1
-			msg = "Your Spirit-Seeing Eye finds an old tea bush on a ledge no one looks at: Enlightenment Tea."
+			msg = "Your Spirit-Seeing Eye finds an old tea bush on a ledge that nobody has ever climbed: Enlightenment Tea."
 	c.add_log(msg)
 	return msg
 
@@ -480,7 +480,7 @@ func _talent_month() -> void:
 	if String(c.bone.get("id", "")) == "kirin" and rng.randf() < 1.0 / 12.0:
 		var st := rng.randi_range(80, 200)
 		c.spirit_stones += st
-		news.append("Qilin's luck: a grateful merchant, a lost purse, a hermit's gift; somehow %d spirit stones find their way to you." % st)
+		news.append("The luck of the Qilin is with you. A grateful merchant, a lost purse and the gift of a hermit bring you %d spirit stones." % st)
 		c.add_log("A fortunate encounter (Qilin Bone): +%d spirit stones." % st)
 	if String(c.eye.get("id", "")) == "spirit_eye" and not world.has("hidden_spot"):
 		var near := WorldMap.neighbors(c.location).map(func(e): return String(e[0])).filter(func(id): return WorldMap.LOCATIONS.has(id))
@@ -574,31 +574,31 @@ func tavern_rumours(most := 0) -> Array:
 	var pool := []
 	var tide := String(world.tide.get("stage", ""))
 	if tide == "rumour":
-		pool.append("Hunters swear the Baishou beasts are massing. The Qinghe border will bleed soon.")
+		pool.append("The hunters swear that the beasts of Baishou are gathering. Soon there will be blood on the Qinghe border.")
 	elif tide == "active":
-		pool.append("The Beast Tide is on the Qinghe border. Hunters there are getting rich on cores, and Willow Ferry begs for swords.")
+		pool.append("The beast tide has reached the Qinghe border. The hunters there are growing rich with cores, and Willow Ferry is begging every cultivator for help.")
 	else:
-		pool.append("Old hunters say a beast tide comes out of Baishou every few years. It has been quiet. Too quiet, some say.")
+		pool.append("The old hunters say that a beast tide comes out of Baishou every few years. It has been quiet for a while now, and that frightens them.")
 	if spring_flowing():
-		pool.append("The hidden Spirit Spring in Baishou runs with Qi right now. Cultivate there while it lasts.")
+		pool.append("The hidden Spirit Spring in Baishou is flowing with Qi right now. Whoever wants to cultivate there must hurry.")
 	else:
-		pool.append("Ma Ju at the Hunters' Camp knows how to wake the Spirit Spring, for a price.")
+		pool.append("The huntress Ma Ju at the Hunters' Camp knows how to wake the Spirit Spring. But she does not tell it for nothing.")
 	for g in ["baishou", "hills", "ravine", "marsh", "cliffs"]:
 		var gd: Dictionary = CombatWorld.GROUNDS[g]
 		var kn: String = CombatWorld.ENEMIES[gd.king].name
 		if king_alive(g):
-			pool.append("The %s still rules %s. Nobody who went after it this season came back whole." % [kn, gd.name])
+			pool.append("The %s still rules %s. Of all those who hunted it this season, nobody has come home without wounds." % [kn, gd.name])
 		else:
-			pool.append("Someone slew the %s! A new king will claim %s within the year." % [kn, gd.name])
+			pool.append("Somebody has slain the %s! But within a year a new king will rule %s." % [kn, gd.name])
 	pool.append_array([
-		"Wanbao's Grand Market pays a quarter more for beast materials than anywhere else.",
-		"Cloudmist and Wanbao sell Wind-Riding Swords: a cultivator who can fly halves every journey.",
-		"A Foundation-Mending Pill sits in a Wanbao display case. They say it costs as much as a small sect.",
-		"A caravan guard swears the old shrine north-west of Qinghe City glows at night.",
-		"Somewhere in the Yunmu Mountains an old cave abode has collapsed, and things are crawling out of it.",
-		"The Xuesha Sect is buying medicine by the cartload. Nobody buys that much medicine for nothing.",
-		"A Foundation built with an overfull dantian is sturdier. Patient cultivators wait before the tribulation.",
-		"Heart-Calming Incense makes the heart demon weaker. Treasure Pavilions sell it, and so does Wanbao.",
+		"The Grand Market of Wanbao pays a quarter more for beast materials than any other market.",
+		"In Cloudmist and Wanbao one can buy a Wind-Riding Sword. A cultivator who can fly needs only half the time for every journey.",
+		"In Wanbao a Foundation-Mending Pill lies behind glass, with four guards beside it. They say that it costs as much as a small sect.",
+		"A caravan guard swears that the old shrine north-west of Qinghe City glows at night. He did not dare to go closer.",
+		"Somewhere in the Yunmu Mountains an old cave abode has collapsed. Two treasure hunters went in, and neither of them came out again.",
+		"The Xuesha Sect is buying whole carts of medicine. The old people are afraid, for that has never been a good sign.",
+		"An old cultivator says that a Foundation becomes stronger if your dantian is filled to overflowing. So be patient before the tribulation.",
+		"Many cultivators are killed by their own heart demon. Heart-Calming Incense makes it weaker, and one can buy it in the Treasure Pavilions and in Wanbao.",
 	])
 	var recent := {}
 	for r in world.rumours:
@@ -738,7 +738,7 @@ func _seclusion_event(months: float) -> Dictionary:
 				"visitor":
 					c.add_log("A sect messenger called you out of seclusion." if c.sect != "" else "A visitor called you out of seclusion.")
 					if c.sect == "":
-						return {"id": "visitor", "text": "A stranger knocks and will not go away. Your seclusion ends.", "stop": true}
+						return {"id": "visitor", "text": "A stranger knocks at your door and does not stop. Your seclusion ends.", "stop": true}
 					return {"id": "visitor", "text": "A sect messenger knocks: you are summoned. Your seclusion ends.", "stop": true}
 	return {"id": "", "text": "", "stop": false}
 

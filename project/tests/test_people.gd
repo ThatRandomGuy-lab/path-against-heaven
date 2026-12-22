@@ -155,7 +155,7 @@ func _scenes() -> void:
 				l.c.realm = 1
 				l.c.layer = 10
 				panel.play(l, sid, Callable())
-				check(panel.img.texture != null and panel.place.folk.get_child_count() == 2 and str(panel.place.folk.get_child(0).get_children().map(func(r): return r.get_meta("tex"))).contains("hair_" + People.LOOK[id].hair[0]), sid + " shows the person")
+				check(panel.img.texture != null and panel.place.folk.get_child_count() == 2 and str(panel.place.folk.get_child(0).files()).contains("hair_" + People.LOOK[id].hair[0]), sid + " shows the person")
 				var btns := panel.choices_box.get_children().filter(func(x): return not x.is_queued_for_deletion())
 				total = btns.size()
 				if pick == 0:

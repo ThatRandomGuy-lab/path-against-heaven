@@ -1,0 +1,3271 @@
+{
+ "obj_statue_qingxu": {
+  "src": "art/raw/batch14c_story2/S2-saint_qingxu_1.jpg",
+  "how": "sam",
+  "box": [
+   100,
+   330,
+   730,
+   1170
+  ],
+  "points": [
+   [
+    415,
+    400,
+    1
+   ],
+   [
+    415,
+    650,
+    1
+   ],
+   [
+    400,
+    950,
+    1
+   ],
+   [
+    400,
+    1050,
+    1
+   ],
+   [
+    250,
+    1110,
+    1
+   ],
+   [
+    120,
+    960,
+    0
+   ],
+   [
+    60,
+    600,
+    0
+   ]
+  ],
+  "keep": 0.04
+ },
+ "obj_statue_xuanji": {
+  "src": "art/raw/batch14c_story2/S2-saint_xuanji_1.jpg",
+  "how": "sam",
+  "box": [
+   150,
+   255,
+   720,
+   1140
+  ],
+  "points": [
+   [
+    420,
+    400,
+    1
+   ],
+   [
+    420,
+    700,
+    1
+   ],
+   [
+    300,
+    1050,
+    1
+   ],
+   [
+    560,
+    1050,
+    1
+   ],
+   [
+    420,
+    1080,
+    1
+   ],
+   [
+    200,
+    300,
+    0
+   ],
+   [
+    230,
+    420,
+    0
+   ]
+  ]
+ },
+ "obj_statue_xuesha": {
+  "src": "art/raw/batch14c_story2/S2-saint_xuesha_0.jpg",
+  "how": "poly",
+  "soft": 1.2,
+  "poly": [
+   [
+    415,
+    25
+   ],
+   [
+    428,
+    95
+   ],
+   [
+    470,
+    100
+   ],
+   [
+    480,
+    60
+   ],
+   [
+    492,
+    108
+   ],
+   [
+    555,
+    150
+   ],
+   [
+    600,
+    215
+   ],
+   [
+    605,
+    260
+   ],
+   [
+    690,
+    215
+   ],
+   [
+    625,
+    275
+   ],
+   [
+    640,
+    340
+   ],
+   [
+    630,
+    395
+   ],
+   [
+    720,
+    428
+   ],
+   [
+    745,
+    440
+   ],
+   [
+    700,
+    448
+   ],
+   [
+    640,
+    445
+   ],
+   [
+    600,
+    440
+   ],
+   [
+    665,
+    600
+   ],
+   [
+    700,
+    800
+   ],
+   [
+    680,
+    830
+   ],
+   [
+    640,
+    700
+   ],
+   [
+    600,
+    620
+   ],
+   [
+    545,
+    560
+   ],
+   [
+    560,
+    700
+   ],
+   [
+    590,
+    980
+   ],
+   [
+    610,
+    985
+   ],
+   [
+    600,
+    1080
+   ],
+   [
+    640,
+    1090
+   ],
+   [
+    650,
+    1110
+   ],
+   [
+    180,
+    1110
+   ],
+   [
+    190,
+    1090
+   ],
+   [
+    232,
+    1080
+   ],
+   [
+    222,
+    985
+   ],
+   [
+    250,
+    975
+   ],
+   [
+    280,
+    700
+   ],
+   [
+    290,
+    560
+   ],
+   [
+    230,
+    640
+   ],
+   [
+    190,
+    740
+   ],
+   [
+    160,
+    830
+   ],
+   [
+    150,
+    700
+   ],
+   [
+    185,
+    560
+   ],
+   [
+    235,
+    440
+   ],
+   [
+    190,
+    450
+   ],
+   [
+    130,
+    448
+   ],
+   [
+    62,
+    435
+   ],
+   [
+    110,
+    420
+   ],
+   [
+    200,
+    395
+   ],
+   [
+    195,
+    340
+   ],
+   [
+    205,
+    275
+   ],
+   [
+    145,
+    222
+   ],
+   [
+    225,
+    255
+   ],
+   [
+    232,
+    215
+   ],
+   [
+    280,
+    150
+   ],
+   [
+    340,
+    108
+   ],
+   [
+    350,
+    60
+   ],
+   [
+    362,
+    100
+   ],
+   [
+    402,
+    95
+   ]
+  ]
+ },
+ "obj_pillar_man": {
+  "src": "art/raw/batch14c_story2/S2-tianhen_top_0.jpg",
+  "how": "sam",
+  "box": [
+   80,
+   400,
+   750,
+   1060
+  ],
+  "points": [
+   [
+    425,
+    520,
+    1
+   ],
+   [
+    430,
+    800,
+    1
+   ],
+   [
+    200,
+    1000,
+    1
+   ],
+   [
+    650,
+    1000,
+    1
+   ],
+   [
+    415,
+    420,
+    0
+   ]
+  ],
+  "keep": 0.04
+ },
+ "obj_starwheel": {
+  "src": "art/raw/batch14c_story2/S2-star_room_0.jpg",
+  "how": "sam",
+  "box": [
+   112,
+   48,
+   718,
+   665
+  ],
+  "points": [
+   [
+    415,
+    360,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_basin": {
+  "src": "art/raw/batch14c_story2/S2-star_room_0.jpg",
+  "how": "sam",
+  "box": [
+   140,
+   710,
+   680,
+   1100
+  ],
+  "points": [
+   [
+    415,
+    900,
+    1
+   ],
+   [
+    415,
+    790,
+    1
+   ]
+  ],
+  "fill": true,
+  "more": [
+   {
+    "oval": [
+     165,
+     712,
+     672,
+     905
+    ]
+   },
+   [
+    [
+     165,
+     800
+    ],
+    [
+     672,
+     800
+    ],
+    [
+     676,
+     880
+    ],
+    [
+     668,
+     960
+    ],
+    [
+     640,
+     1030
+    ],
+    [
+     560,
+     1075
+    ],
+    [
+     415,
+     1090
+    ],
+    [
+     270,
+     1075
+    ],
+    [
+     190,
+     1030
+    ],
+    [
+     165,
+     960
+    ],
+    [
+     158,
+     880
+    ]
+   ]
+  ]
+ },
+ "obj_tray": {
+  "src": "art/raw/batch14c_story2/S2-four_cups2_1.jpg",
+  "how": "sam",
+  "box": [
+   5,
+   505,
+   810,
+   1130
+  ],
+  "points": [
+   [
+    410,
+    850,
+    1
+   ],
+   [
+    420,
+    580,
+    1
+   ],
+   [
+    100,
+    900,
+    1
+   ]
+  ],
+  "fill": true,
+  "more": [
+   {
+    "oval": [
+     15,
+     625,
+     806,
+     1110
+    ]
+   },
+   [
+    [
+     100,
+     625
+    ],
+    [
+     330,
+     625
+    ],
+    [
+     320,
+     720
+    ],
+    [
+     270,
+     780
+    ],
+    [
+     120,
+     780
+    ],
+    [
+     95,
+     700
+    ]
+   ],
+   [
+    [
+     340,
+     520
+    ],
+    [
+     500,
+     520
+    ],
+    [
+     505,
+     700
+    ],
+    [
+     340,
+     700
+    ]
+   ],
+   [
+    [
+     520,
+     625
+    ],
+    [
+     695,
+     625
+    ],
+    [
+     690,
+     740
+    ],
+    [
+     620,
+     830
+    ],
+    [
+     530,
+     830
+    ]
+   ]
+  ],
+  "less": [
+   [
+    [
+     0,
+     500
+    ],
+    [
+     90,
+     500
+    ],
+    [
+     160,
+     640
+    ],
+    [
+     95,
+     720
+    ],
+    [
+     0,
+     800
+    ]
+   ],
+   [
+    [
+     505,
+     500
+    ],
+    [
+     832,
+     500
+    ],
+    [
+     832,
+     800
+    ],
+    [
+     790,
+     760
+    ],
+    [
+     695,
+     680
+    ],
+    [
+     690,
+     640
+    ],
+    [
+     610,
+     612
+    ],
+    [
+     515,
+     650
+    ]
+   ]
+  ],
+  "keep": 0.2
+ },
+ "obj_lamp": {
+  "src": "art/raw/batch14c_story2/S2-lamp_altar_0.jpg",
+  "how": "sam",
+  "box": [
+   280,
+   900,
+   565,
+   1065
+  ],
+  "points": [
+   [
+    415,
+    960,
+    1
+   ],
+   [
+    415,
+    1040,
+    1
+   ]
+  ]
+ },
+ "obj_gem": {
+  "src": "art/raw/batch14c_story2/S2-gem_found_1.jpg",
+  "how": "sam",
+  "box": [
+   315,
+   580,
+   535,
+   840
+  ],
+  "points": [
+   [
+    420,
+    700,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_stele": {
+  "src": "art/raw/batch14a_story/SC-tablet_0.jpg",
+  "how": "sam",
+  "box": [
+   240,
+   200,
+   600,
+   1085
+  ],
+  "points": [
+   [
+    420,
+    500,
+    1
+   ],
+   [
+    420,
+    980,
+    1
+   ],
+   [
+    400,
+    1040,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_gate_ice": {
+  "src": "art/raw/batch13a_event_places/SC-exam_qingxu_0.jpg",
+  "how": "sam",
+  "box": [
+   285,
+   540,
+   580,
+   900
+  ],
+  "points": [
+   [
+    320,
+    650,
+    1
+   ],
+   [
+    540,
+    650,
+    1
+   ],
+   [
+    430,
+    570,
+    1
+   ],
+   [
+    430,
+    700,
+    0
+   ]
+  ]
+ },
+ "obj_hall_jade": {
+  "src": "art/raw/batch13a_event_places/SC-exam_xuanji_0.jpg",
+  "how": "sam",
+  "box": [
+   120,
+   410,
+   715,
+   760
+  ],
+  "points": [
+   [
+    415,
+    500,
+    1
+   ],
+   [
+    415,
+    640,
+    1
+   ],
+   [
+    250,
+    720,
+    1
+   ],
+   [
+    560,
+    720,
+    1
+   ],
+   [
+    415,
+    360,
+    0
+   ]
+  ],
+  "keep": 0.04
+ },
+ "obj_cauldron": {
+  "src": "art/raw/batch13a_event_places/SC-blood_tithe_0.jpg",
+  "how": "sam",
+  "box": [
+   275,
+   905,
+   565,
+   1100
+  ],
+  "points": [
+   [
+    415,
+    980,
+    1
+   ],
+   [
+    415,
+    1070,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_censer": {
+  "src": "art/raw/batch7c_rerolls/EV3b-realm_shrine_0.jpg",
+  "how": "sam",
+  "box": [
+   265,
+   890,
+   565,
+   1085
+  ],
+  "points": [
+   [
+    415,
+    1000,
+    1
+   ]
+  ],
+  "fill": true,
+  "more": [
+   [
+    [
+     290,
+     905
+    ],
+    [
+     540,
+     905
+    ],
+    [
+     530,
+     960
+    ],
+    [
+     300,
+     960
+    ]
+   ]
+  ]
+ },
+ "obj_shrine": {
+  "src": "art/raw/batch7c_rerolls/EV3b-realm_shrine_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   110,
+   832,
+   1090
+  ],
+  "points": [
+   [
+    415,
+    300,
+    1
+   ],
+   [
+    415,
+    650,
+    1
+   ],
+   [
+    100,
+    700,
+    1
+   ],
+   [
+    730,
+    700,
+    1
+   ],
+   [
+    230,
+    700,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.04
+ },
+ "obj_carriage": {
+  "src": "art/raw/batch13a_event_places/SC-mission_escort_0.jpg",
+  "how": "sam",
+  "box": [
+   265,
+   670,
+   580,
+   1000
+  ],
+  "points": [
+   [
+    415,
+    800,
+    1
+   ],
+   [
+    415,
+    920,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_tent": {
+  "src": "art/raw/batch13a_event_places/SC-hunters_tale_0.jpg",
+  "how": "sam",
+  "box": [
+   75,
+   640,
+   470,
+   830
+  ],
+  "points": [
+   [
+    300,
+    740,
+    1
+   ],
+   [
+    420,
+    760,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_log": {
+  "src": "art/raw/batch13a_event_places/SC-hunters_tale_0.jpg",
+  "how": "sam",
+  "box": [
+   590,
+   740,
+   800,
+   835
+  ],
+  "points": [
+   [
+    700,
+    790,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_campfire": {
+  "src": "art/raw/batch13a_event_places/SC-open_thief_0.jpg",
+  "how": "sam",
+  "box": [
+   225,
+   520,
+   600,
+   905
+  ],
+  "points": [
+   [
+    415,
+    800,
+    1
+   ],
+   [
+    330,
+    890,
+    1
+   ],
+   [
+    510,
+    890,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_bedroll": {
+  "src": "art/raw/batch3b_events/EV-road_cultivator_0.jpg",
+  "how": "sam",
+  "box": [
+   95,
+   610,
+   480,
+   860
+  ],
+  "points": [
+   [
+    300,
+    760,
+    1
+   ],
+   [
+    330,
+    660,
+    1
+   ],
+   [
+    200,
+    680,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.04
+ },
+ "obj_sword": {
+  "src": "art/raw/batch3b_events/EV-road_cultivator_0.jpg",
+  "how": "sam",
+  "box": [
+   630,
+   560,
+   690,
+   800
+  ],
+  "points": [
+   [
+    660,
+    650,
+    1
+   ]
+  ]
+ },
+ "obj_lamp_floor": {
+  "src": "art/raw/batch13a_event_places/SC-pleasure_house_0.jpg",
+  "how": "sam",
+  "box": [
+   30,
+   800,
+   185,
+   1110
+  ],
+  "points": [
+   [
+    100,
+    950,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_table_tea": {
+  "src": "art/raw/batch13a_event_places/SC-pleasure_house_0.jpg",
+  "how": "sam",
+  "box": [
+   170,
+   770,
+   770,
+   1050
+  ],
+  "points": [
+   [
+    450,
+    870,
+    1
+   ],
+   [
+    450,
+    920,
+    1
+   ],
+   [
+    200,
+    960,
+    1
+   ],
+   [
+    740,
+    960,
+    1
+   ],
+   [
+    450,
+    1000,
+    0
+   ]
+  ],
+  "more": [
+   [
+    [
+     180,
+     868
+    ],
+    [
+     768,
+     868
+    ],
+    [
+     768,
+     945
+    ],
+    [
+     180,
+     945
+    ]
+   ]
+  ],
+  "less": [
+   [
+    [
+     215,
+     948
+    ],
+    [
+     740,
+     948
+    ],
+    [
+     740,
+     1060
+    ],
+    [
+     215,
+     1060
+    ]
+   ]
+  ],
+  "keep": 0.3
+ },
+ "obj_curtain": {
+  "src": "art/raw/batch13a_event_places/SC-puppet_offer_0.jpg",
+  "how": "sam",
+  "box": [
+   130,
+   0,
+   285,
+   1110
+  ],
+  "points": [
+   [
+    215,
+    500,
+    1
+   ],
+   [
+    200,
+    1000,
+    1
+   ]
+  ],
+  "erase": []
+ },
+ "obj_mask": {
+  "src": "art/raw/batch13a_event_places/SC-puppet_offer_0.jpg",
+  "how": "sam",
+  "box": [
+   360,
+   520,
+   470,
+   700
+  ],
+  "points": [
+   [
+    415,
+    630,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_table": {
+  "src": "art/raw/batch13a_event_places/SC-puppet_offer_0.jpg",
+  "how": "sam",
+  "box": [
+   255,
+   760,
+   600,
+   1060
+  ],
+  "points": [
+   [
+    430,
+    900,
+    1
+   ],
+   [
+    300,
+    980,
+    1
+   ],
+   [
+    560,
+    980,
+    1
+   ],
+   [
+    430,
+    980,
+    0
+   ]
+  ],
+  "more": [
+   [
+    [
+     262,
+     882
+    ],
+    [
+     592,
+     882
+    ],
+    [
+     592,
+     912
+    ],
+    [
+     262,
+     912
+    ]
+   ],
+   [
+    [
+     290,
+     905
+    ],
+    [
+     325,
+     905
+    ],
+    [
+     325,
+     1050
+    ],
+    [
+     290,
+     1050
+    ]
+   ],
+   [
+    [
+     535,
+     905
+    ],
+    [
+     570,
+     905
+    ],
+    [
+     570,
+     1050
+    ],
+    [
+     535,
+     1050
+    ]
+   ]
+  ],
+  "less": [
+   [
+    [
+     255,
+     750
+    ],
+    [
+     600,
+     750
+    ],
+    [
+     600,
+     880
+    ],
+    [
+     255,
+     880
+    ]
+   ],
+   [
+    [
+     326,
+     935
+    ],
+    [
+     534,
+     935
+    ],
+    [
+     534,
+     1060
+    ],
+    [
+     326,
+     1060
+    ]
+   ],
+   [
+    [
+     130,
+     1000
+    ],
+    [
+     288,
+     1000
+    ],
+    [
+     288,
+     1070
+    ],
+    [
+     130,
+     1070
+    ]
+   ]
+  ],
+  "keep": 0.3
+ },
+ "obj_desk": {
+  "src": "art/raw/batch13a_event_places/SC-qingxu_ledger_0.jpg",
+  "how": "sam",
+  "box": [
+   75,
+   500,
+   810,
+   960
+  ],
+  "points": [
+   [
+    450,
+    540,
+    1
+   ],
+   [
+    450,
+    720,
+    1
+   ]
+  ],
+  "fill": true,
+  "less": [
+   [
+    [
+     60,
+     500
+    ],
+    [
+     100,
+     500
+    ],
+    [
+     108,
+     960
+    ],
+    [
+     60,
+     960
+    ]
+   ],
+   [
+    [
+     792,
+     500
+    ],
+    [
+     830,
+     500
+    ],
+    [
+     830,
+     960
+    ],
+    [
+     780,
+     960
+    ]
+   ]
+  ],
+  "keep": 0.3
+ },
+ "obj_wolf_white": {
+  "src": "art/raw/batch3b_events/EV-herb_guardian_0.jpg",
+  "how": "sam",
+  "box": [
+   190,
+   660,
+   610,
+   885
+  ],
+  "points": [
+   [
+    400,
+    740,
+    1
+   ],
+   [
+    500,
+    800,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_wolf_black": {
+  "src": "art/raw/batch3b_events/EV-open_beast_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   105,
+   615,
+   1216
+  ],
+  "points": [
+   [
+    400,
+    400,
+    1
+   ],
+   [
+    300,
+    900,
+    1
+   ],
+   [
+    450,
+    1000,
+    1
+   ]
+  ],
+  "keep": 0.04
+ },
+ "obj_ape": {
+  "src": "art/raw/batch7c_rerolls/EV3b-garden_ape_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   190,
+   832,
+   1130
+  ],
+  "points": [
+   [
+    415,
+    300,
+    1
+   ],
+   [
+    400,
+    480,
+    1
+   ],
+   [
+    420,
+    800,
+    1
+   ],
+   [
+    180,
+    950,
+    1
+   ],
+   [
+    640,
+    950,
+    1
+   ],
+   [
+    60,
+    700,
+    1
+   ],
+   [
+    770,
+    700,
+    1
+   ]
+  ],
+  "keep": 0.04
+ },
+ "obj_fort": {
+  "src": "art/raw/batch7c_rerolls/EV3b-exam_xuesha_0.jpg",
+  "how": "sam",
+  "box": [
+   170,
+   190,
+   760,
+   820
+  ],
+  "points": [
+   [
+    450,
+    400,
+    1
+   ],
+   [
+    450,
+    650,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_door": {
+  "src": "art/raw/batch3b_events/EV-sect_summons_0.jpg",
+  "how": "sam",
+  "box": [
+   165,
+   130,
+   720,
+   1030
+  ],
+  "points": [
+   [
+    415,
+    600,
+    1
+   ],
+   [
+    200,
+    600,
+    1
+   ],
+   [
+    680,
+    600,
+    1
+   ],
+   [
+    415,
+    160,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.04
+ },
+ "obj_cage": {
+  "src": "art/raw/batch13a_event_places/SC-raid_cages_0.jpg",
+  "how": "sam",
+  "box": [
+   275,
+   375,
+   565,
+   960
+  ],
+  "points": [
+   [
+    415,
+    900,
+    1
+   ],
+   [
+    415,
+    560,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_lantern_red": {
+  "src": "art/raw/batch13a_event_places/SC-red_silk_0.jpg",
+  "how": "sam",
+  "box": [
+   115,
+   160,
+   240,
+   400
+  ],
+  "points": [
+   [
+    177,
+    240,
+    1
+   ],
+   [
+    177,
+    310,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.3
+ },
+ "obj_tree_plum": {
+  "src": "art/raw/batch13a_event_places/SC-black_seed_0.jpg",
+  "how": "sam",
+  "box": [
+   130,
+   75,
+   760,
+   510
+  ],
+  "points": [
+   [
+    440,
+    350,
+    1
+   ],
+   [
+    560,
+    250,
+    1
+   ],
+   [
+    640,
+    170,
+    1
+   ],
+   [
+    270,
+    300,
+    1
+   ]
+  ],
+  "keep": 0.04
+ },
+ "obj_tree_cliff": {
+  "src": "art/raw/batch13a_event_places/SC-hermit_chess_0.jpg",
+  "how": "sam",
+  "box": [
+   70,
+   560,
+   470,
+   900
+  ],
+  "points": [
+   [
+    250,
+    680,
+    1
+   ],
+   [
+    230,
+    850,
+    1
+   ]
+  ]
+ },
+ "obj_tree_maple": {
+  "src": "art/raw/batch14a_story/SC-mended_sky_1.jpg",
+  "how": "sam",
+  "box": [
+   300,
+   700,
+   680,
+   1045
+  ],
+  "points": [
+   [
+    500,
+    800,
+    1
+   ],
+   [
+    520,
+    960,
+    1
+   ]
+  ],
+  "keep": 0.04
+ },
+ "obj_tree_gold": {
+  "src": "art/raw/batch13a_event_places/SC-outer_exam_0.jpg",
+  "how": "sam",
+  "box": [
+   150,
+   440,
+   400,
+   810
+  ],
+  "points": [
+   [
+    300,
+    600,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_stairs": {
+  "src": "art/raw/batch13a_event_places/SC-black_seed_0.jpg",
+  "how": "sam",
+  "box": [
+   150,
+   740,
+   690,
+   1080
+  ],
+  "points": [
+   [
+    420,
+    900,
+    1
+   ],
+   [
+    420,
+    1000,
+    1
+   ],
+   [
+    250,
+    1000,
+    1
+   ],
+   [
+    590,
+    1000,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.04
+ },
+ "obj_ruin": {
+  "src": "art/raw/batch13a_event_places/SC-black_seed_0.jpg",
+  "how": "sam",
+  "box": [
+   130,
+   490,
+   700,
+   750
+  ],
+  "points": [
+   [
+    420,
+    560,
+    1
+   ],
+   [
+    250,
+    640,
+    1
+   ],
+   [
+    600,
+    640,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_crystal": {
+  "src": "art/raw/batch13a_event_places/SC-exam_qingxu_0.jpg",
+  "how": "sam",
+  "box": [
+   610,
+   830,
+   832,
+   1140
+  ],
+  "points": [
+   [
+    720,
+    960,
+    1
+   ],
+   [
+    780,
+    1040,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_lotus": {
+  "src": "art/raw/batch7c_rerolls/EV3b-garden_ape_0.jpg",
+  "how": "sam",
+  "box": [
+   20,
+   1010,
+   220,
+   1140
+  ],
+  "points": [
+   [
+    110,
+    1080,
+    1
+   ]
+  ],
+  "fill": true
+ },
+ "obj_boat_small": {
+  "src": "art/raw/batch13a_event_places/SC-ferry_toll_0.jpg",
+  "how": "sam",
+  "box": [
+   320,
+   470,
+   430,
+   615
+  ],
+  "points": [
+   [
+    375,
+    560,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.04
+ },
+ "obj_grave": {
+  "src": "art/raw/batch13a_event_places/SC-bone_digger_0.jpg",
+  "how": "sam",
+  "box": [
+   285,
+   480,
+   540,
+   740
+  ],
+  "points": [
+   [
+    420,
+    600,
+    1
+   ],
+   [
+    420,
+    700,
+    1
+   ],
+   [
+    330,
+    560,
+    1
+   ]
+  ],
+  "fill": true,
+  "grade": {
+   "sat": 0.5
+  }
+ },
+ "obj_street": {
+  "src": "art/raw/batch13a_event_places/SC-raid_village_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   0,
+   400,
+   1010
+  ],
+  "points": [
+   [
+    100,
+    500,
+    1
+   ],
+   [
+    200,
+    450,
+    1
+   ],
+   [
+    60,
+    150,
+    1
+   ],
+   [
+    200,
+    720,
+    1
+   ],
+   [
+    40,
+    800,
+    1
+   ],
+   [
+    330,
+    700,
+    1
+   ]
+  ],
+  "keep": 0.05,
+  "erase": [
+   [
+    130,
+    860,
+    400,
+    1100
+   ]
+  ]
+ },
+ "obj_street_lamps": {
+  "src": "art/raw/batch13a_event_places/SC-pickpocket_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   0,
+   415,
+   975
+  ],
+  "points": [
+   [
+    100,
+    300,
+    1
+   ],
+   [
+    60,
+    700,
+    1
+   ],
+   [
+    200,
+    520,
+    1
+   ],
+   [
+    230,
+    700,
+    1
+   ],
+   [
+    60,
+    60,
+    1
+   ],
+   [
+    320,
+    700,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_baskets": {
+  "src": "art/raw/batch13a_event_places/SC-raid_village_0.jpg",
+  "how": "sam",
+  "box": [
+   125,
+   840,
+   350,
+   1080
+  ],
+  "points": [
+   [
+    170,
+    1000,
+    1
+   ],
+   [
+    240,
+    930,
+    1
+   ],
+   [
+    300,
+    880,
+    1
+   ]
+  ],
+  "keep": 0.1
+ },
+ "wall_colonnade": {
+  "src": "art/raw/batch13a_event_places/SC-old_grave_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   40,
+   832,
+   1010
+  ],
+  "points": [
+   [
+    415,
+    120,
+    1
+   ],
+   [
+    160,
+    700,
+    1
+   ],
+   [
+    720,
+    700,
+    1
+   ],
+   [
+    415,
+    350,
+    1
+   ],
+   [
+    250,
+    600,
+    1
+   ],
+   [
+    590,
+    600,
+    1
+   ],
+   [
+    420,
+    760,
+    0
+   ],
+   [
+    50,
+    500,
+    0
+   ],
+   [
+    790,
+    450,
+    0
+   ]
+  ],
+  "keep": 0.03
+ },
+ "wall_veranda": {
+  "src": "art/raw/batch13a_event_places/SC-red_silk_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   0,
+   832,
+   1010
+  ],
+  "points": [
+   [
+    415,
+    120,
+    1
+   ],
+   [
+    150,
+    600,
+    1
+   ],
+   [
+    680,
+    600,
+    1
+   ],
+   [
+    415,
+    370,
+    1
+   ],
+   [
+    100,
+    850,
+    1
+   ],
+   [
+    740,
+    850,
+    1
+   ]
+  ],
+  "less": [
+   [
+    [
+     300,
+     752
+    ],
+    [
+     605,
+     752
+    ],
+    [
+     832,
+     1015
+    ],
+    [
+     832,
+     1216
+    ],
+    [
+     0,
+     1216
+    ],
+    [
+     0,
+     1015
+    ]
+   ]
+  ],
+  "keep": 0.03
+ },
+ "obj_window_moon": {
+  "src": "art/raw/batch13a_event_places/SC-pleasure_house_0.jpg",
+  "how": "sam",
+  "box": [
+   183,
+   285,
+   722,
+   842
+  ],
+  "points": [
+   [
+    450,
+    560,
+    1
+   ]
+  ],
+  "more": [
+   {
+    "oval": [
+     185,
+     287,
+     718,
+     838
+    ]
+   }
+  ],
+  "less": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     832,
+     0
+    ],
+    [
+     832,
+     287
+    ],
+    [
+     0,
+     287
+    ]
+   ],
+   [
+    [
+     0,
+     838
+    ],
+    [
+     832,
+     838
+    ],
+    [
+     832,
+     1216
+    ],
+    [
+     0,
+     1216
+    ]
+   ]
+  ],
+  "keep": 0.3
+ },
+ "obj_trunk": {
+  "src": "art/raw/batch13a_event_places/SC-mission_escort_0.jpg",
+  "how": "sam",
+  "box": [
+   135,
+   0,
+   215,
+   1005
+  ],
+  "points": [
+   [
+    170,
+    300,
+    1
+   ],
+   [
+    170,
+    800,
+    1
+   ]
+  ],
+  "keep": 0.1
+ },
+ "obj_tree_snow": {
+  "src": "art/raw/batch13a_event_places/SC-bounty_hunters_0.jpg",
+  "how": "sam",
+  "box": [
+   20,
+   0,
+   330,
+   900
+  ],
+  "points": [
+   [
+    120,
+    300,
+    1
+   ],
+   [
+    110,
+    700,
+    1
+   ],
+   [
+    200,
+    150,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_tree_fir": {
+  "src": "art/raw/batch13a_event_places/SC-bounty_hunters_0.jpg",
+  "how": "sam",
+  "box": [
+   570,
+   50,
+   720,
+   790
+  ],
+  "points": [
+   [
+    650,
+    300,
+    1
+   ],
+   [
+    650,
+    600,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_tree_larch": {
+  "src": "art/raw/batch13a_event_places/SC-ambush_toll_0.jpg",
+  "how": "sam",
+  "box": [
+   85,
+   440,
+   300,
+   990
+  ],
+  "points": [
+   [
+    180,
+    700,
+    1
+   ],
+   [
+    180,
+    900,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_willow": {
+  "src": "art/raw/batch13a_event_places/SC-ferry_toll_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   0,
+   335,
+   590
+  ],
+  "points": [
+   [
+    150,
+    200,
+    1
+   ],
+   [
+    80,
+    400,
+    1
+   ],
+   [
+    280,
+    300,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "ground_cliff": {
+  "src": "art/raw/batch13a_event_places/SC-hermit_chess_0.jpg",
+  "how": "poly",
+  "soft": 1.2,
+  "poly": [
+   [
+    0,
+    965
+   ],
+   [
+    90,
+    960
+   ],
+   [
+    150,
+    925
+   ],
+   [
+    160,
+    905
+   ],
+   [
+    215,
+    900
+   ],
+   [
+    430,
+    905
+   ],
+   [
+    440,
+    935
+   ],
+   [
+    470,
+    985
+   ],
+   [
+    560,
+    1015
+   ],
+   [
+    650,
+    1035
+   ],
+   [
+    700,
+    1060
+   ],
+   [
+    760,
+    1080
+   ],
+   [
+    770,
+    1110
+   ],
+   [
+    740,
+    1150
+   ],
+   [
+    770,
+    1190
+   ],
+   [
+    832,
+    1200
+   ],
+   [
+    832,
+    1216
+   ],
+   [
+    0,
+    1216
+   ]
+  ]
+ },
+ "ground_field": {
+  "src": "art/raw/batch13a_event_places/SC-village_boars-2_0.jpg",
+  "how": "poly",
+  "soft": 1.5,
+  "poly": [
+   [
+    0,
+    560
+   ],
+   [
+    60,
+    555
+   ],
+   [
+    130,
+    560
+   ],
+   [
+    260,
+    535
+   ],
+   [
+    300,
+    520
+   ],
+   [
+    400,
+    512
+   ],
+   [
+    440,
+    512
+   ],
+   [
+    520,
+    520
+   ],
+   [
+    580,
+    540
+   ],
+   [
+    700,
+    560
+   ],
+   [
+    832,
+    555
+   ],
+   [
+    832,
+    1216
+   ],
+   [
+    0,
+    1216
+   ]
+  ]
+ },
+ "ground_meadow": {
+  "src": "art/raw/batch14a_story/SC-mended_sky_1.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   1000,
+   832,
+   1216
+  ],
+  "line": [
+   [
+    0,
+    130
+   ],
+   [
+    120,
+    118
+   ],
+   [
+    240,
+    95
+   ],
+   [
+    360,
+    68
+   ],
+   [
+    500,
+    42
+   ],
+   [
+    640,
+    22
+   ],
+   [
+    760,
+    8
+   ],
+   [
+    832,
+    2
+   ]
+  ],
+  "soft": 6
+ },
+ "fx_moon": {
+  "src": "art/raw/batch14a_story/OP-peak_0.jpg",
+  "how": "sam",
+  "box": [
+   640,
+   30,
+   942,
+   328
+  ],
+  "points": [
+   [
+    793,
+    177,
+    1
+   ]
+  ],
+  "more": [
+   {
+    "oval": [
+     650,
+     38,
+     938,
+     322
+    ]
+   }
+  ],
+  "less": [],
+  "eat": 0,
+  "keep": 0.3
+ },
+ "obj_palace": {
+  "src": "art/raw/batch14a_story/OP-peak2_0.jpg",
+  "how": "sam",
+  "box": [
+   130,
+   20,
+   1070,
+   832
+  ],
+  "points": [
+   [
+    600,
+    300,
+    1
+   ],
+   [
+    600,
+    600,
+    1
+   ],
+   [
+    280,
+    700,
+    1
+   ],
+   [
+    600,
+    740,
+    1
+   ],
+   [
+    900,
+    650,
+    1
+   ],
+   [
+    900,
+    450,
+    1
+   ],
+   [
+    980,
+    350,
+    0
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_pavilion": {
+  "src": "art/raw/batch14a_story/OP-terrace2_1.jpg",
+  "how": "sam",
+  "box": [
+   355,
+   215,
+   865,
+   668
+  ],
+  "points": [
+   [
+    610,
+    280,
+    1
+   ],
+   [
+    480,
+    500,
+    1
+   ],
+   [
+    740,
+    500,
+    1
+   ],
+   [
+    610,
+    400,
+    1
+   ],
+   [
+    610,
+    610,
+    1
+   ],
+   [
+    610,
+    520,
+    0
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_lamp_stone": {
+  "src": "art/raw/batch14a_story/OP-terrace2_1.jpg",
+  "how": "sam",
+  "box": [
+   245,
+   495,
+   330,
+   650
+  ],
+  "points": [
+   [
+    290,
+    540,
+    1
+   ],
+   [
+    290,
+    600,
+    1
+   ]
+  ],
+  "keep": 0.1
+ },
+ "obj_jar": {
+  "src": "art/raw/batch14a_story/OP-hut_1.jpg",
+  "how": "sam",
+  "box": [
+   155,
+   480,
+   310,
+   680
+  ],
+  "points": [
+   [
+    230,
+    580,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.2
+ },
+ "obj_jars": {
+  "src": "art/raw/batch14a_story/OP-hut_1.jpg",
+  "how": "sam",
+  "box": [
+   745,
+   540,
+   1005,
+   670
+  ],
+  "points": [
+   [
+    790,
+    610,
+    1
+   ],
+   [
+    920,
+    610,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.1
+ },
+ "obj_window": {
+  "src": "art/raw/batch14a_story/OP-hut_1.jpg",
+  "how": "poly",
+  "soft": 0.8,
+  "poly": [
+   [
+    372,
+    112
+   ],
+   [
+    832,
+    112
+   ],
+   [
+    832,
+    462
+   ],
+   [
+    838,
+    500
+   ],
+   [
+    344,
+    500
+   ],
+   [
+    352,
+    462
+   ]
+  ]
+ },
+ "obj_rug": {
+  "src": "art/raw/batch14a_story/OP-hut_1.jpg",
+  "how": "sam",
+  "box": [
+   10,
+   710,
+   935,
+   795
+  ],
+  "points": [
+   [
+    400,
+    750,
+    1
+   ],
+   [
+    700,
+    750,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.1
+ },
+ "obj_crystal_green": {
+  "src": "art/raw/batch14a_story/OP-tear_1.jpg",
+  "how": "sam",
+  "box": [
+   460,
+   110,
+   865,
+   765
+  ],
+  "points": [
+   [
+    700,
+    400,
+    1
+   ],
+   [
+    600,
+    650,
+    1
+   ]
+  ],
+  "fill": true,
+  "keep": 0.05
+ },
+ "obj_column": {
+  "src": "art/raw/batch14a_story/OP-tear_1.jpg",
+  "how": "sam",
+  "box": [
+   935,
+   400,
+   1015,
+   640
+  ],
+  "points": [
+   [
+    965,
+    520,
+    1
+   ]
+  ],
+  "keep": 0.1
+ },
+ "obj_isle": {
+  "src": "art/raw/batch14a_story/OP-burning_0.jpg",
+  "how": "sam",
+  "box": [
+   300,
+   230,
+   440,
+   440
+  ],
+  "points": [
+   [
+    345,
+    370,
+    1
+   ]
+  ],
+  "keep": 0.2
+ },
+ "obj_tablets": {
+  "src": "art/raw/batch7b_scenes/BG3-board_mission_0.jpg",
+  "how": "poly",
+  "soft": 0.8,
+  "poly": [
+   [
+    0,
+    265
+   ],
+   [
+    820,
+    268
+   ],
+   [
+    820,
+    300
+   ],
+   [
+    812,
+    300
+   ],
+   [
+    812,
+    450
+   ],
+   [
+    775,
+    460
+   ],
+   [
+    765,
+    530
+   ],
+   [
+    755,
+    460
+   ],
+   [
+    720,
+    460
+   ],
+   [
+    715,
+    530
+   ],
+   [
+    665,
+    530
+   ],
+   [
+    600,
+    500
+   ],
+   [
+    640,
+    545
+   ],
+   [
+    610,
+    500
+   ],
+   [
+    570,
+    520
+   ],
+   [
+    545,
+    500
+   ],
+   [
+    430,
+    500
+   ],
+   [
+    420,
+    520
+   ],
+   [
+    405,
+    500
+   ],
+   [
+    355,
+    500
+   ],
+   [
+    345,
+    545
+   ],
+   [
+    330,
+    500
+   ],
+   [
+    250,
+    500
+   ],
+   [
+    210,
+    470
+   ],
+   [
+    170,
+    470
+   ],
+   [
+    165,
+    440
+   ],
+   [
+    140,
+    430
+   ],
+   [
+    135,
+    520
+   ],
+   [
+    120,
+    430
+   ],
+   [
+    90,
+    430
+   ],
+   [
+    80,
+    520
+   ],
+   [
+    65,
+    430
+   ],
+   [
+    0,
+    430
+   ]
+  ]
+ },
+ "obj_lanterns": {
+  "src": "art/raw/batch7b_scenes/BG3-board_bounty_0.jpg",
+  "how": "sam",
+  "box": [
+   375,
+   60,
+   730,
+   330
+  ],
+  "points": [
+   [
+    530,
+    130,
+    1
+   ],
+   [
+    445,
+    110,
+    1
+   ],
+   [
+    675,
+    110,
+    1
+   ],
+   [
+    445,
+    190,
+    1
+   ],
+   [
+    565,
+    205,
+    1
+   ],
+   [
+    410,
+    230,
+    1
+   ],
+   [
+    695,
+    230,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_ledge": {
+  "src": "art/raw/batch4a_ui_kit/KEY-title_0.jpg",
+  "how": "sam",
+  "box": [
+   60,
+   440,
+   860,
+   832
+  ],
+  "points": [
+   [
+    640,
+    500,
+    1
+   ],
+   [
+    560,
+    640,
+    1
+   ],
+   [
+    400,
+    760,
+    1
+   ],
+   [
+    700,
+    650,
+    1
+   ],
+   [
+    300,
+    800,
+    1
+   ]
+  ],
+  "less": [
+   [
+    [
+     470,
+     200
+    ],
+    [
+     760,
+     200
+    ],
+    [
+     760,
+     452
+    ],
+    [
+     470,
+     452
+    ]
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_crag_red": {
+  "src": "art/raw/batch13a_event_places/SC-ambush_bandits_0.jpg",
+  "how": "sam",
+  "box": [
+   215,
+   170,
+   720,
+   770
+  ],
+  "points": [
+   [
+    430,
+    350,
+    1
+   ],
+   [
+    430,
+    600,
+    1
+   ],
+   [
+    330,
+    500,
+    1
+   ],
+   [
+    560,
+    650,
+    1
+   ]
+  ],
+  "keep": 0.1
+ },
+ "far_desert": {
+  "src": "art/raw/batch13a_event_places/SC-ambush_bandits_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   300,
+   300,
+   760
+  ],
+  "points": [
+   [
+    150,
+    550,
+    1
+   ],
+   [
+    60,
+    600,
+    1
+   ]
+  ],
+  "keep": 0.1
+ },
+ "obj_wreck": {
+  "src": "art/raw/batch13a_event_places/SC-ambush_bandits_0.jpg",
+  "how": "sam",
+  "box": [
+   520,
+   760,
+   832,
+   960
+  ],
+  "points": [
+   [
+    700,
+    890,
+    1
+   ],
+   [
+    800,
+    870,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "far_mountain": {
+  "src": "art/raw/batch13a_event_places/SC-hermit_chess_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   275,
+   832,
+   650
+  ],
+  "points": [
+   [
+    480,
+    400,
+    1
+   ],
+   [
+    300,
+    550,
+    1
+   ],
+   [
+    700,
+    550,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_cliff_side": {
+  "src": "art/raw/batch13a_event_places/SC-outer_exam_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   50,
+   420,
+   830
+  ],
+  "points": [
+   [
+    150,
+    300,
+    1
+   ],
+   [
+    250,
+    450,
+    1
+   ],
+   [
+    80,
+    500,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "obj_slope_snow": {
+  "src": "art/raw/batch13a_event_places/SC-exam_qingxu_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   270,
+   340,
+   1060
+  ],
+  "points": [
+   [
+    100,
+    500,
+    1
+   ],
+   [
+    150,
+    700,
+    1
+   ],
+   [
+    150,
+    850,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "fx_flame": {
+  "src": "art/raw/batch13a_event_places/SC-open_thief_0.jpg",
+  "how": "black",
+  "crop": [
+   270,
+   440,
+   560,
+   880
+  ],
+  "low": 88,
+  "trim": true
+ },
+ "fx_blaze": {
+  "src": "art/raw/batch13a_event_places/SC-exam_xuanji_0.jpg",
+  "how": "sam",
+  "box": [
+   0,
+   0,
+   590,
+   480
+  ],
+  "points": [
+   [
+    400,
+    250,
+    1
+   ],
+   [
+    420,
+    400,
+    1
+   ],
+   [
+    250,
+    60,
+    1
+   ],
+   [
+    420,
+    60,
+    1
+   ]
+  ],
+  "keep": 0.05
+ },
+ "far_forest_gold": {
+  "src": "art/raw/batch13a_event_places/SC-raid_road-2_0.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   0,
+   832,
+   800
+  ],
+  "soft": 1,
+  "fade": {
+   "bottom": 70
+  }
+ },
+ "ground_road": {
+  "src": "art/raw/batch13a_event_places/SC-mission_escort_0.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   985,
+   832,
+   1216
+  ],
+  "soft": 26
+ },
+ "obj_hall": {
+  "src": "art/raw/batch15a_scenekit/SK-hall_1.jpg",
+  "how": "both"
+ },
+ "obj_gate_stone": {
+  "src": "art/raw/batch15a_scenekit/SK-gate_stone_0.jpg",
+  "how": "both",
+  "erase": [
+   [
+    370,
+    640,
+    660,
+    930
+   ]
+  ]
+ },
+ "obj_altar": {
+  "src": "art/raw/batch15a_scenekit/SK-altar_1.jpg",
+  "how": "both"
+ },
+ "obj_obelisk": {
+  "src": "art/raw/batch15a_scenekit/SK-altar_0.jpg",
+  "how": "both"
+ },
+ "far_peaks": {
+  "src": "art/raw/batch15a_scenekit/SK-far_karst_0.jpg",
+  "how": "both",
+  "erase": [
+   [
+    470,
+    60,
+    560,
+    200
+   ]
+  ],
+  "eat": 2
+ },
+ "ground_grass": {
+  "src": "art/raw/batch15a_scenekit/SK-ground_grass_1.jpg",
+  "how": "band",
+  "crop": [
+   0,
+   96,
+   1216,
+   832
+  ],
+  "soft": 10
+ },
+ "sky_day": {
+  "src": "art/raw/batch15a_scenekit/SK-sky_day_0.jpg",
+  "how": "plain"
+ },
+ "obj_house": {
+  "src": "art/raw/batch10b_buildings/HOUSE2-village-1_0.jpg",
+  "how": "flood",
+  "tol": 70,
+  "holes": 9999999
+ },
+ "obj_hut": {
+  "src": "art/raw/batch10b_buildings/HOUSE2-thatch-1_0.jpg",
+  "how": "flood",
+  "tol": 70,
+  "holes": 9999999
+ }
+}

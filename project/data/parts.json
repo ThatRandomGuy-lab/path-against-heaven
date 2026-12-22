@@ -1123,6 +1123,24 @@
    "weight": 0,
    "painted": true,
    "own": true
+  },
+  {
+   "id": "jade_mask",
+   "slot": "mark",
+   "gender": "female",
+   "name": "Jade mask",
+   "weight": 0,
+   "painted": true,
+   "own": true
+  },
+  {
+   "id": "jade_crown",
+   "slot": "jewel",
+   "gender": "female",
+   "name": "Jade crown",
+   "weight": 0,
+   "painted": true,
+   "own": true
   }
  ]
 }

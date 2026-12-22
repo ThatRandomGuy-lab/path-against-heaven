@@ -8,22 +8,23 @@
 # trigger: mission
 # cg: ev_mission_escort
 # kind: mission
-The sect caravan is in sight of {location == "wanbao_city": the city gates|the end of the road} when the drivers start whispering. Three figures step out from behind the last bend, faces wrapped, blades already drawn. "Leave the carts," one calls, "and you can keep walking."
+The caravan of the sect is already in sight of {location == "wanbao_city": the city gates|the end of the road} when three men with covered faces step out from behind the last bend. Their blades are drawn. # mood: 0=threat, 1=threat, you=surprise
+"Leave the carts, and you can keep walking!" calls their leader. The drivers look at you with fear in their eyes. If the caravan is lost, the Mission Hall will write it beside your name. # mood: 0=sneer, 1=threat, you=think
 + [Stand in front of the carts]
-    The carters scramble under the wagons as the raiders come on. # fight: escort_raiders
+    The drivers crawl under the carts, and you stand alone in the middle of the road. # fight: escort_raiders # mood: 0=threat, 1=threat, you=resolve
     {won:
-        The last raider runs into the reeds with a hand clamped over his shoulder. The carters crawl out and start counting crates. Nothing is missing.
+        The last raider flees into the reeds with his hand pressed to his shoulder. "{male:He|She} beat all three of them alone!" cries a driver, and they count the crates with trembling hands. Nothing is missing. # mood: 0=terror, 1=shock, you=calm
         ~ temp paid = escort_result(true)
         {paid}
     - else:
-        You come to in the ditch. The carts are gone, and so are the raiders.
+        You wake up in the ditch. The raiders are gone, and so are the carts, and the drivers do not dare to look at you. # mood: 0=calm, 1=calm, you=hurt
         ~ temp lost = escort_result(false)
         {lost}
         ~ injure(15)
     }
     -> END
 + [Give up the carts]
-    You step aside. The raiders take the carts and the mules, and the carters will tell the Mission Hall everything.
+    You step aside, and the raiders take the carts and the mules. "And that calls itself a cultivator," says an old driver bitterly. He will tell the Mission Hall everything. # mood: 0=joy, 1=sneer, you=bitter
     ~ temp gave = escort_result(false)
     {gave}
     -> END
@@ -36,36 +37,37 @@ The sect caravan is in sight of {location == "wanbao_city": the city gates|the e
 # location: qingxu_sect
 # cg: ev_outer_exam
 # kind: mission
-The Outer Affairs Steward reads your record twice, as if the numbers might change. "A servant disciple with a hundred contribution points and five layers of Qi Condensation. It happens. Not often." He nods to a senior brother waiting by the training ground. "Show us you can hold a sword as well as a broom."
+"A servant disciple with a hundred contribution points and five layers of Qi Condensation," says the Outer Affairs Steward slowly. "In twenty years I have seen that four times." # mood: 0=calm, you=calm
+Fifty outer disciples have gathered around the training ground. "I bet three spirit stones that {male:he|she} does not last ten breaths!" calls one of them, and the others laugh. A calm senior brother of twenty-four steps forward to test you. If you win, nobody will ever order you to carry water again. # mood: 0=calm, you=resolve
 + [Step onto the training ground]
-    The senior brother bows, and then he is not polite at all. # fight: outer_exam
+    The senior brother bows politely. Then his sword comes at you like lightning, and there is nothing polite in it. # fight: outer_exam # mood: 0=resolve, you=surprise
     {won:
-        He lowers his sword and laughs, rubbing his wrist. "The broom taught you something." The steward makes a mark in his ledger.
+        He lowers his sword, rubs his wrist and laughs. "Was it the broom that taught you this?" Around the training ground it has become very quiet, and the steward makes a mark in his ledger. # mood: 0=laugh, you=smile
         -> outer_exam_question
     - else:
-        You end up flat on the training ground with the senior brother's sword at your throat. "Come back when you can stand up," the steward says, not unkindly.
+        You lie flat on the ground, and the point of his sword rests on your throat. The steward closes his ledger. "Come back when you can stand again," he says without contempt. # mood: 0=calm, you=hurt
         ~ injure(10)
         -> END
     }
-+ [Not yet] "When you are ready, then," the steward says. -> END
++ [Not yet] "Then come when you are ready," says the steward. -> END
 
 === outer_exam_question ===
-"One last question," the steward says. "Why do you cultivate?"
+"I have one last question," says the steward, and the crowd falls silent. "Why do you cultivate?" # mood: 0=calm, you=think
 + {attr("dao_heart") >= 20} [Answer from your Dao heart (Dao Heart 20)]
-    You tell him the truth, plainly. He is quiet for a moment, then takes a small vial from his sleeve. "Keep that heart. Few do."
+    You tell him as much of the truth as you can tell anybody. The steward is silent for a long time, and then he takes a small vial from his sleeve. "I saved three years for this Pure Heart Pill," he says quietly. "Keep that heart, for I could not keep mine." # mood: 0=moved, you=moved
     ~ give("pure_heart_pill", 1)
     -> outer_exam_pass
 + {attr("dao_heart") < 20} [§lock:Dao Heart 20§Answer from your Dao heart]
 + {attr("comprehension") >= 20} [Answer with a line from the sect's founding sutra (Comprehension 20)]
-    You quote the founder's line about water wearing stone, and explain it. The steward raises an eyebrow. "You read the sutras you were copying. Good."
+    "The Saint was not quick," you recite. "He struck the same blow eight hundred times a day, and he never stopped." The steward raises his eyebrows. "So you have read the sutras that you copied." Your throat has become tight, and you do not tell him why. # mood: 0=surprise, you=sad
     ~ insight(0.1)
     -> outer_exam_pass
 + {attr("comprehension") < 20} [§lock:Comprehension 20§Answer with a line from the founding sutra]
 + [Say that you do not want to sweep floors forever]
-    The steward almost smiles. "An honest answer. It will do."
+    A few people laugh, but the steward almost smiles. "That is an honest answer," he says. "I swept them myself for six years." # mood: 0=smile, you=calm
     -> outer_exam_pass
 
 === outer_exam_pass ===
 ~ promote()
-"From today you are an outer disciple of the {sect}." The steward hands you a jade token. The Treasure Pavilion will serve you now, and the Mission Hall will give you real work.
+"From today you are an outer disciple of the {sect}!" the steward announces, and he lays a jade token in your hand. The Treasure Pavilion will serve you now, and the Mission Hall will give you real work. The disciples who laughed at you step aside to let you pass. # mood: 0=smile, you=joy
 -> END

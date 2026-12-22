@@ -272,8 +272,8 @@ static func exam_result(l: Life, score: int) -> String:
 	var gift := _give(l, gift_tier(tier, mut))
 	var rk := Cultivation.rank_with_article(rank)
 	l.c.add_log("Passed the entrance examination of the %s and joined as %s." % [e.sect, rk], true)
-	return "\"%s,\" it is read aloud. You are %s of the %s %s now.%s%s A room is yours on the mountain (Qi %.1f)." % [
-		Cultivation.rank_name(rank).capitalize(), rk, e.sect, e.zh, " Your showing raised you a rank." if raised else "",
+	return "\"%s!\" a voice calls out. From today on you are %s of the %s %s.%s%s A room is yours on the mountain (Qi %.1f)." % [
+		Cultivation.rank_name(rank).capitalize(), rk, e.sect, e.zh, " Your strength has raised you a rank." if raised else "",
 		"" if gift == "" else " Joining gift: %s." % gift, WorldMap.START_CAVE_QI]
 
 ## Join the sect at this gate with this rank and take a room there.
@@ -339,7 +339,7 @@ static func root_unveil(l: Life, how: String) -> String:
 	if how == "self":
 		var gift := _give(l, gift_tier(true_tier(l), true_mutation(l)))
 		if gift != "":
-			parts.append("The hall makes up what it owes you: %s." % gift)
+			parts.append("The hall gives you what it still owes you: %s." % gift)
 	l.c.add_log("The %s learned your true spiritual root." % l.c.sect, true)
 	return " ".join(parts)
 
@@ -372,4 +372,4 @@ static func month(l: Life) -> void:
 		var y := year(l) + (1 if float(EXAMS[loc].day) < day_of_year(l) else 0)
 		if until > 0 and until <= int(RUMOUR_DAYS) and int((data(l).rumoured as Dictionary).get(loc, -1)) != y:
 			data(l).rumoured[loc] = y
-			l.add_rumour("The %s opens its gate to new disciples in %d days. They say anyone under twenty may try." % [EXAMS[loc].sect, until])
+			l.add_rumour("The %s opens its gate to new disciples in %d days. Everybody up to the age of twenty may try, and for many it is the only chance of their lives." % [EXAMS[loc].sect, until])
