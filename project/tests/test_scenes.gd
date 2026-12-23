@@ -1,5 +1,5 @@
 extends SceneTree
-## DESIGN/27: the people of the events are made from parts, their places from pictures, pieces and light.
+## DESIGN/27: the people of the events are made from parts, their places from the scene kit.
 var fails := 0
 
 func check(ok: bool, what: String) -> void:
@@ -31,18 +31,10 @@ func _initialize() -> void:
 func _run() -> void:
 	var d := Cast.data()
 	var idx := Director.index()
-	# --- places
+	# --- places (their parts: test_scene_kit)
 	var bad := []
-	for nm in d.places:
-		var p: Dictionary = d.places[nm]
-		if not ResourceLoader.exists("res://art/events/%s.jpg" % p.pic) or (p.light as Array).size() != 3:
-			bad.append(nm)
-		for x in p.pieces:
-			if not ResourceLoader.exists("res://art/pieces/%s.png" % x.p) or x.at[0] < 0 or x.at[0] > PlaceView.SIZE.x or x.at[1] < 60 or x.at[1] > PlaceView.SIZE.y:
-				bad.append("%s: %s" % [nm, x.p])
-	check(bad.is_empty() and d.places.size() >= 30, "%d places: every picture and piece is there and inside the frame %s" % [d.places.size(), bad])
-	check(["ev_exam_xuesha", "ev_hu", "ev_raid_cages"].all(func(n): return not d.places[n].pieces.is_empty() and d.places[n].pic != n), "the places that were painted wrong are mixed from other pictures and pieces")
-	check(d.scenes.keys().all(func(e): return idx.has(e) and (d.places.has(d.scenes[e]) or ResourceLoader.exists("res://art/events/%s.jpg" % d.scenes[e]))), "every scene names a place that exists")
+	check(d.places.size() >= 30 and d.places.values().all(func(p): return (p.layers as Array).size() >= 3), "%d places from parts" % d.places.size())
+	check(d.scenes.keys().all(func(e): return idx.has(e) and d.places.has(d.scenes[e])), "every scene names a place that exists")
 	var own := idx.keys().filter(func(e): return String(idx[e].cg).begins_with("p_"))
 	check(own.size() == 60 and own.all(func(e): return d.scenes.has(e)), "all %d scenes of the twelve have a place" % own.size())
 	# --- the twelve
@@ -117,7 +109,7 @@ func _run() -> void:
 		panel.play(l, ev, func(): pass)
 		var n: int = 1 if ev.begins_with("su_wan") else (d.cast.get(ev, []) as Array).size()
 		var shown := panel.place.folk.get_child_count()
-		if panel.img.texture == null or shown != (n + 1 if n > 0 else 0) or panel.you_frame.visible != (n == 0):
+		if panel.place.bits.get_child_count() < 3 or shown != (n + 1 if n > 0 else 0) or panel.you_frame.visible != (n == 0):
 			bad.append("%s %d" % [ev, shown])
 		if n > 0:
 			var me: PersonPortrait = panel.place.folk.get_child(shown - 1)

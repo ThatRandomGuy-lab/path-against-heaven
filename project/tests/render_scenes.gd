@@ -2,6 +2,9 @@ extends SceneTree
 ## Pictures of event scenes: places mixed from pieces, people from parts (DESIGN/27).
 ## godot --path project -s res://tests/render_scenes.gd -- <out dir> [ids...]
 func _initialize() -> void:
+	_run.call_deferred()   # portraits need the tree
+
+func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	var out: String = a[0]
 	var ids := Array(a.slice(1))
@@ -37,7 +40,7 @@ func _initialize() -> void:
 		v.show_people(Cast.people(l, id, cg), Looks.layers(c.person(), c.age_years(), c.lifespan(), c.sect, c.rank))
 		n += 1
 		if n % 12 == 0 or n == ids.size():
-			for k in 4:
+			for k in 8:
 				await process_frame
 			var im := root.get_texture().get_image()
 			im.resize(1890, 1085, Image.INTERPOLATE_LANCZOS)

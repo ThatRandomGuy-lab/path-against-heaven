@@ -41,7 +41,7 @@ func _run() -> void:
 		pages += 1
 		var pg: Dictionary = p.page()
 		await process_frame
-		check(ResourceLoader.exists("res://art/story/%s.jpg" % pg.art), "%s has its painting" % pg.id)
+		check(Cast.data().places.has(pg.art) and p.shown == pg.art and p.art.bits.get_child_count() >= 3, "%s has its place" % pg.id)
 		var bottom: float = p.row.get_global_rect().end.y
 		var top: float = p.text.get_global_rect().position.y
 		check(top >= -1.0 and bottom <= root.get_visible_rect().size.y + 1.0, "%s fits on the screen (%d to %d)" % [pg.id, int(top), int(bottom)])

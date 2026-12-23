@@ -68,7 +68,7 @@ static func _grudge(p: Dictionary, who: String, w: float, day: float, why: Strin
 	var g: Dictionary = p.grudge.get(who, {"n": 0.0, "day": day, "why": why})
 	g.n = snappedf(float(g.n) + w * clampf(1.0 - int(p.nat[0]) / 250.0 - int(p.nat[1]) / 300.0, 0.5, 1.6), 0.1)
 	g.day = day
-	if absf(w) >= 10.0 or String(g.why) == "":
+	if absf(w) >= 10.0 and not why.begins_with("You defeated") or String(g.why) == "":   # a duel is the answer to a grudge, not its reason
 		g.why = why
 	if float(g.n) <= SLIGHT:
 		p.grudge[who] = g
@@ -210,7 +210,7 @@ static func meet(l: Life, p: Dictionary, q: Dictionary, day: float, r: RandomNum
 		p.ties[q.id] = "rival"
 		q.ties[p.id] = "rival"
 
-static func duel(l: Life, p: Dictionary, q: Dictionary, day: float, r: RandomNumberGenerator) -> void:
+static func duel(l: Life, p: Dictionary, q: Dictionary, day: float, r: RandomNumberGenerator) -> Dictionary:
 	var a := Souls.power(p) + r.randf_range(-3.0, 3.0) - float(p.inj) / 60.0
 	var b := Souls.power(q) + r.randf_range(-3.0, 3.0) - float(q.inj) / 60.0
 	var win: Dictionary = p if a >= b else q
@@ -236,6 +236,7 @@ static func duel(l: Life, p: Dictionary, q: Dictionary, day: float, r: RandomNum
 		Deeds.add(l, "duel", win.id, lose.id, 0.0, 8.0 + 4.0 * int(win.realm), p.loc, day)
 	if why != "":
 		Souls._tell(l, win, day, 8.0 + 6.0 * int(win.realm), "%s and %s have fought at %s. The reason is old: %s" % [p.name, q.name, place, why])
+	return win
 
 ## Whom this person wants to punish now: {} or {who, lv, why}. The hot-blooded dare it earlier.
 static func wants_revenge(l: Life, p: Dictionary, day: float) -> Dictionary:

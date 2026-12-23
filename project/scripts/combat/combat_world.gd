@@ -88,7 +88,7 @@ var life_opts := {}                 # M1a: fights launched from the cave residen
 var enemy_scale := 1.0
 var kills_by_type := {}
 var heaven: Actor = null            # tribulation: the unseen source of heavenly lightning
-var trib_phase := -1                # tribulation: 0..2 lightning waves, 3 = shadow self
+var trib_phase := -1                # tribulation: 0..2 lightning waves (5 and 8 for the later steps), then the shadow self
 var trib_t := 0.0
 var trib_next := 0.0
 
@@ -132,6 +132,7 @@ func setup(p_mode: String, opts: Dictionary = {}) -> void:
 		"tribulation": _build_tribulation(opts)
 		"encounter": _build_encounter(opts)
 	_add_companions(int(opts.get("companions", 0)) if mode != "stress" else 0)
+	_add_allies(opts.get("allies", []))   # DESIGN/39: friends of your life
 	situational = opts.get("situational", "none")
 	if camera:
 		camera.limit_left = int(bounds.position.x)
@@ -231,6 +232,36 @@ func _add_companions(n: int) -> void:
 		a.basic_spec.interval *= 1.2
 		if d.has("swords"):
 			a.set_sword_count(d.swords)
+		actors.append(a)
+		party.append(a)
+		var b := Brain2D.new(a, "companion", "balanced", rng.randi())
+		b.pref_range = 360.0 if d.form in ["spell", "finger"] else 160.0
+		b.priority = ["t0", "t1", "t2"]
+		brains[a] = b
+
+## DESIGN/39 A: people of the world who travel with you, with their own look, name, art and strength.
+func _add_allies(them: Array) -> void:
+	for i in them.size():
+		var d: Dictionary = them[i]
+		var a := Actor.new()
+		a.fname = d.name
+		a.position = clamp_to_walkable(hero.position + Vector2(-110, -90 + 180 * i), 26.0)
+		entities.add_child(a)
+		a.setup(self, (d.look as Dictionary).get("rig", "m_v2"), 0.16, 0)
+		a.set_look(d.look)
+		a.radius = 26.0
+		a.max_hp = float(d.hp)
+		a.hp = a.max_hp
+		a.power = float(d.power)
+		a.realm_tier = float(d.tier)
+		a.realm_name = d.realm
+		a.element = d.element
+		a.loadouts = [{"basic": {"form": d.form, "affixes": [], "mastery": 5}, "techs": d.techs, "divine": "", "mystic": "", "move": "cloud_step", "auto": {}}]
+		a.rebuild_basic()
+		a.basic_spec.interval *= 1.2
+		a.set_meta("soul", String(d.id))
+		if d.form == "sword":
+			a.set_sword_count(2)
 		actors.append(a)
 		party.append(a)
 		var b := Brain2D.new(a, "companion", "balanced", rng.randi())
@@ -484,9 +515,10 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
 		boss = spawn_enemy("elder", arena_center + Vector2(380, 0), 0)
 		brains[boss].aggro_all()
 
-## M1a tribulation: three waves of heavenly lightning, then the heart demon (your shadow self).
+## M1a tribulation: three waves of heavenly lightning, then the heart demon (your shadow self). DESIGN/39 G: six waves for
+## the Golden Core, nine for the Nascent Soul (opts.trib, from GoldenCore.STORMS).
 func _build_tribulation(opts: Dictionary) -> void:
-	title = "Foundation Establishment Tribulation"
+	title = String(_storm().title)
 	zoom_target = 0.95
 	bounds = Rect2(0, 0, 2400, 1500)
 	arena_center = Vector2(1200, 760)
@@ -506,46 +538,55 @@ func _build_tribulation(opts: Dictionary) -> void:
 	trib_phase = 0
 	trib_t = 0.0
 	trib_next = 1.2
-	message.emit("Heavenly Tribulation descends. Endure three waves of lightning.", Color(0.85, 0.85, 1.0))
+	message.emit("Heavenly Tribulation descends. Endure %s waves of lightning." % GoldenCore.COUNT[int(_storm().waves)], Color(0.85, 0.85, 1.0))
+
+func _storm() -> Dictionary:
+	return life_opts.get("trib", GoldenCore.STORMS[2])
 
 func _trib_waves() -> int:
-	return 4 if life_opts.get("jealousy", false) else 3   # M1b.2: the Heaven-Envied Body's Jealousy wave
+	return int(_storm().waves) + (1 if life_opts.get("jealousy", false) else 0)   # M1b.2: the Heaven-Envied Body's Jealousy wave
 
 func _step_tribulation(dt: float) -> void:
 	if trib_phase < 0 or trib_phase >= _trib_waves():
 		return
 	trib_t += dt
 	trib_next -= dt
-	var wave_len := 11.0
+	var st := _storm()
+	var wave_len := float(st.len)
+	var jealous := trib_phase >= int(st.waves)
 	if trib_next <= 0.0 and hero.alive():
 		# one telegraphed bolt aimed at the cultivator (dodge it) + scattered bolts that deny ground; denser each wave.
 		# Tuned so a typical player ends the three waves at roughly a third of their health.
-		var n := 1 + mini(trib_phase, 3)
-		var dmg: float = hero.max_hp * 0.05 * float(life_opts.get("trib_dmg", 1.0)) * (1.4 if trib_phase >= 3 else 1.0)
+		var k_storm := float(trib_phase) / float(int(st.waves) - 1)   # 0 in the first wave, 1 in the last
+		var n := 4 if jealous else 1 + roundi(k_storm * (int(st.most) - 1))
+		var dmg: float = hero.max_hp * float(st.bolt) * float(life_opts.get("trib_dmg", 1.0)) * (1.4 if jealous else 1.0)
 		for k in n:
 			var off := Vector2.ZERO
 			if k > 0:
 				off = Vector2.RIGHT.rotated(rng.randf() * TAU) * rng.randf_range(150.0, 420.0) * Vector2(1.0, 0.65)
 			strike(heaven, hero.position + off, 90.0, dmg, Color(0.8, 0.85, 1.0), 0.8, {"stun": 0.25}, 140.0, true, "", "lightning")
-		trib_next = [1.2, 1.0, 0.8, 0.7][mini(trib_phase, 3)] * rng.randf_range(0.85, 1.15)
+		trib_next = (0.7 if jealous else lerpf(st.gap[0], st.gap[1], k_storm)) * rng.randf_range(0.85, 1.15)
 	if trib_t >= wave_len:
 		trib_t = 0.0
 		trib_phase += 1
 		if trib_phase < _trib_waves():
-			message.emit("Wave %d." % (trib_phase + 1) if trib_phase < 3 else "Heaven's jealousy: a fourth wave, gold and white, aimed only at you.", Color(0.85, 0.85, 1.0) if trib_phase < 3 else Color(1.0, 0.9, 0.5))
+			var envy := trib_phase >= int(st.waves)
+			message.emit("Wave %d." % (trib_phase + 1) if not envy else "Heaven's jealousy: a %s wave, gold and white, aimed only at you." % {3: "fourth", 6: "seventh", 9: "tenth"}.get(trib_phase, "last"), Color(0.85, 0.85, 1.0) if not envy else Color(1.0, 0.9, 0.5))
 			shake(0.3, 10.0)
 		else:
 			_spawn_shadow()
 
 func _spawn_shadow() -> void:
 	var a := Actor.new()
-	a.fname = "Heart Demon · " + hero.fname
+	var child: Dictionary = life_opts.get("child", {})   # DESIGN/39 G: at the Nascent Soul it is you at the age of your first step
+	var look: Dictionary = child if not child.is_empty() else hero.look
+	a.fname = "Heart Demon · " + hero.fname if child.is_empty() else "The child you were"
 	a.realm_name = hero.realm_name
 	a.realm_tier = hero.realm_tier
 	a.position = arena_center + Vector2(380, 0)
 	entities.add_child(a)
-	a.setup(self, hero.look.rig, 0.17, 1, hero.look.get("body", {}), hero.look.get("style", ""))
-	a.set_look(hero.look)
+	a.setup(self, look.rig, 0.17 if child.is_empty() else 0.145, 1, look.get("body", {}), look.get("style", ""))
+	a.set_look(look)
 	a.kind = "human"
 	a.radius = hero.radius
 	a.max_hp = hero.max_hp * float(life_opts.get("shadow_hp", 1.0)); a.hp = a.max_hp
@@ -566,7 +607,7 @@ func _spawn_shadow() -> void:
 	brains[a] = b
 	b.aggro_all()
 	boss = a
-	message.emit("Your heart demon steps out of the lightning: yourself, without mercy.", Color(0.8, 0.6, 1.0))
+	message.emit("Your heart demon steps out of the lightning: yourself, without mercy." if child.is_empty() else "The child you were.", Color(0.8, 0.6, 1.0))
 	shake(0.4, 12.0)
 
 ## venom serpent: a lobbed glob (visible arc) that splashes and leaves a poison puddle
@@ -1067,7 +1108,11 @@ func life_result() -> Dictionary:
 	if hero:
 		for it in hero.items:
 			items[it.id] = int(it.count)
-	return {"fight": life_opts.get("fight", ""), "result": result, "kills": kills_by_type.duplicate(),
+	var allies := {}
+	for a in party:
+		if a.has_meta("soul"):
+			allies[a.get_meta("soul")] = a.alive()
+	return {"fight": life_opts.get("fight", ""), "result": result, "allies": allies, "kills": kills_by_type.duplicate(),
 		"nirvana_used": get_meta("nirvana_used", false), "defeated": defeated.duplicate(true),
 		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs, "materials": materials.duplicate(), "gear": gear_loot.duplicate(),
 		"manuals": hero.manuals.duplicate(true) if hero else [], "combat_items": items,

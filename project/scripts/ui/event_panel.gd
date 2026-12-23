@@ -450,7 +450,7 @@ func _x_mat(name, n):
 	return true
 
 func _x_insight(frac):
-	var b: float = life.c.needed() * float(frac)
+	var b: float = GoldenCore.lesson_bar(life.c) * float(frac)
 	life.c.base = minf(life.c.base + b, life.c.needed() * 1.5)
 	return roundi(b)
 
@@ -601,6 +601,8 @@ func _x_realm_pass(id, n):
 
 func _x_realm_clear(id):
 	SecretRealm.clear(life, String(id))
+	for t in Craft.from_realm(life, String(id)):   # DESIGN/39 E: a hidden recipe
+		life.news.append(t)
 	return true
 
 ## An inheritance manual of the given grade, in a weapon form you do not have yet (palm first); returns its name.

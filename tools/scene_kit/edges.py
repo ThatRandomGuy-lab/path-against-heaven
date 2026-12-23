@@ -10,7 +10,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ART = os.path.join(ROOT, "project", "art", "scene")
 # straight by nature: boards, posts, furniture, houses seen from the front. Everything else that ends straight is a cut.
 STRAIGHT = {"obj_window": "ltrb", "obj_screen": "lrb", "obj_board": "b", "obj_bed": "lrb", "obj_desk": "lrb", "obj_table_low": "b", "obj_cage": "ltrb", "obj_cell_window": "ltrb",
-            "obj_goboard": "lrb", "obj_banner": "ltrb", "obj_lamp_floor": "ltrb", "obj_house": "b", "obj_hut": "b", "obj_stall": "b", "obj_gate": "b", "obj_puppet": "", "obj_rug": "lr", "obj_rail": "lr", "obj_tablets": "lr", "obj_hall": "b"}
+            "obj_goboard": "lrb", "obj_banner": "ltrb", "obj_lamp_floor": "ltrb", "obj_house": "b", "obj_hut": "b", "obj_stall": "b", "obj_gate": "b", "obj_puppet": "", "obj_rug": "lr", "obj_rail": "lr", "obj_tablets": "lr", "obj_hall": "b", "obj_anvil": "t"}
 _im = {}
 
 

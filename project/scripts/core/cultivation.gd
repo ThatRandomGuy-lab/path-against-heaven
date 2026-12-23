@@ -98,6 +98,10 @@ const HUB_ITEMS := {
 	"lamp_scroll": {"name": "Soul-Transfer Lamp Art", "cost": 4200, "market": 6000, "desc": "A demonic art: with a Soul Lamp and a captive, escape death into the captive's body (needs Soul 50)."},
 	"soul_lamp": {"name": "Soul Lamp", "cost": 600, "market": 800, "desc": "Prepared for the Soul-Transfer Lamp Art. Burns once."},
 	"marrow_pill": {"name": "Marrow-Setting Pill", "cost": 240, "market": 320, "desc": "Taken before a graft: +15% success."},
+	# DESIGN/39: the two great pills. No shop sells them: brewed, found, or won at the Wanbao auction
+	"core_pill": {"name": "Core-Condensing Pill", "cost": 0, "market": 0, "worth": 2600, "desc": "Needed to condense your Golden Core at the Peak of Foundation Establishment."},
+	"soul_pill": {"name": "Soul-Birth Pill", "cost": 0, "market": 0, "worth": 14000, "desc": "Needed to give birth to your Nascent Soul at the Peak of Core Formation."},
+	"escape_talisman": {"name": "Life-Saving Talisman", "cost": 0, "market": 240, "desc": "Burns by itself when you are defeated, and carries you away: no wound, and nothing is taken."},
 	# M1b.3: hiding your root at a Testing Stone (black market)
 	"veil_talisman": {"name": "Root-Veiling Talisman 敛根符", "cost": 0, "market": 90, "desc": "Carry it to a Testing Stone: hiding your root is much easier. Used up when you hide."},
 }
@@ -177,11 +181,15 @@ static func combat_element(root: Dictionary) -> String:
 static func lifespan(realm: int) -> float:
 	return float(LIFESPAN[clampi(realm, 0, LIFESPAN.size() - 1)])
 
+## DESIGN/39 "Numbers to hold": the bars of the four stages of Foundation, Core Formation and Nascent Soul. Tuned in
+## tests/test_golden_core.gd: 60-110 years from Foundation to Core for a common root, 120-260 to the Nascent Soul.
+const BARS := {2: [4000.0, 6400.0, 17000.0, 33000.0], 3: [36000.0, 40000.0, 44000.0, 50000.0], 4: [90000.0, 130000.0, 190000.0, 280000.0]}
+
 ## Base needed to fill the current layer/stage bar.
 static func base_needed(realm: int, layer: int) -> float:
 	if realm <= 1:
 		return 100.0 * pow(1.25, layer - 1)
-	return 4000.0 * pow(2.2, realm - 2) * pow(1.6, layer)
+	return float(BARS[clampi(realm, 2, 4)][clampi(layer, 0, 3)])
 
 static func realm_label(realm: int, layer: int) -> String:
 	if realm <= 0:
@@ -272,5 +280,6 @@ static func gain_per_day(c: Cultivator, density := 1.0, place := 1.0) -> float:
 		g *= 0.7
 	if c.realm >= 2 and c.foundation >= 0:
 		g *= FOUNDATION_SPEED[c.foundation]
+	g *= GoldenCore.speed(c)   # DESIGN/39 G
 	g *= float(REALM_GAIN.get(c.realm, 1.0))   # M1b.2c: faster Qi Condensation only
 	return g

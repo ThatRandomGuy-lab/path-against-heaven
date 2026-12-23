@@ -2,6 +2,9 @@ extends SceneTree
 ## Contact sheets of the scene kit (DESIGN/33): every place with layers, without people or with (-- <out dir> [folk] names or prefixes...)
 ## xvfb-run -a godot --rendering-driver opengl3 -s res://tests/render_kit.gd -- /tmp/out folk sc_
 func _initialize() -> void:
+	_run.call_deferred()   # portraits need the tree
+
+func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	var out: String = a[0]
 	var want := Array(a.slice(1))
@@ -42,7 +45,7 @@ func _initialize() -> void:
 				t.add_theme_constant_override("outline_size", 6)
 				v.add_child(t)
 				made.append(v)
-			for k in 4:
+			for k in 8:
 				await process_frame
 			var f := "%s/kit_%s%d.jpg" % [out, "wide_" if wide else "", page]
 			root.get_texture().get_image().save_jpg(f, 0.9)

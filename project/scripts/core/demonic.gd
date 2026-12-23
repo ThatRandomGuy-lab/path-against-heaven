@@ -69,6 +69,9 @@ static func capture(l: Life, d: Dictionary) -> String:
 	l.c.add_log("Took %s captive with a Binding Talisman." % d.name)
 	return "A Binding Talisman closes around the meridians of %s. You have a captive." % d.name
 
+static func devour_gain(c: Cultivator, d: Dictionary) -> float:
+	return 0.35 * GoldenCore.victim_bar(c, int(d.get("realm", 1)), int(d.get("layer", 1))) * (1.0 + c.tmod("demonic"))
+
 ## Devour: 35% of the victim's layer bar becomes your base.
 static func devour(l: Life, d: Dictionary) -> String:
 	var c := l.c
@@ -76,7 +79,7 @@ static func devour(l: Life, d: Dictionary) -> String:
 		return ""
 	var vr := int(d.get("realm", 1))
 	var vl := int(d.get("layer", 1))
-	var gain := 0.35 * Cultivation.base_needed(vr, vl) * (1.0 + c.tmod("demonic"))
+	var gain := devour_gain(c, d)
 	c.base = minf(c.base + gain, c.needed() * 1.5)
 	var higher := vr > c.realm or (vr == c.realm and vl > c.layer)
 	var imp := add_impurity(l, 20.0 if higher else 8.0)
@@ -152,7 +155,7 @@ static func sacrifice(l: Life, idx: int) -> String:
 	cap.remove_at(idx)
 	c.flags["captives"] = cap
 	var mortal := String(v.kind) == "mortal"
-	var gain := c.needed() * (0.3 if mortal else 1.0) * (1.0 + c.tmod("demonic"))
+	var gain := GoldenCore.lesson_bar(c) * (0.3 if mortal else 1.0) * (1.0 + c.tmod("demonic"))
 	c.base = minf(c.base + gain, c.needed() * 1.5)
 	add_impurity(l, 12.0)
 	karma(l, -15.0 if mortal else -10.0)
@@ -189,6 +192,7 @@ static func try_soul_escape(l: Life, cause: String) -> bool:
 		c.layer = int(host.get("layer", 1)) if c.realm == hr else (Cultivation.QC_LAYERS if c.realm == 1 else 3)
 	c.base = 0.0
 	c.foundation = -1 if c.realm < 2 else maxi(0, c.foundation - 1)
+	c.core = 0 if c.realm < 3 else mini(9, c.core + 1)   # DESIGN/39 G
 	c.birth_day = c.day - l.rng.randf_range(19.0, 30.0) * Cultivation.DAYS_PER_YEAR
 	c.attrs["body"] = float(l.rng.randi_range(8, 22))
 	c.attrs["vitality"] = float(l.rng.randi_range(8, 22))

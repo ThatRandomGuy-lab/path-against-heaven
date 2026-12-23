@@ -138,7 +138,7 @@ static func month(l: Life) -> void:
 	if l.c.day - float(s.get("insight", -1000.0)) < Cultivation.DAYS_PER_YEAR:
 		return
 	s["insight"] = l.c.day
-	var b: float = l.c.needed() * 0.1
+	var b: float = GoldenCore.lesson_bar(l.c) * 0.1
 	l.c.base += b
 	l.news.append("The gem gives back an insight of the Jiuchong Sovereign (+%d cultivation base)." % roundi(b))
 

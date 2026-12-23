@@ -52,6 +52,7 @@ var location := ""               # M1b: where you are on the map (WorldMap.LOCAT
 var caves := {}                  # M1b: loc id -> {qi, kind: own|rent, until}
 var foundation := -1             # M1b.1: foundation grade 0..4 (Cultivation.FOUNDATION), -1 before Foundation
 var foundation_score := 0.0
+var core := 0                    # DESIGN/39 G: grade of your Golden Core, 9 (Ninth) .. 1 (First), 0 = none (GoldenCore)
 var gear := {}                   # M1b.1: owned equipment id -> count
 var equipped := {"head": "", "robe": "", "belt": "", "boots": "", "weapon": "", "pendant": "", "ring1": "", "ring2": "", "artifact1": "", "artifact2": "", "flying": ""}
 var deviation_day := -100000.0   # last qi deviation (hurts the foundation if recent)
@@ -190,7 +191,7 @@ func to_dict() -> Dictionary:
 	for k in ["name", "surname", "given", "gender", "start", "sect", "rank", "shown_root", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
 			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
-			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "look", "flags", "log", "chronicle", "stats"]:
+			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "core", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "look", "flags", "log", "chronicle", "stats"]:
 		d[k] = get(k)
 	return d
 
@@ -210,6 +211,7 @@ static func from_dict(d: Dictionary) -> Cultivator:
 		if t.has("stage"):
 			t["stage"] = int(t.stage)
 	c.foundation = int(c.foundation)
+	c.core = clampi(int(c.core), 0, 9)
 	c.shown_root = int(c.shown_root)
 	for slot in Gear.SLOTS:
 		if not c.equipped.has(slot):

@@ -4,7 +4,7 @@ extends Control
 ## the people of an event in front and you beside them. No place is one whole painting.
 ## A layer: {p: part, at: [middle, lower edge], s: size (or [x, y]), flip, a: see-through, rot: degrees, add: light,
 ##   grade: {turn, sat, tint, light}, move: drift | flicker | sway | pulse | rise | fall | twinkle, speed, amount,
-##   air: stands or hangs free (no shadow under it), fill: covers the whole frame}
+##   air: hangs free or stands on something else (no shadow under it)}
 
 const SIZE := Vector2(680, 994)   # the frame that `at` is measured in
 const WIDE := Vector2(1920, 1080) # the same for "wide": true
@@ -88,13 +88,9 @@ func _layer(d: Dictionary, i: int) -> void:
 		return
 	var s: Variant = d.get("s", 1.0)
 	var box := tex.get_size() * (Vector2(s[0], s[1]) if s is Array else Vector2(float(s), float(s)))
-	if d.get("fill", false):   # over the whole frame, cut off at the sides
-		var k := maxf(frame.x / box.x, frame.y / box.y)
-		box *= k
-	var at: Array = d.get("at", [frame.x / 2.0, (frame.y + box.y) / 2.0 if d.get("fill", false) else frame.y])
-	var foot := Vector2(at[0], at[1])
+	var foot := Vector2(d.at[0], d.at[1])
 	if String(d.p).begins_with("obj_") and not d.get("air", false):
-		var w := box.x * float(d.get("shadow", 1.0))
+		var w := box.x
 		_put({"a": 0.6}, part("fx_shadow"), Vector2(w * 1.12, clampf(w * 0.17, 8.0, 90.0)), foot + Vector2(0, clampf(w * 0.055, 3.0, 30.0)), 0)
 	_put(d, tex, box, foot, i)
 

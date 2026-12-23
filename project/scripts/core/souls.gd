@@ -134,7 +134,7 @@ static func layers(l: Life, p: Dictionary) -> Array:
 	return Looks.layers(p.look, age(p, l.c.day), lifespan(p), p.sect, p.rank)
 
 static func title(p: Dictionary) -> String:
-	return ("Wandering cultivator" if p.sect == "" else "%s of the %s" % [String(Cultivation.RANKS.get(p.rank, "Elder")).capitalize() if p.rank != "elder" else "Elder", p.sect])
+	return ("Rogue cultivator" if p.sect == "" else "%s of the %s" % [String(Cultivation.RANKS.get(p.rank, "Elder")).capitalize() if p.rank != "elder" else "Elder", p.sect])
 
 static func where(l: Life, loc: String) -> Array:
 	return living(l).filter(func(p): return p.loc == loc)
@@ -168,6 +168,9 @@ static func month(l: Life) -> void:
 	Deeds.month(l, day, dice(l, "deeds|%d" % int(s.m)))
 	Sects.month(l, day, dice(l, "sects|%d" % int(s.m)))
 	Contest.month(l, day, dice(l, "contest|%d" % int(s.m)))
+	Nature.month(l, dice(l, "nature|%d" % int(s.m)))
+	Goods.month(l, day, dice(l, "goods|%d" % int(s.m)))
+	Party.follow(l)
 	_newcomers(l, day, dice(l, "new|%d" % int(s.m)))
 	_town(l, day)
 	if float(l.world.get("shut", 0.0)) <= 0.0:   # you hear of great things at once, unless you sit behind a closed door
@@ -231,6 +234,13 @@ static func _live(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) 
 		_die(l, p, day, "old age")
 		return
 	var was := String(p.goal.id)
+	if was == "with":   # DESIGN/39: on the road with you
+		if Party.has(l, p.id):
+			p.loc = l.c.location
+			p.inj = maxf(0.0, float(p.inj) - MONTH)
+			_train(p, 0.8)
+			return
+		p.goal.left = 0
 	if int(p.goal.left) > 0:
 		p.goal.left = int(p.goal.left) - 1
 	else:
@@ -270,7 +280,7 @@ static func wishes(l: Life, p: Dictionary, day: float) -> Array:
 	if float(p.prog) >= 1.0 and int(p.fails) < 3 or float(p.prog) >= 1.0 and not great:
 		if not great:
 			out.append(["break", 74.0, "the bar is full"])
-		elif int(p.stones) >= int(PILL.get(int(p.realm), 0)):
+		elif int(p.stones) >= int(PILL.get(int(p.realm), 0)) or p.get("pill", false):
 			var patient := int(p.realm) == 1 and int(p.layer) < 10 + clampi(int(n[1]) / 20, 0, 4) and left > 30.0
 			if not patient:
 				out.append(["break", 78.0, "the pill is ready"])
@@ -347,7 +357,9 @@ static func _break(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator,
 	var realm := int(p.realm)
 	if realm >= 4:
 		return
-	if not forced:
+	if p.get("pill", false):   # bought from you
+		p.erase("pill")
+	elif not forced:
 		p.stones = maxi(0, int(p.stones) - int(PILL[realm]))
 	var ch: float = GREAT[realm] + (3 - int(p.root)) * 0.07 + (0.03 * (int(p.layer) - 10) if realm == 1 else 0.0) - (0.15 if forced else 0.0) + float(p.get("luck", 0.0)) + (0.2 if p.get("star", false) else 0.0)
 	if r.randf() < ch:

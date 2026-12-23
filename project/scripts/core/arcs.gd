@@ -4,19 +4,19 @@ extends RefCounted
 ## played (Ink trigger "soul"). State: life.world.arcs = {last: day, seen: {event: day}, bets: ...}; world.soul_ev = the people
 ## of the event that is playing: {ev, id, other, n}.
 
-const EVERY := 20.0
+const EVERY := 40.0
 ## id: [urgency, days until it may come again at all, days until it may come again with the same person]
 const EVENTS := {
-	"soul_mercy": [100, 0, 0], "soul_ambush": [90, 40, 200], "soul_avenger": [88, 60, 400], "soul_rival_day": [85, 0, 0], "soul_farewell": [80, 30, 100000],
-	"soul_guard": [72, 200, 900], "soul_funeral": [70, 30, 100000], "soul_debt": [68, 30, 100000], "soul_warning": [66, 60, 900], "soul_traitor": [60, 900, 100000],
-	"soul_blamed": [58, 400, 100000], "soul_wounded": [55, 150, 100000], "soul_quarrel": [50, 240, 2000], "soul_loan": [48, 300, 2500], "soul_rival_wall": [46, 500, 100000],
-	"soul_sworn": [45, 500, 100000], "soul_rival_bet": [40, 400, 2500], "soul_feast": [38, 240, 2000], "soul_pupil": [30, 700, 100000], "soul_senior": [30, 500, 100000],
-	"soul_thanks": [28, 400, 100000], "soul_drink": [26, 90, 700],
+	"soul_mercy": [100, 0, 0], "soul_ambush": [90, 120, 300], "soul_avenger": [88, 120, 600], "soul_rival_day": [85, 0, 0], "soul_farewell": [80, 30, 100000],
+	"soul_guard": [72, 500, 1500], "soul_funeral": [70, 30, 100000], "soul_debt": [68, 30, 100000], "soul_warning": [66, 240, 1500], "soul_traitor": [60, 900, 100000],
+	"soul_blamed": [58, 900, 100000], "soul_wounded": [55, 600, 100000], "soul_quarrel": [50, 900, 3600], "soul_loan": [48, 700, 3600], "soul_rival_wall": [46, 500, 100000],
+	"soul_sworn": [45, 500, 100000], "soul_rival_bet": [40, 1100, 3600], "soul_feast": [38, 700, 3600], "soul_pupil": [30, 1400, 100000], "soul_senior": [30, 1100, 100000],
+	"soul_thanks": [28, 1100, 100000], "soul_drink": [26, 400, 1800],
 }
 
 static func state(l: Life) -> Dictionary:
 	if not l.world.has("arcs"):
-		l.world["arcs"] = {"last": -1000.0, "seen": {}, "with": {}}
+		l.world["arcs"] = {"last": l.c.day, "seen": {}, "with": {}}
 	return l.world.arcs
 
 ## The event that comes now: {ev, id, other, n}, or {}.
@@ -69,7 +69,7 @@ static func candidates(l: Life, ev: String) -> Array:
 		"soul_ambush":
 			return live.filter(func(p): return Bonds.grudge(p, "me", day) >= 2 and p.goal.id == "revenge" and p.goal.to == "me" and float(p.inj) <= 0.0 and _with(l, "soul_warning", p) > 30.0 and not _killed_friend(p))
 		"soul_avenger":
-			return live.filter(func(p): return _killed_friend(p) and float(p.inj) <= 0.0 and Souls.power(p) > me - 6.0)
+			return live.filter(func(p): return _killed_friend(p) and Bonds.grudge(p, "me", day) >= 1 and float(p.inj) <= 0.0 and Souls.power(p) > me - 6.0)
 		"soul_rival_bet":
 			return near.filter(func(p): return c.sect != "" and p.sect == c.sect and absf(Souls.power(p) - me) < 3.5 and int(p.nat[3]) > 20 and float(p.inj) <= 0.0)
 		"soul_rival_day":
@@ -98,7 +98,7 @@ static func candidates(l: Life, ev: String) -> Array:
 			return near.filter(func(p): return int(p.realm) > c.realm and int(p.nat[1]) > -10 and int(p.nat[0]) > -20 and Bonds.opinion(l, p) > -15.0)
 		"soul_blamed":
 			var lie := false_story(l)
-			return [] if lie.is_empty() else near.filter(func(p): return p.id != lie.by and int(p.nat[0]) > -10)
+			return [] if lie.is_empty() else near.filter(func(p): return p.id != lie.by and p.id != lie.to and int(p.nat[0]) > -10)
 		"soul_thanks":
 			return near.filter(func(p): return Bonds.opinion(l, p) > -5.0 and float(p.met) < 0.0) if Deeds.fame(l, c.location).good >= 12.0 else []
 		"soul_quarrel":
@@ -118,7 +118,7 @@ static func _killed_friend(p: Dictionary) -> bool:
 ## A story that is told here about you and is not true: {} or the deed.
 static func false_story(l: Life) -> Dictionary:
 	for e in Deeds.all(l):
-		if String(e.get("liar", "")) == "me" and String((e.known as Dictionary).get(l.c.location, ["", "", 0])[0]) == "wrong" and float(e.good) < 0.0:
+		if String(e.get("liar", "")) == "me" and e.to != "me" and not e.get("cleared", false) and String((e.known as Dictionary).get(l.c.location, ["", "", 0])[0]) == "wrong" and float(e.good) < 0.0:
 			return e
 	return {}
 
@@ -179,7 +179,10 @@ static func word(l: Life, what: String) -> String:
 		"sect": return p.sect
 		"place": return String(l.here().get("name", ""))
 		"n": return str(int(ev.get("n", 0)))
-		"why": return String((p.get("grudge", {}).get("me", {}) as Dictionary).get("why", "It is an old story."))
+		"why":   # in a quarrel: what the other one has done
+			var whom := String(ev.get("other", "")) if String(ev.get("ev", "")) == "soul_quarrel" else "me"
+			return String((p.get("grudge", {}).get(whom, {}) as Dictionary).get("why", "It is an old story."))
+		"winner": return String(ev.get("winner", "nobody"))
 		"how": return String(p.get("how", ""))
 		"rumour":
 			var e := false_story(l) if String(ev.get("ev", "")) == "soul_blamed" else Deeds.fame(l, l.c.location).best as Dictionary
@@ -271,6 +274,12 @@ static func act(l: Life, what: String) -> void:
 		"duel":
 			var q := other(l)
 			if not q.is_empty():
-				Bonds.duel(l, p, q, l.c.day, Souls.dice(l, "quarrel|%d" % floori(l.c.day)))
+				var win := Bonds.duel(l, p, q, l.c.day, Souls.dice(l, "quarrel|%d" % floori(l.c.day)))
+				ev["winner"] = win.name
+		"clear":   # the false story is corrected here, and the truth travels on
+			var e := false_story(l)
+			if not e.is_empty():
+				e.known[l.c.location][0] = "true"
+				e["cleared"] = true
 	if String(ev.get("ev", "")) == "soul_rival_day":
 		p.erase("bet")

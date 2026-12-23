@@ -37,9 +37,9 @@ func _initialize() -> void:
 	var no_img := []
 	for id in idx:
 		var cg := String(idx[id].cg)   # "p_<id>": a person's portrait (M1b.3 E)
-		if not (People.LOOK.has(cg.substr(2)) if cg.begins_with("p_") else ResourceLoader.exists("res://art/events/%s.jpg" % cg)):
+		if not (People.LOOK.has(cg.substr(2)) if cg.begins_with("p_") else Cast.data().places.has(cg)):
 			no_img.append(id)
-	check(no_img.is_empty(), "every event's illustration is painted (%s)" % str(no_img))
+	check(no_img.is_empty(), "every event's illustration has a recipe (%s)" % str(no_img))
 	# play every event 10 times with random choices
 	var panel := EventPanel.new()
 	panel.auto = true

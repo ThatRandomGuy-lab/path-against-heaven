@@ -109,7 +109,7 @@ static func face(l: Life, p: Dictionary) -> String:
 	return {"righteous": "calm", "ruthless": "cold", "calm": "calm", "hot": "smile", "honest": "calm", "cunning": "sneer", "proud": "proud", "humble": "shy", "loyal": "smile", "free": "joy"}[Souls.leaning(p)]
 
 const GOAL_TEXT := {"train": "Trains every day.", "break": "Prepares for a breakthrough.", "earn": "Earns spirit stones.", "travel": "Travels.", "heal": "Recovers from wounds.",
-	"flee": "Has fled from home.", "live": "Fights against the end of life.", "befriend": "Looks for company.", "revenge": "Seeks revenge."}
+	"flee": "Has fled from home.", "live": "Fights against the end of life.", "befriend": "Looks for company.", "revenge": "Seeks revenge.", "with": "Travels with you."}
 
 ## The biography: a few lines.
 static func life(p: Dictionary, day: float) -> Array:

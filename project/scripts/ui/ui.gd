@@ -110,8 +110,11 @@ static func minimize() -> void:
 ## M1b.1b: the painted icon for an item, quick item, gear piece or material id (null if none).
 static func item_icon(id: String) -> Texture2D:
 	var alias := {"Coarse Beast Hide": "mat_pelt", "Beast Bone": "mat_tusk", "pill_vitality": "vitality_pill", "Spirit Wolf Pelt": "mat_pelt", "Iron Tusk": "mat_tusk", "Spirit Ape Hide": "mat_hide",
-		"Venom Sac": "mat_venom", "Thunder Feather": "mat_feather"}
-	var n: String = alias.get(id, id)
+		"Venom Sac": "mat_venom", "Thunder Feather": "mat_feather",
+		"Spirit Grass": "herb_grass", "Moondew Flower": "herb_moondew", "Blood Ginseng": "herb_ginseng", "Ghost-Cap Mushroom": "herb_ghostcap", "Frost Lotus": "herb_lotus", "Flame-Heart Fruit": "herb_flame",
+		"Thunder Moss": "herb_moss", "Purple Lingzhi": "herb_lingzhi", "Dragon-Beard Vine": "herb_vine", "Nine-Leaf Soul Flower": "herb_soul", "Black Iron": "ore_iron", "Red Copper": "ore_copper",
+		"Frost Silver": "ore_silver", "Star Iron": "ore_star", "Talisman Paper": "paper_blank", "Cinnabar": "paper_cinnabar", "King's Core": "core_king"}
+	var n: String = alias.get(id, Gear.base(id))
 	var p := "res://art/items/%s.png" % n
 	return load(p) if ResourceLoader.exists(p) else null
 

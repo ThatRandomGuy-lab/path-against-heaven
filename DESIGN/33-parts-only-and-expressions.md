@@ -32,6 +32,17 @@ Scenes are alive: slow, small movements. A setting turns them off.
 ### What is replaced
 All `ev_*`, `sc_*`, `op_*` pictures, the title and creation backgrounds, the two notice boards and the cards. The town and map places are mixed already; they move over to the richer parts later, place by place.
 
+### Built (scene kit)
+164 parts in `project/art/scene/`, 100 places in `project/data/places.json`, 381 Buzz. Sheets: `DESIGN/shots/scenekit_1.jpg` to `_8.jpg`.
+
+| To do this | Use |
+|---|---|
+| Add a scene | A recipe in `places.json` (all keys of a layer: head of `scripts/ui/place_view.gd`). Then `python3 tools/scene_kit/edges.py`, `test_scene_kit`, and look: `tests/render_kit.gd -- <folder> [folk] <name>` |
+| Play an event somewhere else | `"scenes": {"event": "place"}` in the same file |
+| Show a place in a menu | `PlaceView.named("place", size, focus)` |
+| Stop the movement | `PlaceView.set_moving(false, get_tree())` |
+| Cut or draw a part again | `tools/scene_kit/cut.py` (list: `cuts.json`), `fx.py` (light and air), `drawn.py`. New part files: run the import, set `mipmaps/generate=true` in their `.import`, import again |
+
 ## 3. Faces
 All painted faces of one gender have brows, eyes and mouth in the same places. So every face is split once by a tool:
 

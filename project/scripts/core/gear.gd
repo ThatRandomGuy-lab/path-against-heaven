@@ -57,8 +57,33 @@ const ITEMS := {
 const EARTH_DROPS := ["weapon_earth", "robe_earth", "acc_jade_e", "acc_tiger_e", "acc_wind_e", "head_earth", "belt_earth", "boots_earth", "art_gourd", "art_pagoda"]
 const GRADE_COL := {"mortal": Color(0.55, 0.55, 0.5), "spirit": Color(0.25, 0.5, 0.8), "earth": Color(0.75, 0.55, 0.15), "heaven": Color(0.7, 0.25, 0.75)}
 
+static var forged := {}   # DESIGN/39: pieces made in this life ("f12": {base, q, name, form ...}), set by Craft.sync
+
+## Any piece of equipment: from the list above, or one that somebody forged. {} if unknown.
+static func item(id: String) -> Dictionary:
+	if ITEMS.has(id) or not forged.has(id):
+		return ITEMS.get(id, {})
+	var f: Dictionary = forged[id]
+	var it: Dictionary = (ITEMS[f.base] as Dictionary).duplicate(true)
+	var k: float = Craft.Q_STATS[int(f.q)]
+	for s in it.stats:
+		it.stats[s] = float(it.stats[s]) * k if s != "travel" else 1.0 - (1.0 - float(it.stats[s])) * lerpf(1.0, k, 0.5)
+	for a in it.get("attrs", {}):
+		it.attrs[a] = roundi(float(it.attrs[a]) * k)
+	it.price = roundi(float(it.price) * float(Craft.Q_PRICE[int(f.q)]))
+	it["q"] = int(f.q)
+	if String(f.name) != "":
+		it.name = f.name
+	else:
+		it.name = "%s %s" % [{1: "Crude", 3: "Fine", 4: "Peerless"}.get(int(f.q), ""), it.name]
+	return it
+
+## The id whose picture this piece uses.
+static func base(id: String) -> String:
+	return String(forged[id].base) if forged.has(id) else id
+
 static func item_type(id: String) -> String:
-	return String(ITEMS.get(id, {}).get("slot", ""))
+	return String(item(id).get("slot", ""))
 
 ## Slots that accept an item ("ring1", "ring2" for a ring...).
 static func slots_for(id: String) -> Array:
@@ -66,12 +91,12 @@ static func slots_for(id: String) -> Array:
 	return SLOTS.filter(func(s): return SLOT_TYPE[s] == t)
 
 static func item_name(id: String, form := "sword") -> String:
-	var it: Dictionary = ITEMS.get(id, {})
+	var it: Dictionary = item(id)
 	var n := String(it.get("name", id))
 	return n % Arts.FORMS[form].name if n.contains("%s") else n
 
 static func describe(id: String) -> String:
-	var it: Dictionary = ITEMS.get(id, {})
+	var it: Dictionary = item(id)
 	var st: Dictionary = it.get("stats", {})
 	var out := []
 	if st.has("power"): out.append("+%d%% power" % roundi(float(st.power) * 100))
@@ -96,9 +121,9 @@ static func totals(equipped: Dictionary) -> Dictionary:
 	var t := {"power": 0.0, "hp": 0.0, "dr": 0.0, "qi_regen": 0.0, "crit": 0.0, "move": 0.0, "qi": 0.0, "stamina": 0.0, "travel": 1.0}
 	for slot in equipped:
 		var id := String(equipped[slot])
-		if id == "" or not ITEMS.has(id):
+		if id == "" or item(id).is_empty():
 			continue
-		var st: Dictionary = ITEMS[id].stats
+		var st: Dictionary = item(id).stats
 		for k in st:
 			if k == "travel":
 				t.travel = minf(float(t.travel), float(st.travel))
@@ -111,8 +136,8 @@ static func attr_bonus(equipped: Dictionary, k: String) -> float:
 	var t := 0.0
 	for slot in equipped:
 		var id := String(equipped[slot])
-		if id != "" and ITEMS.has(id):
-			t += float(ITEMS[id].get("attrs", {}).get(k, 0.0))
+		if id != "" and not item(id).is_empty():
+			t += float(item(id).get("attrs", {}).get(k, 0.0))
 	return t
 
 ## The artifact skills on Z and C ([skill id, level] each; "" when empty).
@@ -120,5 +145,5 @@ static func artifact_skills(equipped: Dictionary, realm: int) -> Array:
 	var out := []
 	for s in ["artifact1", "artifact2"]:
 		var id := String(equipped.get(s, ""))
-		out.append([String(ITEMS.get(id, {}).get("skill", "")), 2 if realm >= 2 else 1] if id != "" else ["", 0])
+		out.append([String(item(id).get("skill", "")), 2 if realm >= 2 else 1] if id != "" else ["", 0])
 	return out

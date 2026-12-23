@@ -43,6 +43,7 @@ static func start_new(cv: Cultivator, seed_val: int, p_slot := "life1") -> Life:
 	l.rng.seed = seed_val
 	l.slot = p_slot
 	current = l
+	Craft.sync(l)
 	l.autosave("A new life begins.")
 	return l
 
@@ -71,6 +72,7 @@ static func from_dict(d: Dictionary, p_slot: String) -> Life:
 		l.c.caves = {WorldMap.start_location(l.c.start): {"qi": WorldMap.START_CAVE_QI, "kind": "own", "until": -1.0}}
 	Story.adopt(l)   # DESIGN/32
 	Souls.in_order(l)
+	Craft.sync(l)   # DESIGN/39: the pieces forged in this life
 	return l
 
 ## Heaven-Defier keeps one ironman save written on every autosave; others autosave to their slot.
@@ -216,6 +218,7 @@ func travel_leg(to: String) -> bool:
 		return false
 	var alive_after := pass_time(float(days) * travel_mult(), true, Cultivation.ROAD_RATE)
 	c.location = to
+	Party.follow(self)
 	return alive_after
 
 ## M1b.1: travel days are multiplied by your best flying treasure (×1 on foot).
@@ -225,7 +228,7 @@ func travel_mult() -> float:
 # ---------------------------------------------------------------- M1b.1: equipment
 ## M1b.2b: equip into a given slot, or the first free slot that fits (rings and artifacts have two).
 func equip(id: String, slot := "") -> bool:
-	if not Gear.ITEMS.has(id):
+	if Gear.item(id).is_empty():
 		return false
 	var owned := int(c.gear.get(id, 0))
 	var worn := c.equipped.values().count(id)
@@ -261,7 +264,7 @@ func gear_price(id: String, store: String) -> int:
 	var mk: Dictionary = WorldMap.MARKETS.get(store, {})
 	if not (mk.get("gear", []) as Array).has(id):
 		return 0
-	return int(round(int(Gear.ITEMS[id].price) * float(mk.get("buy", 1.0)) * charm_mult() * Prices.mult(self, id, store) * CityLaw.markup(self, store) * Wishes.discount(self, store)))
+	return int(round(int(Gear.item(id).price) * float(mk.get("buy", 1.0)) * charm_mult() * Prices.mult(self, id, store) * CityLaw.markup(self, store) * Wishes.discount(self, store)))
 
 func buy_gear(id: String, store: String) -> bool:
 	var p := gear_price(id, store)
@@ -274,7 +277,7 @@ func buy_gear(id: String, store: String) -> bool:
 	return true
 
 func gear_value(id: String, store: String) -> int:
-	return int(round(int(Gear.ITEMS[id].price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0)) * charm_mult(true) * Prices.mult(self, id, store)))
+	return int(round(int(Gear.item(id).price) * 0.4 * float(WorldMap.MARKETS[store].get("sell", 1.0)) * charm_mult(true) * Prices.mult(self, id, store)))
 
 ## Markets buy gear you are not wearing at 40% of its price.
 func sell_gear(id: String, store: String) -> int:
@@ -456,13 +459,13 @@ func grow_major() -> Array:
 	var lines := []
 	for k in Attributes.LIST:
 		c.add_attr(k, {"body": 6.0, "soul": 6.0, "divine_sense": 10.0}.get(k, 3.0))
-	lines.append("Foundation remakes you: Body +6, Soul +6, Divine Sense +10 (it fully opens), every other attribute +3.")
+	lines.append("%s remakes you: Body +6, Soul +6, Divine Sense +10%s, every other attribute +3." % [["Foundation", "The Golden Core", "The Nascent Soul"][clampi(c.realm - 2, 0, 2)], " (it fully opens)" if c.realm <= 2 else ""])
 	match String(c.physique.get("id", "")):
 		"severed_yin":
-			lines.append("The yin cold retreats before your new foundation: your meridians will hold until about age %d." % roundi(Talents.yin_deadline(c.realm)))
+			lines.append("The yin cold retreats before your new strength: your meridians will hold until about age %d." % roundi(Talents.yin_deadline(c.realm)))
 		"calamity_poison":
 			c.doom["erosion"] = float(c.doom.get("erosion", 0.0)) * 0.5
-			lines.append("Your foundation burns away half the poison in you, and it gnaws more slowly now.")
+			lines.append("Your new strength burns away half the poison in you, and it gnaws more slowly now.")
 	lines.append_array(awaken())
 	if String(c.physique.get("id", "")) == "heaven_envied":
 		lines.append(master_curse("You lived through Heaven's jealousy. The flaw in your body closes; what is left defies Heaven."))
@@ -745,7 +748,7 @@ func _seclusion_event(months: float) -> Dictionary:
 		if r < acc:
 			match String(e[0]):
 				"insight":
-					var b := c.needed() * 0.3
+					var b := GoldenCore.insight_bar(c) * 0.3
 					c.base += b
 					if String(c.physique.get("id", "")) == "dao_embryo":   # Innate Dao Embryo: enlightenment
 						c.add_attr("comprehension", 1.0)
@@ -753,7 +756,7 @@ func _seclusion_event(months: float) -> Dictionary:
 					c.add_log("Insight during seclusion (+%d cultivation base)." % roundi(b))
 					return {"id": "insight", "text": "A flash of insight! +%d cultivation base (the gem beats faster)" % roundi(b), "stop": false}
 				"deviation":
-					c.base = maxf(0.0, c.base - c.needed() * 0.1)
+					c.base = maxf(0.0, c.base - GoldenCore.insight_bar(c) * 0.1)
 					c.injury_days = maxf(c.injury_days, rng.randf_range(30.0, 60.0))
 					c.add_log("Qi deviation: injured.")
 					c.deviation_day = c.day
@@ -774,7 +777,7 @@ func can_minor() -> bool:
 
 ## M1b.2b: the Foundation tribulation is open from QC 10 with a full bar (your note 10).
 func can_major() -> bool:
-	return c.alive and c.bar_full() and c.realm == 1 and c.layer >= Cultivation.FOUNDATION_MIN_LAYER
+	return (c.alive and c.bar_full() and c.realm == 1 and c.layer >= Cultivation.FOUNDATION_MIN_LAYER) or GoldenCore.ready(c)   # DESIGN/39 G
 
 func minor_breakthrough() -> Dictionary:
 	if not can_minor():
@@ -812,7 +815,7 @@ func minor_breakthrough() -> Dictionary:
 # ---------------------------------------------------------------- items / store
 ## Spirit stones for `n` pieces of a beast material. In the Qinghe towns the price moves, also with what you sold there.
 func material_value(name: String, n: int, store: String) -> int:
-	var each := int(Cultivation.MATERIAL_PRICES.get(name, 3)) * float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0)) * charm_mult(true)
+	var each := int(Cultivation.MATERIAL_PRICES.get(name, Craft.MATS.get(name, [3])[0])) * float(WorldMap.MARKETS.get(store, {}).get("sell", 1.0)) * charm_mult(true)
 	return Prices.sale(self, name, n, store, each) if store in Prices.STORES else n * int(round(each))
 
 ## Beast materials sell at the town market (and are kept for crafting later).
@@ -860,9 +863,17 @@ func buy(id: String, store := "market") -> bool:
 func use_item(id: String) -> String:
 	if int(c.items.get(id, 0)) <= 0:
 		return ""
+	var had := int(c.items[id])
+	var halo := Craft.HALO if Craft.fine(c, id) > 0 else 1.0   # DESIGN/39: a pill halo
+	var said := _use_item(id, halo)
+	if halo > 1.0 and int(c.items.get(id, 0)) < had:
+		Craft.swallow(c, id)
+	return said
+
+func _use_item(id: String, halo: float) -> String:
 	match id:
 		"qi_gathering":
-			var b := c.needed() * 0.12 * (1.5 if String(c.physique.get("id", "")) == "medicine_king" else 1.0) * (1.0 + c.tmod("pill"))
+			var b := GoldenCore.lesson_bar(c) * 0.12 * halo * (1.5 if String(c.physique.get("id", "")) == "medicine_king" else 1.0) * (1.0 + c.tmod("pill"))
 			c.base = minf(c.base + b, c.needed() * 1.5)
 			pass_time(1.0)
 			c.items[id] -= 1
@@ -898,7 +909,7 @@ func use_item(id: String) -> String:
 			if c.impurity <= 0.0:
 				return "There is no foreign qi in you to purge."
 			var before := c.impurity
-			c.impurity = maxf(0.0, c.impurity - 20.0 * (1.0 + c.tmod("purge")) * (1.0 + c.tmod("pill")))
+			c.impurity = maxf(0.0, c.impurity - 20.0 * halo * (1.0 + c.tmod("purge")) * (1.0 + c.tmod("pill")))
 			c.items[id] -= 1
 			return "Black sweat beads on your skin: impurity %d → %d." % [roundi(before), roundi(c.impurity)]
 		"sun_flame_fruit":
@@ -935,7 +946,7 @@ func use_item(id: String) -> String:
 			return "Kept for its purpose (%s)." % ("the Soul-Transfer Lamp Art" if id == "soul_lamp" else "grafts: +15% success")
 	if Cultivation.ATTR_PILLS.has(id):
 		var gains := []
-		var mult := 1.0 + c.tmod("pill")
+		var mult := (1.0 + c.tmod("pill")) * halo
 		for k in Cultivation.ATTR_PILLS[id]:
 			var got := c.add_attr(k, float(Cultivation.ATTR_PILLS[id][k]) * mult, true)
 			if got > 0.01:
@@ -1080,6 +1091,7 @@ func fight_opts(id: String) -> Dictionary:
 	var decline := 0.9 if c.declining() else 1.0
 	var inj := 0.85 if c.injury_days > 0.0 else 1.0
 	var fnd: float = Cultivation.FOUNDATION_POWER[c.foundation] if c.realm >= 2 and c.foundation >= 0 else 1.0
+	fnd *= GoldenCore.power(c)   # DESIGN/39 G
 	var gt := Gear.totals(c.equipped)
 	var stats := hero_stats()
 	stats["power"] = float(stats.power) * float(cs.power) * decline * inj * fnd * (1.0 + float(gt.power))
@@ -1107,7 +1119,7 @@ func fight_opts(id: String) -> Dictionary:
 		o["region"] = region
 		o["faces"] = Cast.foes(self, enc)
 		# human foes scale to you, but never below the region's danger
-		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0)))
+		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0))) * float(GoldenCore.FOES.get(c.realm, 1.0))
 		if enc_id == "hunters":   # M1b.2b: the bigger the bounty, the better the hunters
 			o["enemy_scale"] = float(o.enemy_scale) * (1.0 + c.infamy / 150.0)
 		if world.has("angry_foes"):   # M1b.2c 2.7: a failed intimidation
@@ -1139,11 +1151,14 @@ func fight_opts(id: String) -> Dictionary:
 				o["enemy_scale"] = (0.8 if enc_id == "soul_spar" else 0.95) * float(qs.power) * (0.45 if int(q.realm) >= 3 else 1.0) * (0.8 if float(q.inj) > 0.0 else 1.0)
 				o["faces"] = {q.name: Souls.layers(self, q)}
 		o.erase("king_scale")
+		if Party.allowed(String(o.fight)):   # DESIGN/39: friends beside you
+			o["allies"] = Party.fighters(self)
 		return o
 	if kind == "hunt" or kind == "king":
 		var g: Dictionary = CombatWorld.GROUNDS[sp[1]]
 		o["fight"] = "%s:%s" % [kind, sp[1]]
 		o["ground"] = sp[1]
+		o["allies"] = Party.fighters(self)
 		o["enemy_scale"] = float(g.hp)      # open world: the ground's beasts keep their level (see CombatWorld.GROUNDS)
 	return o
 
@@ -1217,11 +1232,12 @@ func tribulation_opts() -> Dictionary:
 	var hd := heart_demon_mult()
 	o["shadow_power"] = float(o.shadow_power) * hd
 	o["shadow_hp"] = float(o.shadow_hp) * hd * clampf(1.0 - 0.008 * Attributes.d(c.attr("soul")), 0.7, 1.3)   # Soul: you cut it deeper
+	GoldenCore.add_opts(self, o)   # DESIGN/39 G: the storms of the later steps
 	return o
 
 ## Heart demon multiplier for your next major breakthrough (Dao heart, incense).
 func heart_demon_mult() -> float:
-	var m := Cultivation.heart_demon_factor(c.dao_heart) * (0.85 if c.flags.get("incense", false) else 1.0)
+	var m := Cultivation.heart_demon_factor(c.dao_heart) * (0.85 if c.flags.get("incense", false) else 1.0) * GoldenCore.calm(c)
 	m *= (1.0 - c.tmod("demon")) * (1.0 + 0.005 * c.impurity)   # M1b.2: talents, impurity
 	m *= 1.0 + 0.003 * maxf(0.0, -c.karma)   # M1b.2b: your victims' faces in the heart demon
 	return m
@@ -1265,7 +1281,7 @@ func apply_fight(r: Dictionary) -> Array:
 	var danger := danger_factor(sp[1]) if sp[0] in ["hunt", "king"] and CombatWorld.GROUNDS.has(sp[1]) else 1.0
 	if sp[0] == "king":   # each new king of the same ground teaches half as much as the last
 		danger *= pow(0.5, float(c.flags.get("king_kills_" + sp[1], 0)))
-	var base := c.needed() * share * clampf(k / 8.0, 0.25, 1.25) * danger * (1.0 if won else 0.35)   # M1a.2: 3 packs per hunt
+	var base := GoldenCore.lesson_bar(c) * share * clampf(k / 8.0, 0.25, 1.25) * danger * (1.0 if won else 0.35)   # M1a.2: 3 packs per hunt
 	var war := String(c.physique.get("id", "")) == "war_body"   # Primordial War Body: battle cultivation
 	base *= (1.4 if c.flags.get("sutra_blood", false) else 1.0) * (1.0 + c.tmod("insight")) * (1.0 if war else pow(0.6, _fatigue))
 	if war and sp[0] == "king":
@@ -1306,6 +1322,16 @@ func apply_fight(r: Dictionary) -> Array:
 		c.gear[String(gid)] = int(c.gear.get(String(gid), 0)) + 1
 		lines.append("Equipment: %s (%s)" % [Gear.item_name(String(gid), c.form), Gear.describe(String(gid))])
 	var mats: Dictionary = r.get("materials", {})
+	if sp[0] in ["hunt", "king"]:   # DESIGN/39 D: a ground that is hunted too often gives less
+		mats = mats.duplicate()
+		for m in mats.keys():
+			mats[m] = Nature.share(self, sp[1], int(mats[m]))
+			if int(mats[m]) <= 0:
+				mats.erase(m)
+		if won and sp[0] == "king":
+			mats["King's Core"] = int(mats.get("King's Core", 0)) + 1
+		if won:
+			Nature.hunted(self, sp[1], sp[0] == "king")
 	if not mats.is_empty():
 		var got := []
 		for m in mats:
@@ -1321,7 +1347,13 @@ func apply_fight(r: Dictionary) -> Array:
 		lines.append("The %s is slain. A new king will claim %s in about a year." % [
 			CombatWorld.ENEMIES[CombatWorld.GROUNDS[sp[1]].king].name, CombatWorld.GROUNDS[sp[1]].name])
 	var days := 0.25
-	if not won and result != "retreat":
+	Craft.after_fight(self)
+	lines.append_array(Party.after_fight(self, r, stones))
+	if not won and result != "retreat" and not spar and int(c.items.get("escape_talisman", 0)) > 0:   # DESIGN/39: it burns by itself
+		c.items.escape_talisman = int(c.items.escape_talisman) - 1
+		Craft.swallow(c, "escape_talisman")
+		lines.append("The Life-Saving Talisman on your chest bursts into flames! The world folds like paper, and when it opens again you lie in wet grass, many li away, and whole.")
+	elif not won and result != "retreat":
 		var inj := rng.randf_range(30.0, 90.0) * (1.0 - clampf(c.tmod("injury"), 0.0, 0.8))
 		if id.begins_with("event:spar_") or id == "event:soul_spar":
 			inj = 5.0   # bruises
@@ -1345,6 +1377,8 @@ func apply_fight(r: Dictionary) -> Array:
 	return lines
 
 func apply_tribulation(r: Dictionary) -> Array:
+	if GoldenCore.STEPS.has(c.realm):   # DESIGN/39 G: the Golden Core and the Nascent Soul
+		return GoldenCore.apply(self, r)
 	var lines := []
 	c.stats.tribulations += 1
 	c.items["foundation_pill"] = maxi(0, int(c.items.get("foundation_pill", 0)) - 1)

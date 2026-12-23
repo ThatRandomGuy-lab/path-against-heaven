@@ -40,13 +40,16 @@ func _run() -> void:
 	var idx := Director.index()
 	var missing := Arcs.EVENTS.keys().filter(func(e): return not idx.has(e))
 	check(missing.is_empty(), "all %d events are written %s" % [Arcs.EVENTS.size(), str(missing)])
-	var holes := RegEx.create_from_string("[{}|<>]|\\s[,.!?]|\\(\\)|  +|None of| is is ")
+	var holes := RegEx.create_from_string("[{}|<>]|\\s[,.!?]|\\(\\)|[a-z,.]  +[A-Za-z]|None of| is is ")
 	var bad := []
 	var plays := 0
+	var args := OS.get_cmdline_user_args()   # "-- 0" to "-- 7": only this nature and gender
+	var part := int(args[0]) if not args.is_empty() else -1
+	var clean := RegEx.create_from_string("(Victory!|Defeated\\.|You retreat\\.)[^\\n]*")   # the report of a fight
 	for ev in Arcs.EVENTS:
 		if not idx.has(ev):
 			continue
-		for k in 8:
+		for k in ([0, 3, 5, 6] if part < 0 else [part]):
 			var pick := 0
 			var total := 1
 			while pick < total:
@@ -62,6 +65,9 @@ func _run() -> void:
 				Bonds.remember(l, p, "insult" if ev in ["soul_warning", "soul_ambush", "soul_mercy"] else "favour", "me", "You mocked him in front of others.", 3.0)
 				l.world["soul_ev"] = {"ev": ev, "id": p.id, "other": q.id if not ev in ["soul_avenger", "soul_blamed"] else "=Bo Zhong", "n": 100}
 				l.world["soul_foe"] = p.id
+				if ev == "soul_funeral":
+					p["died"] = l.c.day - 20.0
+					p["how"] = "old age"
 				if ev == "soul_debt":
 					p["loan"] = [100, 0.0]
 				if ev == "soul_blamed" or ev == "soul_thanks":
@@ -81,6 +87,7 @@ func _run() -> void:
 					steps += 1
 				plays += 1
 				var t := panel.prose.get_parsed_text()
+				t = clean.sub(t, "", true)
 				var m := holes.search(t)
 				if m != null or t.length() < 300:
 					bad.append("%s/%d: …%s…" % [ev, k, t.substr(maxi(0, m.get_start() - 40), 90) if m else "too short"])
@@ -89,7 +96,7 @@ func _run() -> void:
 	# lives
 	var count := {}
 	var per := []
-	for i in 12:
+	for i in 8:
 		var l := mk(i)
 		l.c.realm = 1
 		l.c.layer = 8

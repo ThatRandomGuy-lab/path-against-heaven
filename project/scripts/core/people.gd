@@ -313,7 +313,7 @@ static func ask_help(l: Life, id: String) -> String:
 	var what := ""
 	match String(LIST[id].help):
 		"insight":
-			var b := c.needed() * 0.12
+			var b := GoldenCore.lesson_bar(c) * 0.12
 			c.base = minf(c.base + b, c.needed() * 1.5)
 			what = "Cultivation base +%d." % roundi(b)
 		"herbs":

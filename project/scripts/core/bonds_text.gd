@@ -51,6 +51,8 @@ const TOLD := {
 	"duel": {"true": "%s has defeated %s in a duel.", "big": "%s beat %s with one finger, and with closed eyes! The mountain is still shaking!", "small": "%s and %s fought. They say that it was a draw."},
 	"robbery": {"true": "%s attacked and robbed %s.", "big": "%s took everything from %s, even the shoes, and then burned down the house!", "small": "%s took some money from %s. Perhaps it was a debt."},
 	"murder": {"true": "%s has killed %s.", "big": "%s slaughtered %s and nine others, and the river ran red for a day!", "small": "%s was there when %s died. Nobody knows more."},
+	"theft": {"true": "%s broke into the room of %s and tried to steal a secret recipe.", "big": "%s stole all the secrets of %s, and the teapot too!", "small": "%s was seen near the window of %s at night. Who knows why."},
+	"craft": {"true": "%s has made something that others can only dream of: a %s of the highest quality.", "big": "%s made a %s, and the heavens opened and sent down three bolts of lightning, out of envy!", "small": "%s has made a %s. It is said to be quite good."},
 	"contest": {"true": "%s has won %s.", "big": "%s has won %s, and nobody lasted longer than three breaths!", "small": "%s has won %s. They say that the strongest were not there."},
 	"rise": {"true": "%s has broken through to %s.", "big": "%s has broken through to %s, and nine dragons danced in the clouds!", "small": "%s is close to %s, they say."},
 }

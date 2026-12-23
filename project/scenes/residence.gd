@@ -19,6 +19,7 @@ var act_box: VBoxContainer
 var nav_box: VBoxContainer
 var people_panel: PeoplePanel
 var auction_panel: AuctionPanel
+var craft_panel: CraftPanel
 var place_title: Label
 var place_desc: Label
 var place_img: TextureRect
@@ -274,6 +275,9 @@ func _build() -> void:
 			_death_screen()
 			return
 		_news())
+	craft_panel = CraftPanel.new()   # DESIGN/39
+	add_child(craft_panel)
+	craft_panel.closed.connect(_refresh)
 	people_panel = PeoplePanel.new()   # M1b.3 E
 	add_child(people_panel)
 	people_panel.closed.connect(_refresh)
@@ -338,7 +342,12 @@ func _build_actions() -> void:
 	var g := WorldMap.ground_at(c.location)
 	if g != "":
 		here.append(["猎", "Hunt · %s" % CombatWorld.GROUNDS[g].name, func(): _open_ground(g)])
+	if Nature.grows(c.location) and not burned:   # DESIGN/39 D
+		here.append(["草", "Search for herbs and ore  (%s)" % Nature.words(life, c.location), _open_search])
+	if Craft.any_place(life):   # DESIGN/39 B, C
+		here.append(["丹", "Workshop: pills, forging, talismans", func(): craft_panel.open(life)])
 	var shown_in_town := 0
+	var wild := here.duplicate()   # these belong to the extras of a town too
 	if Town.has(c.location):
 		here.append(["镇", "Back to %s" % life.here().get("name", "the town"), func(): _town_action("town")])
 		shown_in_town += 1
@@ -389,7 +398,7 @@ func _build_actions() -> void:
 	if S.has("realm"):   # M1b.2c 2.2: a secret realm 秘境 (sealed for a year after you clear it)
 		var rid := String(S.realm)
 		here.append(["秘", SecretRealm.button_text(life, rid), (func(): _play_event(String(SecretRealm.REALMS[rid].event))) if SecretRealm.is_open(life, rid) else Callable()])
-	var extra := here.slice(shown_in_town).filter(func(e): return (e[2] as Callable).is_valid()).map(func(e): return [e[1], e[2]])
+	var extra := (wild + here.slice(wild.size() + shown_in_town)).filter(func(e): return (e[2] as Callable).is_valid()).map(func(e): return [e[1], e[2]])
 	if S.has("tavern") and not burned:
 		here.append(["酒", "Tavern: drink and listen", _open_tavern])
 	GameSettings.load_once()
@@ -472,7 +481,7 @@ func _refresh() -> void:
 	what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	what.custom_minimum_size = Vector2(250, 0)
 	name_box.add_child(what)
-	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % Cultivation.FOUNDATION[c.foundation] if c.foundation >= 0 else ""), Vector2(420, 48), 20))
+	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % GoldenCore.badge(c) if GoldenCore.badge(c) != "" else ""), Vector2(420, 48), 20))
 	bar = ProgressBar.new()
 	bar.custom_minimum_size = Vector2(420, 22)
 	bar.max_value = 1.0
@@ -509,8 +518,8 @@ func _refresh() -> void:
 	var pg := life.take_passive()
 	if pg >= 1.0:
 		c.add_log("Passive cultivation: +%d cultivation base." % roundi(pg))
-	if peak and c.realm == 1:
-		stat_box.add_child(Ui.label("Peak of Qi Condensation: Foundation Establishment needs a Foundation Pill and the Heavenly Tribulation.", 17, Color(0.35, 0.12, 0.08)))
+	if peak:
+		stat_box.add_child(Ui.label(GoldenCore.peak_text(c), 17, Color(0.35, 0.12, 0.08)))
 	for ch in stat_box.get_children():
 		if ch is Label:
 			(ch as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -710,7 +719,7 @@ func _lapse_advance(days: float) -> void:
 			_lapse_prompt_breakthrough()
 			return
 		"peak":
-			_lapse_end("Your cultivation reaches the peak of %s. Foundation Establishment needs a Foundation Pill and the Heavenly Tribulation." % Cultivation.REALMS[c.realm])
+			_lapse_end("Your bar is full. " + GoldenCore.peak_text(c))
 			return
 		"event":
 			_lapse_end("Your seclusion is interrupted.", String(r.event_id) in ["beast", "visitor"])
@@ -812,6 +821,9 @@ func _open_ground(g: String) -> void:
 	for e in gd.pop:
 		mix.append("%s %d%%" % [POP_NAMES.get(e[0], e[0]), int(e[1])])
 	_text("Beasts here: " + ", ".join(mix) + ".", 20)
+	var herd := Nature.herd_words(life, g)   # DESIGN/39 D
+	if herd != "":
+		_text(herd, 20, Color(0.5, 0.25, 0.05))
 	_text("Insight here: ×%.2f of normal for your realm." % life.danger_factor(g), 19, Color(0.24, 0.18, 0.13))
 	if World.tide_active(life) and g in ["baishou", "hills"]:
 		_text("The Beast Tide is on: hunts here yield double cores.", 20, Color(0.5, 0.25, 0.05))
@@ -823,6 +835,29 @@ func _open_ground(g: String) -> void:
 		else:
 			var kb := _btn("The %s is slain — a new king rises in about %s" % [king.name, _dur_text(life.king_back_in(g))], func(): pass)
 			kb.disabled = true
+	_btn("Close", _close_dialog)
+
+## DESIGN/39 D: two days in the wild.
+func _open_search() -> void:
+	at_place = ""
+	_open_dialog("Herbs and ore at %s" % life.here().get("name", ""))
+	_text("The place is %s. Here grow and lie: %s." % [Nature.words(life, c.location), ", ".join((Nature.FIELDS[c.location] as Dictionary).keys())], 22)
+	_text("Your Divine Sense shows you what others walk past. A search takes two days. What is taken needs time to come back.", 20, Color(0.24, 0.18, 0.13))
+	_btn("Search for two days", func():
+		var got := Nature.search(life)
+		life.autosave()
+		_refresh()
+		if not c.alive:
+			_death_screen()
+			return
+		var found: Dictionary = got.found
+		_open_dialog("Herbs and ore at %s" % life.here().get("name", ""))
+		_text(got.text, 24)
+		var g := _grid()
+		for m in found:
+			Ui.with_icon(_btn("%s ×%d" % [m, int(found[m])], func(): pass, g), m)
+		_btn("Search again", _open_search)
+		_btn("Go on", _close_dialog)).name = "search"
 	_btn("Close", _close_dialog)
 
 func _start_fight(id: String) -> void:
@@ -840,17 +875,18 @@ func _open_breakthrough() -> void:
 		_text("From Qi Condensation, 10th Layer you may build your Foundation now, or keep climbing: each layer above 10 builds a better foundation (+6 quality, and the best grade rises from Standard at Layers 10–11 to Superior at 12–13 and Perfect at 14–15).", 20, Color(0.24, 0.13, 0.38))
 	if life.can_minor():
 		var ch := Cultivation.minor_chance(c, life.density)
-		_text("Attempt to break through to the next layer. Chance %d%%%s." % [roundi(ch * 100), " (Layer-Crossing Pill active)" if c.flags.get("layer_pill", false) else ""])
+		_text("Attempt to break through to the next %s. Chance %d%%%s." % ["layer" if c.realm <= 1 else "stage", roundi(ch * 100), " (Layer-Crossing Pill active)" if c.flags.get("layer_pill", false) else ""])
 		var fails := int(c.flags.get("bt_fails", 0))
 		if fails > 0:
 			_text("Your %d failed attempt%s taught you: +%d%% included." % [fails, "" if fails == 1 else "s", roundi(Cultivation.PITY_STEP * 100.0 * fails)], 20, Color(0.2, 0.4, 0.2))
 		if c.foundation >= 0:
 			_text("Your %s Foundation: %s%% to this chance." % [Cultivation.FOUNDATION[c.foundation], Cultivation.signed(roundi(Cultivation.FOUNDATION_BT[c.foundation] * 100))], 20, Color(0.24, 0.13, 0.38))
-		_text("Failure costs 10%% of the layer and injures you for 1–3 months (gains halved), but each failure adds +%d%% to the next try." % roundi(Cultivation.PITY_STEP * 100.0), 20)
+		_text("Failure costs 10%% of the bar and injures you for 1–3 months (gains halved), but each failure adds +%d%% to the next try." % roundi(Cultivation.PITY_STEP * 100.0), 20)
 		_btn("Attempt (%d%%)" % roundi(ch * 100), func():
 			var res := life.minor_breakthrough()
 			_message("Breakthrough", [res.text]))
-	if life.can_major():
+	_great_step()   # DESIGN/39 G
+	if life.can_major() and c.realm == 1:
 		var has_pill := int(c.items.get("foundation_pill", 0)) > 0
 		_text("%s To build your Foundation you must swallow a Foundation Pill and face the Heavenly Tribulation: three waves of lightning, then your own heart demon." % ("You stand at the peak of Qi Condensation." if c.layer >= Cultivation.QC_LAYERS else "Your Qi is ready for Foundation (QC %d)." % c.layer))
 		_text("On %s difficulty a failure %s." % [{"mortal": "Mortal", "cultivator": "Cultivator", "heaven": "Heaven-Defier"}.get(c.difficulty, c.difficulty.capitalize()), {"mortal": "injures you and costs 1–3 years", "cultivator": "severely injures you, costs 3–10 years and may crack your cultivation", "heaven": "can kill you"}[c.difficulty]], 20)
@@ -868,15 +904,34 @@ func _open_breakthrough() -> void:
 				get_tree().change_scene_to_file("res://scenes/combat.tscn"))
 		else:
 			_text("You have no Foundation Pill. %s" % ("Your Treasure Pavilion sells it for %d spirit stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao Grand Market %d spirit stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
-	if not life.can_minor() and not life.can_major():
+	if not life.can_minor() and not life.can_major() and GoldenCore.page(life).is_empty():
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
-	if c.realm >= 2 and c.foundation >= 0:
+	if c.realm >= 3 and c.core > 0:
+		_text("Your core: %s (%s)." % [GoldenCore.title(c.core), GoldenCore.effect(c.core)], 21, Color(0.24, 0.13, 0.38))
+	if c.realm == 2 and c.foundation >= 0:
 		_text("Your foundation: %s." % Cultivation.FOUNDATION[c.foundation], 21, Color(0.24, 0.13, 0.38))
 		if String(life.cave_here().get("kind", "")) == "own":
 			_btn("Shatter your foundation and rebuild it…", _confirm_shatter)
 		else:
 			_text("Shattering and rebuilding a foundation can only be done in your own cave.", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
+
+## DESIGN/39 G: at the Peak of Foundation or Core: what the Golden Core or the Nascent Soul needs, and what you would get.
+func _great_step() -> void:
+	for row in GoldenCore.page(life):
+		_text(row[0], {"note": 21, "small": 19, "good": 21, "bad": 21}.get(row[1], 22),
+			{"note": Color(0.24, 0.13, 0.38), "small": Color(0.24, 0.18, 0.13), "good": Color(0.2, 0.35, 0.2), "bad": Color(0.45, 0.1, 0.1)}.get(row[1], Color(0.15, 0.1, 0.08)))
+	var s := GoldenCore.step(c)
+	if s.is_empty():
+		return
+	var missing := GoldenCore.missing(c)
+	for m in missing:
+		_text(m, 21, Color(0.5, 0.1, 0.05))
+	if missing.is_empty():
+		_btn("Swallow the %s and face the tribulation" % Cultivation.HUB_ITEMS[s.pill].name, func():
+			get_tree().root.set_meta("combat_opts", life.tribulation_opts())
+			life.autosave("tribulation")
+			get_tree().change_scene_to_file("res://scenes/combat.tscn"))
 
 func _confirm_shatter() -> void:
 	_open_dialog("Shatter your foundation?")
@@ -951,7 +1006,7 @@ func _open_spoils() -> void:
 	var bc := _btn("Capture them (a Binding Talisman; you have %d)" % int(c.combat_items.get("tal_bind", 0)), func(): done.call(Demonic.capture(life, d)))
 	bc.disabled = not Demonic.can_capture(life)
 	if Demonic.knows(c, "sutra_blood"):
-		_btn("Devour their cultivation (+%d cultivation base; impurity, karma −5, infamy)" % roundi(0.35 * Cultivation.base_needed(int(d.realm), int(d.layer))), func(): done.call(Demonic.devour(life, d)))
+		_btn("Devour their cultivation (+%d cultivation base; impurity, karma −5, infamy)" % roundi(Demonic.devour_gain(c, d)), func(): done.call(Demonic.devour(life, d)))
 	if Demonic.knows(c, "canon_graft"):
 		var ch := Demonic.graft_chance(life, d)
 		for part in Demonic.parts(d):
@@ -1178,6 +1233,7 @@ func _open_store(store := "market", only := "") -> void:
 					life.sell_material(m, k, store)
 					_refresh()
 					_open_store(store, only)), m)
+	_sell_own(store, only)
 	var shelf := _grid()
 	for m in (CombatWorld.COMMON_MATS if all or only == "mats" else []):   # M1b.3: hide and bone for body forging, in every market
 		var mp := life.material_price(m, store)
@@ -1189,6 +1245,14 @@ func _open_store(store := "market", only := "") -> void:
 				_open_store(store, only), shelf)
 		Ui.with_icon(mb, m)
 		mb.disabled = c.spirit_stones < mp
+	for m in (Goods.STALLS.get(store, []) if all or only == "mats" else []):   # DESIGN/39: herbs, ores and paper
+		var gp := Goods.stall_price(m, store)
+		var ob := _btn("Buy %s — %d spirit stones (you have %d)" % [m, gp, int(c.materials.get(m, 0))], func():
+			if Goods.buy(life, m, store):
+				_refresh()
+				_open_store(store, only), shelf)
+		Ui.with_icon(ob, m)
+		ob.disabled = c.spirit_stones < gp
 	for id in Cultivation.HUB_ITEMS:
 		var it: Dictionary = Cultivation.HUB_ITEMS[id]
 		var p := life.price(id, store)
@@ -1251,6 +1315,29 @@ func _open_store(store := "market", only := "") -> void:
 	elif store != "sect" and life.has_sect_store() and only in ["", "pills"]:
 		_text("The Treasure Pavilion sells most of this cheaper, plus the sect-only Layer-Crossing Pill.", 19, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
+
+## DESIGN/39 F: pills and talismans you made yourself.
+func _sell_own(store: String, only: String) -> void:
+	if store == "sect" or store == "peddler" or not Craft.CRAFTS.any(func(x): return Craft.knows_craft(c, x)):
+		return
+	var mine := []
+	for bag in [c.items, c.combat_items]:
+		for id in bag:
+			if int(bag[id]) > 0 and Goods.offer(life, id) > 0 and (only == "" or only == Town.shelf(id)):
+				mine.append([id, int(bag[id])])
+	if mine.is_empty():
+		return
+	_text("Sell pills and talismans:", 20)
+	var g := _grid()
+	for x in mine:
+		var id: String = x[0]
+		var halo := Craft.fine(c, id) > 0
+		var nm := Craft.thing_name(id)
+		Ui.with_icon(_btn("Sell %s%s — %d spirit stones (you have %d)" % [nm, " with a halo" if halo else "", Goods.offer(life, id, halo), int(x[1])], func():
+			Goods.sell(life, id)
+			life.autosave()
+			_refresh()
+			_open_store(store, only), g), id)
 
 ## DESIGN/28 b: the Merchants' Guild writes up everything that does not cost what it always costs.
 func _price_board() -> void:
@@ -1486,7 +1573,7 @@ func _show_soul_side(p: Dictionary, moods: Array) -> void:
 	pic.feel_all(moods)
 	side_box.add_child(pic)
 	for row in [[p.name, 28, Color(0.15, 0.1, 0.08)], [Souls.title(p), 18, Color(0.3, 0.24, 0.18)], ["%s · age %d" % [Cultivation.realm_label(int(p.realm), int(p.layer)), floori(Souls.age(p, c.day))], 18, Color(0.3, 0.24, 0.18)],
-			["Nature: %s" % String(People.WORD[Souls.leaning(p)]).to_lower(), 18, Color(0.24, 0.13, 0.38)]]:
+			["Nature: %s" % String(People.WORD[Souls.leaning(p)]).to_lower(), 18, Color(0.24, 0.13, 0.38)]] + ([] if Craft.craft_of(p) == "" else [[Craft.grade_name(Craft.craft_of(p), Craft.level_of(p, c.day)), 18, Color(0.3, 0.24, 0.18)]]):
 		var lb := Ui.label(row[0], row[1], row[2])
 		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1542,6 +1629,22 @@ func _soul_actions(p: Dictionary) -> void:
 		life.world["soul_foe"] = p.id
 		_start_fight("event:soul_spar"), "you are injured" if c.injury_days > 0.0 else "wounded" if float(p.inj) > 0.0 else "in %d days" % wait if wait > 0 else "")
 	act.call("Ask for news", func(): again.call(_soul_news(p)))
+	# DESIGN/39: beside you, needs, recipes
+	if Party.has(life, p.id):
+		act.call("Send home", func():
+			Party.leave(life, p.id)
+			again.call("\"Until next time, then.\" %s lifts a hand and walks away without turning around." % p.name))
+	elif Bonds.opinion(life, p) >= 25.0 or String((p.get("ties", {}) as Dictionary).get("me", "")) in ["sworn", "disciple"]:
+		act.call("Travel and fight beside me", func(): again.call(Party.join(life, p)), Party.blocked(life, p))
+	var need := Craft.need_of(life, p)
+	if not need.is_empty():
+		act.call("Sell a %s for %d spirit stones" % [Cultivation.HUB_ITEMS[need.id].name, int(need.pay)], func(): again.call(Craft.sell_to(life, p)), "" if int(c.items.get(need.id, 0)) > 0 else "you have none")
+	var tr := Craft.can_teach(life, p)
+	if tr != "":
+		var tn := Craft.teach_price(life, p, tr)
+		var tname := Craft.out_name(tr, c.form)
+		act.call("Learn a recipe: %s%s" % [tname, "" if tn == 0 else " (%d spirit stones)" % tn], func(): again.call(Craft.ask(life, p, tr)), "you are not close enough" if Bonds.opinion(life, p) < 35.0 else "not enough" if c.spirit_stones < tn else "")
+		act.call("Steal the recipe: %s (%d%%)" % [tname, roundi(Craft.steal_chance(life, p, tr) * 100.0)], func(): again.call(Craft.steal(life, p, tr)), "the door is watched" if c.day - float(p.get("watch", -1000.0)) < 180.0 else "")
 	if Bonds.grudge(p, "me", c.day) > 0:
 		act.call("Make peace (%d spirit stones)" % Bonds.peace_cost(p), func(): again.call(Bonds.make_peace(life, p)), "" if c.spirit_stones >= Bonds.peace_cost(p) else "not enough")
 	act.call("Mock", func(): again.call(Bonds.mock(life, p)))
@@ -1731,7 +1834,7 @@ func _wish_talk(p: Dictionary, from: String) -> void:
 func _town_tavern() -> void:
 	_open_dialog(Town.place_name(c.location, "tavern"))
 	var city := c.location == "qinghe_city"
-	_text("The largest tavern of Qinghe has two floors, and both are full. Merchants, boatmen and wandering cultivators drink here side by side. Whoever wants to hear news comes to this place first." if city else "The room is low and warm, and it smells of river fish and cheap wine. The boatmen look up when you enter. When they see that you are a cultivator, they quickly make room for you.", 21, Color(0.24, 0.18, 0.13))
+	_text("The largest tavern of Qinghe has two floors, and both are full. Merchants, boatmen and rogue cultivators drink here side by side. Whoever wants to hear news comes to this place first." if city else "The room is low and warm, and it smells of river fish and cheap wine. The boatmen look up when you enter. When they see that you are a cultivator, they quickly make room for you.", 21, Color(0.24, 0.18, 0.13))
 	var b := _btn("Buy a jar of wine and listen — 3 spirit stones", _open_tavern)
 	b.disabled = c.spirit_stones < 3
 	if not city:   # in the city the inn has the beds
@@ -1988,11 +2091,11 @@ func _open_character(start := "Overview") -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode <= KEY_9 and town.visible and not town.wild and not dialog.visible \
-			and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not events.visible and not settings.visible and not age_page.visible:
+			and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not craft_panel.visible and not events.visible and not settings.visible and not age_page.visible:
 		town.step(e.keycode - KEY_1)   # the districts of a city
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_F9 and not dialog.visible and not events.visible and not char_panel.visible:
 		_open_world_page()
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not craft_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
 		_open_character()
 		get_viewport().set_input_as_handled()
 
@@ -2013,7 +2116,7 @@ func _after_event() -> void:
 ## M1b.3: the recruiting elder, or the sect asking about your root, at the first quiet moment (nothing else open).
 func _quiet_event() -> void:
 	await get_tree().process_frame   # anything the arrival or a button opens goes first
-	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or auction_panel.visible or age_page.visible or life.world.has("spoils"):
+	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or auction_panel.visible or craft_panel.visible or age_page.visible or life.world.has("spoils"):
 		return
 	if life.coming_of_age():
 		age_page.open(life)

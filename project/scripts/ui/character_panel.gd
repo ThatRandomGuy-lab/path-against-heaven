@@ -124,7 +124,7 @@ func _show(t: String) -> void:
 	tab = t
 	for b in tab_row.get_children():
 		(b as Button).set_pressed_no_signal(b.text == t)
-	title_l.text = "%s\n%s%s" % [c.name, c.label().replace(", ", ",\n"), ("\n%s Foundation" % Cultivation.FOUNDATION[c.foundation]) if c.foundation >= 0 else ""]
+	title_l.text = "%s\n%s%s" % [c.name, c.label().replace(", ", ",\n"), "\n" + GoldenCore.badge(c, true) if GoldenCore.badge(c) != "" else ""]
 	_clear()
 	match t:
 		"Overview": _overview()
@@ -188,6 +188,8 @@ func _overview() -> void:
 	bar.show_percentage = false
 	box.add_child(bar)
 	_t("%s · cultivation base %d / %d%s" % [c.label(), roundi(c.base), roundi(c.needed()), "  · READY to break through" if c.bar_full() else ""])
+	if c.realm >= 3 and c.core > 0:   # DESIGN/39 G
+		_t("%s: %s" % [GoldenCore.title(c.core), GoldenCore.effect(c.core)], 21, Color(0.24, 0.13, 0.38))
 	if c.foundation >= 0:
 		var g := c.foundation
 		_t("%s Foundation (quality %s): power and Vitality ×%.2f · cultivation speed ×%.2f · breakthroughs %s%% · lifespan ×%.2f" % [
@@ -353,6 +355,7 @@ func _combat() -> void:
 	_t("Vitality %d · Power ×%.2f · Realm tier %.2f" % [roundi(float(hs.hp)), float(hs.power), float(hs.tier)])
 	var parts := []
 	if c.foundation >= 0: parts.append("%s Foundation ×%.2f" % [Cultivation.FOUNDATION[c.foundation], Cultivation.FOUNDATION_POWER[c.foundation]])
+	if GoldenCore.power(c) != 1.0: parts.append("%s ×%.2f" % [GoldenCore.title(c.core), GoldenCore.power(c)])
 	if float(gt.power) > 0.0: parts.append("weapon +%d%% power" % roundi(float(gt.power) * 100))
 	if float(gt.hp) > 0.0: parts.append("robe +%d%% Vitality" % roundi(float(gt.hp) * 100))
 	if c.injury_days > 0.0: parts.append("injured −15% power")
@@ -464,8 +467,10 @@ func _slot_box(sl: String) -> Control:
 func _gear_tip(id: String) -> String:
 	if id == "":
 		return ""
-	var it: Dictionary = Gear.ITEMS[id]
+	var it: Dictionary = Gear.item(id)
 	var t := "%s · %s-grade %s\n%s" % [Gear.item_name(id, c.form), String(it.grade).capitalize(), String(Gear.SLOT_NAME.get(it.slot, it.slot)).to_lower(), Gear.describe(id)]
+	if Craft.story_of(life, id) != "":
+		t += "\n" + Craft.story_of(life, id)
 	var worn := Gear.slots_for(id).map(func(s): return String(c.equipped.get(s, ""))).filter(func(x): return x != "" and x != id)
 	if not worn.is_empty() and not c.equipped.values().has(id):
 		t += "\nReplaces %s: %s" % [Gear.item_name(String(worn[0]), c.form), Gear.describe(String(worn[0]))]
@@ -497,7 +502,7 @@ class SlotBox extends Control:
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
 		draw_rect(r, Color(0.14, 0.09, 0.06, 0.92) if not locked else Color(0.3, 0.27, 0.24, 0.8))
-		var gc: Color = Gear.GRADE_COL.get(String(Gear.ITEMS.get(gear_id, {}).get("grade", "")), Color(0.8, 0.62, 0.3))
+		var gc: Color = Gear.GRADE_COL.get(String(Gear.item(gear_id).get("grade", "")), Color(0.8, 0.62, 0.3))
 		draw_rect(r.grow(-2), gc if gear_id != "" else Color(0.8, 0.62, 0.3, 0.6), false, 3.0)
 		if icon:
 			draw_texture_rect(icon, r.grow(-10), false)
@@ -533,7 +538,7 @@ class GearCell extends Control:
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
 		draw_rect(r, Color(0.96, 0.92, 0.82, 0.9))
-		draw_rect(r.grow(-2), Gear.GRADE_COL.get(String(Gear.ITEMS[gear_id].grade), Color.GRAY), false, 3.0)
+		draw_rect(r.grow(-2), Gear.GRADE_COL.get(String(Gear.item(gear_id).grade), Color.GRAY), false, 3.0)
 		if icon:
 			draw_texture_rect(icon, r.grow(-8), false)
 		else:
@@ -594,10 +599,14 @@ func _items() -> void:
 			continue
 		any = true
 		var it: Dictionary = Cultivation.HUB_ITEMS[id]
-		if id == "foundation_pill":
-			_t("%s ×%d — swallowed at the tribulation." % [it.name, n])
+		var halo := Craft.fine(c, id)   # DESIGN/39
+		if id in ["foundation_pill", "core_pill", "soul_pill"]:
+			_t("%s ×%d%s — swallowed at the tribulation." % [it.name, n, "" if halo == 0 else " (%d with a halo)" % halo])
 			continue
-		Ui.with_icon(_b("Use %s (×%d): %s" % [it.name, n, it.desc], func():
+		if id == "escape_talisman":
+			_t("%s ×%d — %s" % [it.name, n, it.desc])
+			continue
+		Ui.with_icon(_b("Use %s (×%d%s): %s" % [it.name, n, "" if halo == 0 else ", %d with a halo" % halo, it.desc], func():
 			var msg := life.use_item(id)
 			life.autosave()
 			_show("Items")
@@ -620,7 +629,7 @@ func _items() -> void:
 					nm = it.name
 			quick.append("%s ×%d" % [nm, int(c.combat_items[id])])
 	_t(", ".join(quick) if not quick.is_empty() else "Nothing.")
-	_h("Beast materials")
+	_h("Materials: beasts, herbs, ores")
 	var mats := []
 	for m in c.materials:
 		mats.append("%s ×%d" % [m, int(c.materials[m])])

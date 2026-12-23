@@ -28,10 +28,13 @@ const GEAR := [["weapon_spirit", 9], ["robe_spirit", 9], ["head_spirit", 8], ["b
 	["art_gourd", 1], ["art_pagoda", 1], ["fly_cloud", 1]]
 const PILLS := [["incense", 6], ["purification_pill", 5], ["pure_heart_pill", 7], ["enlightenment_tea", 8], ["soul_jade", 8], ["qi_thread_pill", 8],
 	["jade_face_pill", 5], ["tempering_pill", 6], ["longevity_fruit", 3], ["mending_pill", 1]]
+## DESIGN/39 G: the two great pills are never in a shop. [id, once in so many sales, how far the day wanders]: a
+## Core-Condensing Pill every 4 to 8 years, a Soul-Birth Pill every 20 to 40.
+const GREAT := [["core_pill", 18, 6], ["soul_pill", 90, 30]]
 
 ## The regular bidders: what they are, their temper, their purse in stones, what they come for.
 const REGULARS := [
-	["Cloth merchant", "careful", [400, 900], "gear"], ["Heir of a rich house", "proud", [900, 2600], "gear"], ["Wandering cultivator", "proud", [300, 900], "manual"],
+	["Cloth merchant", "careful", [400, 900], "gear"], ["Heir of a rich house", "proud", [900, 2600], "gear"], ["Rogue cultivator", "proud", [300, 900], "manual"],
 	["Broker", "sly", [600, 1600], "pill"], ["Salt merchant", "greedy", [700, 1800], "pill"], ["Alchemist", "careful", [500, 1200], "pill"],
 	["Collector", "greedy", [600, 2000], "manual"], ["Captain of a river fleet", "proud", [500, 1500], "gear"], ["Agent of a small sect", "sly", [600, 1500], "manual"]]
 ## How far each temper goes, of what a thing is worth.
@@ -93,8 +96,8 @@ static func _pick(r: RandomNumberGenerator, rows: Array) -> String:
 # ---------------------------------------------------------------- goods
 static func worth(lot: Dictionary) -> int:
 	match String(lot.kind):
-		"gear": return int(Gear.ITEMS[lot.id].price)
-		"pill": return int(Cultivation.HUB_ITEMS[lot.id].market)
+		"gear": return int(Gear.item(lot.id).price)
+		"pill": return maxi(int(Cultivation.HUB_ITEMS[lot.id].market), int(Cultivation.HUB_ITEMS[lot.id].get("worth", 0)))
 		"manual": return int(MANUAL_WORTH[lot.art.grade])
 	return roundi(int(Cultivation.MATERIAL_PRICES[lot.id]) * int(lot.n) * 1.5)
 
@@ -117,11 +120,15 @@ static func lot_text(lot: Dictionary) -> String:
 static func icon(lot: Dictionary) -> String:
 	return String(lot.get("id", "manual"))
 
-static func _lots(l: Life, r: RandomNumberGenerator) -> Array:
+## The great pills of sale n.
+static func great(l: Life, n: int) -> Array:
+	return GREAT.filter(func(g): return n % int(g[1]) == 3 + _dice(l, "great|%s|%d" % [g[0], n / int(g[1])]).randi_range(0, int(g[2]))).map(func(g): return g[0])
+
+static func _lots(l: Life, r: RandomNumberGenerator, n_sale: int) -> Array:
 	var gear := GEAR.duplicate(true)
 	if l.c.realm >= 2:   # word of a Foundation cultivator brings better goods to the city
 		for g in gear:
-			g[1] *= 4 if String(Gear.ITEMS[g[0]].grade) == "earth" else 1
+			g[1] *= 4 if String(Gear.item(g[0]).grade) == "earth" else 1
 	var out := []
 	var had := {}
 	var add := func(kind: String, rows: Array) -> void:
@@ -130,6 +137,8 @@ static func _lots(l: Life, r: RandomNumberGenerator) -> Array:
 			id = _pick(r, rows)
 		had[id] = true
 		out.append({"kind": kind, "id": id})
+	for id in great(l, n_sale):
+		add.call("pill", [[id, 1]])
 	add.call("gear", gear)
 	add.call("gear", gear)
 	add.call("pill", PILLS)
@@ -197,7 +206,11 @@ static func sale(l: Life) -> Dictionary:
 			var i: int = who.pop_at(r.randi_range(0, who.size() - 1))
 			var purse: Array = REGULARS[i][2]
 			crowd.append({"i": i, "purse": roundi(r.randf_range(purse[0], purse[1]) * (1.6 if l.c.realm >= 2 else 1.0) / 10.0) * 10})
-		d = {"n": n, "lots": _lots(l, r), "crowd": crowd, "at": -1, "bid": {}, "mine": 0, "done": false}
+		for id in great(l, n):   # word of such a pill fills the hall with full purses
+			var rich := _dice(l, "rich|%s|%d" % [id, n])
+			for m in crowd:
+				m.purse = maxi(int(m.purse), roundi(int(Cultivation.HUB_ITEMS[id].worth) * rich.randf_range(0.6, 1.25) / 10.0) * 10)
+		d = {"n": n, "lots": _lots(l, r, n), "crowd": crowd, "at": -1, "bid": {}, "mine": 0, "done": false}
 		l.world["auction"] = d
 	elif not (d.bid as Dictionary).is_empty():
 		d.bid["in"] = (d.bid["in"] as Array).map(func(k): return int(k))   # a loaded save has 1.0 for 1
@@ -212,7 +225,7 @@ static func lot(l: Life) -> Dictionary:
 static func finds(l: Life) -> Array:
 	var out := []
 	for id in l.c.gear:
-		if Gear.ITEMS.has(id) and Gear.ITEMS[id].grade != "mortal" and int(l.c.gear[id]) - l.c.equipped.values().count(id) > 0:
+		if not Gear.item(id).is_empty() and Gear.item(id).grade != "mortal" and int(l.c.gear[id]) - l.c.equipped.values().count(id) > 0:
 			out.append({"kind": "gear", "id": id})
 	for i in range(1, l.c.manuals.size()):
 		out.append({"kind": "manual", "art": l.c.manuals[i]})
@@ -429,8 +442,11 @@ static func close(l: Life) -> void:
 static func journal(l: Life) -> Array:
 	var out := []
 	var d := days_left(l)
+	var when := "today" if d <= 0 else "in %d day%s" % [d, "" if d == 1 else "s"]
 	if phase(l) != "":
-		out.append("A sale at the Jade Hammer Auction House in Qinghe City %s. The list of goods hangs by the door." % ("today" if d <= 0 else "in %d day%s" % [d, "" if d == 1 else "s"]))
+		out.append("A sale at the Jade Hammer Auction House in Qinghe City %s. The list of goods hangs by the door." % when)
+	for id in great(l, next(l)):
+		out.append("The Jade Hammer Auction House has sent word to all the great families: a %s will be sold %s. Every cultivator who hears of it draws a cold breath." % [Cultivation.HUB_ITEMS[id].name, when])
 	if int(l.world.get("held", 0)) > 0:
 		out.append("The Jade Hammer Auction House keeps %d spirit stones for you." % int(l.world.held))
 	return out

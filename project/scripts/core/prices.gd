@@ -30,6 +30,12 @@ const RULES := {
 	"flood": [["Qi Gathering, Qi and Jade-Face Pills", ["qi_gathering", "pill_qi", "jade_face_pill"], 0.15],
 		["Clothes and jewellery", ["robe", "boots", "belt", "head", "pendant", "ring"], 0.15],
 		["Materials from upriver (ape hides, thunder feathers, venom sacs)", ["Spirit Ape Hide", "Thunder Feather", "Venom Sac"], 0.15]],
+	"few_pills": [["Pills", ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "jade_face_pill", "tempering_herbs"], 0.25]],
+	"many_pills": [["Pills", ["qi_gathering", "healing_pill", "foundation_pill", "pill_vitality", "pill_qi", "jade_face_pill", "tempering_herbs"], -0.25]],
+	"few_arms": [["Weapons and armour", ["weapon", "robe", "boots", "belt", "head", "ring", "pendant"], 0.25]],
+	"many_arms": [["Weapons and armour", ["weapon", "robe", "boots", "belt", "head", "ring", "pendant"], -0.25]],
+	"few_charms": [["Talismans", ["tal_edge", "tal_bind", "tal_meteor"], 0.25]],
+	"many_charms": [["Talismans", ["tal_edge", "tal_bind", "tal_meteor"], -0.25]],
 }
 ## cause -> [beside a price, on the board]
 const WHY := {
@@ -38,6 +44,7 @@ const WHY := {
 	"harvest_good": ["good harvest", "A good harvest: there are herbs on every cart."],
 	"harvest_bad": ["poor harvest", "A poor harvest: herbs are scarce."],
 	"flood": ["high water", "High water on the river: few boats come through."],
+	"few_pills": ["few alchemists", ""], "many_pills": ["busy alchemists", ""], "few_arms": ["few smiths", ""], "many_arms": ["busy smiths", ""], "few_charms": ["few talismans", ""], "many_charms": ["many talismans", ""],
 	"name": ["your name", "Your bad name: the shops of the city ask a tenth more."],
 	"friends": ["your friends", "Your friends among the traders take a little off."],
 	"sold": ["you sold a lot", "You sold a lot of it lately."],
@@ -70,6 +77,10 @@ static func causes(l: Life) -> Dictionary:
 	var f := flood_day(l, y)
 	if f >= 0.0 and d >= f and d < f + FLOOD_DAYS:
 		out["flood"] = 1.0
+	for k in ["pills", "arms", "charms"]:   # DESIGN/39 F: much or little from the craftsmen of the region
+		var x := Goods.shift(l, "qinghe", k)
+		if x != 0.0:
+			out[("few_" if x > 0.0 else "many_") + k] = absf(x) / Goods.LIMIT
 	return out
 
 static func year(l: Life) -> int:
@@ -93,8 +104,8 @@ static func flood_day(l: Life, y: int) -> float:
 
 # ---------------------------------------------------------------- the price
 static func _keys(item: String) -> Array:
-	if Gear.ITEMS.has(item):
-		return [String(Gear.ITEMS[item].slot)]
+	if not Gear.item(item).is_empty():
+		return [String(Gear.item(item).slot)]
 	return [item, "material"] if Cultivation.MATERIAL_PRICES.has(item) else [item]
 
 ## How much one cause moves this thing at full strength.
@@ -182,7 +193,7 @@ static func board(l: Life) -> Array:
 			if p > 0:
 				lines.append("%s %s %d%%" % [r[0], "▲" if float(r[2]) > 0.0 else "▼", p])
 		if not lines.is_empty():
-			out.append([String(WHY[k][1]) + (" Falling back to normal." if float(now[k]) < 1.0 else ""), lines])
+			out.append([(String(WHY[k][1]) if String(WHY[k][1]) != "" else Goods.why(l, "qinghe", String(k).get_slice("_", 1))) + (" Falling back to normal." if float(now[k]) < 1.0 and String(WHY[k][1]) != "" else ""), lines])
 	var mine := []
 	for item in l.world.get("sold", {}).get("qinghe", {}):
 		var c := cut(sold(l, item, "qinghe"))
