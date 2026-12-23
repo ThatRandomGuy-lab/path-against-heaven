@@ -103,7 +103,7 @@ static func name_of(l: Life, id: String) -> String:
 	if id == "me":
 		return "you"
 	var q := Souls.get_soul(l, id)
-	return q.get("name", "somebody")
+	return q.name if not q.is_empty() else Legacy.hero_name(l, id) if Legacy.hero_name(l, id) != "" else String(Kin.tree(l).get(id, {}).get("name", "somebody"))
 
 # ---------------------------------------------------------------- what you can do
 static func gift_size(p: Dictionary) -> int:
@@ -211,6 +211,8 @@ static func meet(l: Life, p: Dictionary, q: Dictionary, day: float, r: RandomNum
 		q.ties[p.id] = "rival"
 
 static func duel(l: Life, p: Dictionary, q: Dictionary, day: float, r: RandomNumberGenerator) -> Dictionary:
+	ready(p)
+	ready(q)
 	var a := Souls.power(p) + r.randf_range(-3.0, 3.0) - float(p.inj) / 60.0
 	var b := Souls.power(q) + r.randf_range(-3.0, 3.0) - float(q.inj) / 60.0
 	var win: Dictionary = p if a >= b else q

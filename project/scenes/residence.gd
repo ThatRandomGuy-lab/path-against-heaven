@@ -1539,6 +1539,8 @@ func _open_souls() -> void:
 	var g := _grid()
 	for p in Souls.here(life):
 		_soul_row(p, g, "%s, %d\n%s" % [p.name if float(p.met) >= 0.0 else "A stranger", floori(Souls.age(p, c.day)), Cultivation.realm_label(int(p.realm), int(p.layer))])
+	if not Afar.known(life).is_empty():
+		_btn("Everybody you know: letters, couriers, prices on heads", _open_known)
 	if Crowd.can_speak(life):   # DESIGN/38 §3
 		var w := ceili(Crowd.waits(life))
 		var b := _btn("Speak to somebody in the crowd%s" % ("" if w <= 0 else "  (again in %d day%s)" % [w, "" if w == 1 else "s"]), func():
@@ -1549,7 +1551,7 @@ func _open_souls() -> void:
 		b.disabled = w > 0
 	_btn("Close", _close_dialog)
 
-func _soul_row(p: Dictionary, parent: Control, text: String) -> void:
+func _soul_row(p: Dictionary, parent: Control, text: String, go := Callable()) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1559,7 +1561,7 @@ func _soul_row(p: Dictionary, parent: Control, text: String) -> void:
 	pic.show_layers(Souls.layers(life, p), true)
 	pic.feel(SoulsText.face(life, p), true)
 	row.add_child(PersonPortrait.framed(pic, Vector2(82, 100)))
-	var b := _btn(text, func(): _open_soul(p), row)
+	var b := _btn(text, go if go.is_valid() else func(): _open_soul(p), row)
 	b.name = "soul_" + String(p.id)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
@@ -1589,6 +1591,12 @@ func _open_soul(p: Dictionary) -> void:
 		_text(String(t), 24)
 	var th := Bonds.opinion(life, p)
 	_text("What %s thinks of you: %s (%s)%s" % [p.name, People.attitude(th).to_lower(), Cultivation.signed(roundi(th)), "" if Bonds.grudge(p, "me", c.day) == 0 else " · %s" % Bonds.LEVEL[Bonds.grudge(p, "me", c.day)]], 21, Color(0.24, 0.13, 0.38))
+	var hw: String = {"spark": "Something is in the air between you.", "court": "%s looks up whenever you come in." % p.name, "lover": "You are lovers.", "spouse": "You are Dao companions."}.get(Love.stage(life, p), "")
+	var kw := Kin.word(life, p.id, "me")
+	if kw != "":
+		hw = "%s is your %s." % [p.name, kw]
+	if hw != "":
+		_text(hw, 22, Color(0.45, 0.1, 0.18))
 	_soul_actions(p)
 	var mem: Array = p.get("mem", []).filter(func(m): return m[2] == "me")
 	for m in mem.slice(-4):
@@ -1606,6 +1614,49 @@ func _open_soul(p: Dictionary) -> void:
 			_text(String(t), 20)
 	life.autosave()
 	_btn("Back", _open_souls)
+
+# --- DESIGN/40 §6: people who are far away
+func _open_known() -> void:
+	at_place = ""
+	_open_dialog("Everybody you know")
+	var g := _grid()
+	for p in Afar.known(life).slice(0, 60):
+		_soul_row(p, g, "%s\n%s · at %s" % [p.name, People.attitude(Bonds.opinion(life, p)), WorldMap.loc(p.loc).get("name", "")], func(): _open_afar(p))
+	_btn("Back", _open_souls)
+	_btn("Close", _close_dialog)
+
+func _open_afar(p: Dictionary, said := "") -> void:
+	if p.loc == c.location and not Souls.hidden(life, p):
+		_open_soul(p)
+		return
+	_open_dialog(p.name)
+	_show_soul_side(p, [SoulsText.face(life, p)])
+	_text("%s is at %s, %d days from here. %s" % [p.name, WorldMap.loc(p.loc).get("name", ""), Afar.days(life, p), SoulsText.GOAL_TEXT[p.goal.id]], 22)
+	if said != "":
+		_text(said, 23, Color(0.24, 0.13, 0.38))
+	var g := _grid()
+	var act := func(label: String, cb: Callable, block := "") -> void:
+		var b := _btn(label + ("  (%s)" % block if block != "" else ""), func():
+			var t: Variant = cb.call()
+			life.autosave()
+			_refresh()
+			_open_afar(p, t if t is String else ""), g)
+		b.disabled = block != ""
+	act.call("Write a letter", func(): return Afar.letter(life, p), Afar.letter_block(life, p))
+	var n := Bonds.gift_size(p) * 2 + 5
+	act.call("Send a gift by courier (%d spirit stones)" % n, func(): return Afar.send(life, p), "" if c.spirit_stones >= n else "not enough")
+	if Afar.sponsored(life, p):
+		act.call("Stop the monthly sum", func():
+			Afar.sponsor(life, p, false)
+			return "The steward crosses out a line.")
+	elif int(p.realm) <= 2 and Bonds.opinion(life, p) >= 10.0:
+		act.call("Pay for the cultivation (%d spirit stones a month)" % Afar.sponsor_size(p), func():
+			Afar.sponsor(life, p, true)
+			return "From now on a small bag will arrive on the first day of every month.")
+	var hp := Afar.head_price(p)
+	act.call("Put a price on this head (%d spirit stones)" % hp, func():
+		return "The clerk in Wanbao does not even look up. He writes down the name, blows on the ink and says, \"It may take some time.\"" if Afar.put_price(life, p) else "", "already done" if Afar.has_price(life, p) else "not enough" if c.spirit_stones < hp else "")
+	_btn("Back", _open_known)
 
 ## DESIGN/35 §6: what you can do. Everything is remembered, by them and by those who see it.
 func _soul_actions(p: Dictionary) -> void:
@@ -1630,6 +1681,7 @@ func _soul_actions(p: Dictionary) -> void:
 		life.world["soul_foe"] = p.id
 		_start_fight("event:soul_spar"), "you are injured" if c.injury_days > 0.0 else "wounded" if float(p.inj) > 0.0 else "in %d days" % wait if wait > 0 else "")
 	act.call("Ask for news", func(): again.call(_soul_news(p)))
+	_love_actions(p, act, again)
 	# DESIGN/39: beside you, needs, recipes
 	if Party.has(life, p.id):
 		act.call("Send home", func():
@@ -1649,6 +1701,51 @@ func _soul_actions(p: Dictionary) -> void:
 	if Bonds.grudge(p, "me", c.day) > 0:
 		act.call("Make peace (%d spirit stones)" % Bonds.peace_cost(p), func(): again.call(Bonds.make_peace(life, p)), "" if c.spirit_stones >= Bonds.peace_cost(p) else "not enough")
 	act.call("Mock", func(): again.call(Bonds.mock(life, p)))
+
+## DESIGN/40 §2: only for two adults who are not related and not bound in another way (Love.open asks Kin.can_love).
+func _love_actions(p: Dictionary, act: Callable, again: Callable) -> void:
+	if not Love.open(life, p):
+		return
+	var play := func(ev: String, other := "") -> void:
+		_close_dialog()
+		_play_event(Arcs.start(life, ev, p.id, other))
+	var st := Love.stage(life, p)
+	if st != "" or Bonds.opinion(life, p) >= 25.0:
+		act.call("Spend a day together", func():
+			var w := Love.walk(life, p)
+			_refresh()
+			if not c.alive:
+				_death_screen()
+			elif w.ev != "" and Director.index().has(w.ev):
+				play.call(w.ev)
+			else:
+				again.call(w.text), Love.walk_block(life, p))
+	if st == "":
+		return
+	var pc := Love.present_cost(p)
+	act.call("Give a piece of jade (%d spirit stones)" % pc, func(): again.call(Love.present(life, p)), "" if c.spirit_stones >= pc else "not enough")
+	if st in ["spark", "court"]:
+		act.call("Say what you feel", func():
+			play.call({"yes": "love_word", "wait": "love_wait", "no": "love_no"}[Love.answer(life, p)]), Love.speak_block(life, p))
+		return
+	act.call("Cultivate together (30 days)", func():
+		var got := Love.together(life, p)
+		_refresh()
+		if not c.alive:
+			_death_screen()
+			return
+		again.call("%s\n\n+%d cultivation base (%d%% more than alone)." % [got.text, roundi(got.gain), roundi(float(got.bonus) * 100.0)]))
+	GameSettings.load_once()
+	if GameSettings.adult:
+		var nw := ceili(float(p.get("night_day", -1000.0)) + 15.0 - c.day)
+		act.call("Spend the night together (18+)", func(): play.call("love_night" if not p.has("night_day") else "love_night_2"), "in %d days" % nw if nw > 0 else "")
+	if st == "lover":
+		act.call("Ask for the vow of Dao companions", func(): play.call("love_wedding"), Love.vow_block(life, p))
+	elif String(p.get("wish", "")) == "yes":
+		act.call("Children: %s" % ("we hope for one" if life.world.get("wants_child", false) else "not now"), func():
+			life.world["wants_child"] = not life.world.get("wants_child", false)
+			_open_soul(p))
+	act.call("Part ways", func(): play.call("love_part"))
 
 ## A rumour that is known here, or something from the world, told by this person.
 func _soul_news(p: Dictionary) -> String:
@@ -2186,11 +2283,16 @@ func _death_screen() -> void:
 	_text("Reached %s · %d fights (%d won) · %.0f years in seclusion · %d breakthroughs." % [c.label(), c.stats.fights, c.stats.wins,
 		float(c.stats.seclusion_days) / 360.0, c.stats.breakthroughs])
 	var mode := c.death_mode
-	if mode in ["legacy", "choose"]:
-		var b := _btn("Continue as an heir (legacy system arrives in a later block)", func(): pass)
-		b.disabled = true
-	if mode in ["restart", "choose", "legacy"]:
-		_btn("Begin a new life", func(): get_tree().change_scene_to_file("res://scenes/create.tscn"))
+	if mode != "restart":   # DESIGN/40 §5: the world goes on
+		_text("But the river does not stop because one drop has reached the sea. Who carries on?", 24)
+		for h in Legacy.heirs(life).slice(0, 8):
+			_btn(Legacy.words(life, h), func():
+				if Legacy.go_on(life, h.how, h.id):
+					get_tree().change_scene_to_file("res://scenes/residence.tscn"))
+		_btn("A stranger who finds your grave twenty years later", func():
+			get_tree().root.set_meta("legacy", life)
+			get_tree().change_scene_to_file("res://scenes/create.tscn"))
+	_btn("Begin a new life in a new world", func(): get_tree().change_scene_to_file("res://scenes/create.tscn"))
 	_btn("Main menu", _to_menu)
 
 func _to_menu() -> void:

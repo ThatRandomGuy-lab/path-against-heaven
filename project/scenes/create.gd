@@ -884,6 +884,14 @@ func _begin() -> void:
 	var cv := _make_cultivator()
 	if Life.list_lives().any(func(x): return x.slot == slot and x.incompatible):
 		SaveSystem.set_aside(slot)
+	var tr := get_tree().root
+	if tr.has_meta("legacy"):   # DESIGN/40 §5: the stranger who finds the grave, in the same world
+		var old: Life = tr.get_meta("legacy")
+		tr.remove_meta("legacy")
+		Legacy.as_stranger(old, cv)
+		Life.current = old
+		get_tree().change_scene_to_file("res://scenes/residence.tscn")
+		return
 	var l := Life.start_new(cv, rng.randi(), slot)
 	Story.begin(l, get_tree().root.get_meta("prologue", {}))   # DESIGN/32: what you answered on the last night
 	if get_tree().root.has_meta("prologue"):

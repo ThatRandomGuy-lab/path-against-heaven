@@ -27,6 +27,9 @@ const STORMS := {
 	4: {"title": "Nascent Soul Tribulation", "waves": 9, "len": 8.5, "bolt": 0.022, "most": 4, "gap": [1.05, 0.7]},
 }
 const COUNT := ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+## How every great step (Foundation too) remakes body and spirit: attributes, and what all the others get.
+const GROWTH := {"body": 6.0, "soul": 6.0, "divine_sense": 10.0}
+const GROWTH_REST := 3.0
 ## Years a failed attempt costs, by difficulty (Foundation: 1 to 3, 3 to 10, 5).
 const LOST := {"mortal": [3.0, 8.0], "cultivator": [8.0, 20.0], "heaven": [15.0, 15.0]}
 const STAGE_BACK := 0.35       # on Cultivator: how often you also fall back one stage
@@ -69,6 +72,10 @@ static func title(grade: int) -> String:
 
 static func effect(grade: int) -> String:
 	return "power and Vitality ×%.2f · cultivation speed ×%.2f" % [float(kind(grade)[3]), float(kind(grade)[4])]
+
+## "Body +6, Soul +6, Divine Sense +10, every other attribute +3"
+static func growth_text() -> String:
+	return ", ".join(GROWTH.keys().map(func(k): return "%s +%d" % [Attributes.NAME[k], int(GROWTH[k])])) + ", every other attribute +%d" % int(GROWTH_REST)
 
 ## What stands beside your realm: the grade of your Foundation, from Core Formation on that of your core ("" before both).
 static func badge(c: Cultivator, long := false) -> String:
@@ -158,7 +165,7 @@ static func page(l: Life) -> Array:
 			" There is no higher grade." if g == 1 else " The %s Grade begins at %s." % [Cultivation.ordinal(g - 1), Cultivation.num(int(QUALITY[g - 2]))]], "note"])
 		out.append(["Better: let your bar overfill (up to 150%), steady your Dao Heart, use a pill with a pill halo, go where the Qi is dense, and never begin while you are injured. A better foundation carries a better core (Foundation-Mending Pill).", "small"])
 	else:
-		out.append([("Your core stays what it is: %s. The Nascent Soul adds" % title(c.core) if c.core > 0 else "The Nascent Soul adds") + " Body +6, Soul +6, Divine Sense +10 and +3 to every other attribute.", "note"])
+		out.append([("Your core stays what it is: %s. " % title(c.core) if c.core > 0 else "") + "The Nascent Soul adds: %s." % growth_text(), "note"])
 		out.append(["Better: light Heart-Calming Incense and steady your Dao Heart, for both weaken your heart demon. The higher your Soul, the deeper you cut it. A pill with a pill halo calms it too. Never begin while you are injured.", "small"])
 	var hd := l.heart_demon_mult()
 	out.append(["Your heart demon will be ×%.2f as strong (Dao Heart %d%s)." % [hd, roundi(c.attr("dao_heart")), ", incense lit" if c.flags.get("incense", false) else ""], "bad" if hd > 1.0 else "good"])
@@ -231,7 +238,7 @@ static func _rise(l: Life, s: Dictionary, fc: Dictionary, lines: Array) -> void:
 		lines.append("It is a %s (quality %s: %s; luck %s)." % [title(c.core), Cultivation.num(roundi(float(fc.score) + luck)), fc.text, Cultivation.signed(roundi(luck))])
 		lines.append("From now on: %s." % effect(c.core))
 	else:
-		lines.append("The child from long ago bows to you and is gone. In your dantian the Golden Core breaks open, and in its light sits a tiny figure with your own face. It opens its eyes, and you see the world through them. Your Nascent Soul 元婴 is born!")
+		lines.append("The last lightning dies away, and it becomes very still. In your dantian the Golden Core breaks open, and in its light sits a tiny figure with your own face. It opens its eyes, and you see the world through them. Your Nascent Soul 元婴 is born!")
 	lines.append_array(l.grow_major())
 	if String(c.physique.get("id", "")) == "thunder_body":
 		c.base = c.needed() * 0.5

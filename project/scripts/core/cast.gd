@@ -25,12 +25,14 @@ static func place(l: Life, event: String, cg: String) -> Dictionary:
 
 ## Everybody who stands in an event, as portrait layers. `cg` "p_<id>" = one of the twelve.
 static func people(l: Life, event: String, cg: String) -> Array:
-	if event.begins_with("soul_"):   # DESIGN/36: the living people of this event
+	if event.get_slice("_", 0) in ["soul", "love", "child", "heir"]:   # DESIGN/36, 40: the living people of this event
 		var out := []
-		for id in ["id", "other"] if event in ["soul_quarrel", "soul_factions"] else ["id"]:
-			var p := Souls.get_soul(l, String((l.world.get("soul_ev", {}) as Dictionary).get(id, "")))
-			if not p.is_empty() and event != "soul_funeral":
-				out.append(Souls.layers(l, p))
+		var ev: Dictionary = l.world.get("soul_ev", {})
+		for id in ["id", "other"] if event in ["soul_quarrel", "soul_factions", "love_rival"] else ["id"]:
+			var p := Arcs.find(l, String(ev.get(id, "")))
+			if p.is_empty() or event in ["soul_funeral", "love_death", "child_lost", "heir_funeral"] or Souls.age(p, l.c.day) < 15.0:   # small children are told of, never drawn
+				continue
+			out.append(Souls.layers(l, p))
 		return out
 	if cg.begins_with("p_"):
 		return [People.layers(l, cg.substr(2))] if People.LOOK.has(cg.substr(2)) else []

@@ -90,7 +90,7 @@ func snapshot() -> String:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		return ""
-	f.store_string(JSON.stringify({"life": to_dict(), "world": {"day": c.day}, "characters": [c.to_dict()]}))
+	f.store_string(JSON.stringify({"life": to_dict(), "world": {"day": c.day}, "characters": [c.to_dict()]}, "", false))
 	f.close()
 	var old := Array(DirAccess.get_files_at(SNAPS)).filter(func(x): return String(x).begins_with(slot + "_"))
 	old.sort()
@@ -309,6 +309,10 @@ func _world_time(days: float) -> void:
 	MissionHall.tick(self)   # M1b.2c 2.3: missions past their deadline fail
 
 func _world_month() -> void:
+	if world.has("alone"):   # DESIGN/40: between two heroes nobody of yours is there
+		World.month(self)
+		Souls.month(self)
+		return
 	# the travelling peddler visits your starting cave every 2–4 months, for 5 days
 	var pd: Dictionary = world.peddler
 	if not pd.has("next"):
@@ -458,8 +462,8 @@ func grow_minor() -> String:
 func grow_major() -> Array:
 	var lines := []
 	for k in Attributes.LIST:
-		c.add_attr(k, {"body": 6.0, "soul": 6.0, "divine_sense": 10.0}.get(k, 3.0))
-	lines.append("%s remakes you: Body +6, Soul +6, Divine Sense +10%s, every other attribute +3." % [["Foundation", "The Golden Core", "The Nascent Soul"][clampi(c.realm - 2, 0, 2)], " (it fully opens)" if c.realm <= 2 else ""])
+		c.add_attr(k, GoldenCore.GROWTH.get(k, GoldenCore.GROWTH_REST))
+	lines.append("%s remakes you: %s.%s" % [["Foundation", "The Golden Core", "The Nascent Soul"][clampi(c.realm - 2, 0, 2)], GoldenCore.growth_text(), " Your Divine Sense fully opens." if c.realm <= 2 else ""])
 	match String(c.physique.get("id", "")):
 		"severed_yin":
 			lines.append("The yin cold retreats before your new strength: your meridians will hold until about age %d." % roundi(Talents.yin_deadline(c.realm)))

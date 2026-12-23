@@ -151,6 +151,8 @@ QC / FE / CF / NS only in tight HUD chips and tables, never in sentences. "Found
 | Jade slip / jade token / paper crane | 玉简 / 令牌 / 纸鹤 | Record, sect token, message talisman. |
 | Beast core / spirit herb / spirit beast / beast king | 妖丹 / 灵草 / 灵兽 / 兽王 | |
 | Heavenly tribulation / lightning tribulation | 天劫 / 雷劫 | |
+| Golden Core, Ninth to First Grade | 金丹, 九品 – 一品 | In the game "Clear Core, 5th Grade", in tight places "5th-Grade Core". Dull 9–7, Clear 6–4, Golden 3–2, Heavenly 1 (DESIGN/39 G). |
+| Core-Condensing Pill / Soul-Birth Pill | 凝金丹 / 结婴丹 | For the Golden Core / the Nascent Soul. No shop sells them. |
 | Go | 围棋 | The board game (never "chess" for black and white stones). |
 | Face-slapping, courting death | 打脸 / 找死 | Tone of arrogant NPCs. Use sparingly. |
 

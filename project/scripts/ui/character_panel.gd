@@ -638,6 +638,29 @@ func _items() -> void:
 ## DESIGN/35 §7: friends, rivals, enemies, and your name in every place.
 func _bonds() -> void:
 	var some := false
+	var fam := []   # DESIGN/40: the family
+	for id in Kin.parents(life, "me") + Kin.children(life, "me"):
+		var q := Kin.person(life, id)
+		var w := Kin.word(life, id, "me")
+		if w == "":
+			continue
+		var nm := String(q.get("name", Kin.tree(life).get(id, {}).get("name", "")))
+		fam.append("%s, your %s%s" % [nm, w, ", %d" % floori(float(q.age)) if not q.is_empty() and q.alive else ", dead"])
+	for h in Legacy.heroes(life):
+		if not Kin.me(life) == h.id and Kin.word(life, h.id, "me") == "":
+			fam.append("%s, who carried the gem before you" % h.name)
+	if not fam.is_empty():
+		some = true
+		_h("Family and forebears")
+		_t(". ".join(fam) + ".")
+	var due: Dictionary = life.world.get("due", {})
+	if not due.is_empty():
+		_t("A child will be born in about %d days." % maxi(1, ceili(float(due.day) - c.day)), 20, Color(0.45, 0.1, 0.18))
+	var loves := Love.partners(life)
+	if not loves.is_empty():
+		some = true
+		_h("Love")
+		_t(". ".join(loves.map(func(p): return "%s, %s, at %s" % [p.name, "your Dao companion" if Love.bond(p) == "spouse" else "your lover", WorldMap.loc(p.loc).get("name", "")])) + ".")
 	for k in [["sworn", "Sworn siblings"], ["friend", "Friends"], ["rival", "Rivals"], ["enemy", "Enemies"]]:
 		var them := Bonds.tied(life, k[0])
 		if them.is_empty():

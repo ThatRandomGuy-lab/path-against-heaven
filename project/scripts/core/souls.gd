@@ -38,11 +38,15 @@ static func state(l: Life) -> Dictionary:
 static func dice(l: Life, salt: String) -> RandomNumberGenerator:
 	var r := RandomNumberGenerator.new()
 	r.seed = hash("soul|%s|%.1f|%s" % [l.c.name, l.c.birth_day, salt])
+	r.randf()   # neighbouring months have neighbouring hashes: the first throws would all be alike
+	r.randf()
 	return r
 
 static func get_soul(l: Life, id: String) -> Dictionary:
 	return (state(l).list as Dictionary).get(id, {})
 
+static var _pay := {}         # what the sects pay this month
+static var _at := {}
 static var _all := []          # everybody alive, kept until somebody comes, dies or is forgotten
 static var _all_of := {}
 static var _all_key := []
@@ -162,6 +166,13 @@ static func month(l: Life) -> void:
 	var s := state(l)
 	s.m = int(s.m) + 1
 	var day := minf(float(s.start) + float(s.m) * MONTH, l.c.day)
+	for x in SECTS:
+		_pay[x] = Sects.pay(l, x)
+	_at = {}   # who is where when the month begins
+	for p in living(l):
+		if not _at.has(p.loc):
+			_at[p.loc] = []
+		_at[p.loc].append(p)
 	for p in living(l).duplicate():
 		_live(l, p, day, dice(l, "%s|%d" % [p.id, int(s.m)]))
 	_meetings(l, day, dice(l, "meet|%d" % int(s.m)))
@@ -171,6 +182,9 @@ static func month(l: Life) -> void:
 	Nature.month(l, dice(l, "nature|%d" % int(s.m)))
 	Goods.month(l, day, dice(l, "goods|%d" % int(s.m)))
 	Party.follow(l)
+	Love.month(l, day, dice(l, "love|%d" % int(s.m)))
+	Children.month(l, day, dice(l, "kids|%d" % int(s.m)))
+	Afar.month(l, day, dice(l, "afar|%d" % int(s.m)))
 	_newcomers(l, day, dice(l, "new|%d" % int(s.m)))
 	_town(l, day)
 	if float(l.world.get("shut", 0.0)) <= 0.0:   # you hear of great things at once, unless you sit behind a closed door
@@ -261,7 +275,7 @@ static func _live(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) 
 	if p.has("died"):
 		return
 	if p.sect != "":   # the monthly allowance
-		p.stones = int(p.stones) + roundi(float(Sects.PAY.get(p.rank, 0)) * Sects.pay(l, p.sect))
+		p.stones = int(p.stones) + roundi(float(Sects.PAY.get(p.rank, 0)) * float(_pay.get(p.sect, 1.0)))
 	if not String(p.goal.id) in ["travel", "flee", "revenge"] and p.loc != p.home:
 		_go(p, p.home)
 
@@ -455,7 +469,7 @@ static func _revenge(l: Life, p: Dictionary, day: float, r: RandomNumberGenerato
 	Bonds.duel(l, p, q, day, r)
 
 static func _befriend(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
-	var near := where(l, p.loc).filter(func(q): return q.id != p.id and absi(int(q.realm) - int(p.realm)) <= 1)
+	var near: Array = _at.get(p.loc, []).filter(func(q): return q.id != p.id and q.loc == p.loc and not q.has("died") and absi(int(q.realm) - int(p.realm)) <= 1)
 	if near.is_empty():
 		return
 	var q: Dictionary = near[r.randi() % near.size()]

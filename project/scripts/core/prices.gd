@@ -44,7 +44,7 @@ const WHY := {
 	"harvest_good": ["good harvest", "A good harvest: there are herbs on every cart."],
 	"harvest_bad": ["poor harvest", "A poor harvest: herbs are scarce."],
 	"flood": ["high water", "High water on the river: few boats come through."],
-	"few_pills": ["few alchemists", ""], "many_pills": ["busy alchemists", ""], "few_arms": ["few smiths", ""], "many_arms": ["busy smiths", ""], "few_charms": ["few talismans", ""], "many_charms": ["many talismans", ""],
+	"few_pills": ["few alchemists", "There are too few pills."], "many_pills": ["busy alchemists", "There are more pills than buyers."], "few_arms": ["few smiths", "There are too few weapons and too little armour."], "many_arms": ["busy smiths", "There are more weapons than buyers."], "few_charms": ["few talismans", "There are too few talismans."], "many_charms": ["many talismans", "There are more talismans than buyers."],
 	"name": ["your name", "Your bad name: the shops of the city ask a tenth more."],
 	"friends": ["your friends", "Your friends among the traders take a little off."],
 	"sold": ["you sold a lot", "You sold a lot of it lately."],
@@ -56,6 +56,12 @@ const TALK := {
 	"harvest_good": "\"It was a good harvest, Heaven be thanked! There are herbs on every cart. Buy them now, Immortal Master, while they are cheap.\"",
 	"harvest_bad": "\"The rain came at the wrong time, and the herbs rotted in the fields. I am ashamed of my prices, but I have to pay more myself.\"",
 	"flood": "\"The river is too high, and the boats cannot come through. I can only sell what I still have, and nobody knows how long it will last.\"",
+	"few_pills": "\"The pill masters have had bad luck this year, Immortal Master. I pay more, so you pay more. I am sorry.\"",
+	"many_pills": "\"Everybody is selling pills this season. Take two, take three! They will not be this cheap again.\"",
+	"few_arms": "\"There are too few smiths and too many swords to mend. Whoever wants a blade has to wait, or to pay.\"",
+	"many_arms": "\"The smiths hammer day and night, and my cellar is full of iron. Make me an offer, please!\"",
+	"few_charms": "\"Nobody draws talismans any more. I have sent a boy to three towns, and he came back with six sheets of paper.\"",
+	"many_charms": "\"Talismans? I could paper my walls with them. Please take some with you.\"",
 }
 const TRADERS := ["storekeeper", "fruiter", "clothier", "smith", "journeyman", "pillmaster", "pillclerk", "guildmaster", "accountant", "harbourmaster", "foreman", "shopkeeper", "herbalist"]
 
@@ -182,6 +188,10 @@ static func note_sale(l: Life, item: String, n: int, store: String) -> void:
 	l.world.sold[store][item] = [sold(l, item, store) + n, l.c.day]
 
 # ---------------------------------------------------------------- the board, the tavern, the traders
+## Is this cause the work of the craftsmen (DESIGN/39 F)? Then the board names a person.
+static func _made(k: String) -> bool:
+	return k.begins_with("few_") or k.begins_with("many_")
+
 ## The guild's price board: [[heading, [line, ...]], ...]; empty when everything costs what it always costs.
 static func board(l: Life) -> Array:
 	var out := []
@@ -193,7 +203,7 @@ static func board(l: Life) -> Array:
 			if p > 0:
 				lines.append("%s %s %d%%" % [r[0], "▲" if float(r[2]) > 0.0 else "▼", p])
 		if not lines.is_empty():
-			out.append([(String(WHY[k][1]) if String(WHY[k][1]) != "" else Goods.why(l, "qinghe", String(k).get_slice("_", 1))) + (" Falling back to normal." if float(now[k]) < 1.0 and String(WHY[k][1]) != "" else ""), lines])
+			out.append([(Goods.why(l, "qinghe", String(k).get_slice("_", 1)) if _made(k) else String(WHY[k][1])) + (" Falling back to normal." if float(now[k]) < 1.0 and not _made(k) else ""), lines])
 	var mine := []
 	for item in l.world.get("sold", {}).get("qinghe", {}):
 		var c := cut(sold(l, item, "qinghe"))

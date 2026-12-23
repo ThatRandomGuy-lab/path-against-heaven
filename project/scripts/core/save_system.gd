@@ -91,7 +91,7 @@ static func save(slot: String, data: Dictionary) -> Error:
 	var tmp := DIR + slot + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null: return FileAccess.get_open_error()
-	f.store_string(JSON.stringify(_encode(data)))
+	f.store_string(JSON.stringify(_encode(data), "", false))
 	f.close()
 	# Atomic-ish replace so a crash mid-write never corrupts the slot.
 	return DirAccess.rename_absolute(tmp, DIR + slot + ".json")

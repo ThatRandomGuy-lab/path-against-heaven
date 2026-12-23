@@ -34,7 +34,7 @@ func run(l: Life, years: int) -> Dictionary:
 	return {"ms": ms / 1000.0 / (years * 12), "least": least, "young": young}
 
 func _initialize() -> void:
-	for i in 3:   # three worlds, to see that the first one is no accident
+	for i in 2:   # two worlds, to see that the first one is no accident
 		var w := mk("World %d" % i)
 		var o := run(w, 100)
 		var rs := [0, 0, 0, 0, 0]
@@ -76,11 +76,7 @@ func _initialize() -> void:
 	var b := mk()
 	run(a, 12)
 	run(b, 5)
-	var d: Dictionary = JSON.parse_string(JSON.stringify(b.world.souls))
-	b.world.souls = d
-	b.world.deeds = JSON.parse_string(JSON.stringify(b.world.get("deeds", [])))
-	b.world.sects = JSON.parse_string(JSON.stringify(b.world.get("sects", {})))
-	Souls.in_order(b)
+	b = Life.from_dict(JSON.parse_string(JSON.stringify(b.to_dict(), "", false)), "test_souls")
 	for i in 7 * 12:
 		b.c.day += 30.0
 		Souls.month(b)

@@ -11,6 +11,10 @@ const EVENTS := {
 	"soul_guard": [72, 500, 1500], "soul_funeral": [70, 30, 100000], "soul_debt": [68, 30, 100000], "soul_warning": [66, 240, 1500], "soul_traitor": [60, 900, 100000],
 	"soul_blamed": [58, 900, 100000], "soul_wounded": [55, 600, 100000], "soul_quarrel": [50, 900, 3600], "soul_loan": [48, 700, 3600], "soul_rival_wall": [46, 500, 100000],
 	"soul_sworn": [45, 500, 100000], "soul_rival_bet": [40, 1100, 3600], "soul_feast": [38, 700, 3600], "soul_pupil": [30, 1400, 100000], "soul_senior": [30, 1100, 100000],
+	# DESIGN/40: love, children, and what the dead leave
+	"heir_funeral": [98, 0, 100000], "child_birth": [97, 0, 0], "love_death": [79, 30, 100000], "child_lost": [78, 30, 100000], "love_other": [76, 0, 700], "love_part": [74, 60, 1500], "love_danger": [73, 400, 1500], "heir_enemy": [71, 200, 100000],
+	"child_word": [69, 0, 100000], "child_question": [69, 0, 100000], "child_sword": [69, 0, 100000], "child_secret": [69, 0, 100000], "child_road": [69, 0, 100000], "heir_friend": [67, 100, 100000], "love_asks": [65, 200, 2000], "child_absent": [63, 1500, 100000],
+	"love_rival": [59, 900, 100000], "love_wish": [57, 300, 100000], "love_family": [56, 300, 100000], "love_far": [54, 400, 1200], "love_quarrel": [47, 700, 2400], "love_old": [44, 900, 100000], "child_proud": [42, 200, 100000], "heir_secret": [41, 0, 100000],
 	"soul_thanks": [28, 1100, 100000], "soul_drink": [26, 400, 1800],
 }
 
@@ -22,7 +26,7 @@ static func state(l: Life) -> Dictionary:
 ## The event that comes now: {ev, id, other, n}, or {}.
 static func due(l: Life) -> Dictionary:
 	var s := state(l)
-	if l.c.day - float(s.last) < EVERY and not l.world.has("mercy"):
+	if l.c.day - float(s.last) < EVERY and not l.world.has("mercy") and not l.world.has("newborn") and not l.world.has("heir"):
 		return {}
 	var ids := EVENTS.keys()
 	ids.sort_custom(func(a, b): return int(EVENTS[a][0]) > int(EVENTS[b][0]))
@@ -39,6 +43,16 @@ static func due(l: Life) -> Dictionary:
 		return {"ev": ev, "id": p.id, "other": _other(l, ev, p, r), "n": sum_of(l, ev, p)}
 	return {}
 
+## A scene that you start yourself (a walk, a word, a night). The same bookkeeping, no dice.
+static func start(l: Life, ev: String, id: String, other := "") -> String:
+	var s := state(l)
+	s.last = l.c.day
+	s.seen[ev] = l.c.day
+	s["with"]["%s|%s" % [ev, id]] = l.c.day
+	l.world["soul_ev"] = {"ev": ev, "id": id, "other": other, "n": sum_of(l, ev, Souls.get_soul(l, id)) if not Souls.get_soul(l, id).is_empty() else 0}
+	l.world["soul_foe"] = id
+	return ev
+
 ## The same, and it counts as played. Returns the event's id.
 static func take(l: Life) -> String:
 	if not l.c.alive or not l.world.has("souls") or l.world.has("pending_event"):
@@ -53,6 +67,8 @@ static func take(l: Life) -> String:
 	l.world["soul_ev"] = d
 	l.world["soul_foe"] = d.id
 	l.world.erase("mercy")
+	if d.ev == "child_birth":
+		l.world.erase("newborn")
 	if d.ev == "soul_seat":
 		l.world.new_seat["done"] = true
 	return d.ev
@@ -115,9 +131,61 @@ static func candidates(l: Life, ev: String) -> Array:
 			return near.filter(func(p): return near.any(func(q): return q.id != p.id and Bonds.grudge(p, q.id, day) >= 1))
 		"soul_feast":
 			return live.filter(func(p): return p.has("rose") and day - float(p.rose) < 120.0 and (Bonds.opinion(l, p) >= 25.0 or p.sect != "" and p.sect == c.sect))
+		# --- love: every one of these has gone through Kin.can_love first (Love.open)
+		"love_asks":
+			return near.filter(func(p): return Love.bond(p) == "" and Love.open(l, p) and Love.heart(p) >= Love.COURT and Souls.leaning(p) in ["hot", "proud", "honest"] and Love.answer(l, p) == "yes" and Love.speak_block(l, p) == "")
+		"love_family":
+			return near.filter(func(p): return Love.bond(p) == "lover" and Love.open(l, p) and day - float(p.love.me.since) > 60.0 and p.sect != "" and p.sect != c.sect)
+		"love_far":
+			return Love.partners(l).filter(func(p): return p.loc != c.location and day - float(p.get("seen_day", p.love.me.since)) > 300.0)
+		"love_other":
+			return near.filter(func(p): return p.has("asks") and Love.bond(p) != "" and Love.open(l, p))
+		"love_rival":
+			return near.filter(func(p): return (Love.bond(p) == "lover" or Love.heart(p) >= 40.0) and Love.open(l, p) and _rival(l, p, near) != "")
+		"love_danger":
+			return near.filter(func(p): return Love.bond(p) != "" and Love.open(l, p) and (float(p.inj) > 80.0 or c.injury_days > 50.0))
+		"love_quarrel":
+			return near.filter(func(p): return Love.bond(p) != "" and Love.open(l, p) and Bonds.fit(Bonds.my_nature(l), p.nat) < 0.05 and Love.heart(p) < 80.0)
+		"love_part":
+			return near.filter(func(p): return Love.bond(p) != "" and Love.open(l, p) and Love.heart(p) < 22.0)
+		"love_old":
+			return near.filter(func(p):
+				var a := Souls.age(p, day) / Souls.lifespan(p)
+				var b := c.age_years() / c.lifespan()
+				return Love.bond(p) != "" and Love.open(l, p) and maxf(a, b) > 0.72 and minf(a, b) < 0.5)
+		"love_death":
+			return (l.world.souls.list as Dictionary).values().filter(func(p): return p.has("died") and day - float(p.died) < 300.0 and Love.bond(p) != "")
+		"love_wish":
+			return near.filter(func(p): return Love.bond(p) == "spouse" and Love.open(l, p) and String(p.get("wish", "")) == "" and Souls.age(p, day) < Souls.lifespan(p) * 0.5 and c.age_years() < c.lifespan() * 0.5)
+		# --- children
+		"child_birth", "child_word", "child_question", "child_sword", "child_secret", "child_road":
+			var nx := Children.next_scene(l)
+			return [nx[1]] if not nx.is_empty() and nx[0] == ev and (ev == "child_birth" or nx[1].loc == c.location or c.caves.has(String(nx[1].loc))) else []
+		"child_absent":
+			return Children.mine(l).filter(func(k): return float(k.care) < 22.0 and Children.age(l, k) >= 9.0)
+		"child_proud":
+			return Children.grown(l).filter(func(p): return p.has("rose") and day - float(p.rose) < 150.0)
+		"child_lost":
+			return Kin.children(l, "me").map(func(id): return Souls.get_soul(l, id)).filter(func(p): return p.has("died") and day - float(p.died) < 300.0)
+		# --- after a succession
+		"heir_funeral":
+			return near.slice(0, 1) if l.world.has("heir") and day - float(l.world.heir.day) < 90.0 else []
+		"heir_friend":
+			return near.filter(func(p): return l.world.has("heir") and l.world.heir.how != "stranger" and (p.get("mem", []) as Array).any(func(m): return m[1] == "favour" and m[2] == "me" and String(m[4]).begins_with("You are the")))
+		"heir_enemy":
+			return live.filter(func(p): return l.world.has("heir") and Bonds.grudge(p, "me", day) >= 2 and String(p.grudge.me.why).begins_with("You are the") and float(p.inj) <= 0.0 and Souls.power(p) < me + 6.0)
+		"heir_secret":
+			return near.filter(func(p): return l.world.has("heir") and day - float(l.world.heir.day) > 400.0 and (p.get("mem", []) as Array).any(func(m): return m[2] == l.world.heir.of and absf(float(m[3])) >= 8.0))
 		"soul_funeral":
 			return (l.world.souls.list as Dictionary).values().filter(func(p): return p.has("died") and day - float(p.died) < 200.0 and String(p.get("how", "")) != "your hand" and Bonds.opinion(l, p) >= 35.0)
 	return []
+
+## Somebody of your gender who has an eye on the one you love ("" if there is nobody).
+static func _rival(l: Life, p: Dictionary, near: Array) -> String:
+	for q in near:
+		if q.id != p.id and q.g == l.c.gender and not Love.alone(q) and Kin.can_love(l, q.id, p.id) == "" and (Love.heart(p, q.id) >= 12.0 or int(q.nat[3]) > 30) and Love.others(l, q, p.id).is_empty():
+			return q.id
+	return ""
 
 static func _with(l: Life, ev: String, p: Dictionary) -> float:
 	return l.c.day - float(state(l)["with"].get("%s|%s" % [ev, p.id], l.c.day))
@@ -140,6 +208,11 @@ static func _other(l: Life, ev: String, p: Dictionary, r: RandomNumberGenerator)
 					return q.id
 		"soul_factions":
 			return Sects.factions(l, l.c.sect)["new"].lead.id
+		"love_rival": return _rival(l, p, Souls.where(l, l.c.location))
+		"love_other": return String(p.get("asks", ""))
+		"heir_funeral", "heir_friend", "heir_enemy", "heir_secret": return "=" + Legacy.hero_name(l, String(l.world.heir.of))
+		"child_birth", "child_word", "child_question", "child_sword", "child_secret", "child_road", "child_absent", "child_proud", "child_lost":
+			return String(p.m if l.c.gender == "male" else p.f)   # the other parent
 		"soul_avenger":
 			for m in p.mem:
 				if m[1] == "murder" and m[2] == "me":
@@ -166,7 +239,12 @@ static func sum_of(l: Life, ev: String, p: Dictionary) -> int:
 
 # ---------------------------------------------------------------- what Ink asks for
 static func who(l: Life) -> Dictionary:
-	return Souls.get_soul(l, String((l.world.get("soul_ev", {}) as Dictionary).get("id", "")))
+	return find(l, String((l.world.get("soul_ev", {}) as Dictionary).get("id", "")))
+
+## A soul, or a child.
+static func find(l: Life, id: String) -> Dictionary:
+	var p := Souls.get_soul(l, id)
+	return p if not p.is_empty() else Children.all(l).get(id, {})
 
 static func other(l: Life) -> Dictionary:
 	return Souls.get_soul(l, String((l.world.get("soul_ev", {}) as Dictionary).get("other", "")))
@@ -194,6 +272,16 @@ static func word(l: Life, what: String) -> String:
 		"why":   # in a quarrel: what the other one has done
 			var whom := String(ev.get("other", "")) if String(ev.get("ev", "")) == "soul_quarrel" else "me"
 			return String((p.get("grudge", {}).get(whom, {}) as Dictionary).get("why", "It is an old story."))
+		"child": return "daughter" if p.g == "female" else "son"
+		"parent": return "mother" if l.c.gender == "female" else "father"
+		"role": return Legacy._role(l, String((l.world.get("heir", {}) as Dictionary).get("how", "")), Kin.me(l))
+		"spouse": return "wife" if p.g == "female" else "husband"
+		"name1", "name2", "name3":
+			var r := Souls.dice(l, "names|%s" % p.id)
+			var out := ""
+			for i in int(what.right(1)):
+				out = "%s %s" % [String(p.name).get_slice(" ", 0), CharNames.random(p.g, r, "").given]
+			return out
 		"winner": return String(ev.get("winner", "nobody"))
 		"how": return String(p.get("how", ""))
 		"rumour":
@@ -224,6 +312,18 @@ static func is_so(l: Life, what: String) -> bool:
 		"feud": return Bonds.grudge(p, "me", l.c.day) == 3
 		"old": return Souls.age(p, l.c.day) > Souls.lifespan(p) * 0.75
 		"first": return float(p.met) < 0.0
+		"lover", "spouse": return Love.bond(p) == what
+		"loved": return Love.bond(p) != ""
+		"open": return Love.open(l, p)
+		"alone": return Love.alone(p)
+		"shares": return Love.shares(p)
+		"girl": return p.g == "female"
+		"close": return float(p.get("care", 50.0)) >= 55.0
+		"mother": return l.c.gender == "female"
+		"hurt": return float(p.get("inj", 0.0)) > 30.0
+		"both": return not other(l).is_empty() and not other(l).has("died")   # the other parent is alive
+		"son": return Legacy._role(l, String((l.world.get("heir", {}) as Dictionary).get("how", "")), Kin.me(l)) != "disciple"
+		"stranger": return String((l.world.get("heir", {}) as Dictionary).get("how", "")) == "stranger"
 		"mine", "against":   # the new head and the side you once took
 			var ns: Dictionary = l.world.get("new_seat", {})
 			return String(ns.get("voice", "")) != "" and (ns.voice == ns.way) == (what == "mine")
@@ -231,12 +331,49 @@ static func is_so(l: Life, what: String) -> bool:
 
 static func can(l: Life, what: String) -> bool:
 	match what:
+		"adult":   # nights: the switch is on, and both are grown up and free to choose
+			GameSettings.load_once()
+			var p := who(l)
+			return GameSettings.adult and not p.is_empty() and Love.open(l, p) and Love.bond(p) != ""
 		"pill": return int(l.c.items.get("healing_pill", 0)) > 0
 		"pay": return l.c.spirit_stones >= int((l.world.get("soul_ev", {}) as Dictionary).get("n", 0))
 	return false
 
 const SAID := {"favour": "You stood by {him} when it counted.", "respect": "You treated {him} with respect.", "rescue": "You saved {his} life.", "insult": "You insulted {him}.", "betrayal": "You betrayed {his} trust.",
 	"harm": "You hurt {him} in earnest.", "peace": "You buried the old quarrel."}
+
+const LOVE := ["warm", "warmer", "cool", "cold", "lover", "spouse", "part", "part_friends", "refused", "told", "wish_yes", "wish_no", "night"]
+
+## Everything here asks Kin again, through Love: a wrong word in a text can do no harm.
+static func _love(l: Life, p: Dictionary, what: String) -> void:
+	match what:
+		"warm": Love.warm(l, p, "me", 7.0)
+		"warmer": Love.warm(l, p, "me", 14.0)
+		"cool": Love.warm(l, p, "me", -9.0)
+		"cold": Love.warm(l, p, "me", -20.0)
+		"lover":
+			if Love.join(l, p, "me", "lover", l.c.day):
+				Souls._note(p, l.c.day, "fell in love with %s" % l.c.name)
+		"spouse":
+			if Love.join(l, p, "me", "spouse", l.c.day):
+				Souls._note(p, l.c.day, "became the Dao companion of %s" % l.c.name)
+				Souls._push(l, l.c.day, 70.0, "%s and %s have bowed three times before Heaven. They are Dao companions now." % [l.c.name, p.name], p.id)
+				Love.warm(l, p, "me", 10.0)
+				if p.rank != "elder" or p.sect == l.c.sect:   # a shared home
+					var homes := l.c.caves.keys().filter(func(x): return String(l.c.caves[x].kind) == "own")
+					p.home = homes[0] if not homes.is_empty() else l.c.location
+		"part": Love.part(l, p)
+		"part_friends": Love.part(l, p, 0.0)
+		"refused": Love.refused(l, p)
+		"told": p.erase("asks")
+		"wish_yes":
+			p["wish"] = "yes"
+			l.world["wants_child"] = true
+		"wish_no": p["wish"] = "no"
+		"night":
+			if can(l, "adult"):
+				Love.warm(l, p, "me", 8.0)
+				p["night_day"] = l.c.day
 
 static func act(l: Life, what: String) -> void:
 	var ev: Dictionary = l.world.get("soul_ev", {})
@@ -246,7 +383,20 @@ static func act(l: Life, what: String) -> void:
 		what = what.trim_prefix("other_")
 	if p.is_empty():
 		return
+	if what.begins_with("kid_"):
+		Children.shape(p, what.trim_prefix("kid_"))
+		if Children.all(l).has(p.id) and String(ev.ev) in Children.SCENES and not (p.ups as Array).any(func(u): return u[0] == ev.ev):
+			p.ups.append([ev.ev, what.trim_prefix("kid_")])
+		return
+	if what.begins_with("name") and Children.all(l).has(p.id):
+		p.name = word(l, what)
+		Kin.tree(l)[p.id].name = p.name
+		l.c.add_log("A %s is born: %s." % ["daughter" if p.g == "female" else "son", p.name], true)
+		return
 	p.met = maxf(float(p.met), l.c.day)
+	if LOVE.has(what):
+		_love(l, p, what)
+		return
 	var n := int(ev.get("n", 0))
 	if SAID.has(what):
 		var t := String(SAID[what]).replace("{him}", _pronoun(p, "him")).replace("{his}", _pronoun(p, "his"))
