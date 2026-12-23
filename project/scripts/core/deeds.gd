@@ -4,7 +4,7 @@ extends RefCounted
 ## it makes for you in every place. State: life.world.deeds = [{n, day, kind, by, to, good, might, at, known: {place: [how, from, day]}}]
 ## how: "true", "big" (told too big), "small", "wrong" (told of the wrong person: `liar` = of whom).
 
-const KEEP_DAYS := {"insult": 720.0, "duel": 1800.0, "rescue": 2880.0, "robbery": 3240.0, "murder": 5400.0, "rise": 2160.0, "contest": 2520.0, "raid": 5400.0, "theft": 1800.0, "craft": 1800.0}
+const KEEP_DAYS := {"insult": 720.0, "duel": 1800.0, "rescue": 2880.0, "robbery": 3240.0, "murder": 5400.0, "rise": 2160.0, "contest": 2520.0, "raid": 5400.0, "theft": 1800.0, "craft": 1800.0, "found": 7200.0, "price": 2880.0}
 const MOST := 160
 
 static func all(l: Life) -> Array:

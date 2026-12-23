@@ -4,8 +4,9 @@ extends RefCounted
 ## found (Foundation Establishment). A stranger you speak to steps out of the crowd and becomes a soul; the forgotten step back.
 ## State: life.world.crowd = {place: [mortals, qi, found]}; life.world.stranger = {place: day}.
 
-const START := {"qinghe_city": [48000, 160, 14], "willow_ferry": [900, 6, 0], "qinghe_outskirts": [300, 8, 0], "hunters_camp": [260, 45, 3], "cloudmist_town": [11000, 90, 8],
+const OLD_START := {"qinghe_city": [48000, 160, 14], "willow_ferry": [900, 6, 0], "qinghe_outskirts": [300, 8, 0], "hunters_camp": [260, 45, 3], "cloudmist_town": [11000, 90, 8],
 	"puppet_village": [2300, 40, 3], "wanbao_city": [42000, 420, 46], "qingxu_sect": [700, 430, 32], "xuanji_sect": [900, 690, 58], "xuesha_sect": [600, 520, 44]}
+static var START := OLD_START.duplicate(true)   # and the seats of new sects (OwnSect.sync)
 const ROOTED := 0.001      # mortals who find a root in a year
 const CAP := 320           # cultivators in full, at most
 const WAIT := 10.0         # days between two strangers in one place
@@ -16,6 +17,10 @@ static func state(l: Life) -> Dictionary:
 		for id in START:
 			d[id] = (START[id] as Array).duplicate()
 		l.world["crowd"] = d
+	OwnSect.sync(l)
+	for id in START:
+		if not l.world.crowd.has(id):
+			l.world.crowd[id] = (START[id] as Array).duplicate()
 	return l.world.crowd
 
 static func at(l: Life, loc: String) -> Array:

@@ -50,8 +50,8 @@ static func go_on(l: Life, how: String, id: String) -> bool:
 	Kin.next_hero(l, id)
 	l.c = c
 	_inherit(l, old, how, r)
-	_clean(l)
 	l.world["heir"] = {"how": how, "of": was, "day": c.day}
+	_clean(l)
 	while c.age_years() < Children.HEIR and c.alive:   # the family raises the child
 		l.pass_time(30.0, false)
 	c.add_log("%s died. You are %s, and the road goes on." % [old.name, c.name], true)
@@ -81,8 +81,8 @@ static func as_stranger(l: Life, c: Cultivator) -> void:
 	l.c = c
 	l.news.clear()
 	_inherit(l, old, "stranger", Souls.dice(l, "stranger"))
-	_clean(l)
 	l.world["heir"] = {"how": "stranger", "of": was, "day": c.day}
+	_clean(l)
 	c.add_log("Found an old grave, and in it more than bones: the legacy of %s." % old.name, true)
 	l.autosave()
 
@@ -223,6 +223,14 @@ static func _role(l: Life, how: String, id: String) -> String:
 
 ## Things that belonged to the dead hero's days and not to the world.
 static func _clean(l: Life) -> void:
+	var led := OwnSect.lead(l)   # DESIGN/42 §5: a grown child of the house may keep the seat, if the elders accept it
+	if led != "":
+		var s: Dictionary = Sects.state(l)[led]
+		if l.world.get("heir", {}).get("how", "") == "child" and l.c.sect == led and l.c.realm >= 2 and float(s.get("loyal", 0.0)) >= 45.0:
+			l.c.rank = "master"
+		else:
+			s.head = "gone"
+			l.world.erase("lead")
 	for k in ["party", "soul_ev", "soul_foe", "mercy", "pending_event", "spoils", "due", "newborn", "wants_child", "voice", "new_seat", "sponsor", "post", "heads", "shut", "my_sales", "angry_foes", "arcs"]:
 		l.world.erase(k)
 	if l.world.has("contest"):

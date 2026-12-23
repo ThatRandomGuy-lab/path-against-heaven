@@ -3,7 +3,8 @@ extends RefCounted
 ## DESIGN/37 (L4d): the three sects as living houses (treasury, name, head, two factions), and the Heavenly Dao that keeps
 ## the balance. State: life.world.sects = {sect: {stones, name: prestige, head: id, way: "old"|"new", quarrel: day until}}.
 
-const BASE := {"Qingxu Sect": 500.0, "Xuanji Sect": 690.0, "Xuesha Sect": 590.0}
+const OLD_BASE := {"Qingxu Sect": 500.0, "Xuanji Sect": 690.0, "Xuesha Sect": 590.0}
+static var BASE := OLD_BASE.duplicate()   # and those founded in this life (OwnSect.sync)
 const UPKEEP := 60.0
 const PAY := {"servant": 2, "outer": 5, "inner": 14, "elder": 40}
 const RICH := 9000.0
@@ -17,6 +18,7 @@ static func state(l: Life) -> Dictionary:
 		for x in BASE:
 			s[x] = {"stones": 4200.0, "name": {"Qingxu Sect": 20.0, "Xuanji Sect": 40.0, "Xuesha Sect": -20.0}[x], "head": HEADS.get(x, ""), "way": {"Qingxu Sect": "old", "Xuanji Sect": "old", "Xuesha Sect": "new"}[x], "quarrel": -1.0}
 		l.world["sects"] = s
+	OwnSect.sync(l)
 	return l.world.sects
 
 static func members(l: Life, sect: String) -> Array:
@@ -43,6 +45,8 @@ static func factions(l: Life, sect: String) -> Dictionary:
 
 static func head_name(l: Life, sect: String) -> String:
 	var h := String(state(l)[sect].head)
+	if h == "me":
+		return "%s, that is you" % l.c.name
 	if h.begins_with("p:"):
 		return String(People.LIST[h.trim_prefix("p:")].name)
 	var p := Souls.get_soul(l, h)
@@ -62,7 +66,7 @@ static func mood(l: Life, sect: String) -> String:
 static func pay(l: Life, sect: String) -> float:
 	if not BASE.has(sect) or not l.world.has("sects"):
 		return 1.0
-	return {"rich": 1.25, "poor": 0.5, "steady": 1.0}[mood(l, sect)]
+	return {"rich": 1.25, "poor": 0.5, "steady": 1.0}[mood(l, sect)] * OwnSect.pay(l, sect)
 
 static func praise(l: Life, sect: String, n: float) -> void:
 	if BASE.has(sect):
@@ -81,6 +85,7 @@ static func month(l: Life, day: float, r: RandomNumberGenerator) -> void:
 		var gain: float = BASE[sect] * (1.0 + float(s.name) / 250.0) + elders(l, sect).size() * 12.0
 		gain *= 0.7 + 0.3 * Crowd.size(l, sect)
 		gain *= (0.85 if float(s.quarrel) > day else 1.0) * (1.12 if s.way == "new" else 1.0)
+		gain = gain * OwnSect.income(l, sect) + OwnSect.more(l, sect)
 		s.stones = snappedf(clampf(float(s.stones) + gain - cost, 0.0, 30000.0), 0.1)
 		s.name = snappedf(float(s.name) * 0.998 + (0.05 if s.way == "old" else 0.0), 0.01)
 		_head(l, sect, s, day, r)
@@ -114,6 +119,10 @@ static func _care(l: Life, sect: String, s: Dictionary, them: Array, day: float,
 ## Who leads? When the head is gone, the stronger faction usually wins.
 static func _head(l: Life, sect: String, s: Dictionary, day: float, r: RandomNumberGenerator) -> void:
 	var h := String(s.head)
+	if h == "me":
+		if l.c.alive and OwnSect.leads(l, sect):
+			return
+		h = "gone"
 	if h.begins_with("p:"):
 		if not l.world.flags.get({"p:qin_wuya": "settled_qin", "p:ku_rong": "settled_ku"}.get(h, ""), false):
 			return
@@ -124,6 +133,16 @@ static func _head(l: Life, sect: String, s: Dictionary, day: float, r: RandomNum
 	var b := float(f["new"].power) * (1.25 if l.world.get("voice", {}).get(sect, "") == "new" else 1.0)
 	if a + b <= 0.0:
 		return
+	if h != "" and sect == l.c.sect and l.world.get("wants_seat", false) and OwnSect.may_run(l):   # DESIGN/42 §1: your name is on the list too
+		var mine := Souls.power({"realm": l.c.realm, "layer": l.c.layer}) * 1.4 + l.c.contribution / 60.0
+		for p in elders(l, sect):
+			mine += clampf(Bonds.opinion(l, p) / 6.0, -8.0, 14.0)
+		l.world.erase("wants_seat")
+		if r.randf() < clampf(mine * mine / (mine * mine + a * a + b * b), 0.03, 0.9):
+			OwnSect.take_seat(l, sect)
+			l.news.append("The elders have voted, and the bell has rung three times. The %s is yours." % sect)
+			return
+		l.news.append("The elders have voted, and your name was read out second.")
 	var win := "old" if r.randf() < clampf(a * a / maxf(a * a + b * b, 0.01), 0.05, 0.95) else "new"
 	var p: Dictionary = f[win].lead
 	if p.is_empty():

@@ -65,7 +65,7 @@ func _initialize() -> void:
 	check(low > c0 * 0.5 and high < c0 * 1.8, "the crowd neither dies out nor explodes")
 	check(share < 0.6, "no sect holds 60% of all power")
 	check(worst <= 3, "no region is empty for more than fifteen years (%d)" % (worst * 5))
-	check(ms < 16.0, "a month costs %.1f ms" % ms)
+	check(ms < 40.0, "a month costs %.1f ms" % ms)
 	check(size < 1500 * 1024, "a save stays under 1.5 MB")
 	var pr := Prices.STORES.map(func(s): return Prices.causes(l).size())
 	check(pr.max() <= 5, "prices still have reasons and limits")

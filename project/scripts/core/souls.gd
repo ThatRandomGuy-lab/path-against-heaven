@@ -8,7 +8,8 @@ extends RefCounted
 ##   fails, met, bonds: {id: n}, bio: [[day, text]], died}
 ## Every soul has its own dice (life, id, month), so that a life tells the same story again after loading.
 
-const SECTS := {"Qingxu Sect": "qingxu_sect", "Xuanji Sect": "xuanji_sect", "Xuesha Sect": "xuesha_sect"}
+const OLD_SECTS := {"Qingxu Sect": "qingxu_sect", "Xuanji Sect": "xuanji_sect", "Xuesha Sect": "xuesha_sect"}
+static var SECTS := OLD_SECTS.duplicate()   # and those founded in this life (OwnSect.sync)
 ## [how many, realm, lowest layer, highest layer, youngest, oldest] (DESIGN/38: about 240 cultivators)
 const START := [[17, 1, 1, 4, 18, 24], [15, 1, 5, 9, 19, 34], [10, 1, 10, 14, 26, 60], [8, 2, 0, 1, 42, 110], [4, 2, 2, 3, 80, 180], [4, 3, 0, 2, 140, 330]]
 const WANDER := [[19, 1, 2, 7, 19, 40], [19, 1, 8, 14, 26, 70], [14, 2, 0, 1, 45, 130], [8, 2, 2, 3, 90, 200], [6, 3, 0, 2, 160, 400]]
@@ -33,6 +34,7 @@ static func state(l: Life) -> Dictionary:
 	if not l.world.has("souls"):
 		l.world["souls"] = {"start": l.c.day, "m": 0, "next": 1, "list": {}, "news": [], "dead": 0}
 		_first(l)
+	OwnSect.sync(l)
 	return l.world.souls
 
 static func dice(l: Life, salt: String) -> RandomNumberGenerator:
@@ -47,6 +49,7 @@ static func get_soul(l: Life, id: String) -> Dictionary:
 
 static var _pay := {}         # what the sects pay this month
 static var _at := {}
+static var _learn := {}       # how much faster a sect learns (DESIGN/42)
 static var _all := []          # everybody alive, kept until somebody comes, dies or is forgotten
 static var _all_of := {}
 static var _all_key := []
@@ -175,6 +178,7 @@ static func month(l: Life) -> void:
 	GreatDays.month(l, day)
 	for x in SECTS:
 		_pay[x] = Sects.pay(l, x)
+		_learn[x] = OwnSect.learn(l, x)
 	_at = {}   # who is where when the month begins
 	for p in living(l):
 		if not _at.has(p.loc):
@@ -204,6 +208,7 @@ static func month(l: Life) -> void:
 		Crowd.year(l, dice(l, "crowd|%d" % int(s.m)))
 		if int(s.m) % 120 == 0:
 			l.snapshot()
+	OwnSect.month(l, day, dice(l, "own|%d" % int(s.m)))
 	var ids: Array = (s.list as Dictionary).keys()
 	for id in ids:   # the long dead are forgotten, unless you knew them
 		var q: Dictionary = s.list[id]
@@ -271,7 +276,8 @@ static func _live(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) 
 		if p.inj == 0.0 and was == "heal":
 			_note(p, day, "recovered from %s wounds" % ("her" if p.g == "female" else "his"))
 	match String(p.goal.id):
-		"train": _train(p, 1.0)
+		"train": _train(p, float(_learn.get(p.sect, 1.0)))
+		"task": OwnSect.work(l, p, r)
 		"earn": p.stones = int(p.stones) + int(r.randf_range(8, 22) * pow(int(p.realm), 2.0))
 		"break": _break(l, p, day, r, false)
 		"live": _live_longer(l, p, day, r)
@@ -407,6 +413,9 @@ static func _rise(l: Life, p: Dictionary, day: float) -> void:
 	else:
 		p.layer = int(p.layer) + 1
 	var rank := rank_for(p.sect, int(p.realm), int(p.layer))
+	var order := ["none", "servant", "outer", "inner", "elder"]
+	if order.find(rank) < order.find(String(p.rank)) and p.sect != "":   # raised by you: nobody falls back by growing stronger
+		rank = p.rank
 	var label := Cultivation.realm_label(int(p.realm), int(p.layer))
 	if great:
 		Sects.praise(l, p.sect, 1.5 * int(p.realm))
@@ -521,10 +530,16 @@ static func _newcomers(l: Life, day: float, r: RandomNumberGenerator) -> void:
 		for sect in SECTS:
 			var n := living(l).filter(func(p): return p.sect == sect).size()
 			var rich := Sects.mood(l, sect)
+			var led: bool = (Sects.state(l)[sect] as Dictionary).has("build")   # DESIGN/42: run by decisions
+			var plan: Array = OwnSect.spring(l, sect, n, r) if led else []
 			var want := clampi(SECT_MIN - n, 0, 5) + (r.randi_range(1, 2) if n < SECT_MAX + (8 if rich == "rich" else 0) and r.randf() < {"rich": 0.7, "poor": 0.0, "steady": 0.4}[rich] else 0)
+			if led:
+				want = plan[0]
 			var names := []
 			for i in want:
 				var q := _add(l, "in|%d|%s|%d" % [m, sect, i], sect, 1, r.randi_range(1, 4), 18.0, 21.9, day)
+				if led:
+					q.root = 1 + r.randi() % 2 if i < int(plan[2]) else mini(int(q.root), int(plan[1]))
 				_note(q, day, "entered the %s" % sect)
 				names.append(q.name)
 			if not names.is_empty():
