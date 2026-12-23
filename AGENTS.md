@@ -55,7 +55,7 @@ On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is 
 - **Civitai API key:** it lives only in the `CIVITAI_API_KEY` environment variable on the user's PC, or is injected by the cloud proxy in Claude Code. Never write it into a file, a commit, a message or a command line, and never print it.
 - **Buzz:** the art budget is 20,000 Buzz in total.
   - Every batch has a `buzz_cap`.
-  - **New pictures only as parts.** The user, 2026-12-23: "i want all art, cg and image is from mix and match creation not from new image generation. you can create new image but it need to turn into mix and match part." So: no whole paintings; first try existing parts (free); buy a new part only when none fits, with `dry` first. For version 1 the user allowed up to 6,000 Buzz; stop and ask before more.
+  - **New pictures only as parts.** The user, 2026-12-23: "i want all art, cg and image is from mix and match creation not from new image generation. you can create new image but it need to turn into mix and match part." So: no whole paintings; first try existing parts (free); buy a new part only when none fits, with `dry` first. The user, later that day: "never mind on buzz just keep generate image/art. buzz is not a problem dont skip on it." So no question before each batch; still `dry` first, log and report; stop at the total budget.
   - Log the spend in `PROGRESS.md`.
 
 ## Git
