@@ -20,6 +20,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
 ## Decisions log
+- 2026-12-23: **Topic 10, death and heirs, agreed** (`DESIGN/54`): last year, will, last words, scroll of a life with a gallery in the main menu; the grave becomes a place and later a secret realm; from Nascent Soul the soul can flee, at most twice; reincarnation later.
 - 2026-12-23: **Topic 9, money and crafts, agreed** (`DESIGN/53`): stones can be absorbed with a monthly limit; crafts as a way of life; your own shop with a hired person; about one in five careless lives dies before Foundation, careful ones hardly ever.
 - 2026-12-23: **Topic 8, love and adult scenes, agreed** (`DESIGN/52`): scenes from written parts for the living world, own routes for special people; two settings, sensual and explicit; no theme forbidden inside the fixed lines (18+, no relatives, no animals); a household of several as a way of life; dark scenes only on optional paths with their own switch.
 - 2026-12-23: **Topic 7, sect life, agreed** (`DESIGN/51`): you ask a master and they decide, a master can also make an offer; a different life in each sect, Qingxu first; one small duty a year that can be paid off; leaving and betraying are possible, with a price.

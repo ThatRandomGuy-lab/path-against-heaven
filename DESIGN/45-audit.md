@@ -13,8 +13,8 @@
 | 7 | Sect life | tasks are lines of text | ✅ agreed, `DESIGN/51` |
 | 8 | Love and adult scenes | three nights only; how explicit is your decision | ✅ agreed, `DESIGN/52` |
 | 9 | Money and crafts | money has no use, nobody dies | ✅ agreed, `DESIGN/53` |
-| 10 | Death and heirs | the end of a life is not celebrated | 💬 now |
-| 11 | Realms beyond Nascent Soul | you want them, with features of their own | ⬜ |
+| 10 | Death and heirs | the end of a life is not celebrated | ✅ agreed, `DESIGN/54` |
+| 11 | Realms beyond Nascent Soul | you want them, with features of their own | 💬 now |
 | 12 | Order of all work | | ⬜ last |
 
 **Small faults found:** the Arts page says "arrive in a later block"; "and About 700 servants" has a capital letter in the middle of a sentence.
