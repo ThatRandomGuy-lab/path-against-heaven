@@ -16,5 +16,7 @@
 | 10 | Death and heirs | the end of a life is not celebrated | ✅ agreed, `DESIGN/54` |
 | 11 | Realms beyond Nascent Soul | you want them, with features of their own | ✅ agreed, `DESIGN/55` |
 | 12 | Order of all work | | ✅ agreed, `DESIGN/56` |
+| + | Movement and clothes | | ✅ `DESIGN/57` |
+| + | **Does everything fit xianxia?** | Japanese and Nordic parts in the art, western clothes, no "face" | ✅ corrected, `DESIGN/58` |
 
 **Small faults found:** the Arts page says "arrive in a later block"; "and About 700 servants" has a capital letter in the middle of a sentence.

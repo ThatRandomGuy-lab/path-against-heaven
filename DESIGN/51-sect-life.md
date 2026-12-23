@@ -30,7 +30,7 @@ Dark content of Xuesha stays behind the dark-path switch where it is cruel. Each
 Black markets, teams for one hunt, map sellers, more freedom, no protection. Hard, but not empty.
 
 ## 5. Elder 长老
-Own disciples, a seat in the council, votes on war, peace, punishment and the next head. The bridge to leading a sect (`DESIGN/42`).
+Own disciples, a seat in the council of elders 长老会, votes on war, peace, punishment and the next head. The bridge to leading a sect (`DESIGN/42`).
 
 ## 6. Duty and leaving
 - **One small duty a year,** or pay it off with stones or contribution. In a long seclusion it is paid by itself, if you can.

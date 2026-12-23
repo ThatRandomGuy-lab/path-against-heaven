@@ -46,7 +46,7 @@ Kill · spare · rob · capture · recruit. A captive can be handed over, ransom
 **Those who escape may return,** depending on nature: proud: alone and openly · cunning: hires others or poisons your name · loyal: only if you hurt their friends · coward: never, but talks · humble: may thank you. They come back stronger and carry the scar.
 
 ## 6. Rules
-- **Aura 威压:** against much weaker foes you win at once, without a fight.
+- **Spiritual pressure 威压:** against much weaker foes you win at once, without a fight.
 - **Auto-battle** is good enough for normal fights and loses against equal masters and beast kings.
 - **The ground counts:** fire in dry grass, water carries lightning, cliffs.
 
@@ -65,7 +65,7 @@ Kill · spare · rob · capture · recruit. A captive can be handed over, ransom
 | E7 | Haigu Desert with six beasts and a king | L | E5, V3 |
 | E8 | The Flood Dragon as a being of the world | M | E7 |
 | E9 | Divine beasts: meetings and tests (killing them comes with the high realms) | L | E5 |
-| E10 | Aura, auto-battle, ground effects | M | – |
+| E10 | Spiritual pressure, auto-battle, ground effects | M | – |
 | E11 | Balance bot, tests, build | M | all |
 
 ## 9. Later

@@ -8,6 +8,7 @@ The game has three art styles today: the story scenes and the title (rich colour
 Pictures in `DESIGN/samples/43-one-look/`: `three_styles.jpg` (the three styles), `places_before_after.jpg`, `mainpage_before_after.jpg`, `arena_before_after.jpg`.
 
 ## 2. Rules
+0. **Chinese, not Japanese and not Nordic** (`DESIGN/58` §2). The Xuanji sample uses a hall that is a Japanese shrine: do not copy it.
 1. **Mix and match only.** Every picture is put together from parts (`project/art/scene`). A new painting may only become a new part. Buzz: first try without; if a part is missing, the price is shown first and it stays inside the limit you gave.
 2. **Same light everywhere:** one clear light source, dark frame in front, haze in the distance, a little colour in the shadows.
 3. **Things move:** leaves, mist, clouds, rain, lightning, embers. The setting for moving pictures turns this off.

@@ -44,7 +44,7 @@ Both gain Qi, more through trust than through strength. Needs a dual method for 
 A real way of life for a man or a woman as the centre:
 - everybody in it knows and agreed; one who does not agree leaves or fights for you;
 - a house with rooms, an order of who decides, shared money, children who grow up together;
-- friendship, rivalry or love among the partners (man and woman);
+- friendship, rivalry or love among the Dao companions 道侣 (man and woman);
 - time is limited: neglect cools hearts;
 - its own scenes: quarrel at the table, a feast, illness, two against you, group nights when all want it.
 

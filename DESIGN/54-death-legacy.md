@@ -9,8 +9,8 @@
 ## 1. The last year
 Signs before old age: white hair, a dream, a friend who asks how you are. Then about a year for a **last deed:** forgive, take revenge, confess love, teach, or one last breakthrough.
 
-## 2. Your will 遗嘱
-You decide who gets treasures, arts, house, shop and gem. It can be written at any time from Foundation on. People may refuse or quarrel about it. No will: the law of family and sect.
+## 2. Last words in a jade slip 玉简, and your inheritance 传承
+You decide who gets treasures, arts, house, shop and gem. It can be written at any time from Foundation on. People may refuse or quarrel about it. No jade slip: the law of family and sect.
 
 ## 3. Last words
 Choose one of three that fit your life, or write your own. People quote them for centuries.

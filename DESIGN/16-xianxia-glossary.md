@@ -129,6 +129,8 @@ For the craft of writing xianxia / donghua / manhua storylines, dialogue and eve
 | Foundation Establishment | 筑基 | "Foundation Establishment, Early Stage" (Early / Middle / Late / Peak Stage 初期 / 中期 / 后期 / 巅峰) |
 | Core Formation | 结丹 | same stage format |
 | Nascent Soul | 元婴 | same stage format |
+| Spirit Transformation · Void Refinement · Body Integration · Mahayana · Tribulation Transcendence | 化神 · 炼虚 · 合体 · 大乘 · 渡劫 | after version 1; same stage format (`DESIGN/58`) |
+| Immortal Ascension | 飞升 | the step out of the lower realm, not a realm with stages |
 QC / FE / CF / NS only in tight HUD chips and tables, never in sentences. "Foundation" alone only for the foundation *grade* ("a Standard Foundation").
 
 ## Other common terms (use when they come up)
@@ -144,6 +146,14 @@ QC / FE / CF / NS only in tight HUD chips and tables, never in sentences. "Found
 | Fellow Daoist | 道友 | Polite address between cultivators of similar standing. |
 | Little friend | 小友 | An older cultivator to a younger one. |
 | Rogue cultivator | 散修 | A cultivator without a sect. |
+| Sword / saber / body cultivator | 剑修 / 刀修 / 体修 | Never "swordsman". |
+| Cultivation method | 功法 | What you cultivate with; a technique is what you fight with. |
+| Spiritual pressure | 威压 | Not "aura", when it bends others. |
+| Face | 面子 | give face, lose face, take face. |
+| Fated encounter | 机缘 | The rare chance that changes a life. |
+| Jade slip · inheritance | 玉简 · 传承 | Last words; what a master leaves behind. |
+| Alchemist Alliance · council of elders | 丹盟 · 长老会 | |
+| Sword flight · hand seal | 御剑 · 手印 | |
 | Core disciple | 真传弟子 | (Replaces the old "Core disciple".) |
 | Spar | 切磋 | A friendly fight between cultivators. |
 | Righteous sect / demonic path | 正道宗门 / 魔道 | |

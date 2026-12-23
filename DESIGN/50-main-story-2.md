@@ -21,9 +21,9 @@
 | Realm | Where |
 |---|---|
 | Qi Condensation to Nascent Soul | first story |
-| Spirit Transformation · Yin-Yang Inversion · Void Tribulation | the lower realm, second story |
-| **Immortal Ascension** | **the highest realm of the lower realm, the threshold** |
-| Dao Origin and above | only in the upper realm |
+| Spirit Transformation · Void Refinement · Body Integration · Mahayana · Tribulation Transcendence | the lower realm, second story |
+| **Immortal Ascension** 飞升 | **the upper limit of the lower realm, the threshold** (the step after Tribulation Transcendence) |
+| True Immortal and above | only in the upper realm |
 
 **Why nobody alive is above Nascent Soul when the game begins:** since the road was cut and the sky tore, the Qi of the world is too thin. The Sovereign and the three disciples lived in a richer age: they stood higher. The end of the first story changes that: a mended sky brings the Qi back, or the gem carries you alone.
 

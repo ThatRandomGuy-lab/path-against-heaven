@@ -19,10 +19,10 @@ Qi Condensation has 15 layers; every later realm has **Early, Middle, Late, Peak
 | 3 | Core Formation | ✅ |
 | 4 | Nascent Soul | ✅ (ends at Peak: cliffhanger) |
 | 5 | Spirit Transformation | later |
-| 6 | Yin-Yang Inversion | later |
-| 7 | Void Tribulation | later |
-| 8 | Immortal Ascension | later |
-| 9 | Dao Origin | later |
+| 6 | Void Refinement 炼虚 | later |
+| 7 | Body Integration 合体 | later |
+| 8 | Mahayana 大乘 | later |
+| 9 | Tribulation Transcendence 渡劫, then Immortal Ascension 飞升 | later (`DESIGN/58`) |
 
 Lifespans, breakthroughs and tribulations: Phase 6.
 

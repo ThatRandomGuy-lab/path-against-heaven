@@ -19,6 +19,7 @@ Goal: Qinghe and Baishou Forest up to Foundation, really finished. → build 8
 |---|---|
 | Look (`43`) | V7 small faults · V1 main page · V2 places of Qinghe and Baishou · V3 arenas forest and hills, storm sky |
 | Movement and clothes (`57`) | N1 sample, shown to you first · N2–N7 movement · N8 four cuts for each gender in creation · N9 worn robe is seen · N10 Qingxu robes |
+| **Xianxia check (`58`)** | X1–X8: Chinese buildings, clothes, words, flying sword and hand seals, face, first fated encounters. **X1 and X2 come before V2** |
 | Techniques (`44`) | T1 data · T2 start and slots · T3 picture test (shown to you) · T4 common and Qingxu arts · T7 first half: learning, practising, Arts page |
 | First hour (`46`) | H1–H7 |
 | Cultivation (`47`) | C1 with five methods · C2 focus · C4 years by birth · C6 dantian picture |
@@ -56,11 +57,12 @@ L7 remaining towns and great days · V4, V5, V6 · A4, A6 both companions, A8 ho
 
 ## After version 1: one update at a time
 1. **Spirit Transformation** with **your own sect** (`42`) and the escape of the soul (D7)
-2. Yin-Yang Inversion with creating your own arts
-3. Void Tribulation
-4. Immortal Ascension and the end of the second story
-5. In between: taming · divine beasts (E9) · 1,000 people (W8) · wars and clans (P2–P5) · eras and fate (A1, A2) · reincarnation (D8)
-6. The upper realm with Dao Origin and more
+2. Void Refinement
+3. Body Integration with creating your own arts
+4. Mahayana
+5. Tribulation Transcendence, Immortal Ascension and the end of the second story
+6. In between: taming · divine beasts (E9) · 1,000 people (W8) · wars and clans (P2–P5) · eras and fate (A1, A2) · reincarnation (D8)
+7. The upper realm, True Immortal and more
 
 ## Moved out of version 1 (agreed)
 Divine beasts (only rumours and signs) · escape of the soul · 1,000 people · your own sect (its code stays, **switched off**).

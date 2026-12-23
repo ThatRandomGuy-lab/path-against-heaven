@@ -16,7 +16,7 @@ Methods and arts (`44`, `47`) · a cave with strong Qi · a house for a househol
 
 ## 3. Craft as a way of life 丹师, 炼器师
 - **Orders** from living people, with a reason and a date.
-- **Name and guild rank** 1 to 9; tests for each rank.
+- **Name and rank** 1 to 9 in the Alchemist Alliance 丹盟 or the Hall of a Hundred Crafts 百工阁; tests for each rank.
 - **Protection:** great sects court a master, and rivals envy.
 - **Danger and luck:** a furnace explodes, a perfect pill draws pill lightning 丹劫, a recipe is stolen.
 - **Fair pay:** the gain per day grows with every grade. A test checks it.
@@ -38,7 +38,7 @@ The 300 craft, buy, compete and make prices. Every pill, weapon and treasure get
 | G1 | New measurement with today's game: money, danger, two kinds of player | M | – |
 | G2 | Four grades, absorbing stones | M | – |
 | G3 | Income and prices to the target | M | G1, T7, C1 |
-| G4 | Orders, name, guild ranks, fair pay | L | W1 |
+| G4 | Orders, name, ranks, fair pay | L | W1 |
 | G5 | Shop with hired person | L | G4 |
 | G6 | Pictures for items | L | V |
 | G7 | Danger tuned, tests | M | E1 |

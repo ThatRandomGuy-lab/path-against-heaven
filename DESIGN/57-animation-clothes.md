@@ -10,7 +10,7 @@
 | # | What | Size |
 |---|---|---|
 | N1 | **Sample first:** one sword cultivator in a flowing robe, a three-hit chain, a real turn, a clear hit; next to today's. You decide | M |
-| N2 | Strikes with the whole body for all six weapons: step, hips, lower the body, follow through | L |
+| N2 | Strikes with the whole body for all six weapons: step, hips, lower the body, follow through. **For Qi Condensation;** from Foundation flying sword and hand seals (`DESIGN/58` §4) | L |
 | N3 | A real turn: a short pose from behind the shoulder instead of the squeeze | S |
 | N4 | Robes, sleeves and long hair that bend like cloth | L |
 | N5 | Clear hits: freeze, sparks, knock back, fall, stand up | M |
@@ -23,12 +23,12 @@
 "i want atleast few variety clothes for each gender and character creation and the rest in game"
 
 **In character creation: four cuts for each gender,** each in several colours:
-| | Man | Woman |
+| Cut | Man | Woman |
 |---|---|---|
-| 1 | short jacket and trousers (today's) | short jacket and trousers (today's) |
-| 2 | slim long robe with tied sleeves | slim long robe with tied sleeves |
-| 3 | scholar's robe with wide sleeves | long dress with wide sleeves and a sash |
-| 4 | traveller: cloak and hat on the back | traveller: short cloak and wrapped skirt over trousers |
+| Humble birth | short hemp clothes 短褐 | short hemp clothes 短褐 |
+| Fighter | fitted robe with bound sleeves 劲装 | fitted robe with bound sleeves 劲装 |
+| Cultivator | Daoist robe 道袍 | jacket and long skirt with wide sleeves 襦裙 |
+| Wanderer | long outer robe, bamboo hat 斗笠 | long outer robe, veiled bamboo hat 帷帽 |
 
 The hero is 15 or 16 at the start: all four are **plain and fully covered**, and exist for the youth figure and for the adult one.
 
