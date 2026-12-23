@@ -23,7 +23,7 @@ State: **approved (you, 2026-12-23).** Your feature list, placed in the mileston
 
 | Feature | When | Note |
 |---|---|---|
-| Full realm ladder | built | to Nascent Soul; higher realms A3 |
+| Full realm ladder | L5 | to Nascent Soul (`DESIGN/39` part G; until then the player stopped at Foundation); higher realms A3 |
 | Bottlenecks and insight | L4a | for people |
 | Breakthrough attempts | built | for you; people L4a |
 | Heavenly tribulations | built | Foundation; the rest with L7 |

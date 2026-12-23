@@ -7,7 +7,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 **The game in one line:** you live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.
 
 ## Where we are
-**Now: your playtest of build 6** (Qinghe City, `DESIGN/L3-playtest6.md`). L3.1 is finished. **After L3: L4a**, the first living people. Its design doc comes first.
+**Now: L5, the way to the Golden Core and the Nascent Soul, then playtest build 7.** L4 (the living world) is built. Your notes on builds 3 and 6 are welcome at any time; the work does not wait for them. **After that: L6**, romance, children and legacy.
 
 ## The three versions
 | Version | Promise | Milestones |
@@ -31,8 +31,8 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | L1 | Test region: Willow Ferry, 10 people, 5 buildings from parts | 🔨 playtest build 3 is out, waiting for your yes | M |
 | L2 | People kit, character creation, ageing, event scenes from parts (`DESIGN/22`, `25`–`27`) | 🔨 all but the first sounds is in the game | L |
 | L3 | Building kit and the whole Qinghe region (`DESIGN/28`, `29`) | 🔨 3.1 and 3.2 done; build 6 is out, waiting for your notes | L |
-| **L4** | **The living world** (steps a–e below) | ⬜ | XL |
-| **L5** | **Allies, alchemy, crafting, resources** | ⬜ | L |
+| **L4** | **The living world** (`DESIGN/34`–`38`) | ✅ built, to be played in build 7 | XL |
+| **L5** | **Allies, alchemy, crafting, resources, Golden Core** (`DESIGN/39`) | 🔨 all but the Golden Core | L |
 | **L6** | **Romance, children, legacy** | ⬜ | L |
 | **L7** | **Four more regions**, the hidden secrets, 2 companions | ⬜ | XL |
 | **L8** | **Finish:** last old art, sound, balance, help texts → version 1 | ⬜ | L |
@@ -54,11 +54,11 @@ Decided 2026-12-23 (you): a new main story that can be ignored, the whole game r
 | **S.3** | Playable opening: the fall of the Jiuchong Sovereign, two fights, skip button | M | ✅ |
 | **S.4** | Rewrite all events and the 60 people scenes in the new style, with the new secrets | XL | ✅ |
 | **S.5** | Proofread menus, items, short lines and town talk; the black seed becomes the gem | L | ✅ |
-| **S.6** | Main story in four chapters (17 scenes), Gem page, gem stages, tests, balance, playtest build 7 | L | story and Gem page ✅, build waits for S.7 |
-| **S.7** | Everything from parts: scene kit for all event, story, title and board pictures (`DESIGN/33`) | XL | in progress |
+| **S.6** | Main story in four chapters (17 scenes), Gem page, gem stages, tests, balance, playtest build 7 | L | story and Gem page ✅, build 7 next |
+| **S.7** | Everything from parts: scene kit for all event, story, title and board pictures (`DESIGN/33`) | XL | ✅ 100 scenes, 164 parts |
 | **S.8** | Living faces: moods, blinking, tears, in events, talks, shops and fights (`DESIGN/33`) | L | ✅ |
 
-### L4a · Sixty lives
+### L4a · Sixty lives ✅
 *You notice: people train, travel, break through, grow old and die without you.*
 
 | # | Task | Priority | Needs | Size |
@@ -76,7 +76,7 @@ Decided 2026-12-23 (you): a new main story that can be ignored, the whole game r
 
 **Done when:** 60 people live 100 years without the world emptying, and you say the recap is worth reading. **This is the big decision point:** if 60 people are not interesting, we fix that before adding more.
 
-### L4b · Memory, grudges and rumours
+### L4b · Memory, grudges and rumours ✅
 *You notice: people know what you did, or only think they do.*
 
 | # | Task | Priority | Needs | Size |
@@ -90,7 +90,7 @@ Decided 2026-12-23 (you): a new main story that can be ignored, the whole game r
 
 **Done when:** you can insult somebody in one town and meet the result in another, and read how it got there.
 
-### L4c · Events grow from lives
+### L4c · Events grow from lives ✅
 *You notice: an insult becomes a feud, then a duel, then a death.*
 
 | # | Task | Priority | Needs | Size |
@@ -105,7 +105,7 @@ Decided 2026-12-23 (you): a new main story that can be ignored, the whole game r
 
 **Done when:** a test over 100 lives finds few repeats, and every big event has a readable cause.
 
-### L4d · Sects and the Heavenly Dao
+### L4d · Sects and the Heavenly Dao ✅
 *You notice: sects rise and fall, and geniuses appear.*
 
 | # | Task | Priority | Needs | Size |
@@ -119,7 +119,7 @@ Decided 2026-12-23 (you): a new main story that can be ignored, the whole game r
 
 **Not here:** sect wars, spies and treaties are version 2.
 
-### L4e · Three hundred
+### L4e · Three hundred ✅
 | # | Task | Priority | Needs | Size |
 |---|---|---|---|---|
 | e.1 | 300 people in full, up to 3,000 as numbers, who become full people when you meet them | High | L4d | L |
@@ -130,12 +130,13 @@ Decided 2026-12-23 (you): a new main story that can be ignored, the whole game r
 ### L5 · Allies, crafting and resources
 | Task | Priority | Needs | Size |
 |---|---|---|---|
-| Friends fight beside you | High | L4b | L |
-| Alchemy, with failed and excellent pills | High | L4a | L |
-| Forging and talismans; named artifacts | High | alchemy | L |
-| Herb fields, mines and beast nests that run low and recover | Medium | L4a | M |
-| Recipes that are learned, bought, hidden or stolen | Medium | alchemy, L4b | M |
-| People earn, spend and craft, and move the prices | Medium | L4a | M |
+| ✅ Friends fight beside you | High | L4b | L |
+| ✅ Alchemy, with failed and excellent pills | High | L4a | L |
+| ✅ Forging and talismans; named artifacts | High | alchemy | L |
+| ✅ Herb fields, mines and beast nests that run low and recover | Medium | L4a | M |
+| ✅ Recipes that are learned, bought, hidden or stolen | Medium | alchemy, L4b | M |
+| ✅ People earn, spend and craft, and move the prices | Medium | L4a | M |
+| Golden Core and Nascent Soul for you (needed by chapters 3 and 4 of the story; it was missing) | High | alchemy | L |
 
 ### L6 · Romance, children and legacy
 | Task | Priority | Needs | Size |
