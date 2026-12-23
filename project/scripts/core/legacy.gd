@@ -175,7 +175,7 @@ static func _move_memories(l: Life, was: String, how: String, id: String) -> voi
 			if m[2] == "me":
 				op += float(m[3])
 				m[2] = was
-				m[4] = String(m[4]).replace("You ", dead + " ").replace("you", dead)
+				m[4] = _named(String(m[4]), dead)
 		for d in ["ties", "grudge", "heart", "love"]:
 			if p.has(d) and (p[d] as Dictionary).has("me"):
 				p[d][was] = p[d]["me"]
@@ -203,11 +203,19 @@ static func _move_memories(l: Life, was: String, how: String, id: String) -> voi
 			p.mem.append([l.c.day, "favour", "me", snappedf(op * 0.4, 0.1), "You are the %s of %s." % [_role(l, how, id), dead]])
 		if k > 0.0 and (p.grudge as Dictionary).has(was) and not (p.grudge as Dictionary).has("me"):
 			var g: Dictionary = p.grudge[was]
-			p.grudge["me"] = {"n": snappedf(float(g.n) * k, 0.1), "day": l.c.day, "why": "You are the %s of %s. %s" % [_role(l, how, id), dead, String(g.why).replace("You ", dead + " ").replace("you", dead)]}
+			p.grudge["me"] = {"n": snappedf(float(g.n) * k, 0.1), "day": l.c.day, "why": "You are the %s of %s. %s" % [_role(l, how, id), dead, _named(String(g.why), dead)]}
 	for e in Deeds.all(l):
 		for f in ["by", "to", "liar"]:
 			if String(e.get(f, "")) == "me":
 				e[f] = was
+
+## "You broke an arm." -> "Lin Mo broke an arm."; "You are the son of A. A broke an arm." -> the older story stays, without "you".
+static func _named(why: String, dead: String) -> String:
+	var t := why
+	if t.begins_with("You are the "):
+		t = t.substr(t.find(". ") + 2) if t.contains(". ") else ""
+	t = t.replace("You have ", dead + " has ").replace("You were ", dead + " was ").replace("You are ", dead + " is ").replace("You ", dead + " ").replace("Your ", dead + "'s ")
+	return t.replace(" your ", " " + dead + "'s ").replace(" you ", " " + dead + " ").replace(" you.", " " + dead + ".")
 
 static func _role(l: Life, how: String, id: String) -> String:
 	var g := String(Kin.tree(l).get(id, {}).get("g", ""))

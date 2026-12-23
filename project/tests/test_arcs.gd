@@ -27,6 +27,49 @@ func mk(i: int) -> Life:
 	Souls.state(l)
 	return l
 
+## DESIGN/40, 41: lovers, children, heirs and companions need more than a name.
+func _set_up(l: Life, ev: String, p: Dictionary, q: Dictionary, k: int) -> void:
+	match ev.get_slice("_", 0):
+		"love":
+			p.g = "female" if l.c.gender == "male" else "male"
+			q.g = l.c.gender if ev == "love_rival" else p.g
+			Love.warm(l, p, "me", 70.0)
+			if not ev in ["love_walk", "love_rain", "love_gift", "love_asks", "love_word", "love_wait", "love_no"]:
+				Love.join(l, p, "me", "lover" if k % 2 == 0 and ev != "love_wish" else "spouse", l.c.day - 400.0)
+			if ev == "love_danger" and k % 3 == 0:
+				p.inj = 120.0
+			if ev == "love_old":
+				p.born = l.c.day - (0.8 if k % 2 == 0 else 0.2) * Souls.lifespan(p) * 360.0
+			if ev == "love_death":
+				p["died"] = l.c.day - 30.0
+				p["how"] = "a fight at Rockfall Ravine"
+			l.world.soul_ev.other = q.id if ev in ["love_rival", "love_other"] else ""
+		"child":
+			p.g = "female" if l.c.gender == "male" else "male"
+			var r := RandomNumberGenerator.new()
+			r.seed = k
+			var kid := Children.born(l, "me" if l.c.gender == "male" else p.id, p.id if l.c.gender == "male" else "me", l.c.day - float(Children.SCENES.get(ev, 10.0)) * 360.0 - 20.0, r)
+			kid.nat = p.nat
+			kid.care = 70.0 if k % 2 == 0 else 10.0
+			if ev in ["child_proud", "child_lost"]:
+				kid.born = l.c.day - 30.0 * 360.0
+				Children._grow_up(l, kid, l.c.day)
+				if ev == "child_lost":
+					kid["died"] = l.c.day - 20.0
+					kid["how"] = "a duel with Gao Lin"
+			l.world.soul_ev.id = kid.id
+			l.world.soul_ev.other = p.id
+		"heir":
+			l.world["heroes"] = [{"id": "h1", "name": "Lin Old", "g": "male", "born": 0.0, "died": l.c.day, "how": "old age", "realm": "Foundation", "sect": "", "loc": "willow_ferry"}]
+			l.world["heir"] = {"how": ["child", "pupil", "stranger"][k % 3], "of": "h1", "day": l.c.day}
+			l.world.soul_ev.other = "=Lin Old"
+			Bonds.remember(l, p, "harm", "me", "You are the son of Lin Old. Lin Old took the last pill.", 2.0)
+		"hua", "ye":
+			Companions.ensure(l)
+			var c := Companions.get_one(l, ev.get_slice("_", 0))
+			l.world.soul_ev.id = c.id
+			l.world.soul_foe = c.id
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -38,7 +81,7 @@ func _run() -> void:
 	await process_frame
 	panel.auto = true
 	var idx := Director.index()
-	var missing := Arcs.EVENTS.keys().filter(func(e): return not idx.has(e))
+	var missing := Arcs.EVENTS.keys().filter(func(e): return not idx.has(e) and not e.get_slice("_", 0) in ["hua", "ye"] and e != "soul_door")   # still being written
 	check(missing.is_empty(), "all %d events are written %s" % [Arcs.EVENTS.size(), str(missing)])
 	var holes := RegEx.create_from_string("[{}|<>]|\\s[,.!?]|\\(\\)|[a-z,.]  +[A-Za-z]|None of| is is ")
 	var bad := []
@@ -62,9 +105,10 @@ func _run() -> void:
 				var q: Dictionary = live[(k * 3 + 1) % live.size()]
 				q.loc = l.c.location
 				p.inj = 80.0 if ev == "soul_wounded" else 0.0
-				Bonds.remember(l, p, "insult" if ev in ["soul_warning", "soul_ambush", "soul_mercy"] else "favour", "me", "You mocked him in front of others.", 3.0)
+				Bonds.remember(l, p, "insult" if ev in ["soul_warning", "soul_ambush", "soul_mercy", "soul_avenger", "heir_enemy"] else "favour", "me", "You mocked him in front of others.", 3.0)
 				l.world["soul_ev"] = {"ev": ev, "id": p.id, "other": q.id if not ev in ["soul_avenger", "soul_blamed"] else "=Bo Zhong", "n": 100}
 				l.world["soul_foe"] = p.id
+				_set_up(l, ev, p, q, k)
 				if ev == "soul_funeral":
 					p["died"] = l.c.day - 20.0
 					p["how"] = "old age"

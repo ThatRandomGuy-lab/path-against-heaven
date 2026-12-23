@@ -30,7 +30,7 @@ static func people(l: Life, event: String, cg: String) -> Array:
 		var ev: Dictionary = l.world.get("soul_ev", {})
 		for id in ["id", "other"] if event in ["soul_quarrel", "soul_factions", "love_rival"] else ["id"]:
 			var p := Arcs.find(l, String(ev.get(id, "")))
-			if p.is_empty() or event in ["soul_funeral", "love_death", "child_lost", "heir_funeral"] or Souls.age(p, l.c.day) < 15.0:   # small children are told of, never drawn
+			if p.is_empty() or event in ["soul_funeral", "love_death", "love_far", "child_lost", "heir_funeral"] or Souls.age(p, l.c.day) < 15.0:   # small children are told of, never drawn
 				continue
 			out.append(Souls.layers(l, p))
 		return out

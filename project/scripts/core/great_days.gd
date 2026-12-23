@@ -41,7 +41,11 @@ static func take_part(l: Life, id: String) -> String:
 	var ev := scene(l, id)
 	var near := Souls.here(l).filter(func(p): return Souls.age(p, l.c.day) >= 18.0)
 	var p: Dictionary = near[l.rng.randi() % near.size()] if not near.is_empty() else {}
-	return Arcs.start(l, ev, p.id) if not p.is_empty() else ev
+	if p.is_empty():   # you are alone there: nobody from the last event may stand in this one
+		l.world.erase("soul_ev")
+		l.world.erase("soul_foe")
+		return ev
+	return Arcs.start(l, ev, p.id)
 
 static func month(l: Life, day: float) -> void:
 	for id in LIST:

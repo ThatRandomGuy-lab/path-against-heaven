@@ -56,6 +56,9 @@ static func month(l: Life, day: float, r: RandomNumberGenerator) -> void:
 	if l.world.has("due") and day >= float(l.world.due.day):
 		var w := String(l.world.due.with)
 		l.world.erase("due")
+		if l.c.gender == "male" and (Souls.get_soul(l, w).is_empty() or Souls.get_soul(l, w).has("died")):   # mother and child
+			l.news.append("With her a second small life has gone, before it had a name.")
+			return
 		var k := born(l, "me" if l.c.gender == "male" else w, w if l.c.gender == "male" else "me", day, r)
 		if not k.is_empty():
 			k.care = 60.0

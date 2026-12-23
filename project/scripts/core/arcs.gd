@@ -17,8 +17,8 @@ const EVENTS := {
 	"soul_door": [58, 60, 700],
 	# DESIGN/40: love, children, and what the dead leave
 	"heir_funeral": [98, 0, 100000], "child_birth": [97, 0, 0], "love_death": [79, 30, 100000], "child_lost": [78, 30, 100000], "love_other": [76, 0, 700], "love_part": [74, 60, 1500], "love_danger": [73, 400, 1500], "heir_enemy": [71, 200, 100000],
-	"child_word": [69, 0, 100000], "child_question": [69, 0, 100000], "child_sword": [69, 0, 100000], "child_secret": [69, 0, 100000], "child_road": [69, 0, 100000], "heir_friend": [67, 100, 100000], "love_asks": [65, 200, 2000], "child_absent": [63, 1500, 100000],
-	"love_rival": [59, 900, 100000], "love_wish": [57, 300, 100000], "love_family": [56, 300, 100000], "love_far": [54, 400, 1200], "love_quarrel": [47, 700, 2400], "love_old": [44, 900, 100000], "child_proud": [42, 200, 100000], "heir_secret": [41, 0, 100000],
+	"child_word": [69, 0, 100000], "child_question": [69, 0, 100000], "child_sword": [69, 0, 100000], "child_secret": [69, 0, 100000], "child_road": [69, 0, 100000], "child_other": [46, 900, 100000], "heir_friend": [67, 100, 100000], "love_asks": [65, 200, 2000], "child_absent": [63, 1500, 100000],
+	"love_rival": [59, 900, 100000], "love_wish": [57, 300, 1080], "love_family": [56, 300, 100000], "love_far": [54, 400, 1200], "love_quarrel": [47, 700, 2400], "love_old": [44, 900, 100000], "child_proud": [42, 200, 100000], "heir_secret": [41, 0, 100000],
 	"soul_thanks": [28, 1100, 100000], "soul_drink": [26, 400, 1800],
 }
 
@@ -162,7 +162,7 @@ static func candidates(l: Life, ev: String) -> Array:
 			return near.filter(func(p):
 				var a := Souls.age(p, day) / Souls.lifespan(p)
 				var b := c.age_years() / c.lifespan()
-				return Love.bond(p) != "" and Love.open(l, p) and maxf(a, b) > 0.72 and minf(a, b) < 0.5)
+				return Love.bond(p) != "" and Love.open(l, p) and maxf(a, b) > 0.75 and minf(a, b) < 0.5)
 		"love_death":
 			return (l.world.souls.list as Dictionary).values().filter(func(p): return p.has("died") and day - float(p.died) < 300.0 and Love.bond(p) != "")
 		"love_wish":
@@ -170,7 +170,9 @@ static func candidates(l: Life, ev: String) -> Array:
 		# --- children
 		"child_birth", "child_word", "child_question", "child_sword", "child_secret", "child_road":
 			var nx := Children.next_scene(l)
-			return [nx[1]] if not nx.is_empty() and nx[0] == ev and (ev == "child_birth" or nx[1].loc == c.location or c.caves.has(String(nx[1].loc))) else []
+			return [nx[1]] if not nx.is_empty() and nx[0] == ev and (ev == "child_birth" or nx[1].loc == c.location) else []
+		"child_other":   # the two parents, and somebody small behind the door
+			return Children.mine(l).filter(func(k): return k.loc == c.location and Children.age(l, k) >= 5.0 and Children.age(l, k) < 12.5 and near.any(func(p): return p.id == (k.m if c.gender == "male" else k.f) and Love.heart(p) < 80.0))
 		"child_absent":
 			return Children.mine(l).filter(func(k): return float(k.care) < 22.0 and Children.age(l, k) >= 9.0)
 		"child_proud":
@@ -221,7 +223,7 @@ static func _other(l: Life, ev: String, p: Dictionary, r: RandomNumberGenerator)
 		"love_rival": return _rival(l, p, Souls.where(l, l.c.location))
 		"love_other": return String(p.get("asks", ""))
 		"heir_funeral", "heir_friend", "heir_enemy", "heir_secret": return "=" + Legacy.hero_name(l, String(l.world.heir.of))
-		"child_birth", "child_word", "child_question", "child_sword", "child_secret", "child_road", "child_absent", "child_proud", "child_lost":
+		"child_birth", "child_word", "child_question", "child_sword", "child_secret", "child_road", "child_absent", "child_proud", "child_lost", "child_other":
 			return String(p.m if l.c.gender == "male" else p.f)   # the other parent
 		"soul_avenger":
 			for m in p.mem:
@@ -263,6 +265,9 @@ static func word(l: Life, what: String) -> String:
 	var ev: Dictionary = l.world.get("soul_ev", {})
 	var p := who(l)
 	if what.begins_with("other"):
+		if String(ev.get("ev", "")).begins_with("heir_") and what != "other":   # the dead hero
+			var dead: Array = Legacy.heroes(l).filter(func(h): return h.id == String((l.world.get("heir", {}) as Dictionary).get("of", "")))
+			return _pronoun({"g": dead[0].g if not dead.is_empty() else "male"}, what.trim_prefix("other_"))
 		var o := String(ev.get("other", ""))
 		var q := other(l)
 		if what == "other":
@@ -332,7 +337,7 @@ static func is_so(l: Life, what: String) -> bool:
 		"mother": return l.c.gender == "female"
 		"hurt": return float(p.get("inj", 0.0)) > 30.0
 		"both": return not other(l).is_empty() and not other(l).has("died")   # the other parent is alive
-		"son": return Legacy._role(l, String((l.world.get("heir", {}) as Dictionary).get("how", "")), Kin.me(l)) != "disciple"
+		"son": return String((l.world.get("heir", {}) as Dictionary).get("how", "")) != "stranger" and Legacy._role(l, String((l.world.get("heir", {}) as Dictionary).get("how", "")), Kin.me(l)) != "disciple"
 		"stranger": return String((l.world.get("heir", {}) as Dictionary).get("how", "")) == "stranger"
 		"mine", "against":   # the new head and the side you once took
 			var ns: Dictionary = l.world.get("new_seat", {})
@@ -397,6 +402,9 @@ static func act(l: Life, what: String) -> void:
 		Children.shape(p, what.trim_prefix("kid_"))
 		if Children.all(l).has(p.id) and String(ev.ev) in Children.SCENES and not (p.ups as Array).any(func(u): return u[0] == ev.ev):
 			p.ups.append([ev.ev, what.trim_prefix("kid_")])
+		return
+	if what == "rival_foe":   # love_rival: the fight is against the other one
+		l.world["soul_foe"] = String(ev.get("other", ""))
 		return
 	if what.begins_with("name") and Children.all(l).has(p.id):
 		p.name = word(l, what)
