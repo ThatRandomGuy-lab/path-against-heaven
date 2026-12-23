@@ -7,7 +7,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 **The game in one line:** you live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.
 
 ## Where we are
-**💬 We audit the whole game topic by topic (`DESIGN/45`); the order of the milestones is decided at the end.** Agreed so far: **T, techniques** (`DESIGN/44`); **H, first hour** (`DESIGN/46`).
+**💬 We audit the whole game topic by topic (`DESIGN/45`); the order of the milestones is decided at the end.** Agreed so far: **T, techniques** (`DESIGN/44`); **H, first hour** (`DESIGN/46`); **C, cultivation** (`DESIGN/47`).
 
 **⏸ Paused by you on 2026-12-23.** L1 to L6 are built. L7 and sound are half finished, P1 (your own sect) has begun. What is missing is listed in `PROGRESS.md`, "Where we stopped". **Next when we go on:** export playtest build 7 from the tested commit, then **V, one look** (`DESIGN/43`), then finish L7.
 
@@ -39,6 +39,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | **V** | **One look:** main page, places, fights and towns in the look of the story scenes (`DESIGN/43`) | ⬜ planned, look chosen by you | XL |
 | **T** | **Techniques:** aptitudes, 40 base arts, mastery, masters, theft, lost arts (`DESIGN/44`) | ⬜ agreed, place in the order still open | XL |
 | **H** | **First hour:** new order of the start, story life or free life, beginner guide, goals (`DESIGN/46`) | ⬜ agreed, place in the order still open | L |
+| **C** | **Cultivation:** methods, focus, bottlenecks from Core Formation, birth counts, dantian picture (`DESIGN/47`) | ⬜ agreed, place in the order still open | L |
 | **L7** | **Four more regions**, the hidden secrets, 2 companions (`DESIGN/41`) | ⏸ half finished | XL |
 | **L8** | **Finish:** sound, balance, help texts → version 1 | ⬜ | L |
 

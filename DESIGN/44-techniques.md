@@ -16,7 +16,7 @@ Every person has eleven aptitudes from 0 to 100.
 | Start | The **highest weapon** decides normal attack and stance. The **highest element** decides the first skill. A tie: you choose. 6 × 5 = 30 starts, more with mutated roots |
 | Growth | An aptitude grows when you use it: fights, training, a master, insight |
 | Hard for the weak | The birth value sets speed and limit. First numbers, to be tuned: limit = birth + 30, at most 100; below 30 you learn at half speed |
-| Walls | At 40, 60 and 80 growth stops until something happens: a master, an insight, a fight against somebody better. The game says so openly, so that nobody grinds at a wall |
+| Walls | At 60 and 80 growth stops until something happens: a master, an insight, a fight against somebody better. The game says so openly, so that nobody grinds at a wall |
 | Fortune | Heavenly treasures and secret fortunes lift the **limit**. That is the only way for a character born with low sword to enter the way of the sword, and it is a story worth telling |
 | Later | **Dao paths** (sword Dao, fire Dao): aptitude 90 or more and three arts of that kind at Perfection. Built together with the higher realms |
 

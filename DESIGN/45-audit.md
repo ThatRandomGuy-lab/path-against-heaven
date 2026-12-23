@@ -6,8 +6,8 @@
 |---|---|---|---|
 | 1 | **Techniques** | all known from day one, nothing to learn | ✅ agreed, `DESIGN/44` |
 | 2 | **First hour:** opening, creation, first day | no guidance, too many choices too early | ✅ agreed, `DESIGN/46` |
-| 3 | Cultivation | waiting more than deciding; no cultivation method to choose; a good or bad birth hardly matters (3.8 or 5.6 years to Foundation) | 💬 now |
-| 4 | Fights and enemies | few enemy kinds, no beast ground after Foundation | ⬜ |
+| 3 | Cultivation | waiting more than deciding; no cultivation method to choose; a good or bad birth hardly matters (3.8 or 5.6 years to Foundation) | ✅ agreed, `DESIGN/47` |
+| 4 | Fights and enemies | few enemy kinds, no beast ground after Foundation | 💬 now |
 | 5 | The 300 people | lists of strangers; you want 300+ and a game that keeps growing | ⬜ |
 | 6 | Main story | long waits between chapters | ⬜ |
 | 7 | Sect life | tasks are lines of text | ⬜ |

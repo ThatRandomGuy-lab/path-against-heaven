@@ -20,6 +20,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
 ## Decisions log
+- 2026-12-23: **Topic 3, cultivation, agreed** (`DESIGN/47`): cultivation methods with a price, demonic ones open to all; focus steady, forced or comprehend; bottlenecks hardly before Core Formation; worst root three times the years of the best at the same real time; dantian picture.
 - 2026-12-23: **Topic 2, first hour, agreed** (`DESIGN/46`): six pages before the opening; story life or free life (the story can be met later through a rumour); unlimited rerolls with a Fortune bonus for accepting your fate; the gem is an object with a page of its own; a plain beginner guide teaches. Never "swordsman": sword cultivator 剑修.
 - 2026-12-23: **Audit of the whole game, topic by topic** (`DESIGN/45`). Nothing is built until the topics are agreed. **Topic 1, techniques, is agreed** (`DESIGN/44`): weapon and element aptitudes decide the start; 40 base arts with many versions; four mastery steps; four skill slots that open slowly; arts can be stolen, die out and return. Creating your own arts comes after version 1.
 - 2026-12-23: **Buzz:** "never mind on buzz just keep generate image/art. buzz is not a problem dont skip on it." So no more asking before a batch; still dry first, logged and reported. New paintings still only become parts.
