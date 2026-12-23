@@ -25,7 +25,7 @@ static func place(l: Life, event: String, cg: String) -> Dictionary:
 
 ## Everybody who stands in an event, as portrait layers. `cg` "p_<id>" = one of the twelve.
 static func people(l: Life, event: String, cg: String) -> Array:
-	if event.get_slice("_", 0) in ["soul", "love", "child", "heir"]:   # DESIGN/36, 40: the living people of this event
+	if event.get_slice("_", 0) in ["soul", "love", "child", "heir", "hua", "ye", "day"]:   # DESIGN/36, 40: the living people of this event
 		var out := []
 		var ev: Dictionary = l.world.get("soul_ev", {})
 		for id in ["id", "other"] if event in ["soul_quarrel", "soul_factions", "love_rival"] else ["id"]:

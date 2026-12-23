@@ -342,6 +342,9 @@ func _build_actions() -> void:
 	var g := WorldMap.ground_at(c.location)
 	if g != "":
 		here.append(["猎", "Hunt · %s" % CombatWorld.GROUNDS[g].name, func(): _open_ground(g)])
+	var gd := GreatDays.here(life)   # DESIGN/41 §2: the great day of this region
+	if gd != "" and GreatDays.scene(life, gd) != "":
+		here.append(["节", "Today: %s" % GreatDays.LIST[gd].name, func(): _play_event(GreatDays.take_part(life, gd))])
 	if Nature.grows(c.location) and not burned:   # DESIGN/39 D
 		here.append(["草", "Search for herbs and ore  (%s)" % Nature.words(life, c.location), _open_search])
 	if Craft.any_place(life):   # DESIGN/39 B, C
@@ -1538,7 +1541,7 @@ func _open_souls() -> void:
 		_text(many, 21, Color(0.24, 0.18, 0.13))
 	var g := _grid()
 	for p in Souls.here(life):
-		_soul_row(p, g, "%s, %d\n%s" % [p.name if float(p.met) >= 0.0 else "A stranger", floori(Souls.age(p, c.day)), Cultivation.realm_label(int(p.realm), int(p.layer))])
+		_soul_row(p, g, "%s, %d\n%s" % [p.name if float(p.met) >= 0.0 else "A stranger", floori(Souls.age(p, c.day)), Souls.shown(p)])
 	if not Afar.known(life).is_empty():
 		_btn("Everybody you know: letters, couriers, prices on heads", _open_known)
 	if Crowd.can_speak(life):   # DESIGN/38 §3
@@ -1575,7 +1578,7 @@ func _show_soul_side(p: Dictionary, moods: Array) -> void:
 	pic.show_layers(Souls.layers(life, p))
 	pic.feel_all(moods)
 	side_box.add_child(pic)
-	for row in [[p.name, 28, Color(0.15, 0.1, 0.08)], [Souls.title(p), 18, Color(0.3, 0.24, 0.18)], ["%s · age %d" % [Cultivation.realm_label(int(p.realm), int(p.layer)), floori(Souls.age(p, c.day))], 18, Color(0.3, 0.24, 0.18)],
+	for row in [[p.name, 28, Color(0.15, 0.1, 0.08)], [Souls.title(p), 18, Color(0.3, 0.24, 0.18)], ["%s · age %d" % [Souls.shown(p), floori(Souls.age(p, c.day))], 18, Color(0.3, 0.24, 0.18)],
 			["Nature: %s" % String(People.WORD[Souls.leaning(p)]).to_lower(), 18, Color(0.24, 0.13, 0.38)]] + ([] if Craft.craft_of(p) == "" else [[Craft.grade_name(Craft.craft_of(p), Craft.level_of(p, c.day)), 18, Color(0.3, 0.24, 0.18)]]):
 		var lb := Ui.label(row[0], row[1], row[2])
 		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1775,7 +1778,7 @@ func _open_contest() -> void:
 		_text("Four rounds, and only one remains. The fights are friendly, but everybody will see who wins." if d.kind == "grand" else "The best under sixty from the whole continent stand in one ring. Whoever wins here is known in every town.", 22)
 	elif String(d.foe) != "":
 		var p := Souls.get_soul(life, d.foe)
-		_text("Round %d. The lot has given you %s, %s, %d years old." % [int(d.round) + 1, p.name, Cultivation.realm_label(int(p.realm), int(p.layer)), floori(Souls.age(p, c.day))], 24, Color(0.4, 0.12, 0.07))
+		_text("Round %d. The lot has given you %s, %s, %d years old." % [int(d.round) + 1, p.name, Souls.shown(p), floori(Souls.age(p, c.day))], 24, Color(0.4, 0.12, 0.07))
 		_text(SoulsText.challenge(p, life), 22)
 		_show_soul_side(p, [SoulsText.face(life, p), "resolve" if int(p.realm) <= c.realm else "proud"])
 	for i in range(maxi(0, log.size() - 8), log.size()):
@@ -1826,7 +1829,7 @@ func _open_sect() -> void:
 	var them := Sects.members(life, sect)
 	them.sort_custom(func(a, b): return Souls.power(a) > Souls.power(b))
 	for p in them:
-		_soul_row(p, g, "%s\n%s, %s" % [p.name, String(Cultivation.RANKS.get(p.rank, "elder")), Cultivation.realm_label(int(p.realm), int(p.layer))])
+		_soul_row(p, g, "%s\n%s, %s" % [p.name, String(Cultivation.RANKS.get(p.rank, "elder")), Souls.shown(p)])
 	_btn("Close", _close_dialog)
 
 func _open_rankings() -> void:
@@ -1861,7 +1864,7 @@ func _open_world_page() -> void:
 		count[int(p.realm)] = int(count.get(int(p.realm), 0)) + 1
 	_text("%d cultivators live (%s). Deaths since your story began: %d." % [all.size(), ", ".join(count.keys().map(func(k): return "%s %d" % [Cultivation.REALMS[k], count[k]])), int(Souls.state(life).dead)], 22, Color(0.4, 0.12, 0.07))
 	for p in all:
-		_text("%s, %d · %s · %s · at %s · %s %s" % [p.name, floori(Souls.age(p, c.day)), Cultivation.realm_label(int(p.realm), int(p.layer)), Souls.title(p), WorldMap.loc(p.loc).get("name", ""),
+		_text("%s, %d · %s · %s · at %s · %s %s" % [p.name, floori(Souls.age(p, c.day)), Souls.shown(p), Souls.title(p), WorldMap.loc(p.loc).get("name", ""),
 			SoulsText.GOAL_TEXT[p.goal.id], ("(%s)" % p.goal.why) if p.goal.why != "" else ""], 17)
 	_btn("Write a snapshot of this life", func():
 		_message("Snapshot", ["Written to %s" % life.snapshot()]))

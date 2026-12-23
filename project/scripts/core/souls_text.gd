@@ -115,7 +115,7 @@ static func talk(l: Life, p: Dictionary, first: bool) -> Array:
 	else:
 		out.append(HELLO[Souls.leaning(p)][0 if first else 1])
 	if first:
-		out.append("You learn the name: %s, %s, %s." % [p.name, Souls.title(p).to_lower() if p.sect == "" else Souls.title(p), Cultivation.realm_label(int(p.realm), int(p.layer))])
+		out.append("You learn the name: %s, %s, %s." % [p.name, Souls.title(p).to_lower() if p.sect == "" else Souls.title(p), Souls.shown(p)])
 	if t == "enemy":
 		return out
 	if p.goal.id == "with":

@@ -37,6 +37,7 @@ const KEYS := {
 	"relief": {"lid": 1.0, "brow": [-0.1, 0.0, -1.0, 0.0], "up": [4.0, 4.0]},
 	"closed": {"lid": 1.0, "brow": [0.0, 0.0, 1.0, 0.0]},
 	"hollow": {"lid": 0.24, "iris": 0.8, "up": [4.0, 4.0], "brow": [-0.08, 0.0, 0.0, 0.0], "pale": 0.8, "extra": {"gloom": 0.35}},
+	"love": {"low": 0.26, "lid": 0.2, "brow": [-0.08, 0.0, -1.5, 1.5], "up": [6.0, 6.0], "extra": {"blush": 0.45}},   # DESIGN/40: only between adults who love each other
 	"warm": {"low": 0.2, "lid": 0.14, "brow": [-0.08, 0.0, -1.0, 1.0], "up": [5.0, 5.0], "extra": {"blush": 0.2}},
 	"greedy": {"lid": -0.06, "low": 0.24, "brow": [0.1, 1.0, 0.0, 2.0], "up": [8.0, 8.0], "wide": 0.1, "glow": 0.2},
 	"power": {"lid": 0.06, "iris": 0.95, "brow": [0.18, 2.0, 2.0, 0.0], "up": [1.0, 1.0], "glow": 1.0},

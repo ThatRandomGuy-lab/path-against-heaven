@@ -70,7 +70,7 @@ static func fold(l: Life) -> void:
 		return
 	var busy: Array = (Contest.data(l).get("field", []) as Array).duplicate()
 	busy.append_array(Sects.state(l).values().map(func(x): return x.head))
-	var dull := live.filter(func(p): return float(p.met) < 0.0 and int(p.realm) <= 2 and not p.get("star", false) and not p.has("bet") and not busy.has(p.id) and not (p.bonds as Dictionary).values().any(func(n): return absi(int(n)) >= 45))
+	var dull := live.filter(func(p): return float(p.met) < 0.0 and int(p.realm) <= 2 and not p.get("star", false) and not p.has("fix") and not p.has("bet") and not busy.has(p.id) and not (p.bonds as Dictionary).values().any(func(n): return absi(int(n)) >= 45))
 	dull.sort_custom(func(a, b): return Souls.power(a) < Souls.power(b))
 	for p in dull.slice(0, over):
 		var home := String(p.home)

@@ -97,6 +97,16 @@ func _build() -> void:
 	cb.position = Vector2(1314, 992)
 	cb.custom_minimum_size = Vector2(590, 70)
 	add_child(cb)
+	var qb := Ui.button("Show Qi", func(): pass)   # DESIGN/41 §3
+	qb.toggle_mode = true
+	qb.name = "qi"
+	qb.position = Vector2(1080, 8)
+	qb.custom_minimum_size = Vector2(222, 62)
+	qb.toggled.connect(func(on):
+		layer.show_qi = on
+		qb.text = "Hide Qi" if on else "Show Qi"
+		layer.queue_redraw())
+	add_child(qb)
 	_refresh_top()
 
 func _refresh_top() -> void:
@@ -167,6 +177,18 @@ func _show_place(id: String) -> void:
 	var hsp: Dictionary = life.world.get("hidden_spot", {})
 	if String(hsp.get("loc", "")) == id:
 		_txt("Your Spirit-Seeing Eye sees hidden Qi here (until %s)." % Life.date_text(float(hsp.until)), 19, Color(0.15, 0.35, 0.2))
+	# DESIGN/38, 39, 41: who lives here, what grows here, what is on
+	var many := Crowd.words(life, id)
+	if many != "":
+		_txt(many, 18, Color(0.24, 0.18, 0.13))
+	var friends := Souls.living(life).filter(func(p): return p.loc == id and float(p.met) >= 0.0)
+	if not friends.is_empty():
+		_txt("You know here: %s%s." % [", ".join(friends.slice(0, 5).map(func(p): return p.name)), " and %d more" % (friends.size() - 5) if friends.size() > 5 else ""], 19, Color(0.24, 0.13, 0.38))
+	if Nature.grows(id):
+		_txt("Herbs and ore (%s): %s." % [Nature.words(life, id), ", ".join((Nature.FIELDS[id] as Dictionary).keys())], 18, Color(0.15, 0.35, 0.2))
+	for gd_id in GreatDays.LIST:
+		if id in GreatDays.LIST[gd_id].places and GreatDays.month_of(c.day) in [int(GreatDays.LIST[gd_id].month), posmod(int(GreatDays.LIST[gd_id].month) - 1, 12)]:
+			_txt("%s: %s." % ["This month" if GreatDays.month_of(c.day) == int(GreatDays.LIST[gd_id].month) else "Next month", GreatDays.LIST[gd_id].name], 20, Color(0.5, 0.25, 0.05))
 	var svc := []
 	var S: Dictionary = L.services
 	if S.has("market"): svc.append(WorldMap.MARKETS[S.market].name)
@@ -362,6 +384,7 @@ func token_pos() -> Vector2:
 # ---------------------------------------------------------------- drawing + input
 class MapLayer extends Control:
 	var screen
+	var show_qi := false
 	var hover := ""
 	var font: Font
 	var brush: Font
@@ -442,6 +465,19 @@ class MapLayer extends Control:
 			var mt := "%s (unexplored)" % m[0]
 			var mw := font.get_string_size(mt, HORIZONTAL_ALIGNMENT_LEFT, -1, px(16)).x
 			draw_string(font, Vector2(_left(mp.x, mw), mp.y), mt, HORIZONTAL_ALIGNMENT_LEFT, -1, px(16), Color(0.35, 0.33, 0.3, 0.75))
+		if show_qi:   # a soft glow: pale blue where there is little Qi, jade and gold where there is much
+			for id in WorldMap.LOCATIONS:
+				if not WorldMap.shown(life.c, id):
+					continue
+				var q := float(WorldMap.LOCATIONS[id].qi) * Story.world_qi(life)
+				var k := clampf((q - 0.5) / 1.0, 0.0, 1.0)
+				var qc := Color(0.45, 0.65, 1.0).lerp(Color(0.2, 0.95, 0.65), minf(1.0, k * 1.6)).lerp(Color(1.0, 0.85, 0.3), maxf(0.0, k * 1.6 - 0.9))
+				var qp: Vector2 = screen.map_pos(id)
+				for i in 7:
+					draw_circle(qp, (46.0 + 70.0 * k) * (1.0 - i / 7.5), Color(qc.r, qc.g, qc.b, 0.055 + 0.03 * k))
+				var qt := "Qi %.1f" % q
+				draw_string_outline(font, qp + Vector2(20, -16), qt, HORIZONTAL_ALIGNMENT_LEFT, -1, px(15), 5, Color(0.05, 0.12, 0.1, 0.85))
+				draw_string(font, qp + Vector2(20, -16), qt, HORIZONTAL_ALIGNMENT_LEFT, -1, px(15), qc.lightened(0.35))
 		# roads: ink lines; long roads dashed
 		var route: Array = []
 		if not screen.travelling and screen.selected != "" and screen.selected != life.c.location:

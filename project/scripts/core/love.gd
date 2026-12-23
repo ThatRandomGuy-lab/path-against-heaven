@@ -15,6 +15,8 @@ const HEARTS := 10         # so many people one heart can think of
 
 # ---------------------------------------------------------------- reading
 static func alone(p: Dictionary) -> bool:
+	if p.has("fix"):
+		return false
 	return absi(hash("alone|%s|%s" % [p.id, p.name])) % 100 < ALONE
 
 static func heart(p: Dictionary, who := "me") -> float:
@@ -232,7 +234,7 @@ static func _mine(l: Life, day: float, r: RandomNumberGenerator) -> void:
 static func _theirs(l: Life, day: float, r: RandomNumberGenerator) -> void:
 	var at := {}
 	for p in Souls.living(l):
-		if Souls.age(p, day) >= Kin.ADULT and not alone(p):
+		if Souls.age(p, day) >= Kin.ADULT and not alone(p) and not p.has("fix"):   # the companions wait for their own story
 			if not at.has(p.loc):
 				at[p.loc] = []
 			at[p.loc].append(p)

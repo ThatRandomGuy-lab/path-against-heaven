@@ -681,7 +681,7 @@ func _bonds() -> void:
 			var fr := PersonPortrait.framed(pic, Vector2(130, 150))
 			fr.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			v.add_child(fr)
-			var l := Ui.label("%s\n%s\nlast seen: %s" % [p.name, Cultivation.realm_label(int(p.realm), int(p.layer)), WorldMap.loc(p.home).get("name", "")], 17)
+			var l := Ui.label("%s\n%s\nlast seen: %s" % [p.name, Souls.shown(p), WorldMap.loc(p.home).get("name", "")], 17)
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.custom_minimum_size = Vector2(250, 0)
 			v.add_child(l)
@@ -691,7 +691,7 @@ func _bonds() -> void:
 		some = true
 		_h("Grudges against you")
 		for p in hate:
-			_t("%s, %s: %s. %s" % [p.name, Cultivation.realm_label(int(p.realm), int(p.layer)), Bonds.LEVEL[Bonds.grudge(p, "me", c.day)], p.grudge.me.why], 20)
+			_t("%s, %s: %s. %s" % [p.name, Souls.shown(p), Bonds.LEVEL[Bonds.grudge(p, "me", c.day)], p.grudge.me.why], 20)
 	if not some:
 		_t("You have no friends yet, and no enemies. Speak with the cultivators you meet: what you give and what you take is remembered.", 21)
 	_h("Your name in the world")

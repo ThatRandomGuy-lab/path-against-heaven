@@ -11,6 +11,10 @@ const EVENTS := {
 	"soul_guard": [72, 500, 1500], "soul_funeral": [70, 30, 100000], "soul_debt": [68, 30, 100000], "soul_warning": [66, 240, 1500], "soul_traitor": [60, 900, 100000],
 	"soul_blamed": [58, 900, 100000], "soul_wounded": [55, 600, 100000], "soul_quarrel": [50, 900, 3600], "soul_loan": [48, 700, 3600], "soul_rival_wall": [46, 500, 100000],
 	"soul_sworn": [45, 500, 100000], "soul_rival_bet": [40, 1100, 3600], "soul_feast": [38, 700, 3600], "soul_pupil": [30, 1400, 100000], "soul_senior": [30, 1100, 100000],
+	# DESIGN/41: the two companions, scene by scene
+	"hua_1": [61, 0, 0], "hua_2": [61, 0, 0], "hua_3": [61, 0, 0], "hua_4": [61, 0, 0], "hua_5": [61, 0, 0], "hua_6": [61, 0, 0], "hua_7": [61, 0, 0], "hua_8": [61, 0, 0], "hua_9": [61, 0, 0], "hua_10": [61, 0, 0],
+	"ye_1": [62, 0, 0], "ye_2": [62, 0, 0], "ye_3": [62, 0, 0], "ye_4": [62, 0, 0], "ye_5": [62, 0, 0], "ye_6": [62, 0, 0], "ye_7": [62, 0, 0], "ye_8": [62, 0, 0], "ye_9": [62, 0, 0], "ye_10": [62, 0, 0],
+	"soul_door": [58, 60, 700],
 	# DESIGN/40: love, children, and what the dead leave
 	"heir_funeral": [98, 0, 100000], "child_birth": [97, 0, 0], "love_death": [79, 30, 100000], "child_lost": [78, 30, 100000], "love_other": [76, 0, 700], "love_part": [74, 60, 1500], "love_danger": [73, 400, 1500], "heir_enemy": [71, 200, 100000],
 	"child_word": [69, 0, 100000], "child_question": [69, 0, 100000], "child_sword": [69, 0, 100000], "child_secret": [69, 0, 100000], "child_road": [69, 0, 100000], "heir_friend": [67, 100, 100000], "love_asks": [65, 200, 2000], "child_absent": [63, 1500, 100000],
@@ -67,6 +71,7 @@ static func take(l: Life) -> String:
 	l.world["soul_ev"] = d
 	l.world["soul_foe"] = d.id
 	l.world.erase("mercy")
+	Companions.played(l, d.ev)
 	if d.ev == "child_birth":
 		l.world.erase("newborn")
 	if d.ev == "soul_seat":
@@ -75,6 +80,9 @@ static func take(l: Life) -> String:
 
 static func candidates(l: Life, ev: String) -> Array:
 	var c := l.c
+	if ev.get_slice("_", 0) in Companions.WHO:
+		var ns := Companions.next_scene(l)
+		return [ns[1]] if not ns.is_empty() and ns[0] == ev else []
 	var day := c.day
 	var me := Souls.power({"realm": c.realm, "layer": c.layer})
 	var live := Souls.living(l)
@@ -90,6 +98,8 @@ static func candidates(l: Life, ev: String) -> Array:
 		"soul_seat":
 			var ns: Dictionary = l.world.get("new_seat", {})
 			return live.filter(func(p): return p.id == ns.get("id", "") and not ns.get("done", false) and p.sect == c.sect and c.location == Souls.SECTS.get(c.sect, "?"))
+		"soul_door":   # DESIGN/41 §3: somebody else stands before the secret realm
+			return near.filter(func(p): return SecretRealm.at(c.location) != "" and SecretRealm.is_open(l, c.location) and absi(int(p.realm) - c.realm) <= 1)
 		"soul_warning":
 			return live.filter(func(p): return Bonds.grudge(p, "me", day) >= 2)
 		"soul_ambush":
@@ -264,7 +274,7 @@ static func word(l: Life, what: String) -> String:
 		"name": return p.name
 		"given": return String(p.name).get_slice(" ", 1)
 		"title": return Souls.title(p)
-		"realm": return Cultivation.realm_label(int(p.realm), int(p.layer))
+		"realm": return Souls.shown(p)
 		"age": return str(floori(Souls.age(p, l.c.day)))
 		"sect": return p.sect
 		"place": return String(l.here().get("name", ""))

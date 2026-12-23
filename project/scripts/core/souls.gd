@@ -121,6 +121,11 @@ static func lifespan(p: Dictionary) -> float:
 static func power(p: Dictionary) -> float:
 	return int(p.realm) * 10.0 + (int(p.layer) * 0.6 if int(p.realm) <= 1 else int(p.layer) * 2.2)
 
+## The realm everybody believes this person stands at (DESIGN/41: one of the companions hides hers).
+static func shown(p: Dictionary) -> String:
+	var r := Companions.seen_realm(p)
+	return Cultivation.realm_label(int(r[0]), int(r[1]))
+
 ## The strongest side of somebody's nature: "calm", "ruthless" ...
 static func leaning(p: Dictionary) -> String:
 	var best := 0
@@ -166,6 +171,8 @@ static func month(l: Life) -> void:
 	var s := state(l)
 	s.m = int(s.m) + 1
 	var day := minf(float(s.start) + float(s.m) * MONTH, l.c.day)
+	Companions.ensure(l)
+	GreatDays.month(l, day)
 	for x in SECTS:
 		_pay[x] = Sects.pay(l, x)
 	_at = {}   # who is where when the month begins
@@ -492,6 +499,10 @@ static func _befriend(l: Life, p: Dictionary, day: float, r: RandomNumberGenerat
 			_note(pair[0], day, "became a close friend of %s" % pair[1].name)
 
 static func _die(l: Life, p: Dictionary, day: float, how: String) -> void:
+	if p.has("fix") and how != "old age" and how != "your hand":   # DESIGN/41: the two companions do not die by chance
+		p.inj = 300.0
+		_note(p, day, "came back from the dead more than from the road")
+		return
 	p["died"] = day
 	p["how"] = how
 	l.world.souls.dead = int(l.world.souls.dead) + 1
