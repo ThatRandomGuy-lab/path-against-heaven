@@ -1,0 +1,78 @@
+{
+ "batch": "batch16f_buildings3",
+ "buzz_cap": 60,
+ "jobs": [
+  {
+   "id": "RD-xu_bell",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 163487,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_xu_bell.png",
+   "strength": 0.56,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu's old bell, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+   "mature": false,
+   "neg_extra": ", people, person, face, mask, statue, torii, japanese, japan, shinto, arched gable over the door, european, western, modern, flat colors, vector, frame, border, watermark, signature, text, mountains, trees"
+  },
+  {
+   "id": "RD-xu_craft",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 163507,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_xu_craft.png",
+   "strength": 0.56,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu pill hall and forge, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+   "mature": false,
+   "neg_extra": ", people, person, face, mask, statue, torii, japanese, japan, shinto, arched gable over the door, european, western, modern, flat colors, vector, frame, border, watermark, signature, text, mountains, trees"
+  },
+  {
+   "id": "RD-xu_hall",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 163527,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_xu_hall.png",
+   "strength": 0.56,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu hall, two storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+   "mature": false,
+   "neg_extra": ", people, person, face, mask, statue, torii, japanese, japan, shinto, arched gable over the door, european, western, modern, flat colors, vector, frame, border, watermark, signature, text, mountains, trees"
+  },
+  {
+   "id": "RD-xu_library",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 163537,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_xu_library.png",
+   "strength": 0.56,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu sutra library, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+   "mature": false,
+   "neg_extra": ", people, person, face, mask, statue, torii, japanese, japan, shinto, arched gable over the door, european, western, modern, flat colors, vector, frame, border, watermark, signature, text, mountains, trees"
+  },
+  {
+   "id": "RD-xu_store",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 163557,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_xu_store.png",
+   "strength": 0.56,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu treasure pavilion, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+   "mature": false,
+   "neg_extra": ", people, person, face, mask, statue, torii, japanese, japan, shinto, arched gable over the door, european, western, modern, flat colors, vector, frame, border, watermark, signature, text, mountains, trees"
+  },
+  {
+   "id": "RD-xu_tasks",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 163567,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_xu_tasks.png",
+   "strength": 0.56,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu mission hall, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+   "mature": false,
+   "neg_extra": ", people, person, face, mask, statue, torii, japanese, japan, shinto, arched gable over the door, european, western, modern, flat colors, vector, frame, border, watermark, signature, text, mountains, trees"
+  }
+ ]
+}

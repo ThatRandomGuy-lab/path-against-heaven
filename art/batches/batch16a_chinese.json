@@ -1,0 +1,286 @@
+{
+ "batch": "batch16a_chinese",
+ "buzz_cap": 400,
+ "jobs": [
+  {
+   "id": "X2-hall",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160000,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single grand chinese palace hall:1.5), front view, sweeping upturned eaves with grey blue glazed tiles, double eaved hip roof with small ridge beasts, red lacquered columns, dougong brackets painted green and blue, lattice doors, blank dark wooden plaque above the door, standing on a white marble terrace with balustrades and wide steps, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-tower",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 160010,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single tall chinese immortal tower:1.5), front view, five storeys, golden glazed tiles, strongly upturned eaves with hanging bronze bells, red columns, warm glowing lattice windows, balconies with railings, on a terrace of white stone, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-hall_mountain",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160020,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single daoist temple hall of a poor mountain sect:1.5), front view, old grey tiles with moss, dark weathered wood, single eaved hip and gable roof with upturned corners, paper lattice doors, low stone steps, bronze incense burner beside the steps, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-house",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160030,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single small chinese village house:1.5), front view, white plaster wall with dark timber, curved grey tile roof, wooden double door, lattice paper windows, red couplet paper strips without writing beside the door, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-hut",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160040,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single poor chinese farmer hut:1.5), front view, thick thatched roof, mud walls, wooden plank door, bamboo fence piece, clay jars beside the door, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-gate_sect",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160050,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese paifang mountain gate:1.5), front view, three openings, carved white stone pillars, layered tiled roofs with upturned corners, blank plaque in the middle, cloud carvings, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-gate_city",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160060,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese city gate:1.5), front view, thick grey brick wall base with one round arch and red wooden doors with golden studs, two storeyed gate tower with upturned grey tile roof on top, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-lamp_palace",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160070,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese stone path lantern:1.5), slender carved stone pillar with octagonal light box with cloud carvings and a small upturned chinese roof, warm light inside, bagua trigram carving on the base, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-altar",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160080,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese stone altar:1.5), three round steps of dark stone, bagua trigrams carved in the rim and glowing softly in pale blue, a bronze ding vessel on top, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-ding",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160090,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single huge bronze ding:1.5), ancient chinese three legged bronze ritual cauldron with two upright handles, taotie pattern, green patina, glowing embers inside, thin smoke, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-censer",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160100,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese bronze incense burner:1.5), boshan censer shaped like a mountain with clouds, thin curling smoke, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-mask",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160110,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese nuo opera mask:1.5), carved painted wood, red and black, fierce guardian face, chinese cloud patterns, no horns, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-jian",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 160120,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese jian sword:1.5), straight double edged blade pointing up, small bronze cloud shaped guard, wooden grip, red tassel at the pommel, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-stele",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 160130,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single tall chinese stone stele:1.5), carved coiling dragons on the round top, worn seal script lines too weathered to read, standing on a stone tortoise bixi, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-tent",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160140,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese hunters tent:1.5), cone shaped tent of sewn hides and wooden poles, open front flap, fur on the ground inside, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-stall",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160150,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single old chinese market stall:1.5), bamboo and wood stand with a cloth roof, baskets with peaches, cabbages, clay jars, hanging paper lanterns, no writing, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-doll",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 160160,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single straw effigy:1.5), human shaped bundle of straw tied with rope on a wooden stake, wearing a torn old dark robe, no face, a few arrows of paper stuck on it, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-temple_small",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160170,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single small roadside earth god temple:1.5), knee high chinese stone shrine house with curved tile roof, incense sticks in a sand bowl, fruit offerings, moss, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-door",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 160180,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single pair of heavy chinese doors:1.5), tall red lacquered double doors with rows of golden studs and two bronze lion head ring knockers, stone door frame with carved clouds, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-grave",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160190,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single old chinese grave:1.5), weathered stone tablet without writing before a round grassy mound, incense bowl, a few paper offerings, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-statue_sage",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 160200,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single stone statue of an old daoist sage:1.5), long beard, flowing wide sleeved chinese robe, both hands resting on an upright sword, calm, grey weathered stone, on a square pedestal with cloud carvings, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-statue_general",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 160210,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single dark red stone statue of a chinese warrior sage:1.5), long hair, flowing robe with chinese shoulder armour, holding an oil lamp in one hand, sorrowful, on a square pedestal with flame carvings, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-ruin",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160220,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single ruined chinese temple:1.5), front view, broken upturned roof with missing tiles, fallen red columns, ivy and moss, dark doorway, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-bridge",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160230,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese stone moon bridge:1.5), side view, one round arch, carved white stone railings, moss on the stones, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-boat",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160240,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese wooden river boat:1.5), side view, woven bamboo canopy in the middle, small lantern at the bow, one long oar, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-board",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 160250,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese wooden notice board:1.5), small tiled roof on two dark posts, many blank yellow paper notices pinned on the boards, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-rockery",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160260,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single chinese garden rock:1.5), tall scholar rock with holes, small pine growing on it, moss, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  },
+  {
+   "id": "X2-lotus_seat",
+   "size": "square",
+   "quantity": 2,
+   "seed": 160270,
+   "recipe": "manhua",
+   "prompt": "(no humans:1.3), (one single carved stone lotus platform:1.5), round meditation seat shaped like a lotus flower, white jade, soft light in the middle, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, face, animal, torii, japanese, japan, shinto, shrine rope, shimenawa, pagoda of japan, karahafu, chidori gable, stone toro lantern, kimono, european, western, gothic, medieval castle, norse, runes, text, letters, watermark, signature, frame, border, modern, multiple views, comic, panels, landscape, sky, clouds, mountains, close-up, cropped, cut off, gradient background"
+  }
+ ]
+}

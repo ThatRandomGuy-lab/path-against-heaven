@@ -85,6 +85,29 @@ static func meta(set_id: String, part: String) -> Dictionary:
 		_meta = JSON.parse_string(FileAccess.get_file_as_string(DIR + "parts.json"))
 	return _meta.get(set_id, {}).get(part, {})
 
+## DESIGN/43, 58: the whole building painted over in the look of the story scenes (tools/scene_kit/repaint.py, cut_buildings.py),
+## with the same ground point and size as the one from parts. False when there is no painting of this plan.
+static var flat := OS.get_environment("FLAT") != ""   # the guides are drawn from the parts
+static var _plans := {}
+func _painted(p: Dictionary) -> bool:
+	if flat:
+		return false
+	if _plans.is_empty():
+		var f := DIR + "plans/plans.json"
+		_plans = JSON.parse_string(FileAccess.get_file_as_string(f)) if FileAccess.file_exists(f) else {"-": 0}
+	var id := String(p.get("id", "")) if p.has("id") else str(PLANS.find_key(p))
+	if not _plans.has(id):
+		return false
+	var m: Dictionary = _plans[id]
+	var s := Sprite2D.new()
+	s.texture = load("%splans/%s.webp" % [DIR, id])
+	s.centered = false
+	s.scale = Vector2.ONE * float(m.k)
+	s.position = Vector2(-float(m.at[0]), -float(m.at[1])) * float(m.k)
+	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	add_child(s)
+	return true
+
 func _part(set_id: String, part: String, at: Vector2, k := 1.0) -> Sprite2D:
 	var m := meta(set_id, part)
 	var s := Sprite2D.new()
@@ -101,6 +124,8 @@ func build(p: Dictionary) -> void:
 	for c in get_children():
 		c.free()
 	scale = Vector2(SCALE, SCALE)
+	if _painted(p):
+		return
 	if p.has("single"):
 		_piece(p.single, Vector2.ZERO, p.get("scale", 1.0))
 		_signs(0.0)

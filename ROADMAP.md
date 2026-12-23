@@ -12,7 +12,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | Stage | Goal | Status |
 |---|---|---|
 | **0** | You play build 7 | 🔨 build 7 is out, waiting for your notes |
-| **1** | A perfect first hour: Qinghe and Baishou up to Foundation | ⬜ next |
+| **1** | A perfect first hour: Qinghe and Baishou up to Foundation | 🔨 started 2026-12-23 |
 | **2** | People you remember | ⬜ |
 | **3** | The road to Nascent Soul | ⬜ |
 | **4** | Version 1, complete and polished | ⬜ |

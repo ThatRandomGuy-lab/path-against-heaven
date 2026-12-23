@@ -1,0 +1,102 @@
+{
+ "batch": "batch16b_repaint_test",
+ "buzz_cap": 60,
+ "jobs": [
+  {
+   "id": "RP-x_hall-50",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 161000,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_x_hall.png",
+   "strength": 0.5,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, chinese architecture, (grand three storeyed chinese palace hall, golden yellow glazed tile roofs with upturned eaves, red lacquered columns and doors, white marble terrace with steps:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, torii, japanese, japan, shinto, european, western, modern, landscape, sky, clouds, mountains, trees, flat colors, vector, frame, border, watermark, signature"
+  },
+  {
+   "id": "RP-x_hall-64",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 161000,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_x_hall.png",
+   "strength": 0.64,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, chinese architecture, (grand three storeyed chinese palace hall, golden yellow glazed tile roofs with upturned eaves, red lacquered columns and doors, white marble terrace with steps:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, torii, japanese, japan, shinto, european, western, modern, landscape, sky, clouds, mountains, trees, flat colors, vector, frame, border, watermark, signature"
+  },
+  {
+   "id": "RP-q_hall-50",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 161010,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_q_hall.png",
+   "strength": 0.5,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, chinese architecture, (old two storeyed daoist temple hall, blue grey tile roofs with a little moss, dark wood, white plaster, stone steps:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, torii, japanese, japan, shinto, european, western, modern, landscape, sky, clouds, mountains, trees, flat colors, vector, frame, border, watermark, signature"
+  },
+  {
+   "id": "RP-q_hall-64",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 161010,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_q_hall.png",
+   "strength": 0.64,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, chinese architecture, (old two storeyed daoist temple hall, blue grey tile roofs with a little moss, dark wood, white plaster, stone steps:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, torii, japanese, japan, shinto, european, western, modern, landscape, sky, clouds, mountains, trees, flat colors, vector, frame, border, watermark, signature"
+  },
+  {
+   "id": "RP-home-50",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 161020,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_home.png",
+   "strength": 0.5,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, chinese architecture, (poor chinese village cottage, thick straw thatched roof, clay plaster walls, wooden door, clay jar:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, torii, japanese, japan, shinto, european, western, modern, landscape, sky, clouds, mountains, trees, flat colors, vector, frame, border, watermark, signature"
+  },
+  {
+   "id": "RP-home-64",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 161020,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_home.png",
+   "strength": 0.64,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, chinese architecture, (poor chinese village cottage, thick straw thatched roof, clay plaster walls, wooden door, clay jar:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, torii, japanese, japan, shinto, european, western, modern, landscape, sky, clouds, mountains, trees, flat colors, vector, frame, border, watermark, signature"
+  },
+  {
+   "id": "RP-x_gate-50",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 161030,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_x_gate.png",
+   "strength": 0.5,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, chinese architecture, (tall chinese paifang mountain gate with three openings, blue glazed tile roofs, carved red wooden pillars on stone bases:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, torii, japanese, japan, shinto, european, western, modern, landscape, sky, clouds, mountains, trees, flat colors, vector, frame, border, watermark, signature"
+  },
+  {
+   "id": "RP-x_gate-64",
+   "size": "landscape",
+   "quantity": 1,
+   "seed": 161030,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/rp_x_gate.png",
+   "strength": 0.64,
+   "prompt": "no humans, scenery, single building, exterior, straight front view, chinese architecture, (tall chinese paifang mountain gate with three openings, blue glazed tile roofs, carved red wooden pillars on stone bases:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+   "mature": false,
+   "neg_extra": ", people, person, torii, japanese, japan, shinto, european, western, modern, landscape, sky, clouds, mountains, trees, flat colors, vector, frame, border, watermark, signature"
+  }
+ ]
+}

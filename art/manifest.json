@@ -14814,5 +14814,1581 @@
     "seed": null
    }
   ]
+ },
+ "X2-altar": {
+  "batch": "batch16a_chinese",
+  "workflow": "1744820-20261223173850356-n5bh",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 160080,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single chinese stone altar:1.5), three round steps of dark stone, bagua trigrams carved in the rim and glowing softly in pale blue, a bronze ding vessel on top, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16a_chinese/X2-altar_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16a_chinese/X2-altar_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "X2-hall": {
+  "batch": "batch16a_chinese",
+  "workflow": "1744820-20261223173850851-3huf",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 160000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single grand chinese palace hall:1.5), front view, sweeping upturned eaves with grey blue glazed tiles, double eaved hip roof with small ridge beasts, red lacquered columns, dougong brackets painted green and blue, lattice doors, blank dark wooden plaque above the door, standing on a white marble terrace with balustrades and wide steps, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16a_chinese/X2-hall_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16a_chinese/X2-hall_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "X2-jian": {
+  "batch": "batch16a_chinese",
+  "workflow": "1744820-20261223173850631-cr4c",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 160120,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single chinese jian sword:1.5), straight double edged blade pointing up, small bronze cloud shaped guard, wooden grip, red tassel at the pommel, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16a_chinese/X2-jian_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16a_chinese/X2-jian_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "X2-tower": {
+  "batch": "batch16a_chinese",
+  "workflow": "1744820-20261223173850614-0fvk",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 160010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (no humans:1.3), (one single tall chinese immortal tower:1.5), front view, five storeys, golden glazed tiles, strongly upturned eaves with hanging bronze bells, red columns, warm glowing lattice windows, balconies with railings, on a terrace of white stone, ancient china, tang and song dynasty chinese architecture, xianxia, (plain white background:1.4), simple background, full object in view, centered, wide empty margin around it, detailed anime film background art, donghua, painterly light and shadow, warm light from the upper left, cool shadows, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16a_chinese/X2-tower_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16a_chinese/X2-tower_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RP-x_hall-64": {
+  "batch": "batch16b_repaint_test",
+  "workflow": "1744820-20261223174011405-j5sd",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 161000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, chinese architecture, (grand three storeyed chinese palace hall, golden yellow glazed tile roofs with upturned eaves, red lacquered columns and doors, white marble terrace with steps:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16b_repaint_test/RP-x_hall-64_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RP-q_hall-50": {
+  "batch": "batch16b_repaint_test",
+  "workflow": "1744820-20261223174012674-7zdq",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 161010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, chinese architecture, (old two storeyed daoist temple hall, blue grey tile roofs with a little moss, dark wood, white plaster, stone steps:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16b_repaint_test/RP-q_hall-50_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RP-home-50": {
+  "batch": "batch16b_repaint_test",
+  "workflow": "1744820-20261223174013471-bxpy",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 161020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, chinese architecture, (poor chinese village cottage, thick straw thatched roof, clay plaster walls, wooden door, clay jar:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16b_repaint_test/RP-home-50_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RP-q_hall-64": {
+  "batch": "batch16b_repaint_test",
+  "workflow": "1744820-20261223174013076-uoeg",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 161010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, chinese architecture, (old two storeyed daoist temple hall, blue grey tile roofs with a little moss, dark wood, white plaster, stone steps:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16b_repaint_test/RP-q_hall-64_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RP-x_gate-64": {
+  "batch": "batch16b_repaint_test",
+  "workflow": "1744820-20261223174014879-qdit",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 161030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, chinese architecture, (tall chinese paifang mountain gate with three openings, blue glazed tile roofs, carved red wooden pillars on stone bases:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16b_repaint_test/RP-x_gate-64_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RP-x_gate-50": {
+  "batch": "batch16b_repaint_test",
+  "workflow": "1744820-20261223174014438-w77o",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 161030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, chinese architecture, (tall chinese paifang mountain gate with three openings, blue glazed tile roofs, carved red wooden pillars on stone bases:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16b_repaint_test/RP-x_gate-50_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RP-x_hall-50": {
+  "batch": "batch16b_repaint_test",
+  "workflow": "1744820-20261223174011523-tvwz",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 161000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, chinese architecture, (grand three storeyed chinese palace hall, golden yellow glazed tile roofs with upturned eaves, red lacquered columns and doors, white marble terrace with steps:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16b_repaint_test/RP-x_hall-50_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RP-home-64": {
+  "batch": "batch16b_repaint_test",
+  "workflow": "1744820-20261223174014107-yrnu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 161020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, chinese architecture, (poor chinese village cottage, thick straw thatched roof, clay plaster walls, wooden door, clay jar:1.3), glowing warm lattice windows, plain white background, detailed anime film background, donghua, painterly light and shadow, strong warm sunlight from the upper left, cool blue shadows, rich colours, weathered textures, clean dark outlines",
+  "images": [
+   {
+    "path": "art/raw/batch16b_repaint_test/RP-home-64_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-x_hall-62": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211950-j1a3",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (grand three storeyed chinese palace hall, golden glazed tile roofs, red lacquered columns:1.3), glowing windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-x_hall-62_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-home-50": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174212904-h3bc",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (poor chinese village cottage, thick golden straw roof, cracked clay plaster:1.3), glowing windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-home-50_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-q_hall-50": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211902-fug7",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (two storeyed daoist temple hall, old blue grey tile roofs, dark wood and white plaster:1.3), glowing windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-q_hall-50_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-home_w-55": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211538-m4hh",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (poor chinese village cottage, thick golden straw roof, cracked clay plaster:1.3), glowing windows, plain white background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-home_w-55_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-x_gate-50": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211287-ueyu",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (chinese paifang mountain gate, blue glazed tile roofs, carved red pillars, blank black plaque:1.3), glowing windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-x_gate-50_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-x_hall_w-55": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174213147-dcek",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (grand three storeyed chinese palace hall, golden glazed tile roofs, red lacquered columns:1.3), glowing windows, plain white background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-x_hall_w-55_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-q_hall_w-55": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211990-41h6",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (two storeyed daoist temple hall, old blue grey tile roofs, dark wood and white plaster:1.3), glowing windows, plain white background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-q_hall_w-55_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-q_hall-62": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211970-68ht",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (two storeyed daoist temple hall, old blue grey tile roofs, dark wood and white plaster:1.3), glowing windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-q_hall-62_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-x_gate_w-55": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211776-e32b",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (chinese paifang mountain gate, blue glazed tile roofs, carved red pillars, blank black plaque:1.3), glowing windows, plain white background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-x_gate_w-55_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-x_gate-62": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211281-8ceh",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (chinese paifang mountain gate, blue glazed tile roofs, carved red pillars, blank black plaque:1.3), glowing windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-x_gate-62_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-home-62": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174212958-jqyi",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (poor chinese village cottage, thick golden straw roof, cracked clay plaster:1.3), glowing windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-home-62_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RQ-x_hall-50": {
+  "batch": "batch16c_repaint_light",
+  "workflow": "1744820-20261223174211965-yjdk",
+  "status": "succeeded",
+  "buzz": 4.0,
+  "seed": 162000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (grand three storeyed chinese palace hall, golden glazed tile roofs, red lacquered columns:1.3), glowing windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16c_repaint_light/RQ-x_hall-50_0.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-b_rooms": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174448929-pehc",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163020,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (xuesha disciples' rooms, one storeyed, violet glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-b_rooms_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-b_rooms_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-b_side": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174449124-5qsa",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163030,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (xuesha side hall, one storeyed, violet glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-b_side_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-b_side_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_house2": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174448957-pst1",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163090,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (town house, one storeyed, grey glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_house2_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_house2_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_guild": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174449089-49cl",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163070,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (guild, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_guild_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_guild_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_house": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174449087-wm2t",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163080,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (town house, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_house_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_house_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_gate": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174449115-yb4c",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163060,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (city gate, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_gate_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_gate_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-b_hall": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174448972-dq7h",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163010,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (xuesha main hall, two storeyed, violet glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-b_hall_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-b_hall_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_clinic": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174449217-uh6v",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163050,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (clinic, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_clinic_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_clinic_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-b_gate": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174449137-aw4o",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163000,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (xuesha gate, deep blue tile roof, carved red pillars, blank black plaque:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-b_gate_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-b_gate_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_auction": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174449141-zcq1",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163040,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (auction house, two storeyed, golden yellow glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_auction_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_auction_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_inn": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174505908-irk8",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163100,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (inn, two storeyed, grey glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_inn_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_inn_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_moon": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174508556-voiq",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163120,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (pavilion, two storeyed, violet glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_moon_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_moon_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_lord": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174506714-e9hm",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163110,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (city lord's hall, two storeyed, teal green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_lord_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_lord_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_tavern": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174516629-ix0l",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163160,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (tavern, two storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_tavern_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_tavern_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_pills": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174515146-q7by",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163130,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (pill hall, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_pills_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_pills_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-h_gate": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174519320-n70s",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163200,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (camp gate of a hunters camp, rough logs, bark and hides, rope, animal pelts:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_gate_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_gate_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-h_furs": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174518292-8amt",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163190,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (fur trader of a hunters camp, rough logs, bark and hides, rope, animal pelts:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_furs_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_furs_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-gate": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174515903-egdi",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163180,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (village gate, deep blue tile roof, carved red pillars, blank black plaque:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-gate_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-gate_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-h_hut": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174524608-sopa",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163210,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (hunters' hut of a hunters camp, rough logs, bark and hides, rope, animal pelts:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_hut_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_hut_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-clinic": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174517100-f9kn",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163170,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (clinic, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-clinic_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-clinic_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_store": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174516423-3ywc",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163150,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (store, one storeyed, grey glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_store_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_store_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-c_smith": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174515859-mpuk",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163140,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (smithy, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_smith_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-c_smith_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-h_shrine": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174532873-mrlj",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163230,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (bone shrine of a hunters camp, rough logs, bark and hides, rope, animal pelts:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_shrine_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_shrine_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-h_tavern": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174534786-rl3b",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163240,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (the lodge of a hunters camp, rough logs, bark and hides, rope, animal pelts:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_tavern_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_tavern_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-h_lodge": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174532689-i193",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163220,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (hunters' lodge of a hunters camp, rough logs, bark and hides, rope, animal pelts:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_lodge_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_lodge_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-h_tower": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174535993-rm0f",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163250,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (watchtower of a hunters camp, rough logs, bark and hides, rope, animal pelts:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_tower_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_tower_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-m_gate": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174541012-eoxz",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163280,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (cloudmist gate, deep blue tile roof, carved red pillars, blank black plaque:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-m_gate_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-m_gate_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-h_yurt": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174540177-f82v",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163260,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (healer's tent of a hunters camp, rough logs, bark and hides, rope, animal pelts:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_yurt_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-h_yurt_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-m_inn": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174543933-d8e7",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163290,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (mountain inn, two storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-m_inn_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-m_inn_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-home": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174540999-8hax",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163270,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (village home, thick golden straw roof, clay plaster walls, dark wood:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-home_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-home_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-p_hut": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174546353-rtn7",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163310,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (puppet hut, thick golden straw roof, clay plaster walls, dark wood:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-p_hut_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-p_hut_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-q_gate": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174547431-lius",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163340,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu gate, deep blue tile roof, carved red pillars, blank black plaque:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_gate_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_gate_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-p_market": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174546627-8htj",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163320,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (black market, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-p_market_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-p_market_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-p_tavern": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174547700-rvtk",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163330,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (puppet tavern, two storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-p_tavern_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-p_tavern_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-q_hall": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174550399-0voo",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163350,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu main hall, two storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_hall_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_hall_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-m_shop": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174545731-622k",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163300,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (mountain market hall, one storeyed, grey glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-m_shop_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-m_shop_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-tavern": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174559531-m6sv",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163400,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (tavern, two storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-tavern_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-tavern_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-q_rooms": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174559107-11ix",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163370,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu disciples' rooms, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_rooms_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_rooms_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-q_side": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174601033-c61b",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163380,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu side hall, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_side_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_side_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-q_herb": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174558007-7ezn",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163360,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu herb house, one storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_herb_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-q_herb_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-shop": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174601397-8qsc",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163390,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (shop, one storeyed, grey glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-shop_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-shop_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-w_bounty": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174603668-iu9g",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163410,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (bounty hall, two storeyed, deep blue glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-w_bounty_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-w_bounty_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-x_gate": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174606580-ui8k",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163440,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (xuanji gate, deep blue tile roof, carved red pillars, blank black plaque:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-x_gate_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-x_gate_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-x_hall": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174609230-tjmh",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163450,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (xuanji main hall, three storeyed, golden yellow glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-x_hall_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-x_hall_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_bell": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174615466-no0b",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163480,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu's old bell, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_bell_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_bell_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-w_inn": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174606699-jcwe",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163420,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (wanbao inn, two storeyed, teal green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-w_inn_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-w_inn_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_cave": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174617835-dirw",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163490,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu cave abode, one storeyed, grey glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_cave_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_cave_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-x_rooms": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174614300-wl6x",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163460,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (xuanji disciples' rooms, two storeyed, golden yellow glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-x_rooms_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-x_rooms_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-x_side": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174614352-xr4n",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163470,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (xuanji side hall, two storeyed, golden yellow glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-x_side_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-x_side_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_hall": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174622395-uze7",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163520,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu hall, two storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_hall_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_hall_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_library": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174623631-j2wh",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163530,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu sutra library, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_library_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_library_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_gate": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174620871-mk4r",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163510,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu mountain gate, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_gate_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_gate_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_craft": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174619211-mvry",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163500,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu pill hall and forge, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_craft_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_craft_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_tasks": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174634037-pmn2",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163560,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu mission hall, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_tasks_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_tasks_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_ring": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174632222-tryq",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163540,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu fighting ground, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_ring_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_ring_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-xu_store": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174633418-1b35",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163550,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu treasure pavilion, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_store_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-xu_store_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RB-w_tower": {
+  "batch": "batch16d_buildings",
+  "workflow": "1744820-20261223174636752-i8sw",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163430,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (wanbao pavilion, three storeyed, golden yellow glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16d_buildings/RB-w_tower_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16d_buildings/RB-w_tower_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RC-xu_store": {
+  "batch": "batch16e_buildings2",
+  "workflow": "1744820-20261223174726635-x3n9",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163555,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu treasure pavilion, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster, closed old tile roof with moss:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_store_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_store_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RC-xu_tasks": {
+  "batch": "batch16e_buildings2",
+  "workflow": "1744820-20261223174726230-twoq",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163565,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu mission hall, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster, closed old tile roof with moss:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_tasks_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_tasks_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RC-xu_ring": {
+  "batch": "batch16e_buildings2",
+  "workflow": "1744820-20261223174726211-9jx0",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163545,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu fighting ground, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster, closed old tile roof with moss:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_ring_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_ring_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RC-xu_hall": {
+  "batch": "batch16e_buildings2",
+  "workflow": "1744820-20261223174726561-ej61",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163525,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu hall, two storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster, closed old tile roof with moss:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_hall_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_hall_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RC-xu_craft": {
+  "batch": "batch16e_buildings2",
+  "workflow": "1744820-20261223174726458-6khn",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163505,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu pill hall and forge, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster, closed old tile roof with moss:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_craft_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16e_buildings2/RC-xu_craft_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RD-xu_craft": {
+  "batch": "batch16f_buildings3",
+  "workflow": "1744820-20261223175020139-mp1b",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163507,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu pill hall and forge, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_craft_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_craft_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RD-xu_tasks": {
+  "batch": "batch16f_buildings3",
+  "workflow": "1744820-20261223175020444-muo1",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163567,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu mission hall, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_tasks_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_tasks_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RD-xu_bell": {
+  "batch": "batch16f_buildings3",
+  "workflow": "1744820-20261223175018449-72kl",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163487,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu's old bell, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_bell_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_bell_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RD-xu_library": {
+  "batch": "batch16f_buildings3",
+  "workflow": "1744820-20261223175018847-lbib",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163537,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu sutra library, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_library_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_library_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RD-xu_store": {
+  "batch": "batch16f_buildings3",
+  "workflow": "1744820-20261223175019686-whvx",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163557,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu treasure pavilion, one storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_store_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_store_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "RD-xu_hall": {
+  "batch": "batch16f_buildings3",
+  "workflow": "1744820-20261223175052241-35qj",
+  "status": "succeeded",
+  "buzz": 7.0,
+  "seed": 163527,
+  "prompt": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, no humans, scenery, single building, exterior, straight front view, traditional chinese architecture, (qingxu hall, two storeyed, green glazed tile roofs with upturned eaves, dark wood and white plaster:1.3), glowing warm windows, simple dusk sky gradient background, detailed anime film background, donghua, painterly, dramatic light and shadow, deep shadows under the eaves, sunlit edges, weathered textures, rich colours",
+  "images": [
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_hall_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch16f_buildings3/RD-xu_hall_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

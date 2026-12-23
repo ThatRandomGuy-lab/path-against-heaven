@@ -1,0 +1,17 @@
+{
+ "c_auction": "batch16d_buildings/RB-c_auction_1",
+ "c_moon": "batch16d_buildings/RB-c_moon_1",
+ "b_hall": "batch16d_buildings/RB-b_hall_1",
+ "w_tower": "batch16d_buildings/RB-w_tower_1",
+ "x_hall": "batch16c_repaint_light/RQ-x_hall-62_0",
+ "q_hall": "batch16c_repaint_light/RQ-q_hall-62_0",
+ "x_rooms": "batch16d_buildings/RB-x_rooms_1",
+ "gate": "batch16d_buildings/RB-gate_1",
+ "xu_craft": "batch16f_buildings3/RD-xu_craft_0",
+ "xu_hall": "batch16f_buildings3/RD-xu_hall_0",
+ "xu_store": "batch16f_buildings3/RD-xu_store_0",
+ "xu_tasks": "batch16f_buildings3/RD-xu_tasks_0",
+ "xu_ring": "batch16e_buildings2/RC-xu_ring_0",
+ "xu_library": "batch16f_buildings3/RD-xu_library_0",
+ "xu_bell": "batch16f_buildings3/RD-xu_bell_0"
+}
