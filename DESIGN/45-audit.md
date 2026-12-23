@@ -1,0 +1,20 @@
+# 45 · Audit of the whole game, topic by topic
+
+**How we work (your wish, 2026-12-23):** you give an idea → I challenge it and suggest solutions → we discuss → we agree → I plan and build. Every topic is seen from gameplay, choice, story, art, world and mechanics. **Nothing is built until the topics are agreed**, unless you say so.
+
+| # | Topic | What is weak today | State |
+|---|---|---|---|
+| 1 | **Techniques** | all known from day one, nothing to learn | ✅ agreed, `DESIGN/44` |
+| 2 | **First hour:** opening, creation, first day | no guidance, too many choices too early | 💬 now |
+| 3 | Cultivation | waiting more than deciding | ⬜ |
+| 4 | Fights and enemies | few enemy kinds, no beast ground after Foundation | ⬜ |
+| 5 | The 300 people | lists of strangers; you want 300+ and a game that keeps growing | ⬜ |
+| 6 | Main story | long waits between chapters | ⬜ |
+| 7 | Sect life | tasks are lines of text | ⬜ |
+| 8 | Love and adult scenes | three nights only; how explicit is your decision | ⬜ |
+| 9 | Money and crafts | to be measured first | ⬜ |
+| 10 | Death and heirs | the end of a life is not celebrated | ⬜ |
+| 11 | Realms beyond Nascent Soul | you want them, with features of their own | ⬜ |
+| 12 | Order of all work | | ⬜ last |
+
+**Small faults found:** the Arts page says "arrive in a later block"; "and About 700 servants" has a capital letter in the middle of a sentence.
