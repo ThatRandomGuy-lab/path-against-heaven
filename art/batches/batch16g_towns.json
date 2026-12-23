@@ -1,0 +1,126 @@
+{
+ "batch": "batch16g_towns",
+ "buzz_cap": 80,
+ "jobs": [
+  {
+   "id": "TN-willow_ferry-50",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165000,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_willow_ferry.png",
+   "strength": 0.5,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (quiet river village clearing, wide calm river with two hay boats and a small wooden pier, weeping willows, packed earth paths through long grass, distant misty blue mountains:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-willow_ferry-62",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165000,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_willow_ferry.png",
+   "strength": 0.62,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (quiet river village clearing, wide calm river with two hay boats and a small wooden pier, weeping willows, packed earth paths through long grass, distant misty blue mountains:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-qinghe_city-50",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165010,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_qinghe_city.png",
+   "strength": 0.5,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (empty stone paved street quarter of an old chinese river city, canal with a stone bridge, grey city wall, rows of tiled roofs and a red chinese pagoda tower far behind, broad green trees, lawns between flagstone roads:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-qinghe_city-62",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165010,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_qinghe_city.png",
+   "strength": 0.62,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (empty stone paved street quarter of an old chinese river city, canal with a stone bridge, grey city wall, rows of tiled roofs and a red chinese pagoda tower far behind, broad green trees, lawns between flagstone roads:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-qinghe_upper-50",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165020,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_qinghe_upper.png",
+   "strength": 0.5,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (noble upper quarter of an old chinese city, wide flagstone terraces with stone stairs, pond, city wall, red chinese tower far behind, blossoming plum trees, lawns:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-qinghe_upper-62",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165020,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_qinghe_upper.png",
+   "strength": 0.62,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (noble upper quarter of an old chinese city, wide flagstone terraces with stone stairs, pond, city wall, red chinese tower far behind, blossoming plum trees, lawns:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-qinghe_harbour-50",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165030,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_qinghe_harbour.png",
+   "strength": 0.5,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (old chinese river harbour, stone quay with bollards, big chinese junk ships with red and cream batten sails, small covered boats, green hills behind the wide river, sandy ground between stone roads:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-qinghe_harbour-62",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165030,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_qinghe_harbour.png",
+   "strength": 0.62,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (old chinese river harbour, stone quay with bollards, big chinese junk ships with red and cream batten sails, small covered boats, green hills behind the wide river, sandy ground between stone roads:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-qingxu_sect-50",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165040,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_qingxu_sect.png",
+   "strength": 0.5,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (terraced green mountain meadow of a poor daoist sect, two low mossy stone terrace walls with steps, winding earth path in the middle, herb beds, an old well, tall fir trees, soft mountains:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  },
+  {
+   "id": "TN-qingxu_sect-62",
+   "size": "wide",
+   "quantity": 1,
+   "seed": 165040,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/tn_qingxu_sect.png",
+   "strength": 0.62,
+   "mature": false,
+   "prompt": "(no humans:1.3), scenery, empty background for a game, elevated front view, (terraced green mountain meadow of a poor daoist sect, two low mossy stone terrace walls with steps, winding earth path in the middle, herb beds, an old well, tall fir trees, soft mountains:1.25), no houses in the foreground, late afternoon, golden sunlight from the upper left, long soft shadows, warm haze in the distance, detailed anime film background, donghua, painterly, rich colours, volumetric light",
+   "neg_extra": ", people, person, animal, torii, japanese, cherry blossom festival, european, modern, text, watermark, signature, frame, border, flat colors, vector, close-up, big house in front"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "batch": "batch16k_chinese2",
+ "buzz_cap": 100,
+ "jobs": [
+  {
+   "id": "CK-altar",
+   "size": "square",
+   "quantity": 2,
+   "seed": 169005,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_altar.png",
+   "strength": 0.62,
+   "prompt": "(no humans:1.3), (round stepped dark stone daoist altar, glowing pale blue bagua trigram lines on the steps, bronze tripod with embers on top:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-stele",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 169015,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_stele.png",
+   "strength": 0.64,
+   "prompt": "(no humans:1.3), (tall old chinese stone stele on a stone tortoise, worn blank surface, dragons carved on the round top, moss:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-grave",
+   "size": "landscape",
+   "quantity": 2,
+   "seed": 169025,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_grave.png",
+   "strength": 0.66,
+   "prompt": "(no humans:1.3), (old chinese grave with a worn blank stone tablet, round grassy mound behind it, incense sticks in a bowl:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-door",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 169035,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_door.png",
+   "strength": 0.6,
+   "prompt": "(no humans:1.3), (tall red lacquered chinese double door with rows of golden studs and two bronze lion head ring knockers, stone frame:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-temple_small",
+   "size": "square",
+   "quantity": 2,
+   "seed": 169045,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_temple_small.png",
+   "strength": 0.6,
+   "prompt": "(no humans:1.3), (small stone roadside earth god shrine with curved tile roof, little golden statue inside, incense, peaches as offerings, moss:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-lamp",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 169055,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_lamp.png",
+   "strength": 0.62,
+   "prompt": "(no humans:1.3), (chinese carved stone garden lamp on a square pillar with lattice window and upturned roof, warm light inside:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-ding",
+   "size": "square",
+   "quantity": 2,
+   "seed": 169065,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_ding.png",
+   "strength": 0.64,
+   "prompt": "(no humans:1.3), (huge ancient chinese bronze ding tripod cauldron with two upright handles, taotie pattern, green patina, glowing embers inside:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-censer",
+   "size": "square",
+   "quantity": 2,
+   "seed": 169075,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_censer.png",
+   "strength": 0.68,
+   "prompt": "(no humans:1.3), (ancient chinese bronze boshan incense burner shaped like a mountain peak, thin curling smoke:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-jian",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 169085,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_jian.png",
+   "strength": 0.5,
+   "prompt": "(no humans:1.3), (straight double edged chinese jian sword pointing up, bronze cloud guard, dark wooden grip, red tassel:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  },
+  {
+   "id": "CK-mask",
+   "size": "portrait",
+   "quantity": 2,
+   "seed": 169095,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/cn_mask.png",
+   "strength": 0.68,
+   "prompt": "(no humans:1.3), (carved wooden chinese nuo opera mask, red face, golden brow, fierce guardian, cloud patterns:1.35), single object, simple dusk gradient background, highly detailed, intricate carvings, anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, weathered textures, rich colours, ancient china, xianxia",
+   "mature": false,
+   "neg_extra": ", people, person, hand, torii, japanese, oni, horns, european, norse, modern, watermark, signature, frame, border, flat colors, vector, mountains, landscape, text, letters, characters, writing, simple shapes"
+  }
+ ]
+}

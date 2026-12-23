@@ -1,0 +1,30 @@
+{
+ "batch": "batch16l_ships",
+ "buzz_cap": 40,
+ "jobs": [
+  {
+   "id": "OT-junk_cream",
+   "size": "square",
+   "quantity": 2,
+   "seed": 170000,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/ot_junk_cream.png",
+   "strength": 0.56,
+   "prompt": "(no humans:1.3), (ancient chinese junk ship with cream coloured battened fan shaped sails, carved wooden hull, side view:1.35), single object, simple dusk gradient background, detailed anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, rich colours, ancient china",
+   "mature": false,
+   "neg_extra": ", people, european ship, pirate ship, cannon, modern, text, watermark, frame, border, flat colors, vector, water, sea"
+  },
+  {
+   "id": "OT-junk_red",
+   "size": "square",
+   "quantity": 2,
+   "seed": 170001,
+   "recipe": "manhua",
+   "init_image": "art/raw/guides/ot_junk_red.png",
+   "strength": 0.56,
+   "prompt": "(no humans:1.3), (ancient chinese junk ship with dark red battened fan shaped sails, carved wooden hull, side view:1.35), single object, simple dusk gradient background, detailed anime film background, donghua, painterly, warm sunlight from the upper left, deep cool shadows, rich colours, ancient china",
+   "mature": false,
+   "neg_extra": ", people, european ship, pirate ship, cannon, modern, text, watermark, frame, border, flat colors, vector, water, sea"
+  }
+ ]
+}
