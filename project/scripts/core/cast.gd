@@ -27,7 +27,7 @@ static func place(l: Life, event: String, cg: String) -> Dictionary:
 static func people(l: Life, event: String, cg: String) -> Array:
 	if event.begins_with("soul_"):   # DESIGN/36: the living people of this event
 		var out := []
-		for id in ["id", "other"] if event == "soul_quarrel" else ["id"]:
+		for id in ["id", "other"] if event in ["soul_quarrel", "soul_factions"] else ["id"]:
 			var p := Souls.get_soul(l, String((l.world.get("soul_ev", {}) as Dictionary).get(id, "")))
 			if not p.is_empty() and event != "soul_funeral":
 				out.append(Souls.layers(l, p))

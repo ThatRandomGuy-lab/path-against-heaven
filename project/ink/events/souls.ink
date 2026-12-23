@@ -1252,3 +1252,94 @@ Then {soul("name")} sees you. {soul("He")} lifts one hand, and the music stops. 
     ~ rumour("{name} has insulted {soul("name")} at the feast for the new realm, before three hundred guests.")
     ~ log("Insulted {soul("name")} at the feast for the new realm.")
 - -> END
+
+// ================================================================ The two ways of a sect (DESIGN/37 §2)
+=== soul_factions ===
+# id: soul_factions
+# title: Two Cups of Tea
+# trigger: soul
+# cg: great_hall
+# kind: people
+Two servants are standing before your door, and neither of them wants to speak first. "{soul("name")} asks you to tea," says one at last. "{soul("other")} asks you to tea," says the other. "At the same hour," they both add, and look at the floor. # mood: 0=calm, 1=calm, you=surprise
+Everybody on the mountain knows what this means. For months the elders of the {soul("sect")} have only spoken to each other through their disciples. {soul("name")} wants to keep the sect as the founders left it: old rules, clean hands, slow steps. {soul("other")} says that slow steps lead into the grave, and that the other sects are already laughing. Soon there will be a vote, and today they are counting heads. Yours, too. # mood: 0=proud, 1=smile, you=think
+So you walk into the great hall at the hour of the tea, and there they both sit, twenty paces apart, each with a steaming cup and an empty seat beside it. The hall is full of people who pretend to be busy. # mood: 0=calm, 1=cold, you=resolve
+{
+- soul_is("calm"):
+    "Sit down where you like," says {soul("name")}. "A seat is only a seat." But {soul("his")} hand is lying beside the cup, and it does not move at all. # mood: 0=calm, 1=sneer
+- soul_is("loyal"):
+    "I taught half of the people in this hall to hold a sword," says {soul("name")}, not very loudly. "I have never asked any of them for anything. Today I am asking." # mood: 0=moved, 1=doubt
+- else:
+    "Well?" says {soul("name")}. "The tea is getting cold, and I am too old to pretend that this is about tea." # mood: 0=smile, 1=cold
+}
++ [Sit down beside {soul("name")}: the old way]
+    The bench creaks, and in the silence it sounds like a falling tree. {soul("name")} pours you a cup with {soul("his")} own hands, and an elder does not do that for everybody. "I will not forget who sat here," {soul("he")} says quietly. # mood: 0=moved, 1=cold, you=resolve
+    At the other end of the hall {soul("other")} pours the second cup slowly out onto the floor. Nobody there is angry. That is almost worse. By evening three people who used to greet you are looking past you. # mood: 0=calm, 1=threat, you=think
+    ~ soul_do("voice_old")
+    ~ soul_do("favour")
+    ~ soul_do("other_insult")
+    ~ trait("loyal", 4)
+    ~ log("Took your seat beside {soul("name")}, for the old way of the {soul("sect")}.")
++ [Sit down beside {soul("other")}: the new way]
+    You walk past the first cup, and somewhere a brush falls to the ground. {soul("other")} does not look surprised, but pushes the seat towards you with one foot. "Good," you hear. "Somebody here still wants to live to see the next hundred years." # mood: 0=shock, 1=smile, you=resolve
+    {soul("name")} looks at the empty seat for a long time. Then {soul("he")} drinks {soul("his")} tea to the last drop, puts down the cup without a sound and goes. {soul("His")} back is very straight. You had not thought that it would hurt you to see it. # mood: 0=bitter, 1=proud, you=doubt
+    ~ soul_do("voice_new")
+    ~ soul_do("insult")
+    ~ soul_do("other_favour")
+    ~ trait("free", 4)
+    ~ log("Took your seat beside {soul("other")}, for a new way of the {soul("sect")}.")
++ [Stay standing in the middle, and drink from neither cup]
+    "I have learned from both of you," you say. "Whoever leads the sect tomorrow will need the other one the day after. I will not sit down." A murmur goes through the hall. One of the older disciples nods, and then quickly looks at a scroll. # mood: 0=surprise, 1=surprise, you=resolve
+    "How convenient," says {soul("other")}. "How rare," says {soul("name")}. They have said it at the same time, and for one breath they look at each other, and it is as if they were about to laugh. Then the moment is over. # mood: 0=think, 1=think, you=calm
+    ~ soul_do("respect")
+    ~ trait("calm", 5)
+    ~ dao(0.02)
+    ~ log("Refused both cups in the quarrel of the elders of the {soul("sect")}.")
++ {attr("charm") >= 26} [Take both cups, and set them on one table (Charm 26)]
+    You take the first cup, and you take the second. Nobody breathes. You carry them to the middle of the hall, set them on one small table, bring a third for yourself and sit down on the bare floor. "My legs are tired," you say, "and I only have one mouth. Would the two of you please come here?" # mood: 0=shock, 1=shock, you=smile
+    It takes a very long time. Then {soul("name")} gets up, and then, with a sigh, {soul("other")} does. They do not agree about anything that day. But they shout at each other over one table, and not through forty disciples, and in the evening the cook swears that he has heard them laughing. # mood: 0=smile, 1=smile, you=relief
+    ~ soul_do("favour")
+    ~ soul_do("other_favour")
+    ~ soul_do("calm_sect")
+    ~ trait("humble", 3)
+    ~ dao(0.03)
+    ~ log("Brought the two quarrelling elders of the {soul("sect")} to one table.")
++ {attr("charm") < 26} [§lock:Charm 26§Take both cups, and set them on one table]
+- -> END
+
+=== soul_seat ===
+# id: soul_seat
+# title: The New Master of the Hall
+# trigger: soul
+# cg: great_hall
+# kind: people
+The bell of the {soul("sect")} has been ringing since dawn, and now it falls silent. Hundreds are kneeling in the court. At the top of the stairs stands {soul("name")}, in a robe that is still stiff from the chest, and looks down on all the bent backs. {soul("He")} is {soul("age")} years old, at {soul("realm")}, and since this morning the word of this one person is law on the mountain. # mood: 0=resolve, you=think
+One after the other the names are called, and one after the other people climb the stairs, bow and receive a sentence. For some it is a gift. For some it is not. "{name}!" You get up. The stairs seem longer than usual. # mood: 0=cold, you=resolve
+{
+- soul_is("mine"):
+    {soul("name")} waits until you stand before {soul("him")}. "When it was still dangerous, you sat down beside me," {soul("he")} says, so loudly that the last row hears it. "Others came later. Many others. I have counted them, too." A few people in the court suddenly find the ground very interesting. # mood: 0=smile, you=moved
+    ~ soul_do("seat_gift")
+- soul_is("against"):
+    {soul("name")} lets you stand there. Ten breaths. Twenty. "You sat at the other table," {soul("he")} says at last. "I could make you sweep the stairs for the next ten years." Not a sound from the court. "But then I would only have a sweeper, and no longer somebody who dares to sit at the other table." # mood: 0=threat, you=fear
+    ~ soul_do("respect")
+- else:
+    "You are one of those whom I do not know well enough," says {soul("name")}. {soul("His")} eyes are tired, but they are awake. "I am told that you were seen at no table at all. That can be wisdom, or it can be cowardice. I will find out which of them it is." # mood: 0=think, you=calm
+}
++ ["I serve the sect, whoever leads it."]
+    {soul("name")} nods slowly. "That is an answer that one can hear in two ways," {soul("he")} says. "I will hear it in the better one." You bow, and go down the stairs, and only at the bottom do you notice that your back is wet. # mood: 0=smile, you=relief
+    ~ soul_do("respect")
+    ~ trait("loyal", 4)
+    ~ log("Swore loyalty to {soul("name")}, the new head of the {soul("sect")}.")
++ ["Then lead us well. We will be watching, too."]
+    Somebody behind you draws in a sharp breath. {soul("name")} raises an eyebrow. {soul_is("proud"): "You are bold," {soul("he")} says coldly. "Take care that you are also useful."|And then, for the first time on this long morning, {soul("he")} laughs. "Do that," {soul("he")} says. "I will need people who watch. Those who only bow, I already have."} # mood: 0=surprise, you=proud
+    {soul_is("proud"):
+        ~ soul_do("insult")
+    - else:
+        ~ soul_do("favour")
+    }
+    ~ trait("honest", 5)
+    ~ log("Told {soul("name")}, the new head of the {soul("sect")}, that you would be watching.")
++ [Bow, and say nothing]
+    You bow, neither deeper nor less deep than the rule demands. {soul("name")} looks at the top of your head for a moment. "Careful," {soul("he")} murmurs, and it is not clear whether this is praise or a warning. Then the next name is called. # mood: 0=doubt, you=cold
+    ~ trait("calm", 3)
+    ~ log("Bowed to {soul("name")}, the new head of the {soul("sect")}, and said nothing.")
+- -> END

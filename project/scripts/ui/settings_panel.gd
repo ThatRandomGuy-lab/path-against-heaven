@@ -23,6 +23,8 @@ var _dark_b: Button
 var _density_b: Button
 var _shake_b: Button
 var _size_b: Button
+var _move_b: Button
+var _text_b: Button
 var _disp: OptionButton
 
 func _ready() -> void:
@@ -66,6 +68,18 @@ func _ready() -> void:
 	box.add_child(_note("Calm ×0.6 · Normal ×1 · Eventful ×1.5 events."))
 	_shake_b = _btn(box, "", func():
 		GameSettings.screen_shake = not GameSettings.screen_shake
+		GameSettings.save()
+		_sync())
+	var pair := HBoxContainer.new()   # DESIGN/33
+	pair.add_theme_constant_override("separation", 12)
+	box.add_child(pair)
+	_move_b = _btn(pair, "", func():
+		GameSettings.moving = not GameSettings.moving
+		GameSettings.apply(get_tree())
+		GameSettings.save()
+		_sync())
+	_text_b = _btn(pair, "", func():
+		GameSettings.whole_text = not GameSettings.whole_text
 		GameSettings.save()
 		_sync())
 	# M1b.2c: pick the nearest step by tolerance; find(snappedf(1.2, 0.1)) misses on float rounding and skipped 140%
@@ -112,6 +126,8 @@ func _sync() -> void:
 	_dark_b.text = "Dark path: %s" % ("On" if GameSettings.dark else "Off")
 	_density_b.text = "Event density: %s" % GameSettings.event_density.capitalize()
 	_shake_b.text = "Screen shake: %s" % ("On" if GameSettings.screen_shake else "Off")
+	_move_b.text = "Moving pictures: %s" % ("On" if GameSettings.moving else "Off")
+	_text_b.text = "Event text: %s" % ("All at once" if GameSettings.whole_text else "Step by step")
 	if _size_b != null:
 		_size_b.text = "Text size: %s" % GameSettings.text_size_name().capitalize()
 	_disp.selected = Ui.current_display_mode()

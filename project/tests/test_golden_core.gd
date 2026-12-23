@@ -84,7 +84,7 @@ func _numbers() -> void:
 	check(by[0] == by[5] and is_equal_approx(by[1][0], by[5][0] * 1.25) and is_equal_approx(by[1][1], by[5][1] * 1.25) and is_equal_approx(by[1][2], by[5][2] * 1.3), "a Heavenly Core: power and Vitality ×1.25, cultivation ×1.3")
 	check(is_equal_approx(by[9][0], by[5][0] * 0.9) and is_equal_approx(by[9][2], by[5][2] * 0.9), "a Dull Core: ×0.9")
 	l.c.core = 3
-	check(GoldenCore.badge(l.c) == "Golden Core, 3rd Grade" and GoldenCore.badge(l.c, true) == "Golden Core, 3rd Grade", "the badge shows the core from Core Formation on")
+	check(GoldenCore.badge(l.c) == "3rd-Grade Core" and GoldenCore.badge(l.c, true) == "Golden Core, 3rd Grade", "the badge shows the core from Core Formation on")
 	l.c.realm = 2
 	check(GoldenCore.badge(l.c) == "Standard" and GoldenCore.badge(l.c, true) == "Standard Foundation", "and the foundation before it")
 	var same := true
@@ -218,7 +218,7 @@ func _saves() -> void:
 	l.c.core = 2
 	l.autosave()
 	var back := Life.load_life("test_golden")
-	check(back != null and back.c.core == 2 and back.c.realm == 3 and typeof(back.c.core) == TYPE_INT and GoldenCore.badge(back.c) == "Golden Core, 2nd Grade", "the core is saved and loaded")
+	check(back != null and back.c.core == 2 and back.c.realm == 3 and typeof(back.c.core) == TYPE_INT and GoldenCore.badge(back.c, true) == "Golden Core, 2nd Grade", "the core is saved and loaded")
 	var d: Dictionary = l.c.to_dict()
 	d.erase("core")
 	d["realm"] = 2

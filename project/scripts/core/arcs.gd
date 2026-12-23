@@ -7,7 +7,7 @@ extends RefCounted
 const EVERY := 40.0
 ## id: [urgency, days until it may come again at all, days until it may come again with the same person]
 const EVENTS := {
-	"soul_mercy": [100, 0, 0], "soul_ambush": [90, 120, 300], "soul_avenger": [88, 120, 600], "soul_rival_day": [85, 0, 0], "soul_farewell": [80, 30, 100000],
+	"soul_mercy": [100, 0, 0], "soul_ambush": [90, 120, 300], "soul_avenger": [88, 120, 600], "soul_rival_day": [85, 0, 0], "soul_seat": [84, 0, 0], "soul_farewell": [80, 30, 100000], "soul_factions": [64, 2400, 100000],
 	"soul_guard": [72, 500, 1500], "soul_funeral": [70, 30, 100000], "soul_debt": [68, 30, 100000], "soul_warning": [66, 240, 1500], "soul_traitor": [60, 900, 100000],
 	"soul_blamed": [58, 900, 100000], "soul_wounded": [55, 600, 100000], "soul_quarrel": [50, 900, 3600], "soul_loan": [48, 700, 3600], "soul_rival_wall": [46, 500, 100000],
 	"soul_sworn": [45, 500, 100000], "soul_rival_bet": [40, 1100, 3600], "soul_feast": [38, 700, 3600], "soul_pupil": [30, 1400, 100000], "soul_senior": [30, 1100, 100000],
@@ -53,6 +53,8 @@ static func take(l: Life) -> String:
 	l.world["soul_ev"] = d
 	l.world["soul_foe"] = d.id
 	l.world.erase("mercy")
+	if d.ev == "soul_seat":
+		l.world.new_seat["done"] = true
 	return d.ev
 
 static func candidates(l: Life, ev: String) -> Array:
@@ -64,6 +66,14 @@ static func candidates(l: Life, ev: String) -> Array:
 	match ev:
 		"soul_mercy":
 			return live.filter(func(p): return p.id == String(l.world.get("mercy", "")))
+		"soul_factions":   # DESIGN/37 §2: the leader of the old way asks you; the other one is of the new way
+			if not Sects.BASE.has(c.sect) or c.rank == "servant" or c.location != Souls.SECTS[c.sect] or float(Sects.state(l)[c.sect].quarrel) < day:
+				return []
+			var fa := Sects.factions(l, c.sect)
+			return [] if (fa.old.lead as Dictionary).is_empty() or (fa["new"].lead as Dictionary).is_empty() else [fa.old.lead]
+		"soul_seat":
+			var ns: Dictionary = l.world.get("new_seat", {})
+			return live.filter(func(p): return p.id == ns.get("id", "") and not ns.get("done", false) and p.sect == c.sect and c.location == Souls.SECTS.get(c.sect, "?"))
 		"soul_warning":
 			return live.filter(func(p): return Bonds.grudge(p, "me", day) >= 2)
 		"soul_ambush":
@@ -128,6 +138,8 @@ static func _other(l: Life, ev: String, p: Dictionary, r: RandomNumberGenerator)
 			for q in Souls.where(l, l.c.location):
 				if q.id != p.id and Bonds.grudge(p, q.id, l.c.day) >= 1:
 					return q.id
+		"soul_factions":
+			return Sects.factions(l, l.c.sect)["new"].lead.id
 		"soul_avenger":
 			for m in p.mem:
 				if m[1] == "murder" and m[2] == "me":
@@ -212,6 +224,9 @@ static func is_so(l: Life, what: String) -> bool:
 		"feud": return Bonds.grudge(p, "me", l.c.day) == 3
 		"old": return Souls.age(p, l.c.day) > Souls.lifespan(p) * 0.75
 		"first": return float(p.met) < 0.0
+		"mine", "against":   # the new head and the side you once took
+			var ns: Dictionary = l.world.get("new_seat", {})
+			return String(ns.get("voice", "")) != "" and (ns.voice == ns.way) == (what == "mine")
 	return false
 
 static func can(l: Life, what: String) -> bool:
@@ -265,6 +280,18 @@ static func act(l: Life, what: String) -> void:
 			Souls._note(p, l.c.day, {"sworn": "swore siblinghood with %s", "disciple": "became a disciple of %s", "rival": "became a rival of %s"}[what] % l.c.name)
 			if what == "rival":
 				p["bet"] = l.c.day + 90.0
+		"voice_old", "voice_new":
+			if not l.world.has("voice"):
+				l.world["voice"] = {}
+			l.world.voice[l.c.sect] = what.trim_prefix("voice_")
+		"calm_sect":
+			Sects.state(l)[l.c.sect].quarrel = -1.0
+			Sects.praise(l, l.c.sect, 5.0)
+		"seat_gift":
+			l.c.contribution += 200
+			l.c.spirit_stones += 120
+			l.news.append("The new head of the sect does not forget: 200 contribution and 120 spirit stones.")
+			Bonds.remember(l, p, "favour", "me", "You sat beside me when it was still dangerous.")
 		"insight": p.prog = minf(1.0, float(p.prog) + 0.4)
 		"luck": p["luck"] = 0.25
 		"die": Souls._die(l, p, l.c.day, "old age")

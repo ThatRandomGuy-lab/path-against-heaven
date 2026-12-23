@@ -534,6 +534,8 @@ static func _tell(l: Life, p: Dictionary, day: float, weight: float, text: Strin
 
 static func _push(l: Life, day: float, w: float, text: String, id: String) -> void:
 	l.world.souls.news.append([snappedf(day, 0.1), snappedf(w, 0.1), text, id])
+	if w >= Annals.LEAST:
+		Annals.write(l, day, w, text)
 
 ## What has happened since a day: the weightiest first. Small things about strangers are left out.
 static func recap(l: Life, since: float, least := 9.0) -> Array:

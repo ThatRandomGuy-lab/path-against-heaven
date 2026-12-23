@@ -124,7 +124,7 @@ func _show(t: String) -> void:
 	tab = t
 	for b in tab_row.get_children():
 		(b as Button).set_pressed_no_signal(b.text == t)
-	title_l.text = "%s\n%s%s" % [c.name, c.label().replace(", ", ",\n"), "\n" + GoldenCore.badge(c, true) if GoldenCore.badge(c) != "" else ""]
+	title_l.text = "%s\n%s%s" % [c.name, c.label().replace(", ", ",\n"), "\n" + GoldenCore.badge(c, true).replace(", ", ",\n") if GoldenCore.badge(c) != "" else ""]
 	_clear()
 	match t:
 		"Overview": _overview()
@@ -187,7 +187,7 @@ func _overview() -> void:
 	bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
 	bar.show_percentage = false
 	box.add_child(bar)
-	_t("%s · cultivation base %d / %d%s" % [c.label(), roundi(c.base), roundi(c.needed()), "  · READY to break through" if c.bar_full() else ""])
+	_t("%s · cultivation base %d / %d%s" % [c.label(), roundi(c.base), roundi(c.needed()), "  · READY to break through" if c.bar_full() and not GoldenCore.at_end(c) else ""])
 	if c.realm >= 3 and c.core > 0:   # DESIGN/39 G
 		_t("%s: %s" % [GoldenCore.title(c.core), GoldenCore.effect(c.core)], 21, Color(0.24, 0.13, 0.38))
 	if c.foundation >= 0:

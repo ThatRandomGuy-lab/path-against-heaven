@@ -168,7 +168,7 @@ func _show_step(s: Dictionary) -> void:
 		return
 	var from := prose.get_total_character_count()
 	prose.append_text(_emph(s.text) + "\n\n")
-	if paged and not auto:
+	if _steps():
 		var n := prose.get_total_character_count()
 		prose.visible_characters = from
 		_typing = create_tween()
@@ -322,7 +322,7 @@ func _continue() -> void:
 		_queue.append(s)
 		if s.has("fight"):
 			break
-	if paged and not auto:
+	if _steps():
 		if _queue.is_empty():
 			_show_choices()
 		else:
@@ -391,8 +391,12 @@ func _choose(idx: int, t: String) -> void:
 		ch.queue_free()
 	story.choose_choice_index(idx)
 	_continue()
-	if not paged or auto:
+	if not _steps():
 		prose.scroll_to_paragraph.call_deferred(at)
+
+## Paragraph by paragraph? The setting "Event text" can switch it off.
+func _steps() -> bool:
+	return paged and not auto and not GameSettings.whole_text
 
 func _end_button() -> void:
 	for ch in choices_box.get_children():

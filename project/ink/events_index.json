@@ -2022,6 +2022,34 @@
    "dark": false,
    "kind": "people"
   },
+  "soul_factions": {
+   "title": "Two Cups of Tea",
+   "trigger": "soul",
+   "region": "",
+   "location": "",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "great_hall",
+   "adult": false,
+   "dark": false,
+   "kind": "people"
+  },
+  "soul_seat": {
+   "title": "The New Master of the Hall",
+   "trigger": "soul",
+   "region": "",
+   "location": "",
+   "weight": 10,
+   "cond": "",
+   "once": false,
+   "cooldown": 0,
+   "cg": "great_hall",
+   "adult": false,
+   "dark": false,
+   "kind": "people"
+  },
   "gem_awakening": {
    "title": "A Star in the Grass",
    "trigger": "story",

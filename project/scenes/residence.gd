@@ -332,7 +332,7 @@ func _build_actions() -> void:
 	var sec := "Seclude in the open (Qi %.1f, risky)" % life.density
 	if not cave.is_empty():
 		sec = ("Seclude in your %s (Qi %.1f)" % [life.dwelling(c.location), life.density]) if String(cave.kind) == "own" else "Seclude in your Quiet Room (Qi %.1f)" % life.density
-	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() else "Breakthrough", _open_breakthrough]]
+	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() and not GoldenCore.at_end(c) else "Breakthrough", _open_breakthrough]]
 	cult.append(["练", "Train (body, sense, Dao, Qi)", _open_training])
 	cult.append(["锻", "Forge body (stage %d / 9)" % Forging.stage(c), _open_forging])
 	var burned := World.burned(life, c.location)
@@ -481,14 +481,14 @@ func _refresh() -> void:
 	what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	what.custom_minimum_size = Vector2(250, 0)
 	name_box.add_child(what)
-	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % GoldenCore.badge(c) if GoldenCore.badge(c) != "" else ""), Vector2(420, 48), 20))
+	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % GoldenCore.badge(c) if GoldenCore.badge(c) != "" else ""), Vector2(370 if c.realm >= 3 else 420, 48), 20))
 	bar = ProgressBar.new()
 	bar.custom_minimum_size = Vector2(420, 22)
 	bar.max_value = 1.0
 	bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
 	bar.show_percentage = false
 	stat_box.add_child(bar)
-	var ready := c.bar_full()
+	var ready := c.bar_full() and not GoldenCore.at_end(c)
 	var peak := Cultivation.is_peak(c.realm, c.layer)
 	stat_box.add_child(Ui.label("Base %d / %d%s" % [roundi(c.base), roundi(c.needed()), ("  · READY" if ready else ""), ], 17))
 	stat_box.add_child(Ui.label("Age %.1f · %d years left%s" % [c.age_years(), floori(c.years_left()), "  · DECLINING" if c.declining() else ""], 17,
@@ -906,7 +906,7 @@ func _open_breakthrough() -> void:
 			_text("You have no Foundation Pill. %s" % ("Your Treasure Pavilion sells it for %d spirit stones." % life.price("foundation_pill", "sect") if life.has_sect_store() else "Town markets sell it (Qinghe City %d, Wanbao Grand Market %d spirit stones)." % [life.price("foundation_pill", "qinghe"), life.price("foundation_pill", "wanbao")]), 22, Color(0.5, 0.1, 0.05))
 	if not life.can_minor() and not life.can_major() and GoldenCore.page(life).is_empty():
 		_text("Your cultivation bar is not full yet (%d / %d). Seclude, fight or take pills." % [roundi(c.base), roundi(c.needed())])
-	if c.realm >= 3 and c.core > 0:
+	if c.realm >= 3 and c.core > 0 and GoldenCore.step(c).is_empty():
 		_text("Your core: %s (%s)." % [GoldenCore.title(c.core), GoldenCore.effect(c.core)], 21, Color(0.24, 0.13, 0.38))
 	if c.realm == 2 and c.foundation >= 0:
 		_text("Your foundation: %s." % Cultivation.FOUNDATION[c.foundation], 21, Color(0.24, 0.13, 0.38))
@@ -918,16 +918,17 @@ func _open_breakthrough() -> void:
 
 ## DESIGN/39 G: at the Peak of Foundation or Core: what the Golden Core or the Nascent Soul needs, and what you would get.
 func _great_step() -> void:
-	for row in GoldenCore.page(life):
-		_text(row[0], {"note": 21, "small": 19, "good": 21, "bad": 21}.get(row[1], 22),
-			{"note": Color(0.24, 0.13, 0.38), "small": Color(0.24, 0.18, 0.13), "good": Color(0.2, 0.35, 0.2), "bad": Color(0.45, 0.1, 0.1)}.get(row[1], Color(0.15, 0.1, 0.08)))
-	var s := GoldenCore.step(c)
-	if s.is_empty():
-		return
 	var missing := GoldenCore.missing(c)
-	for m in missing:
-		_text(m, 21, Color(0.5, 0.1, 0.05))
-	if missing.is_empty():
+	var rows := GoldenCore.page(life)
+	for i in rows.size():
+		var row: Array = rows[i]
+		_text(row[0], {"plain": 20, "note": 21, "small": 19, "good": 21, "bad": 21}.get(row[1], 22),
+			{"note": Color(0.24, 0.13, 0.38), "small": Color(0.24, 0.18, 0.13), "good": Color(0.2, 0.35, 0.2), "bad": Color(0.45, 0.1, 0.1)}.get(row[1], Color(0.15, 0.1, 0.08)))
+		if i == 0:   # what you still lack stands at the top
+			for m in missing:
+				_text(m, 21, Color(0.5, 0.1, 0.05))
+	var s := GoldenCore.step(c)
+	if not s.is_empty() and missing.is_empty():
 		_btn("Swallow the %s and face the tribulation" % Cultivation.HUB_ITEMS[s.pill].name, func():
 			get_tree().root.set_meta("combat_opts", life.tribulation_opts())
 			life.autosave("tribulation")
@@ -959,7 +960,7 @@ func _doom_text() -> String:
 func _open_altar() -> void:
 	_open_dialog("The blood altar")
 	_art("ev_sacrifice")
-	_text("The altar is of black stone, and red runes glow on it. Its candles never go out. Here the Blood Devouring Sutra turns an offering into cultivation: a mortal is a small burst (30% of a layer), a cultivator about a whole layer. Each offering costs karma (−15 for a mortal, −10 for a cultivator), impurity +12, Heaven's attention and infamy.", 20)
+	_text("The altar is of black stone, and red runes glow on it. Its candles never go out. Here the Blood Devouring Sutra turns an offering into cultivation: a mortal gives +%d cultivation base, a cultivator +%d. Each offering costs karma (−15 for a mortal, −10 for a cultivator), impurity +12, Heaven's attention and infamy." % [roundi(Demonic.offer_gain(c, true)), roundi(Demonic.offer_gain(c, false))], 20)
 	var cap := Demonic.captives(c)
 	if cap.is_empty():
 		_text("You hold no captives. Capture defeated cultivators with a Binding Talisman, or buy a mortal at the Puppet Village Black Market.", 20, Color(0.45, 0.12, 0.08))
@@ -2049,6 +2050,35 @@ func _open_journal() -> void:
 	for ln in BountyHall.journal(life):
 		_text("· " + String(ln), 20, Color(0.45, 0.12, 0.06))
 	_text("Your Chronicle is in the character screen (C).", 19, Color(0.24, 0.18, 0.13))
+	_btn("The annals of the world", _open_annals)
+	_btn("Close", _close_dialog)
+
+## DESIGN/36 (c.7): the world year by year, with a name for each year and a search.
+func _open_annals(word := "") -> void:
+	at_place = ""
+	_open_dialog("The Annals of the World")
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	dialog_box.add_child(row)
+	var ed := LineEdit.new()
+	ed.text = word
+	ed.placeholder_text = "A name, a sect, a place"
+	ed.custom_minimum_size = Vector2(520, 54)
+	ed.add_theme_font_size_override("font_size", Ui.fs(20))
+	ed.name = "search"
+	ed.text_submitted.connect(func(t): _open_annals(t))
+	row.add_child(ed)
+	_btn("Search", func(): _open_annals(ed.text), row)
+	if word != "":
+		_btn("All", func(): _open_annals(), row)
+	var years := Annals.years(life, word)
+	if years.is_empty():
+		_text("Nothing is written about that." if word != "" else "The pages are still empty. Great things take their time.", 22, Color(0.24, 0.18, 0.13))
+	for y in years.slice(0, 40):
+		_text("Liufang Year %d: %s" % [int(y.year), y.name], 25, Color(0.4, 0.12, 0.07))
+		for t in y.lines:
+			_text(String(t), 20)
+	_btn("Back", _open_journal)
 	_btn("Close", _close_dialog)
 
 ## Your life as a short chronicle: the log's milestones, grouped by year of age.

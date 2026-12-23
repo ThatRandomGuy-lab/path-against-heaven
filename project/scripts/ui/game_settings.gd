@@ -10,6 +10,8 @@ static var event_density := "normal" # calm ×0.6 · normal ×1 · eventful ×1.
 ## M1b.3 (playtest): text is Small / Normal / Large. Normal is 40% bigger than the old default.
 const TEXT_SIZES := {"small": 1.4, "normal": 1.68, "large": 1.9}
 static var text_scale := 1.68
+static var moving := true            # DESIGN/33: clouds drift, flames flicker, people blink and glance
+static var whole_text := false       # an event shows its whole text at once, not paragraph by paragraph
 static var _loaded := false
 
 static func load_once() -> void:
@@ -23,8 +25,11 @@ static func load_once() -> void:
 		adult_asked = bool(cf.get_value("content", "adult_asked", false))
 		dark = bool(cf.get_value("content", "dark", false))
 		event_density = String(cf.get_value("events", "density", "normal"))
+		moving = bool(cf.get_value("feel", "moving", true))
+		whole_text = bool(cf.get_value("feel", "whole_text", false))
 		# a new key: the old "text_scale" value (100 / 120 / 140%) is dropped, everybody starts at Normal
 		text_scale = float(TEXT_SIZES.get(String(cf.get_value("display", "text_size", "normal")), TEXT_SIZES.normal))
+	apply()
 
 ## The name of the step nearest to the current scale ("small" / "normal" / "large").
 static func text_size_name() -> String:
@@ -34,10 +39,17 @@ static func text_size_name() -> String:
 			best = k
 	return best
 
+## Pictures on the screen follow the setting at once.
+static func apply(tree: SceneTree = null) -> void:
+	PersonPortrait.still = not moving
+	PlaceView.set_moving(moving, tree)
+
 static func save() -> void:
 	var cf := ConfigFile.new()
 	cf.load("user://settings.cfg")
 	cf.set_value("feel", "screen_shake", screen_shake)
+	cf.set_value("feel", "moving", moving)
+	cf.set_value("feel", "whole_text", whole_text)
 	cf.set_value("content", "adult", adult)
 	cf.set_value("content", "adult_asked", adult_asked)
 	cf.set_value("content", "dark", dark)

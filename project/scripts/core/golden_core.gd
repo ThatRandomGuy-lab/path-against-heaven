@@ -73,7 +73,7 @@ static func effect(grade: int) -> String:
 ## What stands beside your realm: the grade of your Foundation, from Core Formation on that of your core ("" before both).
 static func badge(c: Cultivator, long := false) -> String:
 	if c.realm >= 3 and c.core > 0:
-		return title(c.core)
+		return title(c.core) if long else "%s-Grade Core" % Cultivation.ordinal(c.core)
 	if c.foundation < 0:
 		return ""
 	return Cultivation.FOUNDATION[c.foundation] + (" Foundation" if long else "")
@@ -130,36 +130,36 @@ static func peak_text(c: Cultivator) -> String:
 		4: return "Peak of the Nascent Soul: above you is only the sky that Heaven has closed."
 	return "Peak of Qi Condensation: Foundation Establishment needs a Foundation Pill and the Heavenly Tribulation."
 
-## The lifespan you would have after the step you stand before.
+## The lifespan you would have after the step you stand before, to the nearest ten years.
 static func next_lifespan(c: Cultivator) -> int:
-	return roundi(c.lifespan() * Cultivation.lifespan(c.realm + 1) / Cultivation.lifespan(c.realm))
+	return roundi(c.lifespan() * Cultivation.lifespan(c.realm + 1) / Cultivation.lifespan(c.realm) / 10.0) * 10
 
-## The Breakthrough page of a great step: [[text, "" | "note" | "good" | "bad"], ...], from top to bottom.
+## The Breakthrough page of a great step: [[text, "" | "plain" | "note" | "small" | "good" | "bad"], ...], from top to bottom.
 static func page(l: Life) -> Array:
 	var c := l.c
 	var s := step(c)
 	var out := []
 	if at_end(c):
 		out.append(["You stand at the Peak of the Nascent Soul, and there is no teacher left who could show you the next step. Above you is only the sky that Heaven has closed.", ""])
-		out.append(["Here the road of cultivation ends for now. Your life does not: you still have %d years, and the world has not forgotten your name." % maxi(0, floori(c.years_left())), "note"])
+		out.append(["Here the road of cultivation ends for now, but your life goes on. You still have %d years, and the world has not forgotten your name." % maxi(0, floori(c.years_left())), "note"])
 		return out
 	if s.is_empty():
 		return out
 	var waves: String = COUNT[int(storm(c).waves)]
 	if int(s.to) == 3:
-		out.append(["You stand at the Peak of Foundation Establishment. To form your Golden Core 金丹 you must swallow a Core-Condensing Pill and face the Heavenly Tribulation: %s waves of lightning, then your own heart demon. Whoever succeeds can live for about %d years." % [waves, next_lifespan(c)], ""])
+		out.append(["You stand at the Peak of Foundation Establishment. To form your Golden Core you must swallow a Core-Condensing Pill and face the Heavenly Tribulation: %s waves of lightning, then your own heart demon. After that you can live for about %d years." % [waves, next_lifespan(c)], ""])
 	else:
-		out.append(["You stand at the Peak of Core Formation. To give birth to your Nascent Soul 元婴 you must swallow a Soul-Birth Pill and face the Heavenly Tribulation: %s waves of lightning. After them comes your heart demon, and this time it is you, at the age of your first step. Whoever succeeds can live for about %d years." % [waves, next_lifespan(c)], ""])
-	out.append(["On %s difficulty a failure %s. The pill is used up in any case." % [{"mortal": "Mortal", "cultivator": "Cultivator", "heaven": "Heaven-Defier"}.get(c.difficulty, c.difficulty.capitalize()), risk(c)], ""])
+		out.append(["You stand at the Peak of Core Formation. To give birth to your Nascent Soul you must swallow a Soul-Birth Pill and face the Heavenly Tribulation: %s waves of lightning. Then comes your heart demon, and this time it is you, at the age of your first step. After that you can live for about %d years." % [waves, next_lifespan(c)], ""])
+	out.append(["On %s difficulty a failure %s. The pill is used up in any case." % [{"mortal": "Mortal", "cultivator": "Cultivator", "heaven": "Heaven-Defier"}.get(c.difficulty, c.difficulty.capitalize()), risk(c)], "plain"])
 	if int(s.to) == 3:
 		var fc := forecast(l)
 		var g := int(fc.grade)
-		out.append(["Your core, if formed now: %s (quality %s before luck ±%d; the 9th Grade is the lowest, the 1st the highest). It gives %s. What counts: %s.%s" % [title(g), Cultivation.num(roundi(float(fc.score))), roundi(LUCK), effect(g), fc.text,
-			"" if g == 1 else " The %s Grade begins at quality %s." % [Cultivation.ordinal(g - 1), Cultivation.num(int(QUALITY[g - 2]))]], "note"])
-		out.append(["Better: wait until your bar overfills (up to 150%), steady your Dao Heart, swallow a pill with a pill halo, form your core where the Qi is dense, and never while you are injured. A Foundation-Mending Pill helps too, for a strong foundation carries a strong core.", "small"])
+		out.append(["Your core, if formed now: %s (%s). Its quality is %s before luck ±%d: %s.%s" % [title(g), effect(g), Cultivation.num(roundi(float(fc.score))), roundi(LUCK), fc.text,
+			" There is no higher grade." if g == 1 else " The %s Grade begins at %s." % [Cultivation.ordinal(g - 1), Cultivation.num(int(QUALITY[g - 2]))]], "note"])
+		out.append(["Better: let your bar overfill (up to 150%), steady your Dao Heart, use a pill with a pill halo, go where the Qi is dense, and never begin while you are injured. A better foundation carries a better core (Foundation-Mending Pill).", "small"])
 	else:
-		out.append(["Your %s stays as it is, and the Nascent Soul adds its own strength: Body +6, Soul +6, Divine Sense +10, every other attribute +3." % title(c.core) if c.core > 0 else "The Nascent Soul gives Body +6, Soul +6, Divine Sense +10, every other attribute +3.", "note"])
-		out.append(["Better: light Heart-Calming Incense, for it weakens your heart demon, and so does a strong Dao Heart. The higher your Soul, the deeper you cut it. A pill with a pill halo calms the demon too. Never begin while you are injured.", "small"])
+		out.append([("Your core stays what it is: %s. The Nascent Soul adds" % title(c.core) if c.core > 0 else "The Nascent Soul adds") + " Body +6, Soul +6, Divine Sense +10 and +3 to every other attribute.", "note"])
+		out.append(["Better: light Heart-Calming Incense and steady your Dao Heart, for both weaken your heart demon. The higher your Soul, the deeper you cut it. A pill with a pill halo calms it too. Never begin while you are injured.", "small"])
 	var hd := l.heart_demon_mult()
 	out.append(["Your heart demon will be ×%.2f as strong (Dao Heart %d%s)." % [hd, roundi(c.attr("dao_heart")), ", incense lit" if c.flags.get("incense", false) else ""], "bad" if hd > 1.0 else "good"])
 	return out

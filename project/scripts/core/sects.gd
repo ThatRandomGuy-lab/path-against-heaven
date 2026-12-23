@@ -136,6 +136,10 @@ static func _head(l: Life, sect: String, s: Dictionary, day: float, r: RandomNum
 	Souls._note(p, day, "became Sect Master of the %s" % sect)
 	if first:
 		return
+	if sect == l.c.sect:   # you will be called to the new head (soul_seat), who knows on which side you were
+		l.world["new_seat"] = {"id": p.id, "way": win, "voice": String((l.world.get("voice", {}) as Dictionary).get(sect, ""))}
+	if l.world.has("voice"):
+		l.world.voice.erase(sect)
 	Souls._push(l, day, 95.0 * (1.5 if sect == l.c.sect else 1.0), "The %s has a new head: %s, %s. With this, %s has won." % [sect, p.name, Cultivation.realm_label(int(p.realm), int(p.layer)), WAY[win]], p.id)
 	var q: Dictionary = f["old" if win == "new" else "new"].lead
 	if not q.is_empty() and q.id != p.id:

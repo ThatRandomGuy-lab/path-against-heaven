@@ -69,6 +69,10 @@ static func capture(l: Life, d: Dictionary) -> String:
 	l.c.add_log("Took %s captive with a Binding Talisman." % d.name)
 	return "A Binding Talisman closes around the meridians of %s. You have a captive." % d.name
 
+## What an offering on the blood altar gives: 30% of a bar for a mortal, a whole one for a cultivator.
+static func offer_gain(c: Cultivator, mortal: bool) -> float:
+	return GoldenCore.lesson_bar(c) * (0.3 if mortal else 1.0) * (1.0 + c.tmod("demonic"))
+
 static func devour_gain(c: Cultivator, d: Dictionary) -> float:
 	return 0.35 * GoldenCore.victim_bar(c, int(d.get("realm", 1)), int(d.get("layer", 1))) * (1.0 + c.tmod("demonic"))
 
@@ -155,7 +159,7 @@ static func sacrifice(l: Life, idx: int) -> String:
 	cap.remove_at(idx)
 	c.flags["captives"] = cap
 	var mortal := String(v.kind) == "mortal"
-	var gain := GoldenCore.lesson_bar(c) * (0.3 if mortal else 1.0) * (1.0 + c.tmod("demonic"))
+	var gain := offer_gain(c, mortal)
 	c.base = minf(c.base + gain, c.needed() * 1.5)
 	add_impurity(l, 12.0)
 	karma(l, -15.0 if mortal else -10.0)
