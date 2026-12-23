@@ -11,8 +11,8 @@
 | 5 | The 300 people | lists of strangers; you want 300+ and a game that keeps growing | ✅ agreed, `DESIGN/49` |
 | 6 | Main story | long waits between chapters | ✅ agreed, `DESIGN/50` |
 | 7 | Sect life | tasks are lines of text | ✅ agreed, `DESIGN/51` |
-| 8 | Love and adult scenes | three nights only; how explicit is your decision | 💬 now |
-| 9 | Money and crafts | to be measured first | ⬜ |
+| 8 | Love and adult scenes | three nights only; how explicit is your decision | ✅ agreed, `DESIGN/52` |
+| 9 | Money and crafts | to be measured first | 💬 now |
 | 10 | Death and heirs | the end of a life is not celebrated | ⬜ |
 | 11 | Realms beyond Nascent Soul | you want them, with features of their own | ⬜ |
 | 12 | Order of all work | | ⬜ last |
