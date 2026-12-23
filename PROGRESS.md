@@ -20,6 +20,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
 ## Decisions log
+- 2026-12-23: **Topic 7, sect life, agreed** (`DESIGN/51`): you ask a master and they decide, a master can also make an offer; a different life in each sect, Qingxu first; one small duty a year that can be paid off; leaving and betraying are possible, with a price.
 - 2026-12-23: **Topic 6, main story, agreed** (`DESIGN/50`): the man in grey acts in the world and may once take the face of somebody close to you (no love scenes from then on); decisions return; waiting costs. **Second story, your idea:** the founder of Jiuchong and a lover from the upper realm cut the road to save this world; the gem is the hidden key. **Immortal Ascension is the highest realm of the lower realm;** the upper realm is a second world, the last great update.
 - 2026-12-23: **Topic 5, people, agreed** (`DESIGN/49`): deeper first, then 500 and 1,000 people, measured each time; offline game with regular updates, nothing online; close people chosen by the game and by you; great events that change the world, a sect can be destroyed for ever, rarely and with signs.
 - 2026-12-23: **Topic 4, fights and enemies, agreed** (`DESIGN/48`): 13 archetypes on top of living people; 20 beasts from Chinese myth; the Flood Dragon lives in the world and can become a true dragon; six divine beasts, one of each, killable only at the highest realms; five choices after a fight; revenge depends on nature. Taming after version 1.
