@@ -78,11 +78,37 @@ static func challenge(p: Dictionary, _l: Life) -> String:
 static func pick(list: Array, p: Dictionary, day: float) -> String:
 	return list[absi(hash("%s|%.1f" % [p.id, day])) % list.size()]
 
+## What you are to each other, as far as it changes a greeting: "love", "child", "parent", "kin", "enemy", "friend" or "".
+static func tie(l: Life, p: Dictionary) -> String:
+	if Love.bond(p) != "":
+		return "love"
+	var w := Kin.word(l, p.id, "me")
+	if w != "":
+		return "child" if w in ["son", "daughter", "stepson", "stepdaughter"] else "parent" if w in ["father", "mother", "stepfather", "stepmother"] else "kin"
+	if Bonds.grudge(p, "me", l.c.day) >= 2:
+		return "enemy"
+	return "friend" if Bonds.opinion(l, p) >= 40.0 else "known" if Bonds.opinion(l, p) >= 18.0 else ""
+
+const NEAR := {
+	"love": ["\"There you are.\" Two words, and the whole face lights up. A hand reaches out and straightens your collar, although nothing is wrong with it.", "\"I dreamed that you would come today,\" you hear. \"No, that is a lie. I dream it every night.\"", "\"You are late.\" It is meant to sound stern. It does not last as long as one breath.",
+		"\"Have you eaten?\" And before you can answer, there is a bowl in your hands."],
+	"child": ["\"You did not write that you were coming!\" Then two strong arms are around you, and for a moment nobody is a cultivator.", "\"Look what I can do now!\" Even at this age it still comes out before the greeting.", "\"You look tired. Do you sleep enough?\" You wonder when the two of you changed places."],
+	"parent": ["\"You have grown thin.\" You have not. It has been said at every meeting since you could walk.", "\"Come in, come in! Shoes off.\" The tea is already on the table, as if somebody had known.", "Two eyes look you over from head to foot, and count your fingers. \"Good,\" you hear at last. \"All of them.\""],
+	"kin": ["\"Family!\" The word is spoken with half a sigh and half a laugh.", "\"At the last New Year you still owed me a jar of wine,\" is the first thing you hear. It is a good beginning."],
+	"friend": ["\"Finally somebody with whom one can talk!\" A bench is pushed towards you with one foot.", "\"You! I was thinking of you only yesterday.\" A slap on your shoulder, hard enough to knock over an ox.", "\"Sit down. No, not there, that one wobbles. Here.\" You have known each other long enough to leave out the bows."],
+	"known": ["\"I remember you,\" you hear, and both fists are cupped. \"I have not forgotten what you did.\"", "A nod, and then a real smile. \"Fellow Daoist. It is good to see a face I know.\""],
+	"enemy": ["The talk stops when you come nearer. \"You have courage,\" somebody says coldly. \"Or no memory.\"", "Two eyes rest on you without a blink, and a hand rests on a weapon. \"Say what you want, and go.\""],
+}
+
 static func talk(l: Life, p: Dictionary, first: bool) -> Array:
 	var out := []
 	var gap := int(p.realm) - l.c.realm
 	var h := absi(hash("%s|%d" % [p.id, floori(l.c.day / 3.0)]))
-	if gap >= 1:
+	var t := tie(l, p)
+	if t != "":
+		out.append(NEAR[t][h % (NEAR[t] as Array).size()])
+		first = first and t == ""
+	elif gap >= 1:
 		out.append(HIGH[h % 2])
 	elif gap <= -1:
 		out.append(LOW[h % 2])
@@ -90,7 +116,11 @@ static func talk(l: Life, p: Dictionary, first: bool) -> Array:
 		out.append(HELLO[Souls.leaning(p)][0 if first else 1])
 	if first:
 		out.append("You learn the name: %s, %s, %s." % [p.name, Souls.title(p).to_lower() if p.sect == "" else Souls.title(p), Cultivation.realm_label(int(p.realm), int(p.layer))])
-	if int(p.fails) >= 3 and String(p.goal.id) in ["train", "travel", "befriend"]:
+	if t == "enemy":
+		return out
+	if p.goal.id == "with":
+		out.append(["\"Where are we going today?\"", "\"My feet hurt,\" you hear, \"but I would not want to be anywhere else.\"", "\"If we meet beasts, the left one is mine.\""][h % 3])
+	elif int(p.fails) >= 3 and String(p.goal.id) in ["train", "travel", "befriend"]:
 		out.append(STUCK[(h / 2) % STUCK.size()])
 	else:
 		var g: Array = GOAL[p.goal.id]
@@ -100,6 +130,11 @@ static func talk(l: Life, p: Dictionary, first: bool) -> Array:
 ## The face that goes with it.
 static func face(l: Life, p: Dictionary) -> String:
 	var gap := int(p.realm) - l.c.realm
+	match tie(l, p):
+		"love": return "hurt" if float(p.inj) > 60.0 else "love" if Love.heart(p) >= 60.0 else "warm"
+		"child", "parent": return "warm"
+		"kin", "friend", "known": return "tired" if float(p.inj) > 60.0 else "smile"
+		"enemy": return "angry" if int(p.nat[1]) < 0 else "cold"
 	if gap <= -1:
 		return "fear"
 	if float(p.inj) > 0.0:

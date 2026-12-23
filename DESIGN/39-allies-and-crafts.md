@@ -57,7 +57,7 @@ About a third of all cultivators have a craft and a grade. They make goods, sell
 **Needs:** a wounded person buys a healing pill from you; somebody before the great step buys a Foundation Pill. They pay nine tenths of the market price, and they remember it.
 
 ## G. Golden Core 金丹 and Nascent Soul 元婴
-**Core Formation:** from Foundation Peak with a full bar. It needs a **Core-Condensing Pill** (never in a shop: brewed, found, or won at the Wanbao auction).
+**Core Formation:** from Foundation Peak with a full bar. It needs a **Core-Condensing Pill** (never in a shop: brewed, found, or won at the Jade Hammer auction in Qinghe City).
 Three things decide the **grade of your core** (Ninth to First, 九品 to 一品): your foundation, your Dao heart, the pill and the Qi of the place. Then the tribulation: six waves of lightning and your heart demon.
 
 | Core | Grades | Power and Vitality | Cultivation |

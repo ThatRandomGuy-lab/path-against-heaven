@@ -135,6 +135,9 @@ func _unhandled_key_input(e: InputEvent) -> void:
 func _next() -> void:
 	var s: Dictionary = _queue.pop_front()
 	_show_step(s)
+	if String(s.get("text", "")).strip_edges() == "" and not s.has("fight") and not _queue.is_empty():   # only a place or a face: nothing to read
+		_next()
+		return
 	if s.get("fight", "") != "":
 		if _queue.is_empty() and not s.has("seen"):   # the words before a fight are read first
 			more.text = "To battle  ▶"

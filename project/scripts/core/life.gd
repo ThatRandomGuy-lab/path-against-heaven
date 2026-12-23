@@ -874,14 +874,24 @@ func use_item(id: String) -> String:
 		Craft.swallow(c, id)
 	return said
 
+const QI_PILLS := 6      # in a year these many work in full; each more a fifth less than the one before
+func _qi_pills() -> Array:
+	return (c.flags.get("qi_pills", []) as Array).filter(func(d): return c.day - float(d) < Cultivation.DAYS_PER_YEAR)
+
+## How much of a Qi Gathering Pill the body still takes, 0.1 .. 1 (DESIGN/39: nobody can eat a way to Heaven).
+func pill_dullness() -> float:
+	return maxf(0.1, pow(0.8, maxf(0.0, _qi_pills().size() + 1 - QI_PILLS)))
+
 func _use_item(id: String, halo: float) -> String:
 	match id:
 		"qi_gathering":
-			var b := GoldenCore.lesson_bar(c) * 0.12 * halo * (1.5 if String(c.physique.get("id", "")) == "medicine_king" else 1.0) * (1.0 + c.tmod("pill"))
+			var dull := pill_dullness()
+			var b := GoldenCore.lesson_bar(c) * 0.12 * halo * dull * (1.5 if String(c.physique.get("id", "")) == "medicine_king" else 1.0) * (1.0 + c.tmod("pill"))
 			c.base = minf(c.base + b, c.needed() * 1.5)
 			pass_time(1.0)
 			c.items[id] -= 1
-			return "You refine the pill: +%d cultivation base." % roundi(b)
+			c.flags["qi_pills"] = _qi_pills() + [c.day]
+			return "You refine the pill: +%d cultivation base.%s" % [roundi(b), "" if dull > 0.95 else " Your body is used to these pills, and takes only %d%% of the strength. Give it some months of rest." % roundi(dull * 100.0)]
 		"layer_pill":
 			c.flags["layer_pill"] = true
 			c.items[id] -= 1
@@ -1408,6 +1418,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 			c.base = c.needed() * 0.5
 			lines.append("Your Thunder Body drinks the tribulation's lightning: half of your next bar is already full.")
 		SectExam.on_major_breakthrough(self)   # M1b.3: a hidden root may show itself
+		Deeds.add(self, "rise", "me", "", 3.0, 30.0)["whom"] = Cultivation.REALMS[2]
 		c.add_log("Survived the Heavenly Tribulation: Foundation Establishment, a %s Foundation! Lifespan now %d." % [gname, roundi(c.lifespan())], true)
 		lines.append("You survive the Heavenly Tribulation and reach Foundation Establishment!")
 		lines.append("You have built a %s Foundation (quality %s: %s; fate %s)." % [gname, Cultivation.num(roundi(score)), fc.text, Cultivation.signed(roundi(fate))])

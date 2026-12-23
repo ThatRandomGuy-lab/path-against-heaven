@@ -244,6 +244,13 @@ static func _rise(l: Life, s: Dictionary, fc: Dictionary, lines: Array) -> void:
 		c.base = c.needed() * 0.5
 		lines.append("Your Thunder Body drinks the tribulation's lightning: half of your next bar is already full.")
 	SectExam.on_major_breakthrough(l)
+	if c.sect != "" and c.rank in ["servant", "outer", "inner"]:   # nobody lets a Golden Core sweep the stairs
+		c.rank = "core"
+		lines.append("The bells of the %s ring for you. You are a core disciple now." % c.sect)
+	if c.sect != "":
+		Sects.praise(l, c.sect, 3.0 * c.realm)
+	Deeds.add(l, "rise", "me", "", 4.0, 14.0 + 12.0 * c.realm)["whom"] = Cultivation.REALMS[c.realm]   # and the world hears of it
+	Souls._push(l, c.day, 60.0 + 20.0 * c.realm, "%s has reached %s." % [c.name, Cultivation.REALMS[c.realm]], "")
 	c.add_log("Survived the Heavenly Tribulation: %s%s! Lifespan now %d." % [Cultivation.REALMS[c.realm], ", a " + title(c.core) if c.realm == 3 else "", roundi(c.lifespan())], true)
 	lines.append("Your lifespan extends to %d years. %s" % [roundi(c.lifespan()), "Whoever stands in Foundation Establishment will bow to you and call you Senior." if c.realm == 3 else "Even the heads of the great sects will rise from their seats when you enter."])
 	l.pass_time(float(s.rest))

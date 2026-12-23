@@ -98,7 +98,7 @@ const HUB_ITEMS := {
 	"lamp_scroll": {"name": "Soul-Transfer Lamp Art", "cost": 4200, "market": 6000, "desc": "A demonic art: with a Soul Lamp and a captive, escape death into the captive's body (needs Soul 50)."},
 	"soul_lamp": {"name": "Soul Lamp", "cost": 600, "market": 800, "desc": "Prepared for the Soul-Transfer Lamp Art. Burns once."},
 	"marrow_pill": {"name": "Marrow-Setting Pill", "cost": 240, "market": 320, "desc": "Taken before a graft: +15% success."},
-	# DESIGN/39: the two great pills. No shop sells them: brewed, found, or won at the Wanbao auction
+	# DESIGN/39: the two great pills. No shop sells them: brewed, found, or won at the Jade Hammer auction
 	"core_pill": {"name": "Core-Condensing Pill", "cost": 0, "market": 0, "worth": 2600, "desc": "Needed to condense your Golden Core at the Peak of Foundation Establishment."},
 	"soul_pill": {"name": "Soul-Birth Pill", "cost": 0, "market": 0, "worth": 14000, "desc": "Needed to give birth to your Nascent Soul at the Peak of Core Formation."},
 	"escape_talisman": {"name": "Life-Saving Talisman", "cost": 0, "market": 240, "desc": "Burns by itself when you are defeated, and carries you away: no wound, and nothing is taken."},
