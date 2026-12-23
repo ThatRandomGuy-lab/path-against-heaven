@@ -1,6 +1,17 @@
 # Progress
 
-**Last updated:** 2026-12-23, evening UTC · **Audit finished, twelve topics agreed. Stage 0 of 5: playtest build 7.** Version 1 at about **50 %** (estimate; the agreed plan has grown by 89 tasks, no finished work was lost). Order: `DESIGN/56`.
+**Last updated:** 2026-12-23, evening UTC · **Stage 1 of 4 has begun, while you play build 7.** Order: `DESIGN/56`. Version 1 at about 50 % (estimate).
+
+## Stage 1 · A perfect first hour
+| Part | Status |
+|---|---|
+| X1 check of all art parts, X2 Chinese parts | ✅ 57 buildings and 31 things repainted, all scenes checked. Still to do: the two statues, the straw doll, the tent, the side streets |
+| V2 places: Willow Ferry, Qinghe City (3 districts), Qingxu Sect, Hunters' Camp | ✅ new look. ⬜ the wild places of Qinghe and Baishou |
+| V7 small faults | 🔨 title line done |
+| V1 main page · V3 arenas · N movement and clothes · T techniques · H first hour · C cultivation · E enemies · G money · X3 to X8 · sound | ⬜ |
+
+**How the new look is made:** our own flat Chinese drawing → light by rule → the painter goes over it → cut along our own outline → our real signs back (`tools/scene_kit/repaint.py`, `cut_buildings.py`, `repaint_things.py`, `draw_chinese.py`, `exchange.py`). Town grounds from parts: `tools/places/town_dusk.py`. Whole backgrounds from the painter were tried and thrown away (skyscrapers, Mount Fuji).
+**Buzz:** 1,030 in stage 1 so far, 6,212 of 20,000 in all.
 
 ## Where we stopped (2026-12-23, 08:45 UTC)
 You asked to stop all work and to upload everything. The last commit that was tested as a whole is **`d5354b1`** (52 of 54 suites green, the other two: see below). Everything after it is newer and not tested as a whole.
@@ -9,7 +20,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 |---|---|---|
 | Playtest build 7 | **exported 2026-12-23** from `d5354b1` with two tiny fixes (title line, one mood name) | your notes |
 | Clickable Hunters' Camp, Cloudmist, Puppet Village (`frontier*.gd`, `town_voices.gd`) | half finished, not reviewed | finish the places, tests, contact sheets |
-| Clickable sects and Wanbao (`town_sects.gd`, `sect_life.gd`, `sect_menus.gd`) | half finished, not reviewed; only Qingxu has a picture | Xuanji, Xuesha, Wanbao. **`test_town` fails** in two checks that still expect the old Qingxu page |
+| Clickable sects and Wanbao (`town_sects.gd`, `sect_life.gd`, `sect_menus.gd`) | half finished, not reviewed; only Qingxu has a picture | Xuanji, Xuesha, Wanbao. `test_town` is green again (2026-12-23) |
 | Companions (`ink/events/companions.ink`) | Hua Yeying's scenes 1 to 8 written, not reviewed | `hua_9`, `hua_10`, all ten of Ye Wuhen |
 | Great days (`DESIGN/drafts/days.ink`) | draft, not in the game | rest of the days, hidden places, the door of the secret realm |
 | **One look (V, `DESIGN/43`)** | planned; look chosen by you; samples of three places, the main page and one arena | everything; comes after build 7 and before L7 goes on |
@@ -17,7 +28,6 @@ You asked to stop all work and to upload everything. The last commit that was te
 | Your own sect (P1, `DESIGN/42`, `own_sect.gd`, `sect_panel.gd`) | works, 21 checks green | scenes, balance, a look at the screens |
 
 **Small open points:** `test_faces` fails for one unknown mood in `nights.ink` ("tears"); `test_crowd` was only too slow while other work was running (28 ms a month, limit 16; the limit is raised in the newer files). The job descriptions for the unfinished parts are in `DESIGN/jobs/`, so that any session can go on from there.
-**Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
 ## Decisions log
 - 2026-12-23: **Xianxia check** (`DESIGN/58`), all corrections go into stage 1: Japanese and Nordic parts in the art are replaced; clothes 短褐, 劲装, 道袍 / 襦裙, wanderer with bamboo hat; from Foundation flying sword and hand seals; face and fated encounters are new. **Common realm names (your decision):** Spirit Transformation, Void Refinement, Body Integration, Mahayana, Tribulation Transcendence, then Immortal Ascension as the threshold. Still nothing built; stage 1 waits for your word.

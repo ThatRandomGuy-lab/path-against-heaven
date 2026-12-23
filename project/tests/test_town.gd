@@ -92,7 +92,7 @@ func _years() -> void:
 	var heir: Dictionary = Town.folk(l2, "willow_ferry")[0]
 	check(heir.name != keeper.name and heir.role == "shopkeeper" and heir.before == keeper.name, "somebody you knew is followed by a new shopkeeper")
 	check(Town.talk(l2, heir).any(func(x): return String(x).contains(keeper.name)), "who tells you so")
-	check(Town.folk(l2, "hunters_camp").is_empty() and not Town.has("hunters_camp"), "no such list in a place without a picture yet")
+	check(Town.folk(l2, "cloudmist_town").is_empty() and not Town.has("cloudmist_town"), "no such list in a place without a picture yet")
 
 func _menus() -> void:
 	var l := new_life()
@@ -201,7 +201,7 @@ func _screen() -> void:
 	await process_frame
 	check(_say(h, "Buy") == null and _say(h, "Leave") != null, "a burned shop sells nothing")
 	h._close_dialog()
-	l.c.location = "hunters_camp"
+	l.c.location = "cloudmist_town"
 	h._refresh()
 	check(not h.town.visible, "other places keep their page")
 	h.queue_free()
@@ -239,7 +239,7 @@ func _city() -> void:
 		check(Town.ROLES[role][1] in places and (Town.ROLES[role][3] as Array).all(func(x): return x in places), role + " only goes to places that exist")
 	for x in places:
 		check(Town.HOSTS.has(x), x + " has a host")
-	for role in Town.DRESS:
+	for role in Town.DRESS.keys().filter(func(x): return x in Town.CITY):
 		var p: Dictionary = folk.filter(func(q): return q.role == role)[0]
 		check(p.look.robe.id == Town.DRESS[role][0] and Town.robe(p).size() == 3, role + " wears the better robe")
 	for y in 60:

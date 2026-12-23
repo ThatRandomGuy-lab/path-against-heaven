@@ -15,5 +15,4 @@ def cut(src, name, box, h, floor=1.0, grade=(1, 1, 1), sat=0):
     im = Image.fromarray(np.dstack([np.clip(c, 0, 255), al * 255]).astype(np.uint8), "RGBA"); im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()); k = h / im.height; im = im.resize((round(im.width * k), h), Image.LANCZOS); im.save(OUT + name + ".png", optimize=True); print(name, im.size)
 cut("fir_0", "obj_fir", (.15, .08, .85, .86), 820, .955)
 cut("plum_1", "obj_plum_white", (.0, .0, 1, .96), 820, .93, (1.0, 1.02, 1.02))
-cut("bamboo_0", "obj_bamboo", (.0, .0, 1, .93), 860, .94)
 cut("willow_0", "obj_willow_green", (.0, .0, 1, 1), 1100, .985, (.86, .95, .8))

@@ -30,7 +30,7 @@ def run():
     put("obj_altar", thing("altar", 1)); put("obj_censer", thing("censer", 1)); put("obj_cauldron", thing("ding", 1), (279, 260)); put("obj_door", thing("door", 0))
     put("obj_grave", thing("grave", 0, [[385, 330, "先", 92, ink], [385, 440, "人", 92, ink], [385, 550, "墓", 92, ink]]), (380, 230)); put("obj_mask", thing("mask", 0))
     put("obj_lamp_stone", thing("lamp", 1), (120, 200)); put("obj_stele", thing("stele", 1)); j = thing("jian", 0).rotate(180); put("obj_sword", j)
-    put("obj_obelisk", thing("stele", 0, [[416, 430, "归", 150, (255, 150, 60, 255)], [416, 610, "魂", 150, (255, 150, 60, 255)]], True)); put("obj_temple_small", thing("temple_small", 1), (420, 420)) if True else None
+    put("obj_obelisk", thing("stele", 0, [[416, 430, "归", 150, (255, 150, 60, 255)], [416, 610, "魂", 150, (255, 150, 60, 255)]], True))
     put("obj_hall", plan("c_lord")); put("obj_house", plan("c_house")); put("obj_hut", plan("home")); put("obj_gate", plan("c_gate")); put("obj_shrine", plan("q_herb"))
     # the palace above the clouds: our tower on the old rock
     p = old("obj_palace"); w, h = p.size; a = np.asarray(p).astype(np.float32).copy(); yy, xx = np.mgrid[0:h, 0:w]

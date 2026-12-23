@@ -131,7 +131,8 @@ func _run() -> void:
 			used[l.p][n] = true
 	check(thin.is_empty(), "%d places have at least three layers and a light %s" % [d.places.size(), thin])
 	check(bad.is_empty(), "and only parts that exist %s" % [bad])
-	bad = have.keys().filter(func(p): return not used.has(p) and p != "fx_shadow")   # the shadow is laid by PlaceView
+	var towns := FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://") + "../tools/places/town_dusk.py")   # the grounds of the towns are laid from parts too
+	bad = have.keys().filter(func(p): return not used.has(p) and p != "fx_shadow" and not towns.contains("\"%s\"" % p))   # the shadow is laid by PlaceView
 	check(bad.is_empty(), "every part is used %s" % [bad])
 	bad = have.keys().filter(func(p): return String(p).get_slice("_", 0) in SHARED and used.get(p, {}).size() < 2)
 	check(bad.is_empty(), "every sky, range, floor and wall is in two scenes or more %s" % [bad])
