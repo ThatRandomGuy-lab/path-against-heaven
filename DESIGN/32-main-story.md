@@ -1,5 +1,7 @@
 # 32 · The main story: Three Disciples 三徒
 
+**More and newer:** `DESIGN/50-main-story-2.md` (living hunt, and why the last stone was hidden).
+
 **Status:** decided 2026-12-23 under your full control for version 1. Replaces the black-seed plot (`DESIGN/05`).
 **Your choices (you):** a main story you can ignore · a completely new story around a unique gem that helps you cultivate, with more features later · the opening "the fall, then rebirth" · the idea *Three Disciples* · a silent gem · the same 12 people with new secrets · up to 6,000 Buzz. Everything else here is my decision and can be changed.
 
