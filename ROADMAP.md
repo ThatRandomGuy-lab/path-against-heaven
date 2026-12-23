@@ -7,7 +7,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 **The game in one line:** you live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.
 
 ## Where we are
-**💬 We audit the whole game topic by topic (`DESIGN/45`); the order of the milestones is decided at the end.** Agreed so far: **T, techniques** (`DESIGN/44`); **H, first hour** (`DESIGN/46`); **C, cultivation** (`DESIGN/47`).
+**💬 We audit the whole game topic by topic (`DESIGN/45`); the order of the milestones is decided at the end.** Agreed so far: **T, techniques** (`DESIGN/44`); **H, first hour** (`DESIGN/46`); **C, cultivation** (`DESIGN/47`); **E, fights and enemies** (`DESIGN/48`).
 
 **⏸ Paused by you on 2026-12-23.** L1 to L6 are built. L7 and sound are half finished, P1 (your own sect) has begun. What is missing is listed in `PROGRESS.md`, "Where we stopped". **Next when we go on:** export playtest build 7 from the tested commit, then **V, one look** (`DESIGN/43`), then finish L7.
 
@@ -40,6 +40,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | **T** | **Techniques:** aptitudes, 40 base arts, mastery, masters, theft, lost arts (`DESIGN/44`) | ⬜ agreed, place in the order still open | XL |
 | **H** | **First hour:** new order of the start, story life or free life, beginner guide, goals (`DESIGN/46`) | ⬜ agreed, place in the order still open | L |
 | **C** | **Cultivation:** methods, focus, bottlenecks from Core Formation, birth counts, dantian picture (`DESIGN/47`) | ⬜ agreed, place in the order still open | L |
+| **E** | **Fights and enemies:** opponents from living people, 13 archetypes, 20 beasts, six divine beasts, goals, choices after a fight (`DESIGN/48`) | ⬜ agreed, place in the order still open | XL |
 | **L7** | **Four more regions**, the hidden secrets, 2 companions (`DESIGN/41`) | ⏸ half finished | XL |
 | **L8** | **Finish:** sound, balance, help texts → version 1 | ⬜ | L |
 
@@ -256,6 +257,8 @@ The fixed acts, the "M1c+" and "M2" rows and the rest of art redo F2 are replace
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
 
 ## Ideas / Backlog
+
+- **After version 1 (you, 2026-12-23):** taming beasts as mounts and battle partners; creating your own arts (option C of `DESIGN/44`).
 
 Items that now have a place in versions 2 and 3 (own sect, other regions and companions, reincarnation, deep sect management) stay here for their details.
 

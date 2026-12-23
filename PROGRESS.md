@@ -20,6 +20,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
 ## Decisions log
+- 2026-12-23: **Topic 4, fights and enemies, agreed** (`DESIGN/48`): 13 archetypes on top of living people; 20 beasts from Chinese myth; the Flood Dragon lives in the world and can become a true dragon; six divine beasts, one of each, killable only at the highest realms; five choices after a fight; revenge depends on nature. Taming after version 1.
 - 2026-12-23: **Topic 3, cultivation, agreed** (`DESIGN/47`): cultivation methods with a price, demonic ones open to all; focus steady, forced or comprehend; bottlenecks hardly before Core Formation; worst root three times the years of the best at the same real time; dantian picture.
 - 2026-12-23: **Topic 2, first hour, agreed** (`DESIGN/46`): six pages before the opening; story life or free life (the story can be met later through a rumour); unlimited rerolls with a Fortune bonus for accepting your fate; the gem is an object with a page of its own; a plain beginner guide teaches. Never "swordsman": sword cultivator 剑修.
 - 2026-12-23: **Audit of the whole game, topic by topic** (`DESIGN/45`). Nothing is built until the topics are agreed. **Topic 1, techniques, is agreed** (`DESIGN/44`): weapon and element aptitudes decide the start; 40 base arts with many versions; four mastery steps; four skill slots that open slowly; arts can be stolen, die out and return. Creating your own arts comes after version 1.
