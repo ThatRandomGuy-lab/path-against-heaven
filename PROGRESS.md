@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-23, afternoon UTC · **⏸ PAUSED by you.** Version 1 at about **70 %** (was 80 %: the new milestone V was added). Finished and tested: story, living world (L4), crafts and Golden Core (L5), love, children, legacy (L6). Half finished: L7 (clickable towns and sects, companions, great days), sound. Begun: your own sect (P1, version 2). See "Where we stopped" below.
+**Last updated:** 2026-12-23, evening UTC · **Audit finished, twelve topics agreed. Stage 0 of 5: playtest build 7.** Version 1 at about **50 %** (estimate; the agreed plan has grown by 89 tasks, no finished work was lost). Order: `DESIGN/56`.
 
 ## Where we stopped (2026-12-23, 08:45 UTC)
 You asked to stop all work and to upload everything. The last commit that was tested as a whole is **`d5354b1`** (52 of 54 suites green, the other two: see below). Everything after it is newer and not tested as a whole.
@@ -20,6 +20,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
 ## Decisions log
+- 2026-12-23: **Topic 12, order of work, agreed** (`DESIGN/56`): five stages, each a slice of every topic and a build you play. Moved out of version 1: divine beasts, escape of the soul, 1,000 people, your own sect (switched off). You play the builds; for version 1 you look for others.
 - 2026-12-23: **Topic 11, high realms, agreed** (`DESIGN/55`): second body, own domain and own arts, tearing space, the threshold; one realm for each update after version 1; at most three loved ones can be lifted up; more realms above Dao Origin in the upper realm. Measured: 18 ms a month with 240 people; six Nascent Souls after 60 years (too many).
 - 2026-12-23: **Topic 10, death and heirs, agreed** (`DESIGN/54`): last year, will, last words, scroll of a life with a gallery in the main menu; the grave becomes a place and later a secret realm; from Nascent Soul the soul can flee, at most twice; reincarnation later.
 - 2026-12-23: **Topic 9, money and crafts, agreed** (`DESIGN/53`): stones can be absorbed with a monthly limit; crafts as a way of life; your own shop with a hired person; about one in five careless lives dies before Foundation, careful ones hardly ever.

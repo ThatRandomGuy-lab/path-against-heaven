@@ -1,6 +1,6 @@
 # 45 · Audit of the whole game, topic by topic
 
-**How we work (your wish, 2026-12-23):** you give an idea → I challenge it and suggest solutions → we discuss → we agree → I plan and build. Every topic is seen from gameplay, choice, story, art, world and mechanics. **Nothing is built until the topics are agreed**, unless you say so.
+**How we work (your wish, 2026-12-23):** you give an idea → I challenge it and suggest solutions → we discuss → we agree → I plan and build. Every topic is seen from gameplay, choice, story, art, world and mechanics. **All twelve topics are agreed (2026-12-23).** Building follows the stages of `DESIGN/56`.
 
 | # | Topic | What is weak today | State |
 |---|---|---|---|
@@ -15,6 +15,6 @@
 | 9 | Money and crafts | money has no use, nobody dies | ✅ agreed, `DESIGN/53` |
 | 10 | Death and heirs | the end of a life is not celebrated | ✅ agreed, `DESIGN/54` |
 | 11 | Realms beyond Nascent Soul | you want them, with features of their own | ✅ agreed, `DESIGN/55` |
-| 12 | Order of all work | | 💬 now |
+| 12 | Order of all work | | ✅ agreed, `DESIGN/56` |
 
 **Small faults found:** the Arts page says "arrive in a later block"; "and About 700 servants" has a capital letter in the middle of a sentence.

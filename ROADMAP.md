@@ -7,9 +7,18 @@ Plan-first process: every phase is a question round, then a written design doc, 
 **The game in one line:** you live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.
 
 ## Where we are
-**💬 We audit the whole game topic by topic (`DESIGN/45`); the order of the milestones is decided at the end.** Agreed so far: **T, techniques** (`DESIGN/44`); **H, first hour** (`DESIGN/46`); **C, cultivation** (`DESIGN/47`); **E, fights and enemies** (`DESIGN/48`); **W, people and updates** (`DESIGN/49`); **M, main story** (`DESIGN/50`); **S2, sect life** (`DESIGN/51`); **A18, love and adult scenes** (`DESIGN/52`); **G, money and crafts** (`DESIGN/53`); **D, death and heirs** (`DESIGN/54`); **R, high realms, after version 1** (`DESIGN/55`).
+**The audit is finished: twelve topics agreed** (`DESIGN/45`). From now on the **five stages** decide the order (`DESIGN/56`); the topics say how.
 
-**⏸ Paused by you on 2026-12-23.** L1 to L6 are built. L7 and sound are half finished, P1 (your own sect) has begun. What is missing is listed in `PROGRESS.md`, "Where we stopped". **Next when we go on:** export playtest build 7 from the tested commit, then **V, one look** (`DESIGN/43`), then finish L7.
+| Stage | Goal | Status |
+|---|---|---|
+| **0** | You play build 7 | 🔨 now |
+| **1** | A perfect first hour: Qinghe and Baishou up to Foundation | ⬜ next |
+| **2** | People you remember | ⬜ |
+| **3** | The road to Nascent Soul | ⬜ |
+| **4** | Version 1, complete and polished | ⬜ |
+| **after** | One realm for each update, Spirit Transformation first (`DESIGN/55`) | ⬜ |
+
+L1 to L6 are built. The half-finished parts of L7, sound and your own sect are listed in `PROGRESS.md`; they go into the stages above. "Agreed, place in the order still open" in the table below means: see the stages.
 
 ## The three versions
 | Version | Promise | Milestones |
