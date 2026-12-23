@@ -1,0 +1,150 @@
+diff --git a/project/scripts/combat/combat_world.gd b/project/scripts/combat/combat_world.gd
+index 8bf1a7b..7594ea1 100644
+--- a/project/scripts/combat/combat_world.gd
++++ b/project/scripts/combat/combat_world.gd
+@@ -360,10 +360,10 @@ func _build_ground(opts: Dictionary) -> void:
+ 	ground_id = String(opts.get("ground", "baishou"))
+ 	var g: Dictionary = GROUNDS[ground_id]
+ 	ground_band = g.band
+-	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
++	var look: Dictionary = (GROUND_LOOK.dh if dh else GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou))
+ 	_prop_set = look.set if FileAccess.file_exists("res://art/props/%s/props.json" % look.set) else "baishou"
+ 	title = "Hunt · %s" % g.name
+-	zoom_target = 0.72
++	zoom_target = 1.0 if dh else 0.72
+ 	# M1a.2: a smaller ground (5/7 of Baishou's old size) with 3 packs: a hunt takes about 1–2 minutes
+ 	var S := GROUND_SCALE
+ 	bounds = Rect2(0, 0, 4200 * S, 2800 * S)
+@@ -405,7 +405,7 @@ func _build_ground(opts: Dictionary) -> void:
+ 
+ ## Edge woods / rocks for a ground's prop set (fight zones stay open).
+ func _ground_props(clear_zones: Array) -> void:
+-	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
++	var look: Dictionary = (GROUND_LOOK.dh if dh else GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou))
+ 	if _prop_set != look.set:   # this ground's prop set is missing: fall back to Baishou's
+ 		look = GROUND_LOOK.baishou
+ 	var big: Array = look.edge
+@@ -519,7 +519,7 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
+ ## the Golden Core, nine for the Nascent Soul (opts.trib, from GoldenCore.STORMS).
+ func _build_tribulation(opts: Dictionary) -> void:
+ 	title = String(_storm().title)
+-	zoom_target = 0.95
++	zoom_target = 1.1 if dh else 0.95
+ 	bounds = Rect2(0, 0, 2400, 1500)
+ 	arena_center = Vector2(1200, 760)
+ 	arena_radius = 640.0
+@@ -720,7 +720,9 @@ var path_pts: Array = PATH
+ const PATH := [Vector2(300, 1550), Vector2(900, 1450), Vector2(1500, 1350), Vector2(2100, 1500), Vector2(2700, 1450), Vector2(3200, 1100), Vector2(3550, 850)]
+ 
+ ## Per-ground look: painted detail texture, wash palette and prop set (M1a.1 hunting grounds).
++static var dh := OS.get_environment("DH") != ""   # sample look
+ const GROUND_LOOK := {
++	"dh": {"tex": "dh_grass", "set": "dhforest", "edge": ["broad", "pine", "broad", "crag"], "rock": ["rocks", "herb", "reeds"]},
+ 	"baishou": {"tex": "ink_earth", "set": "baishou", "edge": ["ink_pine", "ink_broad", "ink_pine2", "ink_vine"], "rock": ["rock1", "rock2", "ink_rock"]},
+ 	"hills": {"tex": "hills_earth", "set": "hills", "paper": Color(0.87, 0.83, 0.74), "green": Color(0.8, 0.76, 0.6), "dark": Color(0.76, 0.69, 0.6), "path": Color(0.8, 0.7, 0.56),
+ 		"edge": ["hill_pine", "hill_pine", "hill_shrub", "baishou/ink_pine2"], "rock": ["spire1", "spire2", "baishou/rock1", "baishou/rock2"]},
+@@ -834,7 +836,7 @@ func _build_encounter(opts: Dictionary) -> void:
+ 	var look: Dictionary = GROUND_LOOK.get(look_id, GROUND_LOOK.baishou)
+ 	_prop_set = look.set if FileAccess.file_exists("res://art/props/%s/props.json" % look.set) else "baishou"
+ 	title = enc.name
+-	zoom_target = 0.95
++	zoom_target = 1.1 if dh else 0.95
+ 	bounds = Rect2(0, 0, 2600, 1700)
+ 	arena_center = Vector2(1300, 870)
+ 	arena_radius = 760.0
+@@ -883,8 +885,8 @@ func _make_ground() -> void:
+ 	rect.position = bounds.position
+ 	rect.z_index = -50
+ 	var mat := ShaderMaterial.new()
+-	mat.shader = load("res://shaders/ground.gdshader")
+-	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
++	mat.shader = load("res://shaders/ground_dh.gdshader" if dh else "res://shaders/ground.gdshader")
++	var look: Dictionary = (GROUND_LOOK.dh if dh else GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou))
+ 	if look_id != "":
+ 		look = GROUND_LOOK.get(look_id, GROUND_LOOK.baishou)
+ 	var tex_path := "res://art/ground/%s.jpg" % look.tex
+@@ -892,6 +894,9 @@ func _make_ground() -> void:
+ 	for k in [["paper", "paper"], ["green", "wash_green"], ["dark", "wash_dark"], ["path", "path_col"]]:
+ 		if look.has(k[0]):
+ 			mat.set_shader_parameter(k[1], look[k[0]])
++	if dh:
++		mat.set_shader_parameter("grass_tex", load("res://art/ground/dh_grass.jpg"))
++		add_child(ArenaLight.new())
+ 	mat.set_shader_parameter("map_size", bounds.size)
+ 	for k in [["noise_big", 0.004], ["noise_small", 0.03]]:
+ 		var nt := NoiseTexture2D.new()
+@@ -951,13 +956,22 @@ func add_prop(full_name: String, pos: Vector2) -> void:
+ 		return
+ 	if _ink_mat == null:
+ 		_ink_mat = ShaderMaterial.new()
+-		_ink_mat.shader = load("res://shaders/ink_prop.gdshader")
++		_ink_mat.shader = load("res://shaders/prop_dh.gdshader" if dh else "res://shaders/ink_prop.gdshader")
++	if dh and pset == "dhforest" and meta.solid:
++		var sh := Sprite2D.new()
++		sh.texture = load("res://art/scene/fx_shadow.png")
++		sh.position = pos + Vector2(18, -6)
++		sh.scale = Vector2(float(meta.size[0]) / 460.0, 0.75)
++		sh.z_index = -18
++		add_child(sh)
+ 	var s := Sprite2D.new()
+ 	s.texture = load("res://art/props/%s/%s.png" % [pset, name])
+ 	s.centered = false
+ 	s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1])
+ 	s.position = pos
+ 	s.material = _ink_mat
++	if dh and pset != "dhforest":
++		s.modulate = Color(0.62, 0.66, 0.64)
+ 	if meta.get("vary", false) or name.begins_with("tree") or name.begins_with("rock") or name == "bamboo":
+ 		s.scale = Vector2.ONE * rng.randf_range(0.85, 1.1)
+ 		s.flip_h = rng.randf() < 0.5
+@@ -1095,7 +1109,7 @@ func step(dt: float) -> void:
+ 	_step_fx(dt)
+ 	if camera:
+ 		var engaged := boss != null and boss.alive() and boss.aggro and mode == "map"
+-		var zt := 0.85 if engaged else zoom_target
++		var zt := (0.95 if dh else 0.85) if engaged else zoom_target
+ 		camera.zoom = camera.zoom.lerp(Vector2.ONE * zt, clampf(dt * 2.0, 0, 1))
+ 		var lead := (get_global_mouse_position() - player.position).limit_length(300.0) * 0.25 if not player_auto else Vector2.ZERO
+ 		var focus := player.position
+@@ -2537,6 +2551,11 @@ class FxLayer extends Node2D:
+ 				"text":
+ 					# readable on the pale ground: light paper outline, light colours pushed darker
+ 					var c: Color = e.col
++					if CombatWorld.dh:
++						c = c.lightened(0.6)
++						draw_string_outline(font, e.pos - Vector2(250, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 500, int(e.size * 1.3), 9, Color(0.05, 0.03, 0.05, 0.9 * a))
++						draw_string(font, e.pos - Vector2(250, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 500, int(e.size * 1.3), Color(c, a))
++						continue
+ 					if c.get_luminance() > 0.55:
+ 						c = c.darkened(0.55)
+ 					draw_string_outline(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, 5, Color(0.97, 0.95, 0.9, 0.9 * a))
+diff --git a/project/scripts/combat/tuft_layer.gd b/project/scripts/combat/tuft_layer.gd
+index ed6d3b5..3631b6a 100644
+--- a/project/scripts/combat/tuft_layer.gd
++++ b/project/scripts/combat/tuft_layer.gd
+@@ -18,7 +18,7 @@ func build(points: Array, rng: RandomNumberGenerator) -> void:
+ 				"bend": rng.randf_range(-0.5, 0.5), "w": rng.randf_range(2.2, 3.6) * size})
+ 		var g := rng.randf_range(0.0, 1.0)
+ 		tufts.append({"pos": p, "blades": blades,
+-			"col": Color(0.30 + 0.08 * g, 0.36 + 0.10 * g, 0.28 + 0.04 * g, rng.randf_range(0.65, 0.85))})
++			"col": Color(0.34 + 0.2 * g, 0.56 + 0.18 * g, 0.24 + 0.08 * g, 1.0) if CombatWorld.dh else Color(0.30 + 0.08 * g, 0.36 + 0.10 * g, 0.28 + 0.04 * g, rng.randf_range(0.65, 0.85))})
+ 	queue_redraw()
+ 
+ func _draw() -> void:
+diff --git a/project/scripts/combat/actor.gd b/project/scripts/combat/actor.gd
+index 5cadfed..9bd5d20 100644
+--- a/project/scripts/combat/actor.gd
++++ b/project/scripts/combat/actor.gd
+@@ -962,6 +962,12 @@ func _draw() -> void:
+ 		draw_arc(Vector2.ZERO, radius * (2.2 + 0.3 * pulse), 0, TAU, 40, Color(aura_col, 0.45), 3.0)
+ 		draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+ 	var sh := 1.4 if kind != "swarm" else 1.1
++	if CombatWorld.dh and alive():
++		var gs := Vector2(maxf(radius * 2.3, body_h * 0.5), body_h * 0.72)
++		var gc := Color(1.0, 0.96, 0.78, 0.040) if team == 0 else Color(1.0, 0.32, 0.18, 0.050)
++		draw_set_transform(Vector2(0, -body_h * 0.5 - fly_h), 0, Vector2(gs.x / 100.0, gs.y / 100.0))
++		for gi in 12:
++			draw_circle(Vector2.ZERO, 100.0 - gi * 7.5, gc)
+ 	draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.35))
+ 	draw_circle(Vector2.ZERO, radius * sh, Color(0, 0, 0, 0.3 if not ghost else 0.15))
+ 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)

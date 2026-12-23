@@ -1,0 +1,37 @@
+extends SceneTree
+# mock of the main page: full picture, slim panels, real theme and portrait from the game
+var ui: Control
+func _init(): _run.call_deferred()
+func lab(t, x, y, s, col := Color(0.97,0.94,0.86), font := false):
+	var l := Label.new(); l.text = t; l.position = Vector2(x, y); l.add_theme_font_size_override("font_size", s)
+	l.add_theme_color_override("font_color", col); l.add_theme_color_override("font_outline_color", Color(0.05,0.04,0.05,0.9)); l.add_theme_constant_override("outline_size", 8)
+	if font: l.theme_type_variation = "TitleLabel"; l.add_theme_font_override("font", load(OS.get_environment("TF")))
+	ui.add_child(l); return l
+func box(r: Rect2, bg: Color, br: Color, w := 2, rad := 10):
+	var p := Panel.new(); var b := StyleBoxFlat.new(); b.bg_color = bg; b.border_color = br; b.set_border_width_all(w); b.set_corner_radius_all(rad); b.shadow_color = Color(0,0,0,0.35); b.shadow_size = 8
+	p.add_theme_stylebox_override("panel", b); p.position = r.position; p.size = r.size; ui.add_child(p); return p
+func btn(t, r: Rect2, s, gold := false):
+	box(r, Color(0.78,0.55,0.16,0.95) if gold else Color(0.10,0.07,0.07,0.80), Color(1.0,0.88,0.55) if gold else Color(0.80,0.64,0.36,0.75), 3 if gold else 2)
+	var l = lab(t, r.position.x, r.position.y, s, Color(0.16,0.07,0.02) if gold else Color(0.96,0.92,0.82))
+	if gold: l.add_theme_constant_override("outline_size", 0)
+	l.size = r.size; l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+func _run():
+	root.size = Vector2i(1920,1080)
+	ui = Control.new(); ui.set_anchors_preset(Control.PRESET_FULL_RECT); ui.theme = UiTheme.get_theme(); root.add_child(ui)
+	var t := TextureRect.new(); t.texture = ImageTexture.create_from_image(Image.load_from_file(OS.get_environment("PIC"))); ui.add_child(t)
+	box(Rect2(24, 24, 470, 150), Color(0.09,0.07,0.07,0.78), Color(0.80,0.64,0.36,0.8))
+	var por := TextureRect.new(); por.texture = ImageTexture.create_from_image(Image.load_from_file(OS.get_environment("POR"))); por.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; por.position = Vector2(36,36); por.size = Vector2(126,126); ui.add_child(por)
+	lab("Lin Mo", 180, 32, 34, Color(1,0.93,0.75)); lab("Qi Condensation, 11th Layer", 180, 78, 22)
+	box(Rect2(180, 118, 290, 16), Color(0,0,0,0.7), Color(0.6,0.5,0.3), 1, 6); box(Rect2(182, 120, 150, 12), Color(0.35,0.75,0.95), Color(0.6,0.9,1), 0, 5)
+	lab("Age 24 of 126", 180, 138, 18, Color(0.9,0.86,0.76)); lab("1,400 spirit stones", 320, 138, 18, Color(0.98,0.85,0.5))
+	var n = lab("Baishou Forest Edge", 0, 26, 58, Color(1,0.96,0.84), true); n.size = Vector2(1920, 70); n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var m = lab("Liufang Year 1, Early Spring, day 1", 0, 104, 22); m.size = Vector2(1920, 30); m.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	btn("Hunt in the forest", Rect2(1540, 40, 350, 66), 28, true)
+	btn("Search for herbs and ore", Rect2(1540, 120, 350, 50), 22); btn("Cultivators here (3)", Rect2(1540, 180, 350, 50), 22)
+	btn("Cultivate", Rect2(24, 1006, 280, 56), 24, true)
+	var x := 324
+	for b in ["People", "Character", "Journal", "World map", "Settings", "Save & menu"]:
+		btn(b, Rect2(x, 1006, 250, 56), 22); x += 264
+	for i in 4: await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_jpg(OS.get_environment("OUT"), 0.93); quit()

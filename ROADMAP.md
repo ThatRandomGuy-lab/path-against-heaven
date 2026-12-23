@@ -7,7 +7,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 **The game in one line:** you live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.
 
 ## Where we are
-**⏸ Paused by you on 2026-12-23.** L1 to L6 are built. L7 and sound are half finished, P1 (your own sect) has begun. What is missing is listed in `PROGRESS.md`, "Where we stopped". **Next when we go on:** export playtest build 7 from the tested commit, then finish L7.
+**⏸ Paused by you on 2026-12-23.** L1 to L6 are built. L7 and sound are half finished, P1 (your own sect) has begun. What is missing is listed in `PROGRESS.md`, "Where we stopped". **Next when we go on:** export playtest build 7 from the tested commit, then **V, one look** (`DESIGN/43`), then finish L7.
 
 ## The three versions
 | Version | Promise | Milestones |
@@ -34,8 +34,9 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | **L4** | **The living world** (`DESIGN/34`–`38`) | ✅ built, to be played in build 7 | XL |
 | **L5** | **Allies, alchemy, crafting, resources, Golden Core** (`DESIGN/39`) | ✅ built | L |
 | **L6** | **Romance, children, legacy** (`DESIGN/40`) | ✅ built, to be played in build 7 | L |
+| **V** | **One look:** main page, places, fights and towns in the look of the story scenes (`DESIGN/43`) | ⬜ planned, look chosen by you | XL |
 | **L7** | **Four more regions**, the hidden secrets, 2 companions (`DESIGN/41`) | ⏸ half finished | XL |
-| **L8** | **Finish:** last old art, sound, balance, help texts → version 1 | ⬜ | L |
+| **L8** | **Finish:** sound, balance, help texts → version 1 | ⬜ | L |
 
 ### L3 · Finish Qinghe
 | Task | Priority | Needs | Size |
@@ -148,11 +149,27 @@ Decided 2026-12-23 (you): a new main story that can be ignored, the whole game r
 | Inheritance: arts, treasures, debts, enemies; people remember the dead hero | High | death | M |
 | Act from afar: letters, gifts, sponsored disciples, bounties | Medium | L4b | M |
 
+### V · One look (before L7 goes on)
+You chose the look of the story scenes and the title for the whole game (2026-12-23). Samples: `DESIGN/samples/43-one-look/`.
+
+| Task | Priority | Needs | Size |
+|---|---|---|---|
+| V1 Main page: full picture, slim panels, gold main action | High | – | M |
+| V2 Pictures for 21 places, from parts | High | V1 | L |
+| V3 All fight arenas, storm sky for the tribulation | High | – | L |
+| V4 Fight display, glowing Qi signs, companions who look different | Medium | V3 | M |
+| V5 Willow Ferry and Qinghe City: richer houses, evening, night, weather, people | Medium | V2 | L |
+| V6 Portrait backgrounds, equipment figure, item cards, buttons | Medium | V1 | M |
+| V7 Small faults (title, map button, opening text, thin fighters) | High | – | S |
+| V8 Tests, speed check, Windows build | High | all | S |
+
+**Effect on the plan:** version 1 grows by one milestone. L7 waits for V1 and V2, so that its towns are not painted twice. "Last old art" moves from L8 to here.
+
 ### L7 · Four more regions
 One playable build per region. Each gets its own places, people, dangers and one yearly event. Also: Qi density on the map, ancient sites with rival visitors, the hidden secrets, companions Hua Yeying and Ye Wuhen.
 
 ### L8 · Finish
-Last old art, music and sound, help texts, balance from life tests, choice of how often the game interrupts you, final playtest. **Version 1 is finished when the checklist in `DESIGN/21` is ticked.**
+Music and sound, help texts, balance from life tests, choice of how often the game interrupts you, final playtest. **Version 1 is finished when the checklist in `DESIGN/21` is ticked.**
 
 ## Version 2 · Powers of the world
 Planned in detail only after version 1.
@@ -183,6 +200,7 @@ Planned in detail only after version 1.
 | **L5, L6** | A little larger: resources, recipes, acting from afar |
 | **Moved out of version 1** | Sect wars, territory, diplomacy, spies, clans, weather and ecology |
 | **Saves** | L4a will probably need a new life. You will be told before it happens |
+| **Look and speed** | The new fight look is not measured on a normal graphics card yet; V8 checks it before anything is final |
 | **Art cost** | L4 needs almost no new pictures. L7 does; each batch is priced and approved first |
 
 ## Risks
