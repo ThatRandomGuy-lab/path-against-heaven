@@ -7,7 +7,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 **The game in one line:** you live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.
 
 ## Where we are
-**Now: L5, the way to the Golden Core and the Nascent Soul, then playtest build 7.** L4 (the living world) is built. Your notes on builds 3 and 6 are welcome at any time; the work does not wait for them. **After that: L6**, romance, children and legacy.
+**⏸ Paused by you on 2026-12-23.** L1 to L6 are built. L7 and sound are half finished, P1 (your own sect) has begun. What is missing is listed in `PROGRESS.md`, "Where we stopped". **Next when we go on:** export playtest build 7 from the tested commit, then finish L7.
 
 ## The three versions
 | Version | Promise | Milestones |
@@ -32,9 +32,9 @@ Plan-first process: every phase is a question round, then a written design doc, 
 | L2 | People kit, character creation, ageing, event scenes from parts (`DESIGN/22`, `25`–`27`) | 🔨 all but the first sounds is in the game | L |
 | L3 | Building kit and the whole Qinghe region (`DESIGN/28`, `29`) | 🔨 3.1 and 3.2 done; build 6 is out, waiting for your notes | L |
 | **L4** | **The living world** (`DESIGN/34`–`38`) | ✅ built, to be played in build 7 | XL |
-| **L5** | **Allies, alchemy, crafting, resources, Golden Core** (`DESIGN/39`) | 🔨 all but the Golden Core | L |
-| **L6** | **Romance, children, legacy** | ⬜ | L |
-| **L7** | **Four more regions**, the hidden secrets, 2 companions | ⬜ | XL |
+| **L5** | **Allies, alchemy, crafting, resources, Golden Core** (`DESIGN/39`) | ✅ built | L |
+| **L6** | **Romance, children, legacy** (`DESIGN/40`) | ✅ built, to be played in build 7 | L |
+| **L7** | **Four more regions**, the hidden secrets, 2 companions (`DESIGN/41`) | ⏸ half finished | XL |
 | **L8** | **Finish:** last old art, sound, balance, help texts → version 1 | ⬜ | L |
 
 ### L3 · Finish Qinghe

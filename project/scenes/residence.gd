@@ -20,6 +20,7 @@ var nav_box: VBoxContainer
 var people_panel: PeoplePanel
 var auction_panel: AuctionPanel
 var craft_panel: CraftPanel
+var sect_panel: SectPanel
 var place_title: Label
 var place_desc: Label
 var place_img: TextureRect
@@ -68,6 +69,8 @@ func _ready() -> void:
 			return
 		var lines := life.apply_fight(r)
 		_refresh()
+		if String(r.get("fight", "")) == "tribulation":
+			Sound.outcome(String(r.get("result", "")) == "victory")
 		if not c.alive:
 			_death_screen()
 		else:
@@ -275,6 +278,10 @@ func _build() -> void:
 			_death_screen()
 			return
 		_news())
+	sect_panel = SectPanel.new()   # DESIGN/42
+	add_child(sect_panel)
+	sect_panel.closed.connect(_refresh)
+	sect_panel.open_person.connect(func(p): _open_soul(p))
 	craft_panel = CraftPanel.new()   # DESIGN/39
 	add_child(craft_panel)
 	craft_panel.closed.connect(_refresh)
@@ -381,6 +388,10 @@ func _build_actions() -> void:
 		here.append(["武", "%s  (%d days)" % [Contest._cap(Contest.NAMES[ct.kind]), maxi(0, ceili(float(ct.until) - c.day))], _open_contest])
 	if c.location in Souls.SECTS.values():
 		here.append(["门", "The sect today", _open_sect])
+	if OwnSect.at_seat(life):   # DESIGN/42
+		here.append(["主", "Your seat: rule the %s" % OwnSect.lead(life), func(): sect_panel.open(life)])
+	elif c.realm >= 3 and OwnSect.SEATS.has(c.location) and OwnSect.lead(life) == "":
+		here.append(["宗", "Found a sect here", _open_found])
 	if c.location in Souls.SECTS.values() or c.location == "wanbao_city":
 		here.append(["榜", "Heavenly Rankings", _open_rankings])
 	if MissionHall.hall_here(life):   # M1b.2c 2.3: the Mission Hall 任务堂 and the Contribution Exchange
@@ -401,7 +412,7 @@ func _build_actions() -> void:
 	if S.has("realm"):   # M1b.2c 2.2: a secret realm 秘境 (sealed for a year after you clear it)
 		var rid := String(S.realm)
 		here.append(["秘", SecretRealm.button_text(life, rid), (func(): _play_event(String(SecretRealm.REALMS[rid].event))) if SecretRealm.is_open(life, rid) else Callable()])
-	var extra := (wild + here.slice(wild.size() + shown_in_town)).filter(func(e): return (e[2] as Callable).is_valid()).map(func(e): return [e[1], e[2]])
+	var extra := (wild + here.slice(wild.size() + shown_in_town)).filter(func(e): return (e[2] as Callable).is_valid() and not SectMenus.behind(life, e[0])).map(func(e): return [e[1], e[2]])
 	if S.has("tavern") and not burned:
 		here.append(["酒", "Tavern: drink and listen", _open_tavern])
 	GameSettings.load_once()
@@ -449,6 +460,7 @@ func _action_button(text: String, cb: Callable, w: float) -> Button:
 
 func _refresh() -> void:
 	var L := life.here()
+	Sound.place(life)
 	top_label.text = "%s   ·   Age %d / lifespan %d" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan())]
 	var rn := WorldMap.region_name(c.location)
 	place_title.text = String(L.get("name", "")) + ("" if rn == String(L.get("name", "")) else " · " + rn)
@@ -542,6 +554,7 @@ func _open_dialog(title: String) -> void:
 	dialog.visible = true
 	dim.visible = true
 	_show_side({} if at_place == "" else Town.host(life, at_place), true)
+	SectMenus.side(self)
 
 func _close_dialog() -> void:
 	dialog.visible = false
@@ -693,6 +706,8 @@ func _start_lapse(days: float) -> void:
 	var secs := clampf(4.0 + 3.0 * log(days / 7.0) / log(10.0), 4.0, 16.0)
 	lapse_rate = days / secs
 	lapse_on = true
+	Sound.music("seclusion")
+	Sound.ambience("wind" if life.open_air() else "")
 	c.add_log("Entered seclusion (%s planned)." % _dur_text(days))
 
 func _process(delta: float) -> void:
@@ -754,6 +769,7 @@ func _lapse_prompt_breakthrough() -> void:
 			ch.queue_free()
 	_btn("Break through now (%d%%)" % roundi(Cultivation.minor_chance(c, life.density) * 100), func():
 		var res := life.minor_breakthrough()
+		Sound.outcome(res.ok)
 		lapse_events.append_text("· %s\n" % res.text)
 		_lapse_resume_buttons(), dialog_box)
 	_btn("Keep sealing (extra cultivation base is stored, up to 150%)", func(): _lapse_resume_buttons(true))
@@ -887,6 +903,7 @@ func _open_breakthrough() -> void:
 		_text("Failure costs 10%% of the bar and injures you for 1–3 months (gains halved), but each failure adds +%d%% to the next try." % roundi(Cultivation.PITY_STEP * 100.0), 20)
 		_btn("Attempt (%d%%)" % roundi(ch * 100), func():
 			var res := life.minor_breakthrough()
+			Sound.outcome(res.ok)
 			_message("Breakthrough", [res.text]))
 	_great_step()   # DESIGN/39 G
 	if life.can_major() and c.realm == 1:
@@ -1395,6 +1412,10 @@ func _town_spot(id: String) -> void:
 		_text("Only black beams and wet ash are left. A board is nailed over the door. The people hope to open again within the year.")
 		_btn("Leave", _close_dialog)
 		return
+	if FrontierMenus.open(self, id):   # DESIGN/41: Hunters' Camp, Cloudmist Town, Puppet Village
+		return
+	if SectMenus.open(self, id):   # DESIGN/41: the three sects
+		return
 	match id:
 		"shop": _open_store(String(life.here().services.market))
 		"store": _open_store("qinghe", "goods")
@@ -1511,6 +1532,9 @@ func _folk_grid(people: Array, with_place: bool) -> void:
 		_person_row(p, g, line, marks.get(p.role, ""))
 
 func _open_folk() -> void:
+	if Town.roles(c.location).is_empty():   # a sect: the twelve and the living souls
+		SectMenus.people(self)
+		return
 	at_place = ""
 	_open_dialog("People of %s: where they are today" % life.here().get("name", ""))
 	var name_here := BondsText.known_as(life, c.location)
@@ -1685,6 +1709,18 @@ func _soul_actions(p: Dictionary) -> void:
 		_start_fight("event:soul_spar"), "you are injured" if c.injury_days > 0.0 else "wounded" if float(p.inj) > 0.0 else "in %d days" % wait if wait > 0 else "")
 	act.call("Ask for news", func(): again.call(_soul_news(p)))
 	_love_actions(p, act, again)
+	if OwnSect.at_seat(life) and p.sect == OwnSect.lead(life):   # DESIGN/42 §3: one of your own disciples
+		act.call("Teach for a month", func():
+			var said := OwnSect.teach(life, p)
+			_refresh()
+			again.call(said), OwnSect.teach_block(life, p))
+		for tk in OwnSect.TASKS:
+			act.call("Send: %s (%d months)" % [OwnSect.TASKS[tk][0].to_lower(), OwnSect.TASKS[tk][1]], func(): again.call(OwnSect.send(life, p, tk)), "wounded" if float(p.inj) > 0.0 else "")
+		act.call("Praise before everybody", func(): again.call(OwnSect.judge(life, p, true)), "" if c.day - float(p.get("judged", -1000.0)) >= 60.0 else "not so soon")
+		act.call("Punish before everybody", func(): again.call(OwnSect.judge(life, p, false)))
+		if p.rank != "elder":
+			act.call("Raise in rank", func(): again.call(OwnSect.promote(life, p)), "a Golden Core or years of service" if p.rank == "inner" and int(p.realm) < 3 and Souls.age(p, c.day) < 60.0 else "")
+		act.call("Drive out of the sect", func(): again.call(OwnSect.expel(life, p)))
 	# DESIGN/39: beside you, needs, recipes
 	if Party.has(life, p.id):
 		act.call("Send home", func():
@@ -1824,12 +1860,63 @@ func _open_sect() -> void:
 		var lead: Dictionary = f[k].lead
 		if not lead.is_empty():
 			_text("%s: led by %s, with %d elder%s and inner disciples behind %s%s." % [Contest._cap(Sects.WAY[k]), lead.name, int(f[k].n), "s" if int(f[k].n) != 1 else "", "her" if lead.g == "female" else "him", ". It rules the sect" if s.way == k else ""], 21, Color(0.24, 0.13, 0.38))
+	if sect == c.sect and OwnSect.may_run(life):   # DESIGN/42 §1
+		var on: bool = life.world.get("wants_seat", false)
+		_btn("When the seat becomes free, my name shall be on the list: %s" % ("yes" if on else "no"), func():
+			life.world["wants_seat"] = not on
+			_open_sect())
+		var no := OwnSect.challenge_block(life)
+		var cb := _btn("Challenge the head of the sect before everybody%s" % ("" if no == "" else "  (%s)" % no), func():
+			life.world["seat_fight"] = true
+			life.world["soul_foe"] = String(s.head)
+			_start_fight("event:soul_duel"))
+		cb.disabled = no != ""
 	_text("Its people", 26, Color(0.4, 0.12, 0.07))
 	var g := _grid()
 	var them := Sects.members(life, sect)
 	them.sort_custom(func(a, b): return Souls.power(a) > Souls.power(b))
 	for p in them:
 		_soul_row(p, g, "%s\n%s, %s" % [p.name, String(Cultivation.RANKS.get(p.rank, "elder")), Souls.shown(p)])
+	_btn("Close", _close_dialog)
+
+## DESIGN/42 §1: a name, a motto, and the first people who follow you.
+func _open_found() -> void:
+	at_place = ""
+	_open_dialog("Found a sect 开宗立派")
+	_text("You stand on %s. Behind you are those who would follow you, and before you there is nothing yet but wind." % OwnSect.SEATS[c.location], 24)
+	var them := OwnSect.followers(life)
+	_text("They would come: %s." % (", ".join(them.map(func(p): return p.name)) if not them.is_empty() else "nobody yet"), 21, Color(0.24, 0.13, 0.38))
+	var no := OwnSect.found_block(life)
+	if no != "":
+		_text("Not yet: %s. A founder needs a Golden Core, %d spirit stones, and at least two people who follow (disciples, sworn siblings, loves, grown children, close friends)." % [no, OwnSect.COST], 21, Color(0.5, 0.1, 0.05))
+		_btn("Close", _close_dialog)
+		return
+	var ed := LineEdit.new()
+	ed.max_length = 24
+	ed.placeholder_text = "The name, for example: Azure Cloud"
+	ed.custom_minimum_size = Vector2(DIALOG_W, 58)
+	ed.add_theme_font_size_override("font_size", Ui.fs(24))
+	ed.name = "sect_name"
+	dialog_box.add_child(ed)
+	_text("The words over the gate:", 21)
+	var pick := [0]
+	var g := _grid()
+	for i in OwnSect.MOTTOS.size():
+		var mb := _btn("\"%s\"" % OwnSect.MOTTOS[i], func():
+			pick[0] = i
+			for ch in g.get_children():
+				ch.modulate = Color(1, 1, 1) if ch.get_index() == i else Color(0.72, 0.72, 0.72), g)
+		mb.modulate = Color(1, 1, 1) if i == 0 else Color(0.72, 0.72, 0.72)
+	_btn("Speak the name aloud (%d spirit stones)" % OwnSect.COST, func():
+		var bad := OwnSect.name_block(life, ed.text)
+		if bad != "":
+			ed.text = ""
+			ed.placeholder_text = bad
+			return
+		if OwnSect.found(life, ed.text, OwnSect.MOTTOS[pick[0]]):
+			life.autosave()
+			_refresh()
+			_message("The %s" % OwnSect.lead(life), ["You speak the name against the wind, and for a moment it seems that nobody has heard it. Then somebody behind you kneels down in the snow, and then the next one. \"We greet the founder!\" It is only a handful of voices. In a hundred years people will claim that it was thousands."])).name = "found"
 	_btn("Close", _close_dialog)
 
 func _open_rankings() -> void:
@@ -1935,17 +2022,17 @@ func _wish_talk(p: Dictionary, from: String) -> void:
 func _town_tavern() -> void:
 	_open_dialog(Town.place_name(c.location, "tavern"))
 	var city := c.location == "qinghe_city"
-	_text("The largest tavern of Qinghe has two floors, and both are full. Merchants, boatmen and rogue cultivators drink here side by side. Whoever wants to hear news comes to this place first." if city else "The room is low and warm, and it smells of river fish and cheap wine. The boatmen look up when you enter. When they see that you are a cultivator, they quickly make room for you.", 21, Color(0.24, 0.18, 0.13))
+	_text(TownVoices.room(c.location, "tavern", "The largest tavern of Qinghe has two floors, and both are full. Merchants, boatmen and rogue cultivators drink here side by side. Whoever wants to hear news comes to this place first." if city else "The room is low and warm, and it smells of river fish and cheap wine. The boatmen look up when you enter. When they see that you are a cultivator, they quickly make room for you."), 21, Color(0.24, 0.18, 0.13))
 	var b := _btn("Buy a jar of wine and listen — 3 spirit stones", _open_tavern)
 	b.disabled = c.spirit_stones < 3
-	if not city:   # in the city the inn has the beds
+	if not "inn" in Town.places(c.location):   # in the city the inn has the beds
 		_btn("Take a bed and rest", _open_rest)
 	_btn("Leave", _close_dialog)
 
 # --- DESIGN/28: Qinghe City
 func _town_inn() -> void:
 	_open_dialog(Town.place_name(c.location, "inn"))
-	_text("The inn is simple and clean. There are straw mats and a warm tiled stove, and all night long one can hear the river under the window.", 21, Color(0.24, 0.18, 0.13))
+	_text(TownVoices.room(c.location, "inn", "The inn is simple and clean. There are straw mats and a warm tiled stove, and all night long one can hear the river under the window."), 21, Color(0.24, 0.18, 0.13))
 	_btn("Take a bed and rest", _open_rest)
 	_btn("Leave", _close_dialog)
 
@@ -2013,7 +2100,7 @@ func _auction_hall() -> void:
 func _town_clinic() -> void:
 	_open_dialog("%s · %d spirit stones" % [Town.place_name(c.location, "clinic"), c.spirit_stones])
 	var shelf := String(Town.data(c.location).clinic)
-	_text("The room smells of bitter herbs, and bundles of roots hang from every beam. In the corner stands a clean, hard bed for the wounded.", 21, Color(0.24, 0.18, 0.13))
+	_text(TownVoices.room(c.location, "clinic", "The room smells of bitter herbs, and bundles of roots hang from every beam. In the corner stands a clean, hard bed for the wounded."), 21, Color(0.24, 0.18, 0.13))
 	if c.injury_days > 0.0:
 		_text("You are injured: %d days left on your own." % ceili(c.injury_days), 22, Color(0.5, 0.1, 0.05))
 		var stay := ceili(minf(Town.STAY, c.injury_days))
@@ -2050,13 +2137,18 @@ func _town_home(id := "home") -> void:
 			_open_seclusion())
 		_btn("Rest in your %s" % life.dwelling(c.location), _open_rest)
 	var there := Town.at(life, id)
-	_text("At home today:" if not there.is_empty() else "Everybody is out today. A chicken watches you.", 22)
+	_text("At home today:" if not there.is_empty() else TownVoices.room(c.location, "nobody", "Everybody is out today. A chicken watches you."), 22)
 	_folk_grid(there, false)
 	_btn("Leave", _close_dialog)
 
 func _town_road(id: String) -> void:
 	_open_dialog(Town.place_name(c.location, id))
-	if c.location == "qinghe_city":
+	var seen := TownVoices.room(c.location, id)
+	if seen != "":
+		_text(seen, 21, Color(0.24, 0.18, 0.13))
+		if id == "gate" and Town.data(c.location).has("wild"):
+			_btn("Walk along %s" % String(Town.data(c.location).wild.name).to_lower(), func(): _walk(true))
+	elif c.location == "qinghe_city":
 		_text("The guards stop every cart, but they let people pass. The road goes to Willow Ferry, the Iron Tusk Hills and up to the Qingxu Sect." if id == "gate"
 			else "The harbour smells of tar and fish. Great junks for Wanbao City lie beside small fishing boats, and porters run back and forth with heavy sacks.", 21, Color(0.24, 0.18, 0.13))
 	elif id == "gate":
@@ -2069,12 +2161,13 @@ func _town_road(id: String) -> void:
 
 func _open_boars() -> void:
 	at_place = ""
-	_open_dialog("Boar tracks")
+	var hunt := Town.hunt(life)
+	_open_dialog(hunt.title)
 	if Town.boars_ready(life):
-		_text("The roots are torn open, and the bark hangs from the trees in strips. In the mud you find prints as deep as your hand. At least two iron-hide boars were here, not an hour ago.")
+		_text(hunt.fresh)
 		_btn("Follow the tracks and fight", func(): _start_fight(Town.hunt_boars(life)))
 	else:
-		_text("The prints in the mud are old and half full of rain. The boars have not come back yet.")
+		_text(hunt.old)
 	_btn("Leave them", _close_dialog)
 
 func _open_tavern(fee := 3) -> void:
@@ -2084,6 +2177,8 @@ func _open_tavern(fee := 3) -> void:
 		_btn("Leave", _close_dialog)
 		return
 	c.spirit_stones -= fee
+	Sound.music("evening")
+	Sound.ambience("crowd")
 	_text("You buy a jar of wine (%d spirit stones) and listen." % fee, 21, Color(0.24, 0.18, 0.13))
 	var heard := life.tavern_rumours(0 if fee == 3 else Town.MOON_NEWS)
 	if heard.is_empty():
@@ -2221,11 +2316,11 @@ func _open_character(start := "Overview") -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode <= KEY_9 and town.visible and not town.wild and not dialog.visible \
-			and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not craft_panel.visible and not events.visible and not settings.visible and not age_page.visible:
+			and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not craft_panel.visible and not sect_panel.visible and not events.visible and not settings.visible and not age_page.visible:
 		town.step(e.keycode - KEY_1)   # the districts of a city
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_F9 and not dialog.visible and not events.visible and not char_panel.visible:
 		_open_world_page()
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not craft_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not craft_panel.visible and not sect_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
 		_open_character()
 		get_viewport().set_input_as_handled()
 
@@ -2246,7 +2341,7 @@ func _after_event() -> void:
 ## M1b.3: the recruiting elder, or the sect asking about your root, at the first quiet moment (nothing else open).
 func _quiet_event() -> void:
 	await get_tree().process_frame   # anything the arrival or a button opens goes first
-	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or auction_panel.visible or craft_panel.visible or age_page.visible or life.world.has("spoils"):
+	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or auction_panel.visible or craft_panel.visible or sect_panel.visible or age_page.visible or life.world.has("spoils"):
 		return
 	if life.coming_of_age():
 		age_page.open(life)
@@ -2281,6 +2376,7 @@ func _combat_numbers() -> Dictionary:
 	return {"hp": float(hs.hp), "power": float(hs.power), "tier": float(hs.tier), "spec": spec}
 
 func _death_screen() -> void:
+	Sound.place(life)
 	_open_dialog("Your life has ended")
 	_text("%s died at %d of %s." % [c.name, floori(c.age_years()), c.cause_of_death], 26, Color(0.45, 0.08, 0.05))
 	_text("Reached %s · %d fights (%d won) · %.0f years in seclusion · %d breakthroughs." % [c.label(), c.stats.fights, c.stats.wins,

@@ -147,6 +147,7 @@ func _next() -> void:
 			_start_fight(s.fight)
 		return
 	more.text = "Read on  ▼"
+	Sound.play("read_on")
 	if _queue.is_empty():
 		_show_choices()
 	_follow()
@@ -184,6 +185,7 @@ func _feel(tag: String, quick := false) -> void:
 		var kv := pair.split("=")
 		if kv.size() == 2:
 			_moods[kv[0].strip_edges()] = kv[1].strip_edges()
+	Sound.feel(tag)
 	_show_moods(quick)
 
 func _show_moods(quick := false) -> void:
@@ -289,6 +291,7 @@ func _open() -> void:
 	title_l.text = String(meta.get("title", "An Encounter"))
 	_queue.clear()
 	_moods.clear()
+	Sound.event(String(meta.get("kind", "")))
 	var who := String(meta.get("cg", "")).trim_prefix("p_")
 	if People.LIST.has(who):   # the face they show you before a word is said
 		_moods["0"] = Mood.of_opinion(People.opinion(life, who))
@@ -305,7 +308,9 @@ func _show_you() -> void:
 
 func _set_cg(cg: String) -> void:
 	_cg = cg
-	place.show_place(Cast.place(life, event_id, cg))
+	var pic := Cast.place(life, event_id, cg)
+	place.show_place(pic)
+	Sound.scene(pic, cg)
 
 func _set_cast(people: Array) -> void:
 	place.show_people(people, Looks.layers(life.c.person(), life.c.age_years(), life.c.lifespan(), life.c.sect, life.c.rank))

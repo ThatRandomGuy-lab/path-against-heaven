@@ -1400,7 +1400,61 @@
   {"p": "obj_lamp_floor", "at": [70, 900], "s": 0.719},
   {"p": "fx_glow", "at": [70, 980], "s": 0.742, "a": 0.5, "add": true, "move": "flicker", "grade": {"tint": [1.0, 0.62, 0.25]}},
   {"p": "fx_room", "at": [340.0, 994], "s": [2.0, 2.0], "a": 0.55},
-  {"p": "fx_dark", "at": [340.0, 994], "s": [11.333, 0.703], "a": 0.35}]}
+  {"p": "fx_dark", "at": [340.0, 994], "s": [11.333, 0.703], "a": 0.35}]},
+ "town_hunters_camp": {"wide": true, "light": [1.0, 0.94, 0.86], "layers": [
+  {"p": "sky_dawn", "at": [960, 900], "s": 1.6, "grade": {"tint": [1.05, 0.98, 0.86]}},
+  {"p": "far_forest", "at": [960, 640], "s": [1.6, 1.12], "grade": {"sat": 0.9, "tint": [1.1, 1.0, 0.8], "light": 1.04}},
+  {"p": "fx_haze", "at": [960, 640], "s": [32.0, 1.1], "a": 0.55, "grade": {"tint": [1.0, 0.93, 0.74]}},
+  {"p": "obj_tree_broad", "at": [60, 585], "s": 0.72, "air": true, "move": "sway", "amount": 0.25, "grade": {"sat": 0.8, "tint": [0.95, 0.95, 0.8], "light": 0.8}},
+  {"p": "obj_tree_broad", "at": [1010, 560], "s": 0.66, "air": true, "flip": true, "move": "sway", "amount": 0.25, "grade": {"sat": 0.8, "tint": [0.98, 0.96, 0.8], "light": 0.86}},
+  {"p": "obj_tree_broad", "at": [1870, 580], "s": 0.74, "air": true, "flip": true, "move": "sway", "amount": 0.25, "grade": {"sat": 0.8, "tint": [0.95, 0.95, 0.8], "light": 0.8}},
+  {"p": "ground_earth", "at": [960, 1130], "s": 1.0, "grade": {"tint": [1.02, 1.0, 0.94]}},
+  {"p": "fx_haze", "at": [960, 610], "s": [32.0, 0.45], "a": 0.3, "grade": {"tint": [1.0, 0.93, 0.76]}}], "stand": [
+  {"p": "obj_log", "at": [704, 894], "s": 0.56},
+  {"p": "obj_log", "at": [900, 906], "s": 0.56, "flip": true},
+  {"p": "obj_campfire", "at": [802, 880], "s": 0.42},
+  {"p": "obj_reeds", "at": [28, 960], "s": 0.2, "move": "sway"},
+  {"p": "obj_reeds", "at": [1262, 640], "s": 0.1, "move": "sway"}], "front": [
+  {"p": "fx_glow", "at": [802, 960], "s": 1.3, "a": 0.34, "add": true, "move": "flicker", "grade": {"tint": [1.0, 0.62, 0.25]}},
+  {"p": "fx_smoke", "at": [812, 740], "s": [0.6, 0.6], "a": 0.42, "move": "rise", "grade": {"tint": [0.9, 0.86, 0.8]}},
+  {"p": "fx_rays", "at": [1000, 960], "s": [2.0, 1.15], "a": 0.3, "add": true, "grade": {"tint": [1.0, 0.9, 0.62]}},
+  {"p": "fx_embers", "at": [802, 890], "s": [0.4, 0.45], "a": 0.8, "add": true, "move": "rise"}], "when": {
+  "tide": [
+   {"p": "fx_flame", "at": [100, 440], "s": 0.24, "move": "flicker"},
+   {"p": "fx_flame", "at": [440, 436], "s": 0.24, "move": "flicker"},
+   {"p": "fx_flame", "at": [1010, 438], "s": 0.24, "move": "flicker"},
+   {"p": "fx_flame", "at": [1290, 438], "s": 0.24, "move": "flicker"},
+   {"p": "fx_flame", "at": [1600, 440], "s": 0.24, "move": "flicker"},
+   {"p": "fx_glow", "at": [100, 630], "s": 0.75, "a": 0.6, "add": true, "move": "flicker", "grade": {"tint": [1.0, 0.45, 0.16]}},
+   {"p": "fx_glow", "at": [440, 626], "s": 0.75, "a": 0.6, "add": true, "move": "flicker", "grade": {"tint": [1.0, 0.45, 0.16]}},
+   {"p": "fx_glow", "at": [1010, 628], "s": 0.75, "a": 0.6, "add": true, "move": "flicker", "grade": {"tint": [1.0, 0.45, 0.16]}},
+   {"p": "fx_glow", "at": [1290, 628], "s": 0.75, "a": 0.6, "add": true, "move": "flicker", "grade": {"tint": [1.0, 0.45, 0.16]}},
+   {"p": "fx_glow", "at": [1600, 630], "s": 0.75, "a": 0.6, "add": true, "move": "flicker", "grade": {"tint": [1.0, 0.45, 0.16]}},
+   {"p": "fx_haze", "at": [960, 560], "s": [32.0, 1.3], "a": 0.3, "grade": {"tint": [0.95, 0.42, 0.2]}}],
+  "winter": [
+   {"p": "fx_haze", "at": [960, 1080], "s": [32.0, 4.4], "a": 0.16, "grade": {"tint": [0.86, 0.92, 1.0]}},
+   {"p": "fx_snow", "at": [960, 1080], "s": [2.2, 1.12], "a": 0.9, "move": "fall"}],
+  "burned": [
+   {"p": "fx_smoke", "at": [520, 560], "s": [1.2, 0.62], "a": 0.75, "move": "rise", "grade": {"tint": [0.3, 0.28, 0.28]}},
+   {"p": "fx_smoke", "at": [400, 900], "s": [1.1, 0.6], "a": 0.7, "move": "rise", "grade": {"tint": [0.3, 0.28, 0.28]}}],
+  "day": [
+   {"p": "fx_glow", "at": [1290, 560], "s": 1.1, "a": 0.55, "add": true, "move": "pulse", "grade": {"tint": [0.8, 0.95, 1.0]}},
+   {"p": "fx_mist", "at": [960, 640], "s": 1.7, "a": 0.55, "move": "drift", "grade": {"tint": [0.95, 1.0, 1.0]}}]}},
+ "wild_game_trail": {"wide": true, "light": [0.9, 0.96, 0.9], "layers": [
+  {"p": "sky_dawn", "at": [960, 900], "s": 1.6, "grade": {"sat": 0.7}},
+  {"p": "far_forest", "at": [960, 600], "s": [1.6, 1.12], "grade": {"sat": 0.8, "tint": [0.92, 1.02, 0.94], "light": 0.95}},
+  {"p": "fx_haze", "at": [960, 640], "s": [32.0, 1.1], "a": 0.6, "grade": {"tint": [0.86, 0.96, 0.88]}},
+  {"p": "ground_earth", "at": [960, 1130], "s": 1.0, "grade": {"sat": 0.75, "tint": [0.78, 0.84, 0.7], "light": 0.92}},
+  {"p": "obj_tree_broad", "at": [250, 740], "s": 1.2, "flip": true, "move": "sway", "amount": 0.2, "grade": {"sat": 0.85, "light": 0.8}},
+  {"p": "obj_tree_broad", "at": [1660, 700], "s": 1.05, "move": "sway", "amount": 0.2, "grade": {"sat": 0.85, "light": 0.76}},
+  {"p": "obj_log", "at": [880, 650], "s": 0.9, "grade": {"sat": 0.7, "tint": [0.8, 0.86, 0.7], "light": 0.8}},
+  {"p": "obj_tracks", "at": [1060, 930], "s": 0.94, "air": true, "grade": {"light": 0.8}},
+  {"p": "obj_bones", "at": [600, 880], "s": 0.12, "grade": {"light": 0.9}},
+  {"p": "obj_reeds", "at": [470, 900], "s": 0.24, "move": "sway", "grade": {"sat": 0.8, "light": 0.85}},
+  {"p": "obj_reeds", "at": [1790, 960], "s": 0.34, "flip": true, "move": "sway", "grade": {"sat": 0.8, "light": 0.8}},
+  {"p": "fx_rays", "at": [820, 980], "s": [2.0, 1.15], "a": 0.35, "add": true, "grade": {"tint": [0.9, 1.0, 0.75]}},
+  {"p": "fx_mist", "at": [960, 760], "s": 1.8, "a": 0.45, "move": "drift", "grade": {"tint": [0.9, 1.0, 0.94]}},
+  {"p": "fx_leaves", "at": [960, 1080], "s": [2.4, 1.3], "a": 0.5, "move": "fall", "grade": {"tint": [0.8, 0.9, 0.5]}}]}
 },
 "scenes": {
  "task_herbs": "forest_herbs",

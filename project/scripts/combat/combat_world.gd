@@ -752,6 +752,7 @@ const ENCOUNTERS := {
 	"city_smuggler": {"name": "The city wall · a smuggler", "enemies": [["rogue", 1]], "names": {"rogue": "Smuggler"}},
 	"thief": {"name": "A thief in the night", "enemies": [["rogue", 1]]},
 	"village_boars": {"name": "Willow Ferry · boars in the fields", "ground": "hills", "enemies": [["boar", 2]]},
+	"camp_wolves": {"name": "Hunters' Camp · wolves on the game trail", "ground": "baishou", "enemies": [["wolf", 3]]},
 	"herb_guardian": {"name": "Baishou · the herb's guardian", "ground": "baishou", "enemies": [["wolf_alpha", 1], ["wolf", 2]]},
 	"tide": {"name": "Beast Tide · the defence of Willow Ferry", "ground": "baishou", "enemies": [["wolf", 4], ["boar", 2], ["hawk", 1], ["wolf_alpha", 1]]},
 	"curious_beast": {"name": "A beast at your seclusion", "enemies": "home"},
@@ -1027,6 +1028,7 @@ func _physics_process(delta: float) -> void:
 func hit_feedback(victim, src, dealt: float) -> void:
 	if headless or dealt <= 0.0:
 		return
+	Sound.hit(victim, src, dealt)
 	var src_actor: Actor = src if src is Actor else null
 	var heavy := dealt >= 35.0 or (src_actor != null and src_actor.kind == "boss" and dealt >= 20.0)
 	var involves: bool = victim == player or src_actor == player
@@ -1148,6 +1150,8 @@ func _finish(r: String) -> void:
 			collect_all_loot()
 		running = false
 		result = r
+		if not headless:
+			Sound.fight_over(r)
 		finished.emit(r)
 
 # ------------------------------------------------------------------ input (manual control)
@@ -1537,6 +1541,8 @@ func _buff(a: Actor) -> float:
 	return (1.3 if a.buff_t > 0.0 else 1.0) * (1.2 if a.domain_buff else 1.0)
 
 func fire_basic(a: Actor, aim: Vector2) -> void:
+	if not headless:
+		Sound.swing(a)
 	var s: Dictionary = a.basic_spec
 	var origin := a.hit_center()
 	var dir := (aim - origin).normalized()
@@ -1611,6 +1617,8 @@ func _tr(e: String) -> Dictionary:
 	return {"trail": e}
 
 func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
+	if not headless:
+		Sound.cast(a)
 	if id.begins_with("tk_"):
 		_talent_skill(a, id, aim)
 		return
@@ -2339,6 +2347,7 @@ func _pick(l: Dictionary) -> void:
 func add_text(pos: Vector2, text: String, col: Color, size := 22) -> void:
 	if headless:
 		return
+	Sound.word(text)
 	fx.append({"type": "text", "pos": pos, "text": text, "col": col, "t": 0.0, "life": 0.9, "size": size})
 
 func add_glyph(pos: Vector2, ch: String, col: Color) -> void:
@@ -2349,6 +2358,7 @@ func add_glyph(pos: Vector2, ch: String, col: Color) -> void:
 func add_death_puff(a: Actor) -> void:
 	if headless:
 		return
+	Sound.play("death", -6.0)
 	fx.append({"type": "puff", "pos": a.position + Vector2(0, -a.body_h * 0.3), "t": 0.0, "life": 0.6, "r": a.radius * 1.6})
 
 func add_afterimage(a: Actor) -> void:

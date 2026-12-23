@@ -12,6 +12,9 @@ const TEXT_SIZES := {"small": 1.4, "normal": 1.68, "large": 1.9}
 static var text_scale := 1.68
 static var moving := true            # DESIGN/33: clouds drift, flames flicker, people blink and glance
 static var whole_text := false       # an event shows its whole text at once, not paragraph by paragraph
+const VOLUMES := {"music": 0.7, "ambience": 0.7, "effects": 0.8}   # L8: how loud, 0..1
+static var volume := VOLUMES.duplicate()
+static var muted := false
 static var _loaded := false
 
 static func load_once() -> void:
@@ -27,6 +30,9 @@ static func load_once() -> void:
 		event_density = String(cf.get_value("events", "density", "normal"))
 		moving = bool(cf.get_value("feel", "moving", true))
 		whole_text = bool(cf.get_value("feel", "whole_text", false))
+		for k in VOLUMES:
+			volume[k] = clampf(float(cf.get_value("sound", k, VOLUMES[k])), 0.0, 1.0)
+		muted = bool(cf.get_value("sound", "muted", false))
 		# a new key: the old "text_scale" value (100 / 120 / 140%) is dropped, everybody starts at Normal
 		text_scale = float(TEXT_SIZES.get(String(cf.get_value("display", "text_size", "normal")), TEXT_SIZES.normal))
 	apply()
@@ -50,6 +56,9 @@ static func save() -> void:
 	cf.set_value("feel", "screen_shake", screen_shake)
 	cf.set_value("feel", "moving", moving)
 	cf.set_value("feel", "whole_text", whole_text)
+	for k in volume:
+		cf.set_value("sound", k, volume[k])
+	cf.set_value("sound", "muted", muted)
 	cf.set_value("content", "adult", adult)
 	cf.set_value("content", "adult_asked", adult_asked)
 	cf.set_value("content", "dark", dark)

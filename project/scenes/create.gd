@@ -84,6 +84,8 @@ func _ready() -> void:
 	rng.randomize()
 	look_rng.randomize()
 	Controls.ensure()
+	Sound.music("title")
+	Sound.ambience("")
 	var bg: ColorRect = Ui.fill(ColorRect.new())
 	bg.color = Color(0.1, 0.1, 0.12)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)

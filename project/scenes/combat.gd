@@ -15,6 +15,7 @@ func _ready() -> void:
 	world = CombatWorld.new()
 	add_child(world)
 	world.setup(opts.mode, opts)
+	Sound.fight(opts)
 	world.finished.connect(func(_r): result_box.visible = true)
 	var ui := CanvasLayer.new()
 	add_child(ui)
@@ -56,6 +57,7 @@ func _ready() -> void:
 	sync.wait_time = 0.15
 	sync.autostart = true
 	sync.timeout.connect(func():
+		Sound.danger(world.player, world.running)
 		auto_btn.set_pressed_no_signal(world.player_auto)
 		auto_btn.text = "Auto-battle: %s  (T)" % ("On" if world.player_auto else "Off"))
 	add_child(sync)

@@ -150,6 +150,8 @@ func step(dt: float) -> void:
 				var b: Dictionary = meta[i].burst
 				world.pattern_ring(pos[i], b.n, b.speed, team[i], b.col, b.dmg, b.get("radius", 14.0), meta[i].get("owner"), b.get("offset", 0.0))
 				_remove(i)
+			elif delay[i] <= 0.0 and not world.headless and meta[i].get("telegraph", false):   # a blow from above lands
+				Sound.play("lightning" if meta[i].get("bolt", false) else "explosion", -3.0)
 			i -= 1
 			continue
 		if meta[i] == null:

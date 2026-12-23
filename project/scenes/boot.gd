@@ -14,6 +14,8 @@ const MODES := [["map", "Hunt: Baishou Forest (Silvermane Wolf King)"], ["duel_r
 
 func _ready() -> void:
 	Controls.ensure()
+	Sound.music("title")
+	Sound.ambience("")
 	var bg: ColorRect = Ui.fill(ColorRect.new())
 	bg.color = Color(0.1, 0.1, 0.12)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -138,6 +140,14 @@ func _ready() -> void:
 	quit_b.focus_mode = Control.FOCUS_NONE
 	quit_b.pressed.connect(func(): get_tree().quit())
 	sys_row.add_child(quit_b)
+	if Sound.credits() != "":   # L8: who made the music
+		var thanks := Button.new()
+		thanks.text = "Credits"
+		thanks.custom_minimum_size = Vector2(160, 54)
+		thanks.add_theme_font_size_override("font_size", Ui.fs(22))
+		thanks.focus_mode = Control.FOCUS_NONE
+		thanks.pressed.connect(_credits)
+		sys_row.add_child(thanks)
 	out = Label.new()
 	out.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	out.add_theme_font_size_override("font_size", Ui.fs(24))
@@ -163,6 +173,30 @@ func _ready() -> void:
 
 func _open_settings() -> void:
 	settings.open()
+
+func _credits() -> void:
+	var dim: ColorRect = Ui.fill(ColorRect.new())
+	dim.color = Color(0, 0, 0, 0.75)
+	add_child(dim)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Ui.parchment())
+	p.position = Vector2(260, 90)
+	p.custom_minimum_size = Vector2(1400, 900)
+	add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 16)
+	p.add_child(v)
+	v.add_child(Ui.label("Music and sound", 38))
+	var t := RichTextLabel.new()   # scrolls by itself
+	t.text = Sound.credits()
+	t.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	t.add_theme_font_size_override("normal_font_size", Ui.fs(20))
+	v.add_child(t)
+	var b := Ui.button("Close", func():
+		dim.queue_free()
+		p.queue_free())
+	b.toggle_mode = false
+	v.add_child(b)
 
 ## M1b: asked once on first launch (Phase 7 §8). Adult content stays off unless the player opts in.
 func _adult_prompt() -> void:

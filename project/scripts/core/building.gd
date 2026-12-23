@@ -56,6 +56,24 @@ const PLANS := {
 	"w_bounty": {"name": "Bounty hall", "walls": "hall", "roof": "tile", "bays": ["window", "door", "window2", "window"], "floors": 2, "tiles": Color(0.75, 0.7, 0.78), "signs": [["plaque", 1.5, 250, 0.95, "悬赏堂"], ["banner", 4.17, 236, 0.8, "赏"]], "extras": [["lantern", 0.98, 232, 0.6], ["lantern", 2.02, 232, 0.6]]},
 	"w_inn": {"name": "Wanbao inn", "walls": "tile", "roof": "tile", "bays": ["window", "window2", "door", "window", "window2"], "floors": 2, "tiles": Color(0.8, 1.1, 0.9), "signs": [["plaque", 2.5, 250, 0.95, "客栈"], ["banner", 5.17, 236, 0.8, "酒"]], "extras": [["lantern", 0.05, 232, 0.6], ["lantern", 2.0, 232, 0.6], ["lantern", 3.0, 232, 0.6], ["lantern", 4.95, 232, 0.6]]},
 	"h_lodge": {"name": "Hunters' lodge", "walls": "thatch", "roof": "thatch", "bays": ["window", "door", "window2", "plain2"], "signs": [["plaque", 1.5, 250, 0.95, "猎人"]], "extras": [["barrel", 0.35, 0, 0.8], ["city/rack", 3.5, -10, 0.85]]},
+	# DESIGN/41 §1: the clickable sects. xu = mended green roofs, ji = white stone and blue glaze, sha = black stone (tools/building_parts/sects7.py)
+	"xu_hall": {"name": "Qingxu Hall", "walls": "xu", "roof": "xu", "bays": ["window2", "window", "door", "window", "window2"], "floors": 2, "base": true, "ridge": "7d9c70", "signs": [["plaque", 2.5, 250, 1.1, "清虚殿"]], "extras": [["lantern", 2.0, 232, 0.5], ["lantern", 3.0, 232, 0.5]]},
+	"xu_tasks": {"name": "Qingxu Mission Hall", "walls": "xu", "roof": "xu", "bays": ["plain2", "door", "window", "window2"], "signs": [["plaque", 1.5, 250, 0.95, "任务堂"]], "extras": [["bench", 3.0, -14, 0.65]]},
+	"xu_store": {"name": "Qingxu Treasure Pavilion", "walls": "xu", "roof": "xu", "bays": ["window", "door", "plain"], "tiles": Color(1.12, 1.02, 0.86), "signs": [["plaque", 1.5, 250, 0.95, "藏宝阁"]], "extras": [["lantern", 0.98, 232, 0.5], ["lantern", 2.02, 232, 0.5], ["crate", 2.5, 0, 0.5]]},
+	"xu_craft": {"name": "Qingxu Pill Hall and forge", "walls": "xu", "roof": "xu", "bays": ["window", "door", "plain", "plain2"], "tiles": Color(0.86, 0.98, 1.1), "signs": [["plaque", 1.5, 250, 0.95, "丹房"]], "extras": [["city/jars", 2.5, -10, 0.95], ["city/rack", 3.6, -12, 0.8]]},
+	"xu_library": {"name": "Qingxu sutra library", "single": "sect/library_xu", "signs": [["plaque", 0, 190, 0.62, "藏经阁"]]},
+	"xu_ring": {"name": "Qingxu fighting ground", "single": "sect/ring_xu"},
+	"xu_cave": {"name": "Qingxu cave abode", "single": "sect/cave_xu"},
+	"xu_bell": {"name": "Qingxu's old bell", "single": "sect/bell"},
+	"xu_gate": {"name": "Qingxu mountain gate", "single": "sect/gate_xu", "signs": [["", 0, 308, 0.9, "清虚宗"]]},
+	# DESIGN/41: Hunters' Camp. "log" walls, "bark" roofs of shingle and moss; a single piece may give half its width for its shadow
+	"h_tavern": {"name": "The lodge", "walls": "log", "roof": "bark", "bays": ["window", "window2", "door", "window", "plain2"], "signs": [["plaque", 2.5, 246, 0.95, "老熊居"]], "extras": [["camp/antlers", 2.5, 262, 0.95], ["lantern", 1.98, 232, 0.55], ["lantern", 3.02, 232, 0.55], ["camp/pelt", 4.5, 196, 0.95], ["barrel", 0.1, 0, 0.8], ["barrel", 0.55, 0, 0.8], ["bench", 3.6, -14, 0.7]]},
+	"h_furs": {"name": "Fur trader", "walls": "log", "roof": "bark", "bays": ["plain", "door", "window", "plain2"], "tiles": Color(1.16, 1.0, 0.86), "signs": [["plaque", 1.5, 250, 0.95, "皮货"]], "extras": [["camp/pelt2", 0.28, 196, 0.92], ["camp/pelt", 0.72, 196, 0.92], ["lantern", 2.02, 232, 0.55], ["camp/pelt2", 3.5, 196, 1.0], ["crate", 0.35, 0, 0.55], ["city/sacks", 3.0, -14, 0.7]]},
+	"h_hut": {"name": "Hunters' hut", "walls": "log", "roof": "thatch", "bays": ["door", "window"], "tiles": Color(0.8, 0.76, 0.66), "extras": [["camp/antlers", 0.5, 246, 0.7], ["barrel", 1.98, 0, 0.75]]},
+	"h_yurt": {"name": "Healer's tent", "single": "camp/yurt", "half": 270.0, "signs": [["plaque", 0.66, 96, 0.85, "医帐"]]},
+	"h_tower": {"name": "Watchtower", "single": "camp/tower", "half": 190.0},
+	"h_shrine": {"name": "Bone shrine", "single": "camp/shrine", "half": 200.0},
+	"h_gate": {"name": "Camp gate", "single": "camp/gate", "half": 330.0, "signs": [["", 0, 340, 1.0, "猎营"]]},
 	"c_gate": {"name": "City gate", "single": "city/gate", "scale": 1.0, "signs": [["", 0, 340, 1.05, "清河"]]},
 }
 
@@ -129,7 +147,7 @@ func _ridge(x0: float, x1: float, y: float, tiles: Color) -> void:
 	var pts := PackedVector2Array([Vector2(x0 - 6, y + 9), Vector2(x0 + 2, y - 5), Vector2(x1 - 2, y - 5), Vector2(x1 + 6, y + 9)])
 	var body := Polygon2D.new()
 	body.polygon = pts
-	body.color = Color(0.4, 0.48, 0.6) * tiles
+	body.color = Color(plan.ridge) if plan.has("ridge") else Color(0.4, 0.48, 0.6) * tiles
 	body.color.a = 1.0
 	add_child(body)
 	var edge := Line2D.new()

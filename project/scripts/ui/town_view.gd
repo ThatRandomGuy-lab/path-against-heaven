@@ -14,6 +14,8 @@ var wild := false
 var district := ""      # which picture of a city; "" in a village
 var tabs: HBoxContainer
 var pic: TextureRect
+var scene: PlaceView   # DESIGN/41: a town whose ground is put together from the scene kit (data/places.json, "scene": name)
+var front: PlaceView   # and the air in front of its houses: mist, smoke, light
 var world_box: Node2D
 var hits: Control
 var tag: PanelContainer
@@ -34,8 +36,11 @@ func _init() -> void:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(pic)
+	scene = _place()
 	world_box = Node2D.new()
 	add_child(world_box)
+	front = _place()
+	add_to_group("place_views")   # the setting "moving pictures"
 	hits = Control.new()
 	hits.size = Ui.STAGE
 	hits.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -76,6 +81,17 @@ func _init() -> void:
 	tag.add_child(tag_label)
 	tag.visible = false
 
+func _place() -> PlaceView:
+	var v := PlaceView.new()
+	v.size = Ui.STAGE
+	add_child(v)
+	return v
+
+func _move_again() -> void:
+	for n in world_box.get_children():
+		if n.has_meta("part"):
+			PlaceView.move_all(n)
+
 func _panel(at: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
@@ -108,10 +124,11 @@ func update(life: Life, extra: Array) -> void:
 	if not district in ds:
 		district = "" if ds.is_empty() else ds[0]
 	var burned := World.burned(life, loc)
-	var key := "%s|%s|%s|%s" % [loc, district, wild, burned]
+	var cause := TownVoices.cause(life)
+	var key := "%s|%s|%s|%s|%s" % [loc, district, wild, burned, cause]
 	if key != _built:
 		_built = key
-		_build(burned)
+		_build(burned, cause)
 	top.text = String(Town.data(loc).wild.name) if wild else String(life.here().get("name", ""))
 	stats.text = "%s · Age %d · %s · %d spirit stones%s" % [Life.date_text(life.c.day), floori(life.c.age_years()), life.c.label(), life.c.spirit_stones,
 		" · Injured: %d days left" % ceili(life.c.injury_days) if life.c.injury_days > 0.0 else ""]
@@ -153,9 +170,16 @@ func step(n: int) -> void:
 	if n < tabs.get_child_count():
 		(tabs.get_child(n) as Button).pressed.emit()
 
-func _build(burned: bool) -> void:
+## A recipe has besides "layers": "stand" (parts between the houses, sorted by their foot), "front" (in front of everything)
+## and "when" {cause: layers in front while it lasts} (TownVoices.cause).
+func _build(burned: bool, cause := "") -> void:
 	var d := Town.data(loc) if wild else Town.view(loc, district)
-	pic.texture = load(d.wild.art if wild else d.art)
+	var recipe: Dictionary = Cast.data().places.get(String((d.wild if wild else d).get("scene", "")), {})
+	pic.texture = load(WorldMap.picture(loc) if not recipe.is_empty() else d.wild.art if wild else d.art)   # also what is behind a wide window
+	scene.visible = not recipe.is_empty()
+	scene.show_place(recipe)
+	var air := recipe if not recipe.is_empty() else d   # a painted ground may have its own mist and light
+	front.show_place({"wide": true, "layers": air.get("front", []) + (air.get("when", {}) as Dictionary).get(cause, [])})
 	for ch in world_box.get_children() + hits.get_children():   # not free(): one of them may be the button just clicked
 		ch.get_parent().remove_child(ch)
 		ch.queue_free()
@@ -164,7 +188,17 @@ func _build(burned: bool) -> void:
 			_hit(id, d.wild.spots[id][0], d.wild.spots[id][1], null)
 		return
 	world_box.y_sort_enabled = true   # what stands further down the picture is in front
-	for e in d.get("decor", []):
+	for l in air.get("stand", []):
+		var spot := Node2D.new()
+		spot.set_meta("part", true)
+		spot.position = Vector2(l.at[0], l.at[1])
+		world_box.add_child(spot)
+		PlaceView.lay(spot, (l as Dictionary).merged({"at": [0, 0]}, true), world_box.get_child_count())
+	var decor := []
+	for e in d.get("decor", []):   # a fifth number: so many of them side by side, as wide as they are
+		for i in (int(e[4]) if (e as Array).size() > 4 else 1):
+			decor.append([e[0], float(e[1]) + i * (float(Building.meta(String(e[0]).get_slice("/", 0), String(e[0]).get_slice("/", 1)).size[0]) * float(e[3]) if i > 0 else 0.0), e[2], e[3]])
+	for e in decor:
 		var it := Building.new()
 		world_box.add_child(it)
 		if String(e[0]).begins_with("plan:"):
@@ -178,7 +212,7 @@ func _build(burned: bool) -> void:
 		var r: Rect2 = d.get("area", {}).get(s[0], Rect2())
 		if s[1] != "":
 			var sh := Polygon2D.new()   # a soft shadow on the ground
-			var half := (Building.BAY * (Building.PLANS[s[1]].get("bays", [0, 0, 0]) as Array).size() * 0.5 + 40.0) * float(s[4])
+			var half := float(Building.PLANS[s[1]].get("half", Building.BAY * (Building.PLANS[s[1]].get("bays", [0, 0, 0]) as Array).size() * 0.5 + 40.0)) * float(s[4])
 			sh.polygon = PackedVector2Array([Vector2(-half, -16), Vector2(half, -16), Vector2(half + 26, 5), Vector2(half - 14, 15), Vector2(-half + 34, 15), Vector2(-half + 6, 3)])
 			sh.color = Color(0.1, 0.12, 0.05, 0.28)
 			sh.position = Vector2(s[2], s[3] - 0.5)
@@ -190,7 +224,7 @@ func _build(burned: bool) -> void:
 			b.scale = Vector2(s[4], s[4])
 			b.modulate = _base(burned, s[0])
 			r = _bounds(b)
-		_hit(s[0], Town.place_name(loc, s[0]) + (" · burned, closed" if burned and s[0] in ["shop", "tavern"] else ""), r, b)
+		_hit(s[0], Town.place_name(loc, s[0]) + (" · burned, closed" if burned and s[0] in Town.shut(loc) else ""), r, b)
 
 func _base(burned: bool, id: String) -> Color:
 	return Color(0.45, 0.4, 0.38) if burned and id != "gate" else Color.WHITE

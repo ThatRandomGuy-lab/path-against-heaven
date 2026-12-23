@@ -110,6 +110,7 @@ func _build() -> void:
 	_refresh_top()
 
 func _refresh_top() -> void:
+	Sound.place(life)
 	top_label.text = "%s   ·   Age %d   ·   %s" % [Life.date_text(c.day), floori(c.age_years()), WorldMap.place_text(c.location)]
 
 func map_pos(id: String) -> Vector2:

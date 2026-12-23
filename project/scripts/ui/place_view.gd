@@ -38,7 +38,7 @@ func _box() -> Control:
 	add_child(c)
 	return c
 
-func _pic(parent: Node) -> TextureRect:
+static func _pic(parent: Node) -> TextureRect:
 	var r := TextureRect.new()
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -62,7 +62,7 @@ func show_place(d: Dictionary) -> void:
 		c.queue_free()
 	var layers: Array = d.get("layers", [])
 	for i in layers.size():
-		_layer(layers[i], i)
+		lay(bits, layers[i], i)
 	var t: Array = d.get("light", [1.0, 1.0, 1.0])
 	folk.modulate = Color(t[0], t[1], t[2])
 	_fit()
@@ -81,8 +81,9 @@ static func part(p: String) -> Texture2D:
 			return load(PART % [p, ext])
 	return null
 
-## One part on its spot. Things that stand on the ground get a soft shadow under them.
-func _layer(d: Dictionary, i: int) -> void:
+## One part on its spot. Things that stand on the ground get a soft shadow under them. (`parent` is not always a PlaceView:
+## the town pictures put parts between their houses.)
+static func lay(parent: Node, d: Dictionary, i := 0) -> void:
 	var tex := part(d.p)
 	if tex == null:
 		return
@@ -91,11 +92,11 @@ func _layer(d: Dictionary, i: int) -> void:
 	var foot := Vector2(d.at[0], d.at[1])
 	if String(d.p).begins_with("obj_") and not d.get("air", false):
 		var w := box.x
-		_put({"a": 0.6}, part("fx_shadow"), Vector2(w * 1.12, clampf(w * 0.17, 8.0, 90.0)), foot + Vector2(0, clampf(w * 0.055, 3.0, 30.0)), 0)
-	_put(d, tex, box, foot, i)
+		_put(parent, {"a": 0.6}, part("fx_shadow"), Vector2(w * 1.12, clampf(w * 0.17, 8.0, 90.0)), foot + Vector2(0, clampf(w * 0.055, 3.0, 30.0)), 0)
+	_put(parent, d, tex, box, foot, i)
 
-func _put(d: Dictionary, tex: Texture2D, box: Vector2, foot: Vector2, i: int) -> void:
-	var r := _pic(bits)
+static func _put(parent: Node, d: Dictionary, tex: Texture2D, box: Vector2, foot: Vector2, i: int) -> void:
+	var r := _pic(parent)
 	r.texture = tex
 	r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	r.size = box
@@ -131,7 +132,10 @@ static func set_moving(on: bool, tree: SceneTree = null) -> void:
 		tree.call_group("place_views", "_move_again")
 
 func _move_again() -> void:
-	for r in bits.get_children():
+	move_all(bits)
+
+static func move_all(box: Node) -> void:
+	for r in box.get_children():
 		if r.has_meta("move"):
 			(r.material as ShaderMaterial).set_shader_parameter("move", int(r.get_meta("move")) if moving else 0)
 

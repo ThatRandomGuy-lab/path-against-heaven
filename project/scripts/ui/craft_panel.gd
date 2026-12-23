@@ -290,6 +290,7 @@ func _finished(score: float) -> void:
 
 func _make(score: float) -> void:
 	last = Craft.make(life, rid, score)
+	Sound.outcome(int(last.get("q", 0)) > 0)
 	life.autosave()
 	refresh()
 

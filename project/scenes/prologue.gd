@@ -141,6 +141,7 @@ func show_page() -> void:
 	if shown != p.art:   # the same place goes on moving
 		shown = p.art
 		art.show_place(Cast.data().places[shown])
+	Sound.page(p.id, Cast.data().places[shown])
 	card.visible = p.has("card")
 	if card.visible:
 		face.feel(p.get("mood", "calm"))

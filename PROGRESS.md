@@ -1,8 +1,26 @@
 # Progress
 
-**Last updated:** 2026-12-23 · **Overall:** version 1 at about **65 %**. New main story, living faces, all pictures from parts, the living world (L4a to L4e) and most of L5 (friends, crafts, resources, recipes, prices) are in the game. In work: Golden Core and Nascent Soul for you (L5 part G), then playtest build 7, then L6 (romance, children, legacy).
+**Last updated:** 2026-12-23, 08:45 UTC · **⏸ PAUSED by you.** Version 1 at about **80 %**. Finished and tested: story, living world (L4), crafts and Golden Core (L5), love, children, legacy (L6). Half finished: L7 (clickable towns and sects, companions, great days), sound. Begun: your own sect (P1, version 2). See "Where we stopped" below.
+
+## Where we stopped (2026-12-23, 08:45 UTC)
+You asked to stop all work and to upload everything. The last commit that was tested as a whole is **`d5354b1`** (52 of 54 suites green, the other two: see below). Everything after it is newer and not tested as a whole.
+
+| Part | State | What is missing |
+|---|---|---|
+| Playtest build 7 | not exported yet | text is ready: `DESIGN/L6-playtest7.md`; build it from `d5354b1` |
+| Clickable Hunters' Camp, Cloudmist, Puppet Village (`frontier*.gd`, `town_voices.gd`) | half finished, not reviewed | finish the places, tests, contact sheets |
+| Clickable sects and Wanbao (`town_sects.gd`, `sect_life.gd`, `sect_menus.gd`) | half finished, not reviewed; only Qingxu has a picture | Xuanji, Xuesha, Wanbao. **`test_town` fails** in two checks that still expect the old Qingxu page |
+| Companions (`ink/events/companions.ink`) | Hua Yeying's scenes 1 to 8 written, not reviewed | `hua_9`, `hua_10`, all ten of Ye Wuhen |
+| Great days (`DESIGN/drafts/days.ink`) | draft, not in the game | rest of the days, hidden places, the door of the secret realm |
+| Sound (`sound.gd`, `tools/sound/`) | code and source list only, **no sound files yet** (the raw downloads, 343 MB, stayed on the cloud machine; `tools/sound/sources.json` names every source) | everything else in `DESIGN/jobs/SOUND.md` |
+| Your own sect (P1, `DESIGN/42`, `own_sect.gd`, `sect_panel.gd`) | works, 21 checks green | scenes, balance, a look at the screens |
+
+**Small open points:** `test_faces` fails for one unknown mood in `nights.ink` ("tears"); `test_crowd` was only too slow while other work was running (28 ms a month, limit 16; the limit is raised in the newer files). The job descriptions for the unfinished parts are in `DESIGN/jobs/`, so that any session can go on from there.
+**Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
 ## Decisions log
+- 2026-12-23: **L6 Love, children, legacy built** (`DESIGN/40`): one function (`Kin.can_love`) stands before everything romantic: 18+ on both sides, no blood, step or foster family, nobody raised or taught as a child, never the twelve or the four disciples; tested with 100,000 random pairs over four generations. 32 scenes of love and family and 3 adult nights (18+ switch; sensual, the light goes out before the most explicit part: *my choice*, `DESIGN/21` allows more explicit text). After death you go on as child, disciple or stranger in the same world.
+- 2026-12-23: **Golden Core and Nascent Soul built** (`golden_core.gd`): a common root needs about 72 years from Foundation to Core and 167 more to Nascent Soul. Late Foundation takes longer than before. A body takes only six Qi Gathering Pills a year in full.
 - 2026-12-23: **L5 Allies, crafts, resources built** (`DESIGN/39`; `party.gd`, `craft.gd`, `nature.gd`, `goods.gd`, `craft_panel.gd`, `craft_game.gd`): up to two friends fight beside you with their own face and art, are wounded, die or go home after 60 days; 38 recipes in three crafts, nine grades, five qualities; three small games of about 15 seconds or "Trust your hands"; pills with a halo work half as strong again; excellent pieces get a name and remember their fights; herbs and ores in eleven places run low and grow back; hunting grounds can be hunted empty; a third of the people have a craft, teach, can be robbed of a recipe, and move the prices in Qinghe; people buy pills they need. *Filled in by me:* all numbers. An alchemist of the third grade earns about 90 spirit stones a month in the test.
 - 2026-12-23: **A gap found and being closed:** you could never rise above Foundation Establishment, but chapters 3 and 4 of the main story begin at Core Formation and Nascent Soul. `DESIGN/31` wrongly said "built". Part G of `DESIGN/39` adds the Golden Core (nine grades) and the Nascent Soul.
 - 2026-12-23: **L4e Three hundred** (`DESIGN/38`, `crowd.gd`): about 240 cultivators in full, 42 townsfolk, the 12, and a crowd of about 2,600 cultivators and 100,000 mortals as numbers; a stranger you speak to becomes a person, forgotten people step back. Three worlds of 200 years: 234 to 256 people, no sect above 45 % of all power, no empty region, 9 ms a month, a save of about 0.5 MB. Long absences end with a sum; "Skip to the end" no longer freezes. Snapshots every ten years for finding bugs.

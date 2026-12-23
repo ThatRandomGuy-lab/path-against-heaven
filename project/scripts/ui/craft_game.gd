@@ -111,6 +111,7 @@ func step(dt: float) -> void:
 
 func strike() -> void:
 	if on and craft == "forging" and pause <= 0.0:
+		Sound.play("hammer")
 		_blow(clampf(1.12 - absf(ring - MARK) / 0.2, 0.0, 1.0))
 
 func _blow(points: float) -> void:
@@ -130,6 +131,7 @@ func touch(p: Vector2) -> void:
 		trail.pop_front()
 	if p.distance_to(nodes[at_node]) < 0.065:
 		at_node += 1
+		Sound.play("brush")
 		if at_node >= NODES:
 			_end(clampf(1.42 - t / brush_time(), 0.45, 1.0))
 
@@ -199,6 +201,8 @@ func _gui_input(e: InputEvent) -> void:
 
 func _hand(down: bool) -> void:
 	held = down
+	if down and craft == "alchemy":
+		Sound.play("furnace")
 	if down:
 		strike()
 

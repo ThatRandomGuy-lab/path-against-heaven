@@ -475,6 +475,8 @@ func _use_item(i: int) -> void:
 					a.root_t = 2.5
 		"tal_meteor": world.strike(self, aim, 140.0, 60.0 * power, Color(1, 0.75, 0.3), 0.8, {"burn": 4.0}, 300.0, false, "fireball")
 	world.add_text(hit_center() + Vector2(0, -100), it.name, Color(0.9, 1, 0.8), 20)
+	if not world.headless:
+		Sound.play("pill" if String(it.id).begins_with("pill") else "seal")
 	item_anim = "item_pill" if String(it.id).begins_with("pill") else "item_talisman"
 	item_anim_t = 0.0
 
@@ -482,6 +484,8 @@ func _movement_art() -> void:
 	var id: String = loadout().get("move", "cloud_step")
 	stamina -= 1.0
 	stats.dodges += 1
+	if not world.headless:
+		Sound.play("dodge", -4.0 if hero else -12.0)
 	var dir := move.normalized() if move.length() > 0.1 else (aim - position).normalized()
 	if dir == Vector2.ZERO:
 		dir = Vector2(facing, 0)
