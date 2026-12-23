@@ -7,7 +7,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 
 | Part | State | What is missing |
 |---|---|---|
-| Playtest build 7 | not exported yet | text is ready: `DESIGN/L6-playtest7.md`; build it from `d5354b1` |
+| Playtest build 7 | **exported 2026-12-23** from `d5354b1` with two tiny fixes (title line, one mood name) | your notes |
 | Clickable Hunters' Camp, Cloudmist, Puppet Village (`frontier*.gd`, `town_voices.gd`) | half finished, not reviewed | finish the places, tests, contact sheets |
 | Clickable sects and Wanbao (`town_sects.gd`, `sect_life.gd`, `sect_menus.gd`) | half finished, not reviewed; only Qingxu has a picture | Xuanji, Xuesha, Wanbao. **`test_town` fails** in two checks that still expect the old Qingxu page |
 | Companions (`ink/events/companions.ink`) | Hua Yeying's scenes 1 to 8 written, not reviewed | `hua_9`, `hua_10`, all ten of Ye Wuhen |

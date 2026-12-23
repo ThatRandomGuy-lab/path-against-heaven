@@ -2,7 +2,7 @@ extends Control
 ## M0d menu: dropdowns for every option (no click-cycling), then Start. M1b.2c: Settings opens the shared
 ## Settings panel (window mode lives only there), plus Quit; the build name comes from BUILD_NAME.
 
-const BUILD_NAME := "M1b.2c"
+const BUILD_NAME := "Playtest build 7"
 var opts := {"mode": "map", "element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"}
 var out: Label
 var settings: SettingsPanel
@@ -42,7 +42,7 @@ func _ready() -> void:
 	title.add_theme_constant_override("outline_size", 14)
 	box.add_child(title)
 	var sub := Label.new()
-	sub.text = "%s · greybox build" % BUILD_NAME
+	sub.text = BUILD_NAME
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", Ui.fs(24))
 	sub.add_theme_color_override("font_color", Color(0.95, 0.9, 0.8))

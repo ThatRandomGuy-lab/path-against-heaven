@@ -27,5 +27,13 @@ This is the largest step since the first build. Much of it you find by simply li
 - After a death: did you want to go on in the same world?
 - Still open: does ageing come too early or too late? Is one to two hours right for a life?
 
+## Known, please do not report
+These are already in the plan (`DESIGN/56`), stage 1:
+- The first hour explains nearly nothing, and the first fight gives you every skill at once.
+- All techniques are yours from the start, and your technique sets are forgotten after a fight. The Arts page says that it is unfinished.
+- Fights, places and main page still have the old look.
+- You have far too many spirit stones, and it is hard to die.
+- On the map, "Show Qi" covers the place name. In the opening, the text runs over the moon.
+
 ## Not in yet
-Sound and music, the clickable pictures of the other towns and the sects, the two companions Hua Yeying and Ye Wuhen, and the great days of the regions. They are being built now and come with build 8.
+Sound and music, clickable pictures of the other towns and the sects, the two companions Hua Yeying and Ye Wuhen, and the great days of the regions.
