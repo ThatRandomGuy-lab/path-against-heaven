@@ -56,6 +56,7 @@ L1 to L6 are built. The half-finished parts of L7, sound and your own sect are l
 | **A18** | **Love and adult scenes:** wishes and limits, scenes from written parts, two settings, household, companion routes (`DESIGN/52`) | ⬜ agreed, place in the order still open | XL |
 | **G** | **Money and crafts:** stones as Qi, four grades, crafts as a way of life, your shop, real danger (`DESIGN/53`) | ⬜ agreed, place in the order still open | L |
 | **D** | **Death and heirs:** last year, will, scroll of a life and gallery, grave as a secret realm, escape of the soul (`DESIGN/54`) | ⬜ agreed, place in the order still open | L |
+| **N** | **Movement and clothes:** strikes with the whole body, flowing robes, real turns, four cuts for each gender in creation, the rest in the game (`DESIGN/57`) | ⬜ agreed, stage 1, waiting for your answer | L |
 | **L7** | **Four more regions**, the hidden secrets, 2 companions (`DESIGN/41`) | ⏸ half finished | XL |
 | **L8** | **Finish:** sound, balance, help texts → version 1 | ⬜ | L |
 

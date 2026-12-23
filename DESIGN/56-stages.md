@@ -18,6 +18,7 @@ Goal: Qinghe and Baishou Forest up to Foundation, really finished. → build 8
 | Topic | Tasks |
 |---|---|
 | Look (`43`) | V7 small faults · V1 main page · V2 places of Qinghe and Baishou · V3 arenas forest and hills, storm sky |
+| Movement and clothes (`57`) | N1 sample, shown to you first · N2–N7 movement · N8 four cuts for each gender in creation · N9 worn robe is seen · N10 Qingxu robes |
 | Techniques (`44`) | T1 data · T2 start and slots · T3 picture test (shown to you) · T4 common and Qingxu arts · T7 first half: learning, practising, Arts page |
 | First hour (`46`) | H1–H7 |
 | Cultivation (`47`) | C1 with five methods · C2 focus · C4 years by birth · C6 dantian picture |
@@ -32,6 +33,7 @@ Goal: Qinghe and Baishou Forest up to Foundation, really finished. → build 8
 | People (`49`) | W1 reasons to click · W2 close people · W4 first three great events |
 | Techniques | T7 second half: masters, markets · T8 people know, teach, steal, lose arts |
 | Sect (`51`) | S2.1 master · S2.2 tasks from people · S2.3 Qingxu life · S2.8 duty and leaving |
+| Movement (`57`) | N12 own movement by person · N11 more clothes |
 | Love (`52`) | A1 settings · A2 wishes and limits · A3 builder, first 40 parts · A5 courting · A7 |
 | Enemies | E3 goals · E4 after the fight, return |
 | Money | G3 prices · G4 orders and guild |

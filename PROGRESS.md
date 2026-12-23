@@ -20,6 +20,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
 ## Decisions log
+- 2026-12-23: **Movement and clothes** (`DESIGN/57`) go into stage 1, one sample first. Four cuts of clothes for each gender in character creation, the rest in the game; the robe you wear will be seen. **You said: wait for my response.** So stage 1 has not begun.
 - 2026-12-23: **Topic 12, order of work, agreed** (`DESIGN/56`): five stages, each a slice of every topic and a build you play. Moved out of version 1: divine beasts, escape of the soul, 1,000 people, your own sect (switched off). You play the builds; for version 1 you look for others.
 - 2026-12-23: **Topic 11, high realms, agreed** (`DESIGN/55`): second body, own domain and own arts, tearing space, the threshold; one realm for each update after version 1; at most three loved ones can be lifted up; more realms above Dao Origin in the upper realm. Measured: 18 ms a month with 240 people; six Nascent Souls after 60 years (too many).
 - 2026-12-23: **Topic 10, death and heirs, agreed** (`DESIGN/54`): last year, will, last words, scroll of a life with a gallery in the main menu; the grave becomes a place and later a secret realm; from Nascent Soul the soul can flee, at most twice; reincarnation later.
