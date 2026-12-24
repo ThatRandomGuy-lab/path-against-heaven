@@ -58,6 +58,9 @@ var equipped := {"head": "", "robe": "", "belt": "", "boots": "", "weapon": "", 
 var deviation_day := -100000.0   # last qi deviation (hurts the foundation if recent)
 var form := "sword"              # basic attack form
 var manuals: Array = []          # collected arts (combat manuals)
+var sets: Array = Arts.default_sets()   # the three technique sets (Arts.SLOTS), kept between fights
+var set_now := 0
+var art_now := 0                 # which manual is the basic art
 var heaven_attention := 0.0
 var alive := true
 var cause_of_death := ""
@@ -191,7 +194,7 @@ func to_dict() -> Dictionary:
 	for k in ["name", "surname", "given", "gender", "start", "sect", "rank", "shown_root", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
 			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
-			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "core", "gear", "equipped", "deviation_day", "form", "manuals", "heaven_attention", "alive", "cause_of_death", "look", "flags", "log", "chronicle", "stats"]:
+			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "core", "gear", "equipped", "deviation_day", "form", "manuals", "sets", "set_now", "art_now", "heaven_attention", "alive", "cause_of_death", "look", "flags", "log", "chronicle", "stats"]:
 		d[k] = get(k)
 	return d
 
@@ -213,6 +216,9 @@ static func from_dict(d: Dictionary) -> Cultivator:
 	c.foundation = int(c.foundation)
 	c.core = clampi(int(c.core), 0, 9)
 	c.shown_root = int(c.shown_root)
+	c.sets = Arts.clean_sets(d.get("sets"))
+	c.set_now = clampi(int(c.set_now), 0, 2)
+	c.art_now = int(c.art_now)
 	for slot in Gear.SLOTS:
 		if not c.equipped.has(slot):
 			c.equipped[slot] = ""
@@ -223,6 +229,19 @@ static func from_dict(d: Dictionary) -> Cultivator:
 	c.look = PersonLook.tidy(d.get("look"), c.gender, c.age_years())
 	c.person()
 	return c
+
+## The manual of your normal attack, as its place in `manuals`.
+func basic_art() -> int:
+	if art_now >= 0 and art_now < manuals.size() and String(manuals[art_now].form) == form:
+		return art_now
+	for i in manuals.size():
+		if String(manuals[i].form) == form:
+			return i
+	return 0
+
+func use_art(i: int) -> void:
+	art_now = i
+	form = String(manuals[i].form)
 
 ## "Wanderer", or the sect and your rank in it.
 func standing() -> String:

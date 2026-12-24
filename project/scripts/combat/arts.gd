@@ -97,6 +97,73 @@ const TECH := {
 	"moon_spiral": {"name": "Moonfall",          "slot": "enemy", "cd": 0.0, "range": 2000.0, "cast": 0.8, "boss_ultimate": true},
 }
 
+## What you may put into a technique set (until DESIGN/44 T1 every life knows all of them), and what it does.
+const LEARNED := {
+	"skill": ["fan", "sword_wall", "swords", "sword_rain", "frost_ring", "spike", "qi_barrier", "heal", "summon_beast"],
+	"divine": ["thunder", "spear_halo", "sword_storm"],
+	"mystic": ["ink_domain"],
+	"move": ["cloud_step", "blink"],
+}
+const DESC := {
+	"fan": "Seven waves of Qi fly out in a fan. Good against several enemies.",
+	"sword_wall": "Seven blades form a wall and shoot forward through everything.",
+	"swords": "Your flying swords strike the enemy. Costs divine sense, no Qi.",
+	"sword_rain": "Ten blades fall from the sky around the target.",
+	"frost_ring": "Nine shards of ice. They slow and chill.",
+	"spike": "A needle of divine sense follows its target and stuns it.",
+	"qi_barrier": "A shield of Qi that takes 90 damage for 6 breaths.",
+	"heal": "Restores 70 health to the most wounded of your side.",
+	"summon_beast": "A spirit wolf fights beside you.",
+	"thunder": "Five bolts of heavenly thunder. They stun and leap on.",
+	"spear_halo": "Sixteen golden spears gather behind you and fly at the target.",
+	"sword_storm": "One giant sword, then a storm of blades.",
+	"ink_domain": "Your domain spreads for 10 breaths: mountains of ink around you.",
+	"cloud_step": "A quick step in any direction. Costs no Qi.",
+	"blink": "You vanish and appear further away. Costs 6 Qi.",
+}
+## The slots of a set: [key in the set, kind, key on the keyboard, name].
+const SLOTS := [["t0", "skill", "Right mouse", "Technique"], ["t1", "skill", "Q", "Technique"], ["t2", "skill", "E", "Technique"],
+	["divine", "divine", "R", "Divine art"], ["mystic", "mystic", "F", "Mystical ability"], ["move", "move", "Space", "Movement art"]]
+
+static func default_sets() -> Array:
+	return [{"techs": ["fan", "sword_wall", "swords"], "divine": "thunder", "mystic": "ink_domain", "move": "cloud_step", "auto": {}},
+		{"techs": ["frost_ring", "summon_beast", "heal"], "divine": "spear_halo", "mystic": "ink_domain", "move": "blink", "auto": {}},
+		{"techs": ["sword_rain", "qi_barrier", "spike"], "divine": "sword_storm", "mystic": "ink_domain", "move": "cloud_step", "auto": {}}]
+
+## Sets out of a save: whatever is missing or unknown becomes the default again.
+static func clean_sets(v: Variant) -> Array:
+	var out := default_sets()
+	if not v is Array:
+		return out
+	for i in mini(3, (v as Array).size()):
+		if not v[i] is Dictionary:
+			continue
+		for s in SLOTS:
+			var id := in_slot(v[i], s[0])
+			if id in LEARNED[s[1]]:
+				put_slot(out[i], s[0], id)
+			if (v[i].get("auto", {}) as Dictionary).get(s[0], false):
+				out[i].auto[s[0]] = true
+	return out
+
+static func in_slot(st: Dictionary, key: String) -> String:
+	if key in ["t0", "t1", "t2"]:
+		var ts: Array = st.get("techs", [])
+		var i := int(key.substr(1))
+		return String(ts[i]) if i < ts.size() else ""
+	return String(st.get(key, ""))
+
+## Put an art into a slot. If another slot of the set holds it already, the two change places.
+static func put_slot(st: Dictionary, key: String, id: String) -> void:
+	if not key in ["t0", "t1", "t2"]:
+		st[key] = id
+		return
+	var i := int(key.substr(1))
+	var j: int = (st.techs as Array).find(id)
+	if j >= 0:
+		st.techs[j] = st.techs[i]
+	st.techs[i] = id
+
 ## Quick items (1-5). Prototype stock; the real inventory comes in M1.
 const ITEMS := [
 	{"id": "pill_vitality", "name": "Vitality Pill",       "short": "Vitality", "count": 3},

@@ -424,7 +424,8 @@ func _build_actions() -> void:
 	if town.visible:
 		town.update(life, extra)
 		back_art.texture = town.pic.texture
-	var you := [["World map", _to_map], ["Character (C)", _open_character], ["Journal", _open_journal],
+	var you := [["World map", _to_map], ["Character (C)", _open_character], ["Techniques (K)", _open_character.bind("Techniques")],
+		[Tasks.label(life) + " (J)", _open_tasks], ["Journal", _open_journal],
 		["Settings", _open_settings], ["Save & menu", _to_menu]]
 	bt_btn = null
 	for grp in [["Cultivate", cult], ["Here", here]]:
@@ -1394,6 +1395,8 @@ func _town_action(what: String) -> void:
 		"people": _open_folk()
 		"character": _open_character()
 		"journal": _open_journal()
+		"techniques": _open_character("Techniques")
+		"tasks": _open_tasks()
 		"settings": _open_settings()
 		"map": _to_map()
 		"menu": _to_menu()
@@ -1584,11 +1587,13 @@ func _soul_row(p: Dictionary, parent: Control, text: String, go := Callable()) -
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(row)
 	var pic := PersonPortrait.new()
-	pic.cover = true
 	pic.show_layers(Souls.layers(life, p), true)
 	pic.feel(SoulsText.face(life, p), true)
-	row.add_child(PersonPortrait.framed(pic, Vector2(82, 100)))
+	var fr := PersonPortrait.framed(pic, Vector2(94, 138))
+	fr.size_flags_vertical = Control.SIZE_SHRINK_CENTER   # every picture has the same size, however long the text beside it
+	row.add_child(fr)
 	var b := _btn(text, go if go.is_valid() else func(): _open_soul(p), row)
+	b.add_theme_font_size_override("font_size", Ui.fs(20))
 	b.name = "soul_" + String(p.id)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
@@ -2230,22 +2235,42 @@ func _open_journal() -> void:
 		_text("· %s — %s" % [Life.date_text(float(rs[i][0])), rs[i][1]], 20)
 	if World.tide_active(life):
 		_text("Now: the Baishou Beast Tide floods the Qinghe border.", 21, Color(0.5, 0.25, 0.05))
-	_text("Tasks", 28)
-	var mj := MissionHall.journal(life)
-	if mj.is_empty():
-		_text("No tasks. Take them at your sect's Mission Hall%s." % ("" if c.sect != "" else " (once a sect accepts you)"), 20, Color(0.24, 0.18, 0.13))
-	for ln in mj:
-		_text("· " + String(ln), 20)
-	if c.sect != "":
-		_text("Contribution: %d points (%s)" % [c.contribution, c.sect], 20, Color(0.24, 0.18, 0.13))
-	for ln in Wishes.journal(life):
-		_text("· " + String(ln), 20)
 	for ln in Auction.journal(life):
 		_text("· " + String(ln), 20)
-	for ln in BountyHall.journal(life):
-		_text("· " + String(ln), 20, Color(0.45, 0.12, 0.06))
+	if BountyHall.wanted(life):
+		_text("· " + String(BountyHall.journal(life)[-1]), 20, Color(0.45, 0.12, 0.06))
+	_btn(Tasks.label(life), _open_tasks)
 	_text("Your Chronicle is in the character screen (C).", 19, Color(0.24, 0.18, 0.13))
 	_btn("The annals of the world", _open_annals)
+	_btn("Close", _close_dialog)
+
+## Playtest 7, note 4: everything you have taken on, where it leads and how long you have.
+func _open_tasks() -> void:
+	at_place = ""
+	_open_dialog("Tasks")
+	var all := Tasks.list(life)
+	if all.is_empty():
+		_text("You have promised nothing to anybody. Tasks wait at the Mission Hall of a sect or at its gate, at the Bounty Hall in Wanbao City, and with the people of Qinghe City.", 20, Color(0.24, 0.18, 0.13))
+	for t in all:
+		_text(("✓ " if t.ready else "") + String(t.title), 25, Color(0.1, 0.35, 0.22) if t.ready else Color(0.4, 0.12, 0.07))
+		_text(String(t.step), 21)
+		var foot: Array = [t.who]
+		if String(t.pay) != "":
+			foot.append(t.pay)
+		if int(t.days) >= 0:
+			foot.append("%d day%s left" % [int(t.days), "" if int(t.days) == 1 else "s"])
+		_text(" · ".join(foot), 19, Color(0.55, 0.12, 0.05) if int(t.days) >= 0 and int(t.days) <= 10 else Color(0.24, 0.18, 0.13))
+		if String(t.place) != "" and String(t.place) != c.location:
+			_btn("Show on the world map: %s" % WorldMap.loc(t.place).name, func():
+				get_tree().root.set_meta("map_show", t.place)
+				_to_map())
+		elif String(t.place) == c.location:
+			_text("It is here.", 19, Color(0.1, 0.35, 0.22))
+	_text("Your own way", 28)
+	for w in Tasks.way(life):
+		_text("%s: %s" % [w[0], w[1]], 20)
+	if c.sect != "":
+		_text("Contribution: %d points (%s)" % [c.contribution, c.sect], 20, Color(0.24, 0.18, 0.13))
 	_btn("Close", _close_dialog)
 
 ## DESIGN/36 (c.7): the world year by year, with a name for each year and a search.
@@ -2322,6 +2347,10 @@ func _unhandled_input(e: InputEvent) -> void:
 		_open_world_page()
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_C and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not craft_panel.visible and not sect_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
 		_open_character()
+		get_viewport().set_input_as_handled()
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_J, KEY_K] and c.alive and not char_panel.visible and not people_panel.visible and not auction_panel.visible and not craft_panel.visible and not sect_panel.visible and not events.visible and not dialog.visible and not settings.visible and not age_page.visible:
+		if e.keycode == KEY_J: _open_tasks()
+		else: _open_character("Techniques")
 		get_viewport().set_input_as_handled()
 
 func _to_map() -> void:

@@ -38,7 +38,8 @@
    "gender": "male",
    "name": "Low ponytail",
    "weight": 3,
-   "painted": false
+   "painted": true,
+   "fights": "half_up"
   },
   {
    "id": "side_braid",
@@ -46,7 +47,8 @@
    "gender": "male",
    "name": "Side braid",
    "weight": 2,
-   "painted": false
+   "painted": true,
+   "fights": "half_up"
   },
   {
    "id": "war_braids",
@@ -54,15 +56,17 @@
    "gender": "male",
    "name": "Warrior braids",
    "weight": 2,
-   "painted": false
+   "painted": true,
+   "fights": "long_loose"
   },
   {
    "id": "crown_knot",
    "slot": "hair",
    "gender": "male",
-   "name": "Crown knot",
+   "name": "Topknot with a golden crown",
    "weight": 2,
-   "painted": false
+   "painted": true,
+   "fights": "topknot"
   },
   {
    "id": "wild",
@@ -84,9 +88,10 @@
    "id": "wolf_tail",
    "slot": "hair",
    "gender": "male",
-   "name": "Wolf tail",
+   "name": "Short and spiky",
    "weight": 1,
-   "painted": false
+   "painted": true,
+   "fights": "short"
   },
   {
    "id": "half_shaved",
@@ -94,7 +99,8 @@
    "gender": "male",
    "name": "Half shaved",
    "weight": 1,
-   "painted": false
+   "painted": true,
+   "fights": "short"
   },
   {
    "id": "bun_half",
@@ -124,9 +130,10 @@
    "id": "twin_loops",
    "slot": "hair",
    "gender": "female",
-   "name": "Twin loops",
+   "name": "Fairy loops",
    "weight": 2,
-   "painted": false
+   "painted": true,
+   "fights": "bun_half"
   },
   {
    "id": "high_tail",
@@ -150,7 +157,8 @@
    "gender": "female",
    "name": "Long braid",
    "weight": 3,
-   "painted": false
+   "painted": true,
+   "fights": "side_braid"
   },
   {
    "id": "crown_braid",
@@ -158,7 +166,8 @@
    "gender": "female",
    "name": "Crown braid",
    "weight": 2,
-   "painted": false
+   "painted": true,
+   "fights": "long_loose"
   },
   {
    "id": "wild",
@@ -166,7 +175,8 @@
    "gender": "female",
    "name": "Wild and long",
    "weight": 1,
-   "painted": false
+   "painted": true,
+   "fights": "wavy"
   },
   {
    "id": "wavy",
@@ -175,22 +185,6 @@
    "name": "Short and wavy",
    "weight": 1,
    "painted": true
-  },
-  {
-   "id": "twin_tails",
-   "slot": "hair",
-   "gender": "female",
-   "name": "High twin tails",
-   "weight": 1,
-   "painted": false
-  },
-  {
-   "id": "uneven",
-   "slot": "hair",
-   "gender": "female",
-   "name": "Uneven cut",
-   "weight": 1,
-   "painted": false
   },
   {
    "id": "calm",
@@ -398,7 +392,7 @@
    "gender": "male",
    "name": "Wanderer's coat",
    "weight": 3,
-   "painted": false
+   "painted": true
   },
   {
    "id": "hunter",
@@ -406,7 +400,7 @@
    "gender": "male",
    "name": "Hunter's leathers",
    "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "merchant",
@@ -414,7 +408,7 @@
    "gender": "male",
    "name": "Merchant's silk",
    "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "village",
@@ -630,7 +624,7 @@
    "gender": "female",
    "name": "Wanderer's coat",
    "weight": 3,
-   "painted": false
+   "painted": true
   },
   {
    "id": "hunter",
@@ -638,7 +632,7 @@
    "gender": "female",
    "name": "Hunter's leathers",
    "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "merchant",
@@ -646,7 +640,7 @@
    "gender": "female",
    "name": "Merchant's silk",
    "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "village",
@@ -698,7 +692,7 @@
    "gender": "male",
    "name": "Scar over the eye",
    "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "scar_cheek",
@@ -706,7 +700,7 @@
    "gender": "male",
    "name": "Scar on the cheek",
    "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "dot",
@@ -714,7 +708,7 @@
    "gender": "male",
    "name": "Forehead dot",
    "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "flame",
@@ -722,7 +716,7 @@
    "gender": "male",
    "name": "Flame mark",
    "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "lines",
@@ -730,39 +724,7 @@
    "gender": "male",
    "name": "Tattoo lines",
    "weight": 1,
-   "painted": false
-  },
-  {
-   "id": "pin",
-   "slot": "jewel",
-   "gender": "male",
-   "name": "Hairpin",
-   "weight": 3,
-   "painted": false
-  },
-  {
-   "id": "crown",
-   "slot": "jewel",
-   "gender": "male",
-   "name": "Small hair crown",
-   "weight": 1,
-   "painted": false
-  },
-  {
-   "id": "earring",
-   "slot": "jewel",
-   "gender": "male",
-   "name": "Earring",
-   "weight": 2,
-   "painted": false
-  },
-  {
-   "id": "ribbon",
-   "slot": "jewel",
-   "gender": "male",
-   "name": "Ribbon",
-   "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "scar_eye",
@@ -770,7 +732,7 @@
    "gender": "female",
    "name": "Scar over the eye",
    "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "scar_cheek",
@@ -778,7 +740,7 @@
    "gender": "female",
    "name": "Scar on the cheek",
    "weight": 2,
-   "painted": false
+   "painted": true
   },
   {
    "id": "dot",
@@ -786,7 +748,7 @@
    "gender": "female",
    "name": "Forehead dot",
    "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "flame",
@@ -794,7 +756,7 @@
    "gender": "female",
    "name": "Flame mark",
    "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "lines",
@@ -802,39 +764,15 @@
    "gender": "female",
    "name": "Tattoo lines",
    "weight": 1,
-   "painted": false
-  },
-  {
-   "id": "pin",
-   "slot": "jewel",
-   "gender": "female",
-   "name": "Hairpin",
-   "weight": 3,
-   "painted": false
-  },
-  {
-   "id": "crown",
-   "slot": "jewel",
-   "gender": "female",
-   "name": "Small hair crown",
-   "weight": 1,
-   "painted": false
+   "painted": true
   },
   {
    "id": "earring",
    "slot": "jewel",
    "gender": "female",
    "name": "Earring",
-   "weight": 2,
-   "painted": false
-  },
-  {
-   "id": "ribbon",
-   "slot": "jewel",
-   "gender": "female",
-   "name": "Ribbon",
-   "weight": 2,
-   "painted": false
+   "weight": 5,
+   "painted": true
   },
   {
    "id": "liu_knot",
@@ -900,6 +838,24 @@
    "own": true
   },
   {
+   "id": "jade_crown",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Long with a jade crown",
+   "weight": 2,
+   "painted": true,
+   "fights": "half_up"
+  },
+  {
+   "id": "headband",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Ponytail with a headband",
+   "weight": 2,
+   "painted": true,
+   "fights": "high_tail"
+  },
+  {
    "id": "suwan_braid",
    "slot": "hair",
    "gender": "female",
@@ -943,6 +899,33 @@
    "weight": 0,
    "painted": true,
    "own": true
+  },
+  {
+   "id": "cloud_bun",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Cloud bun with golden pins",
+   "weight": 2,
+   "painted": true,
+   "fights": "high_bun"
+  },
+  {
+   "id": "flower_bun",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Side bun with flowers",
+   "weight": 2,
+   "painted": true,
+   "fights": "high_bun"
+  },
+  {
+   "id": "low_ribbon",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Low tail with a ribbon",
+   "weight": 3,
+   "painted": true,
+   "fights": "side_braid"
   },
   {
    "id": "liu",
@@ -1008,6 +991,22 @@
    "own": true
   },
   {
+   "id": "scholar",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Daoist robe",
+   "weight": 3,
+   "painted": true
+  },
+  {
+   "id": "fighter",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Fitted fighter clothes",
+   "weight": 3,
+   "painted": true
+  },
+  {
    "id": "shen",
    "slot": "robe",
    "gender": "female",
@@ -1042,6 +1041,22 @@
    "weight": 0,
    "painted": true,
    "own": true
+  },
+  {
+   "id": "scholar",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Daoist robe",
+   "weight": 3,
+   "painted": true
+  },
+  {
+   "id": "fighter",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Fitted fighter clothes",
+   "weight": 3,
+   "painted": true
   },
   {
    "id": "fang",
@@ -1125,6 +1140,14 @@
    "own": true
   },
   {
+   "id": "cord",
+   "slot": "jewel",
+   "gender": "male",
+   "name": "Forehead cord",
+   "weight": 1,
+   "painted": true
+  },
+  {
    "id": "jade_mask",
    "slot": "mark",
    "gender": "female",
@@ -1141,6 +1164,14 @@
    "weight": 0,
    "painted": true,
    "own": true
+  },
+  {
+   "id": "cord",
+   "slot": "jewel",
+   "gender": "female",
+   "name": "Forehead cord",
+   "weight": 1,
+   "painted": true
   }
  ]
 }

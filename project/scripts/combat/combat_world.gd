@@ -202,6 +202,11 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 		var mans: Array = opts.get("manuals", [])
 		if mans.size() > 0:
 			hero.manuals = mans.duplicate(true)
+			if opts.has("sets"):   # playtest 7, note 3: your own sets, as you left them
+				hero.loadouts = Arts.clean_sets(opts.sets)
+				for lo in hero.loadouts:
+					lo["basic"] = hero.manuals[clampi(int(opts.get("art_now", 0)), 0, mans.size() - 1)]
+				hero.loadout_idx = clampi(int(opts.get("set_now", 0)), 0, 2)
 	hero.rebuild_basic()
 	actors.append(hero)
 	party.append(hero)
@@ -759,7 +764,7 @@ const ENCOUNTERS := {
 	"puppets": {"name": "Puppet Village · the master's puppets", "enemies": [["rogue", 2]]},
 	"elder_test": {"spar": true, "name": "Xuanji Sect · the elder's test", "enemies": [["caster", 1]]},
 	# M1b.3 D: outer → inner, the same gate at every sect
-	"inner_gate": {"spar": true, "name": "The inner gate · an inner disciple", "enemies": [["rogue", 1]], "names": {"rogue": "Inner Disciple"}},
+	"inner_gate": {"spar": true, "min": 9, "name": "The inner gate · an inner disciple", "enemies": [["rogue", 1]], "names": {"rogue": "Inner Disciple"}},
 	"hunters": {"name": "Bounty hunters on the road", "enemies": [["hunter", 3]]},
 	"bone_digger": {"name": "The bone digger", "enemies": [["digger", 1]]},
 	# M1b.2c 2.2: secret-realm guardians (existing foes under their realm names; "names" relabels them)
@@ -775,8 +780,8 @@ const ENCOUNTERS := {
 	"spar_old_liu": {"spar": true, "name": "Sparring · Old Liu's Broom", "enemies": [["caster", 1]], "names": {"caster": "Old Liu's Broom"}},
 	"spar_su_wan": {"spar": true, "name": "Sparring · Su Wan", "enemies": [["rogue", 1]], "names": {"rogue": "Su Wan"}},
 	"spar_zhou_hao": {"spar": true, "name": "Sparring · Zhou Hao", "enemies": [["rogue", 1]], "names": {"rogue": "Zhou Hao"}},
-	"spar_fang_ji": {"spar": true, "name": "Sparring · Elder Fang Ji", "enemies": [["caster", 1]], "names": {"caster": "Elder Fang Ji (holding back)"}},
-	"spar_shen_lan": {"spar": true, "name": "Sparring · Elder Shen Lan", "enemies": [["caster", 1]], "names": {"caster": "Elder Shen Lan (holding back)"}},
+	"spar_fang_ji": {"spar": true, "name": "Sparring · Elder Fang Ji", "enemies": [["caster", 1]], "names": {"caster": "Elder Fang Ji"}},
+	"spar_shen_lan": {"spar": true, "name": "Sparring · Elder Shen Lan", "enemies": [["caster", 1]], "names": {"caster": "Elder Shen Lan"}},
 	"spar_bai_ruxue": {"spar": true, "name": "Sparring · Bai Ruxue", "enemies": [["rival", 1]], "names": {"rival": "Bai Ruxue"}},
 	"spar_xiao_chengfeng": {"spar": true, "name": "Sparring · Xiao Chengfeng", "enemies": [["rival", 1]], "names": {"rival": "Xiao Chengfeng"}},
 	"spar_chi_yao": {"spar": true, "name": "Sparring · Chi Yao's Puppet", "enemies": [["digger", 1]], "names": {"digger": "Chi Yao's Puppet"}},
@@ -789,11 +794,12 @@ const ENCOUNTERS := {
 	"scene_bridge": {"name": "Two knives, one bridge", "enemies": [["hunter", 2]], "names": {"hunter": "Hired Knife"}},
 	"scene_cellar": {"name": "The bleeding cellar", "enemies": [["digger", 1]], "names": {"digger": "Unfinished Puppet"}},
 	# M1b.2c 2.8: sect-life and city events
-	"senior_bully": {"spar": true, "name": "A senior brother's pride", "enemies": [["rogue", 1]], "names": {"rogue": "Senior Brother Zhao"}},
+	"senior_bully": {"spar": true, "at": [1, 6], "name": "A senior brother's pride", "enemies": [["rogue", 1]], "names": {"rogue": "Senior Brother Zhao"}},
+	"hall_bully": {"spar": true, "min": 5, "name": "The collector at the hall door", "enemies": [["rogue", 1]], "names": {"rogue": "Protection Collector"}},
 	"garden_beast": {"name": "The Beast Garden's runaway", "enemies": [["ape", 1]], "names": {"ape": "Escaped Garden Ape"}},
 	"grave_shade": {"name": "The shade at the grave", "enemies": [["caster", 1]], "names": {"caster": "Restless Shade of Old Gu"}},
 	# M1b.2c 2.6: sect entrance examinations
-	"exam_spar": {"spar": true, "name": "Entrance examination · sparring", "enemies": [["rogue", 1]], "names": {"rogue": "Qingxu Outer Disciple"}},
+	"exam_spar": {"spar": true, "min": 5, "name": "Entrance examination · sparring", "enemies": [["rogue", 1]], "names": {"rogue": "Qingxu Outer Disciple"}},
 	"exam_blood_pit": {"spar": true, "name": "Entrance examination · the Blood Pit", "ground": "baishou", "enemies": [["wolf", 3], ["boar", 1]]},
 	# M1b.2c 2.5: the Xuesha raids
 	"raid_raiders": {"name": "Xuesha raiders", "enemies": [["rogue", 2], ["caster", 1]], "names": {"rogue": "Xuesha Raider", "caster": "Blood-Robed Adept"}},
@@ -807,7 +813,7 @@ const ENCOUNTERS := {
 	# M1b.2c 2.3: Mission Hall fights
 	"escort_raiders": {"name": "Escort · raiders on the last stretch", "enemies": [["rogue", 2], ["caster", 1]],
 		"names": {"rogue": "Caravan Raider", "caster": "Raider Adept"}},
-	"outer_exam": {"spar": true, "name": "Outer-disciple examination", "enemies": [["rogue", 1]],
+	"outer_exam": {"spar": true, "min": 5, "name": "Outer-disciple examination", "enemies": [["rogue", 1]],
 		"names": {"rogue": "Examining Senior Brother"}},
 	# DESIGN/35: somebody of the world (Life.fight_opts puts the person into opts.foe)
 	"soul_spar": {"spar": true, "name": "A friendly fight", "enemies": [["rogue", 1]]},
@@ -848,6 +854,7 @@ func _build_encounter(opts: Dictionary) -> void:
 	_make_hero(arena_center + Vector2(-500, 0), opts)
 	var list: Array = opts.get("enemies", [])
 	var i := 0
+	var lead := _leader(list)
 	team_of_foe = opts.has("foe")
 	for e in list:
 		for k in int(e[1]):
@@ -856,8 +863,11 @@ func _build_encounter(opts: Dictionary) -> void:
 			brains[a].aggro_all()
 			# M1b.2: demonic cultivators and puppets are impure (Light deals +30%)
 			a.impure = String(opts.get("region", "")) == "xuezhao" or String(opts.get("encounter", "")) == "puppets" or String(e[0]).contains("puppet")
-			if a.kind == "human":
+			if opts.has("foe_rl"):
+				_relabel(a, opts, i == lead)
+			elif a.kind == "human":
 				_relabel_by_player(a, String(e[0]), opts)
+			if a.kind == "human":
 				_npc_talents(a)
 			if (enc.get("names", {}) as Dictionary).has(String(e[0])):
 				a.fname = String(enc.names[String(e[0])])
@@ -1114,11 +1124,14 @@ func life_result() -> Dictionary:
 	for a in party:
 		if a.has_meta("soul"):
 			allies[a.get_meta("soul")] = a.alive()
-	return {"fight": life_opts.get("fight", ""), "result": result, "allies": allies, "kills": kills_by_type.duplicate(),
+	var kept := {}
+	if hero and life_opts.has("sets"):
+		kept = {"sets": Arts.clean_sets(hero.loadouts), "set_now": hero.loadout_idx, "art_now": hero.manuals.find(hero.loadout().basic)}
+	return kept.merged({"fight": life_opts.get("fight", ""), "result": result, "allies": allies, "kills": kills_by_type.duplicate(),
 		"nirvana_used": get_meta("nirvana_used", false), "defeated": defeated.duplicate(true),
 		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs, "materials": materials.duplicate(), "gear": gear_loot.duplicate(),
 		"manuals": hero.manuals.duplicate(true) if hero else [], "combat_items": items,
-		"hp_frac": (hero.hp / hero.max_hp) if hero and hero.max_hp > 0.0 else 0.0, "elapsed": elapsed}
+		"hp_frac": (hero.hp / hero.max_hp) if hero and hero.max_hp > 0.0 else 0.0, "elapsed": elapsed})
 
 func simulate(seconds: float, dt := 1.0 / 60.0) -> String:
 	var t := 0.0
@@ -1479,6 +1492,29 @@ func _relabel_by_player(a: Actor, type: String, opts: Dictionary) -> void:
 		a.set_meta("rl", [pr, st])
 		return
 	a.set_meta("rl", [1, Cultivation.layer_of(a.realm_name) if a.realm_name.begins_with("Qi Condensation") else 10])
+
+## Playtest 7, note 5: the first of the strongest kind stands exactly where the text says (Foes), the others up to two steps lower.
+func _leader(list: Array) -> int:
+	var at := 0
+	var out := 0
+	var best := -9
+	for e in list:
+		var w := int((FOE_OFFSET.get(String(e[0]), [-1, 1]) as Array)[1]) + (3 if String(e[0]).ends_with("_alpha") else 0)
+		if w > best:
+			best = w
+			out = at
+		at += int(e[1])
+	return out
+
+func _relabel(a: Actor, opts: Dictionary, leads: bool) -> void:
+	var r := int(opts.foe_rl[0])
+	var lay := int(opts.foe_rl[1])
+	if not leads:
+		lay = maxi(1 if r <= 1 else 0, lay - rng.randi_range(0, 2 if r <= 1 else 1))
+	a.realm_name = Cultivation.realm_label(r, lay) + (" · holding back" if opts.get("foe_held", false) else "")
+	var prl: Array = opts.get("player_rl", [r, lay])
+	a.realm_tier = float(Cultivation.combat_stats(int(prl[0]), int(prl[1])).tier) if opts.get("foe_held", false) else float(Cultivation.combat_stats(r, lay).tier)
+	a.set_meta("rl", [r, lay])
 
 ## M1b.2: a human foe's root, physique, bone and divine sense (read by inspection; plundered in 2b).
 func _npc_talents(a: Actor) -> void:

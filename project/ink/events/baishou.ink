@@ -10,7 +10,7 @@
 # cg: ev_herb_guardian
 # kind: fortune
 At the edge of Baishou Forest you see a blue light between the trees. In a hollow full of moss grows a spirit herb with seven silver-veined leaves. It must be a hundred years old! It would save you months of bitter cultivation. # mood: you=joy
-But a white wolf king lies asleep around the hollow, with two younger wolves beside it. Such a beast is as strong as a cultivator at the tenth layer of Qi Condensation. You hold your breath. Fortune is found in danger, and so is death. # mood: you=fear
+But a white wolf king lies asleep around the hollow, with two younger wolves beside it. Such a beast is as strong as a cultivator at {foe("herb_guardian")}. You hold your breath. Fortune is found in danger, and so is death. # mood: you=fear
 + [§fate:a twig is waiting under the moss§Creep in and take the herb]
     ~ temp quiet = chance(0.45 + ladder * 0.03)
     {quiet:

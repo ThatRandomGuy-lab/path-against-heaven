@@ -1,17 +1,19 @@
 # Progress
 
-**Last updated:** 2026-12-23, evening UTC · **Stage 1 of 4 has begun, while you play build 7.** Order: `DESIGN/56`. Version 1 at about 50 % (estimate).
+**Last updated:** 2026-12-24 · **Stage 1 of 4.** Your five notes on build 7 are in `DESIGN/59`: four fixed, one (the voice of the text) waits for your choice. Version 1 at about 51 % (estimate).
 
 ## Stage 1 · A perfect first hour
 | Part | Status |
 |---|---|
 | X1 check of all art parts, X2 Chinese parts | ✅ 57 buildings and 31 things repainted, all scenes checked. Still to do: the two statues, the straw doll, the tent, the side streets |
 | V2 places: Willow Ferry, Qinghe City (3 districts), Qingxu Sect, Hunters' Camp | ✅ new look. ⬜ the wild places of Qinghe and Baishou |
-| V7 small faults | 🔨 title line done |
+| V7 small faults | 🔨 title line, "and About 700" done |
+| Notes on build 7 (`DESIGN/59`) | ✅ realms, techniques page, tasks page, hair and clothes on portraits · ⬜ voice of the text (your choice) |
+| N8 four cuts in creation | 🔨 portraits done, the fighting figure is missing |
 | V1 main page · V3 arenas · N movement and clothes · T techniques · H first hour · C cultivation · E enemies · G money · X3 to X8 · sound | ⬜ |
 
 **How the new look is made:** our own flat Chinese drawing → light by rule → the painter goes over it → cut along our own outline → our real signs back (`tools/scene_kit/repaint.py`, `cut_buildings.py`, `repaint_things.py`, `draw_chinese.py`, `exchange.py`). Town grounds from parts: `tools/places/town_dusk.py`. Whole backgrounds from the painter were tried and thrown away (skyscrapers, Mount Fuji).
-**Buzz:** 1,030 in stage 1 so far, 6,212 of 20,000 in all.
+**Buzz:** 1230 in stage 1 so far, 6,412 of 20,000 in all.
 
 ## Where we stopped (2026-12-23, 08:45 UTC)
 You asked to stop all work and to upload everything. The last commit that was tested as a whole is **`d5354b1`** (52 of 54 suites green, the other two: see below). Everything after it is newer and not tested as a whole.

@@ -5,7 +5,7 @@ extends Control
 
 signal changed
 
-const TABS := ["Overview", "Talents", "Combat", "Equipment", "Arts", "Items", "Gem", "Bonds", "Chronicle"]
+const TABS := ["Overview", "Talents", "Combat", "Equipment", "Techniques", "Items", "Gem", "Bonds", "Chronicle"]
 var life: Life
 var c: Cultivator
 var tab := "Overview"
@@ -131,7 +131,7 @@ func _show(t: String) -> void:
 		"Talents": _talents()
 		"Combat": _combat()
 		"Equipment": _equipment()
-		"Arts": _arts()
+		"Techniques": _arts()
 		"Items": _items()
 		"Gem": _gem()
 		"Bonds": _bonds()
@@ -571,24 +571,104 @@ class BagArea extends PanelContainer:
 	func _drop_data(_at: Vector2, data) -> void:
 		panel.gear_unequip(String(data.from))
 
+var _slot := "t0"   # the slot whose arts are shown below
+
+## Playtest 7, note 3: choose your arts outside of battle too. The sets are kept (Cultivator.sets).
 func _arts() -> void:
-	_h("Manuals")
-	for m in c.manuals:
-		var aff := Affixes.describe(m.get("affixes", []), int(m.get("mastery", 5))) if m.has("affixes") else ""
-		_t("%s — %s form, %s-grade%s" % [m.get("name", "Manual"), Arts.FORMS[m.form].name, String(m.get("grade", "mortal")).capitalize(),
-			("\n    " + aff) if aff != "" else ""], 20)
-	_h("Basic art (your normal attack)")
-	var forms := []
-	for m in c.manuals:
-		if not String(m.form) in forms:
-			forms.append(String(m.form))
-	for f in forms:
-		var b := _b("%s%s" % [Arts.FORMS[f].name, "  (current)" if f == c.form else ""], func():
-			c.form = f
+	var r := _row()
+	for i in 3:
+		var b := _b("Set %d%s" % [i + 1, " (in use)" if i == c.set_now else ""], func():
+			c.set_now = i
 			life.autosave()
-			_show("Arts"))
-		b.disabled = f == c.form
-	_t("The full arts collection, mastery and technique sets arrive in a later block.", 19, Color(0.24, 0.18, 0.13))
+			_show("Techniques"), r)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.disabled = i == c.set_now
+	_t("Tab changes the set in battle. Click a slot, then choose an art below.", 19, Color(0.24, 0.18, 0.13))
+	var st: Dictionary = c.sets[c.set_now]
+	var g := _cards(3)
+	var kind := "skill"
+	for s in Arts.SLOTS:
+		var id := Arts.in_slot(st, s[0])
+		if s[0] == _slot:
+			kind = s[1]
+		var shut: bool = s[0] == "mystic" and c.realm < 2
+		_card(g, id, s[2] if s[1] == "skill" else "%s · %s" % [s[2], s[3]], Arts.tech(id).get("name", "—") + ("\nfrom Foundation Establishment" if shut else ""), s[0] == _slot, func():
+			_slot = s[0]
+			_show("Techniques"))
+	if _slot != "move":
+		var on := bool((st.auto as Dictionary).get(_slot, false))
+		_b("Use it by itself in battle: %s" % ("ON" if on else "OFF"), func():
+			st.auto[_slot] = not on
+			life.autosave()
+			_show("Techniques"))
+	_h({"skill": "Techniques you know", "divine": "Divine arts you know", "mystic": "Mystical abilities you know", "move": "Movement arts you know"}[kind])
+	var g2 := _cards(2)
+	for id in Arts.LEARNED[kind]:
+		var d := Arts.tech(id)
+		var cost := []
+		if int(d.qi) > 0: cost.append("%d Qi" % int(d.qi))
+		if int(d.ds) > 0: cost.append("%d divine sense" % int(d.ds))
+		if float(d.cd) > 0.0: cost.append("every %d breaths" % ceili(float(d.cd)))
+		if kind == "divine": cost.append("needs a full charge")
+		_card(g2, id, d.name, "%s%s" % [Arts.DESC[id], "" if cost.is_empty() else "\n" + " · ".join(cost)], id == Arts.in_slot(st, _slot), func():
+			Arts.put_slot(st, _slot, id)
+			life.autosave()
+			_show("Techniques"))
+	_h("Basic art (your normal attack)")
+	var g3 := _cards(2)
+	for i in c.manuals.size():
+		var m: Dictionary = c.manuals[i]
+		var aff := Affixes.describe(m.affixes, int(m.get("mastery", 5))) if not (m.get("affixes", []) as Array).is_empty() else ""
+		_card(g3, "form:" + String(m.form), m.get("name", "Manual"), "%s · %s grade%s" % [Arts.FORMS[m.form].name, String(m.get("grade", "mortal")).capitalize(), "\n" + aff if aff != "" else ""], i == c.basic_art(), func():
+			c.use_art(i)
+			life.autosave()
+			_show("Techniques"))
+
+func _cards(n: int) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = n
+	g.set_meta("w", (1390.0 - 12.0 * (n - 1)) / n)
+	g.add_theme_constant_override("h_separation", 12)
+	g.add_theme_constant_override("v_separation", 10)
+	box.add_child(g)
+	return g
+
+## One art as a card: picture, name, what it does. The chosen one is lit.
+func _card(g: GridContainer, id: String, head: String, body: String, on: bool, cb: Callable) -> Button:
+	var w: float = g.get_meta("w")
+	var b := Button.new()
+	b.toggle_mode = true
+	b.button_pressed = on
+	b.focus_mode = Control.FOCUS_NONE
+	b.name = "art_" + id.replace(":", "_")
+	b.pressed.connect(cb)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 12)
+	row.position = Vector2(14, 12)
+	b.add_child(row)
+	var pic := TextureRect.new()
+	var path := "res://art/icons/forms/%s.png" % id.substr(5) if id.begins_with("form:") else "res://art/icons/skills/%s.png" % id
+	pic.texture = load(path) if ResourceLoader.exists(path) else null
+	pic.custom_minimum_size = Vector2(72, 72)
+	pic.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(pic)
+	var col := VBoxContainer.new()
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(col)
+	for x in [[head, 20, Color(1.0, 0.86, 0.55)], [body, 18, Color(0.96, 0.92, 0.84)]]:
+		var l := Ui.label(x[0], x[1], x[2])
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(w - 112, 0)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(l)
+	g.add_child(b)
+	b.custom_minimum_size = Vector2(w, 100)
+	row.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(100, row.get_combined_minimum_size().y + 24))
+	return b
 
 func _items() -> void:
 	_h("Pills and items")

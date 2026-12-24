@@ -272,7 +272,7 @@ You have just received your monthly allowance when somebody steps into the doorw
     ~ setflag("paid_bully")
 + {stones < 3} [§lock:3 spirit stones§Pay him]
 + ["Protection from whom?"]
-    The hall holds its breath. Slowly the big man turns his head and looks at you for the first time. "From me," he says, and he cracks his knuckles. "You are courting death!" # fight: senior_bully # mood: 0=rage, you=resolve
+    The hall holds its breath. Slowly the big man turns his head and looks at you for the first time. "From me," he says, and he cracks his knuckles. "You are courting death!" # fight: hall_bully # mood: 0=rage, you=resolve
     {won:
         He sits on the steps and stares at his own hands in disbelief. "He could not even touch {male:him|her}!" somebody whispers. The two servant disciples walk past him with straight backs, and both of them bow to you. # mood: 0=shock, you=calm
         ~ setflag("beat_bully")

@@ -18,6 +18,7 @@ var top_label: Label
 var toast: Label
 var toast_t := 0.0
 var selected := ""
+var task_places := []   # where your tasks point
 var events: EventPanel
 var char_panel: CharacterPanel
 # travel animation
@@ -38,6 +39,10 @@ func _ready() -> void:
 	_build()
 	Ui.fit_stage(self)
 	selected = c.location
+	task_places = Tasks.list(life).map(func(t): return t.place)
+	if get_tree().root.has_meta("map_show"):   # from the page of tasks
+		selected = String(get_tree().root.get_meta("map_show"))
+		get_tree().root.remove_meta("map_show")
 	_show_place(selected)
 	# back from a fight that a travel event started: finish the event, then walk on
 	var tr := get_tree().root
@@ -110,6 +115,7 @@ func _build() -> void:
 	_refresh_top()
 
 func _refresh_top() -> void:
+	task_places = Tasks.list(life).map(func(t): return t.place)
 	Sound.place(life)
 	top_label.text = "%s   ·   Age %d   ·   %s" % [Life.date_text(c.day), floori(c.age_years()), WorldMap.place_text(c.location)]
 
@@ -162,9 +168,8 @@ func _show_place(id: String) -> void:
 	_txt("%s (%s) · %s" % [R.name, R.zh, KIND_NAME.get(String(L.kind), String(L.kind).capitalize())], 19, Color(0.35, 0.28, 0.2))
 	var top_at := 2 + side.get_children().filter(func(n): return n.is_queued_for_deletion()).size()
 	_txt(L.desc, 20)
-	for m in life.world.get("missions", {}).get("active", []):
-		if MissionHall.mark_at(life, m) == id:   # M1b.3 D
-			_txt("事 %s · %d days left%s" % [m.title, MissionHall.days_left(life, m), " · hand it in here" if MissionHall.ready_to_hand_in(life, m) else ""], 20, Color(0.1, 0.35, 0.22))
+	for t in Tasks.at(life, id):   # M1b.3 D
+		_txt("事 " + Tasks.line(t), 20, Color(0.1, 0.35, 0.22))
 	var cv: Dictionary = c.caves.get(id, {})
 	var qi_line := "Qi density %.1f" % float(L.qi)
 	if not cv.is_empty():
@@ -534,7 +539,7 @@ class MapLayer extends Control:
 			draw_string_outline(font, Vector2(_left(p2.x, nw), p2.y + rad + 3 + px(17)), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, px(17), 5, Color(0.95, 0.92, 0.84, 0.9))
 			draw_string(font, Vector2(_left(p2.x, nw), p2.y + rad + 3 + px(17)), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, px(17), Color(0.15, 0.1, 0.07))
 			# M1b.3 D: a green seal where a task points (its place, or your hall once it is done)
-			if screen.life.world.get("missions", {}).get("active", []).any(func(m): return MissionHall.mark_at(screen.life, m) == id):
+			if id in screen.task_places:
 				var mk := p2 + Vector2(rad + 4.0, -rad - 4.0)
 				draw_rect(Rect2(mk - Vector2(11, 11), Vector2(22, 22)), Color(0.1, 0.42, 0.28))
 				draw_string(brush, mk + Vector2(-8, 7), "事", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.98, 0.95, 0.88))

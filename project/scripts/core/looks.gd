@@ -66,12 +66,28 @@ static func hero_robe(p: Dictionary, sect: String, rank: String) -> Array:
 ## A look dressed for a sect and rank: the sect's robe, or their own clothes.
 static func dressed(p: Dictionary, sect: String, rank: String) -> Dictionary:
 	var q := p.duplicate()
-	q.robe = {"id": ROBE_OF.get(rank, "disciple") if sect_robe(sect, rank) else "village", "col": p.robe.col}
+	q.robe = {"id": ROBE_OF.get(rank, "disciple") if sect_robe(sect, rank) else p.robe.id if p.robe.id in PersonLook.OWN_CUTS else "village", "col": p.robe.col}
 	return q
 
 ## The portrait layers of somebody with this look, in the robe of sect and rank ([] while no youth face is painted).
 static func layers(p: Dictionary, age: float, lifespan: float, sect: String, rank: String) -> Array:
 	return PersonLook.portrait(dressed(p, sect, rank), age, lifespan, hero_robe(p, sect, rank))
+
+## Not every disciple wears the plain uniform: half of them have the sect's second cut, in the same colour.
+const SECOND_CUT := {"Qingxu Sect": ["scholar"], "Xuanji Sect": ["merchant", "scholar"], "Xuesha Sect": ["fighter", "hunter"]}
+static func member_layers(p: Dictionary, age: float, lifespan: float, sect: String, rank: String, salt: String, rich := false) -> Array:
+	if not sect_robe(sect, rank) and p.robe.id == "village":   # a wanderer: clothes of their own
+		var w := p.duplicate()
+		w.robe = {"id": PersonLook.cut(p.gender, salt, rich), "col": p.robe.col}
+		return layers(w, age, lifespan, sect, rank)
+	var n := absi(hash("second|" + salt))
+	if n % 2 == 0 or not sect_robe(sect, rank) or not SECOND_CUT.has(sect) or rank == "servant":
+		return layers(p, age, lifespan, sect, rank)
+	var col := robe(sect, rank)
+	var q := p.duplicate()
+	q.robe = {"id": SECOND_CUT[sect][(n / 2) % (SECOND_CUT[sect] as Array).size()],
+		"col": Color.from_hsv(float(col[0]), clampf(float(col[1]) * 0.42, 0.0, 0.62), clampf(float(col[2]) * 0.78, 0.45, 1.0)).to_html(false)}
+	return PersonLook.portrait(q, age, lifespan, [])
 
 ## The fighter of somebody with this look, in the same clothes.
 static func fighter(p: Dictionary, age: float, lifespan: float, sect: String, rank: String) -> Dictionary:

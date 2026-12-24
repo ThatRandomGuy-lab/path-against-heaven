@@ -1123,6 +1123,7 @@ func fight_opts(id: String) -> Dictionary:
 	var o := {"mode": f[1], "element": c.element(), "form": c.form, "companions": 0, "situational": "none",
 		"realm": cs.realm_key, "life": true, "fight": kind, "hero_stats": stats, "enemy_scale": scale,
 		"no_boss": bool(f[4]), "combat_items": c.combat_items.duplicate(), "manuals": c.manuals.duplicate(true),
+		"sets": c.sets.duplicate(true), "set_now": c.set_now, "art_now": c.basic_art(),
 		"player_rl": [c.realm, c.layer]}
 	if kind == "event":
 		var enc_id: String = id.split(":")[1] if id.contains(":") else "rogue_toll"
@@ -1132,10 +1133,13 @@ func fight_opts(id: String) -> Dictionary:
 		o["encounter"] = enc_id
 		o["region"] = region
 		o["faces"] = Cast.foes(self, enc)
-		# human foes scale to you, but never below the region's danger
-		o["enemy_scale"] = 0.85 * maxf(float(cs.power), float(REGION_POWER.get(region, 0.0))) * float(GoldenCore.FOES.get(c.realm, 1.0))
-		if enc_id == "hunters":   # M1b.2b: the bigger the bounty, the better the hunters
-			o["enemy_scale"] = float(o.enemy_scale) * (1.0 + c.infamy / 150.0)
+		# foes are as strong as the realm that the text and the name plate give them (Foes)
+		if not world.has("pending_event"):
+			Foes.forget(self)
+		var st := Foes.strength(self, enc_id)
+		o["foe_rl"] = st.rl
+		o["foe_held"] = st.held
+		o["enemy_scale"] = 0.85 * float(st.scale) * float(GoldenCore.FOES.get(c.realm, 1.0))
 		if world.has("angry_foes"):   # M1b.2c 2.7: a failed intimidation
 			o["enemy_scale"] = float(o.enemy_scale) * float(world.angry_foes)
 			world.erase("angry_foes")
@@ -1311,6 +1315,11 @@ func apply_fight(r: Dictionary) -> Array:
 	var stones := int(round((int(r.get("spirit_stones", 0)) + 20 * cores) * (1.0 + c.tmod("loot") + clampf(0.01 * Attributes.d(c.fortune), -0.15, 0.4))))
 	c.spirit_stones += stones
 	c.manuals = r.get("manuals", c.manuals)
+	if r.has("sets"):   # what you changed in battle stays changed
+		c.sets = Arts.clean_sets(r.sets)
+		c.set_now = clampi(int(r.set_now), 0, 2)
+		if int(r.art_now) >= 0 and int(r.art_now) < c.manuals.size():
+			c.use_art(int(r.art_now))
 	var held := int(c.combat_items.get("pill_vitality", 0))
 	c.combat_items = r.get("combat_items", c.combat_items)
 	if String(r.get("fight", "")) == "event:exam_blood_pit":

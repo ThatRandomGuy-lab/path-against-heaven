@@ -127,7 +127,7 @@ She looks at you, and her smile becomes warmer. "Few cultivators come here for t
 # cond: region != "wanbao"
 # cg: ev_ambush_toll
 # kind: ambush
-Where the road narrows between two rocks, a man of about forty is sitting on a stone and eating a peach. He wears the faded robe of a disciple whose sect has thrown him out, and a sword lies across his knees. He stands at the twelfth layer of Qi Condensation, and he lets you feel it. # mood: 0=proud, you=doubt
+Where the road narrows between two rocks, a man of about forty is sitting on a stone and eating a peach. He wears the faded robe of a disciple whose sect has thrown him out, and a sword lies across his knees. He stands at {foe("rogue_toll")}, and he lets you feel it. # mood: 0=proud, you=doubt
 "I greet you, Fellow Daoist!" he says, and he cups his fists correctly. "Today this road belongs to me, and the toll is twenty spirit stones. Please pay it. I do not like to kill people." # mood: 0=smile, you=calm
 + {stones >= 20} [Pay the twenty spirit stones]
     ~ money(-20)

@@ -73,7 +73,7 @@ func _rules(w: String, faces: bool) -> void:
 			if y != "": bad.append(y)
 		var h: Dictionary = kinds[1]
 		seen["%s%s%s%s" % [h.hair, h.face, h.body, h.robe.col]] = true
-		unpainted += int(not PersonLook.find("hair", g, h.hair.id).painted or not PersonLook.find("face", g, h.face).painted or h.robe.id != "village" or h.mark != "" or h.jewel != "")
+		unpainted += int(not PersonLook.find("hair", g, h.hair.id).painted or not PersonLook.find("face", g, h.face).painted or not h.robe.id in PersonLook.HERO_CUTS or h.mark != "" or h.jewel != "")
 		if faces:
 			unpainted += int(not PersonLook.youth_face(g, h.face))
 		# an adult's data under a youth's age: what is drawn is still a youth
@@ -298,7 +298,7 @@ func _same_person(w: String, faces: bool) -> void:
 				var plain := Actor.new()
 				root.add_child(plain)
 				plain.setup(fight, hs.rig, 0.17, 0)
-				check(hs.rig == Looks.rig(g, years) + ("" if sect[0] != "" else "_village") and hs.hair == Color.html(made.look.hair.col) and str(hs.body) == str(PersonLook.figure(made.look, years, made.lifespan(), []).body) and hs.style == made.look.hair.id and not a.rig._shape.is_empty(), "%s %s, %.1f: the fighter has the figure, body and hair" % [w, g, years])
+				check(hs.rig == Looks.rig(g, years) + ("" if sect[0] != "" else "_village") and hs.hair == Color.html(made.look.hair.col) and str(hs.body) == str(PersonLook.figure(made.look, years, made.lifespan(), []).body) and hs.style == PersonLook.fights(g, made.look.hair.id) and not a.rig._shape.is_empty(), "%s %s, %.1f: the fighter has the figure, body and hair" % [w, g, years])
 				check(is_equal_approx(a.body_h, plain.body_h) and a.radius == plain.radius, "%s %s, %.1f: the body never changes where a fighter is hit" % [w, g, years])
 				a.free()
 				plain.free()

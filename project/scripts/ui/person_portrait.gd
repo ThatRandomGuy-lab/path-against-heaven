@@ -6,7 +6,7 @@ extends Control
 const SHADER := preload("res://shaders/kit_portrait.gdshader")
 const FACE := preload("res://shaders/face_part.gdshader")
 const FULL := Rect2(0, 0, 624, 912)
-const CLOSE := Rect2(100, 0, 440, 640)
+const CLOSE := Rect2(52, 0, 520, 780)   # head and collar: the clothes tell who somebody is
 const PART := {"skin": 0, "white": 1, "iris": 2, "lash": 3, "brow": 4, "mouth": 5}
 const SHOULDER := 0.2   # how far a shoulder runs on beside the frame, in frame widths
 const PALE := Vector3(0.9, 0.93, 1.0)

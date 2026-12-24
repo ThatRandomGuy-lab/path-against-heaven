@@ -263,6 +263,7 @@ func _parse_story() -> void:
 	story.bind_external_function("wish", self, "_x_wish", true)
 	story.bind_external_function("wish_end", self, "_x_wish_end", false)
 	story.bind_external_function("look", self, "_x_look", true)
+	story.bind_external_function("foe", self, "_x_foe", true)
 	story.bind_external_function("night", self, "_x_night", true)
 	for f3 in ["soul", "soul_is", "soul_can"]:
 		story.bind_external_function(f3, self, "_x_" + f3, true)
@@ -287,6 +288,7 @@ func _set_story_vars() -> void:
 		vs.set_variable(kv[0], kv[1])
 
 func _open() -> void:
+	Foes.forget(life)
 	var meta: Dictionary = Director.index().get(event_id, {})
 	title_l.text = String(meta.get("title", "An Encounter"))
 	_queue.clear()
@@ -598,6 +600,10 @@ func _x_talent(id):
 		if String((life.c.get(k) as Dictionary).get("id", "")) == String(id):
 			return true
 	return false
+
+## The realm of the enemy who waits in this event, as the fight will have it: {foe("rogue_toll")}.
+func _x_foe(enc):
+	return Foes.words(life, String(enc))
 
 ## M1b.2c 2.2: secret realms. realm_stage = trials and guardians passed; realm_pass(id, n) records a passed
 ## step (only ever forward); realm_first = the inheritance is still waiting; realm_clear closes the realm for a year.

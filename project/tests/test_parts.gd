@@ -71,7 +71,7 @@ func _initialize() -> void:
 		ids[key] = true
 	check(bad.is_empty() and ids.size() >= 90, "%d parts, no doubles (%s)" % [ids.size(), str(bad)])
 	for g in ["male", "female"]:
-		check(PersonLook.options("hair", g).size() == 12 and PersonLook.options("face", g).size() == 8 and PersonLook.options("eyes", g).size() == 8 and PersonLook.options("robe", g).size() == 8, "%s: 12 hairstyles, 8 faces, 8 eye sets, 8 robes" % g)
+		check(PersonLook.options("hair", g).size() >= 13 and PersonLook.options("hair", g).all(func(p): return p.painted) and PersonLook.options("face", g).size() == 8 and PersonLook.options("eyes", g).size() == 8 and PersonLook.options("robe", g).size() == 10 and PersonLook.options("robe", g).all(func(p): return p.painted), "%s: 13 or more hairstyles and 10 robes, all painted; 8 faces, 8 eye sets" % g)
 	var layers := PersonLook.PORTRAIT.map(func(l): return l.slot)
 	check(["hair", "face", "eyes", "robe", "beard", "mark", "jewel", "own"].all(func(s): return s in layers), "every slot has a place in the portrait")
 	var pieces := {}
@@ -122,7 +122,9 @@ func _initialize() -> void:
 			if Building.meta(n[0], n[1]).is_empty() or not ResourceLoader.exists("%s%s/%s.png" % [Building.DIR, n[0], n[1]]):
 				gone.append("%s: %s" % [k, str(n)])
 		var bld := Building.new()
+		Building.flat = true   # the drawing from parts, which the painted houses are made from
 		bld.build(pl)
+		Building.flat = false
 		var want: int = boards.size() + boards.filter(func(b): return b[0] != "").size() + 1   # each board has its writing
 		if not pl.has("single"):
 			var wide := (pl.bays as Array).size()
@@ -138,7 +140,8 @@ func _initialize() -> void:
 	for g4 in [["m_c1", "male"], ["f_adult", "female"], ["f_youth", "female"]]:
 		for cl in ["", "_village"]:
 			var rj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/rigs/%s%s/rig.json" % [g4[0], cl]))
-			for hp in PersonLook.options("hair", g4[1]).filter(func(q): return q.painted and q.id != "high_tail"):   # the ponytail is the figure itself
+			for hp in PersonLook.options("hair", g4[1]).filter(func(q): return q.painted and q.get("fights", q.id) != "high_tail"):   # the ponytail is the figure itself
+				hp = {"id": hp.get("fights", hp.id)}
 				if not rj.hair.has(hp.id):
 					no_hair.append("%s%s: %s" % [g4[0], cl, hp.id])
 					continue

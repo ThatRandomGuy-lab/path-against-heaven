@@ -27,12 +27,16 @@ const FIGURE := {
 	"robe": ["chest", "pelvis", "apron", "sash_tail", "arm_up_front", "arm_lo_front", "hand_front", "arm_up_back", "arm_lo_back",
 		"hand_back", "thigh_front", "shin_front", "thigh_back", "shin_back"],
 }
-const HAIR_COLS := [[Color(0.15, 0.14, 0.18), 6], [Color(0.2, 0.19, 0.25), 6], [Color(0.24, 0.17, 0.13), 4], [Color(0.36, 0.22, 0.14), 2],
-	[Color(0.42, 0.13, 0.1), 0.5], [Color(0.75, 0.77, 0.82), 0.3], [Color(0.24, 0.28, 0.46), 0.5]]
+const HAIR_COLS := [[Color(0.15, 0.14, 0.18), 5], [Color(0.2, 0.19, 0.25), 3], [Color(0.24, 0.17, 0.13), 4], [Color(0.36, 0.22, 0.14), 3],
+	[Color(0.42, 0.13, 0.1), 0.8], [Color(0.75, 0.77, 0.82), 0.8], [Color(0.24, 0.28, 0.46), 0.8], [Color(0.5, 0.42, 0.36), 1.2],
+	[Color(0.15, 0.27, 0.25), 0.7], [Color(0.28, 0.22, 0.34), 0.5]]
 const EYE_COLS := [[Color(0.3, 0.2, 0.13), 6], [Color(0.16, 0.13, 0.13), 4], [Color(0.5, 0.35, 0.14), 2], [Color(0.28, 0.42, 0.34), 1],
 	[Color(0.3, 0.42, 0.6), 1], [Color(0.55, 0.14, 0.14), 0.3]]
 ## Everyday clothes are painted in pale cloth and multiplied by one of these. Sect robes take the sect colour instead.
 const CLOTHS := [Color(1, 1, 1), Color(0.78, 0.84, 0.93), Color(0.84, 0.76, 0.64), Color(0.7, 0.78, 0.68), Color(0.72, 0.64, 0.6), Color(0.62, 0.68, 0.78), Color(0.86, 0.7, 0.66)]
+## The cuts that everybody may wear who wears no sect robe; painted in pale cloth and multiplied by a colour.
+const OWN_CUTS := ["village", "scholar", "fighter", "wanderer", "hunter", "merchant"]
+const HERO_CUTS := ["village", "fighter", "scholar", "wanderer"]   # what a youth of a poor house can own (creation)
 const SKIN_PALE := Color(1, 1, 1)
 const SKIN_DARK := Color(0.82, 0.68, 0.55)
 const ART := "res://art/people/%s/%s.png"
@@ -70,7 +74,7 @@ static func youth_face(gender: String, id: String) -> bool:
 ## What a player may choose for the hero at this age: only painted parts, and before 18 only faces with a youth version
 ## (an empty list while none is painted).
 static func choices(slot: String, gender: String, age: float) -> Array:
-	return options(slot, gender, age).filter(func(p): return p.get("painted", false) and (slot != "face" or Looks.adult(age) or youth_face(gender, p.id)))
+	return options(slot, gender, age).filter(func(p): return p.get("painted", false) and (slot != "robe" or p.id in HERO_CUTS) and (slot != "face" or Looks.adult(age) or youth_face(gender, p.id)))
 
 ## The part to draw: the person's own if it is painted, else always the same painted one in its place.
 static func drawn(slot: String, gender: String, id: String) -> String:
@@ -99,6 +103,14 @@ static func _pick(rows: Array, rng: RandomNumberGenerator, weight: Callable) -> 
 static func _part(slot: String, gender: String, rng: RandomNumberGenerator) -> String:
 	return _pick(options(slot, gender), rng, func(p): return p.weight).id
 
+## Clothes for somebody without a sect robe, from a word of their own (never from the dice of a life): who has come far
+## seldom wears hemp.
+static func cut(gender: String, salt: String, rich := false) -> String:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash("cut|" + salt)
+	return _pick(OWN_CUTS.filter(func(id): return find("robe", gender, id).get("painted", false)), r,
+		func(id): return {"village": 0.5 if rich else 3.0, "merchant": 2.0 if rich else 1.0, "scholar": 4.0 if rich else 2.0}.get(id, 2.0))
+
 ## A new person. `robe` fixes the clothes ("" = anything), the rest is random. Under 18 (`age`) the adult sliders and
 ## the beard are dropped.
 static func make(rng: RandomNumberGenerator, gender: String, robe := "", age := 100.0) -> Dictionary:
@@ -115,7 +127,7 @@ static func make(rng: RandomNumberGenerator, gender: String, robe := "", age := 
 		"robe": {"id": robe if robe != "" else _part("robe", gender, rng), "col": CLOTHS[rng.randi_range(0, CLOTHS.size() - 1)].to_html(false)},
 		"beard": _part("beard", gender, rng) if gender == "male" and rng.randf() < 0.4 else "",
 		"mark": _part("mark", gender, rng) if rng.randf() < 0.15 else "",
-		"jewel": _part("jewel", gender, rng) if rng.randf() < 0.35 else "",
+		"jewel": _part("jewel", gender, rng) if rng.randf() < (0.3 if gender == "female" else 0.06) else "",
 		"own": [],
 	}
 	if not Looks.adult(age):
@@ -134,6 +146,7 @@ static func make_hero(rng: RandomNumberGenerator, gender: String, age: float) ->
 	out.face = _pick(faces, rng, func(p): return p.weight).id
 	for s in ["beard", "mark", "jewel"]:
 		out[s] = ""
+	out.robe.id = HERO_CUTS[rng.randi() % HERO_CUTS.size()]
 	return out
 
 ## The hero's look as it comes out of a save or creation: nothing unknown, unpainted or closed at this age survives.
@@ -144,7 +157,7 @@ static func tidy(v: Variant, gender: String, age: float) -> Dictionary:
 	var r := RandomNumberGenerator.new()
 	r.seed = hash(str(v))
 	var out := make_hero(r, gender, age)
-	for row in [["hair", "id", "hair"], ["hair", "col", "hair_colour"], ["eyes", "col", "eye_colour"], ["robe", "col", "cloth_colour"]]:
+	for row in [["hair", "id", "hair"], ["hair", "col", "hair_colour"], ["eyes", "col", "eye_colour"], ["robe", "col", "cloth_colour"], ["robe", "id", "robe"]]:
 		if v.get(row[0]) is Dictionary:
 			put(out, age, row[2], v[row[0]].get(row[1]))
 	if v.get("eyes") is Dictionary and v.eyes.get("id") is String and not find("eyes", gender, v.eyes.id).is_empty():
@@ -164,7 +177,7 @@ static func _painted(slot: String, gender: String, id: Variant) -> bool:
 
 ## Changes one thing about a look; the only way events, creation and the coming-of-age page do it. False = refused:
 ## an unknown or unpainted part, a wrong value, or a body slider that is not open at this age.
-## Parts: hair, face, beard, mark, jewel (an id; "" takes the last three away) · hair_colour, eye_colour, cloth_colour
+## Parts: hair, face, robe, beard, mark, jewel (an id; "" takes the last three away) · hair_colour, eye_colour, cloth_colour
 ## ("ffffff") · skin (0..1) · the body sliders (-1..1; a youth's stop earlier).
 static func put(p: Dictionary, age: float, part: String, value: Variant) -> bool:
 	match part:
@@ -176,6 +189,11 @@ static func put(p: Dictionary, age: float, part: String, value: Variant) -> bool
 				p.hair.id = value
 			else:
 				p[part] = value
+			return true
+		"robe":
+			if not value is String or not value in HERO_CUTS:
+				return false
+			p.robe.id = value
 			return true
 		"hair_colour", "eye_colour", "cloth_colour":
 			var hex := str(value).trim_prefix("#").to_lower()
@@ -201,6 +219,7 @@ static func read(p: Dictionary, age: float, part: String) -> Variant:
 		"hair_colour": return p.hair.col
 		"eye_colour": return p.eyes.col
 		"cloth_colour": return p.robe.col
+		"robe": return p.robe.id
 		"beard": return beard(p, age)
 		"face", "mark", "jewel", "skin": return p[part]
 	if part in BodyShape.sliders(p.gender, age):
@@ -260,6 +279,11 @@ static func beard(p: Dictionary, age: float) -> String:
 static func grown(age: float) -> float:
 	return clampf((age - GROW_FROM) / (Looks.ADULT_AGE - GROW_FROM), 0.0, 1.0)
 
+## The hairstyle on the figure: its own, or the nearest one that is painted from the side ("fights" in parts.json) until
+## the figures are redrawn (DESIGN/57 N1).
+static func fights(gender: String, hair: String) -> String:
+	return String(find("hair", gender, hair).get("fights", hair))
+
 ## What the walking and fighting figure needs: {rig, body, hair, style, robe}. `robe_col` = Looks.robe(sect, rank).
 ## Before 18 height, shoulders, weight and muscle grow bit by bit towards the person's own sliders.
 static func figure(p: Dictionary, age: float, lifespan: float, robe_col: Array) -> Dictionary:
@@ -270,8 +294,8 @@ static func figure(p: Dictionary, age: float, lifespan: float, robe_col: Array) 
 		for s in GROWTH:
 			var own: float = body.get(s, 0.0)
 			body[s] = clampf(lerpf(own * (0.6 if man else 1.0) - float(GROWTH[s]) * (1.3 if man else 1.0), own, t), -1.0, 1.0)
-	return {"rig": Looks.rig(p.gender, age) + ("_village" if drawn("robe", p.gender, p.robe.id) == "village" else ""), "body": BodyShape.aged(body, worn(age, lifespan)),
-		"hair": hair_colour(p, age, lifespan), "style": drawn("hair", p.gender, p.hair.id), "robe": robe_col}
+	return {"rig": Looks.rig(p.gender, age) + ("_village" if drawn("robe", p.gender, p.robe.id) in OWN_CUTS else ""), "body": BodyShape.aged(body, worn(age, lifespan)),
+		"hair": hair_colour(p, age, lifespan), "style": fights(p.gender, drawn("hair", p.gender, p.hair.id)), "robe": robe_col}
 
 ## The portrait: layers back to front, each {tex, mode, col} and `a` where it shows through. mode "hair" replaces the painted blue, "robe" the painted
 ## teal (col = [hue, saturation, value]), "mul" multiplies. Before 18 only a youth face is drawn: the person's own, else
@@ -294,7 +318,7 @@ static func portrait(p: Dictionary, age: float, lifespan: float, robe_col: Array
 	var over := mark in ["veil", "mask"]   # hangs over the collar
 	if worn_mark and not over:
 		out.append({"tex": ART % [g, "mark_" + mark], "mode": "mul", "col": Color.WHITE})
-	if robe == "village" or robe_col.is_empty() or find("robe", g, robe).get("own", false):
+	if robe in OWN_CUTS or robe_col.is_empty() or find("robe", g, robe).get("own", false):
 		out.append({"tex": ART % [g, "robe_" + robe], "mode": "mul", "col": Color.html(p.robe.get("col", "ffffff"))})
 	else:
 		out.append({"tex": ART % [g, "robe_" + robe], "mode": "robe", "col": robe_col})

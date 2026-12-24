@@ -143,7 +143,7 @@ static func nature(p: Dictionary) -> Array:
 	return p.nat if p.has("nat") else OF_TRAIT.get(String(p.get("trait", "")), [0, 0, 0, 0, 0])
 
 static func layers(l: Life, p: Dictionary) -> Array:
-	return Looks.layers(p.look, age(p, l.c.day), lifespan(p), p.sect, p.rank)
+	return Looks.member_layers(p.look, age(p, l.c.day), lifespan(p), p.sect, p.rank, String(p.name), int(p.realm) >= 2)
 
 static func title(p: Dictionary) -> String:
 	return ("Rogue cultivator" if p.sect == "" else "%s of the %s" % [String(Cultivation.RANKS.get(p.rank, "Elder")).capitalize() if p.rank != "elder" else "Elder", p.sect])

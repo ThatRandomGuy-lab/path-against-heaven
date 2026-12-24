@@ -1,17 +1,11 @@
 class_name LoadoutPanel
 extends PanelContainer
 ## Loadout screen (L): basic art from collected manuals; RMB/Q/E techniques, R divine art, F mystical
-## ability, Space movement art; per-slot Auto toggles (all OFF by default). Pauses the game while open.
+## ability, Space movement art; per-slot Auto toggles (all OFF by default). Pauses the game while open. What you change
+## here is kept after the fight; between fights the same sets stand in the character screen, tab Techniques.
 
 var world: CombatWorld
 var _box: VBoxContainer
-
-const LEARNED := {
-	"skill": ["fan", "sword_wall", "swords", "sword_rain", "frost_ring", "spike", "qi_barrier", "heal", "summon_beast"],
-	"divine": ["thunder", "spear_halo", "sword_storm"],
-	"mystic": ["ink_domain"],
-	"move": ["cloud_step", "blink"],
-}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -53,10 +47,10 @@ func _rebuild() -> void:
 	_box.add_child(Ui.label("Basic Art (left click): %s  —  %s × %s" % [art.get("name", "?"), Arts.ELEMENTS[p.element].name, Arts.FORMS[art.form].name], 24))
 	_box.add_child(Ui.label(Affixes.describe(art.get("affixes", []), int(art.get("mastery", 5))), 18, Affixes.GRADE_COL.get(art.get("grade", "mortal"), Color.BLACK).darkened(0.45)))
 	if p.hero:
-		_box.add_child(Ui.label("Collected manuals (click to equip as Basic Art):", 22))
+		_box.add_child(Ui.label("Your manuals (click one to use it as Basic Art):", 22))
 		for m in p.manuals:
 			var row := HBoxContainer.new()
-			row.add_child(Ui.button(m.name, func(): lo.basic = m; p.rebuild_basic(); _rebuild(), m == art))
+			row.add_child(Ui.button(m.name, func(): _use(m), m == art))
 			row.add_child(Ui.label("  [%s]" % m.grade.capitalize(), 18, Affixes.GRADE_COL[m.grade].darkened(0.35)))
 			row.add_child(Ui.label("  " + (", ".join(m.affixes.map(func(k): return Affixes.POOL[k].name)) if m.affixes.size() > 0 else "(no affixes)"), 16))
 			_box.add_child(row)
@@ -83,12 +77,15 @@ func _slot_row(label: String, kind: String, key: String) -> void:
 
 func _cycle(kind: String, key: String) -> void:
 	var lo: Dictionary = world.player.loadout()
-	var list: Array = LEARNED[kind]
-	if key.begins_with("t") and key.length() == 2:
-		var i := int(key.substr(1))
-		lo.techs[i] = list[(list.find(lo.techs[i]) + 1) % list.size()]
-	else:
-		lo[key] = list[(list.find(lo.get(key, "")) + 1) % list.size()]
+	var list: Array = Arts.LEARNED[kind]
+	Arts.put_slot(lo, key, list[(list.find(Arts.in_slot(lo, key)) + 1) % list.size()])
+	_rebuild()
+
+## The basic art is the same in all three sets.
+func _use(m: Dictionary) -> void:
+	for lo in world.player.loadouts:
+		lo.basic = m
+	world.player.rebuild_basic()
 	_rebuild()
 
 func _toggle(key: String) -> void:

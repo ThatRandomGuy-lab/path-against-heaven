@@ -119,6 +119,7 @@ func show_group(g: String) -> void:
 			_colours("Eyes", "eye_colour", PersonLook.EYE_COLS.map(func(r): return r[0]))
 		"Clothes":
 			_note("Your own clothes. You wear them until a sect gives you its robe.")
+			_pictures("robe")
 			_colours("Cloth", "cloth_colour", PersonLook.CLOTHS)
 		"Body":
 			var row := HBoxContainer.new()
@@ -205,10 +206,12 @@ func _sync() -> void:
 		var q := look.duplicate(true)
 		if t[2] == "hair":
 			q.hair.id = t[3]
+		elif t[2] == "robe":
+			q.robe.id = t[3]
 		else:
 			q.face = t[3]
 		var ls := Looks.layers(q, age, 100.0, "", "none")
-		(t[1] as PersonPortrait).show_layers(ls if not ls.is_empty() else PersonLook.hair_only(q), true)
+		(t[1] as PersonPortrait).show_layers(ls if not ls.is_empty() else PersonLook.hair_only(q), t[2] != "robe")
 		var on: bool = PersonLook.read(look, age, t[2]) == t[3]
 		_paint_tile(t[0], Color(0.72, 0.76, 0.7), on)
 		if on:

@@ -6,7 +6,7 @@ extends Control
 signal chosen(id: String)
 signal pressed(action: String)
 
-const BAR := [["Cultivate & tasks", "hub"], ["People", "people"], ["Character (C)", "character"], ["Journal", "journal"], ["Settings", "settings"], ["World map", "map"], ["Save & menu", "menu"]]
+const BAR := [["Cultivate", "hub"], ["People", "people"], ["Character (C)", "character"], ["Techniques", "techniques"], ["Tasks", "tasks"], ["Journal", "journal"], ["World map", "map"], ["Settings", "settings"], ["Save & menu", "menu"]]
 const LIT := Color(1.2, 1.15, 1.02)
 
 var loc := ""
@@ -74,7 +74,7 @@ func _init() -> void:
 	bar.custom_minimum_size = Vector2(1888, 62)
 	add_child(bar)
 	for b in BAR:
-		_button(b[0], func(): pressed.emit(b[1]), bar)
+		_button(b[0], func(): pressed.emit(b[1]), bar).name = "bar_" + b[1]
 	tag = _panel(Vector2.ZERO)
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag_label = Ui.label("", 28)
@@ -129,6 +129,7 @@ func update(life: Life, extra: Array) -> void:
 	if key != _built:
 		_built = key
 		_build(burned, cause)
+	(bar.get_node("bar_tasks") as Button).text = Tasks.label(life)
 	top.text = String(Town.data(loc).wild.name) if wild else String(life.here().get("name", ""))
 	stats.text = "%s · Age %d · %s · %d spirit stones%s" % [Life.date_text(life.c.day), floori(life.c.age_years()), life.c.label(), life.c.spirit_stones,
 		" · Injured: %d days left" % ceili(life.c.injury_days) if life.c.injury_days > 0.0 else ""]

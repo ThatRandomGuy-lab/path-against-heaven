@@ -117,7 +117,7 @@ static func words(l: Life, loc: String) -> String:
 	var known := Souls.where(l, loc).size()
 	var cu := int(x[1]) + int(x[2]) + known
 	if loc in Souls.SECTS.values():
-		return "%s disciples live on this mountain, and %s servants and craftsmen work for them." % [_n(cu), _n(int(x[0]))]
+		return "%s disciples live on this mountain, and %s servants and craftsmen work for them." % [_n(cu), _n(int(x[0])).to_lower()]
 	return "%s people live here, and %s of them are cultivators." % [_n(int(x[0]) + cu), _n(cu)]
 
 ## "about 48,000"

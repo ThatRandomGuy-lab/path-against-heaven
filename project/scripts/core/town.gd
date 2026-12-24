@@ -122,6 +122,9 @@ const DRESS := {"citylord": ["elder", [0.02, 1.0, 0.72]], "guildmaster": ["elder
 	"widow": ["inner", [0.78, 0.6, 0.85]], "pillmaster": ["elder", [0.4, 0.7, 0.8]], "physician": ["inner", [0.45, 0.5, 0.9]], "hallclerk": ["servant", [0.6, 0.35, 0.8]],
 	"captain": ["servant", [0.0, 0.8, 0.7]], "zither": ["disciple", [0.55, 0.35, 1.15]], "appraiser": ["servant", [0.1, 0.5, 0.75]],
 	"furrier": ["servant", [0.06, 0.55, 0.72]], "watcher": ["servant", [0.32, 0.4, 0.6]]}
+## Everybody else wears what fits their trade ("village" if nothing is said).
+const CUT := {"storekeeper": "merchant", "shopkeeper": "merchant", "clothier": "merchant", "taverner": "merchant", "innkeeper": "merchant", "accountant": "scholar", "scholar": "scholar",
+	"storyteller": "wanderer", "pilot": "wanderer", "harbourmaster": "fighter", "guard": "fighter", "herbalist": "wanderer", "hunter": "hunter", "headman": "scholar", "doctor": "scholar"}
 const CITY := ["storekeeper", "fruiter", "clothier", "smith", "journeyman", "pillmaster", "pillclerk", "taverner", "storyteller", "auctioneer", "appraiser", "captain",
 	"citylord", "hallclerk", "physician", "helper", "mistress", "zither", "scholar", "widow", "gardener",
 	"guildmaster", "accountant", "innkeeper", "cook", "harbourmaster", "boatbuilder", "fishseller", "foreman", "pilot"]
@@ -204,6 +207,8 @@ static func _make(l: Life, loc: String, role: String, gen: int, day: float, take
 	var look := PersonLook.make(r, g, "village")
 	if DRESS.has(role):
 		look.robe.id = DRESS[role][0]
+	elif CUT.has(role):
+		look.robe.id = CUT[role]
 	return {"name": "%s %s" % [nm.surname, nm.given], "g": g, "role": role, "gen": gen, "trait": TRAITS[r.randi_range(0, TRAITS.size() - 1)],
 		"born": snappedf(day - age * Cultivation.DAYS_PER_YEAR, 0.1), "dies": snappedf(r.randf_range(68.0, 90.0), 0.1),
 		"look": look, "met": -1.0, "before": ""}

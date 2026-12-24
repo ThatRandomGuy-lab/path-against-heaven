@@ -74,6 +74,7 @@ EXTERNAL night(what)
 EXTERNAL story_end(how)
 EXTERNAL soul(what)
 EXTERNAL soul_is(what)
+EXTERNAL foe(encounter)   // the realm of that fight's enemy: "the sixth layer of Qi Condensation"
 EXTERNAL soul_can(what)
 EXTERNAL soul_do(what)
 

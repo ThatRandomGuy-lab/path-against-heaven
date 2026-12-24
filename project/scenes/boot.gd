@@ -2,7 +2,7 @@ extends Control
 ## M0d menu: dropdowns for every option (no click-cycling), then Start. M1b.2c: Settings opens the shared
 ## Settings panel (window mode lives only there), plus Quit; the build name comes from BUILD_NAME.
 
-const BUILD_NAME := "Playtest build 7"
+const BUILD_NAME := "Playtest build 7.1"
 var opts := {"mode": "map", "element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"}
 var out: Label
 var settings: SettingsPanel

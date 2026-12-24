@@ -181,7 +181,7 @@ static func bidders(l: Life) -> Array:
 		while taken.has("%s %s" % [nm.surname, nm.given]):
 			nm = CharNames.random(g, r, l.c.name)
 		var look := PersonLook.make(r, g, "village")
-		look.robe.id = ["elder", "inner", "village"][i % 3]
+		look.robe.id = ["elder", "inner", "merchant", "wanderer"][i % 4]
 		var p := {"role": "bidder", "i": i, "gen": gen, "name": "%s %s" % [nm.surname, nm.given], "g": g, "title": REGULARS[i][0], "temper": REGULARS[i][1],
 			"born": snappedf(l.c.day - r.randf_range(24.0, 58.0) * Cultivation.DAYS_PER_YEAR, 0.1), "dies": snappedf(r.randf_range(68.0, 90.0), 0.1),
 			"look": look, "dress": [snappedf(r.randf(), 0.01), snappedf(r.randf_range(0.5, 1.0), 0.01), snappedf(r.randf_range(0.55, 0.9), 0.01)]}
@@ -228,7 +228,8 @@ static func finds(l: Life) -> Array:
 		if not Gear.item(id).is_empty() and Gear.item(id).grade != "mortal" and int(l.c.gear[id]) - l.c.equipped.values().count(id) > 0:
 			out.append({"kind": "gear", "id": id})
 	for i in range(1, l.c.manuals.size()):
-		out.append({"kind": "manual", "art": l.c.manuals[i]})
+		if i != l.c.basic_art():
+			out.append({"kind": "manual", "art": l.c.manuals[i]})
 	return out
 
 static func hand_in(l: Life, f: Dictionary) -> bool:
@@ -243,8 +244,10 @@ static func hand_in(l: Life, f: Dictionary) -> bool:
 			l.c.gear.erase(f.id)
 	else:
 		var i := l.c.manuals.find(f.art)
-		if i < 1:
+		if i < 1 or i == l.c.basic_art():
 			return false
+		if i < l.c.art_now:
+			l.c.art_now -= 1
 		l.c.manuals.remove_at(i)
 	var one := f.duplicate(true)
 	one["yours"] = true
