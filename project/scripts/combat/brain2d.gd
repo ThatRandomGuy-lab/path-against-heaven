@@ -180,6 +180,8 @@ func _think() -> void:
 			if not me.tech_ready(id) or (me.qi - d.get("qi", 0) < p.qi_floor and d.slot != "divine"):
 				continue
 			if not sensible(id, d, dist, target):
+				if String(d.slot) == "skill" and id != "heal" and dist > float(d.get("range", 0.0)) and float(d.get("range", 0.0)) > 0.0 and sensible(id, d, float(d.range) * 0.8, target):
+					_close_in = float(d.range) * 0.8   # the art is ready but does not reach: step in
 				continue
 			_press(key)
 			break

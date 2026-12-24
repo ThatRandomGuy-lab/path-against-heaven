@@ -198,7 +198,7 @@ func _initialize() -> void:
 	check(not wolf.visible, "defeated enemies dissolve and leave the field")
 	var pine := -1
 	for k in wd.props.size():
-		if wd.props[k].name == "ink_pine": pine = k; break
+		if wd.props[k].name == "pine": pine = k; break
 	var pp: Vector2 = wd.props[pine].pos
 	var before := wd.bullets.count
 	wd.bullets.spawn(pp + Vector2(-300, -62), Vector2(900, 0), 12, 10, 0, Arts.Shape.SWORD, Color.WHITE, 2.0, 1, {"fx": {}, "owner": wd.hero, "knock": 0.0})

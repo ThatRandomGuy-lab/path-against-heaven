@@ -64,7 +64,7 @@ func _run() -> void:
 	for x in ["flame_qi", "flowing_qi", "sharp_qi", "green_qi", "heavy_qi", "mountain_drop", "returning_crane", "still_mountain"]:
 		for pts in [0.0, 700.0]:
 			var lx := life(20); lx.c.arts = {x: pts, "crane_step": 0.0}; lx.c.sets = Arts.empty_sets(x); lx.c.sets[0].move = "crane_step"
-			var rx := fight(lx, "event:rogue_toll", 60.0, 9)
+			var rx := fight(lx, "event:bandits", 60.0, 9)
 			if int(rx.casts.get(x, 0)) < 1: bad2.append(x)
 	check(bad2.is_empty(), "the new arts are used in a fight %s" % [bad2])
 	# how hard are the first fights?

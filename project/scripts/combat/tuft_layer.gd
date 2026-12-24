@@ -5,6 +5,7 @@ extends Node2D
 
 var tufts: Array = []   # {pos, size, blades:[{ang, len, bend, w}], col}
 
+var tint := Color.WHITE   # the arena's own grass
 func build(points: Array, rng: RandomNumberGenerator) -> void:
 	tufts.clear()
 	for p in points:
@@ -18,7 +19,7 @@ func build(points: Array, rng: RandomNumberGenerator) -> void:
 				"bend": rng.randf_range(-0.5, 0.5), "w": rng.randf_range(2.2, 3.6) * size})
 		var g := rng.randf_range(0.0, 1.0)
 		tufts.append({"pos": p, "blades": blades,
-			"col": Color(0.30 + 0.08 * g, 0.36 + 0.10 * g, 0.28 + 0.04 * g, rng.randf_range(0.65, 0.85))})
+			"col": Color(0.34 + 0.2 * g, 0.56 + 0.18 * g, 0.24 + 0.08 * g) * tint})
 	queue_redraw()
 
 func _draw() -> void:

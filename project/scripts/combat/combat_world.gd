@@ -46,7 +46,7 @@ var flee_cd := 0.0
 var fleeing := false
 var _hostile_cache := {}
 var _frame := 0
-var _prop_set := "baishou"
+var _prop_set := "kit"
 var combo_glyphs := 0
 var situational := "none"         # "friend": a friend happens to be nearby (prototype stand-in for the world sim)
 var _friend_joined := false
@@ -367,9 +367,8 @@ func _build_ground(opts: Dictionary) -> void:
 	var g: Dictionary = GROUNDS[ground_id]
 	ground_band = g.band
 	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
-	_prop_set = look.set if FileAccess.file_exists("res://art/props/%s/props.json" % look.set) else "baishou"
 	title = "Hunt · %s" % g.name
-	zoom_target = 0.72
+	zoom_target = 1.0
 	# M1a.2: a smaller ground (5/7 of Baishou's old size) with 3 packs: a hunt takes about 1–2 minutes
 	var S := GROUND_SCALE
 	bounds = Rect2(0, 0, 4200 * S, 2800 * S)
@@ -412,8 +411,6 @@ func _build_ground(opts: Dictionary) -> void:
 ## Edge woods / rocks for a ground's prop set (fight zones stay open).
 func _ground_props(clear_zones: Array) -> void:
 	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
-	if _prop_set != look.set:   # this ground's prop set is missing: fall back to Baishou's
-		look = GROUND_LOOK.baishou
 	var big: Array = look.edge
 	var mid: Array = look.rock
 	var decal: Array = look.get("decal", [])
@@ -452,7 +449,7 @@ func _build_map(opts: Dictionary) -> void:
 		_build_ground(opts)
 		return
 	title = "Hunt · Baishou Forest"
-	zoom_target = 0.72
+	zoom_target = 1.0
 	bounds = Rect2(0, 0, 4200, 2800)
 	if not headless:
 		_make_ground()
@@ -498,7 +495,8 @@ func _build_map(opts: Dictionary) -> void:
 
 func _build_duel(opts: Dictionary, foe: String) -> void:
 	title = "Duel · Qingxu Sect training ring" if foe == "rival" else "Life-and-Death Duel · Haigu Desert"
-	zoom_target = 1.15 if foe == "rival" else 0.95
+	zoom_target = 1.15 if foe == "rival" else 1.1
+	look_id = "beast_garden" if foe == "rival" else "hills"
 	bounds = Rect2(0, 0, 2400, 1500)
 	arena_center = Vector2(1200, 760)
 	arena_radius = 640.0
@@ -506,7 +504,7 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
 		_make_ground()
 	for i in 6:
 		var a := TAU * i / 6.0 + 0.5
-		var kind := ("bamboo" if i % 2 == 0 else _tree()) if foe == "rival" else _rock()
+		var kind := ("plum" if i % 2 == 0 else _tree()) if foe == "rival" else _rock()
 		add_prop(kind, arena_center + Vector2(cos(a) * 980, sin(a) * 690))
 	_scatter_decals(14, 5, [[arena_center, arena_radius * 0.55]])
 	_make_hero(arena_center + Vector2(-420, 0), opts)
@@ -525,7 +523,8 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
 ## the Golden Core, nine for the Nascent Soul (opts.trib, from GoldenCore.STORMS).
 func _build_tribulation(opts: Dictionary) -> void:
 	title = String(_storm().title)
-	zoom_target = 0.95
+	zoom_target = 1.1
+	look_id = "storm"
 	bounds = Rect2(0, 0, 2400, 1500)
 	arena_center = Vector2(1200, 760)
 	arena_radius = 640.0
@@ -693,10 +692,12 @@ func _scatter_decals(n_tufts: int, n_pebbles: int, keep_clear: Array) -> void:
 		var layer := TuftLayer.new()
 		layer.z_index = -19
 		add_child(layer)
+		var gl: Dictionary = GROUND_LOOK.get(look_id if look_id != "" else ground_id, GROUND_LOOK.baishou)
+		if float(gl.k) > 0.5:   # dry, red or stone-grey tufts where the ground is no meadow
+			layer.tint = Color(gl.base.r / 0.42, gl.base.g / 0.62, gl.base.b / 0.30).lerp(Color.WHITE, 0.25)
+			layer.tint.a = 1.0
 		layer.build(pts, rng)
 	var pebs: Array = _prop_meta().keys().filter(func(k): return k.begins_with("peb_"))
-	if pebs.is_empty():
-		pebs = _prop_meta("baishou").keys().filter(func(k): return k.begins_with("peb_")).map(func(k): return "baishou/" + k)
 	if pebs.is_empty():
 		return
 	var placed := 0
@@ -710,10 +711,10 @@ func _scatter_decals(n_tufts: int, n_pebbles: int, keep_clear: Array) -> void:
 		placed += 1
 
 func _tree() -> String:
-	return ["ink_pine", "ink_broad", "ink_pine2", "ink_vine"][rng.randi_range(0, 3)]
+	return ["pine", "broad", "fir", "pine"][rng.randi_range(0, 3)]
 
 func _rock() -> String:
-	return ["rock1", "rock2", "ink_rock"][rng.randi_range(0, 2)]
+	return ["rocks", "crag", "rocks_dark"][rng.randi_range(0, 2)]
 
 func _near_path(p: Vector2, d: float) -> bool:
 	for i in path_pts.size() - 1:
@@ -726,20 +727,22 @@ var path_pts: Array = PATH
 const PATH := [Vector2(300, 1550), Vector2(900, 1450), Vector2(1500, 1350), Vector2(2100, 1500), Vector2(2700, 1450), Vector2(3200, 1100), Vector2(3550, 850)]
 
 ## Per-ground look: painted detail texture, wash palette and prop set (M1a.1 hunting grounds).
+## V3 (DESIGN/43): every arena in the look of the story scenes. base/tone colour the ground, prop colours trees and rocks, light = ArenaLight.
 const GROUND_LOOK := {
-	"baishou": {"tex": "ink_earth", "set": "baishou", "edge": ["ink_pine", "ink_broad", "ink_pine2", "ink_vine"], "rock": ["rock1", "rock2", "ink_rock"]},
-	"hills": {"tex": "hills_earth", "set": "hills", "paper": Color(0.87, 0.83, 0.74), "green": Color(0.8, 0.76, 0.6), "dark": Color(0.76, 0.69, 0.6), "path": Color(0.8, 0.7, 0.56),
-		"edge": ["hill_pine", "hill_pine", "hill_shrub", "baishou/ink_pine2"], "rock": ["spire1", "spire2", "baishou/rock1", "baishou/rock2"]},
-	"ravine": {"tex": "ravine_gravel", "set": "ravine", "paper": Color(0.82, 0.81, 0.78), "green": Color(0.72, 0.74, 0.7), "dark": Color(0.64, 0.63, 0.61), "path": Color(0.74, 0.72, 0.67),
-		"edge": ["dead1", "dead2", "pillar1", "pillar2"], "rock": ["boulder1", "boulder2", "rubble1", "rubble2", "pillar1"]},
-	"marsh": {"tex": "marsh_mud", "set": "marsh", "paper": Color(0.76, 0.8, 0.72), "green": Color(0.62, 0.7, 0.58), "dark": Color(0.55, 0.6, 0.54), "path": Color(0.66, 0.64, 0.52),
-		"edge": ["swamp_tree1", "swamp_tree2", "reeds1", "reeds2", "baishou/ink_vine"], "rock": ["reeds1", "reeds2", "baishou/ink_rock"], "decal": ["pool1", "pool2"]},
-	"beast_garden": {"tex": "cliffs_stone", "set": "cliffs", "paper": Color(0.84, 0.87, 0.8), "green": Color(0.72, 0.8, 0.68), "dark": Color(0.68, 0.72, 0.66), "path": Color(0.8, 0.78, 0.7),
-		"edge": ["cliff_pine", "baishou/ink_pine2", "baishou/ink_broad", "crag2"], "rock": ["shard1", "shard2", "baishou/rock1"]},
-	"blood_pens": {"tex": "marsh_mud", "set": "marsh", "paper": Color(0.8, 0.74, 0.7), "green": Color(0.68, 0.6, 0.56), "dark": Color(0.58, 0.5, 0.48), "path": Color(0.7, 0.6, 0.52),
-		"edge": ["swamp_tree1", "swamp_tree2", "reeds1", "baishou/ink_vine"], "rock": ["reeds2", "ravine/boulder2", "baishou/ink_rock"], "decal": ["pool1"]},
-	"cliffs": {"tex": "cliffs_stone", "set": "cliffs", "paper": Color(0.86, 0.87, 0.88), "green": Color(0.76, 0.8, 0.8), "dark": Color(0.7, 0.72, 0.76), "path": Color(0.8, 0.79, 0.75),
-		"edge": ["cliff_pine", "crag1", "crag2", "baishou/ink_pine2"], "rock": ["shard1", "shard2", "crag1", "ravine/boulder1"]},
+	"baishou": {"tone": Color(1, 1, 1), "base": Color(0.30, 0.50, 0.25), "k": 0.25, "edge": ["broad", "pine", "broad", "crag"], "rock": ["rocks", "herb", "reeds", "rocks"]},
+	"hills": {"tone": Color(1.12, 1.0, 0.86), "base": Color(0.62, 0.50, 0.24), "k": 0.72, "dirt": [Color(0.52, 0.38, 0.25), Color(0.62, 0.47, 0.31)],
+		"edge": ["maple", "gold", "larch", "gold", "crag"], "rock": ["rocks", "log", "rocks", "stele"], "warm": Color(1.0, 0.74, 0.36, 0.30), "leaf": [Color("e0862c"), Color("d2452a"), Color("f0bc4c")]},
+	"ravine": {"tex": "ravine_gravel", "patch": 0.45, "tone": Color(0.80, 0.80, 0.84), "base": Color(0.40, 0.39, 0.38), "k": 0.9, "dirt": [Color(0.40, 0.37, 0.36), Color(0.49, 0.46, 0.44)],
+		"edge": ["crag", "fir", "crag", "bare", "pine"], "rock": ["rocks", "rocks_dark", "bones"], "ray": Color(0.9, 0.95, 1.0, 0.5), "warm": Color(0.85, 0.92, 1.0, 0.14), "leaf": [Color("c9c4b8"), Color("a59f94")]},
+	"marsh": {"tone": Color(0.80, 0.82, 0.86), "base": Color(0.27, 0.33, 0.27), "k": 0.84, "dirt": [Color(0.24, 0.21, 0.20), Color(0.32, 0.27, 0.25)], "prop": Color(0.78, 0.82, 0.86),
+		"edge": ["bare", "reeds_dark", "bare", "reeds"], "rock": ["reeds", "reeds_dark", "bones", "rocks_dark"], "ray": Color(0.7, 0.9, 0.7, 0.26), "warm": Color(0.5, 0.8, 0.5, 0.12), "dark": Color(0.03, 0.06, 0.07, 0.85), "leaf": [Color("8fae7c"), Color("6c8a78")]},
+	"beast_garden": {"tone": Color(1.04, 1.04, 1.0), "base": Color(0.36, 0.55, 0.42), "k": 0.4, "edge": ["plum", "pine", "broad", "pillar"], "rock": ["rocks", "crystal", "herb"], "leaf": [Color("f4b8cc"), Color("f8d4de"), Color("b7d75a")]},
+	"blood_pens": {"tone": Color(0.86, 0.78, 0.80), "base": Color(0.29, 0.20, 0.19), "k": 0.95, "dirt": [Color(0.33, 0.10, 0.10), Color(0.44, 0.14, 0.13)], "prop": Color(0.9, 0.72, 0.72),
+		"edge": ["bare_red", "red_crag", "bare_red"], "rock": ["bones", "rocks_dark", "reeds_dark"], "ray": Color(1.0, 0.4, 0.3, 0.3), "warm": Color(1.0, 0.34, 0.2, 0.14), "dark": Color(0.08, 0.0, 0.03, 0.85), "leaf": [Color("d8553a"), Color("7e2a24")]},
+	"cliffs": {"tex": "ravine_gravel", "patch": 0.4, "tone": Color(0.84, 0.95, 1.12), "base": Color(0.36, 0.40, 0.45), "k": 0.9, "dirt": [Color(0.36, 0.36, 0.40), Color(0.45, 0.45, 0.49)],
+		"edge": ["crag", "fir", "pine", "crag"], "rock": ["rocks", "rocks_dark", "crystal"], "ray": Color(0.8, 0.88, 1.0, 0.4), "warm": Color(0.6, 0.75, 1.0, 0.16), "leaf": [Color("cfe0f2"), Color("9fb8d0")]},
+	"storm": {"tex": "ravine_gravel", "patch": 0.5, "tone": Color(0.52, 0.54, 0.74), "base": Color(0.32, 0.33, 0.42), "k": 0.94, "dirt": [Color(0.20, 0.20, 0.27), Color(0.28, 0.28, 0.35)], "prop": Color(0.6, 0.64, 0.82),
+		"edge": ["crag", "bare", "crag"], "rock": ["rocks_dark", "pillar"], "ray": Color(0, 0, 0, 0), "warm": Color(0.45, 0.4, 0.9, 0.18), "dark": Color(0.02, 0.02, 0.09, 0.92), "storm": true},
 }
 var ground_id := ""
 var look_id := ""   # M1b encounters: the region's look without a hunting ground's stats
@@ -839,9 +842,8 @@ func _build_encounter(opts: Dictionary) -> void:
 	look_id = ground_id if ground_id != "" else String(REGION_LOOK.get(String(opts.get("region", "qinghe")), "baishou"))
 	ground_band = opts.get("band", [1, 5])
 	var look: Dictionary = GROUND_LOOK.get(look_id, GROUND_LOOK.baishou)
-	_prop_set = look.set if FileAccess.file_exists("res://art/props/%s/props.json" % look.set) else "baishou"
 	title = enc.name
-	zoom_target = 0.95
+	zoom_target = 1.1
 	bounds = Rect2(0, 0, 2600, 1700)
 	arena_center = Vector2(1300, 870)
 	arena_radius = 760.0
@@ -894,15 +896,24 @@ func _make_ground() -> void:
 	rect.position = bounds.position
 	rect.z_index = -50
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/ground.gdshader")
+	mat.shader = load("res://shaders/ground_kit.gdshader")
 	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
 	if look_id != "":
 		look = GROUND_LOOK.get(look_id, GROUND_LOOK.baishou)
-	var tex_path := "res://art/ground/%s.jpg" % look.tex
-	mat.set_shader_parameter("detail_tex", load(tex_path if ResourceLoader.exists(tex_path) else "res://art/ground/ink_earth.jpg"))
-	for k in [["paper", "paper"], ["green", "wash_green"], ["dark", "wash_dark"], ["path", "path_col"]]:
+	mat.set_shader_parameter("grass_tex", load("res://art/ground/%s.jpg" % look.get("tex", "dh_grass")))
+	mat.set_shader_parameter("patch_k", look.get("patch", 1.0))
+	mat.set_shader_parameter("tone", look.tone)
+	mat.set_shader_parameter("base", look.base)
+	mat.set_shader_parameter("base_k", look.k)
+	if look.has("dirt"):
+		mat.set_shader_parameter("dirt_a", look.dirt[0])
+		mat.set_shader_parameter("dirt_b", look.dirt[1])
+	_prop_tone = look.get("prop", Color.WHITE)
+	var light := ArenaLight.new()
+	for k in [["ray", "ray"], ["warm", "warm"], ["dark", "edge"], ["leaf", "leaf"], ["storm", "storm"]]:
 		if look.has(k[0]):
-			mat.set_shader_parameter(k[1], look[k[0]])
+			light.set(k[1], look[k[0]])
+	add_child(light)
 	mat.set_shader_parameter("map_size", bounds.size)
 	for k in [["noise_big", 0.004], ["noise_small", 0.03]]:
 		var nt := NoiseTexture2D.new()
@@ -941,6 +952,7 @@ func _make_ground() -> void:
 	add_child(rect)
 
 var _ink_mat: ShaderMaterial
+var _prop_tone := Color.WHITE
 func add_prop(full_name: String, pos: Vector2) -> void:
 	var sp := _split_prop(full_name)
 	var pset: String = sp[0]
@@ -962,7 +974,15 @@ func add_prop(full_name: String, pos: Vector2) -> void:
 		return
 	if _ink_mat == null:
 		_ink_mat = ShaderMaterial.new()
-		_ink_mat.shader = load("res://shaders/ink_prop.gdshader")
+		_ink_mat.shader = load("res://shaders/prop_kit.gdshader")
+		_ink_mat.set_shader_parameter("tone", _prop_tone)
+	if pset == "kit" and meta.get("solid", true):   # its shadow on the ground
+		var sh := Sprite2D.new()
+		sh.texture = load("res://art/scene/fx_shadow.png")
+		sh.position = pos + Vector2(18, -6)
+		sh.scale = Vector2(float(meta.size[0]) / 460.0, 0.75)
+		sh.z_index = -18
+		add_child(sh)
 	var s := Sprite2D.new()
 	s.texture = load("res://art/props/%s/%s.png" % [pset, name])
 	s.centered = false
@@ -1106,7 +1126,7 @@ func step(dt: float) -> void:
 	_step_fx(dt)
 	if camera:
 		var engaged := boss != null and boss.alive() and boss.aggro and mode == "map"
-		var zt := 0.85 if engaged else zoom_target
+		var zt := 0.95 if engaged else zoom_target
 		camera.zoom = camera.zoom.lerp(Vector2.ONE * zt, clampf(dt * 2.0, 0, 1))
 		var lead := (get_global_mouse_position() - player.position).limit_length(300.0) * 0.25 if not player_auto else Vector2.ZERO
 		var focus := player.position
@@ -2626,12 +2646,11 @@ class FxLayer extends Node2D:
 			var a: float = 1.0 - e.t / e.life
 			match e.type:
 				"text":
-					# readable on the pale ground: light paper outline, light colours pushed darker
-					var c: Color = e.col
-					if c.get_luminance() > 0.55:
-						c = c.darkened(0.55)
-					draw_string_outline(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, 5, Color(0.97, 0.95, 0.9, 0.9 * a))
-					draw_string(font, e.pos - Vector2(200, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 400, e.size, Color(c, a))
+					# readable on the painted ground: light letters with a dark edge
+					var c: Color = e.col.lightened(0.6)
+					var fs := int(e.size * 1.3)
+					draw_string_outline(font, e.pos - Vector2(250, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 500, fs, 9, Color(0.05, 0.03, 0.05, 0.9 * a))
+					draw_string(font, e.pos - Vector2(250, 0), e.text, HORIZONTAL_ALIGNMENT_CENTER, 500, fs, Color(c, a))
 				"spark":
 					draw_circle(e.pos, 10.0 + 26.0 * (1.0 - a), Color(e.col, 0.5 * a))
 				"arc":

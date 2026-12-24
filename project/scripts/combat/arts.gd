@@ -61,7 +61,7 @@ const TECH := {
 	"sharp_qi":     {"name": "Sharp Metal Qi", "zh": "锐金诀",      "short": "Sharp",   "slot": "skill",  "qi": 11, "ds": 0,  "cd": 3.0,  "range": 700.0, "cast": 0.15},
 	"green_qi":     {"name": "Green Wood Qi", "zh": "青木诀",       "short": "Green",   "slot": "skill",  "qi": 11, "ds": 0,  "cd": 3.2,  "range": 640.0, "cast": 0.2},
 	"heavy_qi":     {"name": "Heavy Earth Qi", "zh": "厚土诀",      "short": "Heavy",   "slot": "skill",  "qi": 12, "ds": 0,  "cd": 3.4,  "range": 480.0, "cast": 0.3},
-	"mountain_drop": {"name": "Thousand-Pound Drop", "zh": "千斤坠", "short": "Drop",   "slot": "skill",  "qi": 18, "ds": 0,  "cd": 7.0,  "range": 420.0, "cast": 0.3},
+	"mountain_drop": {"name": "Mountain Drop", "zh": "千斤坠", "short": "Drop",   "slot": "skill",  "qi": 18, "ds": 0,  "cd": 7.0,  "range": 420.0, "cast": 0.3},
 	"returning_crane": {"name": "Returning Crane", "zh": "归鹤",    "short": "Crane",   "slot": "skill",  "qi": 16, "ds": 0,  "cd": 5.0,  "range": 600.0, "cast": 0.2},
 	"still_mountain": {"name": "Still Mountain Stance", "zh": "不动如山", "short": "Still", "slot": "skill", "qi": 24, "ds": 0, "cd": 14.0, "range": 0.0,  "cast": 0.2},
 	# --- divine arts (F): no cooldown, need a full charge ---

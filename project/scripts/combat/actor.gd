@@ -354,6 +354,12 @@ func step(dt: float) -> void:
 	_view()
 
 func _enter(s: String, dur := 0.0) -> void:
+	if hero and state == "cast" and not s in ["cast", "ult"] and not _cast_done and _cast_id != "":   # broken off before it was released: Qi comes back, ready again soon
+		_cast_done = true
+		var cd: Dictionary = Arts.tech(_cast_id)
+		qi = minf(max_qi, qi + float(cd.get("qi", 0)) * qi_cost_mult)
+		if cds.has(_cast_id):
+			cds[_cast_id] = minf(cds[_cast_id], 1.0)
 	state = s
 	state_t = 0.0
 	state_dur = dur
@@ -967,6 +973,11 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, radius * (2.2 + 0.3 * pulse), 0, TAU, 40, Color(aura_col, 0.45), 3.0)
 		draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	var sh := 1.4 if kind != "swarm" else 1.1
+	if alive() and not ghost:   # a soft light behind each fighter: pale for your side, red for the enemy
+		var gs := Vector2(maxf(radius * 2.3, body_h * 0.5), body_h * 0.72)
+		draw_set_transform(Vector2(0, -body_h * 0.5 - fly_h), 0, Vector2(gs.x / 100.0, gs.y / 100.0))
+		for gi in 8:
+			draw_circle(Vector2.ZERO, 100.0 - gi * 11.0, Color(1.0, 0.96, 0.78, 0.055) if team == 0 else Color(1.0, 0.32, 0.18, 0.07))
 	draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.35))
 	draw_circle(Vector2.ZERO, radius * sh, Color(0, 0, 0, 0.3 if not ghost else 0.15))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
