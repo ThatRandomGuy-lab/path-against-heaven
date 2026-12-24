@@ -329,6 +329,9 @@ func _continue() -> void:
 				s[kv[0].strip_edges()] = kv[1].strip_edges()
 		if s.size() == 1 and s.text == "":
 			continue
+		if s.size() == 1 and not _queue.is_empty() and String(_queue[-1].text) != "" and not _queue[-1].has("fight"):
+			_queue[-1].text += "\n\n" + String(s.text)   # a line without a tag belongs to the one before it: one click for both
+			continue
 		_queue.append(s)
 		if s.has("fight"):
 			break
@@ -376,12 +379,12 @@ func _show_choices() -> void:
 				lbl += "\n      天眼 · " + fate
 			_choice_button(lbl, func(): _choose(idx, t))
 
-## *Words* between asterisks are stressed or written words: shown slanted.
+## *Words* between asterisks are stressed or written words, «words» are your own thoughts: shown slanted.
 static var _emph_re: RegEx
 static func _emph(t: String) -> String:
 	if _emph_re == null:
 		_emph_re = RegEx.create_from_string("\\*([^*\\n]+)\\*")
-	return _emph_re.sub(t, "[i]$1[/i]", true)
+	return _emph_re.sub(t, "[i]$1[/i]", true).replace("«", "[i]").replace("»", "[/i]")
 
 func _choice_button(t: String, cb: Callable) -> Button:
 	var b := Ui.button(t.replace("*", ""), cb)

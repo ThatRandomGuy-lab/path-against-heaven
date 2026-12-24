@@ -23,7 +23,27 @@
 
 ---
 
-## Part 0 — How it must sound (2026-12-23, wins over everything below)
+## Style B — like a web novel (2026-12-24, your decision; wins over everything below)
+
+You read our events in build 7 and said: "text feel too prose and bookish instead the usual xianxia feel". You chose sample B.
+
+1. **Short paragraphs.** One to three sentences, most of them under twelve words. A shock stands alone in its own line.
+2. **Strength first.** Whoever could fight you gets their realm in the first lines, and you react to it. Use `{foe("...")}` so that text and fight agree.
+3. **Your own thoughts** in «angle marks» (shown slanted): you count, you sneer, you are afraid, you are greedy. One to three in a scene.
+4. **Half of the text is speech.** People boast, threaten, beg and lose face openly. "You are courting death!"
+5. **Description: two sentences for a whole scene,** and only what matters.
+6. **Numbers.** Layers, spirit stones, years, days. "Twenty? That is two months of cultivation!"
+7. **Words of the genre,** a different one each time: a cold snort · killing intent · spiritual pressure · cupped fists · Senior, Junior, Fellow Daoist, this old man · trash, a toad that wants to eat swan meat · eyes but does not see Mount Tai · face.
+8. **Crowds** answer with gasps and short shouts.
+9. **End on a gain, a threat or a question.**
+10. **Not everything shouts.** Love scenes, grief and the main story use rules 1 to 3 and 6, but stay calm. One scene, one loud person.
+11. **A third shorter** than before. If a sentence only paints a mood, cut it.
+
+**Technique:** a line with `# mood:` starts a new click. Lines without a tag belong to the line above and appear together with it, so three short lines are one click. After a rewrite run `python3 tools/inkc/skeleton.py <file>`: it shows every effect or choice that got lost.
+
+---
+
+## Part 0 — How it must sound (2026-12-23; where it disagrees with style B, style B wins)
 
 **Why:** you said the writing felt "weird and awkward". So five chapters of official xianxia translations (by Er Gen, on wuxiaworld.com) were read and measured against our own events. Only the technique was studied; no sentence, name or plot may be taken from them.
 
