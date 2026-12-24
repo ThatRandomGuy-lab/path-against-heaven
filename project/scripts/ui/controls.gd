@@ -4,11 +4,11 @@ extends RefCounted
 
 const KEYS := {
 	"move_left": [KEY_A], "move_right": [KEY_D], "move_up": [KEY_W], "move_down": [KEY_S],
-	"tech_q": [KEY_Q], "tech_e": [KEY_E], "divine": [KEY_R], "mystic": [KEY_F],
+	"tech_q": [KEY_Q], "tech_e": [KEY_E], "tech_r": [KEY_R], "divine": [KEY_F], "mystic": [KEY_G],
 	"move_art": [KEY_SPACE], "ward": [KEY_SHIFT],
 	"item1": [KEY_1], "item2": [KEY_2], "item3": [KEY_3], "item4": [KEY_4], "item5": [KEY_5],
 	"swap": [KEY_TAB], "auto_toggle": [KEY_T], "flee": [KEY_X],
-	"cmd_focus": [KEY_F1], "cmd_guard": [KEY_F2], "cmd_fallback": [KEY_F3], "take_over": [KEY_G],
+	"cmd_focus": [KEY_F1], "cmd_guard": [KEY_F2], "cmd_fallback": [KEY_F3], "take_over": [KEY_F4],
 	"pause": [KEY_ESCAPE], "loadout": [KEY_L],
 	"talent_v": [KEY_V], "talent_b": [KEY_B], "talent_n": [KEY_N],   # M1b.2: physique, bone, eye skills
 	"artifact_z": [KEY_Z], "artifact_c": [KEY_C],                      # M1b.2b: artifacts

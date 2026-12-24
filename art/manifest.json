@@ -18274,5 +18274,167 @@
     "seed": null
    }
   ]
+ },
+ "SK2-crane_step": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014143699-l4ue",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171056,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, white crane wing and a swirl of wind above clouds, motion streaks, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-crane_step_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-crane_step_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-flowing_qi": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014143738-kky6",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171007,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, three curling waves of bright blue water in a fan, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-flowing_qi_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-flowing_qi_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-green_qi": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014143473-cdlb",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171021,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, six glowing emerald leaves swirling in a spiral, vines of light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-green_qi_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-green_qi_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-sharp_qi": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014143081-d8s2",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171014,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, six thin golden needles of light flying in a row, metallic sparks, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-sharp_qi_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-sharp_qi_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-flame_qi": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014142920-9c6i",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171000,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, five tongues of orange flame flying forward like spirits, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-flame_qi_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-flame_qi_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-heavy_qi": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014143802-2tfu",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171028,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, one huge glowing brown rock wrapped in golden earth energy, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-heavy_qi_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-heavy_qi_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-mountain_drop": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014143811-shrr",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171035,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a dark stone mountain crashing down, shockwave ring of dust, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-mountain_drop_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-mountain_drop_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-still_mountain": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014143892-xk87",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171049,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a calm blue mountain inside a round golden shield of light, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-still_mountain_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-still_mountain_1.jpg",
+    "seed": null
+   }
+  ]
+ },
+ "SK2-returning_crane": {
+  "batch": "batch18a_art_icons",
+  "workflow": "1744820-20261224014143821-csfe",
+  "status": "succeeded",
+  "buzz": 20.0,
+  "seed": 171042,
+  "prompt": "masterpiece, very aesthetic, safe, xianxia, cultivation technique, game icon, symbolic emblem, a white crane made of light flying in a circle, trailing feathers, centered, dark background, glowing",
+  "images": [
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-returning_crane_0.jpg",
+    "seed": null
+   },
+   {
+    "path": "art/raw/batch18a_art_icons/SK2-returning_crane_1.jpg",
+    "seed": null
+   }
+  ]
  }
 }

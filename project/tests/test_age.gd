@@ -107,7 +107,8 @@ func _initialize() -> void:
 					rig.apply_look(f)
 					rig.animate({"move": "run", "t": 0.2}, 0.03)
 					var tex: String = (rig.bones.head.get_child(0) as Sprite2D).texture.resource_path
-					if (o.id != "high_tail") != tex.contains("/hair/" + o.id) or f.rig.ends_with("_village") != (sect[0] == "") or f.rig.begins_with("f_adult") and age3 < 18.0:
+					var st := PersonLook.fights(g3, o.id)
+					if (st != "high_tail") != tex.contains("/hair/" + (st if st != "high_tail" else "nothing")) or f.rig.ends_with("_village") != (sect[0] == "") or f.rig.begins_with("f_adult") and age3 < 18.0:
 						wrong.append("%s %s %s" % [f.rig, o.id, tex])
 					rig.free()
 	check(wrong.is_empty(), "the fighter has the chosen hairstyle, in village clothes or the sect's robe (%s)" % str(wrong.slice(0, 2)))

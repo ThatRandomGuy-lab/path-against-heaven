@@ -394,14 +394,14 @@ func _draw() -> void:
 	var lo := p.loadout()
 	var slots := [
 		["LMB", "basic", Arts.FORMS[lo.get("basic", {}).get("form", "spell")].name + " · " + Arts.ELEMENTS[p.element].name],
-		["RMB", "t0", ""], ["Q", "t1", ""], ["E", "t2", ""], ["R", "divine", ""], ["F", "mystic", ""],
+		["RMB", "t0", ""], ["Q", "t1", ""], ["E", "t2", ""], ["R", "t3", ""], ["F", "divine", ""], ["G", "mystic", ""],
 	]
-	var x0 := 960.0 - 400.0
-	_panel(Rect2(x0 - 16, 938, 6 * SLOT_STEP + 2 * 76 + 72, 134), 16)
+	var x0 := 960.0 - 450.0
+	_panel(Rect2(x0 - 16, 938, 7 * SLOT_STEP + 2 * 76 + 72, 134), 16)
 	for i in slots.size():
 		_skill_box(Vector2(x0 + i * SLOT_STEP, 952), slots[i], p)
-	_util_box(Vector2(x0 + 6 * SLOT_STEP + 26, 960), "Space", Arts.tech(lo.get("move", "")).get("short", "Move"), p.stamina, p.max_stamina, true)
-	_util_box(Vector2(x0 + 6 * SLOT_STEP + 26 + 76, 960), "Shift", "Ward", p.qi, p.max_qi, false, p.warding())
+	_util_box(Vector2(x0 + 7 * SLOT_STEP + 26, 960), "Space", Arts.tech(lo.get("move", "")).get("short", "Move"), p.stamina, p.max_stamina, true)
+	_util_box(Vector2(x0 + 7 * SLOT_STEP + 26 + 76, 960), "Shift", "Ward", p.qi, p.max_qi, false, p.warding())
 	_talent_bar(p)
 	_at(0, ey)
 	_quick_items()
@@ -457,7 +457,7 @@ func _companions(p: Actor) -> void:
 	if world.party.size() <= 1:
 		return
 	var cmd: String = world.party[1].command if world.party[1] != p else (world.party[0].command if world.party.size() > 0 else "focus")
-	var items := [["F1 Focus", "focus"], ["F2 Guard Me", "guard"], ["F3 Fall Back", "fallback"], ["G Take Over", ""]]
+	var items := [["F1 Focus", "focus"], ["F2 Guard Me", "guard"], ["F3 Fall Back", "fallback"], ["F4 Take Over", ""]]
 	var cx := 14.0
 	for it2 in items:
 		var w := _font().get_string_size(it2[0], HORIZONTAL_ALIGNMENT_LEFT, -1, grown(13)).x + 16

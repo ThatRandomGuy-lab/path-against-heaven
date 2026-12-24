@@ -31,7 +31,7 @@ extends RefCounted
 ## Not modelled: outsider tasks (the bot joins young or stays out), loot from human foes in event fights (auto fights give no stones or spoils), the dark path,
 ## gear and attribute pills. The Blood Altar is never entered in Qi Condensation.
 
-const LIVES_PER_START := 20
+static var LIVES_PER_START := int(OS.get_environment("LIVES")) if OS.get_environment("LIVES") != "" else 20   # LIVES=4: a quick look
 const SEC_FIGHT := 120.0      # real seconds per fight
 const SEC_SECLUDE := 22.0     # per seclusion (dialog + time-lapse)
 const SEC_BREAK := 8.0

@@ -171,7 +171,7 @@ func _show_step(s: Dictionary) -> void:
 	if String(s.get("text", "")) == "":
 		return
 	var from := prose.get_total_character_count()
-	prose.append_text(_emph(s.text) + "\n\n")
+	prose.append_text(_emph(s.text).replace("\n\n", "\n[font_size=%d] [/font_size]\n" % Ui.fs(7)) + "\n\n")   # lines that belong together stand close
 	if _steps():
 		var n := prose.get_total_character_count()
 		prose.visible_characters = from

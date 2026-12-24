@@ -55,15 +55,25 @@ const TECH := {
 	"swords":       {"name": "Flying Swords",           "short": "Swords",  "slot": "skill",  "qi": 0,  "ds": 5,  "cd": 4.0,  "range": 900.0, "cast": 0.0},
 	"sword_wall":   {"name": "Myriad Blade Screen",     "short": "Screen",  "slot": "skill",  "qi": 24, "ds": 0,  "cd": 7.0,  "range": 700.0, "cast": 0.3},
 	"summon_beast": {"name": "Spirit Wolf Summoning",   "short": "Summon",  "slot": "skill",  "qi": 30, "ds": 0,  "cd": 18.0, "range": 900.0, "cast": 0.4},
-	# --- divine arts (R): no cooldown, need a full charge ---
+	# DESIGN/44: the five first arts (their element is the root's own) and three more
+	"flame_qi":     {"name": "Flame Qi", "zh": "火灵诀",            "short": "Flame",   "slot": "skill",  "qi": 11, "ds": 0,  "cd": 3.0,  "range": 520.0, "cast": 0.2},
+	"flowing_qi":   {"name": "Flowing Water Qi", "zh": "流水诀",    "short": "Flow",    "slot": "skill",  "qi": 11, "ds": 0,  "cd": 3.0,  "range": 560.0, "cast": 0.2},
+	"sharp_qi":     {"name": "Sharp Metal Qi", "zh": "锐金诀",      "short": "Sharp",   "slot": "skill",  "qi": 11, "ds": 0,  "cd": 3.0,  "range": 700.0, "cast": 0.15},
+	"green_qi":     {"name": "Green Wood Qi", "zh": "青木诀",       "short": "Green",   "slot": "skill",  "qi": 11, "ds": 0,  "cd": 3.2,  "range": 640.0, "cast": 0.2},
+	"heavy_qi":     {"name": "Heavy Earth Qi", "zh": "厚土诀",      "short": "Heavy",   "slot": "skill",  "qi": 12, "ds": 0,  "cd": 3.4,  "range": 480.0, "cast": 0.3},
+	"mountain_drop": {"name": "Thousand-Pound Drop", "zh": "千斤坠", "short": "Drop",   "slot": "skill",  "qi": 18, "ds": 0,  "cd": 7.0,  "range": 420.0, "cast": 0.3},
+	"returning_crane": {"name": "Returning Crane", "zh": "归鹤",    "short": "Crane",   "slot": "skill",  "qi": 16, "ds": 0,  "cd": 5.0,  "range": 600.0, "cast": 0.2},
+	"still_mountain": {"name": "Still Mountain Stance", "zh": "不动如山", "short": "Still", "slot": "skill", "qi": 24, "ds": 0, "cd": 14.0, "range": 0.0,  "cast": 0.2},
+	# --- divine arts (F): no cooldown, need a full charge ---
 	"thunder":      {"name": "Nine Heavens Thunder",    "short": "Thunder", "slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 900.0, "cast": 0.5},
 	"sword_storm":  {"name": "Ten Thousand Swords",     "short": "Storm",   "slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 700.0, "cast": 0.6},
 	"spear_halo":   {"name": "Sunburst Spear Array",    "short": "Sunburst","slot": "divine", "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 900.0, "cast": 0.3},
-	# --- mystical abilities (F, Foundation Establishment+) ---
+	# --- mystical abilities (G, Foundation Establishment+) ---
 	"ink_domain":   {"name": "Ink Mountain Domain",     "short": "Domain",  "slot": "mystic", "qi": 30, "ds": 0,  "cd": 30.0, "range": 0.0,   "cast": 0.5},
 	# --- movement arts (Space) ---
 	"cloud_step":   {"name": "Cloud Step",              "short": "Step",    "slot": "move",   "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
 	"blink":        {"name": "Shadow Blink",            "short": "Blink",   "slot": "move",   "qi": 6,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
+	"crane_step":   {"name": "Crane Step", "zh": "鹤步",         "short": "Crane",   "slot": "move",   "qi": 0,  "ds": 0,  "cd": 0.0,  "range": 0.0,   "cast": 0.0},
 	# --- enemy techniques ---
 	"bite":        {"name": "Bite",        "slot": "enemy", "cd": 1.1, "range": 110.0, "cast": 0.25},
 	"nip":         {"name": "Nip",         "slot": "enemy", "cd": 0.9, "range": 70.0,  "cast": 0.15},
@@ -97,14 +107,25 @@ const TECH := {
 	"moon_spiral": {"name": "Moonfall",          "slot": "enemy", "cd": 0.0, "range": 2000.0, "cast": 0.8, "boss_ultimate": true},
 }
 
-## What you may put into a technique set (until DESIGN/44 T1 every life knows all of them), and what it does.
+## Every art a cultivator can learn, by the kind of slot (ArtBook knows who has learned what), and what it does.
+const OLD := ["fan", "sword_wall", "swords", "sword_rain", "frost_ring", "spike", "qi_barrier", "heal", "summon_beast", "thunder", "spear_halo", "sword_storm", "ink_domain", "cloud_step", "blink"]
 const LEARNED := {
-	"skill": ["fan", "sword_wall", "swords", "sword_rain", "frost_ring", "spike", "qi_barrier", "heal", "summon_beast"],
+	"skill": ["flame_qi", "flowing_qi", "sharp_qi", "green_qi", "heavy_qi", "fan", "mountain_drop", "qi_barrier", "heal", "sword_rain", "spike",
+		"returning_crane", "still_mountain", "swords", "sword_wall", "frost_ring", "summon_beast"],
 	"divine": ["thunder", "spear_halo", "sword_storm"],
 	"mystic": ["ink_domain"],
-	"move": ["cloud_step", "blink"],
+	"move": ["cloud_step", "crane_step", "blink"],
 }
 const DESC := {
+	"flame_qi": "Five tongues of flame leap at whoever is close. They burn on.",
+	"flowing_qi": "Three broad waves roll through several enemies and slow them.",
+	"sharp_qi": "Six needles of Qi, one after another, at a single enemy. They break armour.",
+	"green_qi": "Six leaves seek the enemy by themselves, and each hit heals you a little.",
+	"heavy_qi": "A rock of Qi, slow and heavy. It throws back and dazes.",
+	"mountain_drop": "You leap at the enemy and come down like a mountain. Everybody around you is thrown back and dazed.",
+	"returning_crane": "Three cranes of Qi fly past the enemy, turn, and strike again from behind.",
+	"still_mountain": "For 5 breaths you stand like a mountain: a shield, and your wounds close.",
+	"crane_step": "A long, light step. It carries you further, and nothing can touch you on the way.",
 	"fan": "Seven waves of Qi fly out in a fan. Good against several enemies.",
 	"sword_wall": "Seven blades form a wall and shoot forward through everything.",
 	"swords": "Your flying swords strike the enemy. Costs divine sense, no Qi.",
@@ -122,13 +143,24 @@ const DESC := {
 	"blink": "You vanish and appear further away. Costs 6 Qi.",
 }
 ## The slots of a set: [key in the set, kind, key on the keyboard, name].
-const SLOTS := [["t0", "skill", "Right mouse", "Technique"], ["t1", "skill", "Q", "Technique"], ["t2", "skill", "E", "Technique"],
-	["divine", "divine", "R", "Divine art"], ["mystic", "mystic", "F", "Mystical ability"], ["move", "move", "Space", "Movement art"]]
+const SLOTS := [["t0", "skill", "Right mouse", "Technique"], ["t1", "skill", "Q", "Technique"], ["t2", "skill", "E", "Technique"], ["t3", "skill", "R", "Technique"],
+	["divine", "divine", "F", "Divine art"], ["mystic", "mystic", "G", "Mystical ability"], ["move", "move", "Space", "Movement art"]]
 
 static func default_sets() -> Array:
-	return [{"techs": ["fan", "sword_wall", "swords"], "divine": "thunder", "mystic": "ink_domain", "move": "cloud_step", "auto": {}},
-		{"techs": ["frost_ring", "summon_beast", "heal"], "divine": "spear_halo", "mystic": "ink_domain", "move": "blink", "auto": {}},
-		{"techs": ["sword_rain", "qi_barrier", "spike"], "divine": "sword_storm", "mystic": "ink_domain", "move": "cloud_step", "auto": {}}]
+	return [{"techs": ["fan", "sword_wall", "swords", ""], "divine": "thunder", "mystic": "ink_domain", "move": "cloud_step", "auto": {}},
+		{"techs": ["frost_ring", "summon_beast", "heal", ""], "divine": "spear_halo", "mystic": "ink_domain", "move": "blink", "auto": {}},
+		{"techs": ["sword_rain", "qi_barrier", "spike", ""], "divine": "sword_storm", "mystic": "ink_domain", "move": "cloud_step", "auto": {}}]
+
+## The sets of a new life: one art, the rest is empty.
+static func empty_sets(first: String) -> Array:
+	return range(3).map(func(_i): return {"techs": [first, "", "", ""], "divine": "", "mystic": "", "move": "cloud_step", "auto": {}})
+
+static func clear_slot(st: Dictionary, key: String) -> void:
+	if key in ["t0", "t1", "t2", "t3"]:
+		if int(key.substr(1)) < (st.techs as Array).size():
+			st.techs[int(key.substr(1))] = ""
+	else:
+		st[key] = ""
 
 ## Sets out of a save: whatever is missing or unknown becomes the default again.
 static func clean_sets(v: Variant) -> Array:
@@ -139,15 +171,21 @@ static func clean_sets(v: Variant) -> Array:
 		if not v[i] is Dictionary:
 			continue
 		for s in SLOTS:
+			if s[1] == "skill" and not v[i].get("techs") is Array:
+				continue
 			var id := in_slot(v[i], s[0])
+			if s[0] == "t0":
+				out[i].techs = ["", "", "", ""]
 			if id in LEARNED[s[1]]:
 				put_slot(out[i], s[0], id)
+			elif id == "" and v[i].has("techs"):   # an empty slot stays empty
+				clear_slot(out[i], s[0])
 			if (v[i].get("auto", {}) as Dictionary).get(s[0], false):
 				out[i].auto[s[0]] = true
 	return out
 
 static func in_slot(st: Dictionary, key: String) -> String:
-	if key in ["t0", "t1", "t2"]:
+	if key in ["t0", "t1", "t2", "t3"]:
 		var ts: Array = st.get("techs", [])
 		var i := int(key.substr(1))
 		return String(ts[i]) if i < ts.size() else ""
@@ -155,9 +193,11 @@ static func in_slot(st: Dictionary, key: String) -> String:
 
 ## Put an art into a slot. If another slot of the set holds it already, the two change places.
 static func put_slot(st: Dictionary, key: String, id: String) -> void:
-	if not key in ["t0", "t1", "t2"]:
+	if not key in ["t0", "t1", "t2", "t3"]:
 		st[key] = id
 		return
+	while (st.techs as Array).size() < 4:
+		st.techs.append("")
 	var i := int(key.substr(1))
 	var j: int = (st.techs as Array).find(id)
 	if j >= 0:

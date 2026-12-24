@@ -60,6 +60,9 @@ var form := "sword"              # basic attack form
 var manuals: Array = []          # collected arts (combat manuals)
 var sets: Array = Arts.default_sets()   # the three technique sets (Arts.SLOTS), kept between fights
 var set_now := 0
+var arts := {}                   # DESIGN/44: {art id: practice}, see ArtBook
+var apt := {}                    # aptitude for each weapon, 0..100
+var apt_born := {}
 var art_now := 0                 # which manual is the basic art
 var heaven_attention := 0.0
 var alive := true
@@ -194,7 +197,7 @@ func to_dict() -> Dictionary:
 	for k in ["name", "surname", "given", "gender", "start", "sect", "rank", "shown_root", "contribution", "root", "root_mode", "fortune", "difficulty", "death_mode", "day", "birth_day",
 			"realm", "layer", "base", "seed_base", "seed_mult", "art_rate", "array_bonus", "injury_days", "spirit_stones",
 			"physique", "bone", "eye", "attrs", "karma", "impurity", "infamy", "doom", "basic_element",
-			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "core", "gear", "equipped", "deviation_day", "form", "manuals", "sets", "set_now", "art_now", "heaven_attention", "alive", "cause_of_death", "look", "flags", "log", "chronicle", "stats"]:
+			"items", "combat_items", "materials", "location", "caves", "foundation", "foundation_score", "core", "gear", "equipped", "deviation_day", "form", "manuals", "sets", "set_now", "art_now", "arts", "apt", "apt_born", "heaven_attention", "alive", "cause_of_death", "look", "flags", "log", "chronicle", "stats"]:
 		d[k] = get(k)
 	return d
 
@@ -217,6 +220,7 @@ static func from_dict(d: Dictionary) -> Cultivator:
 	c.core = clampi(int(c.core), 0, 9)
 	c.shown_root = int(c.shown_root)
 	c.sets = Arts.clean_sets(d.get("sets"))
+	ArtBook.adopt(c)
 	c.set_now = clampi(int(c.set_now), 0, 2)
 	c.art_now = int(c.art_now)
 	for slot in Gear.SLOTS:
@@ -284,9 +288,9 @@ static func create(p_name: String, p_gender: String, p_start: String, p_root: Di
 	c.spirit_stones = int(sd.stones)
 	c.items = {"qi_gathering": 2}
 	c.combat_items = {"pill_vitality": 3, "pill_qi": 2, "tal_edge": 1}
-	c.form = "sword"
-	var art := {"form": "sword", "grade": "mortal", "affixes": [], "mastery": 5}
-	art["name"] = Arts.manual_name("sword", "mortal", c.element())
+	ArtBook.start(c, talents.get("apt", {}))
+	var art := {"form": c.form, "grade": "mortal", "affixes": [], "mastery": 5}
+	art["name"] = Arts.manual_name(c.form, "mortal", c.element())
 	c.manuals = [art]
 	for f in (sd.get("kit", {}) as Dictionary):   # the Xuesha start begins knowing the Blood Devouring Sutra
 		c.flags[f] = bool(sd.kit[f])

@@ -42,6 +42,10 @@ var divine_charge := 0.0        # 0..100, fills from damage dealt and taken
 var element := "fire"
 var loadouts: Array = []        # [{basic, techs[3], divine, mystic, move, auto{}}]
 var loadout_idx := 0
+var arts := {}                 # the hero: {art: practice}, for its mastery (ArtBook)
+var art_casts := {}            # what was used in this fight
+var art_step := 0              # while an art is cast: its mastery, and the damage that goes with it
+var art_k := 1.0
 var manuals: Array = []
 var enemy_techs: Array = []
 var items: Array = []           # [{id, name, short, count}]
@@ -503,17 +507,18 @@ func _movement_art() -> void:
 		iframes = 0.25
 		_enter("dash", 0.12)
 	else:
-		vel = dir * 1300.0
-		iframes = 0.32
+		vel = dir * (1650.0 if id == "crane_step" else 1300.0)
+		iframes = 0.42 if id == "crane_step" else 0.32
 		_enter("dash", 0.24)
 		world.add_afterimage(self)
 
 func _start_cast(id: String, st: String) -> void:
 	var d := Arts.tech(id)
-	qi -= d.get("qi", 0) * qi_cost_mult
+	var ms := ArtBook.step(float(arts.get(id, 0.0))) if arts.has(id) else 0
+	qi -= d.get("qi", 0) * qi_cost_mult * float(ArtBook.STEPS[ms][3])
 	ds -= d.get("ds", 0)
 	if d.get("cd", 0.0) > 0.0:
-		cds[id] = d.cd * cd_mult
+		cds[id] = d.cd * cd_mult * (0.8 if ms >= 3 else 1.0)
 	_cast_id = id
 	_cast_aim = aim
 	_cast_done = false

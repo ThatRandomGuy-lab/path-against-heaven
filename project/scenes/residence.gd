@@ -1176,6 +1176,7 @@ func _open_missions(msg := "") -> void:
 	if not member:
 		_btn("Close", _close_dialog)
 		return
+	_arts_for_sale(ArtBook.taught(life), "Arts of the %s 宗门绝学" % c.sect, func(): _open_missions())
 	_text("Contribution Exchange (贡献兑换)", 24)
 	var saving := MissionHall.saving_text(life)
 	if saving != "":
@@ -1187,6 +1188,25 @@ func _open_missions(msg := "") -> void:
 			_open_missions(MissionHall.buy(life, String(e.id))), shelf)
 		xb.disabled = why != ""
 	_btn("Close", _close_dialog)
+
+## DESIGN/44: arts you can learn here, each with its picture and what it does.
+func _arts_for_sale(rows: Array, head: String, again: Callable) -> void:
+	if rows.is_empty():
+		return
+	_text(head, 24)
+	var g := _grid()
+	for row in rows:
+		var d: Dictionary = Arts.TECH[row.id]
+		var b := _btn("%s — %d %s%s\n%s" % [d.name, int(row.cost), "contribution" if row.unit == "cp" else "spirit stones", "" if row.why == "" else "  (%s)" % row.why, Arts.DESC[row.id]], func():
+			var said := ArtBook.buy(life, row)
+			life.autosave()
+			again.call()
+			if said != "":
+				_text(said, 21, Color(0.1, 0.35, 0.22)), g)
+		b.name = "learn_" + String(row.id)
+		b.add_theme_font_size_override("font_size", Ui.fs(18))
+		b.disabled = row.why != ""
+		Ui.with_icon(b, row.id)
 
 ## M1b.2c 2.7: a beast king may yield to the True Dragon Bone: take its core and leave, or fight it anyway.
 func _challenge_king(g: String) -> void:
@@ -1256,6 +1276,8 @@ func _open_store(store := "market", only := "") -> void:
 					_refresh()
 					_open_store(store, only)), m)
 	_sell_own(store, only)
+	if only in ["", "goods"]:
+		_arts_for_sale(ArtBook.slips(life, String(life.here().get("services", {}).get("market", "")) if store == "market" else store), "Jade slips with arts 玉简", func(): _open_store(store, only))
 	var shelf := _grid()
 	for m in (CombatWorld.COMMON_MATS if all or only == "mats" else []):   # M1b.3: hide and bone for body forging, in every market
 		var mp := life.material_price(m, store)

@@ -10,14 +10,14 @@ const PRESETS := {
 	"conserve":   {"range_mult": 1.0, "dodge": 0.6,  "qi_floor": 55.0},
 }
 const CONDITIONS := ["always", "hp_below", "qi_above", "enemy_close", "enemy_far", "bullets_near"]
-const ACTIONS := ["divine", "t0", "t1", "t2", "mystic", "dodge", "ward", "retreat", "basic", "item0"]
+const ACTIONS := ["divine", "t0", "t1", "t2", "t3", "mystic", "dodge", "ward", "retreat", "basic", "item0"]
 const HEAL_ITEMS := ["pill_vitality"]   # M1b.2c: quick items that restore HP (actor._use_item)
 
 var me: Actor
 var mode := "enemy"             # enemy | companion | swarm | summon | player
 var preset := "balanced"
 var gambits: Array = []
-var priority: Array = ["divine", "mystic", "t0", "t1", "t2"]
+var priority: Array = ["divine", "mystic", "t0", "t1", "t2", "t3"]
 var rng := RandomNumberGenerator.new()
 var pref_range := 380.0
 var dodge_chance := -1.0
@@ -721,6 +721,7 @@ func _press(key: String) -> void:
 		"t0": me.want_tech = 0
 		"t1": me.want_tech = 1
 		"t2": me.want_tech = 2
+		"t3": me.want_tech = 3
 
 func _talent_sensible(d: Dictionary, dist: float) -> bool:
 	match String(d.get("kind", "")):

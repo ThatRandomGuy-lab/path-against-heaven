@@ -85,7 +85,7 @@ func _action_label(a: String) -> String:
 		"retreat": return "Retreat"
 		"basic": return "Basic art"
 		"item0": return "Use a healing pill (first slot with one)"
-	var keys := {"t0": "RMB", "t1": "Q", "t2": "E", "divine": "R", "mystic": "F"}
+	var keys := {"t0": "RMB", "t1": "Q", "t2": "E", "t3": "R", "divine": "F", "mystic": "G"}
 	if keys.has(a):
 		return "%s: %s" % [keys[a], Arts.tech(p.slot_tech(a)).get("name", "-")]
 	return a

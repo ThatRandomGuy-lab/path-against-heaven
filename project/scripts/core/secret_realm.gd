@@ -37,6 +37,8 @@ static func set_stage(l: Life, id: String, n: int) -> void:
 ## The realm closes behind you: the first time you take the inheritance; later visits take the yearly reward.
 static func clear(l: Life, id: String) -> void:
 	var s := state(l, id)
+	if id == "ancient_shrine" and not bool(s.get("inherited", false)):   # DESIGN/44: the shrine hides an art
+		ArtBook.learn(l.c, "spear_halo")
 	s["inherited"] = true
 	s["stage"] = 0
 	s["cleared_day"] = l.c.day

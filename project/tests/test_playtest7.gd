@@ -13,6 +13,7 @@ func life(realm: int, layer: int, seed_n := 3) -> Life:
 	var r := RandomNumberGenerator.new(); r.seed = seed_n
 	var c := Cultivator.create("Lin Mo", "male", "willow_ferry" if Cultivation.HOMES.has("willow_ferry") else Cultivation.HOMES.keys()[0], Talents.roll_root(r), "random", "normal", "legacy", r)
 	c.realm = realm; c.layer = layer
+	c.arts = {}; c.sets = Arts.default_sets(); ArtBook.adopt(c)   # somebody who knows the fifteen old arts
 	return Life.start_new(c, seed_n, "test_playtest7")
 
 func fight(l: Life, enc: String) -> CombatWorld:
@@ -79,7 +80,7 @@ func _sets() -> void:
 	var l := life(1, 5)
 	check(l.c.sets.size() == 3, "three sets from the start")
 	Arts.put_slot(l.c.sets[1], "t0", "heal")
-	check(l.c.sets[1].techs == ["heal", "summon_beast", "frost_ring"], "an art that is in the set already changes places")
+	check(l.c.sets[1].techs .slice(0, 3) == ["heal", "summon_beast", "frost_ring"], "an art that is in the set already changes places")
 	l.c.set_now = 1
 	l.c.sets[1].auto["t1"] = true
 	l.c.manuals.append({"form": "spear", "grade": "earth", "affixes": [], "mastery": 5, "name": "Test Spear"})

@@ -591,8 +591,8 @@ func _arts() -> void:
 		var id := Arts.in_slot(st, s[0])
 		if s[0] == _slot:
 			kind = s[1]
-		var shut: bool = s[0] == "mystic" and c.realm < 2
-		_card(g, id, s[2] if s[1] == "skill" else "%s · %s" % [s[2], s[3]], Arts.tech(id).get("name", "—") + ("\nfrom Foundation Establishment" if shut else ""), s[0] == _slot, func():
+		var shut := ArtBook.shut(c, s[0])
+		_card(g, id, s[2] if s[1] == "skill" else "%s · %s" % [s[2], s[3]], "closed: " + shut if shut != "" else String(Arts.tech(id).get("name", "empty")), s[0] == _slot, func():
 			_slot = s[0]
 			_show("Techniques"))
 	if _slot != "move":
@@ -603,17 +603,30 @@ func _arts() -> void:
 			_show("Techniques"))
 	_h({"skill": "Techniques you know", "divine": "Divine arts you know", "mystic": "Mystical abilities you know", "move": "Movement arts you know"}[kind])
 	var g2 := _cards(2)
-	for id in Arts.LEARNED[kind]:
+	var mine := ArtBook.known(c, kind)
+	if mine.is_empty():
+		_t("None yet.", 20, Color(0.24, 0.18, 0.13))
+	for id in mine:
 		var d := Arts.tech(id)
+		var st_now := ArtBook.step_of(c, id)
 		var cost := []
 		if int(d.qi) > 0: cost.append("%d Qi" % int(d.qi))
 		if int(d.ds) > 0: cost.append("%d divine sense" % int(d.ds))
 		if float(d.cd) > 0.0: cost.append("every %d breaths" % ceili(float(d.cd)))
 		if kind == "divine": cost.append("needs a full charge")
-		_card(g2, id, d.name, "%s%s" % [Arts.DESC[id], "" if cost.is_empty() else "\n" + " · ".join(cost)], id == Arts.in_slot(st, _slot), func():
+		var go := ArtBook.to_go(c, id)
+		_card(g2, id, (String(d.name) + " " + String(d.get("zh", ""))).strip_edges(), "%s%s\n%s%s" % [Arts.DESC[id], "" if cost.is_empty() else "\n" + " · ".join(cost), ArtBook.STEPS[st_now][0], " · practice " + go if go != "" else ""], id == Arts.in_slot(st, _slot), func():
 			Arts.put_slot(st, _slot, id)
 			life.autosave()
 			_show("Techniques"))
+	var far: Array = Arts.LEARNED[kind].filter(func(id): return not c.arts.has(id))
+	if not far.is_empty():
+		_h("Arts you have not learned")
+		for id in far:
+			_t("%s. %s\n%s" % [Arts.TECH[id].name, Arts.DESC[id], ArtBook.where(id)], 18, Color(0.3, 0.23, 0.17))
+	_h("Aptitude 资质")
+	_t("You are a %s. An aptitude makes your strikes stronger and your arts easier to learn. It grows when you fight with that weapon, up to %d above your birth." % [ArtBook.CALLED.get(c.form, c.form), int(ArtBook.GROW)], 19, Color(0.24, 0.18, 0.13))
+	_t(" · ".join(ArtBook.WEAPONS.map(func(w): return "%s %d" % [String(w).capitalize(), roundi(float(c.apt.get(w, 0.0)))])), 21)
 	_h("Basic art (your normal attack)")
 	var g3 := _cards(2)
 	for i in c.manuals.size():

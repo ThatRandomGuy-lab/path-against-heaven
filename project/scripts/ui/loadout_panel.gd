@@ -58,8 +58,9 @@ func _rebuild() -> void:
 	_slot_row("Right click", "skill", "t0")
 	_slot_row("Q", "skill", "t1")
 	_slot_row("E", "skill", "t2")
-	_slot_row("R  Divine Art (fills from damage dealt and taken)", "divine", "divine")
-	_slot_row("F  Mystical Ability" + ("" if p.mystic_unlocked() else "  [unlocks at Foundation Establishment]"), "mystic", "mystic")
+	_slot_row("R", "skill", "t3")
+	_slot_row("F  Divine Art (fills from damage dealt and taken)", "divine", "divine")
+	_slot_row("G  Mystical Ability" + ("" if p.mystic_unlocked() else "  [unlocks at Foundation Establishment]"), "mystic", "mystic")
 	_slot_row("Space  Movement art", "move", "move")
 	var close_b := Ui.button("Close and resume", close)
 	close_b.toggle_mode = false
@@ -78,6 +79,12 @@ func _slot_row(label: String, kind: String, key: String) -> void:
 func _cycle(kind: String, key: String) -> void:
 	var lo: Dictionary = world.player.loadout()
 	var list: Array = Arts.LEARNED[kind]
+	if not world.hero.arts.is_empty() and world.player == world.hero:   # only what you have learned, and only in an open slot
+		list = list.filter(func(id): return world.hero.arts.has(id))
+		if Life.current and ArtBook.shut(Life.current.c, key) != "":
+			return
+	if list.is_empty():
+		return
 	Arts.put_slot(lo, key, list[(list.find(Arts.in_slot(lo, key)) + 1) % list.size()])
 	_rebuild()
 

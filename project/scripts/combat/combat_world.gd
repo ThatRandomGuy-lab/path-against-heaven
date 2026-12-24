@@ -204,6 +204,7 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 			hero.manuals = mans.duplicate(true)
 			if opts.has("sets"):   # playtest 7, note 3: your own sets, as you left them
 				hero.loadouts = Arts.clean_sets(opts.sets)
+				hero.arts = opts.get("arts", {})
 				for lo in hero.loadouts:
 					lo["basic"] = hero.manuals[clampi(int(opts.get("art_now", 0)), 0, mans.size() - 1)]
 				hero.loadout_idx = clampi(int(opts.get("set_now", 0)), 0, 2)
@@ -1126,7 +1127,12 @@ func life_result() -> Dictionary:
 			allies[a.get_meta("soul")] = a.alive()
 	var kept := {}
 	if hero and life_opts.has("sets"):
-		kept = {"sets": Arts.clean_sets(hero.loadouts), "set_now": hero.loadout_idx, "art_now": hero.manuals.find(hero.loadout().basic)}
+		var prl: Array = life_opts.get("player_rl", [1, 1])
+		var strong := false
+		for a in actors:
+			var rl: Array = a.get_meta("rl", [0, 0])
+			strong = strong or (a.team != 0 and int(rl[0]) * 100 + int(rl[1]) > int(prl[0]) * 100 + int(prl[1]))
+		kept = {"casts": hero.art_casts.duplicate(), "strong": strong, "sets": Arts.clean_sets(hero.loadouts), "set_now": hero.loadout_idx, "art_now": hero.manuals.find(hero.loadout().basic)}
 	return kept.merged({"fight": life_opts.get("fight", ""), "result": result, "allies": allies, "kills": kills_by_type.duplicate(),
 		"nirvana_used": get_meta("nirvana_used", false), "defeated": defeated.duplicate(true),
 		"spirit_stones": spirit_stones, "cores": beast_cores.size(), "herbs": spirit_herbs, "materials": materials.duplicate(), "gear": gear_loot.duplicate(),
@@ -1200,6 +1206,7 @@ func _read_input(dt: float) -> void:
 	if Input.is_action_just_pressed("tech_rmb"): p.want_tech = 0
 	elif Input.is_action_just_pressed("tech_q"): p.want_tech = 1
 	elif Input.is_action_just_pressed("tech_e"): p.want_tech = 2
+	elif Input.is_action_just_pressed("tech_r"): p.want_tech = 3
 	p.want_divine = Input.is_action_just_pressed("divine")
 	p.want_mystic = Input.is_action_just_pressed("mystic")
 	p.want_talent = -1
@@ -1225,7 +1232,7 @@ func _autocast() -> void:
 	if t == null:
 		return
 	var b: Brain2D = brains[p]
-	for k in ["divine", "mystic", "t0", "t1", "t2"]:
+	for k in ["divine", "mystic", "t0", "t1", "t2", "t3"]:
 		if not p.auto_on(k):
 			continue
 		var id := p.slot_tech(k)
@@ -1574,7 +1581,7 @@ func _col(team: int, c: Color) -> Color:
 	return c if team == 0 else c.lerp(Color(1, 1, 1), 0.15)
 
 func _buff(a: Actor) -> float:
-	return (1.3 if a.buff_t > 0.0 else 1.0) * (1.2 if a.domain_buff else 1.0)
+	return (1.3 if a.buff_t > 0.0 else 1.0) * (1.2 if a.domain_buff else 1.0) * a.art_k
 
 func fire_basic(a: Actor, aim: Vector2) -> void:
 	if not headless:
@@ -1652,7 +1659,25 @@ func _sh(a: Actor) -> int:
 func _tr(e: String) -> Dictionary:
 	return {"trail": e}
 
+## An art as its caster has mastered it (ArtBook.STEPS): stronger, wider, one strike more, a sign in the sky.
 func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
+	var m := ArtBook.step(float(a.arts.get(id, 0.0))) if a.arts.has(id) else 0
+	if a.hero:
+		a.art_casts[id] = int(a.art_casts.get(id, 0)) + 1
+	a.art_step = m
+	a.art_k = float(ArtBook.STEPS[m][2])
+	_cast_tech(a, id, aim)
+	if m >= 2 and String(Arts.tech(id).get("slot", "")) == "skill" and float(Arts.tech(id).range) > 0.0:   # Great mastery: a second strike follows
+		var dir2 := (aim - a.hit_center()).normalized()
+		for i in 3:
+			shoot(a, a.hit_center(), dir2.rotated((i - 1) * 0.16), 900.0, 15.0, 5.0 * a.power, _sh(a), Arts.ELEMENTS[a.element].col, 0.7, 1, {}, 40.0, 0.22)
+	if m >= 3:
+		add_glyph(aim + Vector2(0, -150), {"fire": "炎", "water": "水", "metal": "金", "wood": "木", "earth": "土", "lightning": "雷", "ice": "冰", "wind": "风"}.get(a.element, "道"), Arts.ELEMENTS[a.element].col.lightened(0.35))
+		add_ring(aim, 150.0, Arts.ELEMENTS[a.element].col.lightened(0.2))
+	a.art_k = 1.0
+	a.art_step = 0
+
+func _cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 	if not headless:
 		Sound.cast(a)
 	if id.begins_with("tk_"):
@@ -1692,6 +1717,36 @@ func cast_tech(a: Actor, id: String, aim: Vector2) -> void:
 		"ink_domain":
 			add_domain(a, a.position, 450.0, 10.0)
 		# ---- skills ----
+		"flame_qi":
+			for i in 5:
+				shoot(a, o, dir.rotated((i - 2) * 0.17), 620.0 + 40.0 * (i % 2), 17.0 * (1.0 + 0.12 * a.art_step), 9.0 * a.power, Arts.Shape.ORB, ec, 0.75, 1, {"burn": 4.0}.merged(efx), 40.0, 0.0, 0.0, _tr("fire" if el == "fire" else el))
+		"flowing_qi":
+			for i in 3:
+				shoot(a, o, dir.rotated((i - 1) * 0.12), 560.0, 34.0 * (1.0 + 0.12 * a.art_step), 12.0 * a.power, Arts.Shape.CRESCENT, ec, 0.95, 4, {"slow": 1.4}.merged(efx), 70.0, 0.1 * i, 0.0, _tr("water" if el == "water" else el))
+		"sharp_qi":
+			for i in 6:
+				shoot(a, o + dir.orthogonal() * (14.0 if i % 2 else -14.0), dir, 1500.0, 11.0 * (1.0 + 0.12 * a.art_step), 7.6 * a.power, Arts.Shape.NEEDLE, ec, 0.6, 1, {"armor_break": 3.0}.merged(efx), 15.0, 0.05 * i, 0.0, _tr("metal" if el == "metal" else el))
+		"green_qi":
+			for i in 6:
+				shoot(a, o, dir.rotated((i - 2.5) * 0.3), 460.0, 14.0 * (1.0 + 0.12 * a.art_step), 7.0 * a.power, Arts.Shape.LEAF, ec, 1.5, 1, {"homing": 1.0, "heal_on_hit": 1.2}.merged(efx), 15.0, 0.0, 0.0, _tr("wood" if el == "wood" else el))
+		"heavy_qi":
+			shoot(a, o, dir, 480.0, 40.0 * (1.0 + 0.12 * a.art_step), 38.0 * a.power, Arts.Shape.ROCK, ec, 0.95, 3, {"stun": 0.5}.merged(efx), 260.0, 0.0, 0.0, _tr("earth" if el == "earth" else el))
+		"mountain_drop":
+			a.position = clamp_to_walkable(a.position + (aim - o).limit_length(380.0), a.radius)
+			strike(a, a.position, 170.0 * (1.0 + 0.08 * a.art_step), 34.0 * a.power, ec, 0.12, {"stun": 0.6}.merged(efx), 420.0)
+			add_ring(a.position, 170.0, ec)
+			add_dust(a.position, 2.4)
+			shake(0.2, 9.0)
+		"returning_crane":
+			for i in 3:
+				var way := dir.rotated((i - 1) * 0.22)
+				shoot(a, o, way, 980.0, 18.0, 9.0 * a.power, Arts.Shape.CRESCENT, ec.lightened(0.35), 0.62, -1, efx, 40.0, 0.0, 0.0, _tr(el))
+				shoot(a, o + way * 600.0, -way, 980.0, 18.0, 9.0 * a.power, Arts.Shape.CRESCENT, ec.lightened(0.35), 0.62, -1, efx, 40.0, 0.66, 0.0, _tr(el))
+		"still_mountain":
+			a.shield = maxf(a.shield, 60.0 * (1.0 + 0.15 * a.art_step))
+			a.shield_t = 5.0
+			a.heal_left += 35.0 * (1.0 + 0.15 * a.art_step)
+			add_glyph(o + Vector2(0, -90), "山", Color(0.85, 0.8, 0.65))
 		"fan":
 			_fan(a, dir, 7, 60.0, 900.0, 20.0, 11.0 * a.power, _sh(a), ec, 0.6, efx, 1, el, a.basic_spec.get("sprite_meta", {}))
 		"sword_rain":

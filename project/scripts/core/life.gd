@@ -1123,7 +1123,7 @@ func fight_opts(id: String) -> Dictionary:
 	var o := {"mode": f[1], "element": c.element(), "form": c.form, "companions": 0, "situational": "none",
 		"realm": cs.realm_key, "life": true, "fight": kind, "hero_stats": stats, "enemy_scale": scale,
 		"no_boss": bool(f[4]), "combat_items": c.combat_items.duplicate(), "manuals": c.manuals.duplicate(true),
-		"sets": c.sets.duplicate(true), "set_now": c.set_now, "art_now": c.basic_art(),
+		"sets": ArtBook.usable(c), "arts": c.arts.duplicate(), "set_now": c.set_now, "art_now": c.basic_art(),
 		"player_rl": [c.realm, c.layer]}
 	if kind == "event":
 		var enc_id: String = id.split(":")[1] if id.contains(":") else "rogue_toll"
@@ -1187,7 +1187,7 @@ func hero_stats() -> Dictionary:
 	var el := c.element()
 	var physical := c.form in ["sword", "saber", "spear", "fist", "palm"]
 	var match_m := Talents.match_mult(c.root, el, float(m.get("no_mismatch", 0.0)) > 0.0) / 1.15
-	var pw := match_m * (1.0 + float(m.get("power", 0.0)) + float(m.get("el_" + el, 0.0)) + float(m.get("form_" + c.form, 0.0)))
+	var pw := match_m * (ArtBook.strike(c) if not c.flags.get("old_arts", false) else 1.0) * (1.0 + float(m.get("power", 0.0)) + float(m.get("el_" + el, 0.0)) + float(m.get("form_" + c.form, 0.0)))
 	if String(c.bone.get("id", "")) == "rebel_bone":   # defiance: +1% per 10 attention (cap +25%)
 		pw *= 1.0 + minf(0.25, c.heaven_attention / 1000.0)
 	pw *= 1.0 + 0.004 * Attributes.d(c.attr("body" if physical else "qi_control"))
@@ -1316,7 +1316,12 @@ func apply_fight(r: Dictionary) -> Array:
 	c.spirit_stones += stones
 	c.manuals = r.get("manuals", c.manuals)
 	if r.has("sets"):   # what you changed in battle stays changed
-		c.sets = Arts.clean_sets(r.sets)
+		var kept := Arts.clean_sets(r.sets)
+		for i in kept.size():   # a slot that is still closed keeps what you had put there
+			for s in Arts.SLOTS:
+				if ArtBook.shut(c, s[0]) != "" and Arts.in_slot(kept[i], s[0]) == "" and Arts.in_slot(c.sets[i], s[0]) != "":
+					Arts.put_slot(kept[i], s[0], Arts.in_slot(c.sets[i], s[0]))
+		c.sets = kept
 		c.set_now = clampi(int(r.set_now), 0, 2)
 		if int(r.art_now) >= 0 and int(r.art_now) < c.manuals.size():
 			c.use_art(int(r.art_now))
@@ -1327,6 +1332,8 @@ func apply_fight(r: Dictionary) -> Array:
 	lines.append(("Victory!" if won else ("You retreat." if result == "retreat" else "Defeated.")) + "  Battle insight: +%d cultivation base%s" % [roundi(base), "  (fatigued: rest between fights)" if _fatigue > 0 else ""])
 	if stones > 0:
 		lines.append("Spirit stones +%d (beast cores sold)" % stones)
+	if r.has("casts"):   # DESIGN/44: arts and the weapon in your hand grow by use
+		lines.append_array(ArtBook.after_fight(c, r.casts, won, bool(r.get("strong", false))))
 	lines.append_array(MissionHall.on_fight(self, r))   # M1b.2c 2.3: hunting missions count your kills
 	# Double Pupils: copy the basic art of a cultivator you defeated
 	if won and String(c.eye.get("id", "")) == "double_pupil":
@@ -1365,6 +1372,8 @@ func apply_fight(r: Dictionary) -> Array:
 		lines.append("These beasts are far below you: little insight here.")
 	if sp[0] == "king" and won and CombatWorld.GROUNDS.has(sp[1]):
 		c.flags["king_slain_" + sp[1]] = c.day
+		if sp[1] == "baishou" and ArtBook.learn(c, "summon_beast"):
+			lines.append("Under the Wolf King lies an old horn. When you lift it, a howl answers in your mind. You have learned the %s!" % Arts.TECH.summon_beast.name)
 		c.flags["king_kills_" + sp[1]] = int(c.flags.get("king_kills_" + sp[1], 0)) + 1
 		c.add_log("Slew the %s." % CombatWorld.ENEMIES[CombatWorld.GROUNDS[sp[1]].king].name, true)
 		lines.append("The %s is slain. A new king will claim %s in about a year." % [
@@ -1422,6 +1431,7 @@ func apply_tribulation(r: Dictionary) -> Array:
 		c.foundation_score = score
 		Cultivation.grow_seed(c, Cultivation.SEED_GROW_FOUNDATION)   # M1b.2c: proportional seed growth (×2.0)
 		var gname: String = Cultivation.FOUNDATION[c.foundation]
+		lines.append_array(ArtBook.foundation(c))   # DESIGN/44
 		for ln in grow_major():
 			lines.append(ln)
 		if String(c.physique.get("id", "")) == "thunder_body":
