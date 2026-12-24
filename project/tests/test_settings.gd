@@ -276,7 +276,7 @@ func _initialize() -> void:
 	for d in _all(pm):
 		if d is Button and not (d is OptionButton) and _shown(d, pm):
 			p_btns.append(String((d as Button).text))
-	check(p_btns == ["Resume", "Technique Set & Auto toggles (L)", "Auto-battle settings", "Settings", "Return to menu", "Quit game"],
+	check(p_btns == ["Resume", "Techniques (L)", "Auto-battle settings", "Settings", "Return to menu", "Quit game"],
 		"pause menu buttons in order: %s" % str(p_btns))
 	check(_find_shown_button(pm, "Screen shake:", pm) == null and _find_shown_button(pm, "18+ content:", pm) == null and _find_shown_button(pm, "Quit game", pm) != null,
 		"pause menu has no inline settings copies and keeps Quit game")
