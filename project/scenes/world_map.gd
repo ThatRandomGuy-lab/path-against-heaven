@@ -105,7 +105,7 @@ func _build() -> void:
 	var qb := Ui.button("Show Qi", func(): pass)   # DESIGN/41 §3
 	qb.toggle_mode = true
 	qb.name = "qi"
-	qb.position = Vector2(1080, 8)
+	qb.position = Vector2(1072, 994)   # on the free end of the legend
 	qb.custom_minimum_size = Vector2(222, 62)
 	qb.toggled.connect(func(on):
 		layer.show_qi = on
@@ -440,6 +440,8 @@ class MapLayer extends Control:
 		var out := []
 		for rid in WorldMap.REGIONS:
 			var R: Dictionary = WorldMap.REGIONS[rid]
+			if rid == "wanbao":
+				continue
 			out.append(_text_rect(brush, "%s %s" % [R.zh, R.name], px(34), Vector2(R.label.x * size.x, R.label.y * size.y)))
 		for m in WorldMap.MIST:
 			out.append(_text_rect(font, "%s (unexplored)" % m[0], px(16), Vector2(m[1].x * size.x, m[1].y * size.y)))
@@ -460,6 +462,8 @@ class MapLayer extends Control:
 		var life: Life = screen.life
 		# region names (brush) and the regions still in the mist
 		for rid in WorldMap.REGIONS:
+			if rid == "wanbao":   # the city itself carries the name
+				continue
 			var R: Dictionary = WorldMap.REGIONS[rid]
 			var p := Vector2(R.label.x * size.x, R.label.y * size.y)
 			var t := "%s %s" % [R.zh, R.name]

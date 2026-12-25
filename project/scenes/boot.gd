@@ -2,7 +2,7 @@ extends Control
 ## M0d menu: dropdowns for every option (no click-cycling), then Start. M1b.2c: Settings opens the shared
 ## Settings panel (window mode lives only there), plus Quit; the build name comes from BUILD_NAME.
 
-const BUILD_NAME := "Playtest build 7.1"
+const BUILD_NAME := "Playtest build 8"
 var opts := {"mode": "map", "element": "fire", "form": "sword", "companions": 0, "situational": "none", "realm": "fe"}
 var out: Label
 var settings: SettingsPanel
@@ -92,8 +92,6 @@ func _ready() -> void:
 		if note:
 			note.visible = not sand_panel.visible
 		title.visible = not sand_panel.visible
-		if help_label:
-			help_label.visible = not sand_panel.visible
 		sand.text = "Combat sandbox ▴" if sand_panel.visible else "Combat sandbox ▾")
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -155,15 +153,15 @@ func _ready() -> void:
 	var help := Label.new()
 	help_label = help
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	help.custom_minimum_size = Vector2(1760, 0)
+	help.custom_minimum_size = Vector2(1500, 0)
 	help.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	help.text = "WASD move · mouse aim · LMB Basic Art · RMB/Q/E techniques · R Divine Art · F Mystical Ability · Space movement art · Shift Ward\nV/B/N awakened abilities · Z/C artifacts · 1–5 pouch items · Tab swap technique set · T auto-battle · X (hold) flee\nF1/F2/F3 companion commands · G take over · L technique set · Esc pause menu"
+	help.text = "WASD move · mouse aim · LMB Basic Art · RMB/Q/E/R techniques · F Divine Art · G Mystical Ability · Space movement art · Shift Ward\nV/B/N awakened abilities · Z/C artifacts · 1–5 pouch items · Tab swap technique set · T auto-battle · X (hold) flee\nF1/F2/F3 companion commands · F4 take over · L technique set · Esc pause menu"
 	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	help.add_theme_font_size_override("font_size", Ui.fs(19))
 	help.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))
 	help.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	help.add_theme_constant_override("outline_size", 5)
-	box.add_child(help)
+	sand_box.add_child(help)   # the keys stand where the test fights are; in a life the pause menu and Settings name them
 	GameSettings.load_once()
 	Ui.fit_stage(self)
 	settings = SettingsPanel.new()

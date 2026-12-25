@@ -1,19 +1,23 @@
 # Progress
 
-**Last updated:** 2026-12-24 · **Stage 1 of 4.** Your five notes on build 7 are in `DESIGN/59`: four fixed, one (the voice of the text) waits for your choice. Version 1 at about 51 % (estimate).
+**Last updated:** 2026-12-25 · **Stage 1 of 4, on the way to playtest build 8.** Evening light in all towns and text style B ("like a web novel") approved by you. Version 1 at about 55 % (estimate).
 
 ## Stage 1 · A perfect first hour
 | Part | Status |
 |---|---|
 | X1 check of all art parts, X2 Chinese parts | ✅ 57 buildings and 31 things repainted, all scenes checked. Still to do: the two statues, the straw doll, the tent, the side streets |
-| V2 places: Willow Ferry, Qinghe City (3 districts), Qingxu Sect, Hunters' Camp | ✅ new look. ⬜ the wild places of Qinghe and Baishou |
-| V7 small faults | 🔨 title line, "and About 700" done |
-| Notes on build 7 (`DESIGN/59`) | ✅ realms, techniques page, tasks page, hair and clothes on portraits · ⬜ voice of the text (your choice) |
+| V2 places | ✅ all 24. The 20 that are not clickable towns were made anew from our parts (`tools/places/wild.py`, 0 Buzz), with moving air |
+| V7 small faults | ✅ title without key help, map labels free, "Show Qi" beside the legend |
+| Notes on build 7 (`DESIGN/59`) | ✅ realms, techniques page, tasks page, hair and clothes on portraits · 🔨 voice of the text: 14 of 22 event files in style B |
 | N8 four cuts in creation | 🔨 portraits done, the fighting figure is missing |
-| V1 main page · V3 arenas · N movement and clothes · T techniques · H first hour · C cultivation · E enemies · G money · X3 to X8 · sound | ⬜ |
+| V1 main page | ✅ the place fills the screen, slim panels, "Cultivate" page |
+| V3 arenas | ✅ all eight, with a storm for the tribulation |
+| T techniques | 🔨 one art at birth, aptitude for weapons, nine new arts with icons, jade slips, sect arts, mastery, a fourth slot. Missing: training an art in seclusion, aptitude in creation, mastery looks |
+| Bugs from the outside review (`Path-Against-Heaven-Claude-Code.md`, 1.1 to 1.4) | ✅ four confirmed and fixed (`test_review`), 1.4 without a choice of backups |
+| N movement and clothes · H first hour · C cultivation · E enemies · G money · X3 to X8 · sound · 8 missing faces | ⬜ |
 
 **How the new look is made:** our own flat Chinese drawing → light by rule → the painter goes over it → cut along our own outline → our real signs back (`tools/scene_kit/repaint.py`, `cut_buildings.py`, `repaint_things.py`, `draw_chinese.py`, `exchange.py`). Town grounds from parts: `tools/places/town_dusk.py`. Whole backgrounds from the painter were tried and thrown away (skyscrapers, Mount Fuji).
-**Buzz:** 1230 in stage 1 so far, 6,412 of 20,000 in all.
+**Buzz:** 1,320 in stage 1 so far, about 6,500 of 20,000 in all (18 icon pictures on 2026-12-24).
 
 ## Where we stopped (2026-12-23, 08:45 UTC)
 You asked to stop all work and to upload everything. The last commit that was tested as a whole is **`d5354b1`** (52 of 54 suites green, the other two: see below). Everything after it is newer and not tested as a whole.
@@ -32,6 +36,10 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Small open points:** `test_faces` fails for one unknown mood in `nights.ink` ("tears"); `test_crowd` was only too slow while other work was running (28 ms a month, limit 16; the limit is raised in the newer files). The job descriptions for the unfinished parts are in `DESIGN/jobs/`, so that any session can go on from there.
 
 ## Decisions log
+- 2026-12-25: **Outside review** (your file `Path-Against-Heaven-Claude-Code.md`): only its four suspected bugs were taken into build 8, because they were real and one put saves at risk. Its other parts wait for your word; stage 1 stays as agreed.
+- 2026-12-25: **Balance finding** (18 lives for each way to play): nobody dies before Foundation, but 3,700 to 6,700 spirit stones are left over and lives with content hunt only 2 to 7 times. Goes into G1 and G2.
+- 2026-12-24: An art that is broken off before it is released gives its Qi back and is ready again after one second.
+- 2026-12-24: **Evening light in all towns** and **text style B** approved by you.
 - 2026-12-23: **Xianxia check** (`DESIGN/58`), all corrections go into stage 1: Japanese and Nordic parts in the art are replaced; clothes 短褐, 劲装, 道袍 / 襦裙, wanderer with bamboo hat; from Foundation flying sword and hand seals; face and fated encounters are new. **Common realm names (your decision):** Spirit Transformation, Void Refinement, Body Integration, Mahayana, Tribulation Transcendence, then Immortal Ascension as the threshold. Still nothing built; stage 1 waits for your word.
 - 2026-12-23: **Movement and clothes** (`DESIGN/57`) go into stage 1, one sample first. Four cuts of clothes for each gender in character creation, the rest in the game; the robe you wear will be seen. **You said: wait for my response.** So stage 1 has not begun.
 - 2026-12-23: **Topic 12, order of work, agreed** (`DESIGN/56`): five stages, each a slice of every topic and a build you play. Moved out of version 1: divine beasts, escape of the soul, 1,000 people, your own sect (switched off). You play the builds; for version 1 you look for others.

@@ -7,15 +7,15 @@ const REGIONS := {
 	# M1b.2c: the Qinghe label moved down-left so it does not collide with the Qinghe Outskirts marker at (0.24, 0.88)
 	"qinghe": {"name": "Qinghe Kingdom", "zh": "清河国", "band": "Qi Condensation, Layers 1–8", "stance": "Protected", "label": Vector2(0.13, 0.965)},
 	"baishou": {"name": "Baishou Forest", "zh": "百兽林", "band": "Qi Condensation – Core Formation", "stance": "No mortals", "label": Vector2(0.2, 0.12)},
-	"yunmu": {"name": "Yunmu Mountains", "zh": "云幕山", "band": "Qi Condensation, Layer 8 – Foundation Establishment", "stance": "Tribute", "label": Vector2(0.72, 0.06)},
-	"xuezhao": {"name": "Xuezhao Marsh", "zh": "血沼", "band": "Foundation Establishment – Core Formation", "stance": "Enslaved", "label": Vector2(0.77, 0.93)},
+	"yunmu": {"name": "Yunmu Mountains", "zh": "云幕山", "band": "Qi Condensation, Layer 8 – Foundation Establishment", "stance": "Tribute", "label": Vector2(0.63, 0.075)},
+	"xuezhao": {"name": "Xuezhao Marsh", "zh": "血沼", "band": "Foundation Establishment – Core Formation", "stance": "Enslaved", "label": Vector2(0.83, 0.955)},
 	"wanbao": {"name": "Wanbao City", "zh": "万宝城", "band": "All realms", "stance": "Indifferent", "label": Vector2(0.46, 0.5)},
 }
 
 ## Regions still in the mist (later content): shown on the map edge, not reachable.
 const MIST := [
-	["Tiexue Plains", Vector2(0.09, 0.6)], ["Piaodao Sea", Vector2(0.9, 0.56)], ["Haigu Desert", Vector2(0.45, 0.03)],
-	["Xuanfeng Peaks", Vector2(0.88, 0.035)], ["Liufang Gate", Vector2(0.69, 0.985)],
+	["Tiexue Plains", Vector2(0.09, 0.6)], ["Piaodao Sea", Vector2(0.9, 0.56)], ["Haigu Desert", Vector2(0.4, 0.03)],
+	["Xuanfeng Peaks", Vector2(0.88, 0.035)], ["Liufang Gate", Vector2(0.56, 0.985)],
 ]
 
 ## kind: sect | town | city | village | camp | ground | spot | realm (secret realm 秘境)
