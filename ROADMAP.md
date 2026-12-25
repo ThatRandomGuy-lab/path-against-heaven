@@ -7,7 +7,7 @@ Plan-first process: every phase is a question round, then a written design doc, 
 **The game in one line:** you live the life of a cultivator in a world that goes on without you, and when you die your heir or disciple carries on.
 
 ## Where we are
-**⏸ Paused by you on 2026-12-23.** L1 to L6 are built. L7 and sound are half finished, P1 (your own sect) has begun. What is missing is listed in `PROGRESS.md`, "Where we stopped". **Next when we go on:** export playtest build 7 from the tested commit, then finish L7.
+**▶ Going on since 2026-12-23 with `DESIGN/43`:** first a tested playtest build 7 (A), then the rest of L7 (B), then sound (C). Gemini researches, Codex plans and reviews, Claude Code builds, you approve (since 2026-12-26). State at the start: L1 to L6 are built. L7 and sound are half finished, P1 (your own sect) has begun. What is missing is listed in `PROGRESS.md`, "Where we stopped". **Next when we go on:** export playtest build 7 from the tested commit, then finish L7.
 
 ## The three versions
 | Version | Promise | Milestones |

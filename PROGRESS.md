@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-23, 08:45 UTC · **⏸ PAUSED by you.** Version 1 at about **80 %**. Finished and tested: story, living world (L4), crafts and Golden Core (L5), love, children, legacy (L6). Half finished: L7 (clickable towns and sects, companions, great days), sound. Begun: your own sect (P1, version 2). See "Where we stopped" below.
+**Last updated:** 2026-12-23, 08:45 UTC · **▶ Work goes on (`DESIGN/43`).** Version 1 at about **80 %**. Finished and tested: story, living world (L4), crafts and Golden Core (L5), love, children, legacy (L6). Half finished: L7 (clickable towns and sects, companions, great days), sound. Begun: your own sect (P1, version 2). See "Where we stopped" below.
 
 ## Where we stopped (2026-12-23, 08:45 UTC)
 You asked to stop all work and to upload everything. The last commit that was tested as a whole is **`d5354b1`** (52 of 54 suites green, the other two: see below). Everything after it is newer and not tested as a whole.
@@ -18,7 +18,24 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Small open points:** `test_faces` fails for one unknown mood in `nights.ink` ("tears"); `test_crowd` was only too slow while other work was running (28 ms a month, limit 16; the limit is raised in the newer files). The job descriptions for the unfinished parts are in `DESIGN/jobs/`, so that any session can go on from there.
 **Buzz:** nothing spent since the scene kit: 5,182 of 20,000.
 
+## Now: build 7, then the rest of L7 (`DESIGN/43`)
+| Task | Status |
+|---|---|
+| A.1 All tests green on the PC | ⬜ Claude Code, after research, plan and your approval |
+| A.2 Qingxu Sect and Hunters' Camp checked | ⬜ |
+| A.R Review of the new code and the romance rules (Codex) | ⬜ |
+| A.S Small sound set | ⬜ |
+| A.3 Export playtest build 7 | ⬜ |
+| B.1–B.6 Rest of L7 (goes on while you play) | ⬜ |
+| B.7 The twelve grow old, with successors | ⬜ after build 7, design first |
+| C Sound | ⬜ |
+| D Co-developer audit | ⏸ waits for your new API |
+
 ## Decisions log
+- 2026-12-26: **AI Team workflow set (you):** Gemini researches → Codex plans → you approve → Claude Code builds and tests → Codex reviews → Claude Code fixes → you approve → commit and merge. Codex takes over planning, story text and review from Opus in `DESIGN/43`.
+- 2026-12-26: **DeepSeek removed (you).** Its open tasks in `DESIGN/43` go to Claude Code; its OpenCode builder is deleted, and Sonnet takes its kind of work there. Older entries that name it stay as history.
+- 2026-12-23: **After the Gemini review (you):** L7 goes on while you play build 7 · a small sound set goes into build 7 · the twelve story people will age, die and be followed by successors, after build 7 · adult scenes stay sensual for build 7, decide again after playing. All points and answers: `DESIGN/43` §5.
+- 2026-12-23: **Work goes on (you: "opus plan then let deepseek executor do it")**, plan in `DESIGN/43`. Build 7 comes from the newest version, not from `d5354b1`, because the fixes land there. Hua Yeying's scenes 1 to 8 were never compiled into the game; they wait in `DESIGN/drafts/companions.ink` until both routes are complete, because the next Ink build would have switched on half a route. The unknown mood "tears" in `nights.ink` is now "moved".
 - 2026-12-23: **L6 Love, children, legacy built** (`DESIGN/40`): one function (`Kin.can_love`) stands before everything romantic: 18+ on both sides, no blood, step or foster family, nobody raised or taught as a child, never the twelve or the four disciples; tested with 100,000 random pairs over four generations. 32 scenes of love and family and 3 adult nights (18+ switch; sensual, the light goes out before the most explicit part: *my choice*, `DESIGN/21` allows more explicit text). After death you go on as child, disciple or stranger in the same world.
 - 2026-12-23: **Golden Core and Nascent Soul built** (`golden_core.gd`): a common root needs about 72 years from Foundation to Core and 167 more to Nascent Soul. Late Foundation takes longer than before. A body takes only six Qi Gathering Pills a year in full.
 - 2026-12-23: **L5 Allies, crafts, resources built** (`DESIGN/39`; `party.gd`, `craft.gd`, `nature.gd`, `goods.gd`, `craft_panel.gd`, `craft_game.gd`): up to two friends fight beside you with their own face and art, are wounded, die or go home after 60 days; 38 recipes in three crafts, nine grades, five qualities; three small games of about 15 seconds or "Trust your hands"; pills with a halo work half as strong again; excellent pieces get a name and remember their fights; herbs and ores in eleven places run low and grow back; hunting grounds can be hunted empty; a third of the people have a craft, teach, can be robbed of a recipe, and move the prices in Qinghe; people buy pills they need. *Filled in by me:* all numbers. An alchemist of the third grade earns about 90 spirit stones a month in the test.
@@ -42,6 +59,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 - 2026-12-23: **Playable opening built** (`scenes/prologue.gd`): nine pages, two fights with the Sovereign's power (won or lost, the story goes on), skip button, your answers to the tea and to the disciples come back in chapters 2 and 3. *Filled in by me:* the young man in grey says "the other three"; that is a clue that there was a fourth.
 - 2026-12-23: **Story art:** 245 Buzz (batches 14a, 14b, 14c: 26 scenes, two pictures each, the best one used, 9 repeated because the picture missed its subject). 4,801 of 20,000 spent; 245 of the 6,000 for version 1.
 - 2026-12-23: **Writing guide updated (you)** after comparing with Tale of Immortal (technique only, no text copied): different voices with a wit budget, open emotion and rank, two text lengths, lines that follow the relationship, awe at big moments (`DESIGN/30` §3.5, §4.6–4.9, §5.5). No event in the game has been rewritten yet.
+- 2026-12-23: **Ink-wash world test** for Qinghe City and one event, 0 Buzz, nothing changed in the game. Set aside by you the same day (`DESIGN/18`, last section).
 - 2026-12-23: **New roadmap from your feature list, approved by you the same day** (wars and clans in version 2). 125 features placed in three versions (`ROADMAP.md`, `DESIGN/31-feature-map.md`). L4 now has five steps, a to e. Approved with it: sect wars, territory, diplomacy, spies, clans and ecology are version 2; eras, fate and rebirth version 3; servers, time while the game is closed, and photo mode are left out. No game code changed; L3.1f is done (build 6), so your playtest notes come next.
 - 2026-12-19: Restarted from scratch; the old game was archived to `games/xianxia-v1-archive/`.
 - 2026-12-19: Phase 1 approved (see `DESIGN/01-foundation.md`), plus an early combat prototype.

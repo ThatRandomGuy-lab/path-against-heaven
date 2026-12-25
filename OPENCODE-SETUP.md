@@ -1,27 +1,33 @@
-# Using OpenCode on this project: Opus plans, DeepSeek builds
+# Using OpenCode on this project: Opus leads, Neon co-develops, Sonnet/Helium build
 
 ## How it works
 1. **You** talk to `pah-orchestrator` (Claude Opus 5.5, high reasoning). It is the senior game developer:
    - asks you rounds of questions before every step;
    - writes the design docs, `ROADMAP.md`, `PROGRESS.md` and the Ink story text itself.
-2. For medium and large tasks, it first sends `pah-executor` (DeepSeek V4.1 Flash, max reasoning) a **REVIEW** task.
-   - DeepSeek reads the code and pushes back (objections, risks, ideas) without changing anything.
-   - Opus accepts or rejects each point and writes down why. Anything that changes the game, the scope or the cost comes to you as a question.
-3. Opus sends a **BUILD** task. DeepSeek writes the code, runs the tests and reports back. Its report also carries pushback and suggestions.
+2. For medium and large tasks (or architecture/design trade-offs), Opus discusses and stress-tests the plan with `pah-codev` (Gemini 4 Neon, high reasoning).
+   - Neon reads the design docs and code and pushes back (challenges, alternatives, risks) without editing anything.
+   - Opus accepts or rejects each point, runs a follow-up round if needed, and records the outcome. Anything that changes the game, scope or cost comes to you as a question.
+3. Opus sends a **BUILD** task (with an optional **REVIEW** pre-check for M/L tasks) to one of two executors:
+   - `pah-executor-sonnet` (Claude Sonnet 5.6, high): standard gameplay features, test suites, tooling scripts, complex GDScript architecture, tricky refactors, save migrations, or Ink/code integration.
+   - `pah-executor-helium` (Gemini Helium, high): fast/smaller tasks, UI/layout tweaks, art pipeline batches, or fallback if another executor fails a round or hits limits.
+   The chosen executor writes the code, runs the tests and reports back. Its report also carries pushback and suggestions.
 4. Opus does the **final review** itself:
    - reads the full diff;
    - reruns the tests and looks at screenshots;
    - checks the content rules and the art spend.
 
-   Then it commits, or sends DeepSeek a list of fixes.
+   Then it commits, or sends the executor a list of fixes.
 
 The files:
 
 | File | What it is |
 |---|---|
-| `AGENTS.md` | Shared rules for both agents: commands, GDScript pitfalls, content rules, secrets, git |
-| `.opencode/agents/pah-orchestrator.md` | The planner (Opus) |
-| `.opencode/agents/pah-executor.md` | The builder (DeepSeek) |
+| `AGENTS.md` | Shared rules for all agents: commands, GDScript pitfalls, content rules, secrets, git |
+| `.opencode/EXECUTOR_RULES.md` | Shared REVIEW/BUILD rules, verification steps, and report formats for both executors |
+| `.opencode/agents/pah-orchestrator.md` | The lead planner (Claude Opus 5.5) |
+| `.opencode/agents/pah-codev.md` | The read-only co-developer / sparring partner (Gemini 4 Neon) |
+| `.opencode/agents/pah-executor-sonnet.md` | Builder — Claude Sonnet 5.6 |
+| `.opencode/agents/pah-executor-helium.md` | Builder — Gemini Helium |
 
 ## One-time setup on your PC (Windows)
 Commands marked **PowerShell** go in PowerShell; commands marked **Git Bash** go in the Git Bash app from the Start menu. Close and reopen your terminals after each install, so the new PATH is seen.
@@ -61,10 +67,14 @@ Commands marked **PowerShell** go in PowerShell; commands marked **Git Bash** go
    [Environment]::SetEnvironmentVariable("CIVITAI_API_KEY", $k, "User"); Remove-Variable k
    ```
    Restart your terminals and OpenCode afterwards. Never paste the key into a chat with any AI.
-5. **Check the model IDs.** Run `opencode` in the repo folder, type `/models`, and find the exact IDs.
-   - The agent files use `claude-agent/claude-opus-5.5#high` and `opencode-go/deepseek-v4.1-flash#max`.
-   - If `/models` shows different IDs, for example `claude-agent/opus` or a dated name like `deepseek-v4.1-flash-1214`, change the `model:` line in each agent file.
-   - If DeepSeek has no `max` variant, use the highest one listed.
+5. **Check the model IDs.** Run `opencode` in the repo folder, type `/models`, and verify the exact IDs.
+   - The agent files currently use:
+     - `pah-orchestrator`: `claude-agent/claude-opus-5.5#high`
+     - `pah-codev`: `google/gemini-4-neon#high`
+     - `pah-executor-sonnet`: `claude-agent/claude-sonnet-5.6#high`
+     - `pah-executor-helium`: `google/gemini-helium#high`
+   - If `/models` shows slightly different slugs (for example, a dated suffix or variant name), update the `model:` line in the matching agent file.
+   - If a model has no `#max` / `#high` variant, use the highest one listed.
 6. **Pick the planner.** Press `Tab`, or use `/agents`, and choose **pah-orchestrator**. Start a **new session** so the session uses Opus.
    - Your global `orchestrator` and `executor` agents have different names, so they don't clash. Keep them for other projects, or delete them.
 
@@ -79,6 +89,6 @@ Commands marked **PowerShell** go in PowerShell; commands marked **Git Bash** go
 | Problem | What to do |
 |---|---|
 | The agents don't appear | Check that OpenCode was started in the repo folder (the one with `.opencode/`). |
-| Permissions seem ignored | The `permissions:` blocks use the same format your OpenCode wrote for your global agents. If your version uses another format, ask OpenCode to convert these two files; the rules are: Opus edits only DESIGN/ROADMAP/PROGRESS/ink, DeepSeek edits everything else but never commits or pushes, and paid art runs ask first. |
-| DeepSeek refuses story text | It shouldn't need to write any: story text is Opus's job. DeepSeek only wires Ink conditions and tags. |
+| Permissions seem ignored | The `permissions:` blocks use the same format your OpenCode wrote for your global agents. If your version uses another format, ask OpenCode to convert these two files; the rules are: Opus edits only DESIGN/ROADMAP/PROGRESS/ink, the executors edit everything else but never commit or push, and paid art runs ask first. |
+| An executor refuses story text | It shouldn't need to write any: story text is Opus's job. Executors only wire Ink conditions and tags. |
 | `python3` not found | Use `python`. |

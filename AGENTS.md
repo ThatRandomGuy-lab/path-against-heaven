@@ -1,6 +1,6 @@
 # Path Against Heaven: rules for every agent
 
-All agents working in this repo (the OpenCode `pah-orchestrator` and `pah-executor`, and Claude Code) follow this file. Role-specific rules are in `.opencode/agents/` (OpenCode) and `.claude/agents/` (Claude Code: `claude --agent pah-orchestrator`); change both copies together.
+All agents working in this repo (the OpenCode `pah-orchestrator` and its executors, and Claude Code) follow this file. Role-specific rules are in `.opencode/agents/` (OpenCode) and `.claude/agents/` (Claude Code: `claude --agent pah-orchestrator`); change both copies together.
 
 ## The game
 - **What it is:** an 18+ top-down xianxia action RPG with a cultivation life loop, built in **Godot 4.8** (GDScript) for PC.
@@ -67,3 +67,63 @@ On Windows: run the `.sh` scripts in **Git Bash**, use `python` if `python3` is 
 ## Writing for the user
 - Plain English, short sentences. Tables and lists for anything with three or more parts.
 - End every substantial piece of work with **done / next steps**.
+
+
+<!-- PAH-AI-TEAM: STEP-6 BEGIN -->
+## Three-AI collaboration (when the owner selects the AI Team workflow)
+
+**One project, one task, one implementation writer.** This section supplements the
+existing rules above. It does not replace the existing OpenCode or Claude custom
+agent workflow. Outside AI Team mode, the existing orchestrator/executor rules apply.
+In AI Team mode the workflow below controls handoffs, scope and repository writes.
+
+| Role | Responsibility |
+|---|---|
+| Owner | Game director; approves priorities, scope, creative decisions and final merge. |
+| Codex / ChatGPT | Technical director, independent reviewer, creative director, lead artist and lead creative writer. Investigate and plan first. |
+| Claude Code | Lead gameplay engineer; implement approved tasks, tests, Godot integration and regression fixes. |
+| Gemini | Research, architecture alternatives, performance and technical-art advice; read-only by default. |
+
+### Workflow (set by the owner, 2026-12-26)
+Every AI Team task goes through these steps in order. Nobody skips a step without the owner's word.
+
+| # | Who | Step |
+|---|---|---|
+| 1 | Owner | Sets the task |
+| 2 | Gemini | Research |
+| 3 | Codex | Planning and design |
+| 4 | Owner | **Approves the plan.** No implementation before this |
+| 5 | Claude Code | Implementation and testing |
+| 6 | Codex | Independent code review |
+| 7 | Claude Code | Fixes the remaining issues and tests again |
+| 8 | Owner | **Final approval** |
+| 9 | GitHub | Commit and merge, only after step 8 |
+
+In AI Team mode, steps 4 and 8 replace "build without waiting for approval" and the orchestrator's commit rule above.
+
+### Working agreement
+- Start from the current branch and actual repository. Read this file, applicable nested instructions, ROADMAP.md, PROGRESS.md, relevant DESIGN docs and the review checklist (Path-Against-Heaven-Claude-Code.md). Verify evidence before acting.
+- Work through critical stability fixes before feature expansion. Confirm current behavior, define measurable acceptance criteria, and fix only the agreed scope; do not treat an old review as automatically correct.
+- Use one writer at a time. By default, Codex creates the art and writes the story, Claude handles gameplay code and integration, and Gemini researches. Hand off mixed tasks in sequence. The owner can reassign any task.
+- Codex creates sprites, UI and HUD artwork, icons, animations, visual effects, environment art and other visual assets using the modular art pipeline.
+- Codex writes plotlines, character arcs, events, quests, dialogue, narration, lore and other story content.
+- Use the existing PAH-AI-Team/TASK.md and PAH-AI-Team/roles/ if the starter kit is present. That launcher owns automatic handoffs; agents must not recursively invoke it or each other. In manual mode, hand off a written report instead.
+- Do not stage, commit, push, merge, switch branches, install tools or purchase assets in AI Team mode without the owner's approval. The owner reviews the diff and decides whether to commit. Do not bypass git or tool protections.
+- Do not start a second agent that edits the same working tree; use sequential handoffs. If another writer's changes appear unexpectedly, stop and report them without reverting them.
+- Respect existing save migrations, deterministic simulation where applicable, performance, UI text scaling, local/offline gameplay and xianxia naming. Follow the existing GDScript pitfalls and testing commands above.
+- Keep the existing visual identity and modular mix-and-match art pipeline: build from approved reusable parts first; new artwork should be reusable parts, not replacement whole paintings. Follow the existing budget and secret rules. No credentials in logs, prompts, or commits.
+- Consult story canon and the glossary before writing. Give NPCs individual goals, voices, memories, relationships and believable reactions. Use choice consequences, delayed payoffs and stateful events. Avoid repetitive exposition, generic cultivation dialogue and retcons. Honor the existing age and content constraints. Claude integrates approved Ink and event content. Gemini can audit continuity and research.
+- Verify UI/art visually when applicable, and run the project's tests (Git Bash on Windows). Never imply a runtime, visual or platform check passed if it was not run.
+- Record approved decisions and milestone evidence in PROGRESS.md, and keep ROADMAP.md aligned. Only the assigned writer updates these to avoid overwriting progress.
+
+### Handoff format (use for every task)
+1. Task ID, owner-approved scope, branch and starting commit.
+2. Research: evidence with paths/functions, severity, alternatives and open questions.
+3. Plan: small implementation steps, expected changed files, tests and acceptance criteria.
+4. Implementation: actual changed paths, exact test commands/results, save compatibility and known limitations.
+5. Review: APPROVE / CHANGES REQUIRED / BLOCKED; prioritized findings and evidence.
+6. Owner decision and next task. Stop at the agreed milestone.
+
+Use the starter kit's reports when installed; otherwise supply these fields in a Markdown
+handoff or the conversation. Reports are evidence, not permission to expand scope.
+<!-- PAH-AI-TEAM: STEP-6 END -->
