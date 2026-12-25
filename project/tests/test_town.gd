@@ -187,9 +187,9 @@ func _screen() -> void:
 	h._close_dialog()
 	check(_press(h, "spot_back") and not h.town.wild, "and a way back")
 	h._town_action("hub")
-	check(not h.town.visible, "the cultivation page")
 	await process_frame
-	_say(h, "Back to Willow Ferry").pressed.emit()
+	check(h.dialog.visible and _say(h, "Seclude") != null and _say(h, "Breakthrough") != null, "the cultivation page")
+	h._close_dialog()
 	check(h.town.visible, "and back to the village")
 	h._town_action("people")
 	await process_frame
@@ -203,7 +203,7 @@ func _screen() -> void:
 	h._close_dialog()
 	l.c.location = "cloudmist_town"
 	h._refresh()
-	check(not h.town.visible, "other places keep their page")
+	check(not h.town.visible and h.wild_page.visible, "a place without a town has its picture and its page")
 	h.queue_free()
 	await process_frame
 
@@ -217,7 +217,7 @@ func _pictures() -> void:
 		if ResourceLoader.exists(p):
 			var t: Texture2D = load(p)
 			var h := t.get_image().get_data().size() * 7 + hash(t.get_image().get_data())
-			check(t.get_width() == 1600 and t.get_height() == 900 and not seen.has(h), "%s: 1600x900 and like no other place" % id)
+			check(t.get_width() * 9 == t.get_height() * 16 and not seen.has(h), "%s: wide and like no other place" % id)
 			seen[h] = id
 	var l := new_life(5)
 	for id in ["hunters_camp", "xuesha_sect"]:

@@ -37,6 +37,44 @@ static func button(t: String, cb: Callable, on := false) -> Button:
 	b.pressed.connect(cb)
 	return b
 
+## V1 (DESIGN/43): the slim look over a full picture: dark, thin gold edge; `gold` = the main action.
+static func slim_box(bg: Color, edge: Color, w := 2) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = bg
+	s.border_color = edge
+	s.set_border_width_all(w)
+	s.set_corner_radius_all(10)
+	s.shadow_color = Color(0, 0, 0, 0.35)
+	s.shadow_size = 6
+	s.set_content_margin_all(8)
+	s.content_margin_left = 14
+	s.content_margin_right = 14
+	return s
+
+static func slim_panel() -> StyleBoxFlat:
+	return slim_box(Color(0.09, 0.07, 0.07, 0.8), Color(0.80, 0.64, 0.36, 0.8))
+
+static func slim(b: Button, gold := false) -> Button:
+	var bg := Color(0.78, 0.55, 0.16, 0.95) if gold else Color(0.10, 0.07, 0.07, 0.82)
+	var edge := Color(1.0, 0.88, 0.55) if gold else Color(0.80, 0.64, 0.36, 0.75)
+	b.add_theme_stylebox_override("normal", slim_box(bg, edge, 3 if gold else 2))
+	b.add_theme_stylebox_override("hover", slim_box(bg.lightened(0.16), Color(1.0, 0.9, 0.6), 3))
+	b.add_theme_stylebox_override("pressed", slim_box(Color(0.42, 0.13, 0.08, 0.95), Color(1.0, 0.9, 0.6), 3))
+	b.add_theme_stylebox_override("hover_pressed", slim_box(Color(0.48, 0.16, 0.10, 0.95), Color(1.0, 0.9, 0.6), 3))
+	b.add_theme_stylebox_override("disabled", slim_box(Color(0.10, 0.09, 0.09, 0.7), Color(0.5, 0.45, 0.38, 0.5)))
+	for k in ["font_color", "font_hover_color", "font_focus_color"]:
+		b.add_theme_color_override(k, Color(0.16, 0.07, 0.02) if gold else Color(0.97, 0.93, 0.83))
+	for k in ["font_pressed_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(k, Color(1.0, 0.95, 0.82))
+	b.add_theme_color_override("font_disabled_color", Color(0.72, 0.68, 0.6))
+	return b
+
+## Text straight on a picture: pale, with a dark edge.
+static func over(l: Label, size := 8) -> Label:
+	l.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.05, 0.92))
+	l.add_theme_constant_override("outline_size", size)
+	return l
+
 ## A named slider on one line. `cb` gets the new value.
 static func slider(text: String, value: float, lo: float, hi: float, cb: Callable, label_w := 240.0) -> HBoxContainer:
 	var row := HBoxContainer.new()

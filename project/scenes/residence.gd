@@ -5,25 +5,27 @@ extends Control
 
 var life: Life
 var c: Cultivator
-var stat_box: VBoxContainer
-var bar: ProgressBar
-var bar_label: Label
 var top_label: Label
-var log_box: RichTextLabel
 var work_lbl: Label
 var dialog: PanelContainer
 var dim: ColorRect
 var dialog_box: VBoxContainer
-var bt_btn: Button
-var act_box: VBoxContainer
-var nav_box: VBoxContainer
+var act_box: VBoxContainer    # what this place offers
+var wild_page: Control        # V1: the page of a place without a town picture
+var air_view: PlaceView
+var card: Button
+var card_text: Label
+var card_name: Label
+var card_bar: ProgressBar
+var nav: HBoxContainer
+var cult := []                # [text, Callable]: the cultivation actions of today
+var here_all := []            # and everything the place offers
 var people_panel: PeoplePanel
 var auction_panel: AuctionPanel
 var craft_panel: CraftPanel
 var sect_panel: SectPanel
 var place_title: Label
 var place_desc: Label
-var place_img: TextureRect
 var portrait: PersonPortrait
 var town_card: Button         # your portrait in the corner of the town picture
 var town_face: PersonPortrait
@@ -112,105 +114,11 @@ func _build() -> void:
 	back_art = Ui.fill(TextureRect.new())
 	back_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	back_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	back_art.modulate = Color(0.42, 0.4, 0.38)
 	add_child(back_art)
-	top_label = Ui.label("", 24, Color(0.95, 0.92, 0.85))
-	top_label.position = Vector2(30, 14)
-	add_child(top_label)
-	# M1b.1b layout. Left: your portrait card
-	var left := _panel(Vector2(16, 80), Vector2(500, 988))
-	left.clip_contents = true
-	var lv := VBoxContainer.new()
-	lv.add_theme_constant_override("separation", 6)
-	left.add_child(lv)
-	# M1b.3: portrait beside the name, so the statistics get the panel's full height at the bigger text
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 12)
-	lv.add_child(head)
-	portrait = PersonPortrait.new()
-	head.add_child(PersonPortrait.framed(portrait, Vector2(134, 150)))
-	name_box = VBoxContainer.new()
-	name_box.add_theme_constant_override("separation", 2)
-	name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(name_box)
-	stat_box = VBoxContainer.new()
-	stat_box.add_theme_constant_override("separation", 0)
-	stat_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var ssc := ScrollContainer.new()   # a safety net for the longest lives (curse, injury, every talent)
-	ssc.custom_minimum_size = Vector2(420, 0)
-	ssc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	ssc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	ssc.add_child(stat_box)
-	lv.add_child(ssc)
-	# centre: the place, large, and the life log
-	var mid := _panel(Vector2(524, 80), Vector2(760, 988))
-	var mv := VBoxContainer.new()
-	mv.add_theme_constant_override("separation", 6)
-	mid.add_child(mv)
-	place_img = TextureRect.new()
-	place_img.custom_minimum_size = Vector2(680, 320)
-	place_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	place_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	place_img.clip_contents = true
-	mv.add_child(place_img)
-	place_title = Ui.label("", 34)
-	place_title.add_theme_color_override("font_outline_color", Color(0.98, 0.95, 0.88))
-	place_title.add_theme_constant_override("outline_size", 8)
-	place_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long name takes two lines, at the bottom of the picture
-	place_title.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	place_title.offset_left = 14
-	place_title.offset_right = -14
-	place_title.offset_bottom = -12
-	place_title.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	place_img.add_child(place_title)
-	place_desc = Ui.label("", 17, Color(0.3, 0.24, 0.18))
-	place_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	place_desc.custom_minimum_size = Vector2(680, 0)
-	mv.add_child(place_desc)
-	work_lbl = Ui.label("", 18, Color(0.1, 0.28, 0.2))   # M1b.3 D: your tasks and a waiting allowance
-	work_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	work_lbl.custom_minimum_size = Vector2(680, 0)
-	mv.add_child(work_lbl)
-	var lrow := HBoxContainer.new()
-	mv.add_child(lrow)
-	lrow.add_theme_constant_override("separation", 16)
-	lrow.add_child(Ui.label("Life log", 28))
-	var tog := Ui.button("Hide", func(): pass)
-	tog.toggle_mode = false
-	tog.custom_minimum_size = Vector2(120, 40)
-	tog.add_theme_font_size_override("font_size", Ui.fs(16))
-	lrow.add_child(tog)
-	log_box = RichTextLabel.new()
-	log_box.custom_minimum_size = Vector2(680, 120)
-	log_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_box.add_theme_font_size_override("normal_font_size", Ui.fs(17))
-	log_box.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
-	log_box.scroll_following = true
-	mv.add_child(log_box)
-	tog.pressed.connect(func():
-		log_box.visible = not log_box.visible
-		tog.text = "Hide" if log_box.visible else "Show")
-	# right: actions as grouped tiles
-	var right := _panel(Vector2(1292, 80), Vector2(612, 988))
-	right.clip_contents = true
-	var asc := ScrollContainer.new()
-	asc.custom_minimum_size = Vector2(532, 0)
-	asc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	asc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var rv := VBoxContainer.new()
-	rv.custom_minimum_size = Vector2(532, 914)
-	rv.add_theme_constant_override("separation", 6)
-	right.add_child(rv)
-	rv.add_child(asc)
-	nav_box = VBoxContainer.new()   # travel, journal, settings: under the scrolling actions, always in view
-	nav_box.add_theme_constant_override("separation", 3)
-	rv.add_child(nav_box)
-	act_box = VBoxContainer.new()
-	act_box.add_theme_constant_override("separation", 3)
-	act_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	asc.add_child(act_box)
-	page = [left, mid, right]
-	town = TownView.new()   # L1.7: a town is one picture you click; the panels above stay behind it ("Cultivate & tasks")
+	air_view = Ui.fill(PlaceView.new())   # its mist, leaves, embers (data/air.json)
+	add_child(air_view)
+	_build_wild()
+	town = TownView.new()   # L1.7: a town is one picture you click; the page of a wild place stays behind it
 	town.visible = false
 	add_child(town)
 	town.chosen.connect(_town_spot)
@@ -301,8 +209,6 @@ const DIALOG_W := 1300.0
 const DIALOG_MAX_H := 900.0
 const SIDE_W := 310.0
 var town: TownView
-var page: Array = []         # the three panels of the cultivation page, off while the town shows
-var town_on := true          # false = the cultivation page is in front of the town picture
 var at_place := ""           # the building whose menu is open ("" = none): its host's portrait stands beside it
 var side: PanelContainer
 var side_box: VBoxContainer
@@ -320,26 +226,103 @@ func _fit_dialog() -> void:
 		side.position = Vector2(x, maxf(8.0, minf(dialog.position.y, 1072.0 - side.size.y)))
 		dialog.position.x = x + side.size.x + 8.0
 
-func _panel(pos: Vector2, size: Vector2) -> PanelContainer:
-	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Ui.parchment())
-	p.position = pos
-	p.custom_minimum_size = size
-	p.size = size
-	add_child(p)
-	return p
+## V1 (DESIGN/43): the picture of the place fills the screen; you on the left, what the place offers on the right.
+func _build_wild() -> void:
+	wild_page = Control.new()
+	wild_page.size = Ui.STAGE
+	wild_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wild_page)
+	place_title = Ui.over(Ui.label("", 50, Color(1.0, 0.96, 0.84)), 10)
+	top_label = Ui.over(Ui.label("", 20, Color(0.97, 0.94, 0.86)))
+	place_desc = Ui.label("", 17, Color(0.97, 0.94, 0.86))
+	place_desc.add_theme_stylebox_override("normal", Ui.slim_panel())
+	var mid := VBoxContainer.new()
+	mid.position = Vector2(540, 14)
+	mid.custom_minimum_size = Vector2(820, 0)
+	mid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mid.add_theme_constant_override("separation", 0)
+	wild_page.add_child(mid)
+	for l: Label in [place_title, top_label, place_desc]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(820, 0)
+		if l != place_desc:
+			mid.add_child(l)
+	place_desc.custom_minimum_size = Vector2(1000, 0)   # what the place is like: a slim strip above the bar
+	place_desc.position = Vector2(460, 984)
+	place_desc.resized.connect(func(): place_desc.position.y = 992.0 - place_desc.size.y)
+	wild_page.add_child(place_desc)
+	# you: portrait, realm, bar; a click opens your character page
+	var lv := VBoxContainer.new()
+	lv.position = Vector2(20, 20)
+	lv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lv.add_theme_constant_override("separation", 8)
+	wild_page.add_child(lv)
+	card = Ui.slim(Button.new())
+	card.focus_mode = Control.FOCUS_NONE
+	card.custom_minimum_size = Vector2(500, 178)
+	card.tooltip_text = "Your character (C)"
+	card.pressed.connect(func(): _open_character())
+	lv.add_child(card)
+	portrait = PersonPortrait.new()
+	var fr := PersonPortrait.framed(portrait, Vector2(134, 150))
+	fr.position = Vector2(12, 14)
+	fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(fr)
+	var cv := VBoxContainer.new()
+	cv.position = Vector2(162, 10)
+	cv.custom_minimum_size = Vector2(326, 0)
+	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cv.add_theme_constant_override("separation", 2)
+	card.add_child(cv)
+	cv.resized.connect(func(): card.custom_minimum_size.y = maxf(178.0, cv.size.y + 22.0))
+	card_name = Ui.label("", 26, Color(1.0, 0.93, 0.75))
+	cv.add_child(card_name)
+	card_bar = ProgressBar.new()
+	card_bar.custom_minimum_size = Vector2(320, 20)
+	card_bar.max_value = 1.0
+	card_bar.show_percentage = false
+	card_text = Ui.label("", 17, Color(0.95, 0.91, 0.82))
+	card_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card_text.custom_minimum_size = Vector2(326, 0)
+	cv.add_child(card_text)
+	cv.add_child(card_bar)
+	work_lbl = Ui.label("", 17, Color(0.97, 0.94, 0.86))   # M1b.3 D: your tasks and a waiting allowance
+	work_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	work_lbl.custom_minimum_size = Vector2(470, 0)
+	work_lbl.add_theme_stylebox_override("normal", Ui.slim_panel())
+	lv.add_child(work_lbl)
+	var sc := ScrollContainer.new()
+	sc.position = Vector2(1384, 20)
+	sc.size = Vector2(520, 960)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	wild_page.add_child(sc)
+	act_box = VBoxContainer.new()
+	act_box.add_theme_constant_override("separation", 8)
+	act_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(act_box)
+	nav = HBoxContainer.new()
+	nav.add_theme_constant_override("separation", 8)
+	nav.position = Vector2(16, 1004)
+	nav.custom_minimum_size = Vector2(1888, 62)
+	wild_page.add_child(nav)
+	for e in TownView.BAR:
+		var nb := _action_button(e[0], func(): _town_action(e[1]), 0)
+		nb.name = "bar_" + String(e[1])
+		nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Ui.slim(nb, e[1] == "hub")
+		nav.add_child(nb)
 
 func _build_actions() -> void:
-	for box in [act_box, nav_box]:
-		for ch in box.get_children():
-			box.remove_child(ch)
-			ch.queue_free()
+	for ch in act_box.get_children():
+		act_box.remove_child(ch)
+		ch.queue_free()
 	var S: Dictionary = life.here().get("services", {})
 	var cave := life.cave_here()
 	var sec := "Seclude in the open (Qi %.1f, risky)" % life.density
 	if not cave.is_empty():
 		sec = ("Seclude in your %s (Qi %.1f)" % [life.dwelling(c.location), life.density]) if String(cave.kind) == "own" else "Seclude in your Quiet Room (Qi %.1f)" % life.density
-	var cult := [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() and not GoldenCore.at_end(c) else "Breakthrough", _open_breakthrough]]
+	cult = [["修", sec, _open_seclusion], ["破", "Breakthrough ★ ready" if c.bar_full() and not GoldenCore.at_end(c) else "Breakthrough", _open_breakthrough]]
 	cult.append(["练", "Train (body, sense, Dao, Qi)", _open_training])
 	cult.append(["锻", "Forge body (stage %d / 9)" % Forging.stage(c), _open_forging])
 	var burned := World.burned(life, c.location)
@@ -358,9 +341,6 @@ func _build_actions() -> void:
 		here.append(["丹", "Workshop: pills, forging, talismans", func(): craft_panel.open(life)])
 	var shown_in_town := 0
 	var wild := here.duplicate()   # these belong to the extras of a town too
-	if Town.has(c.location):
-		here.append(["镇", "Back to %s" % life.here().get("name", "the town"), func(): _town_action("town")])
-		shown_in_town += 1
 	if S.has("market") and not burned:
 		shown_in_town += 1
 		here.append(["市", String(WorldMap.MARKETS[S.market].name), func(): _open_store(String(S.market))])
@@ -418,37 +398,48 @@ func _build_actions() -> void:
 	GameSettings.load_once()
 	if S.has("pleasure") and GameSettings.adult and c.age_years() >= 18.0:
 		here.append(["灯", "House of Drifting Lanterns (18+)", func(): _play_event("pleasure_house")])
-	town.visible = town_on and Town.has(c.location)
-	for p in page:
-		p.visible = not town.visible
+	here_all = here
+	town.visible = Town.has(c.location)
+	wild_page.visible = not town.visible
+	air_view.visible = not town.visible
 	if town.visible:
 		town.update(life, extra)
 		back_art.texture = town.pic.texture
-	var you := [["World map", _to_map], ["Character (C)", _open_character], ["Techniques (K)", _open_character.bind("Techniques")],
-		[Tasks.label(life) + " (J)", _open_tasks], ["Journal", _open_journal],
-		["Settings", _open_settings], ["Save & menu", _to_menu]]
-	bt_btn = null
-	for grp in [["Cultivate", cult], ["Here", here]]:
-		if (grp[1] as Array).is_empty():
-			continue
-		act_box.add_child(Ui.label(grp[0], 24, Color(0.4, 0.12, 0.07)))
+		return
+	(nav.get_node("bar_tasks") as Button).text = Tasks.label(life)
+	(nav.get_node("bar_hub") as Button).text = "Cultivate  ★" if c.bar_full() and not GoldenCore.at_end(c) else "Cultivate"
+	for spec in here:
+		act_box.add_child(Ui.slim(_action_button(spec[1], spec[2], 500), spec[0] in ["猎", "节", "秘", "事"] and act_box.get_child_count() == 0))
+
+## V1: your cultivation on one page: how you stand on the left, what you can do on the right.
+func _open_cultivate() -> void:
+	at_place = ""
+	_open_dialog("Cultivate")
+	var cols := HBoxContainer.new()
+	cols.add_theme_constant_override("separation", 30)
+	dialog_box.add_child(cols)
+	var lv := VBoxContainer.new()
+	lv.custom_minimum_size = Vector2(560, 0)
+	lv.add_theme_constant_override("separation", 2)
+	cols.add_child(lv)
+	_stats(lv)
+	var rv := VBoxContainer.new()
+	rv.custom_minimum_size = Vector2(700, 0)
+	rv.add_theme_constant_override("separation", 6)
+	cols.add_child(rv)
+	var groups := [["", cult]]
+	if town.visible and not here_all.is_empty():   # in a town the houses hold these too
+		groups.append(["Here", here_all])
+	for grp in groups:
+		if grp[0] != "":
+			rv.add_child(Ui.label(grp[0], 24, Color(0.4, 0.12, 0.07)))
 		for spec in grp[1]:
 			var row := HBoxContainer.new()
 			row.add_theme_constant_override("separation", 8)
-			act_box.add_child(row)
+			rv.add_child(row)
 			row.add_child(UiTheme.seal(spec[0], Vector2(48, 48), 24))
-			var b := _action_button(spec[1], spec[2], 474)
-			row.add_child(b)
-			if String(spec[1]).begins_with("Breakthrough"):
-				bt_btn = b
-	nav_box.add_child(Ui.label("Travel & you", 24, Color(0.4, 0.12, 0.07)))
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 3)
-	nav_box.add_child(grid)
-	for spec in you:
-		grid.add_child(_action_button(spec[0], spec[1], 261))
+			row.add_child(_action_button(spec[1], spec[2], 640))
+	_btn("Close", _close_dialog)
 
 func _action_button(text: String, cb: Callable, w: float) -> Button:
 	var b := Ui.button(text, cb if cb.is_valid() else func(): pass)
@@ -462,9 +453,11 @@ func _action_button(text: String, cb: Callable, w: float) -> Button:
 func _refresh() -> void:
 	var L := life.here()
 	Sound.place(life)
-	top_label.text = "%s   ·   Age %d / lifespan %d" % [Life.date_text(c.day), floori(c.age_years()), roundi(c.lifespan())]
+	top_label.text = Life.date_text(c.day)
 	var rn := WorldMap.region_name(c.location)
-	place_title.text = String(L.get("name", "")) + ("" if rn == String(L.get("name", "")) else " · " + rn)
+	place_title.text = String(L.get("name", ""))
+	if rn != place_title.text:
+		top_label.text = rn + "  ·  " + top_label.text
 	for f: PersonPortrait in [portrait, town_face]:   # your wounds and your hopes show in your face
 		f.show_hero(c, true)
 		f.feel(Mood.of_hero(life), true)
@@ -475,74 +468,75 @@ func _refresh() -> void:
 		(" · element %s (your seclusion ×%.2f)" % [" + ".join(pels.map(func(e): return Talents.el_name(e))), life.place_mult()]) if not pels.is_empty() else "",
 		(" · your %s" % life.dwelling(c.location) if String(cv.get("kind", "")) == "own" else " · your Quiet Room (until %s)" % Life.date_text(float(cv.until))) if not cv.is_empty() else " · open air"]
 	var bp := WorldMap.picture(c.location)
-	place_img.texture = load(bp) if ResourceLoader.exists(bp) else null
-	back_art.texture = place_img.texture
-	place_img.visible = place_img.texture != null
+	back_art.texture = load(bp) if ResourceLoader.exists(bp) else null
+	if air_view.get_meta("of", "") != c.location:
+		air_view.set_meta("of", c.location)
+		air_view.show_place({"wide": true, "layers": air_of(c.location)})
 	_build_actions()
 	_quiet_event.call_deferred()
-	for ch in stat_box.get_children() + name_box.get_children():
-		ch.queue_free()
-	var who := Ui.label(c.name, 26)
-	# a long name gets a smaller font, so it breaks between the words and never inside one
-	var npx := who.get_theme_font_size("font_size")
-	var longest := 0.0
-	for word in c.name.split(" "):
-		longest = maxf(longest, UiTheme.body_font().get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, npx).x)
-	if longest > 246.0:
-		who.add_theme_font_size_override("font_size", floori(npx * 246.0 / longest))
-	who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	who.custom_minimum_size = Vector2(250, 0)
-	name_box.add_child(who)
-	var what := Ui.label("%s · %s" % [c.standing(), "Male" if c.gender == "male" else "Female"], 17)
-	what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	what.custom_minimum_size = Vector2(250, 0)
-	name_box.add_child(what)
-	stat_box.add_child(UiTheme.seal(c.label() + (" · %s" % GoldenCore.badge(c) if GoldenCore.badge(c) != "" else ""), Vector2(370 if c.realm >= 3 else 420, 48), 20))
-	bar = ProgressBar.new()
+	var px := Ui.fs(26)   # a long name gets a smaller font and stays on one line
+	var wide := UiTheme.body_font().get_string_size(c.name, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	card_name.text = c.name
+	card_name.add_theme_font_size_override("font_size", floori(px * minf(1.0, 316.0 / maxf(wide, 1.0))))
+	card_text.text = "%s\n%s · %d of %d years\n%d spirit stones%s" % [c.label(), c.standing(), floori(c.age_years()), roundi(c.lifespan()), c.spirit_stones,
+		"\nInjured: %d days left" % ceili(c.injury_days) if c.injury_days > 0.0 else ""]
+	card_bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
+	var pg := life.take_passive()
+	if pg >= 1.0:
+		c.add_log("Passive cultivation: +%d cultivation base." % roundi(pg))
+	var doom := _doom_text()
+	if not doom.contains("year") and not doom.contains("day"):
+		doom = ""   # no deadline: it stands on the Cultivate page
+	work_lbl.text = "\n".join([_work_line(), doom].filter(func(x): return x != ""))
+	work_lbl.visible = work_lbl.text != ""
+
+static var _air := {}
+## The moving air of a place: PlaceView layers (tools/places/wild.py writes them).
+static func air_of(id: String) -> Array:
+	if _air.is_empty():
+		_air = JSON.parse_string(FileAccess.get_file_as_string("res://data/air.json"))
+	return _air.get(id, [])
+
+## Everything about your cultivation in lines (it stood on the old page of a place).
+func _stats(box: VBoxContainer) -> void:
+	box.add_child(UiTheme.seal(c.label() + (" · %s" % GoldenCore.badge(c) if GoldenCore.badge(c) != "" else ""), Vector2(370 if c.realm >= 3 else 420, 48), 20))
+	var bar := ProgressBar.new()
 	bar.custom_minimum_size = Vector2(420, 22)
 	bar.max_value = 1.0
 	bar.value = clampf(c.base / c.needed(), 0.0, 1.0)
 	bar.show_percentage = false
-	stat_box.add_child(bar)
+	box.add_child(bar)
 	var ready := c.bar_full() and not GoldenCore.at_end(c)
 	var peak := Cultivation.is_peak(c.realm, c.layer)
-	stat_box.add_child(Ui.label("Base %d / %d%s" % [roundi(c.base), roundi(c.needed()), ("  · READY" if ready else ""), ], 17))
-	stat_box.add_child(Ui.label("Age %.1f · %d years left%s" % [c.age_years(), floori(c.years_left()), "  · DECLINING" if c.declining() else ""], 17,
+	box.add_child(Ui.label("Base %d / %d%s" % [roundi(c.base), roundi(c.needed()), ("  · READY" if ready else ""), ], 17))
+	box.add_child(Ui.label("Age %.1f · %d years left%s" % [c.age_years(), floori(c.years_left()), "  · DECLINING" if c.declining() else ""], 17,
 		Color(0.6, 0.1, 0.05) if c.years_left() < 10.0 else Color(0.15, 0.1, 0.08)))
 	var root_l := Ui.label("Spiritual root: " + Talents.root_name(c.root), 17)
 	root_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root_l.custom_minimum_size = Vector2(420, 0)
-	stat_box.add_child(root_l)
+	box.add_child(root_l)
 	# M1b.2 talents (details on the Character screen, C)
 	var tl := []
 	for pair in c.talent_slots():
 		if not (pair[1] as Dictionary).is_empty():
 			tl.append(Talents.label(pair[0], pair[1]).split(" · ")[0])
-	stat_box.add_child(Ui.label("Talents: " + (", ".join(tl) if tl.size() > 0 else "none (an ordinary body)"), 17, Color(0.3, 0.18, 0.35)))
+	box.add_child(Ui.label("Talents: " + (", ".join(tl) if tl.size() > 0 else "none (an ordinary body)"), 17, Color(0.3, 0.18, 0.35)))
 	var doom := _doom_text()
 	if doom != "":
-		stat_box.add_child(Ui.label(doom, 17, Color(0.6, 0.1, 0.3)))
-	stat_box.add_child(Ui.label("Heaven-Mending Gem: ×%.2f (began at ×%.2f)" % [c.seed_mult, c.seed_base], 17, Color(0.25, 0.2, 0.3)))
-	stat_box.add_child(Ui.label("Dao Heart %d · Compr. %d" % [roundi(c.attr("dao_heart")), roundi(c.attr("comprehension"))], 17))
+		box.add_child(Ui.label(doom, 17, Color(0.6, 0.1, 0.3)))
+	box.add_child(Ui.label("Heaven-Mending Gem: ×%.2f (began at ×%.2f)" % [c.seed_mult, c.seed_base], 17, Color(0.25, 0.2, 0.3)))
+	box.add_child(Ui.label("Dao Heart %d · Compr. %d" % [roundi(c.attr("dao_heart")), roundi(c.attr("comprehension"))], 17))
 	if c.injury_days > 0.0:
-		stat_box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 17, Color(0.6, 0.1, 0.05)))
-	stat_box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 17))
+		box.add_child(Ui.label("Injured: %d days left (gains halved)" % ceili(c.injury_days), 17, Color(0.6, 0.1, 0.05)))
+	box.add_child(Ui.label("Spirit stones: %d" % c.spirit_stones, 17))
 	var cn := _combat_numbers()
-	stat_box.add_child(Ui.label("Vitality %d · Attack ×%.2f" % [roundi(cn.hp), cn.power], 17, Color(0.22, 0.14, 0.32)))
-	work_lbl.text = _work_line()
-	work_lbl.visible = work_lbl.text != ""
-	var pg := life.take_passive()
-	if pg >= 1.0:
-		c.add_log("Passive cultivation: +%d cultivation base." % roundi(pg))
+	box.add_child(Ui.label("Vitality %d · Attack ×%.2f" % [roundi(cn.hp), cn.power], 17, Color(0.22, 0.14, 0.32)))
 	if peak:
-		stat_box.add_child(Ui.label(GoldenCore.peak_text(c), 17, Color(0.35, 0.12, 0.08)))
-	for ch in stat_box.get_children():
+		box.add_child(Ui.label(GoldenCore.peak_text(c), 17, Color(0.35, 0.12, 0.08)))
+	for ch in box.get_children():
 		if ch is Label:
 			(ch as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			(ch as Label).custom_minimum_size.x = 420
-	log_box.clear()
-	for e in c.log:
-		log_box.append_text("[color=#4a3a28]%s[/color]\n  %s\n" % [Life.date_text(float(e[0])), e[1]])
+			(ch as Label).custom_minimum_size.x = 540
 
 # ---------------------------------------------------------------- dialogs
 func _open_dialog(title: String) -> void:
@@ -612,7 +606,6 @@ func _message(title: String, lines: Array) -> void:
 # --- seclusion
 var sec_days := 360.0
 var back_art: TextureRect
-var name_box: VBoxContainer   # beside the portrait: name and start
 var dialog_scroll: ScrollContainer
 var sec_slider: HSlider
 var sec_num: SpinBox
@@ -1411,10 +1404,12 @@ func _open_rooms() -> void:
 # --- L1.7–L1.10: the town picture and its menus (looking around and talking cost no time)
 func _town_action(what: String) -> void:
 	match what:
-		"hub", "town":
-			town_on = what == "town"
-			_refresh()
-		"people": _open_folk()
+		"hub": _open_cultivate()
+		"people":
+			if Town.has(c.location):
+				_open_folk()
+			else:
+				_open_souls()
 		"character": _open_character()
 		"journal": _open_journal()
 		"techniques": _open_character("Techniques")
@@ -2263,8 +2258,21 @@ func _open_journal() -> void:
 		_text("· " + String(BountyHall.journal(life)[-1]), 20, Color(0.45, 0.12, 0.06))
 	_btn(Tasks.label(life), _open_tasks)
 	_text("Your Chronicle is in the character screen (C).", 19, Color(0.24, 0.18, 0.13))
+	_btn("Your life so far, day by day", _open_log)
 	_btn("The annals of the world", _open_annals)
 	_btn("Close", _close_dialog)
+
+func _open_log() -> void:
+	_open_dialog("Your life so far")
+	var box := RichTextLabel.new()
+	box.custom_minimum_size = Vector2(DIALOG_W, 700)
+	box.add_theme_font_size_override("normal_font_size", Ui.fs(19))
+	box.add_theme_color_override("default_color", Color(0.15, 0.1, 0.08))
+	box.scroll_following = true
+	for e in c.log:
+		box.append_text("[color=#4a3a28]%s[/color]\n  %s\n" % [Life.date_text(float(e[0])), e[1]])
+	dialog_box.add_child(box)
+	_btn("Back", _open_journal)
 
 ## Playtest 7, note 4: everything you have taken on, where it leads and how long you have.
 func _open_tasks() -> void:

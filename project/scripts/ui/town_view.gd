@@ -51,9 +51,9 @@ func _init() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 24)
 	card.add_child(row)
-	top = Ui.label("", 30)
+	top = Ui.label("", 30, Color(1.0, 0.93, 0.75))
 	row.add_child(top)
-	stats = Ui.label("", 18)
+	stats = Ui.label("", 18, Color(0.95, 0.91, 0.82))
 	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -77,7 +77,7 @@ func _init() -> void:
 		_button(b[0], func(): pressed.emit(b[1]), bar).name = "bar_" + b[1]
 	tag = _panel(Vector2.ZERO)
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tag_label = Ui.label("", 28)
+	tag_label = Ui.label("", 28, Color(1.0, 0.93, 0.75))
 	tag.add_child(tag_label)
 	tag.visible = false
 
@@ -94,14 +94,7 @@ func _move_again() -> void:
 
 func _panel(at: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.96, 0.92, 0.82, 0.94)
-	sb.border_color = Color(0.36, 0.25, 0.15)
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(6)
-	sb.set_content_margin_all(10)
-	sb.content_margin_left = 16
-	sb.content_margin_right = 16
+	var sb := Ui.slim_panel()
 	p.add_theme_stylebox_override("panel", sb)
 	p.position = at
 	add_child(p)
@@ -114,6 +107,7 @@ func _button(text: String, cb: Callable, parent: Control) -> Button:
 	b.custom_minimum_size = Vector2(0, 62)
 	b.add_theme_font_size_override("font_size", Ui.fs(18))
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Ui.slim(b, parent == bar and text == "Cultivate")
 	parent.add_child(b)
 	return b
 
