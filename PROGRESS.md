@@ -17,7 +17,7 @@
 | N movement and clothes · H first hour · C cultivation · E enemies · G money · X3 to X8 · sound · 8 missing faces | ⬜ |
 
 **How the new look is made:** our own flat Chinese drawing → light by rule → the painter goes over it → cut along our own outline → our real signs back (`tools/scene_kit/repaint.py`, `cut_buildings.py`, `repaint_things.py`, `draw_chinese.py`, `exchange.py`). Town grounds from parts: `tools/places/town_dusk.py`. Whole backgrounds from the painter were tried and thrown away (skyscrapers, Mount Fuji).
-**Buzz:** 1,320 in stage 1 so far, about 6,500 of 20,000 in all (18 icon pictures on 2026-12-24).
+**Buzz:** 1,410 in stage 1 so far, 6,592 of 20,000 in all (2026-12-24: 180 for the icons of the nine new arts; the cap of that batch was 120, but parallel runs do not see each other's spending).
 
 ## Where we stopped (2026-12-23, 08:45 UTC)
 You asked to stop all work and to upload everything. The last commit that was tested as a whole is **`d5354b1`** (52 of 54 suites green, the other two: see below). Everything after it is newer and not tested as a whole.
