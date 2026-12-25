@@ -93,8 +93,37 @@ static func save(slot: String, data: Dictionary) -> Error:
 	if f == null: return FileAccess.get_open_error()
 	f.store_string(JSON.stringify(_encode(data), "", false))
 	f.close()
-	# Atomic-ish replace so a crash mid-write never corrupts the slot.
-	return DirAccess.rename_absolute(tmp, DIR + slot + ".json")
+	if not _whole(tmp):   # the disk is full or the write broke off: keep what is there
+		return ERR_FILE_CORRUPT
+	# The save before this one stays as .bak; a broken one is put aside instead, so it never replaces a good .bak.
+	var path := DIR + slot + ".json"
+	if FileAccess.file_exists(path):
+		if _whole(path):
+			DirAccess.rename_absolute(path, DIR + slot + ".bak")
+		else:
+			_keep_broken(slot)
+	return DirAccess.rename_absolute(tmp, path)
+
+## Cheap look: does the file begin and end like a whole save?
+static func _whole(path: String) -> bool:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_length() < 2:
+		return false
+	var a := f.get_8()
+	f.seek(f.get_length() - 1)
+	return a == 123 and f.get_8() == 125   # { and }
+
+static func _keep_broken(slot: String) -> void:
+	var n := 1
+	while FileAccess.file_exists(DIR + "%s_broken%d.json" % [slot, n]):
+		n += 1
+	DirAccess.rename_absolute(DIR + slot + ".json", DIR + "%s_broken%d.json" % [slot, n])
+
+static func _read(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path) or not _whole(path):
+		return {}
+	var js := JSON.new()
+	return js.data if js.parse(FileAccess.get_file_as_string(path)) == OK and js.data is Dictionary else {}
 
 ## A life from an older version makes room for a new one: its file is renamed, never deleted.
 static func set_aside(slot: String) -> void:
@@ -102,17 +131,33 @@ static func set_aside(slot: String) -> void:
 	while FileAccess.file_exists(DIR + "%s_old%d.json" % [slot, n]):
 		n += 1
 	DirAccess.rename_absolute(DIR + slot + ".json", DIR + "%s_old%d.json" % [slot, n])
+	if FileAccess.file_exists(DIR + slot + ".bak"):
+		DirAccess.rename_absolute(DIR + slot + ".bak", DIR + "%s_old%d.bak" % [slot, n])
 
 static func load_slot(slot: String) -> Dictionary:
 	var path := DIR + slot + ".json"
-	if not FileAccess.file_exists(path): return {}
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if typeof(parsed) != TYPE_DICTIONARY: return {}
-	return migrate(_decode(parsed))
+	var got := _read(path)
+	if got.is_empty():   # missing or broken: the save before it, and the broken file is kept for finding the fault
+		got = _read(DIR + slot + ".bak")
+		if got.is_empty():
+			return {}
+		if FileAccess.file_exists(path):
+			_keep_broken(slot)
+			push_warning("The save %s was broken; the one before it was loaded." % slot)
+	return migrate(_decode(got))
 
 static func migrate(d: Dictionary) -> Dictionary:
 	var v := int(d.get("version", 1))
+	if v > VERSION:   # from a newer game: shown, but neither opened nor written over
+		if d.get("life") is Dictionary and not (d.life as Dictionary).is_empty():
+			d.life["incompatible"] = "newer"
+		return d
 	while v < VERSION:
+		if not MIGRATIONS.has(v):
+			push_error("No way to read a save of version %d." % v)
+			return {}
 		d = MIGRATIONS[v].call(d)
+		if int(d["version"]) <= v:
+			return {}
 		v = int(d["version"])
 	return d

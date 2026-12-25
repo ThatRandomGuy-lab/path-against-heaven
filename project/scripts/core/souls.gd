@@ -267,6 +267,8 @@ static func _live(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) 
 			_train(p, 0.8)
 			return
 		p.goal.left = 0
+	if was == "revenge" and p.goal.to == "me" and (float(p.inj) > 0.0 or String(Bonds.wants_revenge(l, p, day).get("who", "")) != "me"):
+		p.goal.left = 0   # wounded, reconciled, or you have grown too strong: the hunt is over
 	if int(p.goal.left) > 0:
 		p.goal.left = int(p.goal.left) - 1
 	else:
@@ -309,7 +311,9 @@ static func wishes(l: Life, p: Dictionary, day: float) -> Array:
 			out.append(["break", 74.0, "the bar is full"])
 		elif int(p.stones) >= int(PILL.get(int(p.realm), 0)) or p.get("pill", false):
 			var patient := int(p.realm) == 1 and int(p.layer) < 10 + clampi(int(n[1]) / 20, 0, 4) and left > 30.0
-			if not patient:
+			if patient:   # first the hidden layers above the tenth: no pill, no lightning
+				out.append(["break", 74.0, "wants a deeper Foundation", "layer"])
+			elif break_chance(p, false) > 0.0:
 				out.append(["break", 78.0, "the pill is ready"])
 		else:
 			out.append(["earn", 66.0, "a pill for the next realm costs %d spirit stones" % PILL.get(int(p.realm), 0)])
@@ -345,7 +349,10 @@ static func _choose(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator
 			g.left = 2
 		"train": g.left = r.randi_range(1, 5)
 		"heal": g.left = 0
-		"revenge": g.to = best[3]
+		"revenge":
+			g.to = best[3]
+			g.left = 2 if g.to == "me" else 0
+		"break": g.to = "layer" if best.size() > 3 else ""
 	p.goal = g
 
 static func _danger(l: Life, loc: String) -> bool:
@@ -372,11 +379,16 @@ static func _train(p: Dictionary, k: float) -> void:
 	p.prog = minf(1.0, snappedf(float(p.prog), 0.0001) + k * (0.6 if float(p.inj) > 0.0 else 1.0) / months_for(p))
 	p.prog = snappedf(float(p.prog), 0.0001)
 
+## The chance of a great breakthrough. Zero for some poor roots in high realms: they need luck, a star or somebody's help.
+static func break_chance(p: Dictionary, forced: bool) -> float:
+	var realm := int(p.realm)
+	return clampf(float(GREAT.get(realm, 0.0)) + (3 - int(p.root)) * 0.07 + (0.03 * (int(p.layer) - 10) if realm == 1 else 0.0) - (0.15 if forced else 0.0) + float(p.get("luck", 0.0)) + (0.2 if p.get("star", false) else 0.0), 0.0, 1.0)
+
 static func _break(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator, forced: bool) -> void:
-	var great := is_great(p)
+	var great: bool = is_great(p) and not (int(p.realm) == 1 and p.goal.id == "break" and String(p.goal.to) == "layer")
 	if not great:
 		if r.randf() < 0.82 - 0.05 * int(p.fails):
-			_rise(l, p, day)
+			_rise(l, p, day, false)
 		else:
 			p.prog = 0.6
 			p.inj = snappedf(r.randf_range(20.0, 80.0), 0.1)
@@ -384,11 +396,13 @@ static func _break(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator,
 	var realm := int(p.realm)
 	if realm >= 4:
 		return
+	var ch := break_chance(p, forced)
+	if ch <= 0.0:   # hopeless: nobody wastes a pill or their life on it
+		return
 	if p.get("pill", false):   # bought from you
 		p.erase("pill")
 	elif not forced:
 		p.stones = maxi(0, int(p.stones) - int(PILL[realm]))
-	var ch: float = GREAT[realm] + (3 - int(p.root)) * 0.07 + (0.03 * (int(p.layer) - 10) if realm == 1 else 0.0) - (0.15 if forced else 0.0) + float(p.get("luck", 0.0)) + (0.2 if p.get("star", false) else 0.0)
 	if r.randf() < ch:
 		_rise(l, p, day)
 		return
@@ -403,10 +417,10 @@ static func _break(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator,
 	_note(p, day, "failed to break through to %s, and was badly wounded" % Cultivation.REALMS[realm + 1])
 	_tell(l, p, day, 14.0 + 8.0 * realm, SoulsText.pick(SoulsText.FAIL, p, day) % [p.name, Cultivation.REALMS[realm + 1]])
 
-static func _rise(l: Life, p: Dictionary, day: float) -> void:
+static func _rise(l: Life, p: Dictionary, day: float, great := true) -> void:
+	great = great and is_great(p)
 	p.prog = 0.0
 	p.fails = 0
-	var great := is_great(p)
 	if great:
 		p.realm = int(p.realm) + 1
 		p.layer = 0
@@ -472,8 +486,7 @@ static func _travel(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator
 ## They go to the one they hate. If that is you, they wait for you: an event comes to your door (L4c).
 static func _revenge(l: Life, p: Dictionary, day: float, r: RandomNumberGenerator) -> void:
 	var who := String(p.goal.to)
-	if who == "me":
-		p.goal.left = 2
+	if who == "me":   # two months more, then they think again (the hunt can be chosen anew)
 		_go(p, l.c.location if r.randf() < 0.6 else p.home)
 		if Bonds.grudge(p, "me", day) < 3 and r.randf() < 0.35:
 			Deeds.add(l, "insult", "me", p.id, -7.0, 0.0, p.loc, day)   # speaks ill of you

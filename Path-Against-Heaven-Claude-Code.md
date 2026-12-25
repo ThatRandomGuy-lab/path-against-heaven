@@ -293,6 +293,10 @@ Append a row for every completed or blocked task. Split a large task into sub-ID
 | Task | Status | Revision and files | Reproduction and test command | Before / after | Remaining risk |
 |---|---|---|---|---|---|
 | 1.0 | Pending | — | — | — | Baseline unknown |
+| 1.1 | Fixed | `souls.gd` `_live`, `_choose`, `_revenge` | `test_review.gd`: hunt of 24 months without a grudge | failed (24 months) / passes (≤ 3) | Peace in the middle of a journey is covered by the same check each month; travel time itself is 2.1 |
+| 1.2 | Fixed | `souls.gd` `wishes`, `_break`, `_rise` | `test_review.gd`: patient, 10th Layer, full bar | stuck at 10 / reaches 13, pays no pill | Share of deep Foundations in long runs: see `test_souls` |
+| 1.3 | Fixed | `souls.gd` `break_chance` | `test_review.gd`: realm 3, root of five elements | paid for a chance of −6 % / no try, no payment | None known |
+| 1.4 | Partly fixed | `save_system.gd`, `boot.gd` | `test_review.gd`, `test_save.gd` | broken save = lost life / the save before it is loaded, broken file kept, newer saves untouched | No choice of backup by date yet; Windows not tested here |
 
 ### End each session with this report
 

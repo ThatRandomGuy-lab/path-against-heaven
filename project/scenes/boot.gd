@@ -68,7 +68,7 @@ func _ready() -> void:
 	var old := Life.list_lives().filter(func(x): return x.alive and x.incompatible)
 	var note: Label = null
 	if not old.is_empty():
-		note = Ui.label("%s: from an older version of the game, cannot be continued. Start a new life to play; the old save is kept, not deleted." % ", ".join(old.map(func(x): return x.name)), 20, Color(0.95, 0.85, 0.6))
+		note = Ui.label("%s: from another version of the game, cannot be continued. Start a new life to play; the old save is kept, not deleted." % ", ".join(old.map(func(x): return x.name)), 20, Color(0.95, 0.85, 0.6))
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		note.custom_minimum_size = Vector2(1300, 0)
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
