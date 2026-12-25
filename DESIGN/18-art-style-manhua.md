@@ -129,3 +129,11 @@ Order: **female fighter (you)** → creation parts → matching fighter hair and
 **Main risk now: checking.** 12 hairstyles × 8 faces × 8 robes per gender is 768 combinations before colours and extras. A contact-sheet tool must show every hair with every face and every hair with every robe.
 
 The hero starts at 15–16: creation portraits stay fully clothed and non-sexual, and are never used in adult scenes.
+
+## Ink-wash world test (2026-12-23, 0 Buzz): set aside by you
+Sheets `DESIGN/shots/style-test/ink_world_town.jpg` (old on top, new below) and `ink_world_event.jpg` (old left, new right). Idea: the people stay in style C, the world around them becomes ink wash. **Style C is still the locked style and nothing in the game has changed.**
+
+- Made from the game's own buildings, stalls, city picture and portrait parts, with a shader for muted colour, broken ink lines, mist and paper. The layout is new: buildings overlap in three depths. Willow, pine and the small townspeople are drawn in code as stand-ins.
+- Not solved by this: portraits only face forward, so people cannot look at each other. That needs new art.
+- Not tested: speed in the game, clicking, menus on top, night, other towns, text sizes.
+- The throwaway scripts are in `ink_world_src/`. They are not part of the game.

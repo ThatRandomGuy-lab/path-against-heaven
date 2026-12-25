@@ -36,6 +36,9 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Small open points:** `test_faces` fails for one unknown mood in `nights.ink` ("tears"); `test_crowd` was only too slow while other work was running (28 ms a month, limit 16; the limit is raised in the newer files). The job descriptions for the unfinished parts are in `DESIGN/jobs/`, so that any session can go on from there.
 
 ## Decisions log
+- 2026-12-26: **AI Team workflow set (you):** Gemini researches → Codex plans → you approve → Claude Code builds and tests → Codex reviews → Claude Code fixes → you approve → commit and merge (`AGENTS.md`, `AI-TEAM-STATUS.md`). The launcher is in `PAH-AI-Team/`.
+- 2026-12-26: **DeepSeek removed (you).** In OpenCode, Sonnet takes its kind of work. Older entries that name it stay as history.
+- 2026-12-26: **A decision of yours from 2026-12-23 that existed only on your PC:** the twelve story people age, die and are followed by successors (design first). Not yet placed in the five stages of `DESIGN/56`.
 - 2026-12-25: **Outside review** (your file `Path-Against-Heaven-Claude-Code.md`): only its four suspected bugs were taken into build 8, because they were real and one put saves at risk. Its other parts wait for your word; stage 1 stays as agreed.
 - 2026-12-25: **Balance finding** (18 lives for each way to play): nobody dies before Foundation, but 3,700 to 6,700 spirit stones are left over and lives with content hunt only 2 to 7 times. Goes into G1 and G2.
 - 2026-12-24: An art that is broken off before it is released gives its Qi back and is ready again after one second.

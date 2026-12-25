@@ -410,7 +410,7 @@ The rule from `ADULT_WRITING_QA_PROMPT.md`: **narration is free and blunt; dialo
 
 **The test:** cover the names. If two people could swap their lines, rewrite one of them.
 
-Add these five to the voice card of §4.2. They matter in every scene, not only in adult ones:
+Add these five to the voice card of §4.2 (the "Speech Fingerprint" in the QA prompt). They matter in every scene, not only in adult ones:
 
 6. **Sentence length:** clipped, plain, or long and formal.
 7. **Address:** what they call people above, beside and below them.
@@ -450,18 +450,13 @@ For the living world (L4) people need short lines, 8–20 words, chosen by **wha
 - A calm person's line may be the most frightening, but only because the hot one next to it shouts.
 - Deeds keep their weight: no jokes about a death from the person who mourns it.
 
-#### 4.8 Which rules of the QA prompt hold outside adult scenes
+#### 4.8 How the QA prompt and this guide fit together
 
-`ADULT_WRITING_QA_PROMPT.md` was written for adult scenes in modern settings. In ordinary PAH scenes:
+`ADULT_WRITING_QA_PROMPT.md` was updated on 2026-12-23 **(you)**. It now asks for the setting first, has the same five extra voice points as §4.6 (its "Speech Fingerprint"), and lets a project's own guide decide terms, address, tone and length. So in ordinary PAH scenes:
 
-| Rule in the prompt | Here |
-|---|---|
-| Speech sounds like a real person talking; every voice its own | **Holds.** |
-| No clipped movie-trailer lines | **Holds**, and matters most: one clipped line in a scene, not five |
-| No recycled lines; no adverbs propping up weak lines; nobody knows what they cannot know | **Holds.** |
-| Filler words, slang, contractions everywhere | **Only for those it suits.** Villagers and friends, yes. Elders and formal speech, no. Never modern filler |
-| Very plain narration, no metaphors | **Softened.** Plain words, but one clear image per paragraph is welcome, and big moments may have grandeur |
-| Titles replaced by names or labels | **Does not hold.** Titles are face: "Elder Fang", "Senior Brother Zhao" |
+- **From the prompt:** real spoken lines, the swap test, no recycled lines, no clipped movie-trailer lines, nobody knows what they cannot know, game code untouched.
+- **From this guide:** address and titles (titles are face: "Elder Fang", "Senior Brother Zhao"), no modern slang or filler, text lengths (§3.5), one clear image per paragraph, awe (§5.5).
+- **Adult scenes:** §9 decides what is allowed; the prompt decides how it is written.
 
 #### 4.9 Rewrites of our own events
 
