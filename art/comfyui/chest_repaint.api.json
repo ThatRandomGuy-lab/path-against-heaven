@@ -1,0 +1,216 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Locked WAI v17"
+    },
+    "inputs": {
+      "ckpt_name": "Illustrious\\Illustrious_WAI_v17.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Original chest rig layer"
+    },
+    "inputs": {
+      "image": "pah_m_c1_chest.png"
+    }
+  },
+  "3": {
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "Opaque area of source"
+    },
+    "inputs": {
+      "mask": [
+        "2",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyImage",
+    "_meta": {
+      "title": "Neutral backing"
+    },
+    "inputs": {
+      "width": 277,
+      "height": 245,
+      "batch_size": 1,
+      "color": 14539217
+    }
+  },
+  "5": {
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "Composite source over neutral backing"
+    },
+    "inputs": {
+      "destination": [
+        "4",
+        0
+      ],
+      "source": [
+        "2",
+        0
+      ],
+      "mask": [
+        "3",
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "resize_source": false
+    }
+  },
+  "6": {
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Upscale for diffusion"
+    },
+    "inputs": {
+      "image": [
+        "5",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 768,
+      "height": 680,
+      "crop": "disabled"
+    }
+  },
+  "7": {
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "Encode reference"
+    },
+    "inputs": {
+      "pixels": [
+        "6",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "8": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Locked manhua plus garment prompt"
+    },
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "masterpiece, best quality, 2d, anime coloring, chinese manhua cover art, crisp dark lineart, varied line weight, cel shading with soft gradient shadows, natural warm skin tone, glossy hair highlights, rich saturated colors, bright even lighting, xianxia, (deep burgundy crimson martial sect tunic:1.4), dark red cloth, black dark maroon cel shadows, pale silver white piping, black frog fasteners, chest and shoulder garment close-up only, match original curved armhole and folds, clean angular two-tone shading, same garment construction, neutral plain background"
+    }
+  },
+  "9": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Locked manhua negatives plus constraints"
+    },
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, extra limbs, watermark, signature, text, artist name, logo, username, child, loli, shota, kid, teenager, underage, young child, chibi, aged down, school uniform, nsfw, nude, nipples, photorealistic, realistic, 3d, render, glossy skin, oily skin, shiny skin, airbrushed, multiple views, comic panels, speech bubble, sound effects, frame, border, monochrome, greyscale, limited palette, white skin, unfinished, coloring book, dark face, face in shadow, silhouette, katana, samurai, japanese clothes, kimono, teal clothing, cyan cloth, green clothing, full body, face, hands, new silhouette, background scenery, extra limbs, armor plates, text"
+    }
+  },
+  "10": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "Image to image repaint"
+    },
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "8",
+        0
+      ],
+      "negative": [
+        "9",
+        0
+      ],
+      "latent_image": [
+        "7",
+        0
+      ],
+      "seed": 98702,
+      "steps": 28,
+      "cfg": 6,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "normal",
+      "denoise": 0.52
+    }
+  },
+  "11": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "Decode repaint"
+    },
+    "inputs": {
+      "samples": [
+        "10",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "12": {
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Return to original sprite dimensions"
+    },
+    "inputs": {
+      "image": [
+        "11",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 277,
+      "height": 245,
+      "crop": "disabled"
+    }
+  },
+  "13": {
+    "class_type": "JoinImageWithAlpha",
+    "_meta": {
+      "title": "Restore original source alpha"
+    },
+    "inputs": {
+      "image": [
+        "12",
+        0
+      ],
+      "alpha": [
+        "2",
+        1
+      ]
+    }
+  },
+  "14": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save experimental RGBA layer"
+    },
+    "inputs": {
+      "images": [
+        "13",
+        0
+      ],
+      "filename_prefix": "PAH_Crimson_Chest_052"
+    }
+  }
+}
