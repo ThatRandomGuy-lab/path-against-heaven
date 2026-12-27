@@ -40,6 +40,9 @@ func _init() -> void:
 	world_box = Node2D.new()
 	add_child(world_box)
 	front = _place()
+	var shade := PlaceView.edge_shade()
+	shade.size = Ui.STAGE
+	add_child(shade)
 	add_to_group("place_views")   # the setting "moving pictures"
 	hits = Control.new()
 	hits.size = Ui.STAGE
@@ -106,7 +109,9 @@ func _button(text: String, cb: Callable, parent: Control) -> Button:
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.custom_minimum_size = Vector2(0, 62)
 	b.add_theme_font_size_override("font_size", Ui.fs(18))
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# The fixed bottom row allocates more width to long labels at large text sizes.
+	if parent != bar:
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Ui.slim(b, parent == bar and text == "Cultivate")
 	parent.add_child(b)
 	return b

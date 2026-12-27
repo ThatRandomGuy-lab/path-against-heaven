@@ -1,6 +1,6 @@
 class_name Ui
 extends RefCounted
-## Small UI helpers (placeholder parchment look until the M2 theme pass).
+## Shared UI helpers for parchment pages and controls over scenery.
 
 ## The painted parchment panel (M1b.1b theme; flat fallback until the art is composed).
 static func parchment() -> StyleBox:
@@ -43,7 +43,7 @@ static func slim_box(bg: Color, edge: Color, w := 2) -> StyleBoxFlat:
 	s.bg_color = bg
 	s.border_color = edge
 	s.set_border_width_all(w)
-	s.set_corner_radius_all(10)
+	s.set_corner_radius_all(5)
 	s.shadow_color = Color(0, 0, 0, 0.35)
 	s.shadow_size = 6
 	s.set_content_margin_all(8)
@@ -52,16 +52,20 @@ static func slim_box(bg: Color, edge: Color, w := 2) -> StyleBoxFlat:
 	return s
 
 static func slim_panel() -> StyleBoxFlat:
-	return slim_box(Color(0.09, 0.07, 0.07, 0.8), Color(0.80, 0.64, 0.36, 0.8))
+	var panel := slim_box(Color(UiTheme.DARK_JADE.darkened(0.28), 0.94), UiTheme.BRASS, 1)
+	panel.border_width_bottom = 3
+	return panel
 
 static func slim(b: Button, gold := false) -> Button:
-	var bg := Color(0.78, 0.55, 0.16, 0.95) if gold else Color(0.10, 0.07, 0.07, 0.82)
-	var edge := Color(1.0, 0.88, 0.55) if gold else Color(0.80, 0.64, 0.36, 0.75)
-	b.add_theme_stylebox_override("normal", slim_box(bg, edge, 3 if gold else 2))
-	b.add_theme_stylebox_override("hover", slim_box(bg.lightened(0.16), Color(1.0, 0.9, 0.6), 3))
-	b.add_theme_stylebox_override("pressed", slim_box(Color(0.42, 0.13, 0.08, 0.95), Color(1.0, 0.9, 0.6), 3))
-	b.add_theme_stylebox_override("hover_pressed", slim_box(Color(0.48, 0.16, 0.10, 0.95), Color(1.0, 0.9, 0.6), 3))
-	b.add_theme_stylebox_override("disabled", slim_box(Color(0.10, 0.09, 0.09, 0.7), Color(0.5, 0.45, 0.38, 0.5)))
+	var bg := Color("d6ad62")
+	var padding := Vector4(14, 8, 14, 8)
+	var pressed := UiTheme.lacquer("pressed", padding)
+	b.add_theme_stylebox_override("normal", slim_box(bg, Color("f4dba1")) if gold else UiTheme.lacquer("normal", padding))
+	b.add_theme_stylebox_override("hover", slim_box(bg.lightened(0.19), Color("fff0c6")) if gold else UiTheme.lacquer("hover", padding))
+	b.add_theme_stylebox_override("pressed", pressed)
+	b.add_theme_stylebox_override("hover_pressed", pressed)
+	b.add_theme_stylebox_override("disabled", UiTheme.lacquer("disabled", padding))
+	b.add_theme_constant_override("outline_size", 0 if gold else 3)
 	for k in ["font_color", "font_hover_color", "font_focus_color"]:
 		b.add_theme_color_override(k, Color(0.16, 0.07, 0.02) if gold else Color(0.97, 0.93, 0.83))
 	for k in ["font_pressed_color", "font_hover_pressed_color"]:

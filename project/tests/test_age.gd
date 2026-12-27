@@ -112,5 +112,19 @@ func _initialize() -> void:
 						wrong.append("%s %s %s" % [f.rig, o.id, tex])
 					rig.free()
 	check(wrong.is_empty(), "the fighter has the chosen hairstyle, in village clothes or the sect's robe (%s)" % str(wrong.slice(0, 2)))
+	for gender in ["male", "female"]:
+		for age in [16.0, 30.0]:
+			var model := PersonLook.make_hero(rng, gender, age)
+			var combinations := {}
+			for outfit in PersonLook.HERO_CUTS:
+				model.robe.id = outfit
+				var look := Looks.fighter(model, age, 120.0, "", "none")
+				var dressed_rig := CutoutRig.new()
+				dressed_rig.load_rig(look.rig, 0.17, look.body, look.style, look.outfit)
+				var torso: String = (dressed_rig.bones.chest.get_child(0) as Sprite2D).texture.resource_path
+				var sleeve: String = (dressed_rig.bones.arm_lo_front.get_child(0) as Sprite2D).texture.resource_path
+				combinations[Vector2i(int(torso.contains("_village/")), int(sleeve.contains("_village/")))] = outfit
+				dressed_rig.free()
+			check(combinations.size() == PersonLook.HERO_CUTS.size(), "%s %.0f: all four outfits use distinct torso and sleeve combinations" % [gender, age])
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(1 if fails > 0 else 0)

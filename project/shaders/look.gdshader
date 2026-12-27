@@ -5,6 +5,7 @@ uniform vec3 robe = vec3(0.0, 1.0, 1.0);   // target hue 0..1, saturation factor
 uniform bool robe_on = false;
 uniform vec3 hair = vec3(0.16, 0.15, 0.19);
 uniform bool hair_on = false;
+uniform bool soften_minification = false;           // cutout pieces are painted much larger than their combat sprites
 varying vec4 vc;
 // body shapes (BodyShape): every row of the painting is stretched around an axis; same rule as BodyShape.at()
 uniform bool shape_on = false;
@@ -54,6 +55,19 @@ void fragment() {
 		inside = step(0.0, uv.x) * step(uv.x, 1.0);
 	}
 	vec4 t = texture(TEXTURE, uv);
+	if (soften_minification) {
+		vec2 dx = dFdx(uv);
+		vec2 dy = dFdy(uv);
+		if (max(length(dx / TEXTURE_PIXEL_SIZE), length(dy / TEXTURE_PIXEL_SIZE)) > 1.6) {
+			vec4 a = texture(TEXTURE, uv - dx * 0.28 - dy * 0.28);
+			vec4 b = texture(TEXTURE, uv + dx * 0.28 - dy * 0.28);
+			vec4 c = texture(TEXTURE, uv - dx * 0.28 + dy * 0.28);
+			vec4 d = texture(TEXTURE, uv + dx * 0.28 + dy * 0.28);
+			float alpha = a.a + b.a + c.a + d.a;
+			vec3 rgb = a.rgb * a.a + b.rgb * b.a + c.rgb * c.a + d.rgb * d.a;
+			t = vec4(rgb / max(alpha, 0.0001), alpha * 0.25);
+		}
+	}
 	t.a *= inside;
 	vec3 h = rgb2hsv(t.rgb);
 	if (robe_on) {

@@ -179,7 +179,15 @@ def new_run(args):
     core = common(run)
     guard(identity, initial)
     run_agent("agy", ["--mode", "plan", "--model", model, "-p",
-              core + f"Read {KIT_NAME}/roles/GEMINI.md. Research the task, inspect relevant source files and return Markdown. No file edits."],
+              core + f"Read {KIT_NAME}/roles/GEMINI.md. Research the task, inspect relevant source files and return Markdown. No file edits. "
+              "This is a headless run: any terminal or shell command is denied and ends the run without a report. "
+              "Use only your built-in file viewing, directory listing and text search tools; never call a terminal command tool, "
+              "not even for git, tests or version checks. If the task asks for commands to be run, do not run them: "
+              "list the exact commands for the later stages and mark their results as not verified. "
+              "Read only ordinary project files inside this repository: opening .git, any path outside the repository, "
+              "a web page or an MCP tool is denied and ends the run the same way. "
+              f"The launcher already checked Git: branch {identity['branch']}, revision {identity['head']}, "
+              "and no uncommitted game changes."],
               run / "RESEARCH.md")
     guard(identity, initial)
     run_agent("codex", ["exec", "--sandbox", "read-only",

@@ -150,7 +150,7 @@ func _make_hero(pos: Vector2, opts: Dictionary) -> void:
 	hero.position = pos
 	entities.add_child(hero)
 	var look: Dictionary = (opts.get("hero_stats", {}) as Dictionary).get("look", {"rig": "m_c1", "robe": Looks.ROBES.none, "hair": Looks.HAIR})
-	hero.setup(self, look.rig, 0.17, 0, look.get("body", {}), look.get("style", ""))
+	hero.setup(self, look.rig, 0.17, 0, look.get("body", {}), look.get("style", ""), look.get("outfit", ""))
 	hero.set_look(look)
 	hero.radius = 26.0
 	hero.max_hp = 420.0; hero.hp = 420.0
@@ -253,8 +253,9 @@ func _add_allies(them: Array) -> void:
 		a.fname = d.name
 		a.position = clamp_to_walkable(hero.position + Vector2(-110, -90 + 180 * i), 26.0)
 		entities.add_child(a)
-		a.setup(self, (d.look as Dictionary).get("rig", "m_v2"), 0.16, 0)
-		a.set_look(d.look)
+		var look: Dictionary = d.look
+		a.setup(self, look.get("rig", "m_v2"), 0.16, 0, {}, look.get("style", ""), look.get("outfit", ""))
+		a.set_look(look)
 		a.radius = 26.0
 		a.max_hp = float(d.hp)
 		a.hp = a.max_hp
@@ -288,7 +289,7 @@ func spawn_enemy(type: String, pos: Vector2, pack := -1) -> Actor:
 	var look := Looks.foe(type, String(enc_names.get(type, d.name)), actors.size())
 	if life_opts.has("foe") and team_of_foe:   # DESIGN/35: with their own hair, robe and body
 		look = life_opts.foe.look
-	a.setup(self, look.get("rig", d.rig), d.scale, 1)
+	a.setup(self, look.get("rig", d.rig), d.scale, 1, {}, look.get("style", ""), look.get("outfit", ""))
 	a.set_look(look)
 	a.home = pos
 	a.kind = d.kind
@@ -590,7 +591,7 @@ func _spawn_shadow() -> void:
 	a.realm_tier = hero.realm_tier
 	a.position = arena_center + Vector2(380, 0)
 	entities.add_child(a)
-	a.setup(self, look.rig, 0.17 if child.is_empty() else 0.145, 1, look.get("body", {}), look.get("style", ""))
+	a.setup(self, look.rig, 0.17 if child.is_empty() else 0.145, 1, look.get("body", {}), look.get("style", ""), look.get("outfit", ""))
 	a.set_look(look)
 	a.kind = "human"
 	a.radius = hero.radius
@@ -901,6 +902,7 @@ func _make_ground() -> void:
 	if look_id != "":
 		look = GROUND_LOOK.get(look_id, GROUND_LOOK.baishou)
 	mat.set_shader_parameter("grass_tex", load("res://art/ground/%s.jpg" % look.get("tex", "dh_grass")))
+	mat.set_shader_parameter("track_tex", preload("res://art/ground/ravine_gravel.jpg"))
 	mat.set_shader_parameter("patch_k", look.get("patch", 1.0))
 	mat.set_shader_parameter("tone", look.tone)
 	mat.set_shader_parameter("base", look.base)

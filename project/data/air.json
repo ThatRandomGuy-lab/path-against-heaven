@@ -975,6 +975,47 @@
 2.4,
 1.3
 ]
+},
+{
+"a": 0.75,
+"air": true,
+"amount": 0.3,
+"at": [
+240,
+1025
+],
+"grade": {
+"tint": [
+0.7,
+0.96,
+0.91
+]
+},
+"move": "sway",
+"p": "obj_lotus",
+"s": 1.15,
+"speed": 0.45
+},
+{
+"a": 0.85,
+"air": true,
+"amount": 0.35,
+"at": [
+1690,
+1080
+],
+"flip": true,
+"grade": {
+"tint": [
+0.67,
+0.9,
+0.78
+]
+},
+"move": "sway",
+"p": "obj_lotus",
+"s": 1.38,
+"speed": 0.56
 }
 ],
 "thundercloud_cliffs": [
@@ -1030,6 +1071,29 @@
 "move": "drift",
 "p": "fx_mist",
 "s": 1.8
+},
+{
+"a": 0.19,
+"amount": 0.45,
+"at": [
+1470,
+1100
+],
+"flip": true,
+"grade": {
+"tint": [
+0.54,
+0.63,
+0.92
+]
+},
+"move": "drift",
+"p": "far_clouds",
+"s": [
+1.15,
+0.36
+],
+"speed": 0.54
 }
 ],
 "wanbao_city": [
@@ -1184,6 +1248,47 @@
 2.4,
 1.3
 ]
+},
+{
+"a": 0.92,
+"air": true,
+"amount": 0.58,
+"at": [
+65,
+1120
+],
+"grade": {
+"tint": [
+0.62,
+0.83,
+0.6
+]
+},
+"move": "sway",
+"p": "obj_reeds",
+"s": 0.37,
+"speed": 0.58
+},
+{
+"a": 0.85,
+"air": true,
+"amount": 0.55,
+"at": [
+1840,
+1140
+],
+"flip": true,
+"grade": {
+"tint": [
+0.62,
+0.8,
+0.56
+]
+},
+"move": "sway",
+"p": "obj_reeds",
+"s": 0.42,
+"speed": 0.68
 }
 ],
 "xuanji_sect": [

@@ -201,12 +201,12 @@ var swords: Array = []
 var stats := {"dealt": 0.0, "taken": 0.0, "dodges": 0, "casts": 0, "kills": 0, "neutralized": 0, "items": 0}
 
 ## `body` = BodyShape sliders (looks only: the hit point stays where the painted body has it).
-func setup(p_world, rig_name: String, rig_scale: float, p_team: int, body := {}, style := "") -> void:
+func setup(p_world, rig_name: String, rig_scale: float, p_team: int, body := {}, style := "", outfit := "") -> void:
 	world = p_world
 	team = p_team
 	rig = CutoutRig.new()
 	add_child(rig)
-	rig.load_rig(rig_name, rig_scale, body, style)
+	rig.load_rig(rig_name, rig_scale, body, style, outfit)
 	body_h = rig.foot_offset * 1.9 / BodyShape.height(body)
 	if rig.v2:
 		arc = SwingArc.new()
@@ -964,6 +964,9 @@ func _die() -> void:
 	super_armor = false
 	world.on_death(self)
 
+const FIGURE_GLOW := preload("res://art/scene/fx_glow.png")
+const CONTACT_SHADOW := preload("res://art/scene/fx_shadow.png")
+
 func _draw() -> void:
 	if aura_col.a > 0.0 and alive():
 		# M1b.2: an awakened physique glows under you
@@ -973,14 +976,14 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, radius * (2.2 + 0.3 * pulse), 0, TAU, 40, Color(aura_col, 0.45), 3.0)
 		draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	var sh := 1.4 if kind != "swarm" else 1.1
-	if alive() and not ghost:   # a soft light behind each fighter: pale for your side, red for the enemy
-		var gs := Vector2(maxf(radius * 2.3, body_h * 0.5), body_h * 0.72)
-		draw_set_transform(Vector2(0, -body_h * 0.5 - fly_h), 0, Vector2(gs.x / 100.0, gs.y / 100.0))
-		for gi in 8:
-			draw_circle(Vector2.ZERO, 100.0 - gi * 11.0, Color(1.0, 0.96, 0.78, 0.055) if team == 0 else Color(1.0, 0.32, 0.18, 0.07))
-	draw_set_transform(Vector2.ZERO, 0, Vector2(1, 0.35))
-	draw_circle(Vector2.ZERO, radius * sh, Color(0, 0, 0, 0.3 if not ghost else 0.15))
-	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+	if alive() and not ghost:
+		var glow_size := Vector2(maxf(radius * 5.0, body_h * 1.1), body_h * 1.5)
+		var glow_center := Vector2(0, -body_h * 0.5 - fly_h)
+		var glow_tint := Color(0.78, 1.0, 0.91, 0.42) if team == 0 else Color(1.0, 0.38, 0.21, 0.38)
+		draw_texture_rect(FIGURE_GLOW, Rect2(glow_center - glow_size * 0.5, glow_size), false, glow_tint)
+	var shadow_size := Vector2(3.6, 1.4) * radius * sh
+	var shadow_alpha := (0.36 if ghost else 0.85) / (1.0 + maxf(fly_h, 0.0) / 85.0)
+	draw_texture_rect(CONTACT_SHADOW, Rect2(-shadow_size * 0.5, shadow_size), false, Color(1, 1, 1, shadow_alpha))
 	if not alive():
 		return
 	var top := -body_h - 18.0 - fly_h

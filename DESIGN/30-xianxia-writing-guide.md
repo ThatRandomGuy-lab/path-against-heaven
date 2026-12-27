@@ -17,7 +17,7 @@
 | `DESIGN/07-events.md` | Event pools, director, fortune, destiny threads, adult scene categories. |
 | `DESIGN/32-main-story.md` | The main story: the gem, the three disciples, chapters, everybody's secret. (`DESIGN/05` is the old plot.) |
 | `DESIGN/04-characters.md` | Companions, rivals, villains, mentors, age rules. |
-| `C:\Users\Muham\.claude\ADULT_WRITING_QA_PROMPT.md` | Adult prose, two-track voice, 5-point voice profiles, explicit-mode QA. |
+| `~\.claude\ADULT_WRITING_QA_PROMPT.md` | Adult prose, two-track voice, 5-point voice profiles, explicit-mode QA. |
 
 **How to use it:** Part I is the craft (any xianxia project). Part II is the Path Against Heaven house rules and the checklist. Where this guide and `AGENTS.md` disagree, `AGENTS.md` wins.
 
@@ -711,7 +711,7 @@ The herb stall at the mouth of Wanbao Grand Market has one blood-root left, shri
 
 #### 9.3 When the project switches to explicit
 
-`C:\Users\Muham\.claude\ADULT_WRITING_QA_PROMPT.md` becomes binding for all adult prose and dialogue:
+`~\.claude\ADULT_WRITING_QA_PROMPT.md` becomes binding for all adult prose and dialogue:
 
 - **Two-track voice:** narration free, blunt and explicit; dialogue locked to each character's 5-point voice profile.
 - **Crude anatomy is the narration default;** no euphemisms and no `"shaft"` in sexual acts (use cock, dick and similar direct words).

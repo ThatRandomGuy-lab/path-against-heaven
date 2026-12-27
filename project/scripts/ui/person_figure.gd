@@ -29,7 +29,7 @@ func show_look(p: Dictionary, age: float, lifespan: float, sect := "", rank := "
 	show_figure(Looks.fighter(p, age, lifespan, sect, rank))
 
 func show_figure(f: Dictionary) -> void:
-	for k in ["rig", "body", "hair", "style", "robe"]:
+	for k in ["rig", "body", "hair", "style", "robe", "outfit"]:
 		_dirty = _dirty or str(fig.get(k)) != str(f.get(k))
 	fig = f
 
@@ -49,7 +49,7 @@ func _build() -> void:   # at most once a frame, however fast a slider moves
 		_holder.remove_child(_rig)
 	_rig = CutoutRig.new()
 	_holder.add_child(_rig)
-	_rig.load_rig(fig.rig, GAME, fig.get("body", {}), fig.get("style", ""))
+	_rig.load_rig(fig.rig, GAME, fig.get("body", {}), fig.get("style", ""), fig.get("outfit", ""))
 	_rig.apply_look(fig)
 
 func _process(dt: float) -> void:

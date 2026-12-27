@@ -22,7 +22,9 @@ func _all(n: Node) -> Array:
 	var out: Array = []
 	for ch in n.get_children():
 		out.append(ch)
-		out.append_array(_all(ch))
+		# A PlaceView clips its oversized artwork. Check the viewport itself for layout overflow.
+		if not ch is PlaceView:
+			out.append_array(_all(ch))
 	return out
 
 func _shot(n: String) -> void:

@@ -3,11 +3,13 @@ extends RefCounted
 ## M1b.1b painted UI theme (your call: "mix"): big screens get ink-and-parchment panels with a dark lacquered-wood
 ## frame and gold cloud corners, wood buttons with gold edges, EB Garamond body text and brush-font headings.
 ## The pieces are composed from generated textures by tools/ui_kit.py into res://art/ui/; anything missing falls
-## back to flat styles so the game never breaks. The combat HUD draws its own clean modern style.
+## back to flat styles so the game never breaks.
 
 const INK := Color(0.15, 0.1, 0.08)
 const CREAM := Color(0.97, 0.93, 0.84)
 const GOLD := Color(0.93, 0.78, 0.45)
+const BRASS := Color("bf9a62")
+const DARK_JADE := Color("152724")
 static var _theme: Theme
 static var _body: Font
 static var _brush: Font
@@ -62,6 +64,18 @@ static func panel() -> StyleBox:
 		return sb
 	var f := _flat(Color(0.93, 0.89, 0.8, 1.0), Color(0.2, 0.15, 0.1), 2, 4, 22.0)
 	return f
+
+## Shared painted frame for combat readouts and navigation buttons.
+static func lacquer(state: String, padding: Vector4, shade := Color.WHITE) -> StyleBox:
+	var box := _sbt("button_" + state, 14.0, padding, shade)
+	if box:
+		return box
+	box = _flat(DARK_JADE, BRASS, 4, 1)
+	box.content_margin_left = padding.x
+	box.content_margin_top = padding.y
+	box.content_margin_right = padding.z
+	box.content_margin_bottom = padding.w
+	return box
 
 static func get_theme() -> Theme:
 	if _theme:

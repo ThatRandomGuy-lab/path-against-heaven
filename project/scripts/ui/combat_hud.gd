@@ -1,6 +1,6 @@
 class_name CombatHud
 extends Control
-## M1b.1 combat HUD (clean modern; your call: "mix" style): dark translucent panels with thin gold lines.
+## Combat HUD: painted lacquer frames, brass portrait rings and inset gauges.
 ## Top-left you (portrait, name, realm, HP/shield, qi, stamina, statuses) · top-right target frame + minimap ·
 ## top-centre fight title + timer · bottom-centre skill bar (painted icons, cooldown sweeps, keys) ·
 ## bottom-left quick items + battle log · bottom-right Run (flee) · flee arrows at arena edges.
@@ -10,22 +10,25 @@ var log_lines: Array = []
 var brush: Font
 var tex := {}          # path -> Texture2D (or null)
 
-const PANEL := Color(0.06, 0.06, 0.07, 0.72)
-const LINE := Color(0.85, 0.7, 0.4, 0.75)
-const GOLD := Color(0.9, 0.75, 0.42)
+const PANEL := Color(0.05, 0.10, 0.09, 0.91)
+const LINE := Color(0.72, 0.57, 0.36, 0.82)
+const GOLD := UiTheme.GOLD
 const TEXT := Color(0.94, 0.92, 0.86)
 const DIM := Color(0.62, 0.6, 0.55)
-const HP_COL := Color(0.8, 0.16, 0.14)
-const QI_COL := Color(0.22, 0.68, 0.8)
+const HP_COL := Color("b43f3a")
+const QI_COL := Color("318e85")
+const PORTRAIT_RING := preload("res://art/ui/ring.png")
 const NAME_PX := 12        # technique names under the skill boxes (before the Text size setting)
 const NAME_W := 98.0       # their widest line: the boxes are SLOT_STEP apart, so neighbours never touch
 const SLOT_STEP := 100.0
 const NAME_MIN := 0.75     # a name that does not fit in two lines gets a smaller font, down to this share
+var _lacquer: StyleBox
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	brush = load("res://fonts/MaShanZheng-Regular.ttf")
+	_lacquer = UiTheme.lacquer("normal", Vector4.ZERO, Color(0.85, 0.87, 0.84))
 	_you = _round_face(Vector2(76, 78), 50.0)
 	_foe = _round_face(Vector2(1844, 70), 42.0)
 
@@ -73,8 +76,14 @@ func _panel(r: Rect2, radius := 10.0, fill := PANEL, line := LINE) -> void:
 	sb.bg_color = fill
 	sb.border_color = line
 	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(int(radius))
+	sb.set_corner_radius_all(int(radius * 0.45))
 	draw_style_box(sb, r)
+
+func _frame(r: Rect2) -> void:
+	_panel(r, 12.0, Color(0.026, 0.055, 0.051, 0.92))
+	draw_style_box(_lacquer, r.grow(-2))
+	# A dark inset keeps the grains and trim around the numbers and icons.
+	draw_rect(r.grow(-8), Color(PANEL.darkened(0.36), 0.77))
 
 func _text(pos: Vector2, t: String, size: int, col := TEXT, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0, font: Font = null) -> void:
 	_text_px(pos, t, scaled(size), col, align, width, font)
@@ -95,14 +104,16 @@ func _text_px(pos: Vector2, t: String, size: int, col := TEXT, align := HORIZONT
 
 func _bar(r: Rect2, frac: float, col: Color, right := false, shield_frac := 0.0, label := "") -> void:
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.02, 0.02, 0.02, 0.85)
-	sb.set_corner_radius_all(int(r.size.y / 2.0))
+	sb.bg_color = Color(0.02, 0.035, 0.032, 0.96)
+	sb.border_color = Color(UiTheme.BRASS, 0.64)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(4)
 	draw_style_box(sb, r.grow(2))
 	var fw := r.size.x * clampf(frac, 0, 1)
 	if fw > 1.0:
 		var fill := StyleBoxFlat.new()
 		fill.bg_color = col
-		fill.set_corner_radius_all(int(r.size.y / 2.0))
+		fill.set_corner_radius_all(3)
 		draw_style_box(fill, Rect2(r.position + Vector2(r.size.x - fw if right else 0.0, 0), Vector2(fw, r.size.y)))
 		draw_rect(Rect2(r.position + Vector2(r.size.x - fw if right else 0.0, 1), Vector2(fw, r.size.y * 0.35)), Color(1, 1, 1, 0.16))
 	if shield_frac > 0.0:
@@ -214,7 +225,9 @@ func _portrait(c: Vector2, rad: float, t: Texture2D, glyph: String, ring := GOLD
 	else:
 		draw_circle(c, rad, Color(0.55, 0.12, 0.08))
 		draw_string(brush, c + Vector2(-rad * 0.45, rad * 0.4), glyph, HORIZONTAL_ALIGNMENT_LEFT, -1, int(rad * 1.1), Color(0.98, 0.9, 0.8))
-	draw_arc(c, rad + 2, 0, TAU, 48, ring, 3.0, true)
+	var rim_radius := rad + 10.0
+	draw_texture_rect(PORTRAIT_RING, Rect2(c - Vector2.ONE * rim_radius, Vector2.ONE * rim_radius * 2.0), false)
+	draw_arc(c, rim_radius, 0, TAU, 48, ring, 1.5, true)
 
 func _short_realm(r: String) -> String:
 	return Cultivation.short_realm(r)
@@ -246,7 +259,7 @@ func _statuses(pos: Vector2, a: Actor, right := false) -> void:
 
 # ---------------------------------------------------------------- frames
 func _player_frame(p: Actor) -> void:
-	_panel(Rect2(14, 14, 520, 128), 14)
+	_frame(Rect2(14, 14, 520, 128))
 	_portrait(Vector2(76, 78), 50, null, "我")
 	var rn := _short_realm(p.realm_name)
 	var bw := _font().get_string_size(rn, HORIZONTAL_ALIGNMENT_LEFT, -1, scaled(14)).x + 16
@@ -267,7 +280,7 @@ func _player_frame(p: Actor) -> void:
 	_statuses(Vector2(154, 124), p)
 
 func _target_frame(t: Actor) -> void:
-	_panel(Rect2(1386, 14, 520, 112), 14)
+	_frame(Rect2(1386, 14, 520, 112))
 	var glyph := "王" if t.kind == "boss" else ("人" if t.kind == "human" else "兽")
 	_portrait(Vector2(1844, 70), 42, null, glyph, Color(0.9, 0.3, 0.25) if t.kind == "boss" else GOLD)
 	var nm: String = t.fname
@@ -385,7 +398,7 @@ func _draw() -> void:
 	_at(ex / 2.0, 0)
 	# title + timer
 	var title_w := maxf(_font().get_string_size(world.title, HORIZONTAL_ALIGNMENT_LEFT, -1, scaled(18)).x + 40, 180)
-	_panel(Rect2(960 - title_w / 2, 12, title_w, 56), 14)
+	_frame(Rect2(960 - title_w / 2, 12, title_w, 56))
 	_text(Vector2(0, 36), world.title, 18, GOLD, HORIZONTAL_ALIGNMENT_CENTER, 1920)
 	var secs := int(world.elapsed)
 	_text(Vector2(0, 60), "%02d:%02d" % [secs / 60, secs % 60], 18, TEXT, HORIZONTAL_ALIGNMENT_CENTER, 1920)
@@ -397,7 +410,7 @@ func _draw() -> void:
 		["RMB", "t0", ""], ["Q", "t1", ""], ["E", "t2", ""], ["R", "t3", ""], ["F", "divine", ""], ["G", "mystic", ""],
 	]
 	var x0 := 960.0 - 450.0
-	_panel(Rect2(x0 - 16, 938, 7 * SLOT_STEP + 2 * 76 + 72, 134), 16)
+	_frame(Rect2(x0 - 16, 938, 7 * SLOT_STEP + 2 * 76 + 72, 134))
 	for i in slots.size():
 		_skill_box(Vector2(x0 + i * SLOT_STEP, 952), slots[i], p)
 	_util_box(Vector2(x0 + 7 * SLOT_STEP + 26, 960), "Space", Arts.tech(lo.get("move", "")).get("short", "Move"), p.stamina, p.max_stamina, true)
@@ -432,7 +445,7 @@ func _draw() -> void:
 	_at(0, 0)
 
 func _quick_items() -> void:
-	_panel(Rect2(14, 948, 5 * 66 + 12, 118), 14)
+	_frame(Rect2(14, 948, 5 * 66 + 12, 118))
 	_text(Vector2(26, 970), "Pouch 1–5", 14, DIM)
 	for i in 5:
 		var r := Rect2(24 + i * 66, 980, 58, 58)

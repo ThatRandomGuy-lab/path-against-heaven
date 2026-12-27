@@ -45,7 +45,7 @@ L1 to L6 are built. The half-finished parts of L7, sound and your own sect are l
 | **L4** | **The living world** (`DESIGN/34`–`38`) | ✅ built, to be played in build 7 | XL |
 | **L5** | **Allies, alchemy, crafting, resources, Golden Core** (`DESIGN/39`) | ✅ built | L |
 | **L6** | **Romance, children, legacy** (`DESIGN/40`) | ✅ built, to be played in build 7 | L |
-| **V** | **One look:** main page, places, fights and towns in the look of the story scenes (`DESIGN/43`) | ⬜ planned, look chosen by you | XL |
+| **V** | **One look:** main page, places, fights and towns in the look of the story scenes (`DESIGN/43`) | 🔨 Stage 1. Local refresh covers arena trails, place foregrounds, navigation and the combat HUD (`DESIGN/60`). | XL |
 | **T** | **Techniques:** aptitudes, 40 base arts, mastery, masters, theft, lost arts (`DESIGN/44`) | ⬜ agreed, place in the order still open | XL |
 | **H** | **First hour:** new order of the start, story life or free life, beginner guide, goals (`DESIGN/46`) | ⬜ agreed, place in the order still open | L |
 | **C** | **Cultivation:** methods, focus, bottlenecks from Core Formation, birth counts, dantian picture (`DESIGN/47`) | ⬜ agreed, place in the order still open | L |

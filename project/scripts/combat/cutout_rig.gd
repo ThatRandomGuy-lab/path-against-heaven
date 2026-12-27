@@ -17,10 +17,15 @@ var _shape_src := {}       # the rig's parts before the limbs moved
 var _stoop := 0.0          # 0..1: an old back
 
 var _hang := false         # the hair falls down the back (hung from the chest, at the head) instead of a ponytail
+const OUTFIT_PARTS := {
+	"fighter": ["chest", "pelvis", "apron"],
+	"scholar": ["chest", "pelvis", "apron", "sash_tail", "arm_up_front", "arm_up_back", "arm_lo_front", "arm_lo_back"],
+	"wanderer": ["sash_tail", "arm_up_front", "arm_up_back", "arm_lo_front", "arm_lo_back"],
+}
 
 ## `body` = BodyShape sliders of this person ({} = the painted body; beasts have none).
 ## `hair` = a hairstyle of this rig (rig.json "hair"); "" or an unknown one = the painted ponytail.
-func load_rig(rig_name: String, scale_px: float = 0.45, body := {}, hair := "") -> void:
+func load_rig(rig_name: String, scale_px: float = 0.45, body := {}, hair := "", outfit := "") -> void:
 	var dir := "res://art/rigs/%s/" % rig_name
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "rig.json"))
 	if String(data.get("type", "")) == "serpent":
@@ -29,6 +34,14 @@ func load_rig(rig_name: String, scale_px: float = 0.45, body := {}, hair := "") 
 	var parts: Dictionary = data.parts
 	var style: Dictionary = data.get("hair", {}).get(hair, {})
 	var tex := {}
+	var borrowed := {}
+	if rig_name.ends_with("_village") and OUTFIT_PARTS.has(outfit):
+		var source := "res://art/rigs/%s/" % rig_name.trim_suffix("_village")
+		var painted: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(source + "rig.json"))
+		# Keep the painted origin, bounds and pivot together for BodyShape and the sprite.
+		for part in OUTFIT_PARTS[outfit]:
+			parts[part] = painted.parts[part]
+			borrowed[part] = source + part + ".png"
 	if not style.is_empty():
 		parts.head.merge(style.head, true)
 		tex["head"] = "hair/%s" % hair
@@ -51,7 +64,7 @@ func load_rig(rig_name: String, scale_px: float = 0.45, body := {}, hair := "") 
 		var bone := Node2D.new()
 		bone.name = pname
 		var spr := Sprite2D.new()
-		spr.texture = load(dir + String(tex.get(pname, pname)) + ".png")
+		spr.texture = load(borrowed.get(pname, dir + String(tex.get(pname, pname)) + ".png"))
 		spr.centered = false
 		spr.offset = Vector2(p.origin[0] - p.pivot[0], p.origin[1] - p.pivot[1])
 		bone.add_child(spr)
@@ -679,6 +692,8 @@ func set_body_alpha(a: float) -> void:
 func apply_look(look: Dictionary) -> void:
 	var cloth := Looks.material(look.robe)
 	var hair := Looks.material(look.robe, look.hair)
+	cloth.set_shader_parameter("soften_minification", true)
+	hair.set_shader_parameter("soften_minification", true)
 	for b in bones:
 		for ch in bones[b].get_children():
 			if ch is Sprite2D and ch != _weapon_spr and ch != _weapon_tail:

@@ -117,6 +117,7 @@ func _build() -> void:
 	add_child(back_art)
 	air_view = Ui.fill(PlaceView.new())   # its mist, leaves, embers (data/air.json)
 	add_child(air_view)
+	add_child(Ui.fill(PlaceView.edge_shade()))
 	_build_wild()
 	town = TownView.new()   # L1.7: a town is one picture you click; the page of a wild place stays behind it
 	town.visible = false
@@ -310,6 +311,7 @@ func _build_wild() -> void:
 		var nb := _action_button(e[0], func(): _town_action(e[1]), 0)
 		nb.name = "bar_" + String(e[1])
 		nb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nb.autowrap_mode = TextServer.AUTOWRAP_OFF
 		Ui.slim(nb, e[1] == "hub")
 		nav.add_child(nb)
 

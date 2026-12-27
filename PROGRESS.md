@@ -12,6 +12,7 @@
 | N8 four cuts in creation | 🔨 portraits done, the fighting figure is missing |
 | V1 main page | ✅ the place fills the screen, slim panels, "Cultivate" page |
 | V3 arenas | ✅ all eight, with a storm for the tribulation |
+| Local modular visual refresh (`DESIGN/60`) | Four combat outfit combinations from existing cuts. Lacquer navigation and combat HUD, shaded hub edges, richer trails and new foreground layers in three locations. |
 | T techniques | 🔨 one art at birth, aptitude for weapons, nine new arts with icons, jade slips, sect arts, mastery, a fourth slot. Missing: training an art in seclusion, aptitude in creation, mastery looks |
 | Bugs from the outside review (`Path-Against-Heaven-Claude-Code.md`, 1.1 to 1.4) | ✅ four confirmed and fixed (`test_review`), 1.4 without a choice of backups |
 | N movement and clothes · H first hour · C cultivation · E enemies · G money · X3 to X8 · sound · 8 missing faces | ⬜ |
@@ -36,6 +37,7 @@ You asked to stop all work and to upload everything. The last commit that was te
 **Small open points:** `test_faces` fails for one unknown mood in `nights.ink` ("tears"); `test_crowd` was only too slow while other work was running (28 ms a month, limit 16; the limit is raised in the newer files). The job descriptions for the unfinished parts are in `DESIGN/jobs/`, so that any session can go on from there.
 
 ## Decisions log
+- 2026-12-26: **Local art, sprites, UI and HUD refresh** (`DESIGN/60`). Reused the plain and embroidered rig pieces for creation outfits and carried those outfits into the preview and combat. Used the existing lacquer, brass, gravel and scene parts for the interface and playable views. 0 Buzz spent. Changes kept local at the owner's request.
 - 2026-12-26: **AI Team workflow set (you):** Gemini researches → Codex plans → you approve → Claude Code builds and tests → Codex reviews → Claude Code fixes → you approve → commit and merge (`AGENTS.md`, `AI-TEAM-STATUS.md`). The launcher is in `PAH-AI-Team/`.
 - 2026-12-26: **DeepSeek removed (you).** In OpenCode, Sonnet takes its kind of work. Older entries that name it stay as history.
 - 2026-12-26: **A decision of yours from 2026-12-23 that existed only on your PC:** the twelve story people age, die and are followed by successors (design first). Not yet placed in the five stages of `DESIGN/56`.

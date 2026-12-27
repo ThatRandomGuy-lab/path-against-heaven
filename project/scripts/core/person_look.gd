@@ -284,7 +284,7 @@ static func grown(age: float) -> float:
 static func fights(gender: String, hair: String) -> String:
 	return String(find("hair", gender, hair).get("fights", hair))
 
-## What the walking and fighting figure needs: {rig, body, hair, style, robe}. `robe_col` = Looks.robe(sect, rank).
+## The figure's rig, body, hair, outfit and robe colour.
 ## Before 18 height, shoulders, weight and muscle grow bit by bit towards the person's own sliders.
 static func figure(p: Dictionary, age: float, lifespan: float, robe_col: Array) -> Dictionary:
 	var body := BodyShape.clean(p.body, p.gender, age)
@@ -294,8 +294,9 @@ static func figure(p: Dictionary, age: float, lifespan: float, robe_col: Array) 
 		for s in GROWTH:
 			var own: float = body.get(s, 0.0)
 			body[s] = clampf(lerpf(own * (0.6 if man else 1.0) - float(GROWTH[s]) * (1.3 if man else 1.0), own, t), -1.0, 1.0)
-	return {"rig": Looks.rig(p.gender, age) + ("_village" if drawn("robe", p.gender, p.robe.id) in OWN_CUTS else ""), "body": BodyShape.aged(body, worn(age, lifespan)),
-		"hair": hair_colour(p, age, lifespan), "style": fights(p.gender, drawn("hair", p.gender, p.hair.id)), "robe": robe_col}
+	var outfit := drawn("robe", p.gender, p.robe.id)
+	return {"rig": Looks.rig(p.gender, age) + ("_village" if outfit in OWN_CUTS else ""), "body": BodyShape.aged(body, worn(age, lifespan)),
+		"hair": hair_colour(p, age, lifespan), "style": fights(p.gender, drawn("hair", p.gender, p.hair.id)), "robe": robe_col, "outfit": outfit}
 
 ## The portrait: layers back to front, each {tex, mode, col} and `a` where it shows through. mode "hair" replaces the painted blue, "robe" the painted
 ## teal (col = [hue, saturation, value]), "mul" multiplies. Before 18 only a youth face is drawn: the person's own, else

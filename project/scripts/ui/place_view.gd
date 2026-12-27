@@ -45,6 +45,23 @@ static func _pic(parent: Node) -> TextureRect:
 	parent.add_child(r)
 	return r
 
+## Shade the top and foot of a playable scene where the navigation sits.
+static func edge_shade() -> TextureRect:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.20, 0.73, 1.0])
+	var ink := Color("111f25")
+	gradient.colors = PackedColorArray([Color(ink, 0.6), Color(ink, 0), Color(ink, 0), Color(ink, 0.86)])
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.width = 4
+	texture.height = 256
+	texture.fill_to = Vector2(0, 1)
+	var shade := TextureRect.new()
+	shade.texture = texture
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return shade
+
 ## The pieces keep their place on the picture, which covers the frame.
 func _fit() -> void:
 	var k := maxf(size.x / frame.x, size.y / frame.y)

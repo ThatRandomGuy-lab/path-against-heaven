@@ -105,6 +105,12 @@ def embers(tint=(1,1,1),a=.9): return {"p":"fx_embers","at":[960,1080],"s":[2.4,
 def glow(x,y,s,tint,a=.5,move="flicker"): return {"p":"fx_glow","at":[x,y],"s":s,"a":a,"add":True,"move":move,"grade":{"tint":list(tint)}}
 def snow(a=.8): return {"p":"fx_snow","at":[960,1080],"s":[2.2,1.12],"a":a,"move":"fall"}
 def rays(a=.25,tint=(1,.92,.7),x=900): return {"p":"fx_rays","at":[x,1000],"s":[2.0,1.2],"a":a,"add":True,"move":"pulse","grade":{"tint":list(tint)}}
+def foreground(part, at, scale, alpha, tint, amount, speed, flip=False):
+    layer = {"p": part, "at": at, "s": scale, "a": alpha, "air": True, "move": "sway",
+             "amount": amount, "speed": speed, "grade": {"tint": tint}}
+    if flip:
+        layer["flip"] = True
+    return layer
 def frame(c,l,r,tint,rim=(90,95,40),hl=1200,hr=1180):   # two dark trees that frame the view
     c.put(l,70,1140,h=hl,tint=tint,shade=.45,rim=(rim,1)); c.put(r,1880,1160,h=hr,flip=True,tint=tint,shade=.45,rim=(rim,-1))
 def qinghe_outskirts():
@@ -126,6 +132,10 @@ def spirit_spring():
     c.put('obj_lotus',760,990,w=150); c.put('obj_lotus',1110,1040,w=190,flip=True); c.put('obj_lotus',930,935,w=90); c.put('obj_herb',330,970,h=200); c.put('obj_crystal',1520,980,h=150); c.put('obj_plum_white',1660,1010,h=560,flip=True,shade=.2)
     c.put('fx_glow',960,1080,w=1500,h=700,add=.42,tint=(.45,.95,1)); frame(c,'obj_tree_broad','obj_tree_pine',(.42,.58,.6),(60,110,110)); c.grade(1.08,1.05,.4,(4,26,36)); c.save('spirit_spring')
     air('spirit_spring',glow(960,1060,3.0,(.4,.9,1),.35,"pulse"),mist(900,(.85,1,1),.6),{"p":"fx_stars","at":[960,1060],"s":1.6,"a":.6,"add":True,"move":"twinkle","grade":{"tint":[.6,1,1]}},leaves((1.6,1.0,1.2),.7))
+    AIR['spirit_spring'] += [
+        foreground("obj_lotus", [240, 1025], 1.15, .75, [.70, .96, .91], .30, .45),
+        foreground("obj_lotus", [1690, 1080], 1.38, .85, [.67, .90, .78], .35, .56, flip=True),
+    ]
 def deep_forest():
     c=C('sky_night',(.8,1,1)); c.put('far_forest',960,860,w=2000,h=1060,tint=(.34,.52,.58)); c.put('fx_haze',960,840,w=1920,h=420,a=.24,tint=(.4,.8,.8)); c.put('ground_grass',960,1120,w=2100,h=460,tint=(.34,.50,.50),fade=80)
     c.put('obj_burrow',1330,900,w=430,tint=(.9,1,.95)); c.put('fx_glow',1330,1000,w=800,h=640,add=.4,tint=(.3,1,.6)); c.put('obj_trunk',640,900,h=900,tint=(.8,.95,1)); c.put('obj_trunk',820,840,h=820,tint=(.7,.9,1)); c.put('obj_trunk',1600,880,h=900,tint=(.7,.9,1))
@@ -196,8 +206,16 @@ def wanbao_city():
 def willow_woods():
     c=C('sky_day',(.95,1.02,.95)); c.put('far_forest',960,800,w=1960,h=820,tint=(1,1.05,.85)); c.put('fx_haze',960,820,w=1920,h=360,a=.35,tint=(1,1,.8)); c.put('ground_grass',960,1120,w=2080,h=480,fade=80,tint=(.95,1,.85)); c.put('obj_willow_green',420,960,h=1100); c.put('obj_willow_green',1480,930,h=1060,flip=True); c.put('obj_rock',1180,900,h=130); c.put('obj_reeds',760,930,h=210); c.put('obj_log',1330,980,w=230,shadow=True); frame(c,'obj_willow_green','obj_tree_broad',(.42,.55,.4),(90,110,40),1300,1200); c.grade(1.05,1.05,.36,(10,28,14)); c.save('willow_woods')
     air('willow_woods',rays(.25),mist(840,(1,1,.9),.35),leaves((1,1,.5)))
+    AIR['willow_woods'] += [
+        foreground("obj_reeds", [65, 1120], .37, .92, [.62, .83, .60], .58, .58),
+        foreground("obj_reeds", [1840, 1140], .42, .85, [.62, .80, .56], .55, .68, flip=True),
+    ]
 AIR['forest_edge']=[rays(.2),mist(860,(.95,1,.9),.3),leaves((1,1,.45))]
 AIR['thundercloud_cliffs']=[mist(1000,(.75,.7,1),.6),{"p":"fx_lightning","at":[1120,800],"s":.86,"a":.8,"add":True,"move":"flicker","amount":2.0,"grade":{"tint":[1,.92,1]}},mist(1080,(.7,.68,1),.4)]
+AIR['thundercloud_cliffs'].append({
+    "p": "far_clouds", "at": [1470, 1100], "s": [1.15, .36], "a": .19, "flip": True,
+    "move": "drift", "amount": .45, "speed": .54, "grade": {"tint": [.54, .63, .92]},
+})
 AIR['xuanji_sect']=[rays(.2,(1,.86,.6)),mist(930,(1,.98,1),.45),leaves((1,.8,.3))]
 ALL=[qinghe_outskirts,iron_tusk_hills,forest_edge,spirit_spring,deep_forest,xuanji_sect,beast_garden,cloudmist_town,rockfall_ravine,thundercloud_cliffs,hermits_peak,xuesha_sect,blood_pens,puppet_village,mistvenom_marsh,ancient_shrine,fallen_abode,blood_altar,wanbao_city,willow_woods]
 if __name__=='__main__':
