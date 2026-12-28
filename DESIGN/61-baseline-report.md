@@ -81,8 +81,8 @@ Functional suites ran five at a time, speed suites alone. The full output and ex
 
 ## Proposed next tasks
 1. ~~Make the tests safe for real saves~~ (done, see below).
-2. Bring the two outdated tests up to date (small).
-3. Decide the `souls` limit and let the runner use the parts of `life_balance_world` (small).
+2. ~~Bring the two outdated tests up to date~~ (done 2026-12-28, see the end).
+3. ~~Decide the `souls` limit and let the runner use the parts of `life_balance_world`~~ (done 2026-12-28, see the end).
 
 ## Follow-up: tests that cannot touch real saves (PAH-P1-00b)
 Approved by the owner and built on 2026-12-27, before the review of the baseline. No game code and no save format changed, so no migration is needed.
@@ -102,3 +102,24 @@ Approved by the owner and built on 2026-12-27, before the review of the baseline
 | 65 suites through the new runner, in five groups, speed suites alone | 63 green; `look` and `talent_events` red as before; decoys intact |
 
 `life_balance_world` was left out of both runs (longer than 900 s). Tested on Windows only; Linux uses `XDG_DATA_HOME` and the same probe. Other suites run directly still write `test_…` files into the normal profile, and the screenshot scripts still write `shot_…` files there; neither uses the player's slots. Logs: `builds/save-safety/` (not in git).
+
+## Follow-up: test repairs (2026-12-28)
+Asked for by the owner. No game code and no save format changed.
+
+| Suite | Change |
+|---|---|
+| `look`, `talent_events` | Look for the texts the game shows today |
+| `souls` | Limit 40 ms (was 25), like `crowd`. The target of 25 is still printed, with "MISSED" when it is not met |
+| `bullets` | Limit 12 ms (was 8). The target of 8 is still printed the same way |
+| `life_balance_world` | `tools/run_tests.sh` runs the six homes at the same time, each with its own saves, then judges them together. All 360 lives, about 14 minutes |
+
+**Why the speed limits moved.** The PC changes more from day to day than the limits allowed. Measured in turns on 2026-12-28, whole old game (`5bb0ed7`) against the new one (`c34e759`):
+
+| | Old | New |
+|---|---|---|
+| `bullets`, four runs each | 7.43 to 8.53 ms | 6.71 to 8.31 ms |
+| `souls`, side by side | 31.09 ms | 31.08 ms |
+
+On 2026-12-27 `bullets` took 5.4 to 5.8 ms with the same old code. The price of the wider limits: a slowdown of up to about a half can pass unseen, so read the printed target.
+
+**Result:** all 66 suites pass on Windows. `crowd` failed once (41.8 ms, limit 40) while up to ten suites ran at the same time, and passed alone (35.5 ms). Speed suites belong on a quiet PC.

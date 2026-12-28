@@ -395,7 +395,7 @@ func _old_saves() -> void:
 	var boot: Control = load("res://scenes/boot.tscn").instantiate()
 	root.add_child(boot)
 	var btns := boot.find_children("*", "Button", true, false).filter(func(b): return b.text == "Continue")
-	check(btns.size() == 1 and btns[0].disabled and boot.find_children("*", "Label", true, false).any(func(x): return x.text.contains("from an older version") and x.text.contains("not deleted") and x.text.contains("Test Person")), "the title screen says so, and Continue is off")
+	check(btns.size() == 1 and btns[0].disabled and boot.find_children("*", "Label", true, false).any(func(x): return x.text.contains("from another version of the game") and x.text.contains("not deleted") and x.text.contains("Test Person")), "the title screen says so, and Continue is off")
 	boot._continue()
 	boot.free()
 	var cr: Control = load("res://scenes/create.tscn").instantiate()

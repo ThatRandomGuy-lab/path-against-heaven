@@ -19,7 +19,7 @@ All agents working in this repo (the OpenCode `pah-orchestrator` and its executo
 ## Commands (run from the repo root unless noted)
 | What | Command |
 |---|---|
-| All tests (must pass before any task is "done") | `bash tools/run_tests.sh` |
+| All tests (must pass before any task is "done") | `bash tools/run_tests.sh` (`life_balance_world` alone takes about 14 minutes and six processor cores) |
 | One test suite | `bash tools/run_tests.sh <name>` (look for `RESULT: OK`). It uses throwaway saves; `test_look` and `test_review` refuse to run any other way |
 | Re-import (after a new `class_name` or new art) | `cd project && godot --headless --import` |
 | Compile-check one script | `cd project && godot --headless --check-only -s <path.gd>` (no `SCRIPT ERROR` = OK) |

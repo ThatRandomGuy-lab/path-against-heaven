@@ -86,7 +86,7 @@ func _initialize() -> void:
 	check(_enabled(p, "Let the Tyrant Body"), "the Tyrant Body offers intimidation in a road ambush")
 	var st := t.c.spirit_stones
 	_press(p, "Let the Tyrant Body")
-	check(p.prose.get_parsed_text().contains("peach falls out of his hand") and t.c.stats.fights == 0, "Body 22+: he backs off, no fight")
+	check(p.prose.get_parsed_text().contains("throws away his sword and runs") and t.c.stats.fights == 0, "Body 22+: he backs off, no fight")
 	set_attr(t, "body", 1.0)
 	var oks := 0
 	var angry := false
