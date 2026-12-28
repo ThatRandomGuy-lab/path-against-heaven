@@ -3,15 +3,15 @@
 The handoff board for Codex, Claude Code and Gemini: who has the task now, and what comes next.
 Rules, roles and the nine steps are in `AGENTS.md`. Game status is in `PROGRESS.md`, the plan in `ROADMAP.md` and `DESIGN/56`. Do not copy them here.
 
-**Last updated:** 2026-12-26 by Claude Code
+**Last updated:** 2026-12-27 by Claude Code
 
 ## Now
 | Field | Value |
 |---|---|
 | Mode | AI Team, with the launcher in `PAH-AI-Team/` (start with `README-FIRST.md`) |
-| Proposed task | `PAH-P1-00`, a reliable baseline (`PAH-AI-Team/TASK.md`) |
+| Current task | `PAH-P1-00`, a reliable baseline (`PAH-AI-Team/TASK.md`) |
 | Current writer | None |
-| Waiting for | Owner: confirm the task. The launcher also needs the Antigravity command `agy` (Gemini) |
+| Waiting for | Codex: independent review of `DESIGN/61-baseline-report.md` and of the save safety fix described at its end |
 
 ## Before a run
 - The launcher refuses to work on `main` or with uncommitted game changes. Use a branch of its own, for example `ai/phase-1-baseline`.
@@ -22,11 +22,11 @@ Replace this section at each handoff. Use the format in `AGENTS.md`. The launche
 
 | Step | Who | State | Report |
 |---|---|---|---|
-| Research | Gemini | Not started | – |
-| Plan | Codex | Not started | – |
-| Story / art, if needed | Codex | Not started | – |
-| Plan approval | Owner | Not started | – |
-| Implementation and tests | Claude Code | Not started | – |
+| Research | Gemini | Done 2026-12-26 | `runs/20261226-092752-935302/RESEARCH.md` |
+| Plan | Codex | Done 2026-12-26 | `runs/20261226-092752-935302/PLAN.md` |
+| Story / art, if needed | Codex | Not needed | – |
+| Plan approval | Owner | Approved 2026-12-27 | – |
+| Implementation and tests | Claude Code | Done 2026-12-27 | `DESIGN/61-baseline-report.md` |
 | Review | Codex | Not started | – |
 | Fixes and retest | Claude Code | Not started | – |
 | Final approval | Owner | Not started | – |
@@ -35,6 +35,8 @@ Replace this section at each handoff. Use the format in `AGENTS.md`. The launche
 ## Log
 | Date | Who | What |
 |---|---|---|
+| 2026-12-27 | Claude Code | `PAH-P1-00b`: made the tests safe for real saves, approved by the owner. Not committed yet |
+| 2026-12-27 | Claude Code | Measured the baseline on both revisions. The report is not committed yet |
 | 2026-12-26 | Claude Code | Recorded the owner's workflow and removed DeepSeek (owner's decision) |
 | 2026-12-26 | Claude Code | Updated the PC from GitHub and added the AI Team kit. The older local state is on the branch `backup/local-2026-12-26` on the owner's PC |
 

@@ -1,6 +1,7 @@
 extends SceneTree
 ## DESIGN/25: your own look. Nothing adult before 18 on any path (creation, Random, Ink, saves, make), the
 ## coming-of-age page once and only from 18, the same person everywhere and after a save, old saves refused politely.
+const Safe := preload("res://tests/safe_saves.gd")
 const ADULT_ONLY := ["waist", "hips", "bust"]
 var fails := 0
 var passes := 0
@@ -34,6 +35,9 @@ func life(gender := "male", years := 16.0, slot := "test_look") -> Life:
 	return Life.start_new(c, 21, slot)
 
 func _initialize() -> void:
+	if Safe.refuse("look"):
+		quit(2)
+		return
 	_run.call_deferred()
 
 func _run() -> void:

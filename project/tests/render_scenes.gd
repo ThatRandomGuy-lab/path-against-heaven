@@ -18,13 +18,17 @@ func _run() -> void:
 	var l := Life.start_new(c, 4, "render_scenes")
 	c.birth_day = c.day - 20.0 * Cultivation.DAYS_PER_YEAR
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	root.size = Vector2i(540 * 6, 930 * 2)
+	# Windows cuts a window down to the desktop, which squeezed the picture: draw into a viewport of the full size instead
+	var sheet := SubViewport.new()
+	sheet.size = Vector2i(540 * mini(6, ids.size()), 930 * (2 if ids.size() > 6 else 1))
+	sheet.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(sheet)
 	var n := 0
 	var page := 0
 	var views := []
 	for i in 12:
 		var v := PlaceView.new()
-		root.add_child(v)
+		sheet.add_child(v)
 		v.position = Vector2(540 * (i % 6), 930 * (i / 6)); v.size = Vector2(540, 930)
 		views.append(v)
 	for id in ids:
@@ -42,8 +46,8 @@ func _run() -> void:
 		if n % 12 == 0 or n == ids.size():
 			for k in 8:
 				await process_frame
-			var im := root.get_texture().get_image()
-			im.resize(1890, 1085, Image.INTERPOLATE_LANCZOS)
+			var im := sheet.get_texture().get_image()
+			im.resize(1890, roundi(1890.0 * im.get_height() / im.get_width()), Image.INTERPOLATE_LANCZOS)
 			im.save_jpg("%s/scenes_%d.jpg" % [out, page], 0.88)
 			print(page, " ", ids.slice(page * 12, page * 12 + 12))
 			page += 1

@@ -20,7 +20,7 @@ All agents working in this repo (the OpenCode `pah-orchestrator` and its executo
 | What | Command |
 |---|---|
 | All tests (must pass before any task is "done") | `bash tools/run_tests.sh` |
-| One test suite | `cd project && godot --headless -s res://tests/test_<name>.gd` (look for `RESULT OK`) |
+| One test suite | `bash tools/run_tests.sh <name>` (look for `RESULT: OK`). It uses throwaway saves; `test_look` and `test_review` refuse to run any other way |
 | Re-import (after a new `class_name` or new art) | `cd project && godot --headless --import` |
 | Compile-check one script | `cd project && godot --headless --check-only -s <path.gd>` (no `SCRIPT ERROR` = OK) |
 | Screenshots | `cd project && SHOT_TAG=x SHOT_SIZE=1920x1080 godot --rendering-driver opengl3 -s res://tests/render_<name>.gd` (on Linux servers wrap it in `xvfb-run -a`) |

@@ -1,9 +1,13 @@
 extends SceneTree
 ## The outside review of 2026-12-25 (Path-Against-Heaven-Claude-Code.md, 1.1 to 1.4): each bug it suspected and we confirmed.
+const Safe := preload("res://tests/safe_saves.gd")
 var fails := 0
 func check(ok: bool, what: String) -> void:
 	print(("PASS " if ok else "FAIL ") + what); fails += 0 if ok else 1
 func _initialize() -> void:
+	if Safe.refuse("review"):
+		quit(2)
+		return
 	var r := RandomNumberGenerator.new(); r.seed = 7
 	var c := Cultivator.create("Lin Mo", "male", "willow_ferry", Talents.roll_root(r), "random", "normal", "legacy", r)
 	var l := Life.start_new(c, 7, "life3")

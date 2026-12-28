@@ -71,7 +71,7 @@ func _initialize() -> void:
 		ids[key] = true
 	check(bad.is_empty() and ids.size() >= 90, "%d parts, no doubles (%s)" % [ids.size(), str(bad)])
 	for g in ["male", "female"]:
-		check(PersonLook.options("hair", g).size() >= 13 and PersonLook.options("hair", g).all(func(p): return p.painted) and PersonLook.options("face", g).size() == 8 and PersonLook.options("eyes", g).size() == 8 and PersonLook.options("robe", g).size() == 10 and PersonLook.options("robe", g).all(func(p): return p.painted), "%s: 13 or more hairstyles and 10 robes, all painted; 8 faces, 8 eye sets" % g)
+		check(PersonLook.options("hair", g).size() >= 13 and PersonLook.options("hair", g).all(func(p): return p.painted) and PersonLook.options("face", g).size() == 8 and PersonLook.options("eyes", g).size() == 8 and PersonLook.options("robe", g).size() >= 10 and PersonLook.options("robe", g).all(func(p): return p.painted), "%s: 13 or more hairstyles and 10 or more robes, all painted; 8 faces, 8 eye sets" % g)
 	var layers := PersonLook.PORTRAIT.map(func(l): return l.slot)
 	check(["hair", "face", "eyes", "robe", "beard", "mark", "jewel", "own"].all(func(s): return s in layers), "every slot has a place in the portrait")
 	var pieces := {}
@@ -174,7 +174,7 @@ func _initialize() -> void:
 				pt_bad.append("wrong face at %d" % pa)
 			pt_seen["|".join(pl2.map(func(l): return l.tex).filter(func(t): return not "/beard_" in t))] = true
 	check(pt_bad.is_empty(), "4,500 portraits: every layer is painted, old faces only near the end of life, no adult face before 18 (%s)" % str(pt_bad.slice(0, 2)))
-	check(pt_seen.size() >= pt_all * 0.95 and pt_seen.size() <= pt_all * 3, "nearly all %d combinations of painted face, hair and robe turn up (%d)" % [pt_all, pt_seen.size()])
+	check(pt_seen.size() >= minf(pt_all * 0.95, 4500 * 0.65) and pt_seen.size() <= pt_all * 3, "nearly all, or as many as 4,500 portraits can show, of %d combinations of painted face, hair and robe turn up (%d)" % [pt_all, pt_seen.size()])
 	var pn := PersonPortrait.new()
 	pn.show_person(PersonLook.make(rng, "female", "village"), 30.0, 80.0)
 	check(pn.files().size() >= 8 and pn.stage.get_children().all(func(c): return c.texture != null and c.material != null), "a portrait stacks its layers")

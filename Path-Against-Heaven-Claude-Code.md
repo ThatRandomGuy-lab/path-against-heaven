@@ -37,9 +37,9 @@ The previous review inspected selected functions in six scripts under `project/s
 
 ### 1.0 Establish a baseline
 
-- [ ] Record branch, revision, engine version, platform, test runner and export target. Run the unmodified relevant suites, then the full baseline where available.
-- [ ] Recheck the old report of 52/54 suites at d5354b1. Investigate the historical unknown mood in nights.ink and test_crowd timing separately. Later work may have addressed both. Record original and current budgets and rerun performance tests under comparable load.
-- [ ] Create reusable fixtures for a seeded world, two save slots, a rival, a patient cultivator and a successor. Capture day, goal, timer, target, injury, realm, layer, progress, money and cause of each transition.
+- [x] Record branch, revision, engine version, platform, test runner and export target. Run the unmodified relevant suites, then the full baseline where available.
+- [x] Recheck the old report of 52/54 suites at d5354b1. Investigate the historical unknown mood in nights.ink and test_crowd timing separately. Later work may have addressed both. Record original and current budgets and rerun performance tests under comparable load.
+- [x] Create reusable fixtures for a seeded world, two save slots, a rival, a patient cultivator and a successor. Capture day, goal, timer, target, injury, realm, layer, progress, money and cause of each transition.
 
 **Pass** — A second run with the same fixture reproduces the baseline. Separate existing failures from regressions introduced by this work.
 
@@ -292,7 +292,7 @@ Append a row for every completed or blocked task. Split a large task into sub-ID
 
 | Task | Status | Revision and files | Reproduction and test command | Before / after | Remaining risk |
 |---|---|---|---|---|---|
-| 1.0 | Pending | — | — | — | Baseline unknown |
+| 1.0 | Done, waiting for review | `6f432e5`, `5bb0ed7`; `baseline_fixture.gd`, `test_baseline.gd` | `DESIGN/61-baseline-report.md` | 62 of 65 / 63 of 66 green, no regression found | Two outdated tests; `souls` speed is on its limit; export, Linux and native play not covered |
 | 1.1 | Fixed | `souls.gd` `_live`, `_choose`, `_revenge` | `test_review.gd`: hunt of 24 months without a grudge | failed (24 months) / passes (≤ 3) | Peace in the middle of a journey is covered by the same check each month; travel time itself is 2.1 |
 | 1.2 | Fixed | `souls.gd` `wishes`, `_break`, `_rise` | `test_review.gd`: patient, 10th Layer, full bar | stuck at 10 / reaches 13, pays no pill | Share of deep Foundations in long runs: see `test_souls` |
 | 1.3 | Fixed | `souls.gd` `break_chance` | `test_review.gd`: realm 3, root of five elements | paid for a chance of −6 % / no try, no payment | None known |

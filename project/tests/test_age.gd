@@ -27,11 +27,11 @@ func _initialize() -> void:
 		var ids: Array = PersonLook.choices("face", g, 30.0).map(func(o): return o.id)
 		var missing := []
 		for id in ids:
-			for st in ["_youth", "", "_mature", "_middle", "_old"]:
+			for st in (["_youth"] if PersonLook.youth_face(g, id) else []) + ["", "_mature", "_middle", "_old"]:   # DESIGN/62: a face without a youth of its own grows up from another one
 				for l in PersonLook.FACE_PARTS:   # DESIGN/33: a face is a set of parts
 					if not ResourceLoader.exists(PersonLook.ART % [g, "f/%s%s_%s" % [id, st, l]]) or not (PersonLook.face_data(g, id + st).get("rects", {}) as Dictionary).has(l):
 						missing.append(id + st + "_" + l)
-		check(ids.size() == 4 and missing.is_empty(), "%s: 4 faces, each painted for a youth and four adult looks (%s)" % [g, str(missing)])
+		check(ids.size() >= 7 and ids.filter(func(id): return PersonLook.youth_face(g, id)).size() >= 4 and missing.is_empty(), "%s: %d faces, each painted for four adult looks, 4 or more for a youth (%s)" % [g, ids.size(), str(missing)])
 		check(PersonLook.choices("face", g, 16.0).size() == 4, g + ": creation offers all four faces")
 		var bad := []
 		var jump := 0.0
