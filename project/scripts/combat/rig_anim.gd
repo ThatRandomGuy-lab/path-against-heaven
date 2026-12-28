@@ -313,6 +313,9 @@ static func sample(name: String, t: float, prog: float, stance_kind: String, out
 		out[j] = _curve(keys, j, u, loop, stance, add, strike)
 		if strike > 0.0 and j in SETTLE_JOINTS:
 			out[j] = float(out[j]) + _settle(keys, j, u, stance, add, strike)
+	if name == "idle" and not weapon_stance:   # bare hands: the far arm is held forward, or the body hides it
+		out["bu"] = float(out["bu"]) + 24.0
+		out["bl"] = float(out["bl"]) + 30.0
 	out["al"] = clampf(float(out["al"]), 0.0, 155.0)   # elbows and knees never bend backwards
 	out["bl"] = clampf(float(out["bl"]), 0.0, 155.0)
 	out["sf"] = clampf(float(out["sf"]), -150.0, 0.0)

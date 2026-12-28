@@ -231,7 +231,7 @@
    "gender": "male",
    "name": "Proud",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -257,7 +257,7 @@
    "gender": "male",
    "name": "Sly",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -270,7 +270,7 @@
    "gender": "male",
    "name": "Noble",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -437,7 +437,7 @@
    "gender": "female",
    "name": "Sharp",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -476,7 +476,7 @@
    "gender": "female",
    "name": "Rough",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -489,7 +489,7 @@
    "gender": "female",
    "name": "Sly",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -502,7 +502,7 @@
    "gender": "female",
    "name": "Noble",
    "weight": 1,
-   "painted": false,
+   "painted": true,
    "ages": [
     "youth",
     "adult",
@@ -1172,6 +1172,378 @@
    "name": "Forehead cord",
    "weight": 1,
    "painted": true
+  },
+  {
+   "id": "empress",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Phoenix empress",
+   "weight": 2,
+   "painted": true,
+   "fights": "long_loose"
+  },
+  {
+   "id": "fallen_cloud",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Fallen cloud",
+   "weight": 2,
+   "painted": true,
+   "fights": "high_bun"
+  },
+  {
+   "id": "ink_pin",
+   "slot": "hair",
+   "gender": "female",
+   "name": "High coil with one pin",
+   "weight": 2,
+   "painted": true,
+   "fights": "long_loose"
+  },
+  {
+   "id": "phoenix_tail",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Phoenix crown",
+   "weight": 2,
+   "painted": true,
+   "fights": "high_tail"
+  },
+  {
+   "id": "red_braids",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Braids with red cord",
+   "weight": 2,
+   "painted": true,
+   "fights": "long_loose"
+  },
+  {
+   "id": "short_crop",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Short, with a headband",
+   "weight": 2,
+   "painted": true,
+   "fights": "long_loose"
+  },
+  {
+   "id": "silk_fall",
+   "slot": "hair",
+   "gender": "female",
+   "name": "Silk over the shoulder",
+   "weight": 2,
+   "painted": true,
+   "fights": "long_loose"
+  },
+  {
+   "id": "flame_crown",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Silver cloud crown",
+   "weight": 2,
+   "painted": true,
+   "fights": "half_up"
+  },
+  {
+   "id": "gold_clasp",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Gold cuff and loose hair",
+   "weight": 2,
+   "painted": true,
+   "fights": "half_up"
+  },
+  {
+   "id": "heaven_crown",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Heavenly crown with beads",
+   "weight": 2,
+   "painted": true,
+   "fights": "half_up"
+  },
+  {
+   "id": "horn_crown",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Black iron crown",
+   "weight": 2,
+   "painted": true,
+   "fights": "half_up"
+  },
+  {
+   "id": "one_shoulder",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Over the shoulder",
+   "weight": 2,
+   "painted": true,
+   "fights": "long_loose"
+  },
+  {
+   "id": "parted_long",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Parted, with a circlet",
+   "weight": 2,
+   "painted": true,
+   "fights": "long_loose"
+  },
+  {
+   "id": "ribbon_knot",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Ribbon knot",
+   "weight": 2,
+   "painted": true,
+   "fights": "half_up"
+  },
+  {
+   "id": "swept_short",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Swept back",
+   "weight": 2,
+   "painted": true,
+   "fights": "short"
+  },
+  {
+   "id": "bloodlord",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Blood lord's brocade",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "8a3a3c",
+   "fight": "demon"
+  },
+  {
+   "id": "bloodlord",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Blood lord's brocade",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "8c403a",
+   "fight": "demon"
+  },
+  {
+   "id": "dancer",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Dancer's silks",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "ecdbe0"
+  },
+  {
+   "id": "duskphoenix",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Dusk phoenix",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "55343a",
+   "fight": "demon"
+  },
+  {
+   "id": "flyer",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Flying immortal's silks",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "a86a66"
+  },
+  {
+   "id": "flyer",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Flying immortal's silks",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "a15f51"
+  },
+  {
+   "id": "general",
+   "slot": "robe",
+   "gender": "male",
+   "name": "General's armour",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "7a6c64",
+   "fight": "warrior"
+  },
+  {
+   "id": "goldbrocade",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Gold leaf brocade",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "5c4c3a",
+   "fight": "noble"
+  },
+  {
+   "id": "inkbamboo",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Ink bamboo",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "e6e9e6",
+   "fight": "sect"
+  },
+  {
+   "id": "jade",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Jade stream robe",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "c2d6d0",
+   "fight": "sect"
+  },
+  {
+   "id": "jade",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Jade stream robe",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "c8d6ce",
+   "fight": "sect"
+  },
+  {
+   "id": "maplesword",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Maple sword maiden",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "ca3a3c",
+   "fight": "demon"
+  },
+  {
+   "id": "nightblade",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Night blade",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "4a4a52",
+   "fight": "noble"
+  },
+  {
+   "id": "physician",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Travelling physician",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "ddd6c8",
+   "fight": "wander"
+  },
+  {
+   "id": "physician",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Travelling physician",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "d2d0c0",
+   "fight": "wander"
+  },
+  {
+   "id": "plume",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Peacock plume robe",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "8d857c",
+   "fight": "wander"
+  },
+  {
+   "id": "ravenlord",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Raven lord's high collar",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "4c4448",
+   "fight": "noble"
+  },
+  {
+   "id": "snowflame",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Snow and flame",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "e4d4b4",
+   "fight": "sect"
+  },
+  {
+   "id": "starsea",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Star sea robe",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "485a84",
+   "fight": "warrior"
+  },
+  {
+   "id": "swordsman",
+   "slot": "robe",
+   "gender": "male",
+   "name": "Wandering sword",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "6084a0",
+   "fight": "wander"
+  },
+  {
+   "id": "warden",
+   "slot": "robe",
+   "gender": "female",
+   "name": "Warden's armour",
+   "weight": 0.6,
+   "painted": true,
+   "cut": true,
+   "cloth": "8f95a0",
+   "fight": "warrior"
+  },
+  {
+   "id": "silver_fall",
+   "slot": "hair",
+   "gender": "male",
+   "name": "Loose under a gold clasp",
+   "weight": 2,
+   "painted": true,
+   "fights": "long_loose"
   }
  ]
 }

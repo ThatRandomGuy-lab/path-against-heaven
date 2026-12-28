@@ -36,11 +36,17 @@ const EYE_COLS := [[Color(0.3, 0.2, 0.13), 6], [Color(0.16, 0.13, 0.13), 4], [Co
 const CLOTHS := [Color(1, 1, 1), Color(0.78, 0.84, 0.93), Color(0.84, 0.76, 0.64), Color(0.7, 0.78, 0.68), Color(0.72, 0.64, 0.6), Color(0.62, 0.68, 0.78), Color(0.86, 0.7, 0.66)]
 ## The cuts that everybody may wear who wears no sect robe; painted in pale cloth and multiplied by a colour.
 const OWN_CUTS := ["village", "scholar", "fighter", "wanderer", "hunter", "merchant"]
+## DESIGN/62: a robe with "cut": true in parts.json is painted in its own colours and worn like everyday clothes; "cloth" is its colour on the figure.
+static func everyday(gender: String, id: String) -> bool:
+	return id in OWN_CUTS or find("robe", gender, id).get("cut", false)
+
 const HERO_CUTS := ["village", "fighter", "scholar", "wanderer"]   # what a youth of a poor house can own (creation)
 const SKIN_PALE := Color(1, 1, 1)
 const SKIN_DARK := Color(0.82, 0.68, 0.55)
 const ART := "res://art/people/%s/%s.png"
 const GREY := Color(0.74, 0.74, 0.77)
+const SLIM := 0.95   # DESIGN/62: heads are drawn a little narrower than they are painted, as on the mature sheet; robes are not
+const HEAD_AXIS := 322.0
 const HEAD := Rect2i(42, 5, 540, 604)   # head and neck in a 624x912 portrait
 const WORN_FROM := 0.7   # the share of the lifespan after which the body grows thin and bends
 ## DESIGN/26: the four adult looks of every face, and the share of the lifespan at which each is fully there. In between
@@ -108,8 +114,9 @@ static func _part(slot: String, gender: String, rng: RandomNumberGenerator) -> S
 static func cut(gender: String, salt: String, rich := false) -> String:
 	var r := RandomNumberGenerator.new()
 	r.seed = hash("cut|" + salt)
-	return _pick(OWN_CUTS.filter(func(id): return find("robe", gender, id).get("painted", false)), r,
-		func(id): return {"village": 0.5 if rich else 3.0, "merchant": 2.0 if rich else 1.0, "scholar": 4.0 if rich else 2.0}.get(id, 2.0))
+	var fine := options("robe", gender).filter(func(p): return p.get("cut", false) and p.get("painted", false)).map(func(p): return p.id)
+	return _pick(OWN_CUTS.filter(func(id): return find("robe", gender, id).get("painted", false)) + fine, r,
+		func(id): return (0.9 if rich else 0.12) if id in fine else {"village": 0.5 if rich else 3.0, "merchant": 2.0 if rich else 1.0, "scholar": 4.0 if rich else 2.0}.get(id, 2.0))
 
 ## A new person. `robe` fixes the clothes ("" = anything), the rest is random. Under 18 (`age`) the adult sliders and
 ## the beard are dropped.
@@ -295,7 +302,14 @@ static func figure(p: Dictionary, age: float, lifespan: float, robe_col: Array) 
 			var own: float = body.get(s, 0.0)
 			body[s] = clampf(lerpf(own * (0.6 if man else 1.0) - float(GROWTH[s]) * (1.3 if man else 1.0), own, t), -1.0, 1.0)
 	var outfit := drawn("robe", p.gender, p.robe.id)
-	return {"rig": Looks.rig(p.gender, age) + ("_village" if outfit in OWN_CUTS else ""), "body": BodyShape.aged(body, worn(age, lifespan)),
+	var own: Dictionary = find("robe", p.gender, outfit)
+	if own.get("cut", false):
+		robe_col = cloth(own.get("cloth", "ffffff"))
+		var fight := String(own.get("fight", ""))   # a painted fighting outfit, in its own colours
+		if CutoutRig.has_outfit(Looks.rig(p.gender, age), fight):
+			return {"rig": Looks.rig(p.gender, age), "body": BodyShape.aged(body, worn(age, lifespan)),
+				"hair": hair_colour(p, age, lifespan), "style": fights(p.gender, drawn("hair", p.gender, p.hair.id)), "robe": [], "outfit": fight}
+	return {"rig": Looks.rig(p.gender, age) + ("_village" if everyday(p.gender, outfit) else ""), "body": BodyShape.aged(body, worn(age, lifespan)),
 		"hair": hair_colour(p, age, lifespan), "style": fights(p.gender, drawn("hair", p.gender, p.hair.id)), "robe": robe_col, "outfit": outfit}
 
 ## The portrait: layers back to front, each {tex, mode, col} and `a` where it shows through. mode "hair" replaces the painted blue, "robe" the painted
@@ -312,14 +326,31 @@ static func portrait(p: Dictionary, age: float, lifespan: float, robe_col: Array
 	var out := []
 	if ResourceLoader.exists(ART % [g, "hair_%s_back" % hair]):
 		out.append({"tex": ART % [g, "hair_%s_back" % hair], "mode": "hair", "col": hc})
-	for f in fs:
-		out += face_parts(g, f[0], SKIN_PALE.lerp(SKIN_DARK, float(p.skin)), Color.html(p.eyes.col).lightened(0.15), f[1])
+	# DESIGN/62: between two ages only the skin fades; eyes, brows and mouth come from one face, never from both
+	var turn := smoothstep(0.0, 1.0, float(fs[1][1])) if fs.size() > 1 else 0.0
+	var skins := []
+	var features := []
+	for i in fs.size():
+		var a := 1.0 if i == 0 else turn
+		if a <= 0.0 or (i == 0 and turn >= 1.0):
+			continue
+		for l in face_parts(g, fs[i][0], SKIN_PALE.lerp(SKIN_DARK, float(p.skin)), iris_colour(p.eyes.col), a):
+			if l.part == "skin":
+				if i == 1:   # above the cheeks it fades, below them it is one face or the other
+					l["jaw"] = 1.0 / a if turn >= 0.5 else 0.0
+				skins.append(l)
+			elif (turn >= 0.5) == (i == 1):
+				l.a = 1.0
+				features.append(l)
+	out += skins + features
 	var mark: String = p.get("mark", "")
 	var worn_mark := mark != "" and bool(find("mark", g, mark).get("painted", false))
 	var over := mark in ["veil", "mask"]   # hangs over the collar
 	if worn_mark and not over:
 		out.append({"tex": ART % [g, "mark_" + mark], "mode": "mul", "col": Color.WHITE})
-	if robe in OWN_CUTS or robe_col.is_empty() or find("robe", g, robe).get("own", false):
+	if find("robe", g, robe).get("cut", false):
+		out.append({"tex": ART % [g, "robe_" + robe], "mode": "mul", "col": Color.WHITE})
+	elif robe in OWN_CUTS or robe_col.is_empty() or find("robe", g, robe).get("own", false):
 		out.append({"tex": ART % [g, "robe_" + robe], "mode": "mul", "col": Color.html(p.robe.get("col", "ffffff"))})
 	else:
 		out.append({"tex": ART % [g, "robe_" + robe], "mode": "robe", "col": robe_col})
@@ -333,6 +364,12 @@ static func portrait(p: Dictionary, age: float, lifespan: float, robe_col: Array
 	if jewel != "" and bool(find("jewel", g, jewel).get("painted", false)):
 		out.append({"tex": ART % [g, "jewel_" + jewel], "mode": "mul", "col": Color.WHITE})
 	return out
+
+## DESIGN/62: the light in an iris is a brighter tone of the same colour, not a paler one (amber, not grey-brown).
+static func iris_colour(html: String) -> Color:
+	var c := Color.html(html)
+	c.v = minf(maxf(c.v, minf(c.v * 1.55, 0.9)), 1.0)
+	return c
 
 const FACE_PARTS := ["skin", "white", "iris", "lash", "brow", "mouth"]
 static var _face_data := {}
@@ -388,12 +425,20 @@ static func bake(layers: Array, px: int) -> Image:
 		if im.is_compressed():
 			im.decompress()
 		im.convert(Image.FORMAT_RGBA8)
+		var fits := Vector2i(int(l.rect[2]), int(l.rect[3])) if l.has("rect") else Vector2i(624, 912)   # newer parts have twice the pixels (DESIGN/62)
+		if im.get_size() != fits:
+			im.resize(fits.x, fits.y, Image.INTERPOLATE_LANCZOS)
 		if l.has("rect"):   # a part of a face: put it where it belongs
 			var whole := Image.create(HEAD.size.y, HEAD.size.y, false, Image.FORMAT_RGBA8)
 			whole.blit_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(int(l.rect[0]) - 10, int(l.rect[1]) - HEAD.position.y))
 			im = whole
 		else:
 			im = im.get_region(Rect2i(10, HEAD.position.y, HEAD.size.y, HEAD.size.y))
+		if not String(l.tex).contains("/robe_"):   # as PersonPortrait draws it
+			var slim := Image.create(HEAD.size.y, HEAD.size.y, false, Image.FORMAT_RGBA8)
+			im.resize(roundi(HEAD.size.y * SLIM), HEAD.size.y, Image.INTERPOLATE_BILINEAR)
+			slim.blit_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(roundi((HEAD_AXIS - 10.0) * (1.0 - SLIM)), 0))
+			im = slim
 		im.resize(px, px, Image.INTERPOLATE_BILINEAR)
 		for y in px:
 			for x in px:

@@ -184,6 +184,7 @@ You chose the look of the story scenes and the title for the whole game (2026-12
 | V5 Willow Ferry and Qinghe City: richer houses, evening, night, weather, people | Medium | V2 | L |
 | V6 Portrait backgrounds, equipment figure, item cards, buttons | Medium | V1 | M |
 | V7 Small faults (title, map button, opening text, thin fighters) | High | – | S |
+| V9 Refined parts for 1080p (`DESIGN/62`): most are in; items and menu art are missing | High | – | L |
 | V8 Tests, speed check, Windows build | High | all | S |
 
 **Effect on the plan:** version 1 grows by one milestone. L7 waits for V1 and V2, so that its towns are not painted twice. "Last old art" moves from L8 to here.
@@ -274,6 +275,8 @@ The fixed acts, the "M1c+" and "M2" rows and the rest of art redo F2 are replace
 | M2 | Character art round: final protagonist + cast; full painted frame sets per design (~270 frames ≈ 1,100 Buzz each, paint-over pipeline), rig v2 for the rest; beasts + enemy attack sprites | ⬜ |
 
 ## Ideas / Backlog
+
+- **Eight painted spirit beasts wait for a place in the game** (2026-12-28, `DESIGN/62`): fox, tiger, bear, hound, qilin, ox, crane, phoenix. They need names, strength, attacks and loot.
 
 - **After version 1 (you, 2026-12-23):** taming beasts as mounts and battle partners; creating your own arts (option C of `DESIGN/44`).
 

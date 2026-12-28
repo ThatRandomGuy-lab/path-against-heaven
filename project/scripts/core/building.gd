@@ -113,9 +113,12 @@ func _part(set_id: String, part: String, at: Vector2, k := 1.0) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = load("%s%s/%s.png" % [DIR, set_id, part])
 	s.centered = false
-	s.offset = -Vector2(m.anchor[0], m.anchor[1])
+	var fine := s.texture.get_width() / float(m.size[0])   # newer sets have more pixels than the grid (DESIGN/62)
+	s.offset = -Vector2(m.anchor[0], m.anchor[1]) * fine
 	s.position = at
-	s.scale = Vector2(k, k)
+	s.scale = Vector2(k, k) / fine
+	if fine > 1.0:
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(s)
 	return s
 
@@ -152,8 +155,9 @@ func build(p: Dictionary) -> void:
 			if f < floors - 1:   # only the eaves of a lower roof
 				var sz := spr.texture.get_size()
 				spr.region_enabled = true
-				spr.region_rect = Rect2(0, sz.y - SKIRT, sz.x, SKIRT)
-				spr.offset.y += sz.y - SKIRT
+				var skirt := SKIRT / spr.scale.y
+				spr.region_rect = Rect2(0, sz.y - skirt, sz.x, skirt)
+				spr.offset.y += sz.y - skirt
 		if f < floors - 1:   # a ridge closes the lower roof where it meets the wall above
 			_ridge(left - 50.0, left + bays.size() * BAY + 45.0, y - 306.0, p.get("tiles", Color.WHITE))
 	var bays_n := (p.bays as Array).size()

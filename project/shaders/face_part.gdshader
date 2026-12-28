@@ -15,6 +15,9 @@ uniform vec4 brow_r = vec4(0.0);
 uniform vec4 mouth = vec4(0.0);    // left corner up, right corner up, wider, down
 uniform float glow = 0.0;          // eyes that burn
 uniform vec3 pale = vec3(1.0);
+uniform sampler2D shade_tex : filter_linear_mipmap;   // the hair in front: it throws a shadow on the skin (DESIGN/62)
+uniform float shade = 0.0;
+uniform float jaw = 1.0;           // an older skin that is fading in: how much of its jaw shows, so that there are never two outlines
 
 varying vec4 vc;
 void vertex() { vc = COLOR; }
@@ -92,6 +95,11 @@ void fragment() {
 		t = pick(TEXTURE, q);
 	} else {
 		t = texture(TEXTURE, UV);
+		if (shade > 0.0) {
+			float s = texture(shade_tex, (p - vec2(3.0, 13.0)) / vec2(624.0, 912.0)).a;
+			t.rgb *= mix(vec3(1.0), vec3(0.80, 0.70, 0.66), s * shade * 0.8);
+		}
+		t.a *= mix(1.0, jaw, smoothstep(425.0, 465.0, p.y));
 	}
 	if (part != 2) {
 		t.rgb *= col;

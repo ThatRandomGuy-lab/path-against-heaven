@@ -63,10 +63,15 @@ static func sect_robe(sect: String, rank: String) -> bool:
 static func hero_robe(p: Dictionary, sect: String, rank: String) -> Array:
 	return robe(sect, rank) if sect_robe(sect, rank) else PersonLook.cloth(p.robe.col)
 
+## DESIGN/62: an inner disciple has earned the painted robe of the sect.
+const INNER := {"Qingxu Sect": {"male": "starsea", "female": "inkbamboo"}, "Xuanji Sect": {"male": "jade", "female": "jade"}, "Xuesha Sect": {"male": "bloodlord", "female": "maplesword"}}
+
 ## A look dressed for a sect and rank: the sect's robe, or their own clothes.
 static func dressed(p: Dictionary, sect: String, rank: String) -> Dictionary:
 	var q := p.duplicate()
-	q.robe = {"id": ROBE_OF.get(rank, "disciple") if sect_robe(sect, rank) else p.robe.id if p.robe.id in PersonLook.OWN_CUTS else "village", "col": p.robe.col}
+	q.robe = {"id": ROBE_OF.get(rank, "disciple") if sect_robe(sect, rank) else p.robe.id if PersonLook.everyday(p.gender, p.robe.id) else "village", "col": p.robe.col}
+	if rank == "inner" and INNER.has(sect):
+		q.robe.id = INNER[sect][p.gender]
 	return q
 
 ## The portrait layers of somebody with this look, in the robe of sect and rank ([] while no youth face is painted).

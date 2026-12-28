@@ -23,9 +23,15 @@ const OUTFIT_PARTS := {
 	"wanderer": ["sash_tail", "arm_up_front", "arm_up_back", "arm_lo_front", "arm_lo_back"],
 }
 
+const OUTFIT := "res://art/rigs/%s/outfits/%s/"
+
+static func has_outfit(rig_name: String, outfit: String) -> bool:
+	return outfit != "" and FileAccess.file_exists(OUTFIT % [rig_name, outfit] + "parts.json")
+
 ## `body` = BodyShape sliders of this person ({} = the painted body; beasts have none).
 ## `hair` = a hairstyle of this rig (rig.json "hair"); "" or an unknown one = the painted ponytail.
 func load_rig(rig_name: String, scale_px: float = 0.45, body := {}, hair := "", outfit := "") -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS   # limbs are drawn at 0.15-0.34 of their size: without mipmaps their edges look jagged
 	var dir := "res://art/rigs/%s/" % rig_name
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(dir + "rig.json"))
 	if String(data.get("type", "")) == "serpent":
@@ -42,6 +48,11 @@ func load_rig(rig_name: String, scale_px: float = 0.45, body := {}, hair := "", 
 		for part in OUTFIT_PARTS[outfit]:
 			parts[part] = painted.parts[part]
 			borrowed[part] = source + part + ".png"
+	elif has_outfit(rig_name, outfit):   # DESIGN/62: a fighting outfit painted whole; only the head and hair stay the rig's own
+		var worn: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OUTFIT % [rig_name, outfit] + "parts.json"))
+		for part in worn:
+			parts[part] = worn[part]
+			borrowed[part] = OUTFIT % [rig_name, outfit] + part + ".png"
 	if not style.is_empty():
 		parts.head.merge(style.head, true)
 		tex["head"] = "hair/%s" % hair
@@ -152,7 +163,7 @@ var _grip_hand: Sprite2D = null
 const WEAPON := {   # length in rig px, grip point as a fraction of the sprite width from the hilt end
 	"sword": [560.0, 0.12], "saber": [520.0, 0.13], "spear": [1250.0, 0.30]}
 const FIST := Vector2(-22.0, 40.0)   # fist centre relative to the wrist pivot (rig px)
-const GUARD := {"sword": 0.24, "saber": 0.22, "spear": 0.62}   # sprite width fraction where the hilt ends
+const GUARD := {"sword": 0.24, "saber": 0.22, "spear": 0.73}   # sprite width fraction where the hilt ends
 var _weapon_form := ""
 var _shaft_y := 0.0   # texture row that sits in the fist
 static var _shaft_rows := {}   # sprite path -> shaft row (a spear's tassel hangs below, so its middle is not the shaft)

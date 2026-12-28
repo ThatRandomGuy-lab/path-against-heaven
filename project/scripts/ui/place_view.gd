@@ -171,7 +171,7 @@ func show_people(people: Array, me: Array) -> void:
 	_stand()
 
 ## Middle of the head (share of the width) and size of each, back to front; you stand on the right, in front.
-const STAND := {2: [[0.27, 0.6], [0.72, 0.56]], 3: [[0.18, 0.5], [0.5, 0.5], [0.77, 0.54]]}
+const STAND := {2: [[0.25, 0.63], [0.765, 0.54]], 3: [[0.17, 0.5], [0.49, 0.5], [0.8, 0.52]]}
 
 func _stand() -> void:
 	var n := folk.get_child_count()
@@ -183,3 +183,4 @@ func _stand() -> void:
 		var p: Control = folk.get_child(i)
 		p.size = KIT * k
 		p.position = Vector2(size.x * float(row[0]) - AXIS * k, size.y - KIT.y * k)
+		(p as PersonPortrait).stand(-1.0 if i == n - 1 else 1.0, folk.modulate)   # everybody looks at you, you at them

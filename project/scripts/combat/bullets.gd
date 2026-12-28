@@ -216,6 +216,7 @@ func _sprite_mmi(name: String, z: int) -> MultiMeshInstance2D:
 		var tex: Texture2D = load("res://art/fx/gen/%s.png" % name)
 		_sprite_aspect[name] = float(tex.get_width()) / float(tex.get_height())
 		_sprite_mm[key] = _mmi(tex, "res://shaders/sprite_fx.gdshader", z)
+		_sprite_mm[key].texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS   # the painted techniques are far larger than on screen (DESIGN/62)
 	return _sprite_mm[key]
 
 func _put_sprite(name: String, z: int, xf: Transform2D, c: Color) -> void:
@@ -224,6 +225,7 @@ func _put_sprite(name: String, z: int, xf: Transform2D, c: Color) -> void:
 	var n: int = _sprite_count.get(key, 0)
 	if n >= MAX:
 		return
+	xf.y = -xf.y   # a QuadMesh has its top at +y, the screen at -y: without this every painting flies upside down
 	mmi.multimesh.set_instance_transform_2d(n, xf)
 	mmi.multimesh.set_instance_color(n, c)
 	_sprite_count[key] = n + 1

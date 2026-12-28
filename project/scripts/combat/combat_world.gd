@@ -58,7 +58,7 @@ const ENEMIES := {
 	"wolf":       {"name": "Spirit Wolf", "realm": "Qi Condensation, 6th Layer", "tier": 1.5, "rig": "wolf", "scale": 0.15, "kind": "beast", "hp": 70.0, "speed": 300.0, "radius": 34.0, "techs": ["bite", "pounce"], "range": 70.0, "dodge": 0.0, "level": 1.0},
 	"wolf_alpha": {"name": "Alpha Wolf", "realm": "Qi Condensation, 10th Layer", "tier": 1.75, "rig": "wolf", "scale": 0.20, "kind": "beast", "hp": 170.0, "speed": 320.0, "radius": 44.0, "techs": ["howl", "pounce", "bite"], "range": 80.0, "dodge": 0.0, "level": 1.2},
 	"cub":        {"name": "Wolf Cub", "realm": "Qi Condensation, 2nd Layer", "tier": 1.0, "rig": "wolf", "scale": 0.085, "kind": "swarm", "hp": 16.0, "speed": 370.0, "radius": 20.0, "techs": ["nip"], "range": 40.0, "dodge": 0.0, "level": 0.6},
-	"wolf_king":  {"name": "Silvermane Wolf King", "realm": "Foundation Establishment, Peak Stage · Beast King", "tier": 2.75, "rig": "wolf", "scale": 0.55, "kind": "boss", "hp": 5200.0, "speed": 250.0, "radius": 110.0, "techs": ["sweep", "stomp", "howl_wave", "summon_cubs"], "range": 200.0, "dodge": 0.0, "level": 2.0},
+	"wolf_king":  {"name": "Silvermane Wolf King", "realm": "Foundation Establishment, Peak Stage · Beast King", "tier": 2.75, "rig": "wolf_king", "scale": 0.55, "kind": "boss", "hp": 5200.0, "speed": 250.0, "radius": 110.0, "techs": ["sweep", "stomp", "howl_wave", "summon_cubs"], "range": 200.0, "dodge": 0.0, "level": 2.0},
 	# M1a.1 beasts (base stats; each hunting ground scales them to its realm band)
 	"boar":       {"name": "Iron-hide Boar", "realm": "", "tier": 1.5, "rig": "boar", "scale": 0.17, "kind": "beast", "hp": 150.0, "speed": 270.0, "radius": 46.0, "techs": ["charge", "tusk"], "range": 110.0, "dodge": 0.0, "level": 1.0, "armor": 0.25},
 	"boar_king":  {"name": "Iron-hide Boar King", "realm": "", "tier": 1.9, "rig": "boar", "scale": 0.30, "kind": "boss", "hp": 3000.0, "speed": 250.0, "radius": 82.0, "techs": ["charge", "tusk", "stomp"], "range": 150.0, "dodge": 0.0, "level": 1.4, "armor": 0.3},
@@ -497,7 +497,8 @@ func _build_map(opts: Dictionary) -> void:
 func _build_duel(opts: Dictionary, foe: String) -> void:
 	title = "Duel · Qingxu Sect training ring" if foe == "rival" else "Life-and-Death Duel · Haigu Desert"
 	zoom_target = 1.15 if foe == "rival" else 1.1
-	look_id = "beast_garden" if foe == "rival" else "hills"
+	look_id = "beast_garden" if foe == "rival" else "desert"
+	ring = "sect" if foe == "rival" else "death"
 	bounds = Rect2(0, 0, 2400, 1500)
 	arena_center = Vector2(1200, 760)
 	arena_radius = 640.0
@@ -505,9 +506,9 @@ func _build_duel(opts: Dictionary, foe: String) -> void:
 		_make_ground()
 	for i in 6:
 		var a := TAU * i / 6.0 + 0.5
-		var kind := ("plum" if i % 2 == 0 else _tree()) if foe == "rival" else _rock()
+		var kind: String = ["war_flags", "plum", "statue_qingxu"][i % 3] if foe == "rival" else ["sand_rock", "ribs", "seal_stone"][i % 3]
 		add_prop(kind, arena_center + Vector2(cos(a) * 980, sin(a) * 690))
-	_scatter_decals(14, 5, [[arena_center, arena_radius * 0.55]])
+	_scatter_decals(14, 5, [[arena_center, arena_radius * 1.02]])   # nothing grows on the platform
 	_make_hero(arena_center + Vector2(-420, 0), opts)
 	if foe == "rival":
 		var r := spawn_enemy("rival", arena_center + Vector2(420, 0), 0)
@@ -526,13 +527,14 @@ func _build_tribulation(opts: Dictionary) -> void:
 	title = String(_storm().title)
 	zoom_target = 1.1
 	look_id = "storm"
+	ring = "storm"
 	bounds = Rect2(0, 0, 2400, 1500)
 	arena_center = Vector2(1200, 760)
 	arena_radius = 640.0
 	if not headless:
 		_make_ground()
 	for i in 6:
-		add_prop(_rock(), arena_center + Vector2(cos(TAU * i / 6.0 + 0.3) * 980, sin(TAU * i / 6.0 + 0.3) * 690))
+		add_prop(["struck_tree", "obelisk", "seal_stone"][i % 3], arena_center + Vector2(cos(TAU * i / 6.0 + 0.3) * 980, sin(TAU * i / 6.0 + 0.3) * 690))
 	_make_hero(arena_center, opts)
 	heaven = Actor.new()
 	heaven.fname = "Heaven"
@@ -730,29 +732,32 @@ const PATH := [Vector2(300, 1550), Vector2(900, 1450), Vector2(1500, 1350), Vect
 ## Per-ground look: painted detail texture, wash palette and prop set (M1a.1 hunting grounds).
 ## V3 (DESIGN/43): every arena in the look of the story scenes. base/tone colour the ground, prop colours trees and rocks, light = ArenaLight.
 const GROUND_LOOK := {
-	"baishou": {"tone": Color(1, 1, 1), "base": Color(0.30, 0.50, 0.25), "k": 0.25, "edge": ["broad", "pine", "broad", "crag"], "rock": ["rocks", "herb", "reeds", "rocks"]},
-	"hills": {"tone": Color(1.12, 1.0, 0.86), "base": Color(0.62, 0.50, 0.24), "k": 0.72, "dirt": [Color(0.52, 0.38, 0.25), Color(0.62, 0.47, 0.31)],
-		"edge": ["maple", "gold", "larch", "gold", "crag"], "rock": ["rocks", "log", "rocks", "stele"], "warm": Color(1.0, 0.74, 0.36, 0.30), "leaf": [Color("e0862c"), Color("d2452a"), Color("f0bc4c")]},
-	"ravine": {"tex": "ravine_gravel", "patch": 0.45, "tone": Color(0.80, 0.80, 0.84), "base": Color(0.40, 0.39, 0.38), "k": 0.9, "dirt": [Color(0.40, 0.37, 0.36), Color(0.49, 0.46, 0.44)],
-		"edge": ["crag", "fir", "crag", "bare", "pine"], "rock": ["rocks", "rocks_dark", "bones"], "ray": Color(0.9, 0.95, 1.0, 0.5), "warm": Color(0.85, 0.92, 1.0, 0.14), "leaf": [Color("c9c4b8"), Color("a59f94")]},
-	"marsh": {"tone": Color(0.80, 0.82, 0.86), "base": Color(0.27, 0.33, 0.27), "k": 0.84, "dirt": [Color(0.24, 0.21, 0.20), Color(0.32, 0.27, 0.25)], "prop": Color(0.78, 0.82, 0.86),
-		"edge": ["bare", "reeds_dark", "bare", "reeds"], "rock": ["reeds", "reeds_dark", "bones", "rocks_dark"], "ray": Color(0.7, 0.9, 0.7, 0.26), "warm": Color(0.5, 0.8, 0.5, 0.12), "dark": Color(0.03, 0.06, 0.07, 0.85), "leaf": [Color("8fae7c"), Color("6c8a78")]},
-	"beast_garden": {"tone": Color(1.04, 1.04, 1.0), "base": Color(0.36, 0.55, 0.42), "k": 0.4, "edge": ["plum", "pine", "broad", "pillar"], "rock": ["rocks", "crystal", "herb"], "leaf": [Color("f4b8cc"), Color("f8d4de"), Color("b7d75a")]},
-	"blood_pens": {"tone": Color(0.86, 0.78, 0.80), "base": Color(0.29, 0.20, 0.19), "k": 0.95, "dirt": [Color(0.33, 0.10, 0.10), Color(0.44, 0.14, 0.13)], "prop": Color(0.9, 0.72, 0.72),
-		"edge": ["bare_red", "red_crag", "bare_red"], "rock": ["bones", "rocks_dark", "reeds_dark"], "ray": Color(1.0, 0.4, 0.3, 0.3), "warm": Color(1.0, 0.34, 0.2, 0.14), "dark": Color(0.08, 0.0, 0.03, 0.85), "leaf": [Color("d8553a"), Color("7e2a24")]},
-	"cliffs": {"tex": "ravine_gravel", "patch": 0.4, "tone": Color(0.84, 0.95, 1.12), "base": Color(0.36, 0.40, 0.45), "k": 0.9, "dirt": [Color(0.36, 0.36, 0.40), Color(0.45, 0.45, 0.49)],
-		"edge": ["crag", "fir", "pine", "crag"], "rock": ["rocks", "rocks_dark", "crystal"], "ray": Color(0.8, 0.88, 1.0, 0.4), "warm": Color(0.6, 0.75, 1.0, 0.16), "leaf": [Color("cfe0f2"), Color("9fb8d0")]},
-	"storm": {"tex": "ravine_gravel", "patch": 0.5, "tone": Color(0.52, 0.54, 0.74), "base": Color(0.32, 0.33, 0.42), "k": 0.94, "dirt": [Color(0.20, 0.20, 0.27), Color(0.28, 0.28, 0.35)], "prop": Color(0.6, 0.64, 0.82),
-		"edge": ["crag", "bare", "crag"], "rock": ["rocks_dark", "pillar"], "ray": Color(0, 0, 0, 0), "warm": Color(0.45, 0.4, 0.9, 0.18), "dark": Color(0.02, 0.02, 0.09, 0.92), "storm": true},
+	"baishou": {"floor": "meadow", "tone": Color(1, 1, 1), "base": Color(0.30, 0.50, 0.25), "k": 0.25, "edge": ["broad", "pine", "broad", "karst", "bamboo_grove"], "rock": ["mossy_rocks", "herb", "scholar_rock", "bronze_ding"]},
+	"hills": {"floor": "autumn", "fine": 0.72, "tone": Color(1.12, 1.0, 0.86), "base": Color(0.62, 0.50, 0.24), "k": 0.72, "dirt": [Color(0.52, 0.38, 0.25), Color(0.62, 0.47, 0.31)],
+		"edge": ["maple", "gold", "larch", "gold", "karst"], "rock": ["rocks", "sword_mound", "bronze_ding", "stele"], "warm": Color(1.0, 0.74, 0.36, 0.30), "leaf": [Color("e0862c"), Color("d2452a"), Color("f0bc4c")]},
+	"ravine": {"floor": "ravine", "tex": "ravine_gravel", "patch": 0.45, "tone": Color(0.80, 0.80, 0.84), "base": Color(0.40, 0.39, 0.38), "k": 0.9, "dirt": [Color(0.40, 0.37, 0.36), Color(0.49, 0.46, 0.44)],
+		"edge": ["karst", "fir", "karst", "bare", "pine"], "rock": ["rocks", "scholar_rock", "seal_stone", "sword_mound"], "ray": Color(0.9, 0.95, 1.0, 0.5), "warm": Color(0.85, 0.92, 1.0, 0.14), "leaf": [Color("c9c4b8"), Color("a59f94")]},
+	"marsh": {"floor": "marsh", "tone": Color(0.80, 0.82, 0.86), "base": Color(0.27, 0.33, 0.27), "k": 0.84, "dirt": [Color(0.24, 0.21, 0.20), Color(0.32, 0.27, 0.25)], "prop": Color(0.78, 0.82, 0.86),
+		"edge": ["bare", "reeds_dark", "bare", "reeds"], "rock": ["obelisk", "reeds_dark", "bones", "spider_lily"], "ray": Color(0.7, 0.9, 0.7, 0.26), "warm": Color(0.5, 0.8, 0.5, 0.12), "dark": Color(0.03, 0.06, 0.07, 0.85), "leaf": [Color("8fae7c"), Color("6c8a78")]},
+	"beast_garden": {"floor": "garden", "tone": Color(1.04, 1.04, 1.0), "base": Color(0.36, 0.55, 0.42), "k": 0.4, "edge": ["plum", "pine", "peach", "jade_tree", "bamboo_grove"], "rock": ["scholar_rock", "jade_crystal", "statue_xuanji"], "leaf": [Color("f4b8cc"), Color("f8d4de"), Color("b7d75a")]},
+	"blood_pens": {"floor": "blood", "tone": Color(0.86, 0.78, 0.80), "base": Color(0.29, 0.20, 0.19), "k": 0.95, "dirt": [Color(0.33, 0.10, 0.10), Color(0.44, 0.14, 0.13)], "prop": Color(0.9, 0.72, 0.72),
+		"edge": ["bare_red", "red_karst", "bare_red"], "rock": ["statue_xuesha", "blood_crystal", "spider_lily", "seal_stone"], "ray": Color(1.0, 0.4, 0.3, 0.3), "warm": Color(1.0, 0.34, 0.2, 0.14), "dark": Color(0.08, 0.0, 0.03, 0.85), "leaf": [Color("d8553a"), Color("7e2a24")]},
+	"cliffs": {"floor": "cliffs", "tex": "ravine_gravel", "patch": 0.4, "tone": Color(0.84, 0.95, 1.12), "base": Color(0.36, 0.40, 0.45), "k": 0.9, "dirt": [Color(0.36, 0.36, 0.40), Color(0.45, 0.45, 0.49)],
+		"edge": ["karst", "fir", "ice_spire", "karst"], "rock": ["rocks", "ice_spire", "crystal"], "ray": Color(0.8, 0.88, 1.0, 0.4), "warm": Color(0.6, 0.75, 1.0, 0.16), "leaf": [Color("cfe0f2"), Color("9fb8d0")]},
+	"storm": {"floor": "storm", "tex": "ravine_gravel", "patch": 0.5, "tone": Color(0.52, 0.54, 0.74), "base": Color(0.32, 0.33, 0.42), "k": 0.94, "dirt": [Color(0.20, 0.20, 0.27), Color(0.28, 0.28, 0.35)], "prop": Color(0.6, 0.64, 0.82),
+		"edge": ["karst", "struck_tree", "bare"], "rock": ["struck_tree", "obelisk"], "ray": Color(0, 0, 0, 0), "warm": Color(0.45, 0.4, 0.9, 0.18), "dark": Color(0.02, 0.02, 0.09, 0.92), "storm": true},
+	"desert": {"floor": "desert", "tone": Color(1.0, 0.97, 0.92), "base": Color(0.70, 0.56, 0.36), "k": 0.8, "dirt": [Color(0.58, 0.44, 0.30), Color(0.70, 0.55, 0.38)],
+		"edge": ["sand_rock", "ribs", "sand_rock"], "rock": ["ribs", "bones", "sword_mound"], "warm": Color(1.0, 0.78, 0.45, 0.24), "leaf": [Color("e2c796"), Color("c9a870")]},
 }
 var ground_id := ""
+var ring := ""   # carved duelling platform under an arena: sect, death or storm
 var look_id := ""   # M1b encounters: the region's look without a hunting ground's stats
 
 ## M1b event fights. Each lists its enemies (or "home": two beasts from your home ground) and, for beasts,
 ## the hunting ground whose level they keep. Human foes scale to you (Life.fight_opts), never below the region.
 ## M1b.3: "spar" marks a friendly fight (an examination, a test, a challenge between disciples). Nobody dies, nothing
 ## is taken from the loser, and there are no spoils (Life.is_spar).
-const BEAST_ELEMENT := {"wolf": "wood", "boar": "earth", "ape": "earth", "serpent": "poison", "hawk": "lightning"}
+const BEAST_ELEMENT := {"wolf": "wood", "wolf_king": "wood", "boar": "earth", "ape": "earth", "serpent": "poison", "hawk": "lightning"}
 const ENCOUNTERS := {
 	"rogue_toll": {"name": "Ambush · a rogue cultivator", "enemies": [["rogue", 1]]},
 	"bandits": {"name": "Ambush · bandit cultivators at the pass", "enemies": [["rogue", 2], ["caster", 1]]},
@@ -848,13 +853,15 @@ func _build_encounter(opts: Dictionary) -> void:
 	bounds = Rect2(0, 0, 2600, 1700)
 	arena_center = Vector2(1300, 870)
 	arena_radius = 760.0
+	if enc.get("spar", false):
+		ring = "death" if ground_id != "" else "sect"   # a pit with beasts, or a match between people
 	if not headless:
 		_make_ground()
 	var save_gid := ground_id
 	ground_id = look_id   # props of the region
 	_ground_props([arena_center, arena_center + Vector2(-500, 0), arena_center + Vector2(450, 0)])
 	ground_id = save_gid
-	_scatter_decals(14, 5, [[arena_center, arena_radius * 0.6]])
+	_scatter_decals(14, 5, [[arena_center, arena_radius * (0.6 if ring == "" else 1.02)]])
 	_make_hero(arena_center + Vector2(-500, 0), opts)
 	var list: Array = opts.get("enemies", [])
 	var i := 0
@@ -901,12 +908,17 @@ func _make_ground() -> void:
 	var look: Dictionary = GROUND_LOOK.get(ground_id, GROUND_LOOK.baishou)
 	if look_id != "":
 		look = GROUND_LOOK.get(look_id, GROUND_LOOK.baishou)
-	mat.set_shader_parameter("grass_tex", load("res://art/ground/%s.jpg" % look.get("tex", "dh_grass")))
+	var floor_path := "res://art/ground/floor_%s.jpg" % look.get("floor", "")
+	var own := ResourceLoader.exists(floor_path)   # painted for this region: it keeps its own colours
+	mat.set_shader_parameter("grass_tex", load(floor_path if own else "res://art/ground/%s.jpg" % look.get("tex", "dh_grass")))
+	if own:
+		mat.set_shader_parameter("tile", Vector2(860, 710) * float(look.get("fine", 1.0)))
+		mat.set_shader_parameter("flat_k", 0.06)
 	mat.set_shader_parameter("track_tex", preload("res://art/ground/ravine_gravel.jpg"))
-	mat.set_shader_parameter("patch_k", look.get("patch", 1.0))
+	mat.set_shader_parameter("patch_k", 0.55 if own else look.get("patch", 1.0))
 	mat.set_shader_parameter("tone", look.tone)
 	mat.set_shader_parameter("base", look.base)
-	mat.set_shader_parameter("base_k", look.k)
+	mat.set_shader_parameter("base_k", 0.12 if own else look.k)
 	if look.has("dirt"):
 		mat.set_shader_parameter("dirt_a", look.dirt[0])
 		mat.set_shader_parameter("dirt_b", look.dirt[1])
@@ -952,6 +964,13 @@ func _make_ground() -> void:
 	mat.set_shader_parameter("path_mask", ImageTexture.create_from_image(im))
 	rect.material = mat
 	add_child(rect)
+	if ring != "" and arena_radius > 0.0 and ResourceLoader.exists("res://art/ground/ring_%s.png" % ring):
+		var rs := Sprite2D.new()   # the carved platform; feet stop at its rim
+		rs.texture = load("res://art/ground/ring_%s.png" % ring)
+		rs.position = arena_center + Vector2(0, 8)
+		rs.scale = Vector2(1.0, 1.0 / 1.45) * (arena_radius * 2.08 / rs.texture.get_width())
+		rs.z_index = -45
+		add_child(rs)
 
 var _ink_mat: ShaderMaterial
 var _prop_tone := Color.WHITE
@@ -988,14 +1007,16 @@ func add_prop(full_name: String, pos: Vector2) -> void:
 	var s := Sprite2D.new()
 	s.texture = load("res://art/props/%s/%s.png" % [pset, name])
 	s.centered = false
-	s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1])
+	var fine: float = s.texture.get_width() / float(meta.size[0])   # painted finer than it stands in the world
+	s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1]) * fine
 	s.position = pos
 	s.material = _ink_mat
 	if meta.get("vary", false) or name.begins_with("tree") or name.begins_with("rock") or name == "bamboo":
 		s.scale = Vector2.ONE * rng.randf_range(0.85, 1.1)
 		s.flip_h = rng.randf() < 0.5
+	s.scale /= fine
 	if meta.get("decal", false):
-		s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1] / 2.0)
+		s.offset = -Vector2(meta.size[0] / 2.0, meta.size[1] / 2.0) * fine
 		s.z_index = -20
 		add_child(s)
 	else:

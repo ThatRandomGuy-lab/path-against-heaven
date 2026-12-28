@@ -207,6 +207,7 @@ func setup(p_world, rig_name: String, rig_scale: float, p_team: int, body := {},
 	rig = CutoutRig.new()
 	add_child(rig)
 	rig.load_rig(rig_name, rig_scale, body, style, outfit)
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS   # circling swords are drawn at a tenth of their size
 	body_h = rig.foot_offset * 1.9 / BodyShape.height(body)
 	if rig.v2:
 		arc = SwingArc.new()
