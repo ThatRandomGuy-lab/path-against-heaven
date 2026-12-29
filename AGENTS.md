@@ -19,8 +19,10 @@ All agents working in this repo (the OpenCode `pah-orchestrator` and its executo
 ## Commands (run from the repo root unless noted)
 | What | Command |
 |---|---|
-| All tests (must pass before any task is "done") | `bash tools/run_tests.sh` (`life_balance_world` alone takes about 14 minutes and six processor cores) |
+| All tests (must pass before any task is "done") | `bash tools/run_tests.sh` (`life_balance_world` alone takes about 14 minutes and six processor cores). Speed suites (`bullets`, `souls`, `families`, `crowd`, `sim_bench`) need a quiet PC |
 | One test suite | `bash tools/run_tests.sh <name>` (look for `RESULT: OK`). It uses throwaway saves; `test_look` and `test_review` refuse to run any other way |
+| Read the results | Full logs and `summary.tsv` are kept in `builds/test-logs/<time>-<revision>/` (`LOGS=<folder>` picks another; not in git). **A suite with green checks still fails if the engine reports a script, shader or other error.** Fix the error; only a wanted one goes into `tools/test_expected_errors.txt`. A "target … MISSED" line passes, but report it |
+| Load every script, shader and scene | `tests/probe_code.gd`; `run_tests.sh` without a name runs it first |
 | Re-import (after a new `class_name` or new art) | `cd project && godot --headless --import` |
 | Compile-check one script | `cd project && godot --headless --check-only -s <path.gd>` (no `SCRIPT ERROR` = OK) |
 | Screenshots | `cd project && SHOT_TAG=x SHOT_SIZE=1920x1080 godot --rendering-driver opengl3 -s res://tests/render_<name>.gd` (on Linux servers wrap it in `xvfb-run -a`) |

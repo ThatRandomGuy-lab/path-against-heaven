@@ -32,13 +32,12 @@ vec3 eye_at(float x, bool right) {   // top, bottom, inside?
 	return vec3(mix(p.yz, q.yz, t - float(i)), step(a.x - 1.0, x) * step(x, b.x + 1.0));
 }
 
-vec4 pick(sampler2D tex, vec2 p) {
-	vec2 uv = (p - rect.xy) / rect.zw;
-	if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) {
-		return vec4(0.0);
-	}
-	return texture(tex, uv);
+vec2 spot(vec2 p) { return (p - rect.xy) / rect.zw; }
+vec4 within(vec4 t, vec2 uv) {
+	return (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) ? vec4(0.0) : t;
 }
+// A macro, because TEXTURE as a function's argument makes headless Godot print an error for every run of the tests.
+#define pick(p) within(texture(TEXTURE, spot(p)), spot(p))
 
 void fragment() {
 	vec2 p = rect.xy + UV * rect.zw;
@@ -52,9 +51,9 @@ void fragment() {
 		float bot = e.y - lo * h;
 		float top = min(e.x + up * h, bot);
 		if (part == 3) {
-			vec4 a = pick(TEXTURE, vec2(p.x, p.y - (top - e.x)));   // the upper lid and its lashes
+			vec4 a = pick(vec2(p.x, p.y - (top - e.x)));   // the upper lid and its lashes
 			a.a *= 1.0 - smoothstep(-0.5, 0.5, p.y - (top - e.x) - 0.5 * (e.x + e.y));
-			vec4 b = pick(TEXTURE, vec2(p.x, p.y + (e.y - bot)));   // the lower lid
+			vec4 b = pick(vec2(p.x, p.y + (e.y - bot)));   // the lower lid
 			b.a *= smoothstep(-0.5, 0.5, p.y + (e.y - bot) - 0.5 * (e.x + e.y));
 			t = mix(b, a, a.a);
 			t.a = max(a.a, b.a);
@@ -62,12 +61,12 @@ void fragment() {
 			float open = e.z * smoothstep(-0.7, 0.7, p.y - top) * (1.0 - smoothstep(-0.7, 0.7, p.y - bot));
 			if (part == 1) {
 				float s = clamp((p.y - top) / max(bot - top, 1.0), 0.0, 1.0);
-				t = pick(TEXTURE, vec2(p.x, mix(e.x, e.y, up < 0.0 ? s : (p.y - e.x) / max(h, 1.0))));
+				t = pick(vec2(p.x, mix(e.x, e.y, up < 0.0 ? s : (p.y - e.x) / max(h, 1.0))));
 				t.rgb = mix(t.rgb, vec3(0.62, 0.64, 0.74), 0.5 * (1.0 - smoothstep(0.0, 6.0, p.y - top)));   // the lid's shadow
 			} else {
 				vec4 m = right ? mix(lids_r[7], lids_r[8], 0.5) : mix(lids_l[7], lids_l[8], 0.5);
 				vec2 c = vec2(m.x, 0.5 * (m.y + m.z));
-				t = pick(TEXTURE, c + (p - c - gaze - vec2(0.0, up < 0.0 ? up * 5.0 : 0.0)) / iris_size);
+				t = pick(c + (p - c - gaze - vec2(0.0, up < 0.0 ? up * 5.0 : 0.0)) / iris_size);
 				t.rgb = mix(t.rgb * col, col * 1.6 + 0.25, glow);
 			}
 			t.a *= open;
@@ -82,7 +81,7 @@ void fragment() {
 		d = vec2(cos(a) * d.x + sin(a) * d.y, -sin(a) * d.x + cos(a) * d.y);
 		d.y += b.w * (1.0 - d.x * d.x / 1100.0);   // bend: the middle goes up
 		vec2 q = c + d;
-		t = (right == (q.x > midx)) ? pick(TEXTURE, q) : vec4(0.0);
+		t = (right == (q.x > midx)) ? pick(q) : vec4(0.0);
 	} else if (part == 5 || part == 6) {
 		vec2 c = rect.xy + rect.zw * vec2(0.5, 0.35);
 		float u = (p.x - c.x) / (rect.z * 0.5);
@@ -92,7 +91,7 @@ void fragment() {
 		if (part == 6) {
 			q.y = c.y + (p.y - c.y - mouth.w) / max(1.0 + mouth.z * 1.5, 0.2);
 		}
-		t = pick(TEXTURE, q);
+		t = pick(q);
 	} else {
 		t = texture(TEXTURE, UV);
 		if (shade > 0.0) {

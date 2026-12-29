@@ -1,7 +1,7 @@
 # 62 · Refined parts (art pass, 2026-12)
 
 The user made Claude temporary art director, with free use of the local ComfyUI, to repaint the kit as finer parts for 1080p.
-Status: **installed in the working tree, checks still running. Nothing is committed.**
+Status: **in the game, committed as `c34e759` on `ai/phase-1-baseline`, not merged.** Paused by the owner on 2026-12-28. Checked by eye on 2026-12-29; small faults to repaint are listed at the end of `DESIGN/61`.
 
 ## Rules of this pass
 | Rule | Why |

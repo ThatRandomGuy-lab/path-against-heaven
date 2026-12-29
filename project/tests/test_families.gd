@@ -57,7 +57,7 @@ func _initialize() -> void:
 	check(_couples(l) >= 30 and pairs.spouse / 2 >= 8 and pairs.spouse / 2 <= 70, "people love and marry")
 	check(seen.size() >= 12 and born_souls >= 3, "families go on")
 	check(Souls.living(l).size() >= 215 and Souls.living(l).size() <= 335, "the world stays as large as it was")
-	check(ms < 32.0, "a month costs %.1f ms" % ms)
+	check(ms < 32.0, "a month costs %.1f ms (limit and target 32)" % ms)
 	print("RESULT: ", "OK" if fails == 0 else "%d FAILED" % fails)
 	quit(1 if fails > 0 else 0)
 

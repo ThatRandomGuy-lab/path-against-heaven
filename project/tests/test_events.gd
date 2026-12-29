@@ -73,6 +73,7 @@ func _initialize() -> void:
 			plays += 1
 			if not done[0]:
 				stuck.append(id)
+		await process_frame   # frees the old buttons and pictures; without it this suite grows past 4 GB
 	check(stuck.is_empty(), "%d random plays end cleanly (stuck: %s)" % [plays, str(stuck)])
 	check(locked_taken == 0, "locked choices always show their reason")
 	# the 18+ guard: toggle off → the adult knot is skipped with neutral text; the director never picks adult events

@@ -143,7 +143,7 @@ func _run() -> void:
 	check(bad.is_empty(), "no cloud, tree or rock ends in a straight cut %s" % [bad])
 	# --- nothing painted whole is left
 	for dir in ["events", "story", "pieces", "cards"]:
-		check(DirAccess.get_files_at("res://art/" + dir).is_empty(), "art/%s is empty" % dir)
+		check(not DirAccess.dir_exists_absolute("res://art/" + dir) or DirAccess.get_files_at("res://art/" + dir).is_empty(), "art/%s is empty" % dir)
 	# --- on the screen
 	var v := PlaceView.named("sc_tianhen_top", Vector2(680, 994))
 	root.add_child(v)

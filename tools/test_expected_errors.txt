@@ -1,0 +1,2 @@
+# Errors that a suite causes on purpose. One line each: suite name, a tab, a piece of the error text (read literally).
+# Keep it short: every line here is an error nobody will see again. Say why above it.

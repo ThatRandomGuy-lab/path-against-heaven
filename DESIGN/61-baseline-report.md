@@ -123,3 +123,68 @@ Asked for by the owner. No game code and no save format changed.
 On 2026-12-27 `bullets` took 5.4 to 5.8 ms with the same old code. The price of the wider limits: a slowdown of up to about a half can pass unseen, so read the printed target.
 
 **Result:** all 66 suites pass on Windows. `crowd` failed once (41.8 ms, limit 40) while up to ten suites ran at the same time, and passed alone (35.5 ms). Speed suites belong on a quiet PC.
+
+## Follow-up: hidden errors, art check, packed game (2026-12-29)
+Asked for by the owner. No save format, story or art file changed.
+
+| Item | Value |
+|---|---|
+| Branch and base | `ai/phase-1-baseline`, `096ec382feaf98f40db2ff492113943cde368a83` |
+| On top | Changes in the working tree, not committed. The game and test part is saved as `_changes.diff` beside the logs |
+| Engine, PC | Godot 4.8.stable.official.6b1d9928d, Windows 11, Ryzen 5 5500, RTX 4060 |
+
+### Errors that passed the old runner
+| Error | Where | Fix |
+|---|---|---|
+| "custom_samplers … tex_builtin" | `face_part`, `place_layer`, `place_light`: the built-in texture was handed to a function. Seen in headless runs only | The shaders read the texture in `fragment()`. Pictures before and after are the same, apart from the normal movement |
+| "Resumed function _quiet_event() … script is gone" (8 times) | `residence.gd`: waited one frame after the page was closed | A one-time signal, which ends with the page |
+| "Lambda capture … was freed" (3 times) | `Ui.fit_stage`: a closed screen was still called when the window changed size | It looks the screen up by its id first |
+| "Couldn't open directory" (4 times) | `test_scene_kit` listed folders that do not exist | The test checks first |
+| `events` grew to 4.5 GB of memory | `test_events` never let a frame pass, so nothing was freed | One frame after each event |
+
+### The runner now
+- A suite passes only with exit code 0, its "RESULT OK" line, and **no** unexpected engine error. Wanted errors go into `tools/test_expected_errors.txt`; the list is empty.
+- Full logs and `summary.tsv` are kept in `builds/test-logs/` (not in git).
+- A run of all suites first loads every script, shader and scene (`tests/probe_code.gd`): 218, 13 and 6, no error.
+- Tried with planted faults: a script error, a shader error and a missing result each turn a suite red. With broken save isolation or no engine, nothing runs (exit code 2). `look` and `review` still refuse to run directly.
+
+### Result: 66 of 66 suites pass, 2,229 checks, 0 engine errors
+Command: `LOGS=<folder> bash tools/run_tests.sh <names>`. 60 suites in four groups, then `life_balance_world` alone (822 s, all six homes), then the speed suites one at a time with no other Godot running. The checksums of every file in the player's real save folder are the same before and after.
+
+| Speed suite | Measured | Original target | Limit | Target |
+|---|---|---|---|---|
+| `bullets` | 7.47 ms | 8 | 12 | met |
+| `souls`, a month | 28.60 ms | 25 | 40 | **missed** |
+| `crowd`, a month | 26.9 ms | 16 | 40 | **missed** |
+| `families`, a month | 23.3 ms | 32 | 32 | met |
+| `sim_bench`, p95 | 2.85 ms | 50 | 50 | met |
+
+The limits only absorb the swings of this PC. The targets stay the goal, and the runner prints every miss at the end.
+
+### Art, checked by eye
+Drawn on the graphics card: 23 men's and 20 women's hairstyles, 22 and 19 robes, 8 faces of each gender at four adult ages, moods, all outfits in 18 poses, step-by-step strips of five fighter moves, and wolf, wolf king, boar, ape and hawk moving. Everything loads, sits in place and keeps the mature look. Nothing was repainted. **Small faults for the art pass:**
+
+| Where | Fault |
+|---|---|
+| Men `wander`, women `demon` and `warrior` | Hands left white |
+| Men `sect`; `warrior`, `wander` | A stray ring or patch on thigh and hip |
+| Women's `merchant` robe | Brown specks at the neck |
+| Long loose hair; disciple uniform | A thin white line on the crown; the same on the shoulder |
+| Topknot | A faint outline beside the bun |
+| Falling fighter | Hair looks cut off square |
+
+### Windows package
+| Check | Result |
+|---|---|
+| Real release `.exe` | **Not possible yet:** the Godot 4.8 export templates are not installed. The `.exe` in `builds/windows` is a copy of the Godot editor |
+| `--export-pack "Windows"` | Works, 439.6 MB (199.7 MB on 2026-12-26: the finer art) |
+| Played with real clicks, disposable saves, Forward+ | Title, 18+ question, opening, creation, home, save, quit, "Continue": no error |
+| Opening fight | Ended by itself after about 30 s and led back into the story: no error |
+
+### Limits and open points
+1. No real Windows release build and no Linux run.
+2. A script played the package for a few minutes. No person has judged the feel, and nobody has listened to the sound.
+3. `souls` and `crowd` miss their targets.
+4. The way to Foundation is still far longer than its target (see "Risks found").
+5. The runner does not fail on warnings. There are two: `review` breaks a save on purpose, and `sound` leaves 19 objects behind when it quits (harmless, not looked into).
+6. An older copy of the game on this PC, `.gemini/antigravity/scratch/path-against-heaven-alt`, still has the old runner, which can delete real saves. Do not run its tests.

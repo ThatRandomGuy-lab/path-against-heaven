@@ -179,15 +179,17 @@ static func fill(c: Control) -> Control:
 	return c
 
 static func fit_stage(root: Control) -> void:
+	var id := root.get_instance_id()   # not the screen itself: it may be gone when the window changes, and that is an error
 	var apply := func():
-		if not is_instance_valid(root) or not root.is_inside_tree():
+		var r := instance_from_id(id) as Control
+		if r == null or not r.is_inside_tree():
 			return
-		var v := root.get_viewport_rect().size
+		var v := r.get_viewport_rect().size
 		var off := Vector2(maxf(0.0, (v.x - STAGE.x) / 2.0), maxf(0.0, (v.y - STAGE.y) / 2.0))
-		root.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		root.position = off
-		root.size = STAGE
-		_fill_all(root, v)
+		r.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		r.position = off
+		r.size = STAGE
+		_fill_all(r, v)
 	apply.call()
 	if not root.has_meta("stage_hooked"):
 		root.set_meta("stage_hooked", true)

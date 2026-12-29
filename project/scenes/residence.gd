@@ -2400,8 +2400,12 @@ func _after_event() -> void:
 		_death_screen()
 
 ## M1b.3: the recruiting elder, or the sect asking about your root, at the first quiet moment (nothing else open).
-func _quiet_event() -> void:
-	await get_tree().process_frame   # anything the arrival or a button opens goes first
+func _quiet_event() -> void:   # anything the arrival or a button opens goes first
+	# connected, not awaited: when the page closes within this frame, the call simply goes with it
+	if is_inside_tree() and not get_tree().process_frame.is_connected(_quiet_now):
+		get_tree().process_frame.connect(_quiet_now, CONNECT_ONE_SHOT)
+
+func _quiet_now() -> void:
 	if not is_inside_tree() or life == null or events.visible or dialog.visible or lapse_on or settings.visible or char_panel.visible or people_panel.visible or auction_panel.visible or craft_panel.visible or sect_panel.visible or age_page.visible or life.world.has("spoils"):
 		return
 	if life.coming_of_age():
